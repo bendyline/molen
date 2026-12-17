@@ -11,4 +11,4 @@ Inspected the helical outer shell and saddle rim from plaza and high oblique vie
 | Portable scene | Bundle and scene validation passed. Preview ran for 30 headless ticks. |
 | [Geometry preview](preview.png) | Whole-exterior CPU view. SHA-256 `767400492d5aba91f736f3338bb0c2893565a595407d7605ed99c3e38ad269db`. |
 
-Amap stadium-specific point [120.219808,36.232149] was converted from GCJ-02 to approximate WGS84 within the OSM campus way 966627394. Model +Z is approximately south toward the adjacent campus platform, with the field axis interpreted from the campus plan. Exact stadium polygon, surveyed bearing and z15 tile 27326/12841 are absent locally. Native field axis and raised-platform contact remain unverified.
+The draft placement is an approximate locality within the OSM campus way 966627394; the earlier Amap-derived point was withdrawn on 2026-12-15. Model +Z is approximately south toward the adjacent campus platform, with the field axis interpreted from the campus plan. Exact stadium polygon, surveyed bearing and z15 tile 27326/12841 are absent locally. Native field axis and raised-platform contact remain unverified.

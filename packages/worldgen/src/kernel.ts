@@ -152,7 +152,7 @@ export {
   sampleScatter,
   sampleScatterSteps,
 } from './kernel/scatter';
-export { scatterSchema, validateScatter } from './kernel/scatter-schema';
+export { scatterSchema, scatterSurfaceSchema, validateScatter } from './kernel/scatter-schema';
 export type {
   ScatterAltitude,
   ScatterAvoid,
@@ -202,6 +202,7 @@ export type {
   BuildingStack,
   BuildingYard,
   HeightSampler,
+  KeepClearStretch,
   MaterialSlot,
   MeshBuffers,
   MeshGroup,
@@ -235,6 +236,7 @@ export {
   NIGHT_ROWS,
   PLACEMENT_STRIDE,
 } from './kernel/types';
+export { KEEP_CLEAR_MARGIN, leastRoom, wallRooms } from './kernel/wall-room';
 
 import { registerWorldgenComponents } from './kernel/components';
 import { registerWorldgenSchemas } from './kernel/schema';

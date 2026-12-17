@@ -410,15 +410,8 @@ function forecourt(out, detail) {
 
 function roofGlass(out, detail) {
   if (!detail) return;
-  for (const [x, z, rx, rz] of [
-    [59, -194, 4.6, 21],
-    [-312, -48, 5.0, 19],
-    [-120, 46, 3.1, 9.1],
-    [-88, 45, 3.8, 11.8],
-    [-25, 48, 3.2, 9.7],
-    [37, 47, 3.2, 10.3],
-    [104, 52, 3.2, 8.5],
-  ]) {
+  // Roof skylights are omitted: no open source documents their positions.
+  for (const [x, z, rx, rz] of []) {
     const point = (u, v) => [u, roofHeight(u, v) + 0.28, v];
     const a = point(x - rx, z),
       b = point(x, z - rz),

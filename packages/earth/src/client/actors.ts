@@ -529,6 +529,15 @@ export class EarthActorDirector {
     return this.avatar;
   }
 
+  /**
+   * The viewer's body as drawn now (its root), or `undefined` while it is not on show: no avatar,
+   * first person, or out of range. The view casts it with the vehicle it rides, into that
+   * vehicle's own sun map (`Renderer.setShadowSubject`'s riders).
+   */
+  get avatarBody(): THREE.Object3D | undefined {
+    return this.avatarVisible ? this.figures?.bodyOf(PLAYER) : undefined;
+  }
+
   private applyAvatar(): void {
     const world = this.stack?.world;
     if (world === undefined) return;

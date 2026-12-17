@@ -569,6 +569,8 @@ const parameters = (): THREE.MeshStandardMaterialParameters => ({
   alphaToCoverage: true,
 });
 
+// `scatterHash` below is Dave Hoskins' "Hash without Sine", MIT, Copyright (c) 2014 David Hoskins
+// (package NOTICE.md).
 const GLSL = /* glsl */ `
   varying vec3 vScatterLocal;
   varying float vScatterCanopy;
@@ -922,6 +924,7 @@ export async function createScatterMaterialAsync(
   type F = Node<'float'>;
   type V2 = Node<'vec2'>;
   type V3 = Node<'vec3'>;
+  // Dave Hoskins' "Hash without Sine", MIT, Copyright (c) 2014 David Hoskins (package NOTICE.md).
   const hash = (cell: V2): F => {
     const p = fract(vec3(cell.x, cell.y, cell.x).mul(0.1031));
     const q = p.add(dot(p, p.yzx.add(33.33)));

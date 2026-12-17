@@ -24,7 +24,9 @@ const dark = rgb('483f36');
 const figure = rgb('cbba96');
 const wreath = rgb('89764b');
 
-const corners = [[-0.11, -29.03], [-25.49, 14.52], [25.61, 14.52]];
+// Near-equilateral sharp-corner triangle of OSM way 5137720 (55.6 m edge, 48.1 m deep), centred
+// on the model origin. Stair toes sit 0.8 m beyond the mapped entrance blocks 563648115 and 563648114.
+const corners = [[0, -32.07], [-27.8, 16.03], [27.8, 16.03]];
 function podiumRing(y, scale) {
   return corners.flatMap(([x, z], i) => {
     const prev = corners[(i + 2) % 3];
@@ -47,16 +49,16 @@ function stairs(out, detail, toe, low, width) {
   for (let i = 0; i < steps; i++) {
     const fraction = i / steps;
     const y = low + (3.68 - low) * ((i + 1) / steps);
-    const front = toe - (toe - 14.22) * fraction;
+    const front = toe - (toe - 15.73) * fraction;
     for (const [left, right] of [[-width, -1.52], [1.52, width]])
-      box(out, 'concrete', [left, y - (3.68 - low) / steps - 0.025, 14.17], [right, y, front], i % 3 ? cream : pale);
+      box(out, 'concrete', [left, y - (3.68 - low) / steps - 0.025, 15.68], [right, y, front], i % 3 ? cream : pale);
   }
-  box(out, 'stone', [-1.65, low - 0.4, 14.1], [1.65, low + 2.83, toe - 0.8], pale);
+  box(out, 'stone', [-1.65, low - 0.4, 15.61], [1.65, low + 2.83, toe - 0.8], pale);
   box(out, 'bronze', [-0.92, low + 0.12, toe - 0.87], [0.92, low + 2.12, toe - 0.75], dark);
 }
 
 function reliefPanel(out, x, halfWidth, bottom, top, offset, color) {
-  const wall = (y) => 14.52 - 0.26 * y + offset;
+  const wall = (y) => 16.03 - 0.26 * y + offset;
   const corners = [
     [x - halfWidth, bottom, wall(bottom)],
     [x + halfWidth, bottom, wall(bottom)],
@@ -78,8 +80,8 @@ function buildShrine(out, detail) {
       }
     }
   }
-  stairs(out, detail, 23.45, 0.4, 12.7);
-  stairs(rotated(out, -2 * Math.PI / 3), detail, 23.05, 0.82, 9.0);
+  stairs(out, detail, 22.83, 0.4, 12.7);
+  stairs(rotated(out, -2 * Math.PI / 3), detail, 24.43, 0.82, 9.0);
   const chamber = (y, radius) => radialRing(y, radius, radius, 3, [0, 0], -Math.PI / 2);
   const rotunda = (y, radius) => radialRing(y, radius, radius, [10, 16, 24, 32][detail]);
   loft(out, 'stone', [rotunda(3.66, 6.45), rotunda(15.2, 5.66), rotunda(16, 5.2)], pale);

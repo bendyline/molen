@@ -13,4 +13,6 @@ Inspected the whole exterior, plaza entrance, Bund street corner and roof. Settl
 
 Granite, bronze, painted metal, concrete and roof membrane use shared graph bindings with metric UVs. The master contains no private bitmaps. The package's registered runtime check follows import and source-index registration.
 
-The reviewed west gallery follows the diagonal site axes. The corrected roof projection lies inside the mapped arts centre compound. A small grade correction and the extended plinth connect the entrance to the existing plaza. The settled entrance, Bund and aerial views show one cultural venue with its neighboring buildings and mapped approaches intact. [Placement review](native-placement-review.json)
+The reviewed west gallery follows the diagonal site axes. The corrected roof projection lies inside the mapped arts centre compound. A small grade correction and the extended plinth connect the entrance to the existing plaza. The settled entrance, Bund and elevated World Explorer views show one cultural venue with its neighboring buildings and mapped approaches intact. [Placement review](native-placement-review.json)
+
+Commercial imagery references were removed on 2026-12-15. The rooftop terrace pavilion and two plant boxes are now generic and centred on the roof.

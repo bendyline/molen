@@ -24,7 +24,8 @@ const [X, Z] = plan.axis;
 const map = ([x, z]) => [X[0] * x + Z[0] * z, X[1] * x + Z[1] * z];
 const F = facade([0, 0], X);
 const [x0, x1, z0, z1] = [-19.685, 19.685, -15.02, 15.02];
-const [cx0, cx1, cz0, cz1] = [-2.64, 2.53, -7.12, 3.42];
+// Generic open court: a 6 m square centred in the mapped outline (no open source records it).
+const [cx0, cx1, cz0, cz1] = [-3, 3, -3, 3];
 const floor = 0.54;
 const archSpring = 2.39;
 const eaves = 4.56;
@@ -35,7 +36,6 @@ const bright = rgb('e7dbc1');
 const aging = rgb('b9a888');
 const brick = rgb('c6b494');
 const earthRoof = rgb('b3a588');
-const paleRoof = rgb('ccbea1');
 const stone = rgb('c5b698');
 const shade = rgb('676050');
 const cedar = rgb('594737');
@@ -352,31 +352,7 @@ function courtAndRoof(out, config) {
     [cx1, x1, cz0, cz1],
   ])
     box(out, 'roof', a, b, c, d, 4.46, roofTop, earthRoof, true);
-  const raisedRoof = [
-    [x0 + 0.68, cx0 - 0.03, cz0 - 0.9, cz1 + 0.24, 0.155],
-    [cx1 + 0.03, x1 - 4.1, cz0 - 0.72, 9.43, 0.1],
-    [-5.38, 9.13, cz1 + 0.07, 13.74, 0.2],
-  ];
-  for (const [a, b, c, d, h] of raisedRoof) {
-    box(out, 'roof', a, b, c, d, roofTop - 0.02, roofTop + h, paleRoof);
-    if (config.detail >= 2) {
-      const n = Math.floor((b - a) / 2.3);
-      for (let i = 1; i < n; i++) {
-        const u = a + (i * (b - a)) / n;
-        box(
-          out,
-          'roof',
-          u,
-          u + 0.022,
-          c + 0.14,
-          d - 0.14,
-          roofTop + h - 0.015,
-          roofTop + h + 0.009,
-          tint(earthRoof, 0.94),
-        );
-      }
-    }
-  }
+  // The entrance dome stands on the photographed portal axis, just inside the south wall.
   const [sx, sz] = [-4.54, 11.4];
   const dome = map([sx, sz]);
   box(out, 'lime', sx - 1.63, sx + 1.63, sz - 1.63, sz + 1.63, roofTop - 0.08, 5.32, bright);
@@ -401,7 +377,7 @@ function courtAndRoof(out, config) {
   if (!config.detail) return;
   for (const [i, p] of court.entries()) {
     const f = wallFace(map(p), map(court[(i + 1) % 4]));
-    const spans = i % 2 === 0 ? 2 : 4;
+    const spans = 2;
     for (let j = 0; j < spans; j++) {
       const a = (j * f.length) / spans,
         b = ((j + 1) * f.length) / spans;

@@ -1068,6 +1068,21 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
   });
 }
 
+// A region whose plants and farms are habitat `parent`'s and whose ground is `surface`: a profile
+// that repaints the habitat's scatter (RegionalProfile.surface) above it, with no copy of its
+// rules. Shores and wildlife fall through to the profiles that carry them.
+function repaint(name, title, match, parent, surface, priority = 40) {
+  profiles.push({
+    id: `molen.ecology.habitat.${name}`,
+    title,
+    priority,
+    match,
+    scatter: `molen.ecology.scatter.${parent}`,
+    surface,
+    agriculture: agricultureForHabitat(parent),
+  });
+}
+
 const wet = colors('#6e8065', '#406047', '#7b8b63');
 // Aerial review of Bellevue's open lawn: the shared wet grass was pale yellow-green
 // under the Earth sun. Cooler, deeper turf belongs to this coastal region; rough ground
@@ -1233,6 +1248,54 @@ aravalli.detail = {
   barren: [0.15, 0.3],
   residential: [0.08, 0.35],
 };
+// Towns of sub-Saharan Africa under Copernicus Sentinel-2 (L2A true colour, the least cloudy
+// scenes of 2025-26 over each zoom-15 tile, dehazed; December 2026). The ground round and between
+// the houses is laterite earth: swept yards, dirt lanes and compounds, with rusted roofs over it.
+// A neighbourhood's warm earth tones fill 64-97% of its pixels, and even leafy suburbs read half
+// earth under their trees (Nairobi's Karen 54%, Kampala's Kololo 52%, Harare's Borrowdale 71%,
+// Lusaka's Kabulonga 66%), where Seattle's Wallingford reads 5% and Cupertino 43% in June. The
+// wet and dry palettes, and a host's written for lawns, drew these towns as lawn and grey paving
+// (Monrovia's Lakpazee: half grey, a quarter green, against 49% earth in its photograph). Median
+// earth, per tile:
+//
+// | Region | Tiles | Median |
+// | --- | --- | --- |
+// | Humid west and centre | Monrovia (Lakpazee), Accra (Nima, East Legon), Ibadan, Kinshasa (Matonge), Lagos (Mushin) | #715b46-#85725c |
+// | East and south savanna | Kampala (Kawempe), Nairobi (Kibera), Lusaka (Matero), Harare (Mbare) | #887259-#916f55 |
+// | Sudanian and Sahelian savanna | Bamako, Ouagadougou, Kano | #937860-#b26f41 |
+//
+// Paints sit a little darker and cooler than the photograph's earth: under the Earth sun Monrovia's
+// #6e5c48 drew #7a6647 against its photograph's #745f4d. The clear scenes are dry-season ones, so
+// yards that green in the rains are drawn as they are most of the year. The towns' labels are
+// `fixed`: unmapped ground, residential land and the paving it blends toward are earth here
+// whatever a host paints them; parks, pitches and woods stay the host's.
+const africanEarth = (base, earth) => ({
+  ...base,
+  default: earth.open,
+  colors: {
+    ...base.colors,
+    open_ground: earth.open,
+    residential: earth.residential,
+    urban_ground: earth.paved,
+    urban_area: earth.paved,
+  },
+  fixed: ['open_ground', 'residential', 'urban_ground', 'urban_area'],
+});
+const africanHumidTowns = africanEarth(wet, {
+  open: '#685c4a',
+  residential: '#685c4a',
+  paved: '#6a574a',
+});
+const africanSavannaTowns = africanEarth(dry, {
+  open: '#6f5b48',
+  residential: '#6b5846',
+  paved: '#755e4f',
+});
+const sahelTowns = africanEarth(dry, {
+  open: '#8e6c55',
+  residential: '#8a6a54',
+  paved: '#936b57',
+});
 const cold = colors('#929b81', '#57745d', '#9eaa85');
 habitat('ice', 'Bare rock and ice', { biomes: [0] }, [], [], [], {
   forestDensity: 0,
@@ -1249,6 +1312,20 @@ habitat(
   ['tropical_understory'],
   ['fern'],
   { surface: wet, forestDensity: 190 },
+);
+// The rainforest's plants with the earth of Africa's humid towns (africanHumidTowns): the moist
+// forest ecoregions of the west, the Congo basin, the east coast and Madagascar. South Africa's
+// coast (Durban's suburbs, Knysna), the Mascarenes and the Seychelles keep the rainforest's.
+repaint(
+  'african_moist_forest',
+  'African tropical moist forest',
+  {
+    ecoregions: [
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30,
+    ],
+  },
+  'rainforest',
+  africanHumidTowns,
 );
 habitat(
   'dry_forest',
@@ -1383,6 +1460,15 @@ habitat('mangrove', 'Mangrove habitat', { biomes: [14] }, ['mangrove'], ['mangro
   homeTrees: [['tropical_understory', 3], 'coconut'],
   orchard: [],
 });
+// Lagos, Douala, Libreville, Bissau and Banjul stand in the mangrove cells of the Guinean, Central
+// African, East African and Madagascar coasts: the mangrove's plants, Africa's humid towns' earth.
+repaint(
+  'african_mangrove',
+  'African mangrove habitat',
+  { ecoregions: [111, 112, 113, 114] },
+  'mangrove',
+  africanHumidTowns,
+);
 
 habitat(
   'african_savanna',
@@ -1393,7 +1479,23 @@ habitat(
   [['acacia', 3], 'miombo', ['baobab', 0.5], ['tree_euphorbia', 0.3]],
   ['dry_scrub'],
   ['savanna_grass'],
-  { priority: 20, surface: dry, forestDensity: 65, openDensity: 0.55, grasslandTrees: 6 },
+  {
+    priority: 20,
+    surface: dry,
+    surfacePalette: africanSavannaTowns,
+    forestDensity: 65,
+    openDensity: 0.55,
+    grasslandTrees: 6,
+  },
+);
+// The Sudanian and Sahelian savannas (Bamako, Ouagadougou, Niamey, Kano, N'Djamena, Khartoum):
+// the African savanna's plants on a lighter, redder laterite than the south and east's.
+repaint(
+  'sahelian_savanna',
+  'Sudanian and Sahelian savanna',
+  { ecoregions: [43, 49, 53, 62] },
+  'african_savanna',
+  sahelTowns,
 );
 habitat(
   'african_desert',

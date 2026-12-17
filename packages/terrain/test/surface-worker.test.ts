@@ -57,6 +57,9 @@ function context(): TerrainPyramidTileLayerContext {
     signal: new AbortController().signal,
     sampleSourceHeight: async () => 41,
     admission: { run: async (task) => task() },
+    // A callback the stream hands every layer: the bridge keeps it from the worker, which
+    // cannot be sent a function.
+    refinement: () => 0.5,
   };
 }
 

@@ -2085,6 +2085,7 @@ type MolenVehicleStateData = {
   shift?: number;
   assist?: number;
   surfaceGrip?: number;
+  surfaceRoughness?: number;
   snowDepth?: number;
   stuck?: boolean;
   held?: number;

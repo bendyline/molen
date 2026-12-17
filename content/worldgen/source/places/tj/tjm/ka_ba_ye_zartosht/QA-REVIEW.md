@@ -16,7 +16,7 @@ Actually inspected all28 final medium-fi frames after the final material repair 
 
 ## geographic
 
-Published Schmidt1970 printedp34 gives the main axis18degrees west of north. Actual north-up satellite pixels corroborate the entrance and broken stair pointingNNW toward the cliff. Anchor[52.8740303,29.9884865], heading-2.827433388230814rad and local+Z NNW/local+X WSW reproduce that placement. The closed nine-point map frame is an explicit measured-plan interpretation of the base and stair, not a freshly fetched OSM outline; OSM/Overpass returned429. Retained exact-QID identityQ2363092/way235636110 supplies approximate center. Terrain-contact ground0 requires the host to provide the excavated floor; a coarse surrounding-gradeDEM would bury the base. No unmeasured negative offset or excavated landscape is fabricated; footprint replacement is disabled.
+Published Schmidt1970 printedp34 gives the main axis18degrees west of north. The Commons stair photograph shows the entrance and broken stair pointing NNW toward the cliff, and the OSM outline's edges lie about 17 degrees off cardinal, consistent with the published axis. Anchor[52.8740303,29.9884865], heading-2.827433388230814rad and local+Z NNW/local+X WSW reproduce that placement. The closed nine-point map frame is an explicit measured-plan interpretation of the base and stair, not a freshly fetched OSM outline; OSM/Overpass returned429. Retained exact-QID identityQ2363092/way235636110 supplies approximate center. Terrain-contact ground0 requires the host to provide the excavated floor; a coarse surrounding-gradeDEM would bury the base. No unmeasured negative offset or excavated landscape is fabricated; footprint replacement is disabled.
 
 ## fidelity
 
@@ -35,6 +35,8 @@ Reviewed source21884triangles1839804bytes and import1839572bytes remain separate
 - [Schmidt1970/OIP70 official publication](https://isac.uchicago.edu/publications/persepolis-iii-royal-tombs-and-other-monuments): primary measured plans/elevations and printed34–36 text; figures5,7,8,11–13,15 and hypothetical restored20 actually inspected.
 - [TruthBeethoven2010 stairs](https://commons.wikimedia.org/wiki/File:Kabe_Zartosht-Stairs.JPG), CC-BY-SA3.0: original pixels inspected.
 - [DiegoDelso2016 full exterior](https://commons.wikimedia.org/wiki/File:Naghsh-e_rostam,_Ir%C3%A1n,_2016-09-24,_DD_14.jpg), CC-BY-SA4.0: original pixels inspected.
-- [North-up satellite](https://www.google.com/maps/@29.9884865,52.8740303,20z/data=!3m1!1e3): center and signed entrance orientation inspected; acquisition date unknown.
+- [OSM way 235636110](https://www.openstreetmap.org/way/235636110), © OpenStreetMap contributors, ODbL: centroid supplies the anchor; edge directions corroborate the published axis.
 
 Reference images are not embedded or redistributed. Historical maximum-fidelity approval remains pending; this approval concerns the current documented medium-fi exterior.
+
+Commercial imagery references were removed on 2026-12-15.

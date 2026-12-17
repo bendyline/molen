@@ -5,6 +5,7 @@ import { bakeMatGraph, type MatGraphDoc } from '@bendyline/molen-materials';
 import { validateByKind } from '@bendyline/molen-schema';
 import { describe, expect, it } from 'vitest';
 import { generateBuilding } from '../../src/kernel/building';
+import { prepareBuildingCells } from '../../src/kernel/building-cells';
 import {
   BUILDING_MATERIAL_MEANS,
   distantBuildingLook,
@@ -13,12 +14,20 @@ import {
   SHARED_MATERIAL_MEANS,
   standInTint,
   TEXTURED_SURFACE_MEAN,
+  withFlattenedMeans,
 } from '../../src/kernel/distant-look';
 import { analyzeFootprint } from '../../src/kernel/footprint';
 import { MeshBufferBuilder } from '../../src/kernel/mesh-buffers';
 import { resolveBuildingRecipe, WINDOW_GLASS } from '../../src/kernel/recipe';
+import { SRGB_TO_LINEAR_BYTE } from '../../src/kernel/schema-common';
 import { packIdentity, resolveStylePackDocuments } from '../../src/kernel/stylepack';
-import { type BuildingRequest, FLAT_GROUND, type RGB, type Vec2 } from '../../src/kernel/types';
+import {
+  type BuildingRequest,
+  FLAT_GROUND,
+  type MeshBuffers,
+  type RGB,
+  type Vec2,
+} from '../../src/kernel/types';
 import '../../src/kernel';
 
 const packDir = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../content/worldgen');
@@ -221,5 +230,155 @@ describe('distant building looks', () => {
       new MeshBufferBuilder(),
     );
     expect(simplified.box?.color).toEqual(result.box?.color);
+  });
+
+  it("gives a building's plain levels the shade its textured level shows, in every style", () => {
+    // What each group shows on average up close, worked out from its materials as the client
+    // draws them: a texture times its tint, a flat color as is (glass at the textured mean), and
+    // textured glass its texture times its tone over WINDOW_GLASS, with its sheen.
+    const prefix = 'matgraph:molen.worldgen.material.';
+    const upClose = (slot: string, ref: string, tint: number, channel: number): number => {
+      if (ref.startsWith('palette:')) return tint * (slot === 'window' ? TEXTURED_SURFACE_MEAN : 1);
+      const name = ref.slice(prefix.length);
+      const mean = (SHARED_MATERIAL_MEANS[name] ?? BUILDING_MATERIAL_MEANS[name]) as number[];
+      if (slot !== 'window') return tint * (mean[channel] as number);
+      return (
+        (tint * ((mean[channel] as number) + GLASS_SHEEN)) / linear(WINDOW_GLASS[channel] as number)
+      );
+    };
+    // Mean luminance of walls and of roofs, weighting each triangle by its area.
+    const shade = (
+      positions: (vertex: number, axis: number) => number,
+      triangles: Iterable<[number, number, number, (vertex: number, channel: number) => number]>,
+    ): { walls: number; roofs: number } => {
+      const sums = { walls: [0, 0], roofs: [0, 0] };
+      for (const [a, b, c, color] of triangles) {
+        const u = [0, 1, 2].map((axis) => positions(b, axis) - positions(a, axis));
+        const v = [0, 1, 2].map((axis) => positions(c, axis) - positions(a, axis));
+        const n = [
+          (u[1] as number) * (v[2] as number) - (u[2] as number) * (v[1] as number),
+          (u[2] as number) * (v[0] as number) - (u[0] as number) * (v[2] as number),
+          (u[0] as number) * (v[1] as number) - (u[1] as number) * (v[0] as number),
+        ];
+        const area = Math.hypot(...n);
+        if (area === 0 || (n[1] as number) / area < -0.5) continue;
+        const sum = (n[1] as number) / area > 0.5 ? sums.roofs : sums.walls;
+        const mean = (ch: number) => (color(a, ch) + color(b, ch) + color(c, ch)) / 3;
+        sum[0] += area * (0.2126 * mean(0) + 0.7152 * mean(1) + 0.0722 * mean(2));
+        sum[1] += area;
+      }
+      return { walls: sums.walls[0] / sums.walls[1], roofs: sums.roofs[0] / sums.roofs[1] };
+    };
+    const textured = (buffers: MeshBuffers) =>
+      shade(
+        (vertex, axis) => buffers.positions[vertex * 3 + axis] as number,
+        (function* () {
+          for (const group of buffers.groups) {
+            const color = (vertex: number, channel: number) =>
+              upClose(
+                group.slot,
+                group.materialRef,
+                // As the GPU had it before cells carried means: a linear byte.
+                (SRGB_TO_LINEAR_BYTE[buffers.colors[vertex * 3 + channel] as number] as number) /
+                  255,
+                channel,
+              );
+            for (let i = group.start; i < group.start + group.count; i += 3)
+              yield [
+                buffers.indices[i] as number,
+                buffers.indices[i + 1] as number,
+                buffers.indices[i + 2] as number,
+                color,
+              ] as [number, number, number, typeof color];
+          }
+        })(),
+      );
+    const plain = (buffers: MeshBuffers) => {
+      // One cell, centered on the building, so its eaves on either side of the origin join in.
+      const [cell, ...rest] = prepareBuildingCells(
+        { ...buffers, positions: buffers.positions.map((value) => value + 500) },
+        1000,
+      );
+      if (cell === undefined || rest.length > 0) throw new Error('expected one cell');
+      const color = (vertex: number, channel: number) =>
+        (cell.colors[vertex * 4 + channel] as number) / 255;
+      return shade(
+        (vertex, axis) =>
+          ((cell.positions[vertex * 4 + axis] as number) / 32767) * cell.positionScale,
+        (function* () {
+          for (let i = 0; i < cell.indices.length; i += 3)
+            yield [
+              cell.indices[i] as number,
+              cell.indices[i + 1] as number,
+              cell.indices[i + 2] as number,
+              color,
+            ] as [number, number, number, typeof color];
+        })(),
+      );
+    };
+    const BLOCK: BuildingRequest = {
+      identity: 'f:shade',
+      labels: ['apartments'],
+      outline: [
+        [0, 0],
+        [28, 0],
+        [28, 18],
+        [0, 18],
+      ] as Vec2[],
+      levels: 6,
+    };
+    let checked = 0;
+    for (const [id, doc] of Object.entries(pack.archstyles)) {
+      const request = { ...BLOCK, identity: `f:shade:${id}` };
+      const out = new MeshBufferBuilder();
+      const result = generateBuilding(
+        { request, style: doc, pack: identity, ground: FLAT_GROUND, tier: 0 },
+        out,
+      );
+      if (result.skipped !== undefined || result.box !== undefined) continue;
+      const buffers = out.finalize();
+      const near = textured(buffers);
+      const far = plain(buffers);
+      // The old plain levels drew walls about a sixth darker and roofs a quarter lighter.
+      expect(Math.abs(far.walls / near.walls - 1), id).toBeLessThan(0.02);
+      if (Number.isFinite(near.roofs))
+        expect(Math.abs(far.roofs / near.roofs - 1), id).toBeLessThan(0.02);
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(100);
+  }, 60_000); // Builds a block in every style of the pack: about 2 s alone, longer in a full run.
+
+  it("keeps a flattened part at its texture's mean, glass tone and all", () => {
+    for (const id of [
+      'molen.worldgen.use.office_block',
+      'molen.worldgen.use.apartment_tower',
+      'molen.worldgen.regional.mediterranean.tower.open',
+    ]) {
+      const analysis = analyzeFootprint(TOWER.outline);
+      const near = resolveBuildingRecipe(style(id), identity, TOWER, analysis, 0);
+      const flat = withFlattenedMeans(
+        resolveBuildingRecipe(style(id), identity, TOWER, analysis, 0, { collapseMaterials: true }),
+      );
+      // The glass tone is the textured recipe's: it comes from the wall's tint, not its mean.
+      for (const key of ['wall', 'roof', 'trim', 'window'] as const) {
+        const part = flat.parts[key];
+        const textured = near.parts[key];
+        if (part.flattened === undefined) continue;
+        expect(part.flattened).toBe(textured.ref);
+        const name = textured.ref.slice('matgraph:molen.worldgen.material.'.length);
+        const mean = (SHARED_MATERIAL_MEANS[name] ?? BUILDING_MATERIAL_MEANS[name]) as number[];
+        for (let i = 0; i < 3; i++) {
+          // A flat part draws as is; flat glass at the textured mean.
+          const drawn =
+            linear(part.color[i] as number) * (key === 'window' ? TEXTURED_SURFACE_MEAN : 1);
+          const tint = linear(textured.color[i] as number);
+          const expected =
+            key === 'window'
+              ? (tint * ((mean[i] as number) + GLASS_SHEEN)) / linear(WINDOW_GLASS[i] as number)
+              : tint * (mean[i] as number);
+          expect(drawn, `${id} ${key}`).toBeCloseTo(Math.min(expected, 1), 2);
+        }
+      }
+    }
   });
 });

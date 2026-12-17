@@ -36,8 +36,7 @@ const seat = rgb('277d83'),
   darkTeal = rgb('285f67'),
   edgeTeal = rgb('397c82');
 const green = rgb('548647'),
-  greenAlt = rgb('628d4e'),
-  blue = rgb('365e77');
+  greenAlt = rgb('628d4e');
 const copper = rgb('8c493b'),
   gold = rgb('d5b96e'),
   screen = rgb('213640');
@@ -467,27 +466,12 @@ const circle = (u, v, r, count, reverse = false) =>
     const a = ((reverse ? -1 : 1) * i * TAU) / count;
     return [u + r * Math.cos(a), v + r * Math.sin(a)];
   });
-function disc(out, slot, u, v, r, level, elevation, color) {
-  const ring = circle(u, v, r, [8, 16, 22, 30][level], true);
-  for (let i = 0; i < ring.length; i++)
-    tri(
-      out,
-      slot,
-      P(u, elevation(u, v), v),
-      at(ring[i], elevation(...ring[i])),
-      at(ring[(i + 1) % ring.length], elevation(...ring[(i + 1) % ring.length])),
-      color,
-    );
-}
 
 function cover(out, mesh, level) {
   const outer = outwardRing(cleanRing(site.outline));
+  // Generic canopy (2026-12-15): one plain membrane from the mapped outer edge to the mapped
+  // opening. No roof skylight band or roof lettering is shown, as no open source locates them.
   const opening = site.openingPlan;
-  const inset = opening.map(([u, v]) => [
-    u + Math.sign(u + 4) * 15.1,
-    v + Math.sign(v - 1) * 14.08,
-  ]);
-  const rim = inset.map(([u, v]) => xy(u, v));
   const worldY = (p) => H(roofHeight(plan(p)));
   const cap = (slot, ring, holes, delta, normal, color) =>
     mesh.addCap(
@@ -500,9 +484,8 @@ function cover(out, mesh, level) {
       (p) => p,
       color,
     );
-  if (!cap('roof', outer, [rim], 0, [0, 1, 0], cream)) throw Error('Canopy roof cap failed');
-  if (!cap('glass', rim, [site.opening], 0.038, [0, 1, 0], rgb('8db7c9')))
-    throw Error('Canopy skylight cap failed');
+  if (!cap('roof', outer, [site.opening], 0, [0, 1, 0], cream))
+    throw Error('Canopy roof cap failed');
   if (!cap('roof', outer, [site.opening], -2.11, [0, -1, 0], tint(steel, 0.81)))
     throw Error('Canopy soffit cap failed');
   for (const ring of [outer, outwardRing(site.opening).reverse()]) {
@@ -511,22 +494,6 @@ function cover(out, mesh, level) {
       const A = [a[0], worldY(a), a[1]],
         B = [b[0], worldY(b), b[1]];
       quad4(out, 'steel', [a[0], A[1] - 2.12, a[1]], [b[0], B[1] - 2.12, b[1]], B, A, cream);
-    }
-  }
-  for (const v of [-85, 86.2]) {
-    const u = -6.2;
-    disc(out, 'marks', u, v, 17.85, level, (x, z) => roofHeight([x, z]) + 0.061, gold);
-    disc(out, 'marks', u, v, 16.93, level, (x, z) => roofHeight([x, z]) + 0.081, blue);
-    if (level > 0) {
-      const direction = v < 0 ? -1 : 1;
-      const writing = (a, b) => {
-        const x = u + a * direction,
-          z = v - b * direction;
-        return P(x, roofHeight([x, z]) + 0.112, z);
-      };
-      letters(out, 'HARD ROCK', writing, 7.2, 70.5, 0.47, gold);
-      if (level > 1)
-        letters(out, 'STADIUM', (x, z) => writing(x, z - 9.7), 3.84, 26.2, 0.23, white);
     }
   }
   if (level === 0) return;
@@ -556,7 +523,6 @@ function towers(out, level) {
     const f = facade(xy(u, v), axis);
     const baseY = roofHeight([u, v]);
     fbox(out, 'concrete', f, -4.27, 4.27, y - 1.55, H(baseY - 0.7), -4.77, 4.77, concrete);
-    disc(out, 'glass', u, v, 11.55, level, (x, z) => roofHeight([x, z]) + 0.064, rgb('8aabb0'));
     const ring = circle(u, v, 4.12, level === 0 ? 4 : 8).map(([x, z]) => xy(x, z));
     loft(
       out,

@@ -239,31 +239,32 @@ function concreteBlock(out, options, fine) {
 
 function foldedRoof(out, fine) {
   const sections = fine ? 16 : 8;
-  const leafPoint = (across, along, height) => [
-    -37.4 + 0.971 * across + 0.239 * along,
-    height,
-    20.4 - 0.239 * across + 0.971 * along,
-  ];
+  // Generic leaf rule: centred on the centroid of the mapped outline (OSM way 680735864) west of
+  // the residential-notch wall, long axis along local Z (normal to the mapped river frontage),
+  // length half the 207 m mapped depth through that centroid, width half the length.
+  const [leafX, leafZ, halfWidth, halfLength] = [-40.9, -3.1, 25.9, 51.75];
+  const leafPoint = (across, along, height) => [leafX + across, height, leafZ + along];
   const edge = Array.from({ length: sections + 1 }, (_, index) => {
     const u = (index * 2) / sections - 1;
     const span = Math.sqrt(1 - u * u);
     const peak = 41.8 + 16.7 * Math.pow(1 - Math.abs(u), 0.82);
     return {
-      front: leafPoint(28 * u, 57.5 * span, peak),
-      frontSill: leafPoint(28 * u, 57.5 * span, 40.7),
-      frontRim: leafPoint(28 * u, 57.5 * span + 0.13, peak - 0.85 - 1.8 * span),
-      upper: leafPoint(28 * u, 12 * span, 41.8 + 11 * span),
-      rear: leafPoint(28 * u, -57.5 * span, 41.8 + 4.6 * span),
-      rearSill: leafPoint(28 * u, -57.5 * span, 33.85),
+      front: leafPoint(halfWidth * u, halfLength * span, peak),
+      frontSill: leafPoint(halfWidth * u, halfLength * span, 40.7),
+      frontRim: leafPoint(halfWidth * u, halfLength * span + 0.13, peak - 0.85 - 1.8 * span),
+      upper: leafPoint(halfWidth * u, 0.21 * halfLength * span, 41.8 + 11 * span),
+      rear: leafPoint(halfWidth * u, -halfLength * span, 41.8 + 4.6 * span),
+      rearSill: leafPoint(halfWidth * u, -halfLength * span, 33.85),
     };
   });
 
   const westernRoof = [[-85,-82], [-12,-104], [38,-114], [51,-74], [32,-47], [-72,-39]];
   extrude(out, 'concrete', westernRoof, 33.8, 37.45, cream[0], { top: false });
   cap(out, 'roof', westernRoof, 37.45, roof[1]);
-  abox(out, 'concrete', [-72, 33.8, -19], [-9, 36.9, 47], cream[1]);
-  abox(out, 'glass', [-66, 36.9, -12], [-10, 40.7, 48], blue[2]);
-  abox(out, 'trim', [-70, 40.7, -17], [-8, 41.3, 51], roof[0]);
+  // The photo-estimated pedestal keeps its size and stays centred under the leaf.
+  abox(out, 'concrete', [-72.4, 33.8, -38.1], [-9.4, 36.9, 27.9], cream[1]);
+  abox(out, 'glass', [-66.4, 36.9, -31.1], [-10.4, 40.7, 28.9], blue[2]);
+  abox(out, 'trim', [-70.4, 40.7, -36.1], [-8.4, 41.3, 31.9], roof[0]);
   abox(out, 'glass', [8, 33.8, 6], [23, 38.8, 35], blue[3]);
   abox(out, 'roof', [6, 38.8, 4], [25, 39.35, 37], roof[2]);
 

@@ -122,18 +122,9 @@ function bed(out, tier) {
     }
   }
   // The shallow drowned patch is exposed silt in the dry-season view.
-  const wet = [
-    [-0.6, -3.4],
-    [3.7, -4.5],
-    [7.3, -3.0],
-    [8.7, 1.7],
-    [7.8, 6.1],
-    [5.3, 8.1],
-    [3.3, 5.3],
-    [2.6, 2.4],
-    [0.6, 0.31],
-  ];
-  const inner = wet.map(([x, z]) => [mix(4, x, 0.67), mix(1.1, z, 0.67)]);
+  const wet = site.wetPatch;
+  const [cx, cz] = wet.reduce((s, [x, z]) => [s[0] + x / wet.length, s[1] + z / wet.length], [0, 0]);
+  const inner = wet.map(([x, z]) => [mix(cx, x, 0.67), mix(cz, z, 0.67)]);
   cap(out, 'grade', inner, (p) => bedY(p) + 0.048, shade(paint.silt, paint.damp, 0.45));
   for (let i = 0; i < wet.length; i++) {
     const j = (i + 1) % wet.length;
@@ -148,14 +139,7 @@ function bed(out, tier) {
       shade(paint.silt, paint.dry, 0.38),
     );
   }
-  const spring = [
-    [-17.22, -12.75],
-    [-14.71, -17.26],
-    [-9.33, -14.04],
-    [-11.47, -9.99],
-    [-13.52, -8.28],
-    [-17.02, -10.09],
-  ];
+  const spring = site.springFloor;
   cap(out, 'grade', spring, () => site.stagingFloor, paint.spring);
   for (let i = 0; i < spring.length; i++) {
     const a = spring[i],
@@ -283,6 +267,16 @@ function wallRun(out, wall, index, tier) {
   }
 }
 
+function within([x, z], ring) {
+  let hit = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, zi] = ring[i],
+      [xj, zj] = ring[j];
+    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) hit = !hit;
+  }
+  return hit;
+}
+
 function fallen(out, tier) {
   if (tier === 0) return;
   for (const [i, [x, z, l, w, h]] of site.stones.entries()) {
@@ -290,7 +284,10 @@ function fallen(out, tier) {
     const twist = i * 1.773;
     const tail = [x - (l / 2) * Math.sin(twist), z - (l / 2) * Math.cos(twist)];
     const head = [x + (l / 2) * Math.sin(twist), z + (l / 2) * Math.cos(twist)];
-    const bottom = Math.max(bedY([x, z]) - 0.05, x < -9 && z < -8 ? site.stagingFloor - 0.055 : -2);
+    const bottom = Math.max(
+      bedY([x, z]) - 0.05,
+      within([x, z], site.springFloor) ? site.stagingFloor - 0.055 : -2,
+    );
     masonry(
       out,
       'stone',
@@ -304,16 +301,7 @@ function fallen(out, tier) {
   }
   if (tier < 2) return;
   // Grass and moss in the former spring pool read as irregular subdued patches.
-  for (const [i, [x, z, rx, rz]] of [
-    [-8, -3, 1.34, 0.85],
-    [-9, 3, 1.1, 1.0],
-    [-1, 12, 2.23, 1.27],
-    [3, 16, 1.43, 0.87],
-    [-5, 13, 1.14, 0.79],
-    [-14, -6, 1.33, 0.64],
-    [2, -12, 1.36, 0.64],
-    [12, -12, 1.78, 0.79],
-  ].entries()) {
+  for (const [i, [x, z, rx, rz]] of site.mossPatches.entries()) {
     const ring = Array.from({ length: 8 }, (_, k) => {
       const a = (k * Math.PI) / 4,
         scale = 0.77 + 0.31 * sample(i, k, 0.42);

@@ -1,13 +1,17 @@
 import { molenScripts } from '@bendyline/molen-client/vite';
 import { defineConfig } from 'vite';
+import { thirdPartyNotices } from '../shared/third-party-notices.mjs';
+
+// THIRD-PARTY-NOTICES.txt in the build: the licences of the packages the page and Worker bundle.
+const notices = thirdPartyNotices();
 
 export default defineConfig({
   // Scene scripts are authored in TypeScript; strip types when they are read as text.
-  plugins: [molenScripts()],
+  plugins: [molenScripts(), notices.page],
   base: './',
   // Vite gives worker bundles their own plugin pipeline, and the kernel runs in the Worker —
   // without this the Worker would receive unstripped TypeScript.
-  worker: { format: 'es', plugins: () => [molenScripts()] },
+  worker: { format: 'es', plugins: () => [molenScripts(), notices.worker] },
   build: {
     target: 'es2022',
     // main.ts mounts with a top-level `await`, and the client lazy-loads its WebGPU driver. By

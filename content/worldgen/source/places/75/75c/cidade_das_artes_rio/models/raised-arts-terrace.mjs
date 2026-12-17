@@ -22,7 +22,6 @@ const deck = rgb('b9b6aa');
 const roof = rgb('a4a5a1');
 const windowTone = rgb('667e83');
 const railing = rgb('8e9999');
-const pv = rgb('4a545c');
 const deckY = 10;
 const roofY = 30.0;
 
@@ -294,44 +293,8 @@ function approach(out, path, detail) {
   }
 }
 
-function roofFeatures(out, detail) {
-  if (detail === 0) return;
-  for (let i = 0; i < 13; i++) {
-    const v = 0.09 + i * 0.063;
-    const partitions =
-      v < 0.7
-        ? [
-            [0.045, 0.605],
-            [0.818, 0.91],
-          ]
-        : [[0.1, 0.91]];
-    for (const [u0, u1] of partitions) {
-      const strip = [
-        platePoint(u0, v),
-        platePoint(u1, v),
-        platePoint(u1, v + 0.023),
-        platePoint(u0, v + 0.023),
-      ];
-      slab(out, 'metal', strip, roofY + 0.04, roofY + 0.56, pv);
-    }
-  }
-  for (const [u, v, w, d] of [
-    [0.45, 0.45, 6.4, 4],
-    [0.35, 0.57, 5.4, 4.0],
-    [0.4, 0.705, 4.7, 3.5],
-    [0.7, 0.83, 7, 4.2],
-  ]) {
-    const [x, z] = platePoint(u, v);
-    box(
-      out,
-      'frame',
-      [x - w / 2, roofY - 0.03, z - d / 2],
-      [x + w / 2, roofY + 0.96, z + d / 2],
-      deck,
-    );
-  }
-}
-
+// The roof is a plain concrete plate (2026-12-15): no open source places rooftop panels or plant
+// boxes, so they are omitted.
 function build(out, detail) {
   slab(out, 'slab', plate, deckY - 1.7, deckY, deck, trim);
   slab(out, 'grayRoof', plate, roofY - 1.7, roofY, trim, roof);
@@ -344,7 +307,6 @@ function build(out, detail) {
   hall(out, southRooms, 20.3, detail, (x) => Math.max(0, (x - 50) * 0.035), 0, skin);
   supports(out, detail);
   for (const ramp of ramps) approach(out, ramp, detail);
-  roofFeatures(out, detail);
 }
 export const buildSkyline = (out) => build(out, 0);
 export const buildDistrict = (out) => build(out, 1);

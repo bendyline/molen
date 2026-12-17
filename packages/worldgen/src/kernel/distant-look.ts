@@ -21,7 +21,7 @@ import {
   WINDOW_GLASS,
 } from './recipe';
 import type { PackIdentity } from './seed';
-import type { BuildingRequest, RGB } from './types';
+import type { BuildingRequest, MaterialSlot, RGB } from './types';
 
 /**
  * Mean linear base color of the shared tinted material graphs (siding, shingle, brick, render,
@@ -282,14 +282,69 @@ function encode(c: number): number {
   return c <= 0.0031308 ? c * 12.92 : 1.055 * dmath.pow(c, 1 / 2.4) - 0.055;
 }
 
+/**
+ * What a group of generated geometry shows on average up close, as a factor of its vertex color
+ * (linear, per channel): the mean of the texture its reference draws (glass with its sheen, over
+ * the untinted tone its material divides by), or the flat material's own color for a palette
+ * reference (1, and `TEXTURED_SURFACE_MEAN` for glass). Prepared building cells multiply their
+ * vertex colors by it (building-cells.ts), so a level drawn in plain vertex color shows each
+ * surface as its textured level does: the old flat levels drew every surface at
+ * `TEXTURED_SURFACE_MEAN` of its tint, which made walls about a sixth darker and roofs about a
+ * quarter lighter than up close, and buildings changed shade as they changed level.
+ */
+export function surfaceMeanFactor(slot: MaterialSlot, ref: string): [number, number, number] {
+  const glass = slot === 'window';
+  if (ref.startsWith('palette:')) {
+    const flat = glass ? TEXTURED_SURFACE_MEAN : 1;
+    return [flat, flat, flat];
+  }
+  const mean = knownTextureMean(ref);
+  if (mean === undefined)
+    return [TEXTURED_SURFACE_MEAN, TEXTURED_SURFACE_MEAN, TEXTURED_SURFACE_MEAN];
+  if (!glass) return [mean[0], mean[1], mean[2]];
+  return [0, 1, 2].map(
+    (i) => ((mean[i] as number) + GLASS_SHEEN) / decode(WINDOW_GLASS[i] as number),
+  ) as [number, number, number];
+}
+
+/**
+ * A recipe resolved with `collapseMaterials` draws each textured part it flattened in plain
+ * vertex color: give such a part its texture's mean, so it shows as its textured form does. A
+ * flattened part used to keep the bare tint, about a quarter too light on walls and twice too
+ * light on roofs. Applied after the recipe is resolved, so the glass tone it derives from the
+ * wall's tint is the textured recipe's.
+ */
+export function withFlattenedMeans(recipe: BuildingRecipe): BuildingRecipe {
+  let parts: BuildingRecipe['parts'] | undefined;
+  for (const key of Object.keys(recipe.parts) as (keyof BuildingRecipe['parts'])[]) {
+    const part = recipe.parts[key];
+    if (part.flattened === undefined) continue;
+    const factor = surfaceMeanFactor(key, part.flattened);
+    // The flat material draws glass at the textured mean already (see `surfaceMeanFactor`).
+    const drawn = key === 'window' ? TEXTURED_SURFACE_MEAN : 1;
+    parts ??= { ...recipe.parts };
+    parts[key] = {
+      ...part,
+      color: [0, 1, 2].map((i) =>
+        encode(Math.min(1, (decode(part.color[i] as number) * (factor[i] as number)) / drawn)),
+      ) as RGB,
+    };
+  }
+  return parts === undefined ? recipe : { ...recipe, parts };
+}
+
+/** Mean linear color of a shared material graph's texture, when the tables know it. */
+function knownTextureMean(ref: string): readonly [number, number, number] | undefined {
+  if (!ref.startsWith(SHARED_MATERIAL_PREFIX)) return undefined;
+  const name = ref.slice(SHARED_MATERIAL_PREFIX.length);
+  return SHARED_MATERIAL_MEANS[name] ?? BUILDING_MATERIAL_MEANS[name];
+}
+
 /** Mean linear color of a material reference's texture; neutral when it is not a shared graph. */
 function textureMean(ref: string): readonly [number, number, number] {
-  if (ref.startsWith(SHARED_MATERIAL_PREFIX)) {
-    const name = ref.slice(SHARED_MATERIAL_PREFIX.length);
-    const mean = SHARED_MATERIAL_MEANS[name] ?? BUILDING_MATERIAL_MEANS[name];
-    if (mean !== undefined) return mean;
-  }
-  return [TEXTURED_SURFACE_MEAN, TEXTURED_SURFACE_MEAN, TEXTURED_SURFACE_MEAN];
+  return (
+    knownTextureMean(ref) ?? [TEXTURED_SURFACE_MEAN, TEXTURED_SURFACE_MEAN, TEXTURED_SURFACE_MEAN]
+  );
 }
 
 /** A part's mean linear color as it renders up close. */

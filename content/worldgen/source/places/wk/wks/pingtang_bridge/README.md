@@ -6,7 +6,7 @@ Pingtang Bridge with three white-and-blue split-head pylons, paired cable planes
 
 Run `node packages/worldgen/scripts/generate-pingtang-bridge.mjs` to rebuild the source master. Append `--check` to compare the exact bytes. Use `--ids=pingtang_bridge` for targeted import, LOD generation and placement.
 
-Pylon stations follow visible aerial base and shadow traces. Pylon leg profiles, stay counts and roadway fittings are photo-based approximations.
+Pylon stations follow the published 249.5 + 2 x 550 + 249.5 m main spans and 13 x 40 m northeast approaches, centred between the mapped carriageway ends. Pylon leg profiles, stay counts and roadway fittings are photo-based approximations.
 
 The exterior model includes both tunnel mouths and 20 m of recessed lining capped in shadow. The native S62 tunnel paths continue below terrain. A local opening fits only the portal mouths to the coarse hill.
 

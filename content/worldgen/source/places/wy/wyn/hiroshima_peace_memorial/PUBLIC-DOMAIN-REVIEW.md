@@ -10,4 +10,4 @@ All 16,641 independent ground samples reproduce exactly from saved GSI1A native 
 
 The roughly 46 by 31m envelope is generalized vector geometry. Broken wall heights, plaster boundaries, hidden openings, rubble, court remains and precise reinforcement positions remain medium-fi estimates; no measured conservation survey is claimed. Original complete roofs, floors and main stair are absent. Neighboring city, park vegetation, signs/fences, river walls and temporary coverings are omitted.
 
-Input: `sha256:e554d64f0ec4486dad6eee24deda0758636769c48a2ba3a855a829c91ac250fd`. Source: `sha256:ee7f5e3366b14a08bff474e61be555de3af8605dc0c8a332dcce0a1568d777e2`. Runtime: `sha256:3c9a1005c6220b89beebafd1bc1a77c951a6d385c7646901114342d9894e7da9`.
+Input: `sha256:4906298a4f80124a094654189899ebec7c932b2ffca275bac0a7dd1a887398bc`. Source: `sha256:ee7f5e3366b14a08bff474e61be555de3af8605dc0c8a332dcce0a1568d777e2`. Runtime: `sha256:3c9a1005c6220b89beebafd1bc1a77c951a6d385c7646901114342d9894e7da9`.

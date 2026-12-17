@@ -151,6 +151,43 @@ describe('every vehicle has a voice', () => {
     expect(heard).toEqual([]);
   });
 
+  it('squeals and roars only on pavement, and rumbles over rough ground instead', () => {
+    // On grass a car's tires slip all the time (a sedan held at full throttle sits at skid 1, its
+    // wheels spinning), and the pavement squeal played there without a break; the tread's road
+    // roar played there too. The kernel leaves `surfaceRoughness` out on pavement: there the
+    // squeal and the roar stay and the rumble is silent.
+    const gainOf = (profile: string, name: string, vehicleState: Record<string, unknown>) => {
+      const ctx = entityContext('car', { vehicleState: { speed: 8, ...vehicleState } });
+      (ctx.motion as Map<string, unknown>).set('car', { pos: [0, 0, 0], speed: 8, distance: 0 });
+      // The road roar plays where the listener stands on mapped ground.
+      (ctx.listener as { surface?: string }).surface = 'asphalt';
+      const layer = profilesDoc.profiles[profile]?.layers?.find((l) => l.name === name);
+      if (!layer || !evalWhen(layer.when, ctx)) return 0;
+      let gain = layer.gain ?? 1;
+      for (const b of audioSignalBindings(layer.gainFrom)) {
+        const value = resolveSignal(b.signal, ctx);
+        gain *= curve(b.curve, typeof value === 'number' ? value : 0);
+      }
+      return gain;
+    };
+    const cars = Object.entries(profilesDoc.profiles)
+      .filter(([, p]) => p.layers?.some((l) => l.name === 'skid'))
+      .map(([id]) => id);
+    expect(cars.length).toBeGreaterThan(5);
+    for (const car of cars) {
+      expect(gainOf(car, 'skid', { skid: 1 }), car).toBeGreaterThan(0.5);
+      expect(gainOf(car, 'skid', { skid: 1, surfaceRoughness: 0.6 }), car).toBe(0);
+      expect(gainOf(car, 'rough', { skid: 1 }), car).toBe(0);
+      expect(gainOf(car, 'rough', { surfaceRoughness: 0.6 }), car).toBeGreaterThan(0.2);
+      // A small addition under the engine, never louder than the tires on the road at speed.
+      expect(gainOf(car, 'rough', { surfaceRoughness: 1 }), car).toBeLessThan(0.6);
+      const roar = gainOf(car, 'tires', {});
+      expect(roar, car).toBeGreaterThan(0.2);
+      expect(gainOf(car, 'tires', { surfaceRoughness: 0.2 }), car).toBeCloseTo(roar, 6);
+      expect(gainOf(car, 'tires', { surfaceRoughness: 0.5 }), car).toBe(0);
+    }
+  });
+
   it('names only sounds the bank has', () => {
     const missing = [...referencedSounds()]
       .filter(([sound]) => !bank.sounds[sound])

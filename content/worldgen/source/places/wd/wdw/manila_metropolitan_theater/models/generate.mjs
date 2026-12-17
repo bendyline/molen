@@ -117,7 +117,7 @@ await emit('spec.json', {
     source: frame.sourceUrl,
     datum: frame.terrainEvidence.datum,
     elevation: frame.terrainEvidence.elevation,
-    orientationPolicy: 'mapped-frontage-and-aerial',
+    orientationPolicy: 'mapped-frontage',
     note: frame.note,
   },
   fidelityTarget: 'medium-fi',

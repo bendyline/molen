@@ -60,6 +60,13 @@ it waits in the queue at a red light and moves off with it. It does not see the 
 themselves: first in line at a red light, it drives on, so a host filming a drive picks streets
 with few signals or turns traffic down. Steering, the pedals or the brake take it back.
 
+On a cycle (a bicycle, a scooter: a vehicle whose spec has `cycle`) it rides as a cyclist does: in
+the curb lane of the carriageway (the rightmost where traffic keeps right, the leftmost where it
+keeps left), toward the kerb inside it as far as the lane leaves room, aiming 16 m ahead and easing
+its steering, since a ridden cycle balances by steering and brisk steering set it weaving. The box
+it watches ahead for traffic is as wide as the vehicle with a margin, so a cycle near the middle of
+a road does not stop for cars in the other direction.
+
 ## At the helm
 
 There are no lanes on water, so a boat's autopilot reads the water itself (`BoatAutopilot`). Four
@@ -123,9 +130,10 @@ if (step !== undefined) {
 | `lookAhead` | 3 | How far ahead along the route the body is aimed, in meters |
 | `prefer` | none | The turn to take wherever one is on offer: `'straight'`, `'left'` or `'right'` |
 | `seed` | 1 | Seeds the choice where lanes part; the same seed walks the same route |
+| `lanes` | `'nearest'` | `'curb'` keeps to the carriageway's kerb lane on the driving side, at the start and after every junction |
 
 `step` returns `undefined` while no lane is in reach. Otherwise it returns the unit direction
-(`dx`, `dz`), the point aimed at (`x`, `z`), the `lane` and distance `s` along it, and two flags
+(`dx`, `dz`), the point aimed at (`x`, `z`) and the lane's own direction there (`tx`, `tz`), the `lane` and distance `s` along it, and two flags
 for a body that is being held. `blocked` is true once it has made no headway for over a second,
 which is the moment to hop a kerb. `around` is true while the direction is a way round whatever
 holds it and not the route's own, so a host that turns the body to face its travel can keep it

@@ -23,8 +23,16 @@ import {
   onFootDeck,
   subjectButtons,
 } from '../src/console';
-import { PEDAL_LEAN, PEDAL_VIEW } from '../src/console/camera';
-import { kitCarPedals, kitRudderPedals, kitToeBrakes } from '../src/console/kit';
+import { DOOR_VIEW, PEDAL_LEAN, PEDAL_VIEW } from '../src/console/camera';
+import {
+  DOOR_HANDLE_SIGNAL,
+  DOOR_HANDLE_SWING,
+  kitCarPedals,
+  kitDoorHandle,
+  kitRudderPedals,
+  kitToeBrakes,
+} from '../src/console/kit';
+import { createControlPart } from '../src/console/parts';
 import { leanPedals, pedalLean } from '../src/console/pedals';
 import { placeTip } from '../src/console/tooltip';
 import { navigationInputProfiles, TouchLever } from '../src/navigation';
@@ -560,6 +568,55 @@ describe('pedals', () => {
     // The wheel brakes held from a key press them too.
     toes.pose({ brake: 1 });
     expect(tops()).toEqual(pressed);
+  });
+});
+
+describe("a host's door handle", () => {
+  const armOf = (handle: ReturnType<typeof kitDoorHandle>): THREE.Object3D => {
+    const [arm] = handle.moving;
+    if (!arm) throw new Error('no arm');
+    return arm;
+  };
+  const boundsAt = (handle: ReturnType<typeof kitDoorHandle>, pulled: number): THREE.Box3 => {
+    handle.pose({}, pulled);
+    handle.root.updateMatrixWorld(true);
+    return new THREE.Box3().setFromObject(armOf(handle));
+  };
+  it('runs its lever to the right and swings it down about the rose when pulled', () => {
+    const handle = kitDoorHandle('Get out');
+    const rest = boundsAt(handle, 0);
+    // +X is the operator's left: the lever runs to their right, a little over a decimetre.
+    expect(rest.min.x).toBeLessThan(-0.1);
+    expect(rest.max.x).toBeLessThan(0.03);
+    const pulled = boundsAt(handle, 1);
+    expect(pulled.min.y).toBeLessThan(rest.min.y - 0.02);
+    // Where no thumb previews it, its reading works it.
+    handle.pose({ [DOOR_HANDLE_SIGNAL]: 1 });
+    expect(armOf(handle).rotation.z).toBeCloseTo(DOOR_HANDLE_SWING);
+    handle.pose({}, 4);
+    expect(armOf(handle).rotation.z).toBeCloseTo(DOOR_HANDLE_SWING);
+    handle.dispose();
+  });
+  it('is drawn wider than tall, its swing included, and plain where there is no canvas to letter', () => {
+    const kit = kitDoorHandle('Get out');
+    // No 2D canvas here: no lettering, and nothing thrown.
+    let meshes = 0;
+    kit.root.traverse((node) => {
+      if ((node as THREE.Mesh).isMesh) meshes++;
+    });
+    expect(meshes).toBe(4);
+    const part = createControlPart({
+      id: 'host:get-out',
+      root: kit.root,
+      pose: kit.pose,
+      moving: kit.moving,
+      view: DOOR_VIEW,
+      samples: [{}, { [DOOR_HANDLE_SIGNAL]: 1 }],
+      dispose: kit.dispose,
+    });
+    expect(part.aspect).toBeGreaterThan(1.5);
+    expect(part.aspect).toBeLessThan(2.4);
+    part.dispose();
   });
 });
 

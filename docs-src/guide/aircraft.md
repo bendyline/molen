@@ -33,7 +33,7 @@ streaming and floating-origin changes. Reloading starts a fresh session.
 | Control | Action |
 | --- | --- |
 | R | Board, or exit after landing, stopping and engine shutdown |
-| Ctrl+R | World Explorer: eject in flight, or from a wreck still moving (R alone never fires the seat) |
+| Ctrl+J | World Explorer: eject in flight, or from a wreck still moving (R alone never fires the seat) |
 | I | Start/stop engine; allow the propeller or rotor to spool |
 | Z / C | Decrease/increase throttle or helicopter collective (− / =, numpad − / + and Page Down / Up do too). On a fighter, holding C stops at military power (MIL); press again to push on into the afterburner |
 | W / S | Nose down / nose up |

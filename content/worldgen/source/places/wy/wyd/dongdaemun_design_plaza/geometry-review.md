@@ -14,3 +14,5 @@ Oullim Square’s lower approach was reviewed from Jangchungdan-ro and the histo
 | Closeup | 14,078 |
 
 The authored source reproduced byte-for-byte. All four imported levels passed hash verification. The [native placement review](native-placement-review.json) records the exact model, terrain controls and screenshots used for the approval.
+
+Commercial imagery references were removed on 2026-12-15. The four roof-garden outlines reviewed above had been traced from commercial imagery; they were replaced by three generic planted panels (Art Hall, Museum and Grass Hill) taken from the OpenStreetMap roof outline with a 6 m silver rim, silver bands at the Oullim passage and the start of the southern return, and a silver Design Lab end, following the Seoul visitor map. The master now has 13,921 triangles; the replacement has not been re-reviewed in World Explorer.

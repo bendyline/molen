@@ -6,7 +6,7 @@ The concave mall footprint follows OSM way 680735864 and preserves both resident
 
 Daylight photography shows blue-green inclined glazing, warm gold entry frames and the dominant pale gold folded leaf above a glass pavilion. The first native pass verified the silhouette, shore and approach and exposed portal frames partly buried in the glass. The final pass verified six façade-aligned entry surrounds with recessed dark panels and a separately bound translucent upper guard. Bronze and glass are muted for the medium-fi palette. The source and runtime checks verified 924 skyline, 1,560 district, 6,336 street and 10,374 closeup triangles.
 
-The [native placement review](native-placement-review.json) records two final views and four earlier fit views, exact hashes, grade probes and source references. The [summary preview](preview.png) uses the final low river view. Roof proportions and grades are visualization fits to imagery and native data.
+The [native placement review](native-placement-review.json) records two final views and four earlier fit views, exact hashes, grade probes and source references. The [summary preview](preview.png) uses the final low river view. Roof proportions are visual estimates from the daylight photographs, and the principal leaf follows a generic rule on the mapped outline. Grades are visualization fits to native data. Commercial imagery references were removed on 2026-12-15; the principal leaf was re-derived from the OSM outline and its pedestal moved under it.
 
 ## Standalone model review · 2026-12-01
 

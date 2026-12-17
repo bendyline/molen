@@ -67,7 +67,7 @@ spec.actualBounds = { min, max };
 spec.referenceCoordinate = { longitude: site.anchor[0], latitude: site.anchor[1] };
 spec.referencePages = rights.references.map(({ url }) => url);
 spec.visualBrief = 'A smooth buff theatre dome with tilted terracotta bands, a low angular pavilion and an open orange canopy rising above the north garden.';
-spec.geometrySource = 'Original, meter-scale exterior based on the mapped roof, aerial outline and contractor’s daylight photograph.';
+spec.geometrySource = 'Original, meter-scale exterior based on the mapped roof and footprint outlines and the contractor’s daylight photograph.';
 spec.nativeAxes = { up: '+Y', front: site.axes, origin: 'Model datum beneath the mapped dome centre' };
 spec.geographicProposal = {
   status: site.reviewState, anchor: site.anchor, heading: site.heading, groundModelY: 0,

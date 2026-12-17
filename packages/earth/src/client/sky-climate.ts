@@ -8,7 +8,8 @@
 // how often cirrus stand high above, and the usual visibility. A slow "sky index" (four sinusoids
 // of 3 to 14 days, their phases from the place and the seed) picks the kind of day; regimes last
 // days, as weather does. Through the day cumulus grow from late morning, storms build in the
-// afternoon, a marine layer burns off before noon and fog lifts after sunrise.
+// afternoon, a marine layer burns off before noon and fog lifts after sunrise. About a third of
+// broken days carry altocumulus above their cumulus.
 //
 // The figures are drafts from general climatology, to be checked against climate normals before
 // they are relied on; see CLOUDS-V2.md.
@@ -26,7 +27,7 @@ import {
   type WeatherData,
 } from '@bendyline/molen-schema';
 import { climateTemperatureC } from './climate';
-import { earthPrevailingWind } from './sail-trim';
+import { earthPrevailingMeanWind } from './sail-trim';
 
 /** Climate classes, by their skies. */
 export type SkyClimateClass =
@@ -191,6 +192,13 @@ function normal(x: number): number {
   return x > 0 ? 1 - p : p;
 }
 
+/**
+ * Share of broken-cumulus days with an altocumulus layer above them. Altocumulus are common, but a
+ * sky strewn with their small puffs read as too frequent when every broken day had them (owner,
+ * 2026-12-16), so about a third of those days keep them.
+ */
+const ALTOCUMULUS_SHARE = 0.35;
+
 const DAY_MS = 86_400_000;
 const PERIODS = [3.1, 5.3, 8.7, 13.9] as const;
 const WEIGHTS = [0.4, 0.3, 0.2, 0.1] as const;
@@ -301,7 +309,9 @@ export function earthSkySeason(
 /**
  * A typical sky for a place and time: deterministic in place, time and seed, and smooth in time.
  * A cloud genus changes only while its cover is near zero; cover changes by at most about 1.5% a
- * minute of sky time.
+ * minute of sky time. The wind is the latitude's prevailing mean, the same at every hour, so a host
+ * that asks again as its clock runs moves no cloud. Cloud bases stand on `elevationM`: a host
+ * following a traveller should hand it a ground that changes slowly, not every hill beneath them.
  */
 export function earthTypicalWeather(options: TypicalWeatherOptions): WeatherData {
   const { latitude, longitude, utcMs } = options;
@@ -362,7 +372,9 @@ export function earthTypicalWeather(options: TypicalWeatherOptions): WeatherData
     temperatureK: 273.15 + temperatureC,
     relativeHumidity: humidity,
     referenceAltitude: ground,
-    windVelocity: earthPrevailingWind(latitude, utcMs / 1000),
+    // The prevailing wind's mean, steady: the clouds drift on it. (The breeze a view sails by
+    // veers by minutes; as a weather's wind, re-sent every few seconds, it moved the whole sky.)
+    windVelocity: earthPrevailingMeanWind(latitude),
   };
 
   // Cumulus grow from late morning to mid-afternoon and are gone after sunset.
@@ -405,7 +417,7 @@ export function earthTypicalWeather(options: TypicalWeatherOptions): WeatherData
       });
       convection = 0.6;
       break;
-    case 'broken':
+    case 'broken': {
       main(
         'cumulus',
         (0.25 + 0.3 * buildup) * sunAfterMarine * smooth(7, 10, hour) * (1 - smooth(19, 22, hour)),
@@ -413,9 +425,16 @@ export function earthTypicalWeather(options: TypicalWeatherOptions): WeatherData
         500 + 1500 * buildup,
         { scale: 20000 },
       );
-      clouds.middle = { type: 'altocumulus', coverage: 0.3 * fade };
+      // Altocumulus on some broken days, by a slow index of their own. The layer fades through
+      // nothing as that index crosses the share, as the day's cloud does at a change of kind.
+      const index = skyIndex(days, cellX, cellY, seed, 2);
+      clouds.middle = {
+        type: 'altocumulus',
+        coverage: 0.3 * fade * smooth(0, 0.1, ALTOCUMULUS_SHARE - index),
+      };
       convection = 0.6;
       break;
+    }
     case 'overcast':
       main('stratocumulus', 0.97, ground + 700, 450, { density: 0.85 });
       visibility = Math.min(visibility, 14000);

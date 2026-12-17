@@ -4,4 +4,4 @@ The model follows two road carriageways and two tracks across the Dnipro in Kyiv
 
 Run `node packages/worldgen/scripts/generate-new-darnytskyi-bridge.mjs` to rebuild the master. The standard landmark LOD generator exports all four authored runtime levels.
 
-OpenStreetMap via Protomaps PMTiles supplies the road and rail axes. The arch positions follow the aerial reference. Deck grades, rises and pier positions are visual estimates from standard terrain and ordinary exterior photos.
+OpenStreetMap via Protomaps PMTiles supplies the road and rail axes. The arch positions follow the published 106 m navigable spans, set against the mapped left-bank shoreline. Deck grades, rises and pier positions are visual estimates from standard terrain and ordinary exterior photos.

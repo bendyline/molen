@@ -111,6 +111,8 @@ maintenance-diagram validation before being described as accurate reproductions.
 `model-sheet.mjs --signals=gear:0.4,gearPosition:0.4,canopy:1,speedBrake:1` applies
 the real runtime signal evaluator to the source GLB. `--signals=eject:0.4` inspects release;
 car mechanisms use their names directly, e.g. `doorFrontLeft:1,hood:1,trunk:1,wipers:0.5`.
+Cockpit gauges and controls (`visual.interior`) are posed too, in runtime units: with
+`--operator`, `--signals=altitude:1219.2,airspeed:90` shows a 4,000 ft altimeter and 90 m/s.
 Review fractional and both end states. Source materials/UVs are retained by panel extraction.
 
 Bulk sheets live in ignored `shots/animation-*`; they are local evidence, not build inputs.

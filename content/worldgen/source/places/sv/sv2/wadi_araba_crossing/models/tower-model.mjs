@@ -497,9 +497,10 @@ function connector(out, d) {
   const rowAt = (x) => layout.road.find((row) => row[0] > x);
   const [x0, z0, y0] = rowAt(48),
     [x1, z1, y1] = rowAt(186);
+  // Generic estimate: exterior fences run 10 m either side of the OSM road centreline.
   const sides = [
-    [-12.6, -10.2],
-    [8.2, 10.9],
+    [-10, -10],
+    [10, 10],
   ];
   for (const [a, b] of sides) {
     const left = [x0, y0, z0 + a],

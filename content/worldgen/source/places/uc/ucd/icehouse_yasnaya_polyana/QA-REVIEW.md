@@ -1,6 +1,6 @@
 # Icehouse interpretation — Yasnaya Polyana
 
-Reviewed 2026-11-18. **Complete photo-specific gabled service exterior; icehouse function and aerial placement remain inferred. The estate remains incomplete.**
+Reviewed 2026-11-18. **Complete photo-specific gabled service exterior; icehouse function and placement remain inferred. The estate remains incomplete.**
 
 ![Native gabled service outbuilding](site-preview.png)
 
@@ -23,9 +23,9 @@ Four authored LODs: 87/119/679/955 triangles. Initial skyline+district 26004 byt
 
 ## Native placement and limits
 
-Approximate roof center[37.526115,54.076448], northeast of the kitchen. X southwest along the inferred ridge, front gable+X toward the courtyard; native east/up/south axes baked, heading0. No invented OSM feature or native building ownership. Levels13/14/15 contain no mapped footprint intersection; occupied ground masks also stay separate from the kitchen. Both models retain all243resident/295wider native buildings, original paths/roads, every DEM sample and40070.675m²water. Independent root heights differ0.253399m. Failure keeps original buildings and restores occupied ground; unload releases both models and restores ground after water unload.
+Approximate locality only; no open source maps the outbuilding. Commercial imagery references were removed on 2026-12-15; the registration anchor was withdrawn to that locality and the axes now cite the OSM Tolstoy House grid. X southwest along the inferred ridge, front gable+X toward the courtyard; native east/up/south axes baked, heading0. No invented OSM feature or native building ownership. Levels13/14/15 contain no mapped footprint intersection; occupied ground masks also stay separate from the kitchen. Both models retain all243resident/295wider native buildings, original paths/roads, every DEM sample and40070.675m²water. Independent root heights differ0.253399m. Failure keeps original buildings and restores occupied ground; unload releases both models and restores ground after water unload.
 
-Specific exterior reconstruction from two ordinary courtyard photographs, with an explicitly inferred icehouse role. The photos show the gabled service outbuilding beside the kitchen but do not individually label its function; the assignment and partly tree-covered aerial roof match are not confirmed cadastral identity. Body7.8x5m, low walls1.75m and ridge4.1m are photo-led estimates. Position about5m/facing20degrees are author estimates, not measured bounds. Weathered board finish follows older ground photos; aerial color/date and present maintenance condition are uncertain. Hidden rear, exact elevations and cold-chamber depth remain reconstructed. One low threshold follows coarse standard terrain; no underground room or custom DEM is authored. The woodshed remains unfinished estate inventory.
+Specific exterior reconstruction from two ordinary courtyard photographs, with an explicitly inferred icehouse role. The photos show the gabled service outbuilding beside the kitchen but do not individually label its function; the assignment is not a confirmed cadastral identity. Body7.8x5m, low walls1.75m and ridge4.1m are photo-led estimates. Position is an approximate locality and facing follows the OSM house grid; neither is measured. Weathered board finish follows older ground photos; present maintenance condition is uncertain. Hidden rear, exact elevations and cold-chamber depth remain reconstructed. One low threshold follows coarse standard terrain; no underground room or custom DEM is authored. The woodshed remains unfinished estate inventory.
 
 ## Rebuild and checks
 
@@ -33,4 +33,4 @@ Three deterministic source-local programs are registered in source.json and asse
 
 ## References
 
-[Museum service-group page](https://www.ypmuseum.ru/object/lednik-belaya-kuhnya-drovyanoy-saray). Ordinary close photographs: [Bella-2016 group view](https://commons.wikimedia.org/wiki/File:Хозяйственные_постройки_-_Кухня.jpg), CC BY-SA4.0; [Sergey Galchenkov close view](https://commons.wikimedia.org/wiki/File:Yasnaya_hut.jpg), CC BY-SA3.0/2.5/2.0/1.0. Viewed only; dates and individual role attribution remain as noted in reference-metadata.json. No photograph pixels retained or used as texture. [Viewed aerial reference](https://www.google.com/maps/@54.076364,37.526021,20z/data=!3m1!1e3), Airbus/Maxar attribution as displayed; capture date unstated. Standard OpenStreetMap/Mapzen terrain retained. No aerial pixels or native footprint geometry copied.
+[Museum service-group page](https://www.ypmuseum.ru/object/lednik-belaya-kuhnya-drovyanoy-saray). Ordinary close photographs: [Bella-2016 group view](https://commons.wikimedia.org/wiki/File:Хозяйственные_постройки_-_Кухня.jpg), CC BY-SA4.0; [Sergey Galchenkov close view](https://commons.wikimedia.org/wiki/File:Yasnaya_hut.jpg), CC BY-SA3.0/2.5/2.0/1.0. Viewed only; dates and individual role attribution remain as noted in reference-metadata.json. No photograph pixels retained or used as texture. Standard OpenStreetMap/Mapzen terrain retained. No native footprint geometry copied.

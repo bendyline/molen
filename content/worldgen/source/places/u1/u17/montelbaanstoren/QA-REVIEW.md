@@ -4,7 +4,7 @@ Reviewed2026-10-09. All73 current frames inspected. Original draft recipe preser
 
 ## visual
 
-Actually inspected all19 current portable frames, including land entry, paired canal windows, upper filled niches, both open lanterns, clock faces, crown and ground plan. Compared with the actual BMA2012 section and2008 photograph, Amsterdam Monumentenstad facade/measured elevation photographs, StudioKoning2015 canal photographs,2016 southwest and2017 northeast photographs and September2024 Oudeschans entrance panorama. Restored pavement-level land-facing door and large stone-cross window above it, broad asymmetric foot, paired canal window crosses and filled upper brick niches. Whole42.05m silhouette and both bells remain complete. Land portal proportions and minor crown fittings remain approximate original reconstruction.
+Actually inspected all19 current portable frames, including land entry, paired canal windows, upper filled niches, both open lanterns, clock faces, crown and ground plan. Compared with the actual BMA2012 section and2008 photograph, Amsterdam Monumentenstad facade/measured elevation photographs, StudioKoning2015 canal photographs and2016 southwest and2017 northeast photographs. Restored pavement-level land-facing door and large stone-cross window above it, broad asymmetric foot, paired canal window crosses and filled upper brick niches. Whole42.05m silhouette and both bells remain complete. Land portal proportions and minor crown fittings remain approximate original reconstruction.
 
 ## shared
 
@@ -16,7 +16,7 @@ Actually inspected all35 current browser frames after forced tests/builds: noon/
 
 ## geographic
 
-Exact-Q1946061 way57864086 and BAG0363100012181906 supply the42-point asymmetric foot, anchor[4.905663475,52.372039158] and heading1.407879250402rad. Model-local geometry projects back to the mapped WGS84 perimeter; native-Z is land west-northwest and native+Z canal east-southeast. Actual north-up satellite and September2024 panorama viewed from52.3720711,4.9055057 show the land entrance on that face; actual2016/2017 canal photographs independently show the paired water-facing windows. Approximately20degree uncertainty describes reconstructed round-window angles and clock planes, not a surveyed azimuth. Ground0 terrain-contact and disabled footprint replacement retain host pavement/quay fitting. Flat placement fixture does not certify real terrain.
+Exact-Q1946061 way57864086 and BAG0363100012181906 supply the42-point asymmetric foot, anchor[4.905663475,52.372039158] and heading1.407879250402rad. Model-local geometry projects back to the mapped WGS84 perimeter; native-Z is land west-northwest and native+Z canal east-southeast. The entrance is placed on that street-facing face by rule (OSM address Oudeschans2, mapped street and canal); actual2016/2017 canal photographs independently show the paired water-facing windows. Approximately20degree uncertainty describes reconstructed round-window angles and clock planes, not a surveyed azimuth. Ground0 terrain-contact and disabled footprint replacement retain host pavement/quay fitting. Flat placement fixture does not certify real terrain. Commercial imagery references were removed on 2026-12-15; the entrance side now rests on the OSM street/canal rule.
 
 ## fidelity
 
@@ -38,7 +38,6 @@ Reviewed master107734triangles/8865588bytes and imported8865076bytes are archiva
 - https://www.amsterdam-monumentenstad.nl/database/grachtenboek_objecten.php?id=5391
 - https://service.pdok.nl/rws/actueel-hoogtebestand-nederland/wcs/v1_0?SERVICE=WCS&REQUEST=GetCapabilities
 - https://www.openstreetmap.org/way/57864086
-- https://www.google.com/maps/@52.3720711,4.9055057,5a,75y,48.79h,90t/data=!3m7!1e1!3m5!1s7QqjlDJ7eLVO8EUDTI0v8Q!2e0
 - https://commons.wikimedia.org/wiki/File:Montelbaanstoren_1791.jpg
 - https://commons.wikimedia.org/wiki/File:Montelbaanstoren_v1.jpg
 - https://www.studiokoning.nl/Montelbaanstoren_25-6-1988.htm

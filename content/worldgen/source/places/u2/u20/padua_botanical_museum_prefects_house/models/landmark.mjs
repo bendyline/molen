@@ -339,7 +339,7 @@ function gardenPavilion(out, ring, tier, east) {
     -3.77,
     [center, center],
     east ? 1.24 : 1.03,
-    east ? 'tile' : 'darkRoof',
+    'tile',
     tier,
   );
   const half = front.length / 2,

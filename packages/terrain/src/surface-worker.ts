@@ -51,7 +51,7 @@ interface Request {
   tile?: TerrainSemanticTile;
   context: Omit<
     TerrainPyramidTileLayerContext,
-    'heightfield' | 'signal' | 'admission' | 'priority' | 'sampleSourceHeight'
+    'heightfield' | 'signal' | 'admission' | 'priority' | 'sampleSourceHeight' | 'refinement'
   >;
   ground: {
     samples: Float32Array;
@@ -280,6 +280,7 @@ export function createTerrainSurfaceWorkerBridge(
         admission: _admission,
         priority: _priority,
         sampleSourceHeight: _sampleSourceHeight,
+        refinement: _refinement,
         ...context
       } = job.context;
       const { fonts, routeShields, ...options } = job.options;

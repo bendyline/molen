@@ -12,7 +12,8 @@
  * The scale is uniform so a renderer can apply it as an object scale without distorting normals,
  * collision or picking, all of which read attributes through their item accessors.
  */
-import { SRGB_TO_LINEAR_BYTE } from './schema-common';
+import { dmath } from '@bendyline/molen-kernel/determinism';
+import { surfaceMeanFactor } from './distant-look';
 import type { MeshBuffers, MeshGroup } from './types';
 
 /** Components per quantized vertex: x, y, z and one padding component. */
@@ -31,7 +32,12 @@ export interface PreparedBuildingCell {
   /** Unit normals as normalized signed bytes, (x, y, z, pad) per vertex. */
   normals: Int8Array;
   uvs: Float32Array;
-  /** Normalized linear RGB, (r, g, b, pad) per vertex, decoded from the sRGB-encoded buffers. */
+  /**
+   * Normalized linear RGB, (r, g, b, pad) per vertex, decoded from the sRGB-encoded buffers and
+   * multiplied by the vertex's surface mean (`surfaceMeanFactor`): the color the surface shows
+   * on average up close. A flat level draws it as is; the textured level's materials divide
+   * their textures by the same mean (the material sets' `meanColoredMaterialFor`).
+   */
   colors: Uint8Array;
   indices: Uint16Array | Uint32Array;
   structuralIndices: Uint16Array | Uint32Array;
@@ -39,16 +45,32 @@ export interface PreparedBuildingCell {
   bounds: [number, number, number, number, number, number];
 }
 
+/** sRGB-encoded byte to linear value (the unrounded `SRGB_TO_LINEAR_BYTE`). */
+const SRGB_TO_LINEAR: Float64Array = (() => {
+  const table = new Float64Array(256);
+  for (let i = 0; i < 256; i++) {
+    const v = i / 255;
+    table[i] = v <= 0.04045 ? v / 12.92 : dmath.pow((v + 0.055) / 1.055, 2.4);
+  }
+  return table;
+})();
+
 export function prepareBuildingCells(buffers: MeshBuffers, cellSize = 512): PreparedBuildingCell[] {
   if (!Number.isFinite(cellSize) || cellSize <= 0)
     throw new RangeError('Building cell size must be finite and positive');
   const cells = new Map<string, Map<number, number[]>>();
+  // Each vertex's surface mean, from the first group that draws it.
+  const factors = buffers.groups.map((group) => surfaceMeanFactor(group.slot, group.materialRef));
+  const groupOf = new Int32Array(buffers.colors.length / 3).fill(-1);
   for (let g = 0; g < buffers.groups.length; g++) {
     const group = buffers.groups[g] as MeshGroup;
     for (let i = group.start; i < group.start + group.count; i += 3) {
       const a = buffers.indices[i] as number,
         b = buffers.indices[i + 1] as number,
         c = buffers.indices[i + 2] as number;
+      if (groupOf[a] === -1) groupOf[a] = g;
+      if (groupOf[b] === -1) groupOf[b] = g;
+      if (groupOf[c] === -1) groupOf[c] = g;
       const x =
         ((buffers.positions[a * 3] as number) +
           (buffers.positions[b * 3] as number) +
@@ -131,6 +153,7 @@ export function prepareBuildingCells(buffers: MeshBuffers, cellSize = 512): Prep
     // Offsets are within `reach` up to float rounding, far below half a step, so values stay
     // within ±QUANTIZED_MAX; that matters because an Int16Array wraps an overflow, not clamps it.
     for (const [old, index] of remap) {
+      const factor = factors[groupOf[old] as number] as readonly number[];
       for (let axis = 0; axis < 3; axis++) {
         const value = buffers.positions[old * 3 + axis] as number;
         const target = index * CELL_VERTEX_STRIDE + axis;
@@ -138,7 +161,14 @@ export function prepareBuildingCells(buffers: MeshBuffers, cellSize = 512): Prep
           ((value - (center[axis] as number)) / reach) * QUANTIZED_MAX,
         );
         normals[target] = Math.round((buffers.normals[old * 3 + axis] as number) * 127);
-        colors[target] = SRGB_TO_LINEAR_BYTE[buffers.colors[old * 3 + axis] as number] as number;
+        colors[target] = Math.min(
+          255,
+          Math.round(
+            255 *
+              (SRGB_TO_LINEAR[buffers.colors[old * 3 + axis] as number] as number) *
+              (factor[axis] as number),
+          ),
+        );
       }
       uvs[index * 2] = buffers.uvs[old * 2] as number;
       uvs[index * 2 + 1] = buffers.uvs[old * 2 + 1] as number;

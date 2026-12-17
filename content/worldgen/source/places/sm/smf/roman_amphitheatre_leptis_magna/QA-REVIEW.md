@@ -4,4 +4,4 @@ The sunken arena and concentric, interrupted stone seating follow the excavated 
 
 Six GLBs passed glTF validation with zero errors, warnings or embedded images. Skyline and district total 142,976 bytes. [QA record](qa.json)
 
-Native site geometry sets the placement and axis. The surviving masonry and its interruptions follow the observed exterior layout. Ground contact uses the available Terrarium samples. [Placement evidence](placement-report.json)
+OSM geometry sets the placement, axis and arena outline. Seating bands, passages and depth are generic estimates. Ground contact uses the available Terrarium samples. Commercial imagery references were removed on 2026-12-15. [Placement evidence](placement-report.json)

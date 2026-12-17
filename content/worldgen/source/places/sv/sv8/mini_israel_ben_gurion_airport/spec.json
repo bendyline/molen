@@ -8,11 +8,11 @@
   "category": "museum-display",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 34.96911592657312,
-    "latitude": 31.842230571006983
+    "longitude": 34.9691212,
+    "latitude": 31.8422418
   },
-  "visualBrief": "The 2012 airport display has seven miniature airliners, with a blue widebody at the visitor edge and a raised yellow DHL freighter. White apron circles, faded yellow guides, a dark track and a low safety rail cross the pale concrete.",
-  "nativeAxes": "+Y up, +X east and +Z south. Airframes turn individually along their photographed axes.",
+  "visualBrief": "A generic airport display: eight miniature airliners in two rows on pale concrete, nose-in toward a low visitor rail, with a raised yellow DHL freighter and yellow taxi and lead-in lines.",
+  "nativeAxes": "+Y up, +X east and +Z south. Airframes park nose-in toward the visitor rail on the north (-Z) edge.",
   "sourceGeometry": {
     "module": "content/worldgen/source/places/sv/sv8/mini_israel_ben_gurion_airport/models/ben-gurion-2012-model.mjs",
     "export": "buildAirportExhibit"
@@ -20,46 +20,42 @@
   "referencePages": [
     "https://jr.co.il/pictures/israel/mini-israel/mi046.htm",
     "https://jr.co.il/pictures/israel/mini-israel/mi047.htm",
-    "https://virtualglobetrotting.com/map/mini-israel-airplane-models/view/google/",
-    "https://www.youtube.com/watch?v=7Zerh5_QLVA&t=464s"
+    "https://www.youtube.com/watch?v=7Zerh5_QLVA&t=464s",
+    "https://www.youtube.com/watch?v=15fXr5yu1c8&t=2680s",
+    "https://www.openstreetmap.org/way/101775653"
   ],
   "sourceFacts": {
     "parkCandidateId": "mini_israel",
     "approximateExhibitScale": 25,
-    "appearance": "2012 archive panorama",
+    "appearance": "generic stand layout",
     "earlierRecipe": "models/ben-gurion-exhibit-model.mjs"
   },
   "materialMethod": "Uses shared painted metal and concrete graphs plus geometry and vertex colors for the printed markings and glazing.",
   "geographicProposal": {
     "status": "preview-proposal",
     "anchor": [
-      34.96911592657312,
-      31.842230571006983
+      34.9691212,
+      31.8422418
     ],
     "heading": 0,
     "bounds": [
-      34.96899058957621,
-      31.842123247585143,
-      34.96919549790564,
-      31.842281481591236
+      34.969026029,
+      31.842187901,
+      34.969216371,
+      31.842295699
     ],
-    "source": "https://virtualglobetrotting.com/map/mini-israel-airplane-models/view/google/",
+    "source": "https://www.openstreetmap.org/way/101775653",
     "minLevel": 16,
     "orientationPolicy": "approximate-visualization",
     "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:7839f8bbcf1a016e9d1ab6d788bf002b4e7a1d47d474e033c39ef6ff08072203",
+    "mapGeometryHash": "sha256:bd9ce53b8a714837e503970ac0e34f3d3bb6cd4aa25b90aa7d8df476af3734a0",
     "groundContactReviewed": true,
-    "notes": "The 2012 panorama fixes the west-southwest camera and the signed aircraft poses. The reconstruction is scaled uniformly to 89% around that camera and clears the nearest mapped visitor path by 2.7706 m. A date-specific ground grade seats the deck at all tested detail levels. The historical grade and the original platform dimensions are estimates.",
+    "notes": "Generic stand layout re-derived on 2026-12-15. The 18 m by 12 m apron is centred on the point farthest from every mapped OpenStreetMap footway within the lawn of the earlier record (16.5 m to the nearest footway centreline, way 101775653), with its sides north-south and east-west and the visitor rail on the north edge. Which side visitors use is not known. A date-specific ground grade under the apron is re-centred at the new anchor; ground contact for the generic apron has not been re-sampled.",
     "elevationMode": "sea-level",
-    "elevationMeters": 175.523,
+    "elevationMeters": 175.657,
     "replaceFootprint": false,
-    "scale": [
-      0.89,
-      0.89,
-      0.89
-    ],
     "groundModelY": 0,
-    "groundContactBasis": "The dated Terrarium grade seats the reconstructed apron at 61 points on 1 m and 2 m grids. The model remains clear of the nearby PMTiles paving, which changes by less than 8 mm at the sampled locations.",
+    "groundContactBasis": "The dated Terrarium grade is re-centred under the generic apron at the earlier offset. The earlier apron shape was seated at 61 points on 1 m and 2 m grids; the generic apron has not been re-sampled.",
     "mapGeometryLicense": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors. Protomaps basemap."
   },
@@ -237,37 +233,37 @@
     }
   ],
   "limitations": [
-    "The layout depicts the apron in the Street View image published in May 2012. Camera height, three-dimensional airframe profiles and markings outside the camera view are estimated.",
-    "The common shared painted-metal graph supplies the airframes. The yellow DHL paint and red, blue and grey patterns distinguish the visible liveries. Exact aircraft makes and model numbers remain unresolved.",
-    "The 2003 two-aircraft recipe remains in the source bundle. The 2022 photographs and current overhead imagery show later changes.",
-    "The 2012 panorama fixes the west-southwest camera and the signed aircraft poses. The reconstruction is scaled uniformly to 89% around that camera and clears the nearest mapped visitor path by 2.7706 m. A date-specific ground grade seats the deck at all tested detail levels. The historical grade and the original platform dimensions are estimates."
+    "The layout is a generic stand arrangement: no open plan or photograph measures the apron. Aircraft makes, positions, liveries other than the DHL freighter, and markings are estimated.",
+    "The common shared painted-metal graph supplies the airframes. The yellow DHL freighter keeps its operator paint; the other airframes use a generic white and grey scheme. Exact aircraft makes and model numbers remain unresolved.",
+    "The 2003 two-aircraft recipe remains in the source bundle. The 2022 drone footage and the 2024 apron walk show later changes.",
+    "Generic stand layout re-derived on 2026-12-15. The 18 m by 12 m apron is centred on the point farthest from every mapped OpenStreetMap footway within the lawn of the earlier record (16.5 m to the nearest footway centreline, way 101775653), with its sides north-south and east-west and the visitor rail on the north edge. Which side visitors use is not known. A date-specific ground grade under the apron is re-centred at the new anchor; ground contact for the generic apron has not been re-sampled."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -13.31760025024414,
+      -9,
       -0.49000000953674316,
-      -6.367800235748291
+      -6
     ],
     "max": [
-      8.45479965209961,
-      0.8111400008201599,
-      13.423800468444824
+      9,
+      0.734000027179718,
+      6
     ]
   },
   "size": [
-    21.77239990234375,
-    1.301140010356903,
-    19.791600704193115
+    18,
+    1.2240000367164612,
+    12
   ],
   "mesh": {
-    "triangles": 6776,
-    "vertices": 12378,
+    "triangles": 7698,
+    "vertices": 14120,
     "materials": 3,
-    "bytes": 529300,
-    "sha256": "sha256:842329eecf27c8fe2357af35af3f2000ec419135609a1f39d080d44050548a66"
+    "bytes": 603012,
+    "sha256": "sha256:baca03ffbbb773dee33e6933458f09ef8898631e7a682aa2b5c7140e135c23db"
   },
   "sharedSurfaces": [
     {

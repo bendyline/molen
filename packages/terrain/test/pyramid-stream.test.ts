@@ -136,6 +136,64 @@ describe('screen-space terrain pyramid', () => {
     }
   });
 
+  it('tells a tile layer how near the view is to refining its tile', async () => {
+    const d = descriptor();
+    const refinements = new Map<string, () => number>();
+    const stream = createTerrainPyramidStream(
+      d,
+      { load: async (a) => flatTile(d, a) },
+      {
+        initialView: VIEW,
+        // From (2, 10, 2) the level-1 tile across the diagonal projects 235 px of error, the
+        // other two 333: it stays coarse while they refine.
+        maxScreenSpaceError: 300,
+        viewDistance: 100,
+        maxSelectedTiles: 64,
+        maxResidentTiles: 128,
+        maxConcurrentLoads: 32,
+        maxConcurrentLayerLoads: 32,
+        layers: [
+          {
+            id: 'detail',
+            category: 'human-feature',
+            createTile({ address, refinement }) {
+              if (refinement) refinements.set(terrainPyramidTileKey(address), refinement);
+              return new THREE.Group();
+            },
+          },
+        ],
+      },
+    );
+    try {
+      await stream.whenIdle();
+      await expect
+        .poll(() => stream.displayedTiles().every((t) => refinements.has(terrainPyramidTileKey(t))))
+        .toBe(true);
+      const shown = stream.displayedTiles();
+      expect(shown).toContainEqual({ level: 1, x: 1, z: 1 });
+      expect(shown.some((tile) => tile.level === 2)).toBe(true);
+      const of = (key: string): number => refinements.get(key)?.() ?? Number.NaN;
+      // The finest level never refines; a coarser tile shown is short of it, by distance alone.
+      for (const tile of shown)
+        if (tile.level === d.maxLevel) expect(of(terrainPyramidTileKey(tile))).toBe(0);
+      expect(of('1/1/1')).toBeCloseTo(235.7 / 300, 2);
+      // Read again as the view moves: over the tile it is far past refining.
+      stream.update({ ...VIEW, position: [12, 10, 12] });
+      expect(of('1/1/1')).toBeGreaterThan(1);
+      // With no room in the tile budget the stream refines nothing, and every tile is short of
+      // the worst error it had to leave: what refining now needs.
+      stream.setBudget({ maxSelectedTiles: 4 });
+      stream.update(VIEW);
+      const needed = stream.stats().effectiveScreenSpaceError;
+      expect(needed).toBeGreaterThan(300);
+      expect(of('1/1/1')).toBeCloseTo(235.7 / needed, 2);
+      for (const key of ['1/0/0', '1/0/1', '1/1/0', '1/1/1'])
+        expect(of(key)).toBeLessThanOrEqual(1);
+    } finally {
+      stream.dispose();
+    }
+  });
+
   it('keeps independent detail workers moving while water requests are stalled', async () => {
     const d = descriptor({ minLevel: 2, maxLevel: 2 });
     const water = vi.fn(() => new Promise<THREE.Object3D>(() => {}));
@@ -4622,6 +4680,52 @@ describe('budgeted terrain publication', () => {
       expect(cut()).toBe(true);
     } finally {
       stream.dispose();
+      clock.mockRestore();
+    }
+  });
+
+  it('goes idle when ground held for its cut outruns the budget, with no frame to finish it', async () => {
+    // A CI runner slow enough to spend the whole cut budget on the first tile's water left the
+    // other tiles held for theirs, and whenIdle pending until the test timed out. Each cut here
+    // reads 6 ms on a clock that otherwise keeps real time, past the 4 ms budget.
+    const realNow = performance.now.bind(performance);
+    let slowness = 0;
+    const clock = vi.spyOn(performance, 'now').mockImplementation(() => realNow() + slowness);
+    const cutGround = TerrainGroundCutoutController.prototype.update;
+    const slowCut = vi
+      .spyOn(TerrainGroundCutoutController.prototype, 'update')
+      .mockImplementation(function (this: TerrainGroundCutoutController, ...args) {
+        slowness += 6;
+        return cutGround.apply(this, args);
+      });
+    const d = descriptor({ maxLevel: 1 });
+    const stream = createTerrainPyramidStream(
+      d,
+      { load: async (address) => flatTile(d, address) },
+      {
+        initialView: VIEW,
+        maxScreenSpaceError: 1,
+        viewDistance: 100,
+        maxSelectedTiles: 8,
+        maxResidentTiles: 16,
+        maxConcurrentLoads: 4,
+        maxConcurrentLayerLoads: 4,
+        layers: [
+          { id: 'water', category: 'hydrology', minLevel: 1, createTile: () => new THREE.Group() },
+        ],
+      },
+    );
+    try {
+      const settled = await Promise.race([
+        stream.whenIdle().then(() => 'idle'),
+        new Promise((resolve) => setTimeout(() => resolve('still held'), 2_000)),
+      ]);
+      expect(settled).toBe('idle');
+      expect(slowCut.mock.calls.length).toBeGreaterThan(1);
+      expect(stream.displayedTiles().map(({ level }) => level)).toEqual([1, 1, 1, 1]);
+    } finally {
+      stream.dispose();
+      slowCut.mockRestore();
       clock.mockRestore();
     }
   });

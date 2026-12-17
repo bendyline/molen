@@ -15,10 +15,11 @@
  *    over.
  * 3. Broad land uses (residential, a school's grounds) and unmapped ground are the region's open
  *    ground: paved where the painter paves built-up ground (`terrainUrbanGroundCoverage`, the
- *    share at which its blend toward paving passes half), else grass where the region paints the
- *    class green (`grassAt`; a lawn under a land use, rough grass where nothing is mapped), else
- *    bare dirt. Classified woodland paves over the same way, as the painter does: a zoom-7
- *    classification calls all of Seattle forest.
+ *    share at which its blend toward paving passes half, on the class's own ramp,
+ *    `terrainUrbanGroundRamp`: a street of detached houses keeps its yards), else grass where
+ *    the region paints the class green (`grassAt`; a lawn under a land use, rough grass where
+ *    nothing is mapped), else bare dirt. Classified woodland paves over the same way, as the
+ *    painter does: a zoom-7 classification calls all of Seattle forest.
  *
  * Until a fine tile covers the point it answers undefined, which the kernel takes for pavement:
  * a car is not slowed by ground that has not arrived. Before this module, unmapped ground was
@@ -40,13 +41,13 @@ import {
   sampleTerrainBuildingCoverage,
   TERRAIN_URBAN_GROUND_CLASSES,
   TERRAIN_URBAN_GROUND_CLASSIFIED_CLASSES,
-  TERRAIN_URBAN_GROUND_COVERAGE,
   type TerrainBuildingCoverage,
   type TerrainLandcoverFeature,
   type TerrainSemanticPolygon,
   type TerrainSemanticTile,
   type TerrainTransportationFeature,
   terrainUrbanGroundCoverage,
+  terrainUrbanGroundRamp,
   transportKind,
   transportWidth,
 } from '@bendyline/molen-terrain/kernel';
@@ -221,9 +222,14 @@ export function landGround(appearance: string): string {
 
 const URBAN_CLASSES = new Set(TERRAIN_URBAN_GROUND_CLASSES);
 const URBAN_CLASSIFIED = new Set(TERRAIN_URBAN_GROUND_CLASSIFIED_CLASSES);
-/** The building coverage at which the painter's blend toward paving passes half. */
-const PAVED_COVERAGE =
-  (TERRAIN_URBAN_GROUND_COVERAGE.from + TERRAIN_URBAN_GROUND_COVERAGE.full) / 2;
+/**
+ * The building coverage at which the painter's blend toward paving passes half, for land-cover
+ * appearance `appearance` (undefined: unmapped ground).
+ */
+function pavedCoverage(appearance: string | undefined): number {
+  const { from, full } = terrainUrbanGroundRamp(appearance);
+  return (from + full) / 2;
+}
 /**
  * The coarsest tile (m) whose land cover chooses the ground under a wheel, unless it is among
  * the package's finest tiles (fine-tiles.ts); as footsteps choose theirs (audio-terrain.ts).
@@ -422,14 +428,14 @@ export class EarthGroundSurface {
     }
     const ground = top?.ground ?? 'open';
     const paves = top === undefined || this.paves(top.feature);
+    const appearance = top !== undefined ? landcoverAppearance(top.feature) : 'open_ground';
     if (
       paves &&
       best.coverage !== undefined &&
-      sampleTerrainBuildingCoverage(best.coverage, u, v) >= PAVED_COVERAGE
+      sampleTerrainBuildingCoverage(best.coverage, u, v) >= pavedCoverage(appearance)
     )
       return 'paved';
     if (ground !== 'open' && ground !== 'kept') return ground;
-    const appearance = top !== undefined ? landcoverAppearance(top.feature) : 'open_ground';
     if (this.grassAt?.(x, z, appearance) === false) return 'dirt';
     return ground === 'kept' ? 'lawn' : 'grass';
   }

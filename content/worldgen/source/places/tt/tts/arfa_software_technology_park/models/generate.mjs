@@ -103,7 +103,7 @@ spec.geographicProposal = {
 spec.referencePages = rights.references.map(({ url }) => url);
 spec.fidelityStatus = reviewed ? 'reviewed-medium-fi' : 'pending';
 spec.limitations = [
-  'The original tower and road crescent follow their mapped edges. The attached garage and roof details are exterior estimates from published daylight photographs and completed satellite imagery.',
+  'The original tower and road crescent follow their mapped edges. The attached garage is a generic block between the mapped service roads; garage and roof details are exterior estimates from published daylight photographs.',
   'Separate technology development and offices are outside this existing landmark model.',
 ];
 source.files.generators = [

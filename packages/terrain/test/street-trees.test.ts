@@ -336,8 +336,9 @@ describe('planStreetTrees', () => {
         tileAt(origin, 400, { name }),
         { tileSize: 400, origin },
         { rows: 0.2, fill: 1 },
-      ).filter((site) => Math.abs(site.dx) > 0.9);
-      // The street lies in one 480 m stretch (x 0-400 at z 200): one choice, both sides.
+      ).filter((site) => Math.abs(site.dx) > 0.9 && site.x > 6);
+      // The street lies in one 480 m stretch (x 0-400 at z 200): one choice, both sides. (A yard
+      // tree of the stretch west of x = 0 may stray a few meters past it.)
       const plantings = new Set(sites.map((site) => site.planting));
       expect(plantings.size).toBe(1);
       if (plantings.has('row')) {
@@ -450,22 +451,38 @@ describe('planStreetTrees', () => {
     }
   });
 
-  it('is deterministic and keeps identities in projected units', () => {
-    const origin: [number, number] = [0, 0];
-    const a = planStreetTrees(tileAt(origin, 400), {
+  it('is deterministic and keys each tree by its place on the grid, not where its line runs', () => {
+    // Far from the projection's origin, as every real tile is: thousands of grid steps out.
+    const frame = {
       tileSize: 400,
-      origin,
+      origin: [-90_013, 40_029] as [number, number],
       metersPerUnit: 0.67,
-    });
-    const b = planStreetTrees(tileAt(origin, 400), {
-      tileSize: 400,
-      origin,
-      metersPerUnit: 0.67,
-    });
-    expect(a).toEqual(b);
-    const first = a[0] as StreetTreeSite;
-    const [, px, pz] = first.identity.split(':').map(Number);
-    expect(px).toBe(Math.round(((first.x + origin[0]) / 0.67) * 10));
-    expect(pz).toBe(Math.round(((first.z + origin[1]) / 0.67) * 10));
+    };
+    const tile = tileAt([0, 0], 400);
+    const sites = planStreetTrees(tile, frame);
+    expect(sites).toEqual(planStreetTrees(tileAt([0, 0], 400), frame));
+    // Elm as a coarser tile's simplified line has it: 0.3 m off and turned half a degree. A grid
+    // that followed the line's exact angle slid every site several meters along it, and keys of
+    // the exact position changed every tree's seed: the trees a coarse tile drew all moved when
+    // the finer one replaced it.
+    const turn = Math.tan(Math.PI / 360);
+    const coarse = structuredClone(tile);
+    const elm = coarse.transportation[0] as (typeof coarse.transportation)[number];
+    elm.lines = (elm.lines ?? []).map((line) =>
+      line.map(([u, v]) => [u, v + (0.3 + (u * 400 - 200) * turn) / 400] as [number, number]),
+    );
+    const along = (list: StreetTreeSite[]) => list.filter((site) => Math.abs(site.dx) > 0.9);
+    const before = new Map(along(sites).map((site) => [site.identity, site]));
+    const after = along(planStreetTrees(coarse, frame));
+    expect(before.size).toBeGreaterThan(20);
+    const kept = after.filter((site) => before.has(site.identity));
+    expect(kept.length).toBeGreaterThan(before.size * 0.9);
+    for (const site of kept) {
+      const was = before.get(site.identity) as StreetTreeSite;
+      expect(Math.abs(site.x - was.x), site.identity).toBeLessThan(0.1);
+      expect(Math.abs(site.z - was.z), site.identity).toBeLessThan(2.2);
+      expect(site.seed).toBe(was.seed);
+      expect(site.planting).toBe(was.planting);
+    }
   });
 });

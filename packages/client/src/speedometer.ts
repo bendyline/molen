@@ -96,12 +96,14 @@ const BACKGROUND = '#101719';
 const FACE_PX = 512;
 /** Readout texture size, px. */
 const READOUT_PX: readonly [number, number] = [256, 96];
-const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+/** The font dials and kit lettering are drawn in. */
+export const CONSOLE_FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+const FONT = CONSOLE_FONT;
 
-type Canvas2D = OffscreenCanvasRenderingContext2D | CanvasRenderingContext2D;
+export type Canvas2D = OffscreenCanvasRenderingContext2D | CanvasRenderingContext2D;
 
 /** A 2D canvas where the platform has one: a page's, else a worker's offscreen one. */
-function canvas2d(
+export function canvas2d(
   width: number,
   height: number,
 ): { canvas: HTMLCanvasElement | OffscreenCanvas; context: Canvas2D } | undefined {

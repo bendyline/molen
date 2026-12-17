@@ -67,7 +67,6 @@ function point(a, y, inside = false) {
 // measured height scale; hidden-side openings remain conservative approximations.
 const openings = [
   { angle: 0, y0: firstFloor, y1: doorApex, width: 1.22, kind: 'door' },
-  { angle: Math.PI / 2, y0: firstFloor, y1: 1.85, width: 0.88, kind: 'closed-low-aperture' },
   ...[10.2, 18.45, 43.85, 61.35].map((y) => ({
     angle: 0,
     y0: firstFloor + y - 0.8382,
@@ -339,7 +338,8 @@ function top(o, d) {
     topRadius - crownThickness + 0.01,
     n,
   );
-  o.addConvexPolygon('roof', ref, deck, [0, 1, 0], (p) => [p[0], p[2]], repair);
+  // HABS records a modern concrete roof; the deck uses a generic pale concrete tone.
+  o.addConvexPolygon('roof', ref, deck, [0, 1, 0], (p) => [p[0], p[2]], stone);
   for (let i = 0; i < 10; i++) merlon(o, d, (i / 10) * Math.PI * 2);
   if (d > 1) {
     for (const a of [-0.45, 2.3]) {
@@ -432,7 +432,7 @@ export const phoenixShotTowerModel = {
   },
   limitations: [
     'HABS MD-21 government1936floor plans/section/west elevation now control the whole exterior:40ft1inbase,20ft4intop,215ft9inabovefirstfloor,8infirstfloor/grade difference,ten battlements and four aligned west windows. Crown peak65.9638maboveapproach; lightning conductors extend0.225mfurther. Earlier71m/16merlon interpretation and attribution/aerial imagery are excluded. Dimensions on the original sheets take precedence over coarse72m/13.4m map attributes and popular234ftfigures. Sheet measurements are a historical survey of the standing shell, not certification of every current repair.',
-    'Flat roof deck, ten elongated rounded battlements and closed bent-plate segmental iron entrance retained. Fine crown profiles, red painted finish, lightning conductors, patching, door hardware and unseen secondary openings remain original medium-fi approximations; the drawings do not establish exact present paint/repairs. The south low aperture remains a conservative closed opening, not a second certified entrance. Interiors, neighboring pavilion/buildings, park sculptures/fences/signs, tour banners and flag fixtures excluded; no photographic pixels redistributed.',
+    'Flat roof deck, ten elongated rounded battlements and closed bent-plate segmental iron entrance retained. The deck uses a generic pale concrete tone for the modern concrete roof recorded by HABS. Fine crown profiles, red painted finish, lightning conductors, patching, door hardware and unseen secondary openings remain original medium-fi approximations; the drawings do not establish exact present paint/repairs. Only the HABS-documented west entrance is modelled at ground level; no second low opening is added. Interiors, neighboring pavilion/buildings, park sculptures/fences/signs, tour banners and flag fixtures excluded; no photographic pixels redistributed.',
     'Independent native terrain retained unchanged. Foundation/entrance and signed orientation reviewed as a bounded preview. Coarse urban ground and other host terrain compatibility remain limitations; footprint replacement disabled.',
   ],
 };

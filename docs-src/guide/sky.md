@@ -161,7 +161,10 @@ across the subject's sphere, about 5 mm each around a car and 13 mm around a hel
 larger subject's grows toward 1.5 cm texels, up to the focused map's size and at most 2048.
 `measureShadowSubject(object)` measures the sphere from the object's meshes; measure once and
 pass the same subject each frame, `undefined` for none. Everything under `object` that casts
-shadows casts into this map instead of the focused one. Its see-through glass lets sunlight
+shadows casts into this map instead of the focused one. So do the subject's `riders`, roots
+elsewhere in the scene that travel with it (the figure on a bicycle, kept in a figure renderer's
+group): measure them with it, `measureShadowSubject(object, riders)`, where they sit (a skinned
+body as its bones hold it), and a rider not on show is left out. Its see-through glass lets sunlight
 1.8 m past a pane (onto a dashboard and seats) and shades beyond that, so the shadow on the
 ground stays whole. The shadow fades out down the light past the subject, from 30 m or ten times
 its radius (whichever is farther) over as far again. The call returns false on WebGPU, where the

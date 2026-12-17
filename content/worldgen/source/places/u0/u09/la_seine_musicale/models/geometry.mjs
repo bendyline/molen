@@ -167,7 +167,7 @@ function belliniGarden(out, detail) {
 function terracedApproach(out, detail) {
   deck(out, detail);
   belliniGarden(out, detail);
-  stairFlight(out, detail, { left: -8.5, right: 8.2, lowerZ: -181.5, upperZ: -159, lower: -6.85, upper: 0.16 });
+  stairFlight(out, detail, { left: -8.6, right: 8.5, lowerZ: -181.5, upperZ: -159, lower: -6.85, upper: 0.16 });
   for (const stair of entranceStairs) stairFlight(out, detail, stair);
   box(out, 'wall', [-22.2, -0.44, 103.8], [23.7, 14.45, 141.6], white);
   box(out, 'glass', [-17.45, 0.18, 141.58], [21.7, 4.45, 141.82], shade);

@@ -536,9 +536,9 @@ function innerRuins(out, level) {
           mix(worn, sand, 0.3 + q(i) * 0.32),
         );
     }
-    // A few restored arches remain open above the internal approach.
+    // A few restored arches remain open above the internal approach, when its trace is available.
     const nodes = traces.eastGate;
-    for (let i = 2; i <= 5; i++) {
+    for (let i = 2; i <= 5 && i < nodes.length; i++) {
       const a = nodes[i - 1],
         b = nodes[i],
         f = wallFace(a, b);

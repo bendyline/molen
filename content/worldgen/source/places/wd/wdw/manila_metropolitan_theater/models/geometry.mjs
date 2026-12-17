@@ -67,13 +67,15 @@ function envelope(out) {
     prism(out, 'wall', plan, -0.9, 10.38, cream, { top: false });
     prism(out, 'roof', plan, 10.38, 10.64, wingRoof, { bottom: false });
   }
-  // Auditorium and lower transverse stage-house are distinct in overhead views.
+  // The lower transverse stage-house follows OSM building:part 414893019 (27.9 by 12.6 m).
+  // Generic auditorium roof: the 26.1 m bay between the mapped courtyard holes, inset 0.1 m, from
+  // the stage-house front to the chord through the mapped frontage shoulders (z 24.25).
   const ring = (y, width, depth, z) => chamferedRectangle(0, y, z, width, depth, 0.45);
-  loft(out, 'wall', [ring(9.95, 25.2, 45.0, 3.8), ring(17.35, 25.2, 45.0, 3.8)], cream);
-  loft(out, 'roof', [ring(17.32, 25.3, 45.08, 3.8), ring(20.45, 4.05, 43.7, 3.8)], roof);
-  range(out, 'wall', 33.9, 11.75, -25.61, 9.8, 14.24, 0.65, cream);
-  range(out, 'roof', 33.1, 11.1, -25.6, 14.20, 14.49, 0.55, wingRoof);
-  range(out, 'roof', 17.8, 6.4, -25.64, 14.39, 15.08, 0.45, pale);
+  loft(out, 'wall', [ring(9.95, 25.9, 38.75, 4.875), ring(17.35, 25.9, 38.75, 4.875)], cream);
+  loft(out, 'roof', [ring(17.32, 26.0, 38.83, 4.875), ring(20.45, 4.05, 37.45, 4.875)], roof);
+  range(out, 'wall', 27.9, 12.6, -20.8, 9.8, 14.24, 0.65, cream);
+  range(out, 'roof', 27.1, 11.95, -20.8, 14.20, 14.49, 0.55, wingRoof);
+  range(out, 'roof', 14.6, 6.9, -20.8, 14.39, 15.08, 0.45, pale);
   // Folded mosaic pylons and central flat-backed window wall. The low pavilions still step back.
   const frontShoulders = [
     [-22.05, 22.7], [-20.2, 23.77], [-14.4, 26.57], [-10.4, 28.31],

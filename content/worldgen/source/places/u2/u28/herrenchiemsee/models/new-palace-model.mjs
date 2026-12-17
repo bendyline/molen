@@ -20,7 +20,6 @@ export const surfaces = {
   gravel: { slot: 'foundation', graph: 'gravel', roughness: 0.96 },
 };
 const palette = {
-  // biome-ignore lint/suspicious/noApproximativeNumericConstant: Authored linear RGB channel.
   wall: [0.749, 0.693, 0.573],
   court: [0.78, 0.721, 0.607],
   foundation: [0.519, 0.48, 0.401],

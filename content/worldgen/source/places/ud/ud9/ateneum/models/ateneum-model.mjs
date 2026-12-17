@@ -621,13 +621,14 @@ function roof(out, level) {
       [b, d],
       [a, d],
     ],
+    // Perimeter slopes rise over a uniform band of one fifth of the shorter roof span.
+    inset = 0.2 * Math.min(b - a, d - c),
     inner = [
-      [a + 8.06, c + 7.18],
-      [b - 8.22, c + 7.2],
-      [b - 8.18, d - 7.51],
-      [a + 8.12, d - 7.46],
+      [a + inset, c + inset],
+      [b - inset, c + inset],
+      [b - inset, d - inset],
+      [a + inset, d - inset],
     ];
-  const hole = site.roofWells[1];
   const wells = site.roofWells.map((w) => rect(w.box));
   const top = Y.roofTop;
   const low = Y.eave + 0.07;
@@ -697,16 +698,19 @@ function roof(out, level) {
       }
     }
   }
-  for (const u of [-21.88, -16.03, -10.91, 11.11, 17.72, 22.08]) {
-    box(out, 'stone', u - 0.43, u + 0.43, -10.93, -9.86, 21.51, 22.83, C.shade);
-    box(out, 'iron', u - 0.54, u + 0.54, -11.0, -9.74, 22.83, 22.99, C.blackened);
+  // Six stacks on the top line of the front slope, three per side at quarter points of each half.
+  for (const k of [-3, -2, -1, 1, 2, 3]) {
+    const u = (a + b) / 2 + ((b - a) / 8) * k,
+      s = d - inset;
+    box(out, 'stone', u - 0.43, u + 0.43, s - 0.535, s + 0.535, 21.51, 22.83, C.shade);
+    box(out, 'iron', u - 0.54, u + 0.54, s - 0.63, s + 0.63, 22.83, 22.99, C.blackened);
   }
   if (level >= 1)
     for (const { a, b, n } of bays)
       for (const u of bayCenters(a, b, n)) {
         const v0 = d - 4.0,
           v1 = d - 5.63;
-        const at = (u, v) => P(u, low + ((d - v) / 7.49) * (top - low) + 0.065, v);
+        const at = (u, v) => P(u, low + ((d - v) / inset) * (top - low) + 0.065, v);
         const width = 0.74;
         quad4(
           out,

@@ -1260,6 +1260,20 @@ describe('renderer backend selection', () => {
         far: { center: [0, 0, 0], radius: Number.NaN },
       }),
     ).toThrow(RangeError);
+    // A far map may be asked for at a size of its own, in whole texels from 256.
+    for (const mapSize of [0, 255, 1024.5, Number.NaN])
+      expect(() =>
+        renderer.setShadowFocus({
+          center: [0, 0, 0],
+          radius: 300,
+          far: { center: [0, 0, 0], radius: 24_000, mapSize },
+        }),
+      ).toThrow(RangeError);
+    renderer.setShadowFocus({
+      center: [0, 0, 0],
+      radius: 300,
+      far: { center: [0, 0, 0], radius: 24_000, mapSize: 8_192 },
+    });
     // A far square without static casters named, or without a shadow pass to draw it: no map.
     renderer.setShadowFocus({
       center: [10_100, 0, 0],

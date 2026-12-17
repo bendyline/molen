@@ -175,6 +175,42 @@ export class InstanceBatch<
 
 Object.defineProperty(InstanceBatch.prototype, 'isInstanceBatch', { value: true });
 
+/** Instanced meshes waiting for their `dispose` (`disposeInstancedLater`), oldest first. */
+const later: THREE.InstancedMesh[] = [];
+let laterScheduled = false;
+/** Main-thread time (ms) one turn disposes instanced meshes for before letting a frame through. */
+const LATER_SLICE_MS = 2;
+
+/**
+ * Dispose `mesh` shortly, a slice of the thread at a time, for content being evicted that is no
+ * longer drawn. Three's WebGL renderer answers an instanced mesh's dispose by walking the binding
+ * state of every geometry it has drawn, thousands of them over a city: a Sydney flight that let a
+ * tile of trees and street furniture go disposed hundreds of batches in one frame, 100 ms and
+ * more of it, every few seconds. Taken a few at a time, the frames go on.
+ */
+export function disposeInstancedLater(mesh: THREE.InstancedMesh): void {
+  later.push(mesh);
+  if (laterScheduled) return;
+  laterScheduled = true;
+  setTimeout(disposeSome, 0);
+}
+
+function disposeSome(): void {
+  const start = performance.now();
+  let done = 0;
+  try {
+    while (done < later.length) {
+      const mesh = later[done++] as THREE.InstancedMesh;
+      mesh.dispose();
+      if (performance.now() - start >= LATER_SLICE_MS) break;
+    }
+  } finally {
+    later.splice(0, done);
+    if (later.length > 0) setTimeout(disposeSome, 0);
+    else laterScheduled = false;
+  }
+}
+
 /** Whether `object` is an `InstanceBatch`. */
 export function isInstanceBatch(object: unknown): object is InstanceBatch {
   return (object as { isInstanceBatch?: unknown } | null)?.isInstanceBatch === true;

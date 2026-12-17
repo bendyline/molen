@@ -58,6 +58,11 @@ export interface PropContext {
    * meters along it from its first vertex.
    */
   clear?: readonly { edge: number; start: number; end: number }[];
+  /**
+   * Ground a `ground-any` spot may not take besides the building's own: whether (x, z) lies in
+   * another footprint or within `clearance` meters of its walls (`GroundFootprintIndex`).
+   */
+  blocked?: (x: number, z: number, clearance: number) => boolean;
 }
 
 /** Yaw (three.js rotation about +y) that maps a model's +x to the direction (dx, dz). */
@@ -209,7 +214,8 @@ function placeOnEdges(
 /**
  * Foundation plantings and the like: spots `spacing` apart along each outer wall, `margin` from
  * its corners, set out so a shrub-sized model (about 1.7 m across at scale 1) clears the wall,
- * on the ground there. Entrances stay clear. The chosen spots spread evenly round the building:
+ * on the ground there. Entrances stay clear, and so does ground the context marks `blocked` (the
+ * neighbours' footprints). The chosen spots spread evenly round the building:
  * a house's street side is unknown, and any side may be the one in view.
  */
 function placeOnGround(
@@ -250,6 +256,8 @@ function placeOnGround(
       // A reflex corner can fold the set-out spot back into the footprint or another wing.
       if (pointInPolygon(point, ring, context.holes)) continue;
       if (distancePointToRing(point, ring) < setback * 0.8) continue;
+      // Nor into a neighbour, nor against its wall: a gap must hold the plant clear of both.
+      if (context.blocked?.(point[0], point[1], setback) === true) continue;
       spots.push({ point, yaw: yawForDirection(nx, nz) });
     }
   }

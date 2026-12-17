@@ -14,7 +14,7 @@ A low pale curb supports the post feet. At street and close range, unequal flags
 
 A dated photograph shows the stone in an open apron with bronze-toned rails and a dark sign. The archive version preserves that appearance and reuses the carved stone geometry. [2006 model](../summer_palace_farming_stele_2006/README.md)
 
-World Explorer places the shelter on the approximate historic apron west of the garden walk. The 2018 aerial view shows the apron edge beside the path, and the conservation account describes building a protective shelter for the stele. The title faces due south. Canopy obscures the exact roof outline and footings. [Placement review](placement-report.json) · [Palace Museum archive](https://www.dpm.org.cn/Uploads/pdf/3817/T00046_00.pdf) · [Conservation account](https://xinwen.bjd.com.cn/content/s6216c030e4b02e91172650c8.html)
+World Explorer places the shelter at a generic estimate 18.7 m due west of the Silkworm Deity Temple point, on the side given by the visitor account. The conservation account describes building a protective shelter for the stele. The title faces due south. Canopy obscures the exact roof outline and footings. [Placement review](placement-report.json) · [Palace Museum archive](https://www.dpm.org.cn/Uploads/pdf/3817/T00046_00.pdf) · [Conservation account](https://xinwen.bjd.com.cn/content/s6216c030e4b02e91172650c8.html)
 
 A visitor listing titled for the stele shows a different stone at a courtyard gate. The correct tablet has a round head, the three large title characters and a wave-carved base. An undated photograph of the open apron shows the capped fieldstone wall also visible in the current shelter photos. [Photo comparison](placement-report.json)
 

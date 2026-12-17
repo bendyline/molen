@@ -90,8 +90,9 @@ function core(out, detailed, cornerSteps) {
   roundedSlab(out, 'underside', 41.0, 29.5, 4.1, 20.48, 20.9, railBronze, cornerSteps);
   roundedSlab(out, 'granite', 40.3, 28.9, 3.9, 20.9, 21.45, granite, cornerSteps);
   roundedSlab(out, 'roof', 38.3, 27.2, 3.3, 21.45, 21.58, [0.49, 0.49, 0.46], cornerSteps);
-  lintel(out, 'granite', -2.4, -0.65, 25.0, 17.4, 21.58, 22.25, 1.2, lightStone);
-  lintel(out, 'roof', -2.4, -0.65, 24.2, 16.6, 22.25, 22.4, 1.1, [0.44, 0.43, 0.39]);
+  // Generic rule: the rooftop terrace pavilion is centred on the roof.
+  lintel(out, 'granite', 0, -0.65, 25.0, 17.4, 21.58, 22.25, 1.2, lightStone);
+  lintel(out, 'roof', 0, -0.65, 24.2, 16.6, 22.25, 22.4, 1.1, [0.44, 0.43, 0.39]);
   if (!detailed) return;
 
   for (let i = -5; i <= 5; i++) {
@@ -108,8 +109,9 @@ function core(out, detailed, cornerSteps) {
   box(out, 'underside', [-15.15, 13.55, -10.86], [15.15, 13.66, -10.754], railBronze);
   // Bronze rails sit above the exposed balcony while the screen passes outside it.
   roundedSlab(out, 'underside', 35.1, 24.45, 2.6, 10.5, 10.71, railBronze, cornerSteps);
-  for (const x of [-12.3, 4.6]) {
-    box(out, 'underside', [x, 22.4, -4.1], [x + 4.8, 22.85, -1.0], [0.53, 0.46, 0.36]);
+  // Two generic rooftop plant boxes, symmetric about the roof centre.
+  for (const x of [-9.7, 4.9]) {
+    box(out, 'underside', [x, 22.4, -2.2], [x + 4.8, 22.85, 0.9], [0.53, 0.46, 0.36]);
   }
 }
 

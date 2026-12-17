@@ -46,6 +46,14 @@ export interface EarthPerformanceTier {
    * they never go out.
    */
   nightLights: EarthNightLights;
+  /**
+   * Meters a pixel may span across a rail drawn in 3D before it gives way to the rails the
+   * track's ballast draws (`setTerrainPavementRailFootprint`): 0.05 (the head about a pixel and
+   * a half) up to Balanced, 0.08 at High and Ultra, which keeps the 3D rails and their polished
+   * heads about 60% farther from the camera. A rail's few triangles cost little; it is held to
+   * what multisampling draws steadily.
+   */
+  railFootprint: number;
 }
 
 /** The steps of `EarthPerformanceTier.nightLights`, cheapest first. */
@@ -84,15 +92,28 @@ const SPECS = [
 // ambient.ts. Trains count consists: a freight is a few locomotives and a score of cars, drawn
 // far as instanced stand-ins and in full only near the camera. Animals are wildlife, one skinned
 // draw each, with a count of their own: half the pedestrian cap left 4 to 7 of them, the
-// nearest often too far to see.
+// nearest often too far to see. High and Ultra draw more cars in full, as far out as
+// `CAR_MODEL_REACH` reaches.
 const AMBIENT = [
   [8, 1, 0, 0, 2, 6, 60, 250, 4, 6],
   [16, 2, 1, 1, 4, 12, 80, 350, 8, 8],
   [32, 4, 2, 1, 6, 20, 100, 450, 12, 12],
   [54, 6, 3, 2, 8, 32, 120, 600, 20, 16],
-  [80, 9, 4, 3, 12, 48, 150, 800, 32, 24],
-  [108, 13, 6, 4, 16, 64, 180, 1000, 48, 32],
+  [80, 9, 4, 3, 16, 48, 150, 800, 32, 24],
+  [108, 13, 6, 4, 22, 64, 180, 1000, 48, 32],
 ] as const;
+
+/**
+ * Meters within which a car takes its full model, by level: traffic and parked cars in lots
+ * (`detailedCarReach`), and cars parked along a curb (`curbCarReach`), of which a street holds
+ * hundreds. At 45 m a car coming down the street changed from its box proxy to its model while it
+ * still filled a good part of the screen, from a car's own seat or a chase camera; High and Ultra
+ * make the change farther off. Each car drawn in full is its model's hundred or so meshes, drawn
+ * again in every shadow cascade it falls in, so the reach grows with the levels that have the
+ * frame time for it and `AMBIENT`'s detailed cars with it.
+ */
+const CAR_MODEL_REACH = [45, 45, 45, 45, 70, 100] as const;
+const CURB_CAR_REACH = [12, 12, 12, 12, 16, 22] as const;
 
 /**
  * How long an adaptive level must hold once the view has settled (the Earth view holds its level
@@ -366,6 +387,8 @@ export function earthPerformanceTier(level: number): EarthPerformanceTier {
       aircraft: ambient[3],
       boats: [0, 2, 4, 6, 8, 12][index] ?? 4,
       detailedCars: ambient[4],
+      detailedCarReach: CAR_MODEL_REACH[index] ?? 45,
+      curbCarReach: CURB_CAR_REACH[index] ?? 12,
       skinnedFigures: ambient[5],
       figureRadius: ambient[6],
       activityRadius: ambient[7],
@@ -383,6 +406,7 @@ export function earthPerformanceTier(level: number): EarthPerformanceTier {
     reflections: index >= 3 ? 'surroundings' : 'sky',
     lens: index >= 4,
     nightLights: index >= 4 ? 'full' : index >= 2 ? 'spill' : 'glow',
+    railFootprint: index >= 4 ? 0.08 : 0.05,
   };
 }
 
@@ -781,6 +805,30 @@ const FIXED_OBJECT_PIXEL_ERROR = 2;
 export function earthFixedObjectPixelError(quality: EarthFixedQuality): number {
   if (quality === 'cinema') return earthPerformanceTier(5).objectPixelError * CINEMA_OBJECT_ERROR;
   return quality === 'ultra' ? earthPerformanceTier(5).objectPixelError : FIXED_OBJECT_PIXEL_ERROR;
+}
+
+/**
+ * The sun's far shadow map for frames drawn without a frame rate to keep: 24 km round the camera
+ * at 8192 texels (about 6 m each). The view's own far map is 2 to 6 km across at 2048 texels:
+ * past it nothing casts, so in a film buildings, trees and ridges gained their shadows as the
+ * camera came within a few kilometers, a ring of shadow travelling with it. Drawn this wide, every
+ * shadow a viewer can make out is there from the first frame. The map takes about 256 MB of
+ * graphics memory, and each redraw draws all the scenery within 24 km.
+ */
+export const EARTH_WIDE_FAR_SHADOW = { radius: 24_000, mapSize: 8_192 } as const;
+
+/**
+ * The far shadow map a fixed quality draws with when it is wider than the view's own
+ * (`EARTH_WIDE_FAR_SHADOW`): always at `'cinema'`, and at `'ultra'` while an export draws frame by
+ * frame (`offline`). Undefined: the view's own.
+ */
+export function earthFixedFarShadow(
+  quality: EarthFixedQuality,
+  offline: boolean,
+): { radius: number; mapSize: number } | undefined {
+  return quality === 'cinema' || (offline && quality === 'ultra')
+    ? EARTH_WIDE_FAR_SHADOW
+    : undefined;
 }
 
 /**

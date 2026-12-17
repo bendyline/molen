@@ -1,9 +1,5 @@
 import type { AmbientOccupant } from '@bendyline/molen-ambient/kernel';
-import {
-  measureShadowSubject,
-  readModelSignals,
-  type ShadowSubject,
-} from '@bendyline/molen-client';
+import { readModelSignals, type ShadowSubject } from '@bendyline/molen-client';
 import type { ConsoleVehicleSubject } from '@bendyline/molen-client/console';
 import { WalkCollision } from '@bendyline/molen-client/navigation';
 import {
@@ -99,6 +95,7 @@ import { EarthMapScreen, type EarthMovingMap } from './moving-map';
 import { gradedSupport } from './pavement-edges';
 import type { EarthPlates } from './plates';
 import { type SailState, SailTrimmer, type SailTrimTarget, sailTrimTarget } from './sail-trim';
+import { ShadowSubjects } from './shadow-subjects';
 import type { StrikeOutline } from './strikes';
 import { EARTH_WATER_CONDITIONS, type EarthWalkerWater, EarthWater, shownUnder } from './water';
 
@@ -118,18 +115,23 @@ const PARKED_ENTITY_RADIUS = 300;
  * before it is down.
  */
 const PARKED_ENTITY_HEIGHT = 100;
-/** Match ambient traffic's street-distance detail, with hysteresis to prevent boundary churn. */
+/**
+ * Match ambient traffic's street-distance detail, with hysteresis to prevent boundary churn: the
+ * default, and what `setModelReach` sets (`EarthAmbientBudget.detailedCarReach`), given back past
+ * PARKED_MODEL_HOLD times it.
+ */
 const PARKED_MODEL_NEAR = 45;
-const PARKED_MODEL_FAR = 65;
+const PARKED_MODEL_HOLD = 1.45;
 /**
  * The same for cars a crowd offers (`userData.vehiclesNear`: a garage's stalls, a street's curbs).
  * An authored car is dozens of meshes, each drawn again for every shadow cascade it falls in: a
  * street lined with parked cars held eight within 45 m of a walker, 600 to 900 draws more at High
  * on any residential street, and two within 20 m were still 400. Within 12 m it is the car
- * beside the walker; in a garage the nearest eight stalls are nearer than that.
+ * beside the walker; in a garage the nearest eight stalls are nearer than that. The top levels
+ * reach a little farther (`EarthAmbientBudget.curbCarReach`).
  */
 const CROWD_MODEL_NEAR = 12;
-const CROWD_MODEL_FAR = 18;
+const CROWD_MODEL_HOLD = 1.5;
 /** Playback (see `present`): recorded vehicles within this many meters of the camera get models. */
 const PRESENT_RADIUS = 1500;
 /** Playback: at most this many recorded vehicle models, nearest first. */
@@ -501,7 +503,7 @@ export class EarthVehicles {
    * vehicle casts from a map of its own ({@link shadowSubject}).
    */
   shadowTexel: number | undefined = undefined;
-  private readonly shadowSubjects = new WeakMap<VehicleVisual, ShadowSubject>();
+  private readonly shadowSubjects = new ShadowSubjects<VehicleVisual>();
   /** The driven vehicle's speedometer for a host canvas, kept while the vehicle and units stay. */
   private speedometer:
     | { visual: VehicleVisual; unit: SpeedometerUnit; views: SpeedometerView[] }
@@ -531,6 +533,9 @@ export class EarthVehicles {
   private pushedStill = 0;
   private active = new Map<string, VehicleVisual>();
   private loading = new Map<string, AbortController>();
+  /** Meters within which parked cars take their full model, lots and crowds (`setModelReach`). */
+  private parkedReach = PARKED_MODEL_NEAR;
+  private crowdReach = CROWD_MODEL_NEAR;
   /**
    * Models a playback built ahead of the moment their vehicle appears (`preloadPresent`), by
    * entity id: `visual` once built (kept out of the scene until `present` takes it).
@@ -816,14 +821,19 @@ export class EarthVehicles {
    */
   get shadowSubject(): ShadowSubject | undefined {
     const id = this.mountedId;
-    const visual = id === undefined ? undefined : this.active.get(id);
-    if (visual === undefined) return undefined;
-    let subject = this.shadowSubjects.get(visual);
-    if (subject === undefined) {
-      subject = measureShadowSubject(visual.object);
-      this.shadowSubjects.set(visual, subject);
-    }
-    return subject;
+    return id === undefined ? undefined : this.subjectOf(id);
+  }
+  /**
+   * Vehicle `id`'s model as a shadow subject (see {@link shadowSubject}), with `riders`: bodies
+   * drawn elsewhere that sit on it, such as the figure riding a bicycle, measured with it and cast
+   * into its map too. `undefined` while it has no model. A playback gives the vehicle the player
+   * rides its map this way, as the live view gives the driven one.
+   */
+  subjectOf(id: string, riders?: readonly THREE.Object3D[]): ShadowSubject | undefined {
+    const visual = this.active.get(id);
+    return visual === undefined
+      ? undefined
+      : this.shadowSubjects.get(visual, visual.object, riders);
   }
   /** Drive a local water surface from the mounted boat's simulation pose. */
   disturbWater(wakes: { disturb(x: number, z: number, strength: number): void }): void {
@@ -929,6 +939,19 @@ export class EarthVehicles {
       if (other !== id) cars.push({ transform, spec: vehicle.spec });
     return cars;
   }
+  /**
+   * Meters from the observer within which parked cars take their full model, from the next
+   * {@link sync} on: `parked` for cars in lots and yards (default 45, as traffic), `crowd` for the
+   * cars a crowd offers (a street's curbs, a garage's stalls; default 12). Each gives the model
+   * back a little farther out. At most eight parked cars are drawn in full, nearest first.
+   */
+  setModelReach(reach: { parked?: number; crowd?: number }): void {
+    for (const value of [reach.parked, reach.crowd])
+      if (value !== undefined && (!Number.isFinite(value) || value < 0))
+        throw new RangeError('Parked car model reach must be finite and nonnegative');
+    if (reach.parked !== undefined) this.parkedReach = reach.parked;
+    if (reach.crowd !== undefined) this.crowdReach = reach.crowd;
+  }
   sync(now: number, observer?: [number, number, number]): void {
     if (this.disposed) return;
     if (now - this.lastSync < 200) return;
@@ -1026,11 +1049,11 @@ export class EarthVehicles {
             distance <
               (crowded.has(id) && !this.retained.has(id)
                 ? this.active.has(id)
-                  ? CROWD_MODEL_FAR
-                  : CROWD_MODEL_NEAR
+                  ? this.crowdReach * CROWD_MODEL_HOLD
+                  : this.crowdReach
                 : this.active.has(id)
-                  ? PARKED_MODEL_FAR
-                  : PARKED_MODEL_NEAR),
+                  ? this.parkedReach * PARKED_MODEL_HOLD
+                  : this.parkedReach),
         )
         .sort((a, b) => a.distance - b.distance || a.id.localeCompare(b.id))
         .slice(0, 8);

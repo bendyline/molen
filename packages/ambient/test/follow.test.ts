@@ -62,6 +62,53 @@ describe('LaneFollower', () => {
     expect(run.farthest).toBeLessThan(12);
   });
 
+  it('keeps to the curb lane of a carriageway when asked, on either driving side', () => {
+    // A straight road of four lanes, two each way, and a body just off its middle heading east.
+    const road = (drivingSide?: 'left') => {
+      const net = new TransportNetwork();
+      net.addDocument({
+        format: 'molen/transport-network@1',
+        ...(drivingSide ? { drivingSide } : {}),
+        ways: [
+          {
+            id: 'main',
+            class: 'road',
+            subclass: 'primary',
+            lanes: 4,
+            points: [
+              [-300, 0],
+              [300, 0],
+            ],
+          },
+        ],
+      });
+      return net;
+    };
+    for (const side of ['right', 'left'] as const) {
+      const net = road(side === 'left' ? 'left' : undefined);
+      const lane = (follower: LaneFollower) => {
+        const step = follower.step(-200, side === 'right' ? 1 : -1, 1 / 30, [1, 0]);
+        return net.lane(step?.lane ?? '');
+      };
+      const nearest = lane(new LaneFollower(net, { class: 'road' }));
+      const curb = lane(new LaneFollower(net, { class: 'road', lanes: 'curb' }));
+      expect(nearest?.dir).toBe(curb?.dir);
+      // Offsets are to the right of travel: the curb lane is the farthest right where traffic
+      // keeps right, the farthest left where it keeps left.
+      const sign = side === 'right' ? 1 : -1;
+      expect((curb?.offset ?? 0) * sign).toBeGreaterThan((nearest?.offset ?? 0) * sign + 2);
+      // The step says which way its lane runs at the aim.
+      const step = new LaneFollower(net, { class: 'road', lanes: 'curb' }).step(
+        -200,
+        0,
+        1 / 30,
+        [1, 0],
+      );
+      expect(step?.tx).toBeCloseTo(1, 3);
+      expect(step?.tz).toBeCloseTo(0, 3);
+    }
+  });
+
   it('starts along the nearest footway the way the body faces', () => {
     const net = town();
     const east = new LaneFollower(net).step(-100, -36, 0, [1, 0]);

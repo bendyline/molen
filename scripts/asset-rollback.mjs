@@ -10,9 +10,10 @@
 // preload (or the job tracer after it) patches them: backups are neither guarded nor traced.
 import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
-import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { replaceFile } from './replace-file.mjs';
 
 const {
   constants,
@@ -45,8 +46,6 @@ const HEARTBEAT_MS = 2000;
 const SLACK_MS = 5000;
 // A journal touched more recently than this belongs to a build that may still be running.
 const LIVE_MS = 10000;
-
-const WINDOWS_LOCKS = new Set(['EBUSY', 'EPERM', 'EACCES', 'EUNKNOWN', 'UNKNOWN']);
 
 /** Repository-relative POSIX path of a committed text file, or undefined for anything else. */
 export function committedTextPath(root, roots, value) {
@@ -113,29 +112,6 @@ export function createBackup({ root, directory, roots }) {
     }
     seen.add(path);
   };
-}
-
-async function retry(operation) {
-  for (let attempt = 0; ; attempt++) {
-    try {
-      return await operation();
-    } catch (error) {
-      if (process.platform !== 'win32' || attempt >= 20 || !WINDOWS_LOCKS.has(error.code))
-        throw error;
-      await new Promise((done) => setTimeout(done, Math.min(25 * 2 ** attempt, 250)));
-    }
-  }
-}
-
-async function replaceFile(path, bytes) {
-  await mkdir(dirname(path), { recursive: true });
-  const temporary = `${path}.${randomUUID()}.tmp`;
-  try {
-    await writeFile(temporary, bytes);
-    await retry(() => rename(temporary, path));
-  } finally {
-    await rm(temporary, { force: true });
-  }
 }
 
 async function backupPaths(directory, prefix = '') {
@@ -207,6 +183,7 @@ export async function recoverInterruptedBuild(root, { log = console.log } = {}) 
       kept.push(path);
       continue;
     }
+    await mkdir(dirname(target), { recursive: true });
     await replaceFile(target, original);
     restored.push(path);
   }

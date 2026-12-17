@@ -53,8 +53,11 @@ export {
   blurTerrainBuildingCoverage,
   sampleTerrainBuildingCoverage,
   TERRAIN_BUILDING_COVERAGE_SIZE,
+  TERRAIN_BUILT_UP_CALIBRATION,
   type TerrainBuildingCoverage,
+  type TerrainUrbanGroundRamp,
   terrainBuildingCoverage,
+  terrainBuiltUpFloor,
   terrainUrbanGroundCoverage,
 } from './building-coverage';
 export {
@@ -75,6 +78,7 @@ export {
   setTerrainGroundCrownReach,
   setTerrainGroundOrigin,
   setTerrainGroundSnow,
+  setTerrainPavementRailFootprint,
   setTerrainPavementRain,
   type TerrainGroundCrownReach,
   type TerrainGroundMaterial,
@@ -439,7 +443,9 @@ export {
   prepareTerrainClassifiedCover,
   type TerrainClassifiedCover,
   type TerrainClassifiedCoverOptions,
+  type TerrainClassifiedFillOptions,
   terrainClassifiedCoverFor,
+  terrainClassifiedFillFor,
   withTerrainClassifiedCover,
 } from './classified-cover';
 export type {
@@ -463,6 +469,7 @@ export {
   type TerrainRoadGrading,
   type TerrainRoadGradingOptions,
   type TerrainRoadGroundCorrection,
+  type TerrainRoadGroundPreparation,
   withTerrainRoadGrading,
 } from './road-grading';
 export {

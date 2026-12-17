@@ -34,16 +34,19 @@ export const profiles = [
   { x: 204, back: -7.095, front: 2.645, grade: -10.357, crest: 15.426, east: 7.202 },
   { x: 217.35, back: -1.288, front: -0.725, grade: -11.771, crest: 14.334, east: 7.513 },
 ];
+// Generic rule: four west and five east roof-to-grade wings evenly spaced along the roof stretches
+// either side of the mapped crossing and the theatre, starting 0.5 m inside the mapped back edge,
+// 10 m half-width and 30 m run.
 export const stairPaths = [
-  [-218, 3.22, 10.7, 29],
-  [-193, -8.24, 9.32, 40],
-  [-161, -8.95, 9.27, 36.5],
-  [-131, -9.45, 10.95, 35],
-  [26, -18.02, 9.83, 34.5],
-  [68, -23.41, 10.74, 28.9],
-  [93, -28.54, 10.14, 27.7],
-  [119, -34.63, 11.46, 28],
-  [147, -41.34, 10.21, 24.3],
+  [-247.4, 32.61, 10, 30],
+  [-208.7, -7.02, 10, 30],
+  [-170.1, -9.1, 10, 30],
+  [-131.4, -9.36, 10, 30],
+  [29.3, -20.31, 10, 30],
+  [71.1, -27.71, 10, 30],
+  [112.9, -36.5, 10, 30],
+  [154.7, -45.48, 10, 30],
+  [196.5, -9.86, 10, 30],
 ];
 // EGM2008 regional bare-earth elevations (m), sampled for local footing interpolations.
 const bounds = [-274, -73, 223, 82];

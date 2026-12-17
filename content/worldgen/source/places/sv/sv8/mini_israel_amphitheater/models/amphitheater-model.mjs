@@ -21,7 +21,11 @@ const cladding = [0.052, 0.058, 0.056];
 const decks = [0.129, 0.133, 0.111];
 const seating = [0.35, 0.367, 0.251];
 const tint = (color, factor) => color.map((value) => value * factor);
-const stageWidth = 19.5;
+// Generic open-air fan: 20 rows at a 0.95 m tread between concentric arcs about the stage centre
+// (front row radius 12 m, back row 31 m) spanning 48 degrees either side of +Z. The stage spans the
+// chord of the front row and the retaining plinth extends 1.1 m beyond it on each side.
+const stageWidth = 17.84;
+const retainHalf = stageWidth / 2 + 1.1;
 const apronZ = 6.6;
 const stageY = 0.94;
 const apronY = 0.3;
@@ -30,31 +34,31 @@ const lastTierY = 4.83;
 const floorY = -2.9;
 const rowCount = 20;
 
-// Local +Z faces the audience. The two profiles trace the visible seating terrace edges.
+// Local +Z faces the audience. Both profiles sample their arcs at -48, -24, 0, 24 and 48 degrees.
 export const audienceFront = [
-  [-12.8, 13.9],
-  [-7.9, 11.1],
-  [0.7, 9.85],
-  [7.95, 9.22],
-  [13.3, 9.9],
+  [-8.92, 8.03],
+  [-4.88, 10.96],
+  [0, 12],
+  [4.88, 10.96],
+  [8.92, 8.03],
 ];
 export const audienceBack = [
-  [-19.85, 25.45],
-  [-10.2, 33.0],
-  [1.9, 32.16],
-  [14.1, 29.47],
-  [22.25, 21.2],
+  [-23.04, 20.74],
+  [-12.61, 28.32],
+  [0, 31],
+  [12.61, 28.32],
+  [23.04, 20.74],
 ];
 export const siteOutline = [
-  [-10.87, -4.39],
-  [11.62, -4.64],
-  [12.46, 4.92],
+  [-retainHalf, -4.4],
+  [retainHalf, -4.4],
+  [retainHalf, 6.75],
   ...[0, 0.15, 0.3, 0.391, 0.55, 0.7, 0.743, 0.85, 1]
     .map((progress) => terracePoint(1, progress, 0))
     .map(([x, , z]) => [x, z]),
   ...audienceBack.slice(0, -1).toReversed(),
-  [-12.8, 13.9],
-  [-10.83, 6.8],
+  audienceFront[0],
+  [-retainHalf, 6.75],
 ];
 
 const sectors = [
@@ -75,16 +79,7 @@ function profile(points, t) {
 
 export function terracePoint(t, progress, y) {
   const [x, z] = blend(profile(audienceFront, t), profile(audienceBack, t), progress);
-  // The west retaining wall bends inward by the visitor path.
-  const [edgeX, edgeZ] = blend(audienceFront.at(-1), audienceBack.at(-1), progress);
-  const pathX =
-    edgeZ <= 14.32
-      ? 15.28 + (14.32 - edgeZ) * 0.649
-      : edgeZ <= 18.29
-        ? 15.28 + (edgeZ - 14.32) * 1.39
-        : 20.8 + (edgeZ - 18.29) * 2.34;
-  const pathBend = Math.max(0, edgeX + 3.12 - pathX) * Math.pow(t, 4);
-  return [x - pathBend, y, z];
+  return [x, y, z];
 }
 
 function face(out, slot, corners, color) {
@@ -246,7 +241,7 @@ function truss(out, start, end, ribs) {
 function stage(out, detail) {
   const half = stageWidth / 2;
   const top = 8.62;
-  box(out, 'retaining', [-10.85, floorY, -4.3], [11.54, -0.19, 6.75], sand);
+  box(out, 'retaining', [-retainHalf, floorY, -4.3], [retainHalf, -0.19, 6.75], sand);
   box(out, 'platform', [-half, -0.19, -3.62], [half, stageY, apronZ], decks);
   box(out, 'platform', [-half, stageY, -3.48], [half, 5.02, -3.17], cladding);
   for (const side of [-1, 1]) {
@@ -274,8 +269,8 @@ function stage(out, detail) {
   for (let i = 0; i < audienceFront.length - 1; i++) {
     const t = i / (audienceFront.length - 1);
     const next = (i + 1) / (audienceFront.length - 1);
-    const innerA = [-10.85 + 22.39 * t, apronY, 6.61];
-    const innerB = [-10.85 + 22.39 * next, apronY, 6.61];
+    const innerA = [-retainHalf + 2 * retainHalf * t, apronY, 6.61];
+    const innerB = [-retainHalf + 2 * retainHalf * next, apronY, 6.61];
     face(
       out,
       'terraces',
@@ -284,8 +279,8 @@ function stage(out, detail) {
     );
   }
   for (const [t, x] of [
-    [0, -10.85],
-    [1, 11.54],
+    [0, -retainHalf],
+    [1, retainHalf],
   ]) {
     const rim = terracePoint(t, 0, apronY);
     const side = [[x, floorY, 6.61], [x, apronY, 6.61], rim, [rim[0], floorY, rim[2]]];
@@ -301,7 +296,7 @@ function stage(out, detail) {
   for (let x = -8.7; x <= 8.8; x += 1.16) {
     beam(out, 'platform', [x, stageY, -3.16], [x, 4.98, -3.16], 0.035, 0.04, decks);
   }
-  for (const x of [-13.1, 13.35]) {
+  for (const x of [-retainHalf, retainHalf]) {
     beam(out, 'rig', [x, -0.22, 7.6], [x, 6.26, 7.6], 0.11, 0.11, steel);
     beam(out, 'rig', [x - 0.56, 6.29, 7.6], [x + 0.56, 6.29, 7.6], 0.16, 0.15, steel);
   }

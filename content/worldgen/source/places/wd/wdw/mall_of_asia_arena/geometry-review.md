@@ -8,4 +8,6 @@ The first exact proposal passed its footprint check and showed dark roof shading
 
 The current master and all four LODs reproduce and verify at 788, 3,324, 5,008 and 6,936 triangles from skyline to closeup. The exterior approach elevations are medium-fi fits to retained terrain, rendered roadway grades and the documented stairs.
 
+Commercial imagery references were removed on 2026-12-15. The Coral canopy now mirrors the mapped Marina canopy, the Diokno entry is a generic estimate and the unsourced rooftop plant was removed.
+
 [Native placement review](native-placement-review.json)

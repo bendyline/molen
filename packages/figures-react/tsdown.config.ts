@@ -4,5 +4,5 @@ export default defineConfig({
   format: 'esm',
   dts: true,
   clean: true,
-  external: ['react', 'react/jsx-runtime', 'three', /^@bendyline\/molen-figures/],
+  deps: { neverBundle: ['react', 'react/jsx-runtime', 'three', /^@bendyline\/molen-figures/] },
 });

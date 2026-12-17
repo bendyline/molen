@@ -197,6 +197,20 @@ export class SailTrimmer {
  * weather wind; not weather.
  */
 export function earthPrevailingWind(latitude: number, seconds: number): [number, number, number] {
+  const veer = 12 * Math.sin(seconds / 47) + 5 * Math.sin(seconds / 13 + 1.3);
+  return prevailing(latitude, veer, 1 + 0.12 * Math.sin(seconds / 31 + 0.4));
+}
+
+/**
+ * The prevailing wind's mean at `latitude`, without its veering: a weather's mean wind
+ * (`atmosphere.windVelocity`), whose gusts and turbulence the weather's `wind` adds. Weather
+ * clouds drift on it, so it must not swing as the breeze a view sails by does.
+ */
+export function earthPrevailingMeanWind(latitude: number): [number, number, number] {
+  return prevailing(latitude, 0, 1);
+}
+
+function prevailing(latitude: number, veer: number, gain: number): [number, number, number] {
   const north = latitude >= 0;
   const band = Math.abs(latitude);
   // Compass bearing the wind blows from, degrees, and its mean speed.
@@ -206,8 +220,7 @@ export function earthPrevailingWind(latitude: number, seconds: number): [number,
       : band < 60
         ? [north ? 250 : 290, 7]
         : [north ? 80 : 100, 5];
-  const veer = 12 * Math.sin(seconds / 47) + 5 * Math.sin(seconds / 13 + 1.3);
-  const strength = speed * (1 + 0.12 * Math.sin(seconds / 31 + 0.4));
+  const strength = speed * gain;
   const bearing = (from + veer) * DEG;
   // Air moves toward the opposite bearing: east is +X, north is -Z.
   return [-Math.sin(bearing) * strength, 0, Math.cos(bearing) * strength];

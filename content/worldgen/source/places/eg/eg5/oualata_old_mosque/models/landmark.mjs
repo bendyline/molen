@@ -1,7 +1,6 @@
 import { withFootprintCaps } from '../../../../../../../../packages/worldgen/scripts/place-footprint-caps.mjs';
 import {
   extrude,
-  facade,
   fbox,
   outwardRing,
   quad4,
@@ -240,25 +239,6 @@ function hallWalls(out, tier) {
     topSlot: 'roof',
     topColor: roofClay,
   });
-  if (tier > 0) {
-    const [a, b] = hall.seam.map(X);
-    const F = facade(
-      a,
-      b.map((x, i) => x - a[i]),
-    );
-    fbox(
-      out,
-      'clayTrim',
-      F,
-      0.27,
-      F.length - 0.26,
-      roof + 0.004,
-      roof + 0.092,
-      -0.091,
-      0.09,
-      tint(roofClay, -0.048),
-    );
-  }
 }
 
 function minaret(out, tier) {

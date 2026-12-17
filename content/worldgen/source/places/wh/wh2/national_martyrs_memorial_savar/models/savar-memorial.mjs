@@ -17,7 +17,7 @@ const pavers = [0.4, 0.165, 0.111];
 const ref = 'palette:#ffffff';
 const concreteVariation = [0.96, 1.04, 0.96, 1.04, 0.97, 1.03, 1];
 
-// Relative heights, widths and folds are estimated from frontal, lateral and aerial photographs.
+// Relative heights, widths and folds are estimated from frontal, lateral and Commons drone photographs.
 // The 150 ft architectural height controls the model scale.
 const wallPairs = [
   { top: 14.4, width: 39.4, ridge: 13, wings: 7, apex: 10.6, thickness: 0.75 },
@@ -72,13 +72,24 @@ function wallPair(out, wall, index) {
   }
 }
 
+// Generic plinth rule from OSM way 174845812 (the triangular monument footprint) in model axes:
+// the top tread is the footprint's bounding rectangle, made symmetric about the model axis
+// (half the 56.7 m mapped front edge, front at the mapped front edge, rear at the mapped apex).
+// The five lower 0.76 m treads step outward from it, and the outer corners are chamfered by a quarter
+// of the outer half-width.
+const mappedHalfFront = 28.36;
+const mappedFront = 14.97;
+const mappedRear = -15.42;
+const treadDepth = 0.76;
+const outerExtension = 5 * treadDepth;
+
 function plinth(out, step) {
-  const margin = step * 0.76;
-  const halfWidth = 27.3 - margin;
-  const front = 20.6 - margin;
-  const rear = -18.2 + margin;
-  const diagonal = 7.9 - step * 0.56;
-  // Splayed brick treads around the base echo the diagonals of the immediate ceremonial terrace.
+  const margin = step * treadDepth;
+  const halfWidth = mappedHalfFront + outerExtension - margin;
+  const front = mappedFront + outerExtension - margin;
+  const rear = mappedRear - outerExtension + margin;
+  const diagonal = (mappedHalfFront + outerExtension) / 4 - step * 0.56;
+  // Chamfered brick treads step down around the base.
   const outline = [
     [-halfWidth + diagonal, front],
     [halfWidth - diagonal, front],

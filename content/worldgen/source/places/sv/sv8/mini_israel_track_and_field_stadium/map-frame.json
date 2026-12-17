@@ -2,15 +2,15 @@
   "format": "molen/structure-map-frame@1",
   "candidateId": "mini_israel_track_and_field_stadium",
   "anchor": [
-    34.96860502698082,
-    31.8422112280135
+    34.9685545,
+    31.8423048
   ],
-  "heading": 2.1990743615509407,
+  "heading": -0.6532,
   "coordinateSpace": "model-local-xz",
-  "axis": "+Y up. +Z follows the straights toward the nearer bend and the photograph. +X points toward the photographed grandstand.",
+  "axis": "+Y up. +Z follows the straights. +X points toward the grandstand on the home straight.",
   "source": "https://build.protomaps.com/20261115.pmtiles",
-  "sourceUrl": "https://virtualglobetrotting.com/map/mini-israel-track-and-field-stadium/view/google/",
-  "identityStatus": "archived-photo-footprint-reconstructed-beside-teddy",
+  "sourceUrl": "https://www.openstreetmap.org/way/101775598",
+  "identityStatus": "generic-track-in-mapped-lawn-beside-teddy",
   "mappedIdentity": {
     "siteCandidateId": "mini_israel",
     "wikidataId": "Q456800",
@@ -21,91 +21,37 @@
   "geometry": {
     "outline": [
       [
-        -2.33,
-        -3.22
+        -2.1004,
+        -3.7882
       ],
       [
-        -2.49,
-        -2.99
+        -2.1004,
+        3.7882
       ],
       [
-        -2.49,
-        3.03
+        3.3154,
+        3.7882
       ],
       [
-        -2.3,
-        3.24
+        3.3154,
+        -3.7882
       ],
       [
-        2.84,
-        3.24
-      ],
-      [
-        3.04,
-        3.05
-      ],
-      [
-        3.04,
-        -3.01
-      ],
-      [
-        2.85,
-        -3.22
-      ],
-      [
-        -2.33,
-        -3.22
+        -2.1004,
+        -3.7882
       ]
     ],
-    "refinedWgs84Footprint": [
-      [
-        34.968592613841324,
-        31.842178989748025
-      ],
-      [
-        34.968595427883635,
-        31.842179038703705
-      ],
-      [
-        34.96864435546592,
-        31.842209234288397
-      ],
-      [
-        34.96864494039171,
-        31.842211599449108
-      ],
-      [
-        34.96861459138795,
-        31.842247087802555
-      ],
-      [
-        34.96861186626684,
-        31.84224751565583
-      ],
-      [
-        34.96856261358433,
-        31.8422171194486
-      ],
-      [
-        34.96856202865854,
-        31.842214754288012
-      ],
-      [
-        34.968592613841324,
-        31.842178989748025
-      ]
-    ],
-    "basis": "The plinth is a reconstruction fitted to the archived photo at its retained camera position. The signed footprint clears the neighboring exhibit and the PMTiles path."
+    "basis": "Generic fit re-derived on 2026-12-15. The centre is the point inside the largest circle free of mapped OpenStreetMap footways and water in the lawn east of way 101775598 (16.6 m around the Teddy Stadium exhibit) that lies farthest from mapped footways and from a 5.1 m circle around Teddy; it is 11.4 m from both. The straights run parallel to Teddy’s long axis, the nearest segment of way 101775598. The plinth is the generic track footprint."
   },
   "orientationControl": {
     "status": "reviewed-reconstruction",
-    "headingRadians": 2.1990743615509407,
-    "uncertaintyDegrees": 8,
+    "headingRadians": -0.6532,
+    "uncertaintyDegrees": 90,
     "reviewedOn": "2026-11-19",
-    "basis": "The traced parallel infield edges supply the long axis in the camera projection. The visible bend and grandstand fix its sign. The absolute dimensions are estimated.",
+    "basis": "Generic: the straights run parallel to the Teddy Stadium exhibit’s long axis, itself parallel to the nearest segment of OpenStreetMap footway way 101775598. No open source fixes the real axis or the stand side.",
     "referencePages": [
-      "https://virtualglobetrotting.com/map/mini-israel-track-and-field-stadium/view/google/",
-      "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?cb_client=maps_sv.tactile&w=768&h=768&panoid=2ACobPdxmgqu6abOBtDqVA&yaw=242.13&pitch=-6.3&thumbfov=68"
+      "https://www.openstreetmap.org/way/101775598",
+      "https://en.wikipedia.org/wiki/Running_track"
     ]
   },
   "terrain": {
@@ -139,43 +85,25 @@
         "sha256": "sha256:60c8ca43d79f030c76883665fe095013e5d86afc057186765777a16489a4494b"
       }
     ],
-    "modelOriginMeters": 173.63,
+    "modelOriginMeters": 173.878,
     "siteGrade": {
-      "name": "Mini Israel track and field exhibit in the 2012 photograph",
+      "name": "Mini Israel track and field exhibit, generic plinth",
       "anchor": [
-        34.96860502698082,
-        31.8422112280135
+        34.9685545,
+        31.8423048
       ],
-      "heading": 2.1990743615509407,
+      "heading": -0.6532,
       "bounds": [
-        -2.3655,
-        -3.059,
-        2.888,
-        3.078
+        -2,
+        -3.69,
+        3.22,
+        3.69
       ],
-      "elevation": 173.58,
+      "elevation": 173.828,
       "blend": 4.2,
       "validFrom": "2012-05-17",
       "validUntil": "2012-05-18",
-      "basis": "A shallow grade supports the reconstructed display plinth during the 2012 visitor-photo view. The original terrain returns before the mapped path and the grade is inactive outside that date.",
-      "elevationProfile": [
-        [
-          -3.059,
-          173.58
-        ],
-        [
-          3.078,
-          173.58
-        ],
-        [
-          5.31,
-          174.014
-        ],
-        [
-          7,
-          174.13
-        ]
-      ]
+      "basis": "A shallow grade supports the generic display plinth during the nominal 2012 display window. Its level keeps the earlier 0.05 m offset below the model origin, shifted by the Terrarium difference between the old and new anchors; it has not been re-sampled. The grade is inactive outside that date."
     }
   }
 }

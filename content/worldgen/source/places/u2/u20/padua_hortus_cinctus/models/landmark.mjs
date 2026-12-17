@@ -455,7 +455,8 @@ function gardens(out, tier) {
     const a = (i * tau) / strips;
     if (Math.abs(Math.sin(a * 2)) < 0.23) continue;
     for (let band = 0; band < 3; band++) {
-      const r = 30.2 + band * 2.53;
+      // Bands start 1.25 m outside the OSM circular footway (way 58670947, radius about 31 m).
+      const r = 32.25 + band * 2.53;
       const points = [
         polar(r, a - 0.016),
         polar(r, a + 0.016),

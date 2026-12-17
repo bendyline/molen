@@ -32,6 +32,30 @@ export interface ConsoleView {
 }
 
 /**
+ * The shape of `box`'s picture seen along `view` (width / height, `view.margin` included): a
+ * rectangle of this aspect holds it with no room to spare.
+ */
+export function pictureAspect(box: THREE.Box3, view: ConsoleView): number {
+  const camera = fitCamera(box, view, 1);
+  const min = new THREE.Vector3(Infinity, Infinity, Infinity);
+  const max = new THREE.Vector3(-Infinity, -Infinity, -Infinity);
+  const corner = new THREE.Vector3();
+  for (let i = 0; i < 8; i++) {
+    corner
+      .set(
+        i & 1 ? box.max.x : box.min.x,
+        i & 2 ? box.max.y : box.min.y,
+        i & 4 ? box.max.z : box.min.z,
+      )
+      .project(camera);
+    min.min(corner);
+    max.max(corner);
+  }
+  const height = max.y - min.y;
+  return height > 1e-6 ? (max.x - min.x) / height : 1;
+}
+
+/**
  * A camera looking at `box` along `view.direction`, its projection centered and fitted to a
  * rectangle of `aspect` (width / height).
  */
@@ -125,6 +149,11 @@ export const PEDAL_VIEW: ConsoleView = {
  * reads as leaning toward the viewer.
  */
 export const PEDAL_LEAN: number = THREE.MathUtils.degToRad(33);
+/**
+ * A door handle from the seat beside it, nearly head-on and a little above, so the lever's top
+ * edge catches the light and its swing down reads.
+ */
+export const DOOR_VIEW: ConsoleView = { direction: new THREE.Vector3(0.1, 0.26, -1), margin: 1.08 };
 /** A steering wheel or helm from the driver's seat, nearly square-on. */
 export const WHEEL_VIEW: ConsoleView = { direction: new THREE.Vector3(0, 0.32, -1), margin: 1.08 };
 /** Handlebars from above and behind the rider. */

@@ -453,6 +453,8 @@ function steelArch(out, F, route, detail, y, tone) {
       beam(out, 'steel', point(F.at(t, d), low), point(F.at(t, d), hi), 0.72, 0.74, tone);
     }
   }
+  // Pylons flank the deck at each arch end. `pylonTop` is a surveyed top height on the model's
+  // datum; without one they stand a nominal 21.1 m above the deck.
   for (const t of [a, b]) {
     for (const d of [-w * 0.525, w * 0.525])
       footing(
@@ -463,7 +465,7 @@ function steelArch(out, F, route, detail, y, tone) {
         Math.min(w * 0.21, 12),
         17,
         route.floor ?? -3,
-        y(t) + 21.1,
+        route.pylonTop ?? y(t) + 21.1,
         'stone',
         lightStone,
       );

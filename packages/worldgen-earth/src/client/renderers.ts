@@ -910,10 +910,13 @@ export function createWorldgenSemanticRenderers(
   let focusReach = FOCUS_REACH;
   // Each style's distant looks, worked out once for every coarse tile's shells.
   const distantLookSamples = new Map<string, (DistantLook | undefined)[]>();
-  // Distant levels stand in for textured buildings, so they carry the textures' mean brightness.
+  // Distant levels stand in for textured buildings, so they carry the textures' mean brightness:
+  // box stand-ins at TEXTURED_SURFACE_MEAN (their colors are `standInTint`s), and a building
+  // cell's plain levels colored 1 (its vertex colors carry each surface's own mean).
   const flatMaterials = options.lodPolicy
     ? createVertexColorMaterialSet({ surfaceMean: TEXTURED_SURFACE_MEAN, ...decorate })
     : undefined;
+  const cellFlatMaterial = flatMaterials?.meanColoredMaterialFor('wall', 'palette:#ffffff');
   const models = options.models;
   const structureModels = options.structureModels ?? models;
   const structureObjects = options.structureObjects;
@@ -1231,6 +1234,11 @@ export function createWorldgenSemanticRenderers(
                   // one draw again beyond it.
                   detailCells: { size: PLANT_DETAIL_CELL_METERS / metersPerUnit },
                   stagger: 0.06,
+                  // A coarser tile widens the crowns it keeps; they ease to the finer tile's
+                  // size as it nears taking over, so none shrinks as the tiles change hands.
+                  ...(coarse && set.finer !== undefined && context.refinement !== undefined
+                    ? { handover: context.refinement }
+                    : {}),
                   ...(options.lodPolicy ? { screenSpace: options.lodPolicy } : {}),
                   ...(vanishPixels !== undefined ? { vanishPixels } : {}),
                 },
@@ -1444,19 +1452,13 @@ export function createWorldgenSemanticRenderers(
   ): Promise<THREE.Group> {
     const group = new THREE.Group();
     group.name = `${name}:architecture`;
-    if (output.buildingCells && options.lodPolicy && flatMaterials) {
+    if (output.buildingCells && options.lodPolicy && cellFlatMaterial) {
       const policy = options.lodPolicy;
       try {
         const assembly: Promise<void>[] = [];
         for (const cell of output.buildingCells) {
           const create = (): THREE.Object3D =>
-            createBuildingCellLod(
-              cell,
-              materials,
-              flatMaterials.materialFor('wall', 'palette:#ffffff'),
-              policy,
-              `${name}:buildings`,
-            );
+            createBuildingCellLod(cell, materials, cellFlatMaterial, policy, `${name}:buildings`);
           if (context.admission) {
             // Queue independent cells together. Awaiting each admission separately imposes
             // one animation frame per cell even when the frame still has ample work budget.
@@ -1490,11 +1492,11 @@ export function createWorldgenSemanticRenderers(
       }
     } else if (output.buildings !== undefined)
       group.add(
-        options.lodPolicy && flatMaterials
+        options.lodPolicy && cellFlatMaterial
           ? createBuildingDetailLod(
               output.buildings,
               materials,
-              flatMaterials.materialFor('wall', 'palette:#ffffff'),
+              cellFlatMaterial,
               options.lodPolicy,
               `${name}:buildings`,
               worldgenBuildingCellSize(

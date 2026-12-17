@@ -110,9 +110,9 @@ it('reproduces the untouched historical draft and binds the southern entrance to
   expect(frame.coordinateSpace).toBe('model-local-xz');
   expect(s.sourceFacts.publishedRoofHeightMeters).toBe(135);
   expect(s.sourceFacts.publishedTipHeightMeters).toBe(150);
-  expect(s.sourceFacts.entranceLandingReconstructedMeters).toBe(0.45);
+  expect(s.sourceFacts.entranceLandingReconstructedMeters).toBe(0.3);
 });
-it('retains full beacon, four corner pods, open crown galleries, five canopy columns and raised landing at every level', async () => {
+it('retains full beacon, four corner pods, open crown galleries, four canopy columns and raised landing at every level', async () => {
   for (const name of ['skyline', 'district', 'street', 'closeup']) {
     const bytes = await readFile(`${runtime}/model.${name}.glb`),
       g = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12))),
@@ -120,13 +120,13 @@ it('retains full beacon, four corner pods, open crown galleries, five canopy col
       ps = g.meshes.flatMap((m) => m.primitives).map((p) => g.accessors[p.attributes.POSITION]);
     expect(Math.max(...ps.map((p) => p.max[1])), `${name} full beacon`).toBe(150);
     expect(Math.min(...ps.map((p) => p.min[1])), `${name} ground`).toBe(0);
-    for (const x of [-7.1, -3.6, 0, 3.6, 7.1]) {
+    for (const x of [-6.2, -1.8, 1.8, 6.2]) {
       const d = nearest(ts, [x + 0.36, 2, 35], [0, 0, -1]);
-      expect(d, `${name} canopy column`).toBeGreaterThan(5.7);
-      expect(d, `${name} canopy column`).toBeLessThan(6.1);
+      expect(d, `${name} canopy column`).toBeGreaterThan(6.4);
+      expect(d, `${name} canopy column`).toBeLessThan(6.8);
     }
     expect(nearest(ts, [0.36, 1, 26], [0, -1, 0]), `${name} raised entry steps`).toBeCloseTo(
-      0.55,
+      0.7,
       3,
     );
     for (const x of [-10.8, 10.8])

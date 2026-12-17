@@ -387,7 +387,7 @@ function build(out, lod) {
   for (const group of plan.wallTowerGroups) tower(out, group, lod);
   for (const body of plan.masses) range(out, body, lod);
   for (const keep of plan.upperKeeps) range(out, { ...keep, elevated: true }, lod);
-  interiorBastion(out, lod);
+  if (plan.interiorBastion) interiorBastion(out, lod);
   for (const rocks of plan.rockOutcrops) outcrop(out, rocks, lod);
 }
 

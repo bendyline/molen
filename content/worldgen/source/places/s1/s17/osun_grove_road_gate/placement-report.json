@@ -3,7 +3,7 @@
   "assetId": "molen.worldgen.structure.osun_grove_road_gate",
   "sourceHash": "sha256:a86032d2f1f067b5afbbc165658131a8a7840a450ed272e424c8a6c43714e738",
   "runtimeHash": "sha256:5e5dadc4616bfa206a450a1879b9b074fdc3876d37dd4ede5fe283cb8b0cd7be",
-  "inputHash": "sha256:beb47eff3ed78cff38d172b5d487363bbd3c800db463f07ecb439d4ea8112a2b",
+  "inputHash": "sha256:c4d7be1ca937d21b5c0dea067f5fe31a4da43893e2dc37c29dec15208f841549",
   "entry": {
     "id": "osun.grove.road.gate",
     "title": "Osun Grove road entrance gate",
@@ -12,7 +12,7 @@
       4.550513045339727,
       7.7589503179338015
     ],
-    "heading": 2.5596875354384965,
+    "heading": 2.3213233492337237,
     "datum": "terrain",
     "elevation": 0,
     "orientation": "fixed",
@@ -20,7 +20,7 @@
     "minLevel": 16,
     "status": "preview",
     "source": "https://build.protomaps.com/20261115.pmtiles",
-    "note": "The vehicle opening follows the existing PMTiles approach. The town-facing angle follows the photographed facade. The mapped road location is 3.55 m northwest of the overhead trace, and the placement is an approximate visualization.",
+    "note": "The gate stands on the mapped road centerline at the crossing, with its piers square to the road (OSM way 425244613) and its carved face toward town as photographed. The model is scaled by 0.929 so the central vehicle opening is 6.0 m, two generic 3.0 m lanes. The placement is an approximate visualization.",
     "terrainReference": {
       "anchor": [
         4.550513045339727,
@@ -28,7 +28,12 @@
       ],
       "modelHeight": 0,
       "basis": "Terrarium sample at the mapped crossing on the road centerline."
-    }
+    },
+    "scale": [
+      0.929,
+      0.929,
+      0.929
+    ]
   },
   "placementHash": "sha256:976fc1a81fc8ce37131a3035604ec174982375402fb195bf3bb34c66af5e7dcf",
   "status": "reviewed-source-aligned-with-road-fallback",
@@ -56,7 +61,7 @@
     "differenceBetweenPhotoAndRoadNormalDegrees": 13.62,
     "roadPolylinesModified": false,
     "minimumTestedClearanceWidthInGateFrameMeters": 5.1,
-    "notes": "The existing pavement passes through the open iron leaves. Eight sampled heights between 0.27 and 2.9 m clear the reported width in all four detail levels. The piers reach the native field outside the sampled road surface. The estimate follows PMTiles where it differs from the overhead trace.",
+    "notes": "The existing pavement passes through the open iron leaves. Eight sampled heights between 0.27 and 2.9 m clear the reported width in all four detail levels. The piers reach the native field outside the sampled road surface. The estimate follows PMTiles.",
     "comparedPoses": [
       {
         "name": "aerial",
@@ -1275,7 +1280,7 @@
       "minLevel": 16,
       "status": "preview",
       "source": "https://build.protomaps.com/20261115.pmtiles",
-      "note": "The vehicle opening follows the existing PMTiles approach. The town-facing angle follows the photographed facade. The mapped road location is 3.55 m northwest of the overhead trace, and the placement is an approximate visualization.",
+      "note": "The gate stands on the mapped road centerline at the crossing, with its piers square to the road (OSM way 425244613) and its carved face toward town as photographed. The model is scaled by 0.929 so the central vehicle opening is 6.0 m, two generic 3.0 m lanes. The placement is an approximate visualization.",
       "terrainReference": {
         "anchor": [
           4.550539925694466,
@@ -1568,7 +1573,7 @@
     "limitation": "The short road section under tree cover remains interpolated. The road-centered preview stays active if the source lacks the expected segment or has finer native feature tiles."
   },
   "signedOrientation": {
-    "evidenceHash": "sha256:e9a5de342fd1585b76786aa9b189759bc2a9076848d7d7d75c24587e107e22e1",
+    "evidenceHash": "sha256:f02bde7df913e3b8e5ffbd7260842e1ff8e376969d7d0a30906f7505fc52c5db",
     "measuredHeadingRadians": 2.5596875354384965,
     "bearingTrueDegrees": 33.34,
     "traceDifferenceDegrees": 0.707,
@@ -1602,7 +1607,7 @@
           "minLevel": 16,
           "status": "preview",
           "source": "https://build.protomaps.com/20261115.pmtiles",
-          "note": "The vehicle opening follows the existing PMTiles approach. The town-facing angle follows the photographed facade. The mapped road location is 3.55 m northwest of the overhead trace, and the placement is an approximate visualization.",
+          "note": "The gate stands on the mapped road centerline at the crossing, with its piers square to the road (OSM way 425244613) and its carved face toward town as photographed. The model is scaled by 0.929 so the central vehicle opening is 6.0 m, two generic 3.0 m lanes. The placement is an approximate visualization.",
           "terrainReference": {
             "anchor": [
               4.550513045339727,
@@ -1905,7 +1910,7 @@
           "minLevel": 16,
           "status": "preview",
           "source": "https://build.protomaps.com/20261115.pmtiles",
-          "note": "The vehicle opening follows the existing PMTiles approach. The town-facing angle follows the photographed facade. The mapped road location is 3.55 m northwest of the overhead trace, and the placement is an approximate visualization.",
+          "note": "The gate stands on the mapped road centerline at the crossing, with its piers square to the road (OSM way 425244613) and its carved face toward town as photographed. The model is scaled by 0.929 so the central vehicle opening is 6.0 m, two generic 3.0 m lanes. The placement is an approximate visualization.",
           "terrainReference": {
             "anchor": [
               4.550539925694466,
@@ -2192,5 +2197,5 @@
       }
     ]
   },
-  "review": "The town-facing facade matches the entrance photos and the overhead pier line. The shipped source correction uses the aerial anchor and clears 5.3 m across the gate. The road-centered fallback is 3.55 m northwest and clears 5.1 m on the retained baseline road. Both were rendered at all four levels using the owning tile’s terrain, with no host sampler. Terrain under the piers and other mapped features were retained. The short road curve under the canopy is estimated."
+  "review": "The town-facing facade matches the entrance photos, and the gate stands square to the mapped road at the crossing. The earlier checks cleared 5.3 m across the gate at the corrected road position and 5.1 m on the retained baseline road. Both were rendered at all four levels using the owning tile’s terrain, with no host sampler. Terrain under the piers and other mapped features were retained. The short road curve under the canopy is estimated. Commercial imagery references were removed on 2026-12-15; the gate now turns square to the mapped road (about 13.6° from the imagery pier line), is scaled by 0.929 to a generic 6.0 m vehicle opening, and the imagery-traced span and aerial anchor were dropped."
 }

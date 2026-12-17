@@ -1,4 +1,4 @@
-/** The present recumbent outdoor cast, traced fragment by fragment from an overhead photograph. */
+/** The present recumbent outdoor cast, traced fragment by fragment from a published near-vertical display photograph. */
 import {
   loft,
   normalFor,

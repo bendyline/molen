@@ -226,7 +226,7 @@ function stair(out, level) {
   const ul = -1.44,
     ur = 0.1,
     v0 = 2.27,
-    v1 = 4.85,
+    v1 = v0 + 11 * 0.25, // Generic 0.25 m going for the eleven photographed steps.
     y = 0.53;
   const count = level === 0 ? 7 : 11;
   const rise = 1.441 / count;
@@ -245,15 +245,32 @@ function stair(out, level) {
   }
   const a = [ul - 0.17, 3.09, 2.21],
     b = [ur + 0.17, 3.09, 2.21],
-    c = [ur + 0.17, 1.8, 4.93],
-    d = [ul - 0.17, 1.8, 4.93];
+    c = [ur + 0.17, 1.8, v1 + 0.08],
+    d = [ul - 0.17, 1.8, v1 + 0.08];
   pitch(out, [d, c, b, a], shingle);
   for (const x of [ul - 0.02, ur + 0.02]) {
     beam(out, 'frame', [x, -0.032, v1], [x, 1.42, v0], 0.091, 0.149, shadow);
-    beam(out, 'frame', [x, grade(x, 4.61) - 0.09, 4.65], [x, 1.92, 4.65], 0.09, 0.087, timber);
+    beam(
+      out,
+      'frame',
+      [x, grade(x, v1 - 0.24) - 0.09, v1 - 0.2],
+      [x, 1.92, v1 - 0.2],
+      0.09,
+      0.087,
+      timber,
+    );
     if (level > 0) {
       beam(out, 'frame', [x, 1.48, v0], [x, 0.32, v1], 0.071, 0.096, timber);
-      beam(out, 'frame', [x, grade(x, 3.78) - 0.13, 3.77], [x, 2.39, 3.77], 0.086, 0.091, timber);
+      const mid = (v0 + v1) / 2 + 0.21;
+      beam(
+        out,
+        'frame',
+        [x, grade(x, mid + 0.01) - 0.13, mid],
+        [x, 2.39, mid],
+        0.086,
+        0.091,
+        timber,
+      );
     }
   }
   if (level > 0) {

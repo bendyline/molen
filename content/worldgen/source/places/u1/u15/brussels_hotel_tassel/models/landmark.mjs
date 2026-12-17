@@ -109,8 +109,10 @@ function roof(out, slot, box, low, high, color, inset, run) {
   fan(out, slot, ridge, color);
 }
 function volumes(out, level) {
-  const frontBack = -1.31,
-    rearStart = 5.82,
+  // Front block, glass-roofed link and rear block (Wikipedia) take equal generic thirds of the mapped
+  // body between the street front (-8.307) and the mapped garden bow (10.835).
+  const frontBack = -1.926,
+    rearStart = 4.455,
     rearBow = 10.835;
   const frontRing = outwardRing(cutHalf(local, frontBack, false));
   const middleRing = cutHalf(cutHalf(local, frontBack, true), rearStart, false);

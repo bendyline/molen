@@ -10,7 +10,7 @@
   "axis": "+X east, +Z south.",
   "positionReference": {
     "source": "https://www.openstreetmap.org/way/437018388",
-    "method": "Raw way 437018388 fits the archived cavea. The observed arena wall and stage north of the mapped seating use registered aerial controls. The localized cap meets the pinned Terrarium at its perimeter."
+    "method": "Raw way 437018388 fits the archived cavea. The arena wall follows the mapped inner cavea edge, and the stage north of it follows Vitruvian proportions clear of the mapped footway (layoutBasis in site-controls.json). Commercial imagery references were removed on 2026-12-15. The localized cap meets the pinned Terrarium at its perimeter."
   },
   "geometry": {
     "outline": [
@@ -120,10 +120,16 @@
     ],
     "independentFeatures": [17597176207247, 17604265918051, 17599891294278, 17599891294279],
     "bowl": {
-      "outerCircle": { "center": [-0.45857045749425007, 3.214389696703182], "radius": 25.65 },
-      "innerCircle": { "center": [-0.21126001829472385, 1.5060636985741664], "radius": 15.34 },
+      "outerCircle": {
+        "center": [-0.45857045749425007, 3.214389696703182],
+        "radius": 25.65
+      },
+      "innerCircle": {
+        "center": [0.700371, 0.182153],
+        "radius": 13.87
+      },
       "endDegrees": [-88.2, 88.2],
-      "innerEndDegrees": [-90, 88.8],
+      "innerEndDegrees": [-88.2, 88.2],
       "passageT": 0.63,
       "upperT": 0.738,
       "lowerRows": 12,
@@ -133,13 +139,6 @@
       "passageY": 2.67,
       "upperY": 3.16,
       "crestY": 5.22
-    },
-    "survey": {
-      "aerialSource": "sha256:d03940e831d3d0c677c21e4e1028e0bc6000bc5268338c254fc941851c35e971",
-      "zoom": 19,
-      "tileOrigin": [304841, 205236],
-      "archiveFragments": 1,
-      "separateFootway": 35185676509764
     }
   },
   "elements": [

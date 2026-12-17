@@ -8,4 +8,4 @@ Four levels retain1000 /3620 /15016 /44660 triangles and1 /4 /4 /4 draws. Four r
 
 All16641 GSI5A ground samples reproduce exactly from two saved native tiles. Scene/grid/descriptor/heightfield bytes are unchanged. Datum1.7483m at dry approach[0,14.5], mapped footprint relief approximately−0.160..+0.078m and footing-perimeter relief−0.160..+0.082m support own footing−0.65..+0.2m and threshold+0.32m. No fitting/flattening/NoData fill. Native map numeric coordinates, anchor and heading remain unchanged. Other host DEMs and exact entry azimuth remain unverified; footprint replacement is disabled.
 
-Input: `sha256:f279b3f2d61c098af45f6e6051cd9b9203ca7c76ad8d2c8add2abb7043aded39`. Source: `sha256:3a861f406ac0673bc69257ed988f3780f2d12484d4ad8df45b9b6776f70dabe6`. Runtime: `sha256:5feedbbe07f929049fd195930cced14404e57c6ebfd2f0649ec876695d02f1e7`.
+Input: `sha256:8067472badb1c87a90fab2064174a856d15f3ee9ae390b50d33ef42b5823a7d6`. Source: `sha256:3a861f406ac0673bc69257ed988f3780f2d12484d4ad8df45b9b6776f70dabe6`. Runtime: `sha256:5feedbbe07f929049fd195930cced14404e57c6ebfd2f0649ec876695d02f1e7`.

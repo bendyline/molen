@@ -2493,6 +2493,16 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "verified": "2026-11-26"
     },
+    "molen-synth-rough-ground": {
+      "site": "molen",
+      "title": "Rough ground: tire and suspension rumble, uneven bumps and a light scrub of soil",
+      "author": "Molen contributors",
+      "page": "tools/synth.mjs",
+      "synth": "rough-ground",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-16"
+    },
     "molen-synth-stall-horn": {
       "site": "molen",
       "title": "Stall warning horn",
@@ -6558,6 +6568,27 @@
           "start": 14,
           "duration": 15,
           "crossfade": 1.8,
+          "loopPadding": 0.1
+        }
+      ]
+    },
+    "vehicle.tire.rough": {
+      "kind": "loop",
+      "bus": "sfx",
+      "channels": 1,
+      "loudness": -20,
+      "spatial": {
+        "refDistance": 3,
+        "maxDistance": 80
+      },
+      "description": "Generated rough-ground rumble: tires and suspension working over uneven ground.",
+      "tags": ["vehicle", "tire", "rough", "generated"],
+      "clips": [
+        {
+          "origin": "molen-synth-rough-ground",
+          "file": "rough-ground.wav",
+          "duration": 5.944308390022676,
+          "periodic": true,
           "loopPadding": 0.1
         }
       ]

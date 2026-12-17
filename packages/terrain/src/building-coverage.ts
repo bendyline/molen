@@ -1,7 +1,7 @@
 /**
  * Built-up density from a semantic tile's own footprints, for ground and height priors, and the
- * coverage urban ground paves by: those footprints raised to the tile's built-up evidence
- * (`terrainUrbanGroundCoverage`).
+ * coverage urban ground paves by: those footprints raised to the tile's built-up evidence, read
+ * against them (`terrainUrbanGroundCoverage`, `terrainBuiltUpFloor`).
  */
 import { pointInPolygon, polygonArea, polygonBounds } from './polygon';
 import type { TerrainSemanticPolygon, TerrainSemanticTile } from './semantic-types';
@@ -142,11 +142,20 @@ export const TERRAIN_URBAN_GROUND_CLASSIFIED_CLASSES: readonly string[] = ['fore
  * quayside cells, about a quarter water, read 20-31% where the land behind them reads 41-51%.
  * Each cell's share is read over its land, from the tile's mapped water (polygons only), and a
  * cell under `BUILT_UP_LAND_FLOOR` land is scaled as though it held that much.
+ *
+ * The evidence is then read against the footprints (`terrainBuiltUpFloor`): where the map's
+ * footprints account for most of what it sees, its surplus is the layer's own reading of a
+ * low-rise neighbourhood (eaves, sheds, drives, mixed pixels), not missing buildings, and only
+ * part of it stands; where they account for little, it stands in full. Pass
+ * `{ calibrated: false }` for the evidence as measured (container-yards.ts compares it with
+ * the footprints itself).
  */
 export function terrainUrbanGroundCoverage(
   tile: Pick<TerrainSemanticTile, 'buildings' | 'buildingCoverage' | 'builtUp' | 'water'>,
   size: number = TERRAIN_BUILDING_COVERAGE_SIZE,
+  options: { calibrated?: boolean } = {},
 ): TerrainBuildingCoverage {
+  const calibrated = options.calibrated ?? true;
   const coverage = terrainBuildingCoverage(tile, size);
   const evidence = tile.builtUp;
   if (evidence === undefined) return coverage;
@@ -181,13 +190,68 @@ export function terrainUrbanGroundCoverage(
         share = Math.min(1, built / Math.max(BUILT_UP_LAND_FLOOR, land));
         onLand.set(index, share);
       }
-      if (share > (cells[row * size + col] as number)) cells[row * size + col] = share;
+      const footprints = cells[row * size + col] as number;
+      cells[row * size + col] = calibrated
+        ? terrainBuiltUpFloor(footprints, share)
+        : Math.max(footprints, share);
     }
   return coverage;
 }
 
 /** Least land share a built-up evidence cell is read over (see `terrainUrbanGroundCoverage`). */
 export const BUILT_UP_LAND_FLOOR = 0.25;
+
+/**
+ * How built-up evidence is read against a tile's footprints (`terrainBuiltUpFloor`): the share
+ * of the evidence that stands where the footprints account for `complete` or more of it
+ * (`scale`), and the footprint share of the evidence at or below which it stands in full
+ * (`missing`), with a straight blend between.
+ *
+ * A 10 m settlement layer (GHSL BUILT-S) reads a low-rise neighbourhood as more built than its
+ * footprints: a pixel at a roof's edge counts part built, and eaves, sheds, carports and drives
+ * read as roof. Where the map's footprints are complete, the median 76 m coverage cell of
+ * zoom-15 tiles measured (December 2026; hd tier 20261127 with Overture's buildings, GHSL
+ * BUILT-S 2020 at level 10):
+ *
+ * | Tile | Footprints | Evidence | Ratio |
+ * | --- | --- | --- | --- |
+ * | Cupertino suburbs (3 tiles) | 22-28% | 30-35% | 0.70-0.84 |
+ * | Phoenix suburb | 22% | 35% | 0.66 |
+ * | London, terraced houses | 24% | 34% | 0.78 |
+ * | Seattle, Wallingford | 26% | 31% | 0.87 |
+ * | San Francisco, Outer Sunset | 35% | 37% | 0.95 |
+ * | Monrovia, Lakpazee (houses ~70 m²) | 29% | 43% | 0.70 |
+ *
+ * Raised to the evidence, those suburbs paved 30-58% of their ground grey on the residential
+ * ramp, against 3-29% on their footprints alone, and their yards turned into one grey wash with
+ * green threads where the evidence crossed the ramp (most visible from the air). Read with this
+ * calibration they pave 6-38%. Where the footprints account for little (a port's container
+ * stacks: Oakland, 0.05; unmapped buildings) the evidence stands as before: Oakland's port
+ * paves 56%, Seattle's SoDo freight yards 52% (55% raw), Shinagawa's terminal 36% (44% raw).
+ * Dense centres, where footprints exceed the evidence, are unchanged.
+ */
+export const TERRAIN_BUILT_UP_CALIBRATION = {
+  scale: 0.75,
+  missing: 0.4,
+  complete: 0.6,
+} as const;
+
+/**
+ * Coverage of a cell whose footprints cover `footprints` of it and whose built-up evidence says
+ * `evidence`: the footprints, raised to the share of the evidence that `calibration` (default
+ * `TERRAIN_BUILT_UP_CALIBRATION`) lets stand. Never below the footprints.
+ */
+export function terrainBuiltUpFloor(
+  footprints: number,
+  evidence: number,
+  calibration: { scale: number; missing: number; complete: number } = TERRAIN_BUILT_UP_CALIBRATION,
+): number {
+  if (!(evidence > footprints)) return footprints;
+  const { scale, missing, complete } = calibration;
+  const known = footprints / evidence;
+  const absent = Math.max(0, Math.min(1, (complete - known) / Math.max(1e-6, complete - missing)));
+  return Math.max(footprints, evidence * (scale + (1 - scale) * absent));
+}
 
 /** Points per side sampled for an evidence cell's land share. */
 const LAND_SAMPLES = 4;
@@ -233,8 +297,65 @@ function landShare(
   return counted === 0 ? 1 : land / counted;
 }
 
-/** Building coverage at which urban ground starts to pave over, and is paved (the defaults). */
+/**
+ * Building coverage at which urban ground starts to pave over, and is paved: the default ramp,
+ * for every paving appearance without one of its own in `TERRAIN_URBAN_GROUND_RAMPS`.
+ */
 export const TERRAIN_URBAN_GROUND_COVERAGE = { from: 0.15, full: 0.45 } as const;
+
+/** Where a paving ramp starts and where it is fully paved, as shares of building coverage. */
+export interface TerrainUrbanGroundRamp {
+  from: number;
+  full: number;
+}
+
+/**
+ * Land-cover appearances that pave over on a ramp of their own rather than the default
+ * (`TERRAIN_URBAN_GROUND_COVERAGE`); the default of `TerrainUrbanGround.ramps`.
+ *
+ * Residential land paves later, so a street of detached houses keeps its yards and a street of
+ * row houses still paves over. The coverage grid counts the streets with the blocks, so the two
+ * lie close together. Measured on zoom-15 tiles (December 2026; the tile's mean paved share, on
+ * the default ramp, then this one):
+ *
+ * | Tile | Median cell | Default | Residential |
+ * | --- | --- | --- | --- |
+ * | Cupertino suburbs (4 tiles, houses ~230 m²) | 21-26% | 16-30% | 4-8% |
+ * | Seattle, Wallingford (older houses) | 25% | 35% | 15% |
+ * | San Francisco, Outer Sunset (row houses) | 35% | 63% | 42% |
+ * | San Francisco, Mission (row houses) | 44% | 90% | 82% |
+ *
+ * On the default ramp the suburbs drew a grey wash round every house. A later, wider ramp (30%
+ * to 60%) kept their yards but turned the row houses' blocks green too (Sunset 13%, Mission 47%).
+ * Downtowns are commercial, retail or unmapped ground, on the default ramp.
+ */
+export const TERRAIN_URBAN_GROUND_RAMPS: Readonly<Record<string, TerrainUrbanGroundRamp>> = {
+  residential: { from: 0.27, full: 0.45 },
+};
+
+/**
+ * The paving ramp of land-cover appearance `appearance` (as `landcoverAppearance` names it):
+ * its own in `options.ramps` (default `TERRAIN_URBAN_GROUND_RAMPS`), else `options.from` and
+ * `options.full` (default `TERRAIN_URBAN_GROUND_COVERAGE`). Undefined is unmapped ground. Every
+ * reader of the paved share asks here, so the paint, the plants and the wheels agree.
+ */
+export function terrainUrbanGroundRamp(
+  appearance: string | undefined,
+  options: {
+    from?: number;
+    full?: number;
+    ramps?: Readonly<Record<string, TerrainUrbanGroundRamp>>;
+  } = {},
+): TerrainUrbanGroundRamp {
+  const ramps = options.ramps ?? TERRAIN_URBAN_GROUND_RAMPS;
+  const own =
+    appearance !== undefined && Object.hasOwn(ramps, appearance) ? ramps[appearance] : undefined;
+  if (own !== undefined) return own;
+  return {
+    from: options.from ?? TERRAIN_URBAN_GROUND_COVERAGE.from,
+    full: options.full ?? TERRAIN_URBAN_GROUND_COVERAGE.full,
+  };
+}
 
 /** Paved share of urban ground at this building coverage: a smoothstep from `from` to `full`. */
 export function terrainUrbanGroundPaved(

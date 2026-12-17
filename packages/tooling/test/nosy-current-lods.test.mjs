@@ -98,7 +98,10 @@ it('preserves the historical source recipe while binding reviewed repair and an 
   expect(f.geometry.centerlines).toHaveLength(0);
   expect(f.mappedIdentity.featureIds).toEqual(['node/5316362054']);
   expect(f.orientationControl.uncertaintyDegrees).toBe(20);
-  expect(f.orientationControl.basis).toContain('parallax');
+  // The entrance bearing rests on the photographed canopy facing the keeper building OSM maps to
+  // the north, and stays an approximate, unsurveyed azimuth.
+  expect(f.orientationControl.basis).toContain('way 550423560');
+  expect(f.orientationControl.basis).toContain('not a surveyed azimuth');
   expect(s.sourceFacts.heightMeters).toBe(60);
 });
 it('retains full sixty-metre mast, supported canopy, connected landing and sixteen recessed staggered openings across near models', async () => {

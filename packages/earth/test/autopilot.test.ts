@@ -6,6 +6,7 @@ import {
   type BoatAutopilotWater,
   DRIVE_AUTOPILOT_SPEED,
   DriveAutopilot,
+  driveAutopilotBody,
   WalkAutopilot,
 } from '../src/client/autopilot';
 
@@ -201,6 +202,73 @@ function sail(
   }
   return { boat, ashore, minSpeed };
 }
+
+describe('DriveAutopilot riding a cycle', () => {
+  /** A straight road of four lanes, two each way, running east. */
+  function road(): TransportNetwork {
+    const net = new TransportNetwork();
+    net.addDocument({
+      format: 'molen/transport-network@1',
+      ways: [
+        {
+          id: 'main',
+          class: 'road',
+          subclass: 'primary',
+          lanes: 4,
+          points: [
+            [-400, 0],
+            [400, 0],
+          ],
+        },
+      ],
+    });
+    return net;
+  }
+
+  /** Ride east from just off the road's middle; where it rides (Z, south positive) and how it steers. */
+  function ride(body: { width?: number; cycle?: boolean }, wheelbase: number) {
+    const pilot = new DriveAutopilot();
+    pilot.speed = 6;
+    const net = road();
+    const car = { x: -300, z: 1, heading: Math.PI / 2, speed: 0, ...body };
+    const dt = 1 / 30;
+    let previous = 0;
+    let jerk = 0;
+    const zs: number[] = [];
+    for (let t = 0; t < 40; t += dt) {
+      const input = pilot.step(net, car, dt);
+      car.speed = Math.max(0, car.speed + (input.throttle * 3 - (input.brake ? 6 : 0)) * dt);
+      car.heading += (car.speed / wheelbase) * Math.tan(input.steering * 0.5) * dt;
+      car.x += Math.sin(car.heading) * car.speed * dt;
+      car.z += -Math.cos(car.heading) * car.speed * dt;
+      if (t > 1) jerk = Math.max(jerk, Math.abs(input.steering - previous));
+      previous = input.steering;
+      if (t > 30) zs.push(car.z);
+    }
+    return { z: zs.reduce((a, b) => a + b, 0) / zs.length, jerk };
+  }
+
+  it('keeps a cycle to the curb lane, by the kerb, steering gently', () => {
+    const cycle = ride(driveAutopilotBody({ width: 0.62, cycle: {} }), 1.1);
+    const car = ride(driveAutopilotBody({ width: 1.85 }), 2.8);
+    // Traffic keeps right: the eastbound lanes lie south (+Z) of the middle. A car keeps to the
+    // lane it starts beside (the inner one); a cycle moves out to the curb lane and rides on its
+    // kerb side.
+    expect(car.z).toBeGreaterThan(0);
+    expect(cycle.z).toBeGreaterThan(car.z + 3);
+    // Its steering changes smoothly from one frame to the next: no weave.
+    expect(cycle.jerk).toBeLessThan(0.03);
+  });
+
+  it('tells a cycle from a car by its spec', () => {
+    expect(driveAutopilotBody(undefined)).toEqual({});
+    expect(driveAutopilotBody({ width: 1.8 })).toEqual({ width: 1.8 });
+    expect(driveAutopilotBody({ width: 0.6, cycle: { camber: 0.9 } })).toEqual({
+      width: 0.6,
+      cycle: true,
+    });
+  });
+});
 
 describe('DriveAutopilot behind traffic', () => {
   it('stops close behind a car, crawls a little farther back and eases off farther still', () => {

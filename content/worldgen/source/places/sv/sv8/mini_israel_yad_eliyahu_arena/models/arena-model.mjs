@@ -31,9 +31,12 @@ const cutawayBlue = [0.32, 0.42, 0.51];
 const turquoise = [0.064, 0.45, 0.53];
 const white = [0.94, 0.89, 0.76];
 const courtY = 0.087;
-// The four November 2011 views constrain the shell width and the entrance slot.
-const horizontalScale = 1.14;
-const cut = 0.21;
+// The authored plan is kept at its own scale: the painted court is the 28 m by 15 m basketball
+// court at the park's 1:25 (1.12 by 0.6 m), and the shell keeps its photographed proportion to it.
+const horizontalScale = 1;
+// The cutaway is as wide at the wall base as the painted court is long (1.12 m), so the whole
+// court shows through it as in the 2003 entrance photograph.
+const cut = Math.asin(0.56 / 1.59);
 const first = Math.PI / 2 + cut;
 const sweep = Math.PI * 2 - 2 * cut;
 // The overhead photograph shows three recessed openings into the lower seating.
@@ -201,7 +204,7 @@ function exterior(out, tier) {
       cutawayBlue,
     );
   }
-  // The pale upper lip crosses the cutaway in the dated panoramas.
+  // A slender pale rail joins the upper rim across the cutaway in the 2003 slot photograph.
   const lip = [1.294, 0.979, 0.711];
   for (let i = 0; i < 4; i++) {
     const a = first - (2 * cut * (4 - i)) / 4;

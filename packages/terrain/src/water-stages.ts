@@ -113,7 +113,8 @@ import {
   terrainPyramidTileKey,
   terrainPyramidTileSize,
 } from './pyramid-types';
-import type { TerrainRoadGroundCorrection } from './road-grading';
+import type { TerrainRoadGroundCorrection, TerrainRoadGroundPreparation } from './road-grading';
+import { breathe } from './road-separation';
 import type {
   TerrainSemanticPolygon,
   TerrainSemanticTile,
@@ -196,6 +197,11 @@ export interface TerrainWaterStages {
    * filled body reaches, where road grading keeps its own source.
    */
   correctReferenceGround: TerrainRoadGroundCorrection;
+  /**
+   * Road grading's `prepareReferenceGround`: works out the caps `correctReferenceGround` hands
+   * out over the same box a slice of the thread at a time, so asking for them holds no frame.
+   */
+  prepareReferenceGround: TerrainRoadGroundPreparation;
   dispose(): void;
 }
 
@@ -408,6 +414,51 @@ function rowCrossings(polygon: WorldPolygon, z: number, out: number[]): number[]
   return out.sort((a, b) => a - b);
 }
 
+/**
+ * The polygon's edges that reach rows `top`..`bottom` (world Z), four numbers an edge (its ends'
+ * X and Z, in the order `rowCrossings` reads them): an edge crosses a row when one end is below it
+ * and the other not, so an edge wholly past either end of the band crosses none of its rows.
+ */
+function bandOf(polygon: WorldPolygon, top: number, bottom: number): Float64Array {
+  const outside = (az: number, bz: number): boolean =>
+    (az > bottom && bz > bottom) || (az <= top && bz <= top);
+  let edges = 0;
+  for (const ring of polygon.rings) {
+    const count = ring.length / 2;
+    for (let i = 0, j = count - 1; i < count; j = i++)
+      if (!outside(ring[j * 2 + 1] as number, ring[i * 2 + 1] as number)) edges++;
+  }
+  const band = new Float64Array(edges * 4);
+  let n = 0;
+  for (const ring of polygon.rings) {
+    const count = ring.length / 2;
+    for (let i = 0, j = count - 1; i < count; j = i++) {
+      const az = ring[j * 2 + 1] as number,
+        bz = ring[i * 2 + 1] as number;
+      if (outside(az, bz)) continue;
+      band[n++] = ring[j * 2] as number;
+      band[n++] = az;
+      band[n++] = ring[i * 2] as number;
+      band[n++] = bz;
+    }
+  }
+  return band;
+}
+
+/** `rowCrossings` over a band of edges (`bandOf`). */
+function bandCrossings(band: Float64Array, z: number, out: number[]): number[] {
+  out.length = 0;
+  for (let k = 0; k < band.length; k += 4) {
+    const az = band[k + 1] as number,
+      bz = band[k + 3] as number;
+    if (az > z === bz > z) continue;
+    const ax = band[k] as number,
+      bx = band[k + 2] as number;
+    out.push(ax + ((z - az) * (bx - ax)) / (bz - az));
+  }
+  return out.sort((a, b) => a - b);
+}
+
 function containsPoint(polygon: WorldPolygon, x: number, z: number): boolean {
   const [minX, minZ, maxX, maxZ] = polygon.bounds;
   if (x < minX || x > maxX || z < minZ || z > maxZ) return false;
@@ -497,8 +548,12 @@ function rasterize(
     if (maxX < x0 || maxZ < z0 || minX > x0 + cols * step || minZ > z0 + rows * zStep) continue;
     const r0 = Math.max(top, Math.ceil((minZ - z0) / zStep));
     const r1 = Math.min(top + down - 1, Math.floor((maxZ - z0) / zStep));
+    if (r0 > r1) continue;
+    // Only the edges across the rows drawn: a harbour's outline is thousands of edges, and a
+    // block of bank caps beside it is a few hundred rows of one corner of it.
+    const band = bandOf(polygon, z0 + r0 * zStep, z0 + r1 * zStep);
     for (let r = r0; r <= r1; r++) {
-      rowCrossings(polygon, z0 + r * zStep, crossings);
+      bandCrossings(band, z0 + r * zStep, crossings);
       for (let k = 0; k + 1 < crossings.length; k += 2) {
         const c0 = Math.max(left, Math.ceil(((crossings[k] as number) - x0) / step));
         const c1 = Math.min(
@@ -635,6 +690,31 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
     BANK_RISE_CELLS * finestCell,
     kept(512),
   );
+  /**
+   * The caps' lattice over a box of the stream's (`correctReferenceGround`): over the box and as
+   * far past it as a body's reach, read at the nearest point.
+   */
+  const capFrame = (streamPyramid: TerrainPyramidDescriptor, bounds: readonly number[]) => {
+    // The stream's frame to this pyramid's: both tile the same world.
+    const scale = pyramid.rootSize / streamPyramid.rootSize;
+    const from = streamPyramid.origin;
+    const toX = (x: number): number => pyramid.origin[0] + (x - from[0]) * scale;
+    const toZ = (z: number): number => pyramid.origin[1] + (z - from[1]) * scale;
+    // Only the part the bodies reach is kept: elsewhere the ground stands as it is.
+    const reach = (SPILL_CELLS + BANK_RISE_CELLS) * finestCell;
+    const pad = Math.ceil(reach / capStep) + 1;
+    return {
+      origin: [pyramid.origin[0], pyramid.origin[1]] as const,
+      from: [from[0], from[1]] as const,
+      scale,
+      step: capStep,
+      i0: Math.floor(toX(bounds[0] as number) / capStep) - pad,
+      j0: Math.floor(toZ(bounds[1] as number) / capStep) - pad,
+      i1: Math.ceil(toX(bounds[2] as number) / capStep) + pad,
+      j1: Math.ceil(toZ(bounds[3] as number) / capStep) + pad,
+      block: CAP_BLOCK,
+    };
+  };
   /** A filled body staged: the caps near it, and near any it pushes out, are worked out again. */
   const fill = (
     key: string,
@@ -1178,33 +1258,22 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
       }
       return levelGround(heightfield, pieces, [...banks.values()], cell, shore);
     },
-    correctReferenceGround(streamPyramid, bounds, read) {
-      if (filled.size === 0) return undefined;
-      // The stream's frame to this pyramid's: both tile the same world.
-      const scale = pyramid.rootSize / streamPyramid.rootSize;
-      const from = streamPyramid.origin;
-      const toX = (x: number): number => pyramid.origin[0] + (x - from[0]) * scale;
-      const toZ = (z: number): number => pyramid.origin[1] + (z - from[1]) * scale;
-      const box = [toX(bounds[0]), toZ(bounds[1]), toX(bounds[2]), toZ(bounds[3])];
-      // The caps over the box and as far past it as a body's reach, read at the nearest point.
-      // Only the part the bodies reach is kept: elsewhere the ground stands as it is.
-      const reach = (SPILL_CELLS + BANK_RISE_CELLS) * finestCell;
-      const pad = Math.ceil(reach / capStep) + 1;
-      const i0 = Math.floor((box[0] as number) / capStep) - pad,
-        j0 = Math.floor((box[1] as number) / capStep) - pad,
-        i1 = Math.ceil((box[2] as number) / capStep) + pad,
-        j1 = Math.ceil((box[3] as number) / capStep) + pad;
-      const frame = {
-        origin: [pyramid.origin[0], pyramid.origin[1]] as const,
-        from: [from[0], from[1]] as const,
-        scale,
-        step: capStep,
+    async prepareReferenceGround(streamPyramid, bounds, signal) {
+      if (filled.size === 0 || disposed || signal?.aborted) return;
+      const { i0, j0, i1, j1 } = capFrame(streamPyramid, bounds);
+      await capBlocks.prepare(
         i0,
         j0,
         i1,
         j1,
-        block: CAP_BLOCK,
-      };
+        () => filled.values(),
+        () => disposed || signal?.aborted === true,
+      );
+    },
+    correctReferenceGround(streamPyramid, bounds, read) {
+      if (filled.size === 0) return undefined;
+      const frame = capFrame(streamPyramid, bounds);
+      const { i0, j0, i1, j1 } = frame;
       // Read here only, at a few places (a tunnel's approaches over a box 1.5 km across): each
       // block is worked out when a point in it is first read. The same blocks, read the same way.
       if (read?.readOnly === true) {
@@ -1435,6 +1504,8 @@ export function terrainWaterBankCaps(
 
 /** Points along a side of a block of bank caps (`createTerrainWaterCapBlocks`). */
 const CAP_BLOCK = 128;
+/** Main-thread time (ms) bank caps are worked out for before letting a frame through. */
+const CAP_SLICE_MS = 2;
 
 /** A filled body as the caps read it. */
 interface CapBody {
@@ -1470,6 +1541,19 @@ export interface TerrainWaterCapBlocks {
     j1: number,
     bodies: Iterable<CapBody>,
   ): ((bi: number, bj: number) => TerrainGroundCapWindow | null) | undefined;
+  /**
+   * Work out the blocks `over` would hand out for the same points, a slice of the thread at a
+   * time, so `over` then finds them kept. `bodies` is read again after each pause (a body staged
+   * meanwhile is in the blocks worked out after it); stops when `stopped` answers true.
+   */
+  prepare(
+    i0: number,
+    j0: number,
+    i1: number,
+    j1: number,
+    bodies: () => Iterable<CapBody>,
+    stopped: () => boolean,
+  ): Promise<void>;
   /** Work out again the blocks a body within `bounds` caps: one staged, or one let go. */
   forget(bounds: readonly number[]): void;
   clear(): void;
@@ -1506,6 +1590,8 @@ export function createTerrainWaterCapBlocks(
   /** The blocks with caps, at most `limit`, and those without, which hold nothing, many more. */
   const blocks = new Map<string, { bi: number; bj: number; caps: TerrainGroundCapWindow }>();
   const empty = new Map<string, { bi: number; bj: number }>();
+  /** Counts `forget` and `clear`: a reader's blocks are read again after either. */
+  let generation = 0;
   /** The world bounds of a block's own points. */
   const coreOf = (bi: number, bj: number): number[] => [
     bi * CAP_BLOCK * step,
@@ -1575,14 +1661,54 @@ export function createTerrainWaterCapBlocks(
       const all = [...bodies];
       const range = [i0 * step, j0 * step, i1 * step, j1 * step];
       if (!all.some((body) => boundsTouch(body.bounds, range, reach + step))) return undefined;
-      return (bi, bj) => blockOf(bi, bj, all);
+      // A bore's profile reads thousands of points, a few blocks' worth: each block is taken
+      // from the kept ones once. Through them every time, the kept lists' upkeep (thousands of
+      // blocks without caps among them) was most of what reading the ground cost.
+      const seen = new Map<number, TerrainGroundCapWindow | null>();
+      let read = generation;
+      return (bi, bj) => {
+        if (read !== generation) {
+          seen.clear();
+          read = generation;
+        }
+        // Blocks are hundreds of meters across: their columns and rows stay far within 2^20.
+        const key = bi * 0x200000 + bj;
+        let caps = seen.get(key);
+        if (caps === undefined) {
+          caps = blockOf(bi, bj, all);
+          seen.set(key, caps);
+        }
+        return caps;
+      };
+    },
+    async prepare(i0, j0, i1, j1, bodies, stopped) {
+      const range = [i0 * step, j0 * step, i1 * step, j1 * step];
+      let all = [...bodies()];
+      if (!all.some((body) => boundsTouch(body.bounds, range, reach + step))) return;
+      let slice = performance.now();
+      for (let bj = Math.floor(j0 / CAP_BLOCK); bj <= Math.floor(j1 / CAP_BLOCK); bj++)
+        for (let bi = Math.floor(i0 / CAP_BLOCK); bi <= Math.floor(i1 / CAP_BLOCK); bi++) {
+          const key = `${bi},${bj}`;
+          if (blocks.has(key) || empty.has(key)) continue;
+          // A block is a few to tens of milliseconds by itself (a harbour's outline beside it):
+          // one at a time, each in a task of its own once the slice is spent.
+          if (performance.now() - slice >= CAP_SLICE_MS) {
+            await breathe();
+            if (stopped()) return;
+            all = [...bodies()];
+            slice = performance.now();
+          }
+          blockOf(bi, bj, all);
+        }
     },
     forget(bounds) {
+      generation++;
       for (const kept of [blocks, empty])
         for (const [key, { bi, bj }] of kept)
           if (boundsTouch(coreOf(bi, bj), bounds, reach + step)) kept.delete(key);
     },
     clear() {
+      generation++;
       blocks.clear();
       empty.clear();
     },

@@ -122,7 +122,11 @@ asphalt. A marking narrower than a pixel fades into the color and shading of the
 surface it lies on (`beneath` on a paint `TerrainLineBand`, a road's by default; a parking lot's
 lines take on its oil stains), so from the air lines and rows of bays melt into the asphalt
 instead of breaking into dashes that beat into moiré. A mark drawn with `surfaceSince` passes its
-narrowest dimension as the width, which sets that fade.
+narrowest dimension as the width, which sets that fade. Lines drawn as bands are measured across
+their stroke (the screen gradient of their across coordinate), so a lane line running away from a
+driver stays as long as it is still a pixel or so wide, though the pixel's reach along the road is
+ten or more times that; marks without band coordinates (arrows, symbols) take the pixel's longest
+reach.
 Detail fades to the plain swatch with distance, so it never shimmers, and each layer's
 noise is evaluated only where it still shows: distant pavement skips the fine layers, and only
 fragments within 2 m of a frayed edge evaluate the fray. `setMaterial(undefined)` restores the plain material. Your own geometry can opt in with
@@ -1146,7 +1150,9 @@ tile draws the same railway on every load and neighboring tiles agree.
   on unbroken through level crossings and over bridges and stay out of walking and driving
   collision. They are `TERRAIN_SURFACE_KIND.rail`: the pavement material polishes the heads and
   drops a rail wherever it would be under about a pixel and a half wide, where the track's drawn
-  rails beneath it take over, so a yard seen from a plane never sparkles with broken rails. Rails
+  rails beneath it take over, so a yard seen from a plane never sparkles with broken rails
+  (`setTerrainPavementRailFootprint` moves that edge: the Earth view keeps them to nine tenths of a
+  pixel at High and Ultra, about 60% farther). Rails
   and wires also stop drawing for tiles more than 260 m (rails) or 200 m (wires) away, counting
   the camera's height above the ground as well as its distance.
 - **Level crossings.** Where a road crosses tracks on the same layer, neither on a bridge nor in a

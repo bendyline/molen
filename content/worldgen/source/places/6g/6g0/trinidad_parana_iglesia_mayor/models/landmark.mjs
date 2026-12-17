@@ -48,17 +48,17 @@ const brickDark = rgb('79503c');
 const moss = rgb('666951');
 const clay = rgb('9e5543');
 
-// Face dimensions follow the traced aisles; six local grades follow the review DEM.
+// Face dimensions follow the generic aisle lines; six local grades follow the review DEM.
 const aisles = [
   {
     line: traces.eastNaveWall,
-    base: [-2.1, -1.66, -1.62, -1.54, -1.75, -2.35],
+    base: [-2.26, -1.83, -1.73, -1.61, -1.6, -2.32],
     profile: [0.28, 0.83, 2.28, 2.78, 3.68, 4.29],
     interior: -1,
   },
   {
     line: traces.westNaveWall,
-    base: [-0.88, -0.54, -0.55, -0.73, -1.27, -1.98],
+    base: [-1.41, -0.62, -0.53, -0.71, -1.09, -1.94],
     profile: [0.95, 2.35, 3.52, 4.18, 4.73, 5.13],
     interior: 1,
   },
@@ -66,12 +66,12 @@ const aisles = [
 const piers = [
   [
     traces.eastPiers,
-    [-1.53, -1.02, -0.95, -0.98, -0.85, -0.78, -1.01],
+    [-1.45, -1.12, -1.14, -1.08, -0.95, -0.91, -1.09],
     [0.84, 1.26, 0.85, 0.94, 1.22, 1.29, 1.54],
   ],
   [
     traces.westPiers,
-    [-0.94, -0.47, -0.38, -0.42, -0.27, -0.25, -0.57],
+    [-0.63, -0.35, -0.33, -0.37, -0.23, -0.32, -0.77],
     [1.49, 1.16, 1.34, 1.05, 1.29, 1.56, 1.93],
   ],
 ];
@@ -219,9 +219,10 @@ function naveWalls(out, level) {
     for (let i = 1; i < line.length; i++) {
       const f = face(line[i - 1], line[i]);
       if (interior === 1 && i === 4) {
-        const left = face(line[i - 1], [8.6, 17.88]);
-        const gate = face([8.59, 17.88], [14.79, 18.04]);
-        const right = face([14.78, 18.04], line[i]);
+        // Generic 4 m side gate centred between the last two west piers.
+        const left = face(line[i - 1], [8.417, 18.651]);
+        const gate = face([8.417, 18.651], [12.417, 18.667]);
+        const right = face([12.417, 18.667], line[i]);
         brokenWall(
           out,
           left,
@@ -564,7 +565,7 @@ function chancel(out, level) {
       prism(out, 'relief', rect(u - 0.61, u + 0.61, v - 0.66, v + 0.67), 2.76, 3.04, dust);
   }
   const eastEdge = [eastBack[0] + 0.012, eastBack[1] - 0.008];
-  brokenWall(out, face([39.9, -16.04], eastEdge), [-2.64, -2.49], [1.75, 2.65], 1.24, level, 57, 1);
+  brokenWall(out, face([38.367, -18.836], eastEdge), [-2.64, -2.49], [1.75, 2.65], 1.24, level, 57, 1);
 }
 
 function sacristy(out, level) {

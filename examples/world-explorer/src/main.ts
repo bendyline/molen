@@ -2494,7 +2494,7 @@ async function main(): Promise<void> {
   };
   /**
    * Leave the mounted vehicle by the kernel's rules, or bail out of an aircraft that cannot be
-   * left that way: a wreck at rest is climbed out of, and with `eject` (Ctrl+R in flight) the
+   * left that way: a wreck at rest is climbed out of, and with `eject` (Ctrl+J in flight) the
    * seat fires.
    */
   const exitVehicle = (eject = false): boolean => {
@@ -2548,7 +2548,7 @@ async function main(): Promise<void> {
   };
   const inputProfile = (): 'pilot' | 'drive' | 'fly' | 'walk' =>
     flight.mountedKind ? 'pilot' : vehicles.mountedId || parachute.active ? 'drive' : navigation;
-  /** The R of the Ctrl+R that left an aircraft is still held (see the key handler). */
+  /** The J of the Ctrl+J that left an aircraft is still held (see the key handler). */
   let ejectKeyHeld = false;
   window.addEventListener('pagehide', (event) => {
     if (!event.persisted) {
@@ -2818,7 +2818,7 @@ async function main(): Promise<void> {
     if (vehicles.mountedId) {
       const car = vehicles.mountedId;
       // Out through the door, which shuts once the walker moves off. Never by the seat: an
-      // aircraft in flight is left with Ctrl+R (see the key handler below).
+      // aircraft in flight is left with Ctrl+J (see the key handler below).
       if (exitVehicle()) vehicles.openDoor(camera.pos, car);
     } else if (
       flight.enter(camera.pos) ||
@@ -2870,7 +2870,7 @@ async function main(): Promise<void> {
     focus: () => canvas.focus(),
   });
   window.addEventListener('keyup', (event) => {
-    if (event.code === 'KeyR') ejectKeyHeld = false;
+    if (event.code === 'KeyJ') ejectKeyHeld = false;
   });
   window.addEventListener('blur', () => {
     ejectKeyHeld = false;
@@ -2894,11 +2894,12 @@ async function main(): Promise<void> {
       else startFlyby();
       return;
     }
-    // Ctrl+R leaves an aircraft by whatever way is open, the seat in flight; R alone never fires
-    // it. So it is not a reload while an aircraft is flown, under the canopy afterwards, or
-    // while the R that did it is still down (a held key repeats). Ctrl+Shift+R still reloads.
+    // Ctrl+J leaves an aircraft by whatever way is open, the seat in flight; J alone works a
+    // powered-lift aircraft's nozzles. The browser (its downloads list) never gets it while an
+    // aircraft is flown, under the canopy afterwards, or while the J that did it is still down (a
+    // held key repeats). It was Ctrl+R until December 2026, which reloaded the page on a slip.
     if (
-      event.code === 'KeyR' &&
+      event.code === 'KeyJ' &&
       event.ctrlKey &&
       !(event.altKey || event.metaKey || event.shiftKey) &&
       (flight.mountedKind || parachute.active || ejectKeyHeld)
@@ -3124,8 +3125,7 @@ async function main(): Promise<void> {
     let frameInput = input.read(dt);
     frameInput.jump ||= jumpRequested;
     jumpRequested = false;
-    // Not while the R of a Ctrl+R is still down: once Ctrl lifts, its repeats read as presses.
-    if (frameInput.interact > 0 && !ejectKeyHeld) {
+    if (frameInput.interact > 0) {
       interact();
       input.setProfile(inputProfile());
       frameInput = input.read(0);
@@ -4395,6 +4395,7 @@ async function main(): Promise<void> {
           width: settings.width,
           height: settings.height,
           fps: 30,
+          credits: settings.credits,
         });
         try {
           const result = await exportVideo(source, {

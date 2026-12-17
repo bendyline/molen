@@ -78,7 +78,7 @@ const spec = {
   actualBounds,
   size: actualBounds.max.map((value, axis) => value - actualBounds.min[axis]),
   geometrySource:
-    'Original deterministic geometry from the mapped pedestrian area, aerial alignment, public exterior photos and standard Terrarium elevations.',
+    'Original deterministic geometry from the mapped pedestrian area and memorial point, public exterior photos and standard Terrarium elevations. The wall junction stands on the mapped memorial point and the walls follow the mapped area edges by the rule in layout.json.',
   materialMethod: 'Shared limestone, concrete and cast bronze use metric UVs and vertex colors.',
   sharedSurfaces: materials.flatMap((m) => (m.sharedSurface ? [m.sharedSurface] : [])),
   referencePages: brief.references.map((r) => r.url),

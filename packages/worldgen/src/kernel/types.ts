@@ -80,6 +80,15 @@ export interface PlacementSet {
   count: number;
   /** `PLACEMENT_STRIDE` floats per instance; x/z local meters, y absolute, yaw in radians. */
   data: Float32Array;
+  /**
+   * Per instance, its width at the next finer detail tier as a share of its width here (at most
+   * 1; its height takes the square root): a coarser tier thins its stands and widens the crowns
+   * it keeps to hold their cover (`ScatterLod.coverGrowth`), and the finer tier that replaces it
+   * widens them less. A host can ease each plant to that size as the batch nears its handover,
+   * so a crown the finer batch keeps does not shrink as it changes hands. Absent when none
+   * widens.
+   */
+  finer?: Float32Array;
 }
 
 /**
@@ -417,6 +426,17 @@ export const BUILDING_CROWNS: readonly BuildingCrown[] = [
   'shikhara',
 ];
 
+/**
+ * A straight stretch of road or track a building keeps clear (`BuildingRequest.keepClear`): its
+ * centreline from `a` to `b`, in the outline's local meters, and half the width that must stay
+ * clear of it (half a carriageway, or a train's half width over a track).
+ */
+export interface KeepClearStretch {
+  a: Vec2;
+  b: Vec2;
+  halfWidth: number;
+}
+
 export interface BuildingRequest {
   /** Optional lot decoration, owned once by the main house rather than by each building part. */
   yard?: BuildingYard;
@@ -460,6 +480,14 @@ export interface BuildingRequest {
    * storefronts, and a pitched roof turns its ridge to the row (the style's `roof.partyRidge`).
    */
   partyEdges?: number[];
+  /**
+   * Ground the building keeps clear: the carriageways and tracks that pass close to it (see
+   * `KeepClearStretch`). Nothing the style builds out from the walls reaches into them: a
+   * veranda and its posts, awnings, a porch, door steps, balconies, the eaves. Each wall's
+   * additions are cut to the room in front of it and left off where too little is left for them
+   * to read (wall-room.ts). The walls themselves stay where the outline puts them.
+   */
+  keepClear?: KeepClearStretch[];
   /**
    * The most storeys the style may guess where neither `height` nor `levels` is supplied: what
    * the buildings around it justify. A use says what a building is for, not how tall it is.

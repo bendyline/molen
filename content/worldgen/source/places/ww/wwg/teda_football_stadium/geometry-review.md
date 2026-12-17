@@ -2,7 +2,7 @@
 
 Reviewed the 2023 stadium exterior, regenerated roof trusses, and public entrances on December 11, 2026. The retained architecture has four separate pale steel roofs, four round-front circulation pavilions, 22 external bow trusses and four tapered floodlights. Construction sources give the main body a 33 m height, the trusses approximately 50 m, and the lights 64 m. The east station approach has a pale glass canopy with diamond columns. Finished photographs show charcoal green turf and blue and yellow seating, with a red VIP block.
 
-The aerial registers the pitch at a 78.925° model heading. The two native fragments of the named relation match the exterior and stadium pavilions. The separate station and neighboring park buildings, roads and water remain in the native scene. The fitted 3.90 m datum combines the published near-level site section with the independent open pavement elevations where Mapzen approaches zero. The field and secondary digital terrain are too coarse to determine absolute survey elevations.
+The mapped pitch sets the model centre and the 79.770° heading. The two native fragments of the named relation match the exterior and stadium pavilions. The separate station and neighboring park buildings, roads and water remain in the native scene. The fitted 3.90 m datum combines the published near-level site section with the independent open pavement elevations where Mapzen approaches zero. The field and secondary digital terrain are too coarse to determine absolute survey elevations.
 
 Five settled World Explorer views verify the seating bowl, separate roofs, tall lights, east stairs and canopy, south landing, and the western façade. The east and north modeled stair toe elevations match sampled grade within 0.07 m. The center and opposite side of the south landing agree within 0.08 m. The western outer stair-edge step is approximately 0.26 m. Changes at 736 sampled protected routes and water edges stay within 0.10 m in the z15 heightfield audit.
 
@@ -16,3 +16,5 @@ Five settled World Explorer views verify the seating bowl, separate roofs, tall 
 | closeup | 15,051 | `sha256:0bf0408a01a0f1b59d8190a1571dd62c59f351ec5b5712c5dc57263eb7028e90` |
 
 Deterministic source generation, asset verification, four runtime levels, portable scene schema and 30-tick simulation passed. [Native placement review](native-placement-review.json) · [Credited references](reference-rights/sources.json) · [Summary preview](preview.png)
+
+Commercial imagery references were removed on 2026-12-15. The anchor moved 4.4 m and the heading turned 0.85° onto the mapped pitch. The pitch, long roofs, end stands, corner pavilions, floodlights, trusses and aprons now follow the mapped outline by generic rules.

@@ -30,6 +30,14 @@ import { type ProxyShape, proxyHeight, proxyShapeFor } from './proxies';
 export interface AmbientRenderBudget {
   /** Cars drawn with their full model at most. */
   detailedCars: number;
+  /**
+   * Meters within which a car takes its full model (default 45, the nearest `detailedCars`
+   * first); it gives the model back past 1.45 times this, so a car at the edge does not flicker
+   * between the two. Farther, the jump from the proxy to the model happens where the car is
+   * smaller on screen, and more cars are drawn in full: each is its model's dozens of meshes,
+   * drawn again in every shadow cascade it falls in.
+   */
+  detailedCarReach?: number;
   /** Full vessel models at most (default 4). */
   detailedBoats?: number;
   /** Idle detailed instances per pool (default 4); active instances have separate caps. */
@@ -150,8 +158,14 @@ export interface AmbientRenderer {
   dispose(): void;
 }
 
+/** How far past `detailedCarReach` a car drawn in full keeps its model (45 m in, 65 m out). */
+const DETAIL_HOLD = 1.45;
+/** Meters past the give-back distance a car is still offered as a candidate. */
+const CANDIDATE_MARGIN = 15;
+
 const DEFAULT_BUDGET: AmbientRenderBudget = {
   detailedCars: 8,
+  detailedCarReach: 45,
   detailedBoats: 4,
   skinnedFigures: 32,
   figureRadius: 120,
@@ -220,6 +234,8 @@ export function createAmbientRenderer(options: AmbientRendererOptions): AmbientR
       : undefined;
   const applyBudget = (): void => {
     detail?.setMax(budget.detailedCars);
+    const reach = Math.max(0, budget.detailedCarReach ?? 45);
+    detail?.setRange(reach, reach * DETAIL_HOLD);
     boatDetail?.setMax(budget.detailedBoats ?? 4);
     for (const pool of [detail, boatDetail])
       pool?.setCacheBudget({
@@ -373,6 +389,8 @@ export function createAmbientRenderer(options: AmbientRendererOptions): AmbientR
         people: readonly AmbientOccupant[];
       }[] = [];
       const perCar = occupants !== undefined ? occupantsPerCar() : 0;
+      // Cars and trains as far as a model is kept, and a little past it.
+      const candidateReach = (detail?.reach ?? 65) + CANDIDATE_MARGIN;
       const next = { cars: 0, pedestrians: 0, trains: 0, aircraft: 0, boats: 0 };
       const agentExists = (id: string): boolean => world.has(id, AmbientAgent);
       detail?.dropGone(agentExists);
@@ -436,7 +454,7 @@ export function createAmbientRenderer(options: AmbientRendererOptions): AmbientR
             Math.hypot(t.pos[0] - camera[0], t.pos[1] - camera[1], t.pos[2] - camera[2]) -
               agent.length / 2,
           );
-          if (distance < 80)
+          if (distance < candidateReach)
             candidates.push({
               id,
               type: agent.type,

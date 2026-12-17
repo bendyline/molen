@@ -32,6 +32,11 @@ export interface ReplayExportSettings {
   width: number;
   height: number;
   quality: 'normal' | 'high';
+  /**
+   * Burn the map data credits into the video's frames (on by default): the OpenStreetMap and
+   * terrain licences ask for their credit to travel with a picture that is shared.
+   */
+  credits: boolean;
 }
 
 /** An export's progress (`VideoExportProgress` from `@bendyline/molen-client/video`). */
@@ -141,6 +146,7 @@ export function openReplayDialog<View extends ReplayView>(
         <option value="normal">Normal</option>
         <option value="high" selected>High</option>
       </select></label>
+      <label title="OpenStreetMap and the terrain sources ask to be credited in a video you share"><input type="checkbox" data-credits checked /> Data credits</label>
       <button type="button" data-export>Export MP4</button>
       <progress max="1" value="0" hidden aria-label="Export progress"></progress>
       <span data-export-status role="status"></span>
@@ -155,6 +161,7 @@ export function openReplayDialog<View extends ReplayView>(
   const exportRow = dialog.querySelector('.replay-export') as HTMLDivElement;
   const sizeSelect = dialog.querySelector('[data-size]') as HTMLSelectElement;
   const qualitySelect = dialog.querySelector('[data-quality]') as HTMLSelectElement;
+  const creditsBox = dialog.querySelector('[data-credits]') as HTMLInputElement;
   const exportButton = dialog.querySelector('[data-export]') as HTMLButtonElement;
   const exportBar = dialog.querySelector('progress') as HTMLProgressElement;
   const exportStatus = dialog.querySelector('[data-export-status]') as HTMLSpanElement;
@@ -188,7 +195,14 @@ export function openReplayDialog<View extends ReplayView>(
   };
 
   const setExporting = (running: boolean): void => {
-    for (const control of [playButton, scrubber, cameraSelect, sizeSelect, qualitySelect])
+    for (const control of [
+      playButton,
+      scrubber,
+      cameraSelect,
+      sizeSelect,
+      qualitySelect,
+      creditsBox,
+    ])
       control.disabled = running;
     exportButton.textContent = running ? 'Cancel' : 'Export MP4';
     exportBar.hidden = !running;
@@ -210,6 +224,7 @@ export function openReplayDialog<View extends ReplayView>(
       width: size.width,
       height: size.height,
       quality: qualitySelect.value === 'normal' ? 'normal' : 'high',
+      credits: creditsBox.checked,
     };
     forgetSaved();
     const run = new AbortController();

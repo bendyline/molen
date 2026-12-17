@@ -9,81 +9,36 @@
     "title": "Mini Israel · Orot Rabin Power Station exhibit",
     "asset": "molen.worldgen.structure.mini_israel_orot_rabin_power_station",
     "anchor": [
-      34.968412838318486,
-      31.84258931290298
+      34.968338816,
+      31.842432108
     ],
-    "heading": -1.4326013343929995,
+    "heading": 0.8805,
     "bounds": [
-      34.9683794976097,
-      31.84255142844994,
-      34.968446027819596,
-      31.84262358241869
+      34.968291084551865,
+      31.84239017251138,
+      34.96838657584977,
+      31.842474206146395
     ],
     "datum": "sea-level",
-    "elevation": 173.3094106865762,
+    "elevation": 171.768,
     "orientation": "fixed",
     "status": "historical",
     "minLevel": 16,
     "replaceFootprint": false,
-    "source": "https://virtualglobetrotting.com/map/mini-israel-power-plant/view/google/",
+    "source": "https://www.openstreetmap.org/way/101775598",
     "appearance": {
       "kind": "historical",
       "currentWorldEligible": false,
       "validFrom": "2011-11-01",
       "validUntil": "2011-12-01"
     },
-    "waterCutout": {
-      "outlines": [
-        [
-          [
-            -3.04,
-            -2.625
-          ],
-          [
-            -3.91,
-            0.42
-          ],
-          [
-            -3.91,
-            1.445
-          ],
-          [
-            3.91,
-            1.445
-          ],
-          [
-            3.91,
-            -2.625
-          ]
-        ],
-        [
-          [
-            -3.87,
-            1.445
-          ],
-          [
-            -3.87,
-            2.645
-          ],
-          [
-            3.89,
-            2.645
-          ],
-          [
-            3.89,
-            1.445
-          ]
-        ]
-      ],
-      "basis": "The dated near panoramas show the slanted concrete rim and dry paved visitor apron beside the chimney. Keep the correction within the reconstructed apron and retain the rest of the mapped canal."
-    },
-    "note": "Approximate exhibit placement for the November 2011 camera coverage. The reconstructed plinth encloses the photographed dry apron. The recorded month establishes the display snapshot. Platform elevation and the current exhibit condition remain unresolved."
+    "note": "Rule-based position of exhibit 49, photographed in 2003. OpenStreetMap does not map the exhibit; it is centred on the largest circle free of mapped footways, water, buildings and other exhibits in the lawn west of footway 101775598, with the visitor apron facing that footway. The November 2011 display window is nominal. Platform elevation and the current exhibit condition remain unresolved."
   },
   "placementHash": "sha256:824973c5a6da455b2f40b79ea606077263463fd2d6b83ffe974db60a95f27ee6",
   "status": "historical-reviewed",
   "captureMonth": "2011-11",
-  "review": "The four November 2011 panoramas place the miniature beside the visitor plaza at an apron bearing of 262.1° true. The fitted apron clears the nearest PMTiles path by 1.21 m. Its retaining edge reaches the rendered canal surface. In the dated view the water mask follows the two dry apron outlines, with the rest of the canal and the path preserved. The exact capture day, original platform elevation and present exhibit condition remain unresolved.",
-  "scope": "Current PMTiles and Terrarium provide context for the 2011 display reconstruction. November 15 is the fixture date within the recorded month. The model and the local canal mask are loaded and unloaded together.",
+  "review": "When reviewed, the earlier fit placed the miniature beside the visitor plaza at an apron bearing of 262.1° true, clearing the nearest PMTiles path by 1.21 m, with its retaining edge on the rendered canal surface and a dated water mask following the two apron outlines. The exact capture day, original platform elevation and present exhibit condition remain unresolved. Commercial imagery references were removed on 2026-12-15; the exhibit moved 18.9 m and turned from -1.433 to 0.881 rad to the OpenStreetMap lawn rule and the water mask was removed, so the checks above describe the earlier fit.",
+  "scope": "Current PMTiles and Terrarium provide context for the 2011 display reconstruction. November 15 is the fixture date within the recorded month. The earlier local canal mask was removed on 2026-12-15 because the re-derived plinth touches no mapped water.",
   "map": {
     "source": "https://build.protomaps.com/20261115.pmtiles",
     "tiles": [
@@ -143,35 +98,52 @@
       }
     ],
     "nearestVisitorPath": {
-      "id": 35184473864420,
-      "closestEdgeMeters": 2.408709624656686,
+      "id": 35184473864430,
+      "osmWay": 101775598,
+      "closestEdgeMeters": 10.415,
       "halfWidthMeters": 1.2,
-      "clearanceMeters": 1.208709624656686
+      "clearanceMeters": 9.215
     },
     "overlaps": {
       "buildings": [],
-      "water": [
-        {
-          "id": 2928121840,
-          "areaSquareMeters": 10.164
-        }
-      ]
+      "water": []
     }
+  },
+  "lawnFit": {
+    "rule": "Centre of the largest circle free of mapped OpenStreetMap footways (centreline distance), water, buildings and other Mini Israel exhibit footprints inside the lawn west of footway 101775598 that holds the earlier record; +X parallel to the nearest footway segment, +Z (visitor apron) toward it. The larger Orot Rabin exhibit was placed before Opera Tower, which shares the lawn.",
+    "osmWays": [
+      101775598,
+      101775658,
+      292812184
+    ],
+    "sourceData": "OpenStreetMap ways around the Mini Israel park, retrieved 2026-12-15 (ODbL-1.0)",
+    "anchor": [
+      34.968338816,
+      31.842432108
+    ],
+    "heading": 0.8805,
+    "circleRadiusMeters": 13.06,
+    "nearestFootway": 101775598,
+    "footprintEdgeClearanceMeters": 9.215,
+    "waterClearanceMeters": 14.77,
+    "previousAnchor": [
+      34.968412838318486,
+      31.84258931290298
+    ],
+    "previousHeading": -1.4326013343929995,
+    "movedMeters": 18.85,
+    "elevationChangeMeters": -1.541
   },
   "terrain": {
     "cornerElevations": [
-      173.669831253514,
-      173.2735553900315,
-      173.13853058011287,
-      173.13733085289095,
-      172.9682310423802,
-      172.57642540020586,
-      172.72632758886203,
-      172.72502980150526,
-      173.2594106865762
+      171.21,
+      171.459,
+      172.049,
+      171.713
     ],
-    "center": 173.16580182474362,
-    "origin": 173.3094106865762
+    "center": 171.628,
+    "origin": 171.768,
+    "basis": "Terrarium z15 at the re-derived plinth corners and centre, 2026-12-15; the earlier site samples were replaced."
   },
   "outcomes": {
     "skyline": {

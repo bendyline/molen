@@ -144,8 +144,9 @@ export function doorSpot(
  * The steps from a doorway between `doorStart` and `doorEnd` along `wall`, whose threshold is at
  * `top`, down to the ground. Undefined when the ground outside is within a few centimeters of the
  * threshold, or above it. The flight runs straight out from the wall when it fits within
- * `MAX_PROJECTION` of it, and otherwise along the wall, toward whichever end it is shorter to,
- * so long as it stays on the wall.
+ * `MAX_PROJECTION` of it, and within `reach` (the room in front of a wall a road passes close to,
+ * wall-room.ts), and otherwise along the wall, toward whichever end it is shorter to, so long as
+ * it stays on the wall. A flight along the wall still stands `FLIGHT_WIDTH` out from it.
  */
 export function planStoop(
   wall: StoopWall,
@@ -153,6 +154,7 @@ export function planStoop(
   doorEnd: number,
   top: number,
   groundAt: GroundAt,
+  reach: number = Number.POSITIVE_INFINITY,
 ): Stoop | undefined {
   const height = (s: number, d: number): number => {
     const p = wallPoint(wall, s, d);
@@ -205,7 +207,11 @@ export function planStoop(
       ]),
     };
   };
-  if (LANDING + (straight.risers - 1) * STOOP_TREAD <= MAX_PROJECTION) return outward();
+  if (
+    LANDING + (straight.risers - 1) * STOOP_TREAD <= MAX_PROJECTION &&
+    LANDING + straight.risers * STOOP_TREAD <= reach
+  )
+    return outward();
   let side: { risers: number; riser: number; direction: 1 | -1 } | undefined;
   for (const direction of [1, -1] as const) {
     const from = direction === 1 ? s1 : s0;

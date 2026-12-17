@@ -776,6 +776,45 @@ A serialized generation request: labeled building outlines, optional labeled pol
             },
             "description": "Outline edge indices shared with a neighbouring building: walls with no openings or trim."
           },
+          "keepClear": {
+            "maxItems": 64,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "a": {
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "description": "[x, z] in local meters."
+                },
+                "b": {
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "description": "[x, z] in local meters."
+                },
+                "halfWidth": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 40
+                }
+              },
+              "required": [
+                "a",
+                "b",
+                "halfWidth"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Roads passing close, as centreline stretches with half their width in local meters: verandas, awnings, porches, steps, balconies and eaves stay out of them."
+          },
           "fallbackLevelsMax": {
             "type": "integer",
             "minimum": 1,

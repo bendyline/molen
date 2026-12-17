@@ -164,6 +164,41 @@ describe('landcover class blending', () => {
     expect(scrub).not.toEqual(grey);
   });
 
+  it('paves residential land later than other urban ground, so detached houses keep yards', () => {
+    // One color for both classes, so only the paving tells them apart.
+    const colors = { open_ground: '#607850', residential: '#607850', urban_ground: '#808080' };
+    const paint = (
+      cls: string,
+      built: number,
+      ramps?: Record<string, { from: number; full: number }>,
+    ): number[] => {
+      const urbanGround = {
+        color: '#808080',
+        coverage: { size: 2, cells: new Float32Array(4).fill(built) },
+        ...(ramps !== undefined ? { ramps } : {}),
+      };
+      const mesh = createLandcoverMesh(
+        tile([{ class: cls, polygons: rect(0, 1) } as TerrainLandcoverFeature]),
+        context(),
+        { landcoverColors: colors, urbanGround },
+      );
+      if (!mesh) throw new Error('expected a landcover mesh');
+      const middle = vertices(mesh).find((v) => Math.abs(v.x - 50) < 15 && Math.abs(v.z - 50) < 15);
+      mesh.geometry.dispose();
+      if (!middle) throw new Error('expected a vertex near the middle');
+      return middle.color;
+    };
+    const lawn = paint('residential', 0);
+    // A suburb's coverage: unmapped ground partly paved, a mapped residential estate untouched.
+    expect(paint('residential', 0.25)).toEqual(lawn);
+    expect(paint('open_ground', 0.25)).not.toEqual(lawn);
+    // A dense block paves both over.
+    expect(paint('residential', 0.8)).toEqual(paint('open_ground', 0.8));
+    expect(paint('residential', 0.8)).not.toEqual(lawn);
+    // A host can put residential land back on the shared ramp.
+    expect(paint('residential', 0.25, {})).toEqual(paint('open_ground', 0.25));
+  });
+
   it('paves unmapped ground over where built-up evidence says it is built, not mapped land use', () => {
     // A container yard: no footprints, no land use, and a settlement layer that sees it built.
     const colors = { open_ground: '#607850', park: '#507040', urban_ground: '#808080' };

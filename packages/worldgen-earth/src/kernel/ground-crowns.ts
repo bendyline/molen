@@ -12,7 +12,8 @@
  *   over. Without it, a container terminal or a freight yard mapped with no land use, painted
  *   paving by its built-up evidence, still stood a wild tree every 700 m².
  * - `urbanGroundPaved`: the paved share itself, which residential-trees.ts reads to thin the
- *   yard it guesses round a small building on unmapped ground.
+ *   yard it guesses round a small building on unmapped ground. Each class paves on its own ramp
+ *   (`terrainUrbanGroundRamp`: residential land later than the rest), as the paint does.
  *
  * Related: molen-terrain building-coverage.ts (the coverage and the paving ramp),
  * semantic-client.ts (the paint), semantic-adapter.ts (where both join the scatter input).
@@ -26,6 +27,7 @@ import {
   terrainGroundCrown,
   terrainUrbanGroundCoverage,
   terrainUrbanGroundPaved,
+  terrainUrbanGroundRamp,
 } from '@bendyline/molen-terrain/kernel';
 import type { ScatterGroundCrowns, ScatterRule } from '@bendyline/molen-worldgen/kernel';
 
@@ -42,17 +44,21 @@ interface BatchPlace {
 
 /**
  * The paved share (0..1) of urban ground at a batch-local point, as the land cover paints it
- * (the terrain's default `urbanGround`); the coverage is made on first use.
+ * (the terrain's default `urbanGround`), on the ramp of land-cover appearance `appearance`
+ * (`terrainUrbanGroundRamp`; omitted, unmapped ground's); the coverage is made on first use.
  */
 export function urbanGroundPaved(
   tile: TerrainSemanticTile,
   geom: BatchPlace,
-): (x: number, z: number) => number {
+): (x: number, z: number, appearance?: string) => number {
   let coverage: TerrainBuildingCoverage | undefined;
-  return (x, z) => {
+  return (x, z, appearance) => {
     coverage ??= terrainUrbanGroundCoverage(tile);
+    const { from, full } = terrainUrbanGroundRamp(appearance);
     return terrainUrbanGroundPaved(
       sampleTerrainBuildingCoverage(coverage, x / geom.size, z / geom.size),
+      from,
+      full,
     );
   };
 }
@@ -81,7 +87,7 @@ export function batchGroundCrowns(
     },
     open(x, z, appearance) {
       if (!URBAN.has(appearance)) return 1;
-      return 1 - paved(x, z);
+      return 1 - paved(x, z, appearance);
     },
   };
 }

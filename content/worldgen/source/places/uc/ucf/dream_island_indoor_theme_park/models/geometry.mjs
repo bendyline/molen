@@ -68,15 +68,20 @@ const hallOutline = [
   [-34.22, -48.16],
   [111.64, 299.90],
 ];
-// The seven blue modules are arranged along angled streets behind the castle.
+// The seven blue modules (published count) by rule: stations evenly spaced along the mapped
+// hall's principal axis from its rear to the back of the castle range (z 284), each centred on
+// the local cross-section. Along-axis semi-axis 0.45 x station spacing; across-axis semi-axis
+// from the published areas (8,000 m2 central dome at the widest section, the rest sharing the
+// remaining 20,000 m2), capped at 0.35 x section width and shrunk to stay inside the outline;
+// rise 0.3 x the smaller semi-axis.
 const skylights = [
-  [-1.10, 272.86, 45.71, 18.29, -0.285, 9.5],
-  [-74.92, 137.54, 67.18, 30.28, -0.342, 17.5],
-  [-124.91, 7.15, 49.06, 25.71, -0.304, 12.5],
-  [-92.15, 214.51, 50.13, 10.64, -2.193, 7.4],
-  [16.90, 197.88, 52.07, 11.07, -2.010, 7.4],
-  [-150.22, 84.51, 45.45, 9.78, -1.942, 7.8],
-  [-44.84, 47.16, 47.05, 10.09, -1.954, 7.4],
+  [-260.29, -238.62, 31.5, 20.17, 1.142, 6.1],
+  [-199.34, -167.01, 40.71, 26.06, 1.142, 7.8],
+  [-141.15, -94.14, 40.71, 62.55, 1.142, 12.2],
+  [-142.77, 6.07, 40.71, 26.06, 1.142, 7.8],
+  [-89.13, 81.01, 40.71, 26.06, 1.142, 7.8],
+  [-55.2, 164.97, 40.71, 26.06, 1.142, 7.8],
+  [-21.27, 248.92, 34.9, 22.35, 1.142, 6.7],
 ];
 
 function tri(out, slot, vertices, color) {
@@ -99,8 +104,6 @@ function enclosure(out, tier) {
   extrude(out, 'base', hallOutline, bottom, 0.9, paving, { top: false });
   extrude(out, 'hall', hallOutline, 0.9, roofHeight, pale, { top: false });
   roofCap(out, hallOutline, roofHeight);
-  box(out, 'hall', [-228, roofHeight, -214], [-99, 27.0, -136], pale);
-  box(out, 'roof', [-228.5, 27.0, -214.5], [-98.5, 27.45, -135.5], hallRoof);
   if (tier === 'skyline') return;
   const stride = tier === 'master' ? 27 : 55;
   for (let i = 1; i < hallOutline.length - 1; i++) {

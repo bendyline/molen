@@ -125,7 +125,7 @@ await json('spec.json', {
     origin: 'Model datum at the fitted round tower podium',
   },
   geometrySource:
-    'Original deterministic exterior based on retained aerial plan controls, the reported as-built height and credited daylight photographs.',
+    'Original deterministic exterior based on the mapped OSM outline and viaduct, the reported as-built height and credited daylight photographs.',
   materialMethod:
     'Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.',
   sharedSurfaces: shared,

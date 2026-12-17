@@ -37,6 +37,13 @@ export interface LaneFollowerOptions {
   prefer?: 'straight' | 'left' | 'right';
   /** Seeds the choices made where lanes part (default 1): the same seed walks the same route. */
   seed?: number;
+  /**
+   * Which of a carriageway's lanes to keep to: `nearest` (default) the one the body starts beside
+   * and whatever the way on leads to; `curb` the one by the kerb on the driving side (rightmost
+   * where traffic keeps right, leftmost where it keeps left), taken at the start and again after
+   * every junction. A cyclist keeps to the curb lane, out of the way of faster traffic.
+   */
+  lanes?: 'nearest' | 'curb';
 }
 
 /** Where a followed body should go next. */
@@ -50,6 +57,9 @@ export interface LaneFollowerStep {
   /** The lane the body is on, and how far along it. */
   lane: string;
   s: number;
+  /** The aimed-at lane's own direction of travel at the point aimed at, world X and Z. */
+  tx: number;
+  tz: number;
   /**
    * The body has made no headway for over a second: something low may be holding it (a kerb, a
    * step), which a hop clears. Held for longer, the follower turns it around.
@@ -113,6 +123,7 @@ export class LaneFollower {
   private readonly lookAhead: number;
   private readonly prefer: 'straight' | 'left' | 'right' | undefined;
   private readonly seed: number;
+  private readonly curb: boolean;
   private lane: string | undefined;
   private s = 0;
   /** Lanes passed so far: with the seed, what each choice of a way on is made from. */
@@ -137,6 +148,7 @@ export class LaneFollower {
     this.lookAhead = options.lookAhead ?? 3;
     this.prefer = options.prefer;
     this.seed = options.seed ?? 1;
+    this.curb = options.lanes === 'curb';
   }
 
   /** Forget the route: the next step starts from the lane nearest the body. */
@@ -165,7 +177,7 @@ export class LaneFollower {
     // No route yet, or its lane left the network with its tile.
     if (lane === undefined || edge === undefined) {
       this.reset();
-      lane = this.nearest(x, z, facing);
+      lane = this.kerbward(this.nearest(x, z, facing));
       edge = lane !== undefined ? net.edge(lane.edge) : undefined;
       if (lane === undefined || edge === undefined) return undefined;
       this.lane = lane.id;
@@ -196,7 +208,7 @@ export class LaneFollower {
 
     // Past this lane's end: onto the way on, or back along the footway where there is none.
     for (let hop = 0; hop < MAX_HOPS && this.s >= lane.length - LANE_END; hop++) {
-      const next = this.next(lane);
+      const next = this.kerbward(this.next(lane));
       const nextEdge = next !== undefined ? net.edge(next.edge) : undefined;
       if (next === undefined || nextEdge === undefined) break;
       lane = next;
@@ -210,7 +222,7 @@ export class LaneFollower {
     let ahead = this.s + this.lookAhead;
     let target: TransportLane = lane;
     if (ahead > lane.length) {
-      const next = this.next(lane);
+      const next = this.kerbward(this.next(lane));
       if (next !== undefined) {
         ahead = dmath.min(ahead - lane.length, next.length);
         target = next;
@@ -265,9 +277,31 @@ export class LaneFollower {
       z: aim.z,
       lane: lane.id,
       s: this.s,
+      tx: aim.dx,
+      tz: aim.dz,
       blocked: this.held >= BLOCKED_AFTER,
       around,
     };
+  }
+
+  /**
+   * With `lanes: 'curb'`, the lane of the same carriageway (same edge, class and direction) by the
+   * kerb on the driving side: the one farthest right of travel where traffic keeps right (lane
+   * offsets are positive to the right of travel), farthest left where it keeps left.
+   */
+  private kerbward(lane: TransportLane | undefined): TransportLane | undefined {
+    if (!this.curb || lane === undefined) return lane;
+    const edge = this.network.edge(lane.edge);
+    if (edge === undefined) return lane;
+    const side = edge.drivingSide === 'left' ? -1 : 1;
+    let best = lane;
+    for (const id of edge.lanes) {
+      const candidate = this.network.lane(id);
+      if (candidate === undefined || candidate.class !== lane.class || candidate.dir !== lane.dir)
+        continue;
+      if (candidate.offset * side > best.offset * side) best = candidate;
+    }
+    return best;
   }
 
   /** How far along `lane` the point nearest (`x`, `z`) is. */

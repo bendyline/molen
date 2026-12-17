@@ -19,7 +19,38 @@ import catalogEntry from '../../../content/earth/source/placements/s1/s17/osun.g
 import alignmentCatalog from '../../../content/earth/terrain/road-alignments.json';
 import { createEarthRoadAlignments, readEarthRoadAlignments } from '../src/client/road-alignments';
 
-const alignments = readEarthRoadAlignments(alignmentCatalog);
+const entry = catalogEntry as StructurePlacement;
+// The shipped catalog no longer moves the grove gate, which now stands on the mapped road, so
+// these tests shift that placement synthetically along the same archived road segment.
+const roadSegment: [number, number][] = [
+  [4.5506036281585684, 7.759034118402914],
+  [4.55007791519165, 7.7585477677363786],
+];
+const shifted: [number, number] = [entry.anchor[0] + 0.00002, entry.anchor[1] - 0.00001];
+const alignments = readEarthRoadAlignments({
+  format: 'molen/earth-road-alignments@1',
+  alignments: [
+    {
+      title: 'Synthetic grove road shift',
+      tile: [15, 16798, 15675],
+      featureId: 35184592490060,
+      from: roadSegment,
+      via: [[(roadSegment[0][0] + shifted[0]) / 2, (roadSegment[0][1] + shifted[1]) / 2], shifted],
+      rejoin: 0.4,
+      placement: {
+        id: entry.id,
+        fallback: entry.anchor,
+        anchor: shifted,
+        bounds: [
+          shifted[0] - 0.00005,
+          shifted[1] - 0.00005,
+          shifted[0] + 0.00005,
+          shifted[1] + 0.00005,
+        ],
+      },
+    },
+  ],
+});
 const edit = alignments.alignments[0];
 const [level, x, z] = edit.tile;
 const address = { level, x, z };
@@ -30,7 +61,6 @@ const toTile = (point: [number, number]): TerrainSemanticPoint => {
   return [(px - west) / size, (pz - north) / size];
 };
 const [start, end] = edit.from.map(toTile);
-const entry = catalogEntry as StructurePlacement;
 const descriptor: TerrainPackageDescriptor = {
   format: 'molen/terrain-package@1',
   name: 'Grove road alignment fixture',
@@ -76,6 +106,12 @@ function fixtureIndex() {
 }
 
 describe('Earth road alignments', () => {
+  it('reads the shipped catalog and leaves the grove gate on its mapped road', () => {
+    const shipped = readEarthRoadAlignments(alignmentCatalog);
+    expect(shipped.alignments.length).toBeGreaterThan(0);
+    expect(shipped.alignments.some((item) => item.placement.id === entry.id)).toBe(false);
+  });
+
   it('matches both portal coordinates and resolves the geographic section in either direction', () => {
     const row = {
       from: [9.676643, 46.6805569],

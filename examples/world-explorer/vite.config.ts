@@ -1,8 +1,13 @@
 import { molenScripts } from '@bendyline/molen-client/vite';
 import { defineConfig } from 'vite';
+import { thirdPartyNotices } from '../shared/third-party-notices.mjs';
+
+// THIRD-PARTY-NOTICES.txt in the build: the licences of the packages the page and Worker bundle.
+const notices = thirdPartyNotices();
 
 export default defineConfig({
-  plugins: [molenScripts()],
+  plugins: [molenScripts(), notices.page],
+  worker: { plugins: () => [notices.worker] },
   // Relative asset URLs, so one production build plays from any directory (molen.dev/play hosts
   // the samples beneath subdirectories).
   base: './',

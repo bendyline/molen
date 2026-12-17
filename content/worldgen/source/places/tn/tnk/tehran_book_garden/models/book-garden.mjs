@@ -396,15 +396,18 @@ function roofHeight(x, z) {
 
 function roofLights(out, detail) {
   if (detail === 0) return;
+  // Generic rule: three west and five east skylights evenly spaced along the two roof stretches,
+  // centred at mid-depth between the mapped back and front edges, 5.2 m wide and at most 23 m
+  // (or 60% of the local depth) long.
   for (const [x, z, w, length] of [
-    [-202, 14, 4.9, 23],
-    [-171, 15, 5.4, 24],
-    [-140, 14, 4.8, 24],
-    [25, 4, 5.6, 22],
-    [57, 2, 5.8, 23],
-    [95, -3, 5.3, 23],
-    [124, -11, 5.1, 24],
-    [150, -13, 4.8, 24],
+    [-240.9, 37, 5.2, 10.7],
+    [-189.4, 18.7, 5.2, 23],
+    [-137.9, 25.1, 5.2, 23],
+    [29.3, 13.6, 5.2, 23],
+    [71.1, 6.9, 5.2, 23],
+    [112.9, -0.7, 5.2, 23],
+    [154.7, -15.4, 5.2, 23],
+    [196.5, -2.9, 5.2, 8.9],
   ]) {
     const sections = detail > 1 ? 5 : 3;
     for (let i = 0; i < sections; i++) {

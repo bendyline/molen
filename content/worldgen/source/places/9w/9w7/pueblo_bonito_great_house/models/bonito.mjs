@@ -168,8 +168,10 @@ function eastCourts(out, detail) {
   const stride = [0, 8.9, 5.3, 4.6][detail];
   const east = { outer: q };
   const inWing = (p) => pointInPolygon(p, east);
-  for (let x = 35; x < 80; x += stride) {
-    for (let z = -3; z < 33; z += stride) {
+  const xs = q.map(([x]) => x),
+    zs = q.map(([, z]) => z);
+  for (let x = Math.min(...xs); x < Math.max(...xs); x += stride) {
+    for (let z = Math.min(...zs); z < Math.max(...zs); z += stride) {
       const a = [x, z],
         b = [x + stride, z],
         c = [x, z + stride];

@@ -4,8 +4,10 @@ import {
   createEarthAdmissionGovernor,
   createEarthMemoryGuard,
   EARTH_BACKLOG_MS,
+  EARTH_WIDE_FAR_SHADOW,
   earthAdmission,
   earthArrivalAdmission,
+  earthFixedFarShadow,
   earthFixedObjectPixelError,
   earthFixedPixelRatio,
   earthFixedPreset,
@@ -222,6 +224,10 @@ describe('earth device detail policy', () => {
         'posesPerFrame',
       ] as const)
         expect(tier.ambient[field], field).toBeGreaterThanOrEqual(previous.ambient[field]);
+      for (const field of ['detailedCarReach', 'curbCarReach'] as const)
+        expect(tier.ambient[field], field).toBeGreaterThanOrEqual(
+          previous.ambient[field] as number,
+        );
       expect(tier.objectPixelError).toBeLessThan(previous.objectPixelError);
       expect(tier.terrain.maxScreenSpaceError).toBeLessThan(
         previous.terrain.maxScreenSpaceError as number,
@@ -300,6 +306,19 @@ describe('earth device detail policy', () => {
     expect(earthFixedPixelRatio('cinema', 1920, 1080, 1)).toBe(
       earthFixedPixelRatio('ultra', 1920, 1080, 1),
     );
+  });
+
+  it('draws the sun’s far shadow across the whole view when no frame rate is kept', () => {
+    // Cinema always; Ultra only while an export draws it frame by frame.
+    expect(earthFixedFarShadow('cinema', false)).toBe(EARTH_WIDE_FAR_SHADOW);
+    expect(earthFixedFarShadow('cinema', true)).toBe(EARTH_WIDE_FAR_SHADOW);
+    expect(earthFixedFarShadow('ultra', true)).toBe(EARTH_WIDE_FAR_SHADOW);
+    expect(earthFixedFarShadow('ultra', false)).toBeUndefined();
+    for (const preset of ['economy', 'balanced', 'high'] as const)
+      expect(earthFixedFarShadow(preset, true)).toBeUndefined();
+    // Wider than the live view's far map (6 km at most), at texels a house's shadow still shows.
+    expect(EARTH_WIDE_FAR_SHADOW.radius).toBeGreaterThan(6_000);
+    expect((2 * EARTH_WIDE_FAR_SHADOW.radius) / EARTH_WIDE_FAR_SHADOW.mapSize).toBeLessThan(8);
   });
 
   it.each([

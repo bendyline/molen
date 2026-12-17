@@ -6,5 +6,5 @@ export default defineConfig({
   dts: true,
   clean: true,
   // WASM-inlined rapier is loaded at runtime; keep it external (its glue breaks when bundled).
-  external: ['@dimforge/rapier3d-compat'],
+  deps: { neverBundle: ['@dimforge/rapier3d-compat'] },
 });

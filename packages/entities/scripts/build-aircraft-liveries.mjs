@@ -2,7 +2,8 @@
  * Build aircraft liveries from their design modules into content/entities/source/liveries.json.
  *
  *   node packages/entities/scripts/build-aircraft-liveries.mjs --ids=f-14d[,ov-10]   # build + write
- *   node packages/entities/scripts/build-aircraft-liveries.mjs --ids=f-14d --check   # verify only
+ *   node packages/entities/scripts/build-aircraft-liveries.mjs --ids=f-14d --check   # verify, and fail if
+ *     liveries.json does not hold what the design builds now
  *   node packages/entities/scripts/build-aircraft-liveries.mjs --ids=f-14d --surfaces  # list paintable parts
  *
  * A design module is packages/entities/scripts/liveries/aircraft/<slug>.mjs. An optional
@@ -17,6 +18,7 @@
 import { mkdir, readFile, rename, rmdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
 import { liverySchema } from '@bendyline/molen-schema';
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -171,6 +173,13 @@ for (const slug of ids) {
   }
   if (problems.length) {
     console.error(`${slug}:\n  ${problems.join('\n  ')}`);
+    failures++;
+    continue;
+  }
+  // The design places its art from the runtime model's slot bounds, so a model change alone
+  // can stale the committed entry (`pnpm content` rebuilds it).
+  if (check && !isDeepStrictEqual(JSON.parse(JSON.stringify(data)), entry)) {
+    console.error(`${slug}: liveries.json is stale; rebuild it with --ids=${slug}`);
     failures++;
     continue;
   }

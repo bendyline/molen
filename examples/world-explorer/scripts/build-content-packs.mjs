@@ -35,9 +35,10 @@ for (const name of CONTENT_PACKS) {
   console.log(`${built.manifest.id}: ${built.file} (${Math.round(built.size / 1024)} KB)`);
 }
 const placements = (await readStructurePlacements()).entries;
-await buildRegionalPacks(resolve(content, 'worldgen'), {
+const { removed } = await buildRegionalPacks(resolve(content, 'worldgen'), {
   outDir,
   placements,
   compression,
   onBuilt: (id, entry) => console.log(`${id}: ${entry.file} (${Math.round(entry.size / 1024)} KB)`),
 });
+if (removed.length) console.log(`Removed ${removed.length} superseded model archives.`);

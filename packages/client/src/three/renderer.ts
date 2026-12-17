@@ -657,13 +657,23 @@ export class Renderer {
     const far = focus?.far;
     if (far !== undefined && (!(far.radius > 0) || !Number.isFinite(far.radius)))
       throw new RangeError('Far shadow radius must be a positive number of meters');
+    if (far?.mapSize !== undefined && !(Number.isInteger(far.mapSize) && far.mapSize >= 256))
+      throw new RangeError('Far shadow map size must be a whole number of texels from 256');
     this.shadowFocus =
       focus === undefined
         ? undefined
         : {
             center: [...focus.center],
             radius: focus.radius,
-            ...(far !== undefined ? { far: { center: [...far.center], radius: far.radius } } : {}),
+            ...(far !== undefined
+              ? {
+                  far: {
+                    center: [...far.center],
+                    radius: far.radius,
+                    ...(far.mapSize !== undefined ? { mapSize: far.mapSize } : {}),
+                  },
+                }
+              : {}),
           };
   }
 
@@ -693,9 +703,10 @@ export class Renderer {
    * went. The subject map travels with the subject and holds nothing else, at about 5 mm a texel
    * around a car and 13 mm around a helicopter (up to 2048 texels across for a larger subject,
    * where the main map has as many), so its shadow keeps its shape on the ground and on itself.
-   * Everything under `subject.object` that casts shadows casts into it instead of the main map,
-   * see-through glass excepted; measure the subject once with `measureShadowSubject`. Call when
-   * the subject changes, or every frame.
+   * Everything under `subject.object` and its `riders` (a figure on a bicycle, drawn by a figure
+   * renderer of its own) that casts shadows casts into it instead of the main map, see-through
+   * glass excepted; measure the subject once with `measureShadowSubject(object, riders)`. Call
+   * when the subject changes, or every frame.
    *
    * Returns whether the subject has its own map: WebGL. False on WebGPU, where it goes on
    * casting into the main map.
@@ -832,6 +843,15 @@ export class Renderer {
     );
   }
 
+  /** The largest texture this device draws (WebGL's own limit; 4096 when it does not say). */
+  private maxTextureSize(): number {
+    const capabilities = (this.three as THREE.WebGLRenderer).capabilities as
+      | { maxTextureSize?: number }
+      | undefined;
+    const size = capabilities?.maxTextureSize;
+    return typeof size === 'number' && size >= 256 ? size : 4096;
+  }
+
   /** The directional lights standing for the sun: the environment rig's, and the sky's. */
   private sunLights(): THREE.DirectionalLight[] {
     const lights: THREE.DirectionalLight[] = [];
@@ -906,7 +926,11 @@ export class Renderer {
             ),
             radius: focus.far.radius,
             // A quarter of the focused map's memory at 'high': the far map's texels are meters.
-            mapSize: Math.min(2048, light.shadow.mapSize.x),
+            // A host that asks for more (a frame drawn offline) gets it, up to the device's limit.
+            mapSize:
+              focus.far.mapSize !== undefined
+                ? Math.min(focus.far.mapSize, this.maxTextureSize())
+                : Math.min(2048, light.shadow.mapSize.x),
             biasAddsTowardLight: reversedPcf,
             worldOrigin: this.worldOrigin,
             now: performance.now(),

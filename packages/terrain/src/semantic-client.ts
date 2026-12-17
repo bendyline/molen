@@ -15,9 +15,10 @@ import {
   sampleTerrainBuildingCoverage,
   TERRAIN_URBAN_GROUND_CLASSES,
   TERRAIN_URBAN_GROUND_CLASSIFIED_CLASSES,
-  TERRAIN_URBAN_GROUND_COVERAGE,
   type TerrainBuildingCoverage,
+  type TerrainUrbanGroundRamp,
   terrainUrbanGroundCoverage,
+  terrainUrbanGroundRamp,
 } from './building-coverage';
 import {
   markTerrainGroundSurface,
@@ -730,8 +731,18 @@ export interface TerrainUrbanGround {
    * evidence there.
    */
   classes?: readonly string[];
+  /**
+   * Where the default ramp starts and ends (default `TERRAIN_URBAN_GROUND_COVERAGE`), for
+   * classes without a ramp of their own in `ramps`.
+   */
   from?: number;
   full?: number;
+  /**
+   * Ramps of particular appearances, in place of `from`/`full` (default
+   * `TERRAIN_URBAN_GROUND_RAMPS`: residential land paves from 27% to 45% coverage, so streets of
+   * detached houses keep their yards). `{}` puts every class on the one ramp.
+   */
+  ramps?: Readonly<Record<string, TerrainUrbanGroundRamp>>;
   /**
    * Precomputed coverage, for a tile whose buildings are not at hand (a landcover worker).
    * Default `terrainUrbanGroundCoverage`: the footprints' coverage, raised to the tile's
@@ -1243,8 +1254,6 @@ function landcoverPainter(
       options.landcoverColors?.pavement ??
       DEFAULT_LANDCOVER_COLORS.pavement,
   );
-  const urbanFrom = urban?.from ?? TERRAIN_URBAN_GROUND_COVERAGE.from;
-  const urbanFull = Math.max(urbanFrom + 0.01, urban?.full ?? TERRAIN_URBAN_GROUND_COVERAGE.full);
   const airfield = options.airfieldGround;
   const airfieldClasses = new Set(airfield?.classes ?? TERRAIN_AIRFIELD_GROUND_CLASSES);
   // Made on first use: most tiles hold no airfield.
@@ -1365,14 +1374,16 @@ function landcoverPainter(
     const urbanEligible =
       urbanClasses.has(appearance) ||
       (feature.evidence === 'classified' && URBAN_CLASSIFIED.has(appearance));
+    // Each class on its own ramp (`TerrainUrbanGround.ramps`): residential land paves later.
+    const ramp = urbanEligible ? terrainUrbanGroundRamp(appearance, urban) : undefined;
     const pavedAt =
-      coverage === undefined || feature.cultivation !== undefined || !urbanEligible
+      coverage === undefined || feature.cultivation !== undefined || ramp === undefined
         ? undefined
         : (x: number, z: number): number =>
             THREE.MathUtils.smoothstep(
               sampleTerrainBuildingCoverage(coverage, x / context.tileSize, z / context.tileSize),
-              urbanFrom,
-              urbanFull,
+              ramp.from,
+              Math.max(ramp.from + 0.01, ramp.full),
             );
     // A mapped area's built-up paving is part of the area and takes its tone; unmapped ground's
     // (no id) stays the even urban color.

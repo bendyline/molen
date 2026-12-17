@@ -93,7 +93,7 @@ const limitations = [
   'The published 150 ft (45.72 m) overall height is the scale control. Wall spans, folds, crest positions and plinth dimensions are inferred from photos.',
   reviewed
     ? 'The brick foundation and centered first tread meet sampled native terrain. The park outside the terrace uses native water, landscaping and standard paving.'
-    : 'The footprint and reflecting-pool axis establish the trial pose. The approach datum and the embedded brick foundation need native visual confirmation.',
+    : 'The OSM footprint and its axis establish the trial pose. The approach datum and the embedded brick foundation need native visual confirmation.',
   'The model is the folded monument and immediate brick plinth. The preview represents the pool and lawn separately at approximate dimensions.',
 ];
 

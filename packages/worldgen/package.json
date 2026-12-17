@@ -37,7 +37,8 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "NOTICE.md"
   ],
   "scripts": {
     "build": "node scripts/validate-structure-identities.mjs && node scripts/index-structure-sources.mjs --check && node scripts/validate-structure-asset-paths.mjs && node scripts/generate-landmark-index.mjs && tsdown && node scripts/generate-pack.mjs --check && node scripts/generate-structures.mjs --check && node scripts/generate-site-structures.mjs --check && node scripts/generate-structure-catalog.mjs --check && node scripts/validate-pack.mjs && node scripts/validate-structure-materials.mjs && node scripts/validate-landmarks.mjs",

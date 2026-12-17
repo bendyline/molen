@@ -153,8 +153,9 @@ function fragment(out, fragment, index, level) {
     f,
     slot,
     colors[slot],
-    profile,
-    isColumn ? (level > 2 ? 12 : 8) : 6,
+    // District columns are plain tapered hexagonal drums; the mid-height ring starts at street.
+    level === 1 ? [profile[0], profile[2]] : profile,
+    isColumn ? (level > 2 ? 12 : level > 1 ? 8 : 6) : 6,
     index + 0.58,
     0.15,
   );

@@ -473,9 +473,10 @@ function flank(out, line, level, side) {
 }
 
 function piers(out, level) {
+  // Ground under each pier, re-interpolated along the nave at the generic pier stations.
   const [eastBase, westBase] = [
-    [1.96, 1.37, 0.74, 0.18, -0.3, -0.67, -1.13],
-    [3.06, 2.14, 1.16, 0.41, -0.33, -0.64, -1.18],
+    [1.92, 1.28, 0.62, 0.02, -0.45, -0.88, -1.32],
+    [3, 2, 0.99, 0.17, -0.46, -0.88, -1.4],
   ];
   for (const [side, line, base] of [
     [0, observed.eastPiers, eastBase],

@@ -34,9 +34,13 @@ const bronzeDoor = rgb('77685d');
 const front = 32.0;
 const podiumTop = 3.12;
 const colonnade = { left: -73.35, right: 84.92, z: 37.72 };
-const stepLeft = -13.8;
-const stepRight = 30.7;
-const stairToe = 63.82;
+// Generic ceremonial stair: its width spans the paved gap between OpenStreetMap grass plots
+// 617424175 and 617424176 (their inner edges averaged), and its 16 treads of a generic 0.40 m
+// descend from the mapped podium edge (z 40.97); the toe meets the mapped forecourt drive.
+const stepLeft = -13.01;
+const stepRight = 30.88;
+const stairTop = 40.97;
+const stairToe = stairTop + 16 * 0.4;
 const body = outline
   .filter(([x, z]) => z <= 35.4 || x < -75.2 || x > 86.8)
   .map(([x, z]) => [x, Math.min(z, front)]);
@@ -96,7 +100,7 @@ function approach(out, steps) {
   for (let i = 0; i < steps; i++) {
     const low = (podiumTop * i) / steps;
     const high = (podiumTop * (i + 1)) / steps;
-    const nose = stairToe - ((stairToe - 45.7) * i) / steps;
+    const nose = stairToe - ((stairToe - stairTop) * i) / steps;
     box(
       out,
       'base',
@@ -105,7 +109,7 @@ function approach(out, steps) {
       i % 2 === 0 ? granite : graphiteStone,
     );
   }
-  box(out, 'base', [stepLeft, 2.92, 40.78], [stepRight, podiumTop, 45.7], granite);
+  box(out, 'base', [stepLeft, 2.92, 40.78], [stepRight, podiumTop, stairTop], granite);
 }
 
 function otherFaces(out, level) {

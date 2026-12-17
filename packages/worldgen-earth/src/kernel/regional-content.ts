@@ -33,6 +33,16 @@ export interface RegionalProfile {
   match: RegionalMatch;
   scatter?: string;
   /**
+   * The ground of this profile's region in place of its scatter's own (`ScatterDoc.surface`): a
+   * region whose plants are another habitat's and whose ground is not, such as the earth yards of
+   * Africa's towns under the rainforest's trees, without a copy of the habitat's rules. The
+   * profile's scatter channel selects the scatter with this surface, under an id of its own
+   * (`regionalRepaintedScatterId`), so it composes beside the scatter like any other habitat: its
+   * plants are the scatter's on seeds of their own, and its colors never stand for the scatter's
+   * elsewhere. Requires `scatter`.
+   */
+  surface?: ScatterDoc['surface'];
+  /**
    * A scatter whose rules apply on top of the habitat's own (`scatter`): what washes up and grows
    * on beaches, the same along most of the world's coasts, kept once instead of in every habitat.
    */
@@ -105,6 +115,16 @@ export interface RegionalLibrary {
   readonly populations: ReadonlyMap<string, RegionalWildlifePopulation>;
   readonly crops: ReadonlyMap<string, AgricultureCrop>;
   select(context: RegionalContext): RegionalSelection;
+}
+
+/**
+ * The id a profile's repainted scatter (`RegionalProfile.surface`) is selected under: its
+ * scatter's, followed by the last segment of the profile's id.
+ */
+export function regionalRepaintedScatterId(
+  profile: Pick<RegionalProfile, 'id' | 'scatter'>,
+): string {
+  return `${profile.scatter}.${profile.id.slice(profile.id.lastIndexOf('.') + 1)}`;
 }
 
 export function matchesRegionalProfile(match: RegionalMatch, context: RegionalContext): boolean {
@@ -243,6 +263,23 @@ export function createRegionalLibrary(
       taxa.set(key, plant);
     }
   }
+  // Profiles that repaint their scatter's ground: the scatter under an id of its own, with the
+  // profile's surface. Kept with the scatters, so a selection's id finds its document.
+  const repainted = new Map<string, ScatterDoc>();
+  for (const profile of sorted) {
+    if (profile.surface === undefined) continue;
+    const base = profile.scatter !== undefined ? scatters.get(profile.scatter) : undefined;
+    if (base === undefined)
+      throw new Error(`Regional profile ${profile.id} repaints a missing scatter`);
+    const id = regionalRepaintedScatterId(profile);
+    if (scatters.has(id)) throw new Error(`Regional repainted scatter ${id} is already defined`);
+    const doc: ScatterDoc = { ...base, id, surface: profile.surface };
+    const errors = validateScatter(doc).filter((issue) => issue.severity !== 'notice');
+    if (errors.length > 0)
+      throw new Error(`Invalid regional surface of ${profile.id}: ${errors[0]?.message}`);
+    scatters.set(id, doc);
+    repainted.set(profile.id, doc);
+  }
   for (let i = 0; i < sorted.length; i++) {
     const profile = sorted[i] as RegionalProfile;
     if (profile.agriculture !== undefined) {
@@ -291,7 +328,8 @@ export function createRegionalLibrary(
       for (const profile of sorted) {
         if (!matchesRegionalProfile(profile.match, context)) continue;
         if (selection.scatter === undefined && profile.scatter !== undefined) {
-          selection.scatter = scatters.get(profile.scatter) as ScatterDoc;
+          selection.scatter =
+            repainted.get(profile.id) ?? (scatters.get(profile.scatter) as ScatterDoc);
           selection.ecologyProfile = profile.id;
         }
         if (selection.shore === undefined && profile.shore !== undefined) {

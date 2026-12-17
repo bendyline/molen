@@ -51,7 +51,8 @@ const faceBox = (o, s, f, a, b, lo, hi, d0, d1, k) =>
   fbox(o, s, f, a, b, lo, hi, d0, d1, k, { bottom: true });
 const sample = (s, p) =>
   (((Math.imul(s + 17, 685327913) ^ Math.imul(p + 23, 1299721)) >>> 0) % 601) / 600;
-const [x0, x1, z0, z1] = [-3.42, 3.45, -3.32, 3.31];
+// The open aperture is the mapped rim and covered-route bound inset 1 m (site-controls apertureBox).
+const [x0, x1, z0, z1] = site.apertureBox;
 const [west, eastWall, north, southWall] = [-5.87, 5.69, -5.43, 5.42];
 
 function paver(out, a, b, c, d, y, tint = earth) {

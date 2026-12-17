@@ -12,7 +12,6 @@ Published dimensions and reconstructed details are separated in spec.json. Prima
 - [Reference](https://www.giorgioperlasca.it/yad-vashem/)
 - [Reference](https://naphtali.smugmug.com/Travel/ISRAEL/ISRAEL-9-Yad-Vashem)
 - [Reference](https://www.yadvashem.org/de/visiting/map-of-yad-vashem.html)
-- [Reference](https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer)
 
 No third-party geometry, photograph or bitmap texture is embedded. Shared surface graphs come from the central library; vertex tints carry model colors. Glazing uses PBR materials; transparent surfaces are declared per model.
 

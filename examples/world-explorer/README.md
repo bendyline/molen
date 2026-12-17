@@ -491,14 +491,14 @@ leave that instrument out; the panel stays hidden when neither is defined.
 In an aircraft W/S pitch, A/D bank, Q/E work the rudder or pedals and Z/C lower and raise the
 power (the numpad's −/+ and Page Down/Up do too).
 
-R leaves an aircraft once it is stopped and shut down. In flight, Ctrl+R ejects (R alone never
+R leaves an aircraft once it is stopped and shut down. In flight, Ctrl+J ejects (R alone never
 fires the seat): the seat fires clear,
 the aircraft flies on hands-off until it lands or crashes, and a steerable canopy opens. Under it,
 A/D steer, W flies at full glide, S brakes, Space flares before touchdown and V switches between
 the chase view and the pilot's own; walking resumes where it lands, on the ground, a roof or water.
-Ctrl+R does not reload the page while an aircraft is flown or the canopy is open; Ctrl+Shift+R
-still does.
-After a crash, R climbs out beside the wreck once it has come to rest, Ctrl+R ejects while it is
+The browser never gets Ctrl+J (its downloads list) while an aircraft is flown or the canopy is
+open.
+After a crash, R climbs out beside the wreck once it has come to rest, Ctrl+J ejects while it is
 still moving, and Backspace recovers the aircraft instead.
 
 On foot, Q/E step sideways as A/D do, and R opens the door ahead, boards the vehicle in reach or

@@ -268,17 +268,33 @@ function gable(o, x, z, w, l, y, rise) {
 }
 export function jamaica(o, _frame, d = 3) {
   // Front and rear bar ranges, museum/stables wing and the low historic east connector.
-  B(o, 'cladding', 4.1, -3, 0, 18.4, 8.6, 12, slate);
-  hip(o, 4.1, 0, 19.1, 12.6, 5.6, 3.0);
-  B(o, 'stone', 5.8, -3, -15, 28.4, 8.15, 18, stone);
-  hip(o, 5.8, -15, 29, 18.6, 5.15, 3.2);
+  // Range faces follow the mapped OSM outline (front z 6, rear z -24). OSM maps no division
+  // between the front range and the listed "second range across rear", so the split runs
+  // parallel to the front through the mapped corner [20.26,-8.86] where the rear range's east
+  // face ends. Scope cuts pass through mapped outline corners: the east connector ends on the
+  // line through [26.35,-4.56] perpendicular to the front; the far rear service wing is cut on
+  // the lines through [-25.03,-16.16] and [-8.32,-24.0].
+  const split = -8.86,
+    frontZ = (6 + split) / 2,
+    frontDepth = 6 - split,
+    rearZ = (split - 24) / 2,
+    rearDepth = split + 24,
+    low = { w: 13.39, e: 26.35, n: -4.56, s: 9.54 },
+    lowX = (low.w + low.e) / 2,
+    lowZ = (low.n + low.s) / 2,
+    lowWidth = low.e - low.w,
+    lowDepth = low.s - low.n;
+  B(o, 'cladding', 4.1, -3, frontZ, 18.4, 8.6, frontDepth, slate);
+  hip(o, 4.1, frontZ, 19.1, frontDepth + 0.6, 5.6, 3.0);
+  B(o, 'stone', 5.8, -3, rearZ, 28.4, 8.15, rearDepth, stone);
+  hip(o, 5.8, rearZ, 29, rearDepth + 0.6, 5.15, 3.2);
   B(o, 'stone', -12, -3, 9, 13.5, 7.9, 26, stone);
   hip(o, -12, 9, 14.1, 26.7, 4.9, 3.15);
-  B(o, 'stone', -16, -3, -10, 17, 7.4, 12, stone);
-  hip(o, -16, -10, 17.6, 12.6, 4.4, 2.4);
-  B(o, 'stone', 19.6, -3, 2.5, 12.8, 5.8, 13.3, stone);
-  const lower = facing(o, -Math.PI / 2, 19.6, 2.5);
-  gable(lower, 0, 0, 13.9, 13.5, 2.8, 2.0);
+  B(o, 'stone', -16, -3, -10.08, 17, 7.4, 12.16, stone);
+  hip(o, -16, -10.08, 17.6, 12.76, 4.4, 2.4);
+  B(o, 'stone', lowX, -3, lowZ, lowWidth, 5.8, lowDepth, stone);
+  const lower = facing(o, -Math.PI / 2, lowX, lowZ);
+  gable(lower, 0, 0, lowDepth + 0.6, lowWidth + 0.7, 2.8, 2.0);
   // Main five-window bar front and two slate-clad axial stacks.
   const f = facing(o, 0, 4.1, 6.04),
     xs = [-7.1, -3.2, 0, 3.2, 7.1],
@@ -295,13 +311,14 @@ export function jamaica(o, _frame, d = 3) {
   holes.push({ x: 0, y: 0, w: 2.7, h: 3.6 });
   cladding(f, 18.4, 5.6, 0.015, holes, d);
   porch(f, 0, 0.65, d);
+  // Axial stacks stand on the front range's ridge line and rise from its eave.
   for (const x of [-2.7, 10.5]) {
-    B(o, 'cladding', x, 7.65, 0, 1.15, 3.0, 1.6, slate);
-    B(o, 'cladding', x, 9.3, 0, 1.35, 0.15, 1.8, slate);
-    B(o, 'stone', x, 10.65, 0, 1.22, 0.15, 1.67, stone);
+    B(o, 'cladding', x, 5.6, frontZ, 1.15, 5.05, 1.6, slate);
+    B(o, 'cladding', x, 9.3, frontZ, 1.35, 0.15, 1.8, slate);
+    B(o, 'stone', x, 10.65, frontZ, 1.22, 0.15, 1.67, stone);
     if (d > 1)
       for (const a of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) {
-        const q = facing(o, a, x, 0);
+        const q = facing(o, a, x, frontZ);
         for (let y = 8.1; y < 10.65; y += 0.42)
           face(
             q,
@@ -346,12 +363,12 @@ export function jamaica(o, _frame, d = 3) {
   );
   const end = facing(o, 0, -12, 22.03);
   for (const x of [-3.5, 0, 3.5]) for (const y of [0.65, 3.25]) win(end, x, y, 0.04, 1.2, 1.45, d);
-  const east = facing(o, 0, 19.6, 9.18);
+  const east = facing(o, 0, lowX, low.s + 0.03);
   for (const x of [-3.7, 0, 3.7]) win(east, x, 0.5, 0.04, 1.2, 1.5, d);
   porch(east, -5.3, 0.65, d);
   rubble(
     east,
-    12.8,
+    lowWidth,
     2.8,
     0.012,
     [
@@ -376,7 +393,7 @@ export function jamaica(o, _frame, d = 3) {
   for (const x of [-3.5, 1, 4]) win(west, x, 0.7, 0.04, 1.2, 1.4, d);
   for (const [q, L] of [
     [facing(o, -Math.PI / 2, -18.78, 10), 24],
-    [facing(o, Math.PI / 2, 20.04, -15), 16],
+    [facing(o, Math.PI / 2, 20.04, rearZ), rearDepth - 2],
   ])
     for (let x = -L / 2 + 2; x < L / 2; x += 4.2)
       for (const y of [0.75, 3.3]) win(q, x, y, 0.04, 1.15, 1.4, d);
@@ -442,7 +459,7 @@ export const jamaicaModel = {
     },
   },
   limitations: [
-    'Original medium-fi exterior based on individually inspected local 2008–2010 photographs, Historic England architectural description and mapped roof layout.',
+    'Original medium-fi exterior based on individually inspected local 2008–2010 photographs, Historic England architectural description and the mapped OpenStreetMap footprint. The front/rear range split and the scope cuts run through mapped outline corners; OpenStreetMap maps no range divisions.',
     'Main facade and axial chimneys are slate-hung; original geometry and color courses represent this distinct cladding. Shared granite, roof slate and timber surfaces are bound; glass and vertical slate cladding use separate local materials.',
     'Modern long east hotel wing and far rear service wing excluded. Rear elevations, roof joins, heights and fine stonework remain approximate; interiors, signs and temporary furniture excluded.',
     'Independent Terrarium elevations are preserved without flattening; ground contact and foundations remain host-dependent rather than surveyed.',

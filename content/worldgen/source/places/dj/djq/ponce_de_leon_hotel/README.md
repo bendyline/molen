@@ -22,6 +22,6 @@ NPS 165-foot tower height governs overall skyline; inconsistent lower map height
 
 Main hotel, dining oval and connected original service block included. Separate boiler house/chimney, Artists Studios, later college facilities, interior decoration, fine sculpture and exact inscriptions excluded.
 
-Dated local photographs govern finishes; temporary roof-restoration works visible in current satellite context are excluded. Independent terrain remains unflattened and host-dependent.
+Dated local photographs govern finishes; any temporary roof-restoration works are excluded. Independent terrain remains unflattened and host-dependent.
 
 Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=ponce_de_leon_hotel`. Add `--check` to verify exact regeneration. 63680 triangles; 6 materials; no embedded photographs.

@@ -53,9 +53,14 @@ const grade = floorSampler(site.gradeGrid);
 const tw = site.halfWidth;
 const td = site.halfDepth;
 const deck = site.terraceY;
-const halfBody = 18.28;
-const bodyFront = 17.55;
-const bodyBack = -18.04;
+// Generic upper-body plan (2026-12-15): the H-shaped piano nobile is inset 6 m from the mapped platform
+// on every side; the side recesses are 0.2 of the body width deep and one third of its depth long.
+const halfBody = tw - 6;
+const bodyFront = td - 6;
+const bodyBack = -(td - 6);
+const recessFront = (bodyFront - bodyBack) / 6;
+const recessBack = -recessFront;
+const coreHalf = halfBody - 0.4 * halfBody;
 const bodyEave = 16.43;
 const porticoTop = 9.34;
 const frontWall = edge([-tw, td], [tw, td], -1);
@@ -414,10 +419,12 @@ function platform(out, lod) {
 
 function stairRing(sign, t, edgeOffset) {
   const a = t * Math.PI * 0.5;
-  const x = 5.62 + 5.35 * Math.sin(a);
-  const z = td + 10.15 * Math.cos(a);
-  const dx = 5.35 * Math.cos(a),
-    dz = -10.15 * Math.sin(a);
+  // Quarter-ellipse fitted to the mapped steps ways 182819792/182819793, mirrored about the villa axis
+  // and landed on the mapped platform edge (2026-12-15).
+  const x = 2.91 + 6.86 * Math.sin(a);
+  const z = td + 8.85 * Math.cos(a);
+  const dx = 6.86 * Math.cos(a),
+    dz = -8.85 * Math.sin(a);
   const speed = Math.hypot(dx, dz);
   return [sign * (x - (dz / speed) * edgeOffset), z + (dx / speed) * edgeOffset];
 }
@@ -615,9 +622,9 @@ function hipped(out, x0, x1, z0, z1, ridgeY, eave, lod, id) {
 
 function shell(out, lod) {
   const sections = [
-    [-halfBody, halfBody, 5.5, bodyFront],
-    [-halfBody, halfBody, bodyBack, -5.64],
-    [-11.0, 11.0, -5.64, 5.5],
+    [-halfBody, halfBody, recessFront, bodyFront],
+    [-halfBody, halfBody, bodyBack, recessBack],
+    [-coreHalf, coreHalf, recessBack, recessFront],
   ];
   for (const [i, [left, right, back, front]] of sections.entries()) {
     prism(
@@ -661,14 +668,16 @@ function shell(out, lod) {
   for (const sign of [-1, 1]) {
     const w =
       sign === 1
-        ? edge([halfBody, bodyFront], [halfBody, 5.5], -1)
-        : edge([-halfBody, 5.5], [-halfBody, bodyFront], -1);
+        ? edge([halfBody, bodyFront], [halfBody, recessFront], -1)
+        : edge([-halfBody, recessFront], [-halfBody, bodyFront], -1);
     const b =
       sign === 1
-        ? edge([halfBody, -5.64], [halfBody, bodyBack], -1)
-        : edge([-halfBody, bodyBack], [-halfBody, -5.64], -1);
+        ? edge([halfBody, recessBack], [halfBody, bodyBack], -1)
+        : edge([-halfBody, bodyBack], [-halfBody, recessBack], -1);
     const inner =
-      sign === 1 ? edge([11, 5.5], [11, -5.64], -1) : edge([-11, -5.64], [-11, 5.5], -1);
+      sign === 1
+        ? edge([coreHalf, recessFront], [coreHalf, recessBack], -1)
+        : edge([-coreHalf, recessBack], [-coreHalf, recessFront], -1);
     for (const wall of [w, b, inner]) {
       for (const offset of [2.28, 7.86]) {
         opening(out, wall, offset, 6.14, 1.56, 2.99, lod);

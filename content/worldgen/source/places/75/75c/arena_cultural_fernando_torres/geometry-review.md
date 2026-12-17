@@ -2,7 +2,7 @@
 
 Reviewed the existing exterior and public entrance on December 11, 2026. The renewed venue has a faceted white upper hall, cobalt lower panels, two exposed blue egress flights and a shallow roof enclosed by a white parapet. The detached blue-and-white entrance portal faces the paved Parque Madureira approach beside its low ticket office.
 
-The exact mapped arena and gate-side annex supply the two replacement outlines. Aerial and 2024 photographic references locate the exterior portal and stairs. Municipal 2019 bare-earth LiDAR supports the 17.80 m model datum, public threshold and local apron adjustments. Roof height and the portal dimensions are photographed estimates.
+The exact mapped arena and gate-side annex supply the two replacement outlines. The OSM park entrance node and fence line locate the exterior portal, and 2024 photographs place the stairs on the mapped facades. Municipal 2019 bare-earth LiDAR supports the 17.80 m model datum, public threshold and local apron adjustments. Roof height and the portal dimensions are photographed estimates. Commercial imagery references were removed on 2026-12-15.
 
 Five settled World Explorer poses verify the building and park context, post-renovation façade, public gate, roof and rear facets, and main sill. The final two close views show the raised pavement at the gate and foyer against the drawn native ground. The pale plaster and saturated cobalt panels follow the 2024 exterior photographs. The semantic audit confirms that 205 independent buildings and 675 transport lines remain native.
 

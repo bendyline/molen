@@ -143,13 +143,41 @@ it('offers a scrollable mobile control panel with keyboard dismissal and restore
   }
 });
 
-it('takes clicks on the world while the pointer is already locked', async () => {
+it('takes clicks on the world while the pointer is already locked', async (context) => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   const lockedBy = (): Promise<string | undefined> =>
     page.evaluate(() => document.pointerLockElement?.id);
   try {
+    // Headless Chromium on macOS refuses pointer lock outright, even on a bare page
+    // (WrongDocumentError, Chromium 153), so there the poll below ran out its two minutes. Linux,
+    // where CI runs, grants it: there the test runs whatever this probe finds.
+    await page.route('**/pointer-lock-probe', (route) =>
+      route.fulfill({
+        contentType: 'text/html',
+        body: '<!doctype html><div id="probe" style="position:fixed;inset:0"></div>',
+      }),
+    );
+    await page.goto(`${url}/pointer-lock-probe`);
+    await page.evaluate(() => {
+      const probe = document.getElementById('probe') as HTMLElement;
+      probe.addEventListener('pointerdown', () => {
+        const request: unknown = probe.requestPointerLock();
+        if (request instanceof Promise) request.catch(() => {});
+      });
+    });
+    await page.mouse.click(800, 360);
+    const granted = await page
+      .waitForFunction(() => document.pointerLockElement !== null, undefined, { timeout: 2_000 })
+      .then(
+        () => true,
+        () => false,
+      );
+    if (!granted && process.platform !== 'linux') {
+      context.skip();
+      return;
+    }
     await page.goto(
       `${url}/?synthetic=1&worldgen=0&audio=0&weather=fair&backend=webgl&navigation=walk`,
     );

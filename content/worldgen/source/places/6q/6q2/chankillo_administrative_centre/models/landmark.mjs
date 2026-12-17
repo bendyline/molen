@@ -104,11 +104,46 @@ function footStone(out, station, ring, index, side) {
   }
 }
 
+// Far levels drop stations within `tolerance` of the chord in plan and crest (footings at half).
+function straighten(stations, tolerance) {
+  if (stations.length < 3) return stations;
+  const first = stations[0],
+    last = stations.at(-1);
+  const crest = (s) => Math.max(s.lY, s.rY, s.y) + s.nominal;
+  const dx = last.c[0] - first.c[0],
+    dz = last.c[1] - first.c[1],
+    span = dx * dx + dz * dz;
+  let worst = 0,
+    split = 0;
+  for (let i = 1; i < stations.length - 1; i++) {
+    const s = stations[i],
+      px = s.c[0] - first.c[0],
+      pz = s.c[1] - first.c[1];
+    const t = span > 1e-9 ? Math.max(0, Math.min(1, (px * dx + pz * dz) / span)) : 0;
+    const off = Math.max(
+      Math.hypot(px - t * dx, pz - t * dz),
+      Math.abs(crest(s) - mix(crest(first), crest(last), t)),
+      2 * Math.abs(s.lY - mix(first.lY, last.lY, t)),
+      2 * Math.abs(s.rY - mix(first.rY, last.rY, t)),
+    );
+    if (off > worst) [worst, split] = [off, i];
+  }
+  if (worst <= tolerance) return [first, last];
+  return [
+    ...straighten(stations.slice(0, split + 1), tolerance).slice(0, -1),
+    ...straighten(stations.slice(split), tolerance),
+  ];
+}
+
 function retainStations(stations, level) {
   if (level > 1) return stations;
-  if (level === 1) return stations.filter((p, i) => p.corner || i % 2 === 0);
+  if (level === 1)
+    return straighten(
+      stations.filter((p, i) => p.corner || i % 2 === 0),
+      0.05,
+    );
   const corners = stations.filter((p) => p.corner);
-  return corners;
+  return straighten(corners, 1);
 }
 
 function build(out, level) {

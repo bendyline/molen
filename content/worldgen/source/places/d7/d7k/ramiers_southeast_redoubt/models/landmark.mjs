@@ -37,6 +37,7 @@ const {
   axis: [U, V],
   cutoutArch,
   cellGrid,
+  shell,
 } = JSON.parse(readFileSync(new URL('../ramiers-plan.json', import.meta.url), 'utf8'));
 const world = ([x, y, z]) => [x * U[0] + z * V[0], y, x * U[1] + z * V[1]];
 const UP = [0, 1, 0];
@@ -244,60 +245,51 @@ function ruinWall(
   }
 }
 
+// Generic layout (2026-12-15): no open plan of this redoubt's interior is available, so the
+// keep is a square on the central half of the mapped OSM quadrilateral (shell), split into
+// three equal bays by two evenly spaced cross walls, with a generic 2.4 m entry gap centred on
+// the west wall. Wall heights use one generic ruined profile for outer and one for inner walls.
+const [KX, KZ] = [0, 1].map((k) => shell.reduce((sum, p) => sum + p[k], 0) / 4);
+const HX = shell.reduce((sum, p) => sum + Math.abs(p[0] - KX), 0) / 8;
+const HZ = shell.reduce((sum, p) => sum + Math.abs(p[1] - KZ), 0) / 8;
+const [W, E, N, S] = [KX - HX, KX + HX, KZ - HZ, KZ + HZ];
+const BAY = (2 * HX) / 3;
+const outerWall = { outer: true, height: 1.6, width: 1.15, decay: 0.4 };
+const innerWall = { height: 1.25, width: 0.65, decay: 0.5 };
 const keep = [
-  { a: [-8.04, -7.91], b: [5.31, -7.89], outer: true, height: 1.44, width: 1.17, decay: 0.45 },
-  { a: [5.31, -7.89], b: [5.44, 5.93], outer: true, height: 2.14, width: 1.28, decay: 0.28 },
-  { a: [5.44, 5.93], b: [-7.91, 6.06], outer: true, height: 1.61, width: 1.13, decay: 0.29 },
-  { a: [-8.04, -7.91], b: [-8.02, -1.53], outer: true, height: 1.65, width: 1.16, decay: 0.35 },
-  { a: [-7.98, 1.05], b: [-7.91, 6.06], outer: true, height: 1.27, width: 1.16, decay: 0.99 },
-  { a: [-7.95, -3.1], b: [2.96, -3.02], height: 1.22, width: 0.69, decay: 0.59 },
-  { a: [-7.94, 1.49], b: [3.09, 1.48], height: 1.62, width: 0.72, decay: 0.35 },
-  { a: [-2.87, -7.9], b: [-2.8, 1.48], height: 1.62, width: 0.65, decay: 0.49 },
-  { a: [1.07, -7.9], b: [1.13, -3.02], height: 1.48, width: 0.57, decay: 0.67 },
-  { a: [3.02, -3.02], b: [3.1, 1.48], height: 1.45, width: 0.58, decay: 0.88 },
-  { a: [-3.78, 1.48], b: [-3.74, 5.99], height: 1.15, width: 0.68, decay: 0.54 },
-  { a: [1.47, 1.48], b: [1.48, 4.03], height: 0.91, width: 0.6, decay: 0.4 },
+  { a: [W, N], b: [E, N], ...outerWall },
+  { a: [E, N], b: [E, S], ...outerWall },
+  { a: [E, S], b: [W, S], ...outerWall },
+  { a: [W, N], b: [W, KZ - 1.2], ...outerWall },
+  { a: [W, KZ + 1.2], b: [W, S], ...outerWall },
+  { a: [W + BAY, N], b: [W + BAY, S], ...innerWall },
+  { a: [E - BAY, N], b: [E - BAY, S], ...innerWall },
+];
+const keepCorners = [
+  [W, N],
+  [E, N],
+  [E, S],
+  [W, S],
 ];
 
 function ruinedFloors(out, lod) {
-  const outlines = [
-    [
-      [-7.28, -7.07],
-      [-3.28, -7.02],
-      [-3.29, -3.57],
-      [-7.27, -3.56],
-    ],
-    [
-      [-2.43, -7.09],
-      [0.69, -7.06],
-      [0.7, -3.55],
-      [-2.4, -3.56],
-    ],
-    [
-      [-7.21, -2.67],
-      [-3.35, -2.65],
-      [-3.35, 0.95],
-      [-7.2, 0.94],
-    ],
-    [
-      [-2.37, -2.63],
-      [2.54, -2.59],
-      [2.62, 0.94],
-      [-2.36, 0.94],
-    ],
-    [
-      [-7.15, 1.93],
-      [-4.19, 1.92],
-      [-4.16, 5.48],
-      [-7.14, 5.47],
-    ],
-  ];
+  // One floor per generic bay, inset 0.6 m from the wall centrelines.
+  const outlines = [0, 1, 2].map((i) => {
+    const x0 = W + i * BAY + 0.6,
+      x1 = W + (i + 1) * BAY - 0.6;
+    return [
+      [x0, N + 0.6],
+      [x1, N + 0.6],
+      [x1, S - 0.6],
+      [x0, S - 0.6],
+    ];
+  });
   for (const [i, c] of outlines.entries()) {
     const pts = c.map((p) => pt(p, cutFloor(p) + 0.059));
     face(out, i === 2 ? 'wall' : 'gravel', pts, UP, shade(C.dust, C.sage, jitter(i, 5) * 0.76));
   }
-  const entranceX = -7.87;
-  const entranceZ = -0.24;
+  const entranceX = W;
+  const entranceZ = KZ;
   for (let i = 0; i < (lod === 0 ? 2 : 4); i++) {
     const n = lod === 0 ? 2 : 4;
     const x = entranceX - 2.02 + (2.02 * i) / n;
@@ -359,23 +351,11 @@ function scatter(out, lod) {
 
 function plantedEdges(out, lod) {
   if (lod < 2) return;
-  const clusters = [
-    [-9.42, -8.3],
-    [-9.24, 3.41],
-    [-9.48, 6.74],
-    [-5.42, -5.2],
-    [-1.37, -4.79],
-    [-4.39, -1.08],
-    [-1.51, 0.49],
-    [0.83, 3.97],
-    [-5.33, 3.95],
-    [7.57, -5.57],
-    [7.25, 0.88],
-    [7.67, 6.63],
-    [-5.44, 8.87],
-    [2.92, 8.77],
-    [8.97, 9.09],
-  ];
+  // Generic plant tufts at deterministic pseudo-random points inside the trench ring.
+  const clusters = Array.from({ length: 15 }, (_, i) => [
+    mix(-9.9, 9.9, jitter(i, 71)),
+    mix(-10.1, 10.1, jitter(i, 83)),
+  ]);
   for (const [i, [x, z]] of clusters.entries()) {
     const y = cutFloor([x, z]) + 0.025;
     const n = lod === 3 ? 11 : 6;
@@ -401,12 +381,7 @@ function plantedEdges(out, lod) {
 }
 
 function connectedCorners(out) {
-  for (const [i, [x, z]] of [
-    [-8.04, -7.91],
-    [5.31, -7.89],
-    [5.44, 5.93],
-    [-7.91, 6.06],
-  ].entries()) {
+  for (const [i, [x, z]] of keepCorners.entries()) {
     const center = [x, z],
       floor = cutFloor(center) - 0.13;
     const top = ground(x, z) + [1.37, 1.43, 1.55, 1.19][i];

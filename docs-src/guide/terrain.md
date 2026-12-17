@@ -586,6 +586,17 @@ says forest (all of Seattle, downtown included), and drawn as forest it left a g
 between every sidewalk and building line. Classified scrub and grassland keep their class, since
 scatter's shrub crowns and the turf mask read a polygon's class alone.
 
+The zoom-7 classification is generalized too, and its polygons stop short of the coast: on Oʻahu
+the Waimānalo lowland and the Makapuʻu headland, up to 6 km of land, lay outside every polygon and
+were drawn as the region's bare open ground beside forest on a dead-straight line. So the enricher
+also names land no classified polygon covers by its nearest one (`terrainClassifiedFillFor`): a
+grid of 16 × 16 cells over the tile, each cell on dry land (outside the tile's own water) and
+outside every classified polygon takes the class of the nearest polygon within `fill.reach`
+(default 1/32 of the classified tile, about 10 km at the equator), when that class is carried down.
+Land nearest a classified town or farmland stays unnamed. The fill lies beneath the clipped
+classification, so every polygon still wins where it lies; `fill: false` in the enricher's options
+turns it off.
+
 A package whose features include `poi` also gets the map's place labels, in the tile's `places`
 (`TerrainPlaceFeature`): settlements (cities, towns, villages, hamlets) and their districts
 (suburbs, quarters, neighbourhoods), each a named point with its kind and, when the map knows it,
@@ -879,14 +890,30 @@ street trees where no canopy was seen, and a town centre's streets planted as ro
 
 The ground reads it too. Urban ground (`urbanGround`: unmapped ground and the broad urban uses)
 paves over by `terrainUrbanGroundCoverage`, the footprints' coverage raised cell by cell to the
-evidence wherever that says more is built, on the same ramp (from 15% to 45% built). A port's or a
+evidence wherever that says more is built, on the same ramps: from 15% to 45% built, and
+residential land from 27% to 45% (`TERRAIN_URBAN_GROUND_RAMPS`, `terrainUrbanGroundRamp`; a host
+sets its own with `urbanGround.ramps`). The grid counts streets with the blocks, so a suburb of
+detached houses reads 21-26% in its median cell (Cupertino) and a row-house district 35-44% (San
+Francisco's Outer Sunset and Mission). On the shared ramp the suburb's yards were painted 16-30%
+paving; on residential land's own they are 4-8%, while the row houses still pave 42% and 82%. A
+later, wider ramp (30% to 60%) turned the row houses' blocks green as well. The paint, the plants
+and the wheels (molen-earth's ground surface) read the same ramp for each class. A port's or a
 freight yard's stacked containers, sheds and trailers are built in a settlement layer and missing
 from the map's footprints: a container terminal mapped with a few sheds and no land use
 (Shinagawa, Tokyo: 40-50% built, a tenth under footprints) was drawn as the region's lawn, and is
 now paving. A cell's share counts its water too, so each is read over its land, from the tile's
 mapped water polygons (a cell under a quarter land is read as a quarter: `BUILT_UP_LAND_FLOOR`);
-without that, a quayside cell a quarter water read 20-31% built against 41-51% behind it. Earth
-tiles' scatter agrees with the paint: the painted shrub crowns, the wild plants of unmapped ground
+without that, a quayside cell a quarter water read 20-31% built against 41-51% behind it. The
+evidence is then read against the footprints (`terrainBuiltUpFloor`, `TERRAIN_BUILT_UP_CALIBRATION`):
+a 10 m settlement layer reads a low-rise neighbourhood as more built than its footprints (a roof's
+edge pixels, sheds, carports, drives), 1.2-1.5 times them in suburbs whose footprints are complete
+(Cupertino, Phoenix, London's terraces). Raised to it in full, those suburbs paved 30-58% of their
+ground and drew a grey wash over their yards threaded with green where the evidence crossed the
+ramp. Where the footprints cover 60% or more of what the evidence says, three quarters of the
+evidence stands; at 40% or less, all of it, with a blend between. The suburbs now pave 6-38%, and
+ports, freight yards and unmapped settlements, whose footprints account for little, pave as before
+(Oakland's port 56%, Seattle's SoDo 52%). `terrainUrbanGroundCoverage(tile, size, { calibrated:
+false })` gives the evidence as measured. Earth tiles' scatter agrees with the paint: the painted shrub crowns, the wild plants of unmapped ground
 (scatter rules naming only `open_ground`) and the yard canopy guessed round a small building on
 unmapped ground all thin by the share paved. Evidence says how much is built, not how tall, so
 height priors stay on the footprints (`terrainBuildingCoverage`). Paved ground is drawn in the

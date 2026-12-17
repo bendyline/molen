@@ -131,8 +131,10 @@ function segmentedRing(out, tier, args) {
 function roundAltar(out, tier) {
   const h = round.mainTop;
   // Leave the centre open to the host grade. There is a worn lower step and a separate raised mantle.
+  // Ring radii come from the plan; the mantle spans the outer half of the upper radius, and four
+  // radial stones (Marconi's photograph) sit at generic, evenly spaced diagonals.
   segmentedRing(out, tier, {
-    radius: [0.54, round.baseRadius],
+    radius: [round.pitRadius, round.baseRadius],
     count: [13, 19, 23, 25][tier],
     buffer: tier === 0 ? 0 : 0.15,
     bottom: (a) => circleGrade(a) - 0.41,
@@ -141,7 +143,7 @@ function roundAltar(out, tier) {
     seed: 10,
   });
   segmentedRing(out, tier, {
-    radius: [1.43, round.radius - 0.23],
+    radius: [round.radius / 2, round.radius],
     count: [12, 18, 20, 25][tier],
     buffer: tier === 0 ? 0.07 : 0.21,
     bottom: () => h - 0.3,
@@ -158,15 +160,15 @@ function roundAltar(out, tier) {
     slot: 'stone',
     seed: 87,
   });
-  for (const [i, angle] of [16, 105, 193, 286].entries()) {
+  for (const [i, angle] of [45, 135, 225, 315].entries()) {
     const discolor = blend(tones.worn, tones.buff, chance(i + 17) * 0.62);
     circularBlock(
       out,
       tier,
       angle - 8.5,
       angle + 7.5,
-      0.89,
-      1.61,
+      round.collarRadius + 0.04,
+      round.radius / 2 + 0.18,
       () => h - 0.298,
       () => h - 0.043,
       'stone',

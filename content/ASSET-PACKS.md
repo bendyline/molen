@@ -106,9 +106,10 @@ References are scratch. Read what a model needs, write down what you used, and l
 checkout has to hold them, no build, test or `pnpm source:check` needs them, and nothing pins, archives
 or publishes them. (The Qualla authoring checks still read local copies of some documents.) Git ignores reference photos and scans, plans, scanned books and other PDFs, and raw terrain downloads:
 every file with an extension under a `references/`, `reference-images/`, `reference-originals/` or
-`terrain-sources/` directory, except text records (JSON, Markdown, text, scripts, CSV, HTML, XML and
-the like), any PDF or TIFF under `content/`, and the verbatim text of a document
-(`reference-rights/original-*.txt`), which is a copy of it like its PDF. A name that starts with a year
+`terrain-sources/` directory, except text records (JSON, Markdown, text, scripts, CSV, XML and the
+like), any PDF or TIFF under `content/`, a saved web page (`.html`, `.htm`) in any of those
+directories or in `reference-rights/`, `primary-source/` or `map-sources/`, and the verbatim text of
+a document (`reference-rights/original-*.txt`), each of which is a copy like a PDF. A name that starts with a year
 (`original-1918-title-page.txt`) is a transcribed title page or credit of an old printed work, which is
 rights evidence and stays. [`scripts/reference-material.mjs`](../scripts/reference-material.mjs) defines
 the rule, the first block of `.gitignore` mirrors it, and `pnpm source:check` fails when one is tracked.
@@ -119,12 +120,82 @@ Keep the record of each reference in Git, because it is what a later review or e
   where one can be made, so it can be read again if the original goes away;
 - what was taken from it: the dimensions, dates and identities a model relies on;
 - what its license said at the time, as a small JSON record under `reference-rights/`. Pages and licenses
-  change, so this is the part that cannot be recreated;
+  change, so this is the part that cannot be recreated. Quote the page's own words on copyright and
+  reuse rather than saving the page: `reference-rights/source-pages.json` does this for the 239 pages
+  that were saved in bundles until 2026-12-15 (address, hash and size of the bytes read, the quoted
+  rights wording, and the files that record the facts taken from each);
 - the data derived from it that generators read, such as terrain grids and map controls.
 
 A hash beside a source says which bytes were read. It is a note, not a promise to keep them. Being
 usable for research does not make a file ours to redistribute: never attach one to a release or
 commit it.
+
+### Source licences
+
+Models, placements and their reviews may rely only on sources whose licence allows commercial
+reuse. That rule covers every shape, position, orientation, size, colour and detail, and every check
+made during a review. These licences qualify:
+
+- public domain, CC0 and US federal works (USGS, NAIP, HABS/HAER, NPS);
+- CC BY and CC BY-SA. Record the credit and licence. A share-alike source makes the record built
+  from it share-alike, as SESC Pompeia already is;
+- OpenStreetMap (ODbL) and other open database licences;
+- government open-data licences, such as OGL (UK, Canada, British Columbia), Etalab 2.0, dl-de/by,
+  dl-de/zero and Taiwan's OGDL;
+- national orthophotos released under one of these licences, such as ČÚZK, PNOA, PDOK, IGN BD ORTHO
+  and NAIP. Copernicus Sentinel data also qualifies.
+
+These do not qualify:
+
+- non-commercial (NC) or no-derivatives (ND) licences;
+- all-rights-reserved photographs, drawings, plans and maps, including copies marked "reference
+  only" or "visual study only";
+- any source whose licence you cannot establish;
+- commercial map imagery (next section).
+
+A plain fact stated in text, such as a published height, span, date or count, may come from any
+reputable publication; cite it. Measuring, tracing or reading a position off a restricted image or
+drawing is not a fact stated in text, so it needs an open source.
+
+When no open source settles a value, use a generic estimate and write down the rule that produced
+it. Simple and approximate is acceptable. Never choose a rule because it reproduces a value taken
+from a restricted source.
+
+Two sources await the owner's decision. Leave existing reliance on them as it is, and add none:
+
+- the Sicily SITR "Ortofoto AGEA 2019" (© AGEA). SITR's CC BY 4.0 page does not say it covers this
+  layer;
+- the Hellenic Cadastre WMS (gis.ktimanet.gr), whose licence is unconfirmed.
+
+Records written before 2026-12-16 may still cite restricted references. Add no new reliance on them.
+When you rework or review a value that rests on one, re-derive it from an open source or a stated
+rule, and say so in the review.
+
+### Commercial map imagery
+
+Do not fetch, trace, measure or cite commercial map imagery for a model or a placement, not even as
+a check. That covers:
+
+- Google Maps and Google Earth, including Street View and its panoramas on Google Arts & Culture;
+- Esri World Imagery and its Wayback archive;
+- Bing, Apple and Maxar imagery or 3D;
+- Yandex, Baidu, Amap, Tencent, Naver and Kakao maps;
+- sites that embed any of these, such as Virtual Globetrotting.
+
+Their terms keep that content inside their own products. Esri's master agreement, for example, says
+"Customer may only use Data with the Products for which Esri has provided the Data" and "may not
+otherwise scrape, download, or store Data". Our models ship under open licences.
+
+Place, orient and size models from these sources instead:
+
+- OpenStreetMap;
+- orthophotos that carry a named open licence (see Source licences);
+- plans and drawings under such a licence, and dimensions stated in published text;
+- photographs whose licence allows commercial reuse.
+
+OSM's own `source` tags that name such imagery stay as they are, because OSM has those providers'
+permission. On 2026-12-15 every bundle that had relied on commercial imagery was re-derived from
+open sources or given generic values.
 
 ### Restore model assets
 
@@ -260,6 +331,12 @@ when there were 2,109 generators. There were 4,835 on 2026-12-10, and the time g
 so split the build across jobs before it outgrows the limit.
 
 ## Change a model
+
+Once a change is ready, `pnpm content` brings everything that depends on it up to date in one
+command: it restores or builds the bundle as `pnpm assets:fetch` does, then reruns only the stale
+derived steps (entity metadata measured from models, aircraft liveries, type catalogs, livery
+preview sheets, structure indexes and catalogs). `pnpm all` runs it first. See CONVENTIONS.md
+"Derived content".
 
 ### Fast authoring loop
 
@@ -520,8 +597,12 @@ checkpoint exposes a relevant change or failure.
 3. Review the diff: generator code and regenerated metadata (`source.json`, `spec.json`,
    sidecars, README). Commit them together. Never commit a built GLB, and there is nothing to
    upload. When the build reports that generators "would change" committed metadata it kept,
-   those bundles' pins no longer match what their generator produces; regenerate them with their
-   own command and review them before committing.
+   those bundles' pins no longer match what their generator produces, and a build that runs the
+   generator (CI's, seeded from an older bundle) derives the runtime sidecars from what it
+   writes, so `--committed` fails there. Even a comment-only edit to a model script changes its
+   pins. Regenerate them with their own command, or with `node scripts/regenerate-metadata.mjs
+   <path>…`, which reruns the generators that wrote them, then build again and review them before
+   committing. `pnpm content` does this for what its build reports.
 4. The pull request's Assets workflow finds no published bundle for the new inputs, builds what
    changed and publishes it as the release those inputs name. Its other jobs, the merge to `main` and
    a release all restore that bundle.

@@ -38,13 +38,18 @@ export {
   blurTerrainBuildingCoverage,
   sampleTerrainBuildingCoverage,
   TERRAIN_BUILDING_COVERAGE_SIZE,
+  TERRAIN_BUILT_UP_CALIBRATION,
   TERRAIN_URBAN_GROUND_CLASSES,
   TERRAIN_URBAN_GROUND_CLASSIFIED_CLASSES,
   TERRAIN_URBAN_GROUND_COVERAGE,
+  TERRAIN_URBAN_GROUND_RAMPS,
   type TerrainBuildingCoverage,
+  type TerrainUrbanGroundRamp,
   terrainBuildingCoverage,
+  terrainBuiltUpFloor,
   terrainUrbanGroundCoverage,
   terrainUrbanGroundPaved,
+  terrainUrbanGroundRamp,
 } from './building-coverage';
 export {
   implausibleTerrainBuildingMeasures,
@@ -83,7 +88,9 @@ export {
   prepareTerrainClassifiedCover,
   type TerrainClassifiedCover,
   type TerrainClassifiedCoverOptions,
+  type TerrainClassifiedFillOptions,
   terrainClassifiedCoverFor,
+  terrainClassifiedFillFor,
   withTerrainClassifiedCover,
 } from './classified-cover';
 export {

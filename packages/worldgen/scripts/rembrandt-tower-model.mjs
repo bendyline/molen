@@ -520,6 +520,8 @@ export const rembrandtStudy = {
     'https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012113758',
     'https://docs.3dbag.nl/en/copyright/',
     'https://www.openstreetmap.org/way/44451577',
+    'https://commons.wikimedia.org/wiki/File:Rembrandttoren_in_2019_(2).jpg',
+    'https://commons.wikimedia.org/wiki/File:Rembrandttoren_in_2019_(1).jpg',
   ],
   nativeAxes: {
     up: '+Y',

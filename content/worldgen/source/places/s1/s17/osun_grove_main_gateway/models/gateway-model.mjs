@@ -94,56 +94,6 @@ const shell = (x, y, side) => [
   centerLine(x) + side * (thickness(x, y) + 0.041 * Math.sin(x * 2.14 + y * 2.64)),
 ];
 
-// In the stair-side panorama the central piers bend back from the side returns. These
-// stations register the existing profiles to the visible terrace contacts and crowns.
-// Offsets are in metres in the signed map frame, with depth inferred from the views.
-const portalStations = [
-  // Original x, registered x, forward offset, crown height factor.
-  [-9.15, -9.15, 0, 1],
-  [-5.05, -5.05, 0.18, 1],
-  [-3.69, -3.45, 0.49, 1.11],
-  [-3.15, -2.96, 0.69, 1.22],
-  [-2.48, -2.1, 0.79, 1.12],
-  [-1.46, -0.81, 0.64, 1.06],
-  [-0.34, -0.4, 0.43, 1.055],
-  [-0.02, -0.12, 0.4, 1.085],
-  [0.3, 0.105, 0.36, 1.075],
-  [1.12, 0.7, 0.31, 1.07],
-  [2.08, 2.13, 0.17, 1.08],
-  [2.4, 2.24, 0.16, 1.25],
-  [2.78, 2.4, 0.23, 1.34],
-  [3.14, 2.67, 0.56, 1.26],
-  [3.39, 2.96, 0.79, 1.11],
-  [4.54, 4.31, 0.65, 1.04],
-  [6.35, 6.12, 0.43, 1],
-  [9.02, 9.02, 0, 1],
-];
-
-export function registeredPortalPoint([x, y, z]) {
-  const index = portalStations.findIndex(([station]) => station > x);
-  if (index <= 0) return [x, y, z];
-  const [a, ax, az, ay] = portalStations[index - 1];
-  const [b, bx, bz, by] = portalStations[index];
-  const t = (x - a) / (b - a);
-  return [
-    ax + (bx - ax) * t,
-    control.deck + (y - control.deck) * (ay + (by - ay) * t),
-    z + az + (bz - az) * t,
-  ];
-}
-
-function registeredPortal(out) {
-  const mapFace = (emit) => (slot, ref, points, _normal, uv, color) => {
-    const moved = points.map(registeredPortalPoint);
-    emit(slot, ref, moved, normalFor(...moved), uv, color);
-  };
-  return {
-    addTriangle: mapFace(out.addTriangle),
-    addQuad: mapFace(out.addQuad),
-    addConvexPolygon: mapFace(out.addConvexPolygon),
-  };
-}
-
 function crestAt(x) {
   const stations = control.crest;
   for (let i = 1; i < stations.length; i++) {
@@ -1034,75 +984,6 @@ function stairTop(out, lo, hi, y, xLo, xHi, detail, step, riser = true) {
   }
 }
 
-// The panorama shows a connected pebble loop on the stair-side landing.
-const landingInlay = [
-  [-0.1, 1.06],
-  [-0.29, 1.15],
-  [-0.34, 1.37],
-  [-0.26, 1.62],
-  [-0.12, 1.83],
-  [0.09, 1.96],
-  [0.16, 1.88],
-  [-0.03, 1.71],
-  [-0.1, 1.53],
-  [-0.04, 1.39],
-  [0.09, 1.33],
-  [0.18, 1.45],
-  [0.15, 1.58],
-  [0.04, 1.68],
-  [-0.17, 1.72],
-  [-0.27, 1.58],
-];
-
-function inlay(out, detail) {
-  const individualStones = detail.reliefSides > 10;
-  const rows = 3;
-  const y = control.deck + 0.02;
-  const width = 0.074;
-  const edges = landingInlay.map(([x, z], i) => {
-    const before = landingInlay[Math.max(0, i - 1)];
-    const after = landingInlay[Math.min(i + 1, landingInlay.length - 1)];
-    const dx = after[0] - before[0];
-    const dz = after[1] - before[1];
-    const scale = width / Math.hypot(dx, dz);
-    return [
-      [x + dz * scale, y, z - dx * scale],
-      [x - dz * scale, y, z + dx * scale],
-    ];
-  });
-  for (let i = 1; i < landingInlay.length; i++) {
-    const [x0, z0] = landingInlay[i - 1];
-    const [x1, z1] = landingInlay[i];
-    const length = Math.hypot(x1 - x0, z1 - z0);
-    const nx = (z0 - z1) / length;
-    const nz = (x1 - x0) / length;
-    const [a, b] = edges[i - 1];
-    const [c, d] = edges[i];
-    const baseTone = individualStones ? 0.54 : 0.9 + 0.14 * Math.cos(i * 2.41);
-    quad(out, 'exposed', [a, b, d, c], shade(mineral, baseTone));
-    if (!individualStones) continue;
-    const count = Math.max(1, Math.ceil(length / 0.041));
-    for (let j = 0; j < count; j++) {
-      for (let k = 0; k < rows; k++) {
-        const seed = i * 77 + j * 3 + k;
-        const t = (j + 0.49 + 0.13 * Math.sin(seed * 1.92)) / count;
-        const lateral = 2 * width * ((k + 0.5) / rows - 0.5) + 0.008 * Math.sin(seed * 3.31);
-        const x = x0 + (x1 - x0) * t + nx * lateral;
-        const z = z0 + (z1 - z0) * t + nz * lateral;
-        const radius = 0.021 * (0.83 + 0.15 * Math.cos(seed * 2.34));
-        const rim = Array.from({ length: 5 }, (_, m) => {
-          const a = (m * 2 * Math.PI) / 5 + seed;
-          return [x + radius * Math.cos(a), y + 0.0015, z + radius * 0.8 * Math.sin(a)];
-        });
-        const color = shade(mineral, 1.1 + 0.53 * Math.cos(seed * 2.41));
-        for (let m = 0; m < rim.length; m++) {
-          tri(out, 'exposed', [[x, y + 0.006, z], rim[(m + 1) % rim.length], rim[m]], color);
-        }
-      }
-    }
-  }
-}
-
 function stairs(out, detail) {
   const count = 5;
   const landingFront = control.landingFront;
@@ -1146,7 +1027,6 @@ function stairs(out, detail) {
     [-9.3, 0, -2.71],
   ];
   quad(out, 'exposed', p, shade(worn, 0.93));
-  if (detail.figures) inlay(out, detail);
 }
 
 const levels = {
@@ -1202,7 +1082,7 @@ const levels = {
 export function buildGateway(out, name) {
   const detail = levels[name];
   stairs(out, detail);
-  const portal = registeredPortal(out);
+  const portal = out;
   barrier(portal, detail);
   reliefs(portal, detail);
   if (detail.figures) {

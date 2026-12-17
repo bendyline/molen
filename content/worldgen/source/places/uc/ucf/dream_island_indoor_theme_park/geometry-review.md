@@ -1,8 +1,8 @@
 # Dream Island indoor theme park geometry review
 
-The warm stone west front and muted red roofs face the photographed approach. The square clock tower anchors the entrance. Seven blue skylights align along the oblique promenade inside the irregular hall envelope. The adjacent park, pools, waterfront and roads remain independently mapped.
+The warm stone west front and muted red roofs face the photographed approach. The square clock tower anchors the entrance. Seven blue skylights are spaced along the mapped hall's principal axis inside the irregular hall envelope. The adjacent park, pools, waterfront and roads remain independently mapped.
 
-The castle geometry, dome rises and local elevation are visual fits using public photographs, mapped controls and the terrain provider.
+The castle geometry and local elevation are visual fits using public photographs, mapped controls and the terrain provider; dome positions, sizes and rises follow a stated rule. Commercial imagery references were removed on 2026-12-15. Skylight positions and sizes were re-derived by rule from the OSM outline and published dome areas, and the raised rear roof block was removed.
 
 | Runtime level | Triangles |
 | --- | ---: |

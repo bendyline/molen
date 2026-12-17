@@ -311,6 +311,132 @@ describe('the subject shadow map', () => {
     shadow.dispose();
   });
 
+  it('casts its riders, drawn elsewhere in the scene, into its map with it', () => {
+    // A bicycle, and its rider in a figure renderer's group of its own, sitting on the saddle.
+    const bicycle = new THREE.Group();
+    const frame = new THREE.Mesh(
+      new THREE.BoxGeometry(0.1, 1, 1.8),
+      new THREE.MeshStandardMaterial(),
+    );
+    frame.name = 'body';
+    frame.position.y = 0.5;
+    frame.castShadow = true;
+    bicycle.add(frame);
+    const figures = new THREE.Group();
+    const rider = new THREE.Group();
+    const torso = new THREE.Mesh(
+      new THREE.BoxGeometry(0.4, 0.8, 0.3),
+      new THREE.MeshStandardMaterial(),
+    );
+    torso.name = 'torso';
+    torso.position.y = 0.4;
+    torso.castShadow = true;
+    rider.add(torso);
+    figures.add(rider);
+    const scene = new THREE.Scene();
+    scene.add(bicycle, figures);
+    bicycle.position.set(40, 2, -12);
+    bicycle.rotation.y = 0.6;
+    rider.position.set(40, 3, -12);
+    rider.rotation.y = 0.6;
+    scene.updateMatrixWorld(true);
+
+    const alone = measureShadowSubject(bicycle);
+    const ridden = measureShadowSubject(bicycle, [rider]);
+    expect(alone.riders).toBeUndefined();
+    expect(ridden.riders).toEqual([rider]);
+    // The sphere grows to hold the rider, up to the top of the torso 1.8 m above the wheels.
+    expect(ridden.center[1]).toBeGreaterThan(alone.center[1]);
+    expect(ridden.center[1] + ridden.radius / 1.1).toBeGreaterThanOrEqual(1.8 - 1e-9);
+    // A rider that is the subject's own root is not counted twice.
+    expect(measureShadowSubject(bicycle, [bicycle]).riders).toBeUndefined();
+
+    const drawn: { root: THREE.Object3D; children: THREE.Object3D[]; casting: boolean[] }[] = [];
+    const render = vi.fn((lights: THREE.DirectionalLight[], root: THREE.Object3D) => {
+      drawn.push({
+        root,
+        children: [...root.children],
+        casting: [frame.castShadow, torso.castShadow],
+      });
+      for (const light of lights) {
+        light.shadow.map ??= {
+          depthTexture: new THREE.DepthTexture(4, 4),
+          dispose: () => {},
+        } as unknown as THREE.WebGLRenderTarget;
+        light.shadow.updateMatrices(light);
+      }
+    });
+    const shadowMap = { render, type: THREE.PCFShadowMap };
+    const shadow = new SubjectShadow({ shadowMap } as unknown as THREE.WebGLRenderer);
+    const pass = (): void =>
+      (shadowMap.render as unknown as (...a: unknown[]) => void)(
+        [new THREE.DirectionalLight()],
+        scene,
+        null,
+      );
+    shadow.setSubject(scene, ridden);
+    shadow.update(view());
+    pass();
+    // Neither casts into the sun's own maps; both into the subject's, through a stand-in that is
+    // not in the scene and leaves them with their parents.
+    expect(drawn[0]?.root).toBe(scene);
+    expect(drawn[0]?.casting).toEqual([false, false]);
+    expect(drawn[1]?.root).not.toBe(bicycle);
+    expect(drawn[1]?.root.parent).toBeNull();
+    expect(drawn[1]?.children).toEqual([bicycle, rider]);
+    expect(drawn[1]?.casting).toEqual([true, true]);
+    expect(drawn[1]?.root.children).toEqual([]);
+    expect(rider.parent).toBe(figures);
+    expect(shadow.uniforms.molenSubjectShadow.value.x).toBe(1);
+
+    // A rider not on show (first person, out of range) is left out; the subject still casts.
+    rider.visible = false;
+    shadow.update(view());
+    pass();
+    expect(drawn[3]?.root).toBe(bicycle);
+    expect(torso.castShadow).toBe(true);
+    rider.visible = true;
+
+    // Other riders are another subject: the map waits to be drawn for them.
+    shadow.setSubject(scene, ridden);
+    expect(shadow.uniforms.molenSubjectShadow.value.x).toBe(1);
+    shadow.setSubject(scene, { ...ridden, riders: [] });
+    expect(shadow.uniforms.molenSubjectShadow.value.x).toBe(0);
+    shadow.dispose();
+  });
+
+  it('measures a skinned rider as its bones hold it, not in its bind pose', () => {
+    // A body bound standing, 1.6 m from its feet at the root up; posed, its one bone lowers it
+    // 0.8 m (a figure sitting with its pelvis at its root, its feet below the saddle).
+    const geometry = new THREE.BoxGeometry(0.4, 1.6, 0.3);
+    geometry.translate(0, 0.8, 0);
+    const count = geometry.getAttribute('position').count;
+    geometry.setAttribute(
+      'skinIndex',
+      new THREE.Uint16BufferAttribute(new Array(count * 4).fill(0), 4),
+    );
+    geometry.setAttribute(
+      'skinWeight',
+      new THREE.Float32BufferAttribute(new Array(count).fill([1, 0, 0, 0]).flat(), 4),
+    );
+    const body = new THREE.SkinnedMesh(geometry, new THREE.MeshStandardMaterial());
+    const bone = new THREE.Bone();
+    body.add(bone);
+    body.bind(new THREE.Skeleton([bone]));
+    body.boundingSphere = null;
+    bone.position.y = -0.8;
+    const rider = new THREE.Group();
+    rider.add(body);
+    const saddle = new THREE.Group();
+    const scene = new THREE.Scene();
+    scene.add(saddle, rider);
+    scene.updateMatrixWorld(true);
+    const measured = measureShadowSubject(saddle, [rider]);
+    // From 0.8 m below the root to 0.8 m above it.
+    expect(measured.center[1]).toBeCloseTo(0, 6);
+    expect(measured.radius).toBeCloseTo(Math.hypot(0.2, 0.8, 0.15) * 1.1, 6);
+  });
+
   it('leaves the subject in the sun’s map while it has none of its own', () => {
     const { model } = car();
     const { renderer, drawn, frame } = fakeRenderer(model);

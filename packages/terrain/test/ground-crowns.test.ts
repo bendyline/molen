@@ -1,6 +1,6 @@
 import type * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
-import { terrainUrbanGroundPaved } from '../src/building-coverage';
+import { terrainUrbanGroundPaved, terrainUrbanGroundRamp } from '../src/building-coverage';
 import {
   TERRAIN_GROUND_CROWN_FULL,
   TERRAIN_GROUND_CROWN_OFFSETS,
@@ -144,5 +144,34 @@ describe('painted shrub crowns', () => {
     expect(terrainUrbanGroundPaved(0.1)).toBe(0);
     expect(terrainUrbanGroundPaved(0.3)).toBeCloseTo(0.5, 6);
     expect(terrainUrbanGroundPaved(0.6)).toBe(1);
+  });
+
+  it('paves residential land on a later ramp, so detached houses keep their yards', () => {
+    const paved = (coverage: number, appearance?: string) => {
+      const { from, full } = terrainUrbanGroundRamp(appearance);
+      return terrainUrbanGroundPaved(coverage, from, full);
+    };
+    // A suburb's cells: a fifth to a third under roofs (Cupertino's median 21-26%).
+    expect(paved(0.25, 'residential')).toBe(0);
+    expect(paved(0.25, 'open_ground')).toBeGreaterThan(0.25);
+    expect(paved(0.25)).toBe(paved(0.25, 'open_ground'));
+    expect(paved(0.25, 'commercial')).toBe(paved(0.25, 'open_ground'));
+    // Row houses (San Francisco's Mission: 44% in its median cell) still pave over.
+    expect(paved(0.36, 'residential')).toBeCloseTo(0.5, 6);
+    expect(paved(0.45, 'residential')).toBe(1);
+    // A host's ramps replace the built-in ones; `{}` puts every class on the default.
+    expect(terrainUrbanGroundRamp('residential', { ramps: {} })).toEqual({
+      from: 0.15,
+      full: 0.45,
+    });
+    expect(terrainUrbanGroundRamp('residential', { from: 0.2, full: 0.5, ramps: {} })).toEqual({
+      from: 0.2,
+      full: 0.5,
+    });
+    expect(
+      terrainUrbanGroundRamp('industrial', { ramps: { industrial: { from: 0.1, full: 0.3 } } }),
+    ).toEqual({ from: 0.1, full: 0.3 });
+    // Inherited names are not ramps.
+    expect(terrainUrbanGroundRamp('toString')).toEqual({ from: 0.15, full: 0.45 });
   });
 });

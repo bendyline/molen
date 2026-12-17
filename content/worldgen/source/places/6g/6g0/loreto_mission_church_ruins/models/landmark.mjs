@@ -10,8 +10,15 @@ export const surfaces = {
   ashlar: { slot: 'trim', graph: 'stone_ashlar', roughness: 0.96 },
   slab: { slot: 'foundation', graph: 'stone_sandstone', roughness: 0.94 },
 };
-const { axis, front, grade, targets } = site;
-const P = (u, y, v) => [u * axis[0] + v * front[0], y, u * axis[1] + v * front[1]];
+const { axis, front, grade, church, designOrigin } = site;
+// Generic church plan (site.church): a runs across the church along `axis`, b runs from the
+// facade line (b = 0) toward the chancel along `front`. designOrigin is the plan point that sits
+// on the mapped church node.
+const P = (u, y, v) => {
+  const a = u - designOrigin[0],
+    b = v - designOrigin[1];
+  return [a * axis[0] + b * front[0], y, a * axis[1] + b * front[1]];
+};
 const lerp = (a, b, t) => a + (b - a) * t;
 const mix = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
 const detail = (i) => ((i * 31 + 19 + (i % 7) * 29) % 73) / 72;
@@ -21,6 +28,10 @@ const red = rgb('9e7757'),
 const shadow = rgb('6c5f4f'),
   moss = rgb('797451'),
   weather = rgb('8e7a64');
+const { length: L, width: W, wall: T, bay, chancel, portico, stepRows, stepDepth } = church;
+const side = W / 2 - T / 2,
+  row = W / 4,
+  chancelLine = L - chancel;
 
 function ground(u, v) {
   const x = (u - grade.origin[0]) / grade.spacing,
@@ -38,16 +49,25 @@ function rock(out, slot, x, v, y, h, width, length, seed, level, c) {
   const b = Math.min(width, length) * (level > 0 ? 0.11 + detail(seed) * 0.06 : 0.02);
   const a = width * 0.5,
     d = length * 0.5;
-  const plan = [
-    [-a + b, -d],
-    [a - b, -d],
-    [a, -d + b],
-    [a, d - b],
-    [a - b, d],
-    [-a + b, d],
-    [-a, d - b],
-    [-a, -d + b],
-  ];
+  // Skyline stones are plain blocks: their chamfer is far below that level's error.
+  const plan =
+    level > 0
+      ? [
+          [-a + b, -d],
+          [a - b, -d],
+          [a, -d + b],
+          [a, d - b],
+          [a - b, d],
+          [-a + b, d],
+          [-a, d - b],
+          [-a, -d + b],
+        ]
+      : [
+          [-a, -d],
+          [a, -d],
+          [a, d],
+          [-a, d],
+        ];
   const lean = (detail(seed + 3) - 0.46) * 0.08;
   const rings = plan.map(([x, z], i) => [x, z, i]);
   const low = rings.map(([u, v0]) => P(x + u, y, v + v0));
@@ -74,20 +94,18 @@ function rock(out, slot, x, v, y, h, width, length, seed, level, c) {
     );
 }
 
+// Stone-stepped portico across the nave in front of the facade (published for Loreto).
 function stairs(out, level) {
-  const [u, v] = targets.stepCenter;
-  const rows = 3;
-  const half = 4.13,
-    depth = 0.63;
-  for (let i = 0; i < rows; i++) {
-    const a = v - 0.98 + i * depth,
-      b = a + depth + 0.12;
+  const front0 = -(portico + stepRows * stepDepth);
+  for (let i = 0; i < stepRows; i++) {
+    const a = front0 + i * stepDepth,
+      b = a + stepDepth + 0.12;
     const y = 0.2 + i * 0.17;
-    const width = half - i * 0.2;
-    const pieces = [2, 4, 6, 8][level];
+    const width = row - i * 0.2;
+    const pieces = [3, 6, 9, 12][level];
     for (let j = 0; j < pieces; j++) {
-      const left = u - width + (j / pieces) * width * 2;
-      const right = u - width + ((j + 1) / pieces) * width * 2;
+      const left = -width + (j / pieces) * width * 2;
+      const right = -width + ((j + 1) / pieces) * width * 2;
       const dent = level > 0 ? detail(i * 8 + j) * 0.085 : 0;
       const x0 = left + 0.013,
         x1 = right - 0.014;
@@ -123,8 +141,9 @@ function stairs(out, level) {
   }
 }
 
+// The photographed squared sandstone shaft, standing as the first pillar of the north nave row.
 function pier(out, level) {
-  const [u, v] = targets.pillarArea;
+  const [u, v] = [-row, bay];
   const y = ground(u, v);
   rock(out, 'slab', u + 0.008, v, y - 0.17, 0.38, 1.27, 1.1, 3, level, weather);
   const stones = [0.28, 0.37, 0.35, 0.35, 0.34, 0.39, 0.29, 0.32, 0.28, 0.31];
@@ -165,95 +184,133 @@ function pier(out, level) {
   }
 }
 
-function courses(out, level) {
-  const remnants = [
-    { span: [-11.78, -7.79], v: 8.87, depth: 1.12, top: [2.69, 3.34, 3.28, 2.64, 0.94] },
-    { span: [-6.93, -2.18], v: 8.87, depth: 0.94, top: [0.57, 0.94, 0.7, 0.47, 0.34] },
-    { span: [-12.43, -9.31], v: 4.26, depth: 0.9, top: [0.89, 0.64, 0.57, 0.45, 0.36] },
-    { span: [-2.16, 0.71], v: 6.9, depth: 0.89, top: [0.35, 0.42, 0.72, 0.64, 0.27] },
-  ];
-  for (const [i, r] of remnants.entries()) {
-    const [a, b] = r.span,
-      n = level > 1 ? 8 : 5;
-    const pitch = (b - a) / n;
-    for (let j = 0; j < n; j++) {
-      const u = a + (j + 0.5) * pitch,
-        y = ground(u, r.v);
-      const at = Math.min(r.top.length - 1, Math.round((j / (n - 1)) * (r.top.length - 1)));
-      const top = r.top[at];
-      const rows = level === 0 ? 1 : Math.max(1, Math.ceil(top / (level === 1 ? 0.67 : 0.36)));
-      const h = (top + 0.15) / rows;
-      if (level > 0)
-        rock(
-          out,
-          'rubble',
-          u,
-          r.v,
-          y - 0.18,
-          top + 0.145,
-          pitch * 1.145,
-          r.depth * 0.82,
-          i * 17 + j,
-          0,
-          mix(shadow, moss, 0.46),
-        );
-      for (let k = 0; k < rows; k++) {
-        const q = detail(i * 17 + j * 13 + k * 19);
-        rock(
-          out,
-          'rubble',
-          u + (q - 0.5) * pitch * 0.081,
-          r.v + (q - 0.5) * 0.12,
-          y - 0.15 + k * h,
-          h + 0.031,
-          pitch * (0.89 + q * 0.1),
-          r.depth * (0.92 + q * 0.092),
-          i * 15 + j + k * 7,
-          level,
-          mix(q > 0.81 ? moss : shadow, q > 0.61 ? weather : red, 0.42 + q * 0.5),
-        );
-      }
-    }
-  }
-  const fragments = [
-    [-11.04, 6.56, 0.92],
-    [-6.84, 7.4, 0.64],
-    [-1.84, 7.67, 1.04],
-    [-8.97, 6.58, 0.4],
-    [-1.81, 4.43, 0.41],
-  ];
-  for (const [i, [u, v, height]] of fragments.entries()) {
+// One wall run as stacked rubble pieces. Runs are along a (b fixed) or along b (a fixed).
+function course(out, [a0, b0], [a1, b1], depth, tops, seed, level, pitchTarget = 1.6) {
+  const alongA = Math.abs(a1 - a0) >= Math.abs(b1 - b0);
+  const span = alongA ? a1 - a0 : b1 - b0;
+  const n = Math.max(
+    2,
+    Math.round(Math.abs(span) / (level > 1 ? pitchTarget : pitchTarget * 1.6)),
+  );
+  const pitch = span / n;
+  for (let j = 0; j < n; j++) {
+    const t = (j + 0.5) / n;
+    const u = alongA ? a0 + (j + 0.5) * pitch : a0,
+      v = alongA ? b0 : b0 + (j + 0.5) * pitch;
     const y = ground(u, v);
-    const n = level === 0 ? 1 : Math.ceil(height / 0.29);
-    for (let k = 0; k < n; k++)
+    const at = Math.min(tops.length - 1, Math.round(t * (tops.length - 1)));
+    const top = tops[at];
+    const rows = level === 0 ? 1 : Math.max(1, Math.ceil(top / (level === 1 ? 0.67 : 0.36)));
+    const h = (top + 0.15) / rows;
+    const w = alongA ? Math.abs(pitch) : depth,
+      d = alongA ? depth : Math.abs(pitch);
+    for (let k = 0; k < rows; k++) {
+      const q = detail(seed * 17 + j * 13 + k * 19);
       rock(
         out,
-        'ashlar',
-        u + (detail(i + k) - 0.49) * 0.11,
-        v,
-        y - 0.11 + (k * (height + 0.12)) / n,
-        ((height + 0.12) / n) * 0.97,
-        0.6 + 0.04 * detail(k + i),
-        0.62 + (i % 2) * 0.077,
-        i * 21 + k,
+        'rubble',
+        u + (alongA ? (q - 0.5) * Math.abs(pitch) * 0.081 : (q - 0.5) * 0.12),
+        v + (alongA ? (q - 0.5) * 0.12 : (q - 0.5) * Math.abs(pitch) * 0.081),
+        y - 0.15 + k * h,
+        h + 0.031,
+        w * (alongA ? 0.89 + q * 0.1 : 0.92 + q * 0.092),
+        d * (alongA ? 0.92 + q * 0.092 : 0.89 + q * 0.1),
+        seed * 15 + j + k * 7,
         level,
-        mix(shadow, tan, 0.39 + detail(i + k) * 0.34),
+        mix(q > 0.81 ? moss : shadow, q > 0.61 ? weather : red, 0.42 + q * 0.5),
       );
+    }
   }
 }
 
+// Outer walls as broken runs: each ~bay-long stretch survives or not by a fixed hash, low
+// courses of 0.3-1.1 m. The photographed short red wall stands on the facade by the north corner.
+function walls(out, level) {
+  const runs = [];
+  const stretch = (p0, p1, seed) => {
+    const alongA = p0[1] === p1[1];
+    const span = alongA ? p1[0] - p0[0] : p1[1] - p0[1];
+    const n = Math.max(1, Math.round(Math.abs(span) / (bay * 0.75)));
+    for (let i = 0; i < n; i++) {
+      if (detail(seed * 5 + i * 3) < 0.36) continue;
+      const s0 = (i + 0.06) / n,
+        s1 = (i + 0.94) / n;
+      const a = alongA ? [p0[0] + span * s0, p0[1]] : [p0[0], p0[1] + span * s0];
+      const b = alongA ? [p0[0] + span * s1, p0[1]] : [p0[0], p0[1] + span * s1];
+      const top = 0.3 + detail(seed + i * 7) * 0.8;
+      runs.push([a, b, [top * 0.7, top, top * 0.85, top * 0.6], seed * 11 + i]);
+    }
+  };
+  stretch([-side, T / 2 + 0.4], [-side, L - T / 2], 2);
+  stretch([side, T / 2 + 0.4], [side, L - T / 2], 3);
+  stretch([-side + T / 2, L - T / 2], [side - T / 2, L - T / 2], 4);
+  stretch([2, T / 2], [side + T / 2, T / 2], 5);
+  stretch([-side - T / 2 + 4.6, T / 2], [-2, T / 2], 6);
+  // Sacristy and side-chapel partitions across both aisles at the chancel line.
+  stretch([-side + T / 2, chancelLine], [-row, chancelLine], 7);
+  stretch([row, chancelLine], [side - T / 2, chancelLine], 8);
+  for (const [a, b, tops, seed] of runs) course(out, a, b, T * 0.9, tops, seed, level);
+  // Photographed short red wall (heights read from the Commons photographs).
+  course(
+    out,
+    [-side - T / 2 + 0.4, T / 2],
+    [-side - T / 2 + 4.4, T / 2],
+    T * 0.94,
+    [2.69, 3.34, 3.28, 2.64, 0.94],
+    1,
+    level,
+  );
+  // Chancel step across the nave.
+  course(
+    out,
+    [-row + 0.6, chancelLine],
+    [row - 0.6, chancelLine],
+    0.9,
+    [0.35, 0.42, 0.38],
+    9,
+    level,
+    2.2,
+  );
+}
+
+// Pillar bases on the two nave rows, one per bay from the facade to the chancel.
+function pillars(out, level) {
+  for (const [r, a] of [-row, row].entries())
+    for (let b = bay, i = 0; b < chancelLine - 1; b += bay, i++) {
+      if (a === -row && b === bay) continue; // the standing shaft
+      if (detail(r * 23 + i * 5 + 2) < 0.3) continue;
+      const y = ground(a, b);
+      const h = 0.25 + detail(r * 7 + i * 11) * 0.45;
+      rock(
+        out,
+        'ashlar',
+        a + (detail(i + r) - 0.5) * 0.2,
+        b,
+        y - 0.12,
+        h,
+        1.05,
+        1.05,
+        40 + r * 31 + i,
+        level,
+        mix(weather, tan, 0.3 + detail(i * 3 + r) * 0.5),
+      );
+    }
+}
+
+// Exposed reddish paving: portico slabs and patches of nave floor near the facade.
 function exposedSurface(out, level) {
   if (!level) return;
-  const outlines = [
-    [-11.76, -7.67, 1.9, 3.85],
-    [-1.82, 0.9, 2.1, 4.11],
-    [-4.8, -2.71, 0.3, 1.28],
-    [-10.27, -7.93, 6.27, 7.42],
+  const patches = [
+    [-row, row, -portico + 0.3, -0.4],
+    [-row + 0.8, -1.2, 2.4, 5.1],
+    [1.6, row - 0.9, 3.1, 7.2],
+    [-1.8, 2.2, chancelLine + 1.2, chancelLine + 4.4],
   ];
   const segments = level === 1 ? 2 : 4;
-  for (const [k, [left, right, a, b]] of outlines.entries()) {
+  for (const [k, [left, right, a, b]] of patches.entries()) {
     const width = (right - left) / segments;
     for (let i = 0; i < segments; i++) {
+      if (detail(i * 5 + k * 9) < 0.22) continue;
       const u = left + (i + 0.5) * width;
       const y = ground(u, (a + b) * 0.5);
       rock(
@@ -272,10 +329,13 @@ function exposedSurface(out, level) {
     }
   }
   if (level === 1) return;
-  const count = level === 2 ? 15 : 23;
+  // Scattered fallen stones, mostly along the wall lines.
+  const count = level === 2 ? 30 : 46;
   for (let i = 0; i < count; i++) {
-    const u = -12.05 + detail(i * 5 + 3) * 12.9;
-    const v = 6.75 + detail(i * 7 + 2) * 2.5;
+    const along = detail(i * 5 + 3) * L;
+    const lane = [-side + 1.3, -row, row, side - 1.3][i % 4];
+    const u = lane + (detail(i * 7 + 2) - 0.5) * 2.4;
+    const v = along;
     const r = 0.21 + detail(i * 13 + 15) * 0.41;
     rock(
       out,
@@ -296,7 +356,8 @@ function exposedSurface(out, level) {
 function model(out, level) {
   stairs(out, level);
   pier(out, level);
-  courses(out, level);
+  walls(out, level);
+  pillars(out, level);
   exposedSurface(out, level);
 }
 export const buildSkyline = (out) => model(out, 0);

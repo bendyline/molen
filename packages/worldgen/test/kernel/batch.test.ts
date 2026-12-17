@@ -1,4 +1,6 @@
+import { validateByKind } from '@bendyline/molen-schema';
 import { describe, expect, it } from 'vitest';
+import type { ArchStyleDoc } from '../../src/kernel/archstyle-types';
 import {
   BOX_PLACEMENT_SET_ID,
   BOX_WALLS_PLACEMENT_SET_ID,
@@ -8,6 +10,7 @@ import {
   generateWorldgenBatchSteps,
   worldgenTransferables,
 } from '../../src/kernel/batch';
+import { pointInRing } from '../../src/kernel/geometry2d';
 import { encodeGlb } from '../../src/kernel/glb';
 import {
   type BuildingRequest,
@@ -15,7 +18,7 @@ import {
   PLACEMENT_STRIDE,
   type Vec2,
 } from '../../src/kernel/types';
-import { createTestPack } from '../helpers/pack';
+import { createTestPack, testStyle } from '../helpers/pack';
 import { SHAPES, translate } from '../helpers/shapes';
 
 const pack = await createTestPack();
@@ -369,5 +372,52 @@ describe('batch generation', () => {
     }
     expect(mesh.colors).toEqual(original);
     expect(encodeGlb(mesh)).toEqual(glb);
+  });
+
+  it("keeps a house's foundation plantings out of the houses beside it", () => {
+    const parsed = validateByKind(
+      'archstyle' as never,
+      testStyle('test.pack.planted', {
+        props: [
+          {
+            id: 'foundation-shrubs',
+            model: 'builtin:shrub',
+            anchor: 'ground-any',
+            probability: 1,
+            count: { min: 12, max: 12 },
+            spacing: 1.7,
+            margin: 1.1,
+            scale: { min: 0.6, max: 0.6 },
+            yaw: 'random',
+            lodTier: 0,
+          },
+        ],
+      }),
+    );
+    if (!parsed.ok) throw new Error(parsed.formatted);
+    const planted = {
+      ...pack,
+      root: { ...pack.root, defaults: { style: 'test.pack.planted', rules: [] } } as never,
+      archstyles: { 'test.pack.planted': parsed.value as ArchStyleDoc },
+    };
+    // A row of three sharing party walls, and a fourth across a 0.6 m gap from the last.
+    const outlines = [0, 12, 24, 36.6].map((x) => translate(SHAPES.box as Vec2[], x, 0));
+    const batch = generateWorldgenBatch({
+      buildings: outlines.map((outline, index) => ({
+        identity: `row:${index}`,
+        labels: ['house'],
+        outline,
+      })),
+      pack: planted,
+    });
+    const set = batch.placements.find((entry) => entry.setId === 'props:builtin:shrub');
+    expect(set?.count ?? 0).toBeGreaterThan(12);
+    for (let index = 0; index < (set?.count ?? 0); index++) {
+      const x = set?.data[index * PLACEMENT_STRIDE] as number;
+      const z = set?.data[index * PLACEMENT_STRIDE + 2] as number;
+      for (const outline of outlines) expect(pointInRing([x, z], outline)).toBe(false);
+      // Nothing stands in the gap between the third and fourth houses.
+      expect(x > 36 && x < 36.6 && z > 0 && z < 8).toBe(false);
+    }
   });
 });

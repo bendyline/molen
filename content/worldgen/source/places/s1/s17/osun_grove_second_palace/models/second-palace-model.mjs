@@ -1061,9 +1061,6 @@ function interior(out, level) {
     return [x, y, depths[i] + (depths[i + 1] - depths[i]) * (station - i) + inset];
   };
   const wall = [0.46, 0.38, 0.27];
-  const boneWhite = [0.72, 0.675, 0.51];
-  const redWash = [0.43, 0.188, 0.139];
-  const charcoal = [0.168, 0.151, 0.103];
   for (let i = 0; i < bays; i++) {
     const a = left + i * stride;
     const b = a + stride;
@@ -1093,87 +1090,7 @@ function interior(out, level) {
     if (x < 0) returnWall.reverse();
     face(out, 'earth', ...returnWall, wall);
   }
-  // Broad looping bands and rows of light dashes follow the photographed hand-painted plaster.
-  const strip = (points, width, tint, inset) => {
-    for (let i = 1; i < points.length; i++) {
-      const [a, b] = [points[i - 1], points[i]];
-      const dx = b[0] - a[0];
-      const dy = b[1] - a[1];
-      const scale = width / (2 * Math.hypot(dx, dy));
-      const na = [-dy * scale, dx * scale];
-      face(
-        out,
-        'earth',
-        surface(a[0] + na[0], a[1] + na[1], inset),
-        surface(a[0] - na[0], a[1] - na[1], inset),
-        surface(b[0] - na[0], b[1] - na[1], inset),
-        surface(b[0] + na[0], b[1] + na[1], inset),
-        tint,
-      );
-    }
-  };
-  for (let i = 0; i < 7; i++) {
-    const x = -3.13 + 1.045 * i;
-    const y = 1.44 + 0.29 * Math.sin(i * 2.1);
-    const sides = level === 3 ? 22 : 12;
-    for (const [rx, ry, tint] of [
-      [0.36, 0.62, boneWhite],
-      [0.253, 0.45, i % 2 ? redWash : charcoal],
-      [0.12, 0.27, boneWhite],
-    ]) {
-      const loop = Array.from({ length: sides + 1 }, (_, j) => {
-        const angle = (j * 2 * Math.PI) / sides;
-        const irregularity = 1 + 0.052 * Math.cos(5 * angle + i);
-        const lean = 0.11 * ((i % 3) - 1) * Math.sin(angle);
-        return [
-          x + rx * Math.cos(angle) * irregularity + lean,
-          y + ry * Math.sin(angle) * irregularity,
-        ];
-      });
-      strip(loop, 0.054, tint, 0.026);
-    }
-    if (i % 3 === 1) {
-      strip(
-        [
-          [x - 0.07, y - 0.11],
-          [x + 0.07, y + 0.11],
-        ],
-        0.033,
-        redWash,
-        0.03,
-      );
-      strip(
-        [
-          [x + 0.06, y - 0.11],
-          [x - 0.06, y + 0.11],
-        ],
-        0.033,
-        redWash,
-        0.033,
-      );
-    }
-    if (level === 3) {
-      for (let j = 0; j < 9; j++) {
-        const angle = j * 2.4 + i;
-        const start = [x + 0.32 * Math.cos(angle), 2.18 + j * 0.103];
-        strip(
-          [start, [start[0] + 0.022 * Math.sin(angle), start[1] + 0.052]],
-          0.042,
-          boneWhite,
-          0.03,
-        );
-      }
-    }
-  }
-  for (const [i, [x, z]] of [
-    [-2.23, -1.82],
-    [-0.89, -0.88],
-    [0.96, -1.43],
-    [2.31, -2.1],
-  ].entries()) {
-    const tipX = x + (i % 2 ? -0.24 : 0.18);
-    upright(out, x, z, [tipX, reliefHeight(tipX, 8, z), z - 0.04], level, 31 + i, true, 0.68);
-  }
+  // The painted plaster, motifs and posts inside are not documented by an open source; the wall is left plain.
 }
 
 function build(out, level) {

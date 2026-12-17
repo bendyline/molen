@@ -1016,7 +1016,7 @@ export const tolbiacStudy = {
     waterRelativeSpringMeters: spring,
     intermediateRiseMeters: 7.76,
     notes:
-      'Pier centers fitted to cadastral OSM cutwater outlines and independently checked aerial. Their spacing and published clear spans imply172.6m vault chain, differing from the commonly published168m. Curved wings extend to mapped bank connections. Published outer and center rises are from Séjourné volV printed84; intermediate rise interpolated. IGN ground and road-axis evidence set the modern elevation.',
+      'Pier centers fitted to cadastral OSM cutwater outlines. Their spacing and published clear spans imply172.6m vault chain, differing from the commonly published168m. Curved wings extend to mapped bank connections. Published outer and center rises are from Séjourné volV printed84; intermediate rise interpolated. IGN ground and road-axis evidence set the modern elevation.',
   },
   nativeAxes: {
     x: 'northeast from left bank toward Bercy',

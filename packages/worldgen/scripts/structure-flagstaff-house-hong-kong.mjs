@@ -13,8 +13,7 @@ const ref = 'palette:#ffffff',
   wood = rgb('3c3633'),
   glass = rgb('89928a'),
   tile = rgb('8e746a'),
-  edge = rgb('55504e'),
-  pink = rgb('bd837c');
+  edge = rgb('55504e');
 
 function facing(o, a, x = 0, z = 0) {
   const c = Math.cos(a),
@@ -620,11 +619,13 @@ function roof(o, d) {
     );
   }
   if (d > 0) B(o, 'roof', 0, 11.33, 0, 14.9, 0.13, 0.22, tile);
-  for (const xx of [-8.1, 8.1])
-    for (const zz of [-4.8, 4.8]) {
+  // Generic chimney rule: one stack centred in each quarter of the hipped roof plan,
+  // rendered like the walls. No open source fixes the real stack positions.
+  for (const xx of [-x / 2, x / 2])
+    for (const zz of [-z / 2, z / 2]) {
       const roofY = r - ((r - y) * Math.abs(zz)) / z;
-      B(o, 'roof', xx, roofY - 0.04, zz, 1.18, 1.4, 1.1, pink);
-      B(o, 'roof', xx, roofY + 1.36, zz, 1.54, 0.15, 1.4, pink);
+      B(o, 'roof', xx, roofY - 0.04, zz, 1.18, 1.4, 1.1, white);
+      B(o, 'roof', xx, roofY + 1.36, zz, 1.54, 0.15, 1.4, white);
       if (d > 1)
         for (const sign of [-1, 1]) {
           face(
@@ -702,7 +703,7 @@ export const flagstaffHouseModel = {
   cell: 'we/wec',
   title: 'Flagstaff House (Hong Kong)',
   brief:
-    'Original two-storey Greek Revival house with deep white colonnaded verandahs, dark framed sash windows, closed internal lower-front louvers behind recessed lattice and white paired paneled entrance doors with physical fanlight, panelled upper balustrade, white louvred side galleries, shallow hipped tiled roof and four pink chimneys. Later gallery and connecting passage excluded.',
+    'Original two-storey Greek Revival house with deep white colonnaded verandahs, dark framed sash windows, closed internal lower-front louvers behind recessed lattice and white paired paneled entrance doors with physical fanlight, panelled upper balustrade, white louvred side galleries, shallow hipped tiled roof and four plain rendered chimneys. Later gallery and connecting passage excluded.',
   camera: [40, 24, 40],
   lookAt: [0, 4, 0],
   qaCameras: [
@@ -731,9 +732,9 @@ export const flagstaffHouseModel = {
     },
   },
   limitations: [
-    'Current construction uses exact native same-photographer public-domain2007front after Qualla-first93records; first own-photo grant/native upload identity bound. True arched entrance/white paired paneled doors/closed fanlight stocks/eight lower-front recessed internal louvers built. Earlier attribution/private/aerial controls excluded; full main-house/verandas/columns/hipped roof retained pending broader exterior/roof review. Dimensions, bay counts, columns/upper rail/rear details and present condition remain estimates, not measured elevations.',
+    'Current construction uses exact native same-photographer public-domain2007front after Qualla-first93records; first own-photo grant/native upload identity bound. True arched entrance/white paired paneled doors/closed fanlight stocks/eight lower-front recessed internal louvers built. Earlier attribution/private controls excluded; full main-house/verandas/columns/hipped roof retained pending broader exterior/roof review. Dimensions, bay counts, columns/upper rail/rear details and present condition remain estimates, not measured elevations. Chimneys follow a generic rule: four stacks rendered like the walls, one centred in each quarter of the hipped roof plan.',
     'Original house only. The later K.S.Lo Gallery and narrow connecting passage, temporary exhibition banners, interiors, garden objects, trees and fine signage are excluded.',
-    'The official5m DTM has published±5m accuracy at90% confidence; rear ground and foundation cannot be certified from the front photograph. Source terrain remains unmodified. Close new joinery has real recess/closed stocks/metric UVs. Three original lower geometry streams remain exact; conservative LODerror estimates.55/.4/.32m account for recess depth without claiming measured geometric-error certification. Fine columns/upper rail/side galleries/roof profiles remain original estimates pending wider cleared evidence.',
+    'The official5m DTM has published±5m accuracy at90% confidence; rear ground and foundation cannot be certified from the front photograph. Source terrain remains unmodified. Close new joinery has real recess/closed stocks/metric UVs. Lower geometry streams keep the original construction except the generic chimney placement; conservative LODerror estimates.55/.4/.32m account for recess depth without claiming measured geometric-error certification. Fine columns/upper rail/side galleries/roof profiles remain original estimates pending wider cleared evidence.',
     'Placement preview only; generic-footprint replacement disabled. Photographic pixels are not redistributed and no physical-device performance or survey accuracy is claimed.',
   ],
 };

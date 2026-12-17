@@ -499,7 +499,24 @@ const elevationRelease = argument(
   '--elevation-release',
   'AWS open-data snapshot accessed 2026-10-29',
 );
-const extraElevationAttribution = JSON.parse(argument('--extra-elevation-attribution', '[]'));
+// The default coverage (Seattle to the Olympics) reaches the Strait of Juan de Fuca, where the
+// Terrarium tiles also carry NRCan CDEM and NOAA ETOPO1 samples (the tiles' imagery-source
+// headers name them), so the default package credits both. Regional builders pass their own list.
+const defaultExtraElevationAttribution = [
+  {
+    text: 'NOAA ETOPO1; Global ETOPO1 terrain data, U.S. National Oceanic and Atmospheric Administration',
+    license: 'US public domain',
+    licenseUrl: 'https://github.com/tilezen/joerd/blob/master/docs/attribution.md#etopo1',
+  },
+  {
+    text: 'Natural Resources Canada CDEM; Canada terrain data contains information licensed under the Open Government Licence – Canada',
+    license: 'Open Government Licence – Canada',
+    licenseUrl: 'https://open.canada.ca/en/open-government-licence-canada',
+  },
+];
+const extraElevationAttribution = JSON.parse(
+  argument('--extra-elevation-attribution', JSON.stringify(defaultExtraElevationAttribution)),
+);
 const elevationCredit = [
   'Mapzen; terrain data courtesy of the U.S. Geological Survey',
   ...extraElevationAttribution.map((entry) => entry.text),

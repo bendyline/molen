@@ -207,7 +207,21 @@ storefront or entrance, and no interior opening. A request's `crown` adds what a
 known by from a distance, in the style's own wall and roof materials: a square tower under a
 `spire` or a low-capped `belfry` at one end of the long axis, a `dome` on a drum over the middle,
 a `minaret` at a corner, or a stepped `shikhara`. A crown is sized from the footprint, stands
-inside it, and is omitted on one narrower than 3.5 m.
+inside it, and is omitted on one narrower than 3.5 m. A spire's or a belfry's tower rises about
+twice the wall, but no more than 45 m over the base unless that is needed to clear the roof by
+its own width: a tower taller than a parish church's is a mapped one.
+
+A request's `keepClear` lists the roads and tracks that pass close to the building, each a
+straight stretch of centreline (`a` to `b`, in the outline's local meters) with the half width
+that must stay clear of it (`KeepClearStretch`). Nothing the style builds out from the walls
+reaches into them. Each wall of the outline as built measures the room in front of it, out to
+the near edge of a stretch that passes in front of it, less 0.25 m (`KEEP_CLEAR_MARGIN`). On that
+wall a veranda, its posts and canopy, awnings, a porch, balconies and a door's steps keep within
+the room: a veranda cut shallower than 0.8 m is a hood with no posts and one shallower than
+0.45 m is left off, and steps that would run into the road turn to run along the wall. A roof
+has one overhang all round, so its eaves keep within the least room of any wall. The walls
+themselves stay where the outline puts them. `wallRooms(ring, keepClear)` gives the room per
+wall for other pipelines.
 
 A request's `stack` says where it stands among mapped parts stacked on one another, as a tower's
 stages are. A `capped` stage has another standing on it: it ends in a plain deck, with no roof of
@@ -223,7 +237,9 @@ roofing. A stage standing on another (a `minHeight` above zero) has no plinth ba
 (chimneys), `roof-flat` fills a flat roof with `margin` from every edge (rooftop units),
 `roof-edge` lines the outer edges at the parapet (canales), and `ground-any` sets models on the
 ground just out from the outer walls, `spacing` apart and `margin` from the corners, spread
-evenly round the building and clear of its entrance (foundation shrubs on regional houses).
+evenly round the building and clear of its entrance (foundation shrubs on regional houses). A
+batch keeps them off its party walls and out of the other footprints it holds, and as far from a
+neighbour's wall as from the building's own, so a row of houses plants only its open sides.
 Prop models are pack assets
 (`assets` map, a `molen/asset@1` sidecar next to `model.glb`); the default pack generates its
 materials and prop models from `scripts/generate-pack.mjs` and the build checks they are current.
@@ -521,6 +537,17 @@ are one building, not each other's neighbours; generalized footprints, a host's 
 inferred ones take no part. `associatePartyWalls(pieces, tileSize)` and `isAttached` are
 exported for other pipelines.
 
+Streets are drawn close to the walls that line them: a fitted street's asphalt stops 0.6 m
+short of the nearer wall. So that a veranda's posts or a porch never stand in the carriageway,
+the adapter gives every ground-standing building with walls of its own (not generalized
+blocks, nor one raised more than 2 m off the ground) the stretches of road and track that come
+within 3 m of its footprint as the request's `keepClear`, at most 24, the nearest. Streets,
+service roads, motorways and aeroways count at the width they are drawn, railways and tramways at
+a train's half width (1.7 m); footpaths, tunnels, bridges and ways on another layer do not. The
+tile's segments are gridded once, where the tile is generated (a worker, given one), and each
+footprint reads a few cells: on a synthetic town tile of 5,400 houses and 15,000 road segments,
+about 9 ms in all.
+
 A recognized business gives its building a frontage and a sign. Whether it also replaces the
 building depends on the region. A regional profile with a style rule for the class `shop_shell`
 (`SHOP_SHELL_CLASS`; the default catalog's North American, Southwest and neutral profiles) builds
@@ -621,6 +648,9 @@ it. A domed tradition's tower keeps its style's roof. A spire takes at most thre
 stage and two fifths of a tower of one piece. The regional `worship` styles have no floors. A
 hall's storey is 9.5 to 11 m with one window to a bay, 5.5 to 7 m tall and 1.8 to 2.4 m up, so a
 church is a tier of tall lights, two where it rises to a clerestory, not four floors of flats.
+A storey count on a place of worship, the map's or a dense district's guess, counts ordinary
+storeys of 3.2 m, as a distant shell reads it: it becomes the hall's height (unless one is
+mapped), and the hall's storeys are fitted within that. A shaft's tiers are kept.
 
 ### Inferred buildings where outlines are missing
 

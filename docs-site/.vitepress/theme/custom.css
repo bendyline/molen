@@ -1,5 +1,5 @@
 /*
- * The molen.dev theme: Bendyline's warm paper palette, PT Serif headings and Hanken Grotesk text —
+ * The molen.dev theme: Bendyline's warm paper palette, Molen Serif headings and Hanken Grotesk text —
  * the same look as the samples gallery at /play/ (examples/home/src/home.css). Layered over the
  * VitePress defaults, so every page, generated or hand-written, picks it up.
  *
@@ -17,11 +17,11 @@
 }
 
 @font-face {
-  font-family: "PT Serif";
+  font-family: "Molen Serif";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("./fonts/pt-serif-400.woff2") format("woff2");
+  src: url("./fonts/molen-serif-400.woff2") format("woff2");
 }
 
 /* ----------------------------------------------------------------------------------------------
@@ -31,7 +31,7 @@
 :root {
   --molen-font-text:
     "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-  --molen-font-heading: "PT Serif", Georgia, serif;
+  --molen-font-heading: "Molen Serif", Georgia, serif;
 
   --molen-paper: #f3efe6;
   --molen-surface: #fffcf6;
@@ -182,7 +182,7 @@
   --vp-shadow-3: var(--molen-shadow);
 }
 
-/* Hanken Grotesk has every weight and PT Serif only 400: never fake a bold, but let the browser
+/* Hanken Grotesk has every weight and Molen Serif only 400: never fake a bold, but let the browser
    slant Hanken Grotesk for *emphasis* (there is no italic file). */
 html {
   font-synthesis: style;

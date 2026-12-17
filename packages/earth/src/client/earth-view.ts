@@ -47,6 +47,7 @@ import {
   type ReflectionSubject,
   type RendererBackendPreference,
   resolveLens,
+  type ShadowSubject,
 } from '@bendyline/molen-client';
 import {
   type AircraftCameraPose,
@@ -140,6 +141,7 @@ import {
   sampleTerrainTunnel,
   setTerrainGroundOrigin,
   setTerrainGroundSnow,
+  setTerrainPavementRailFootprint,
   setTerrainPavementRain,
   setTerrainWaterTime,
   type TerrainPyramidBudget,
@@ -233,7 +235,7 @@ import {
 import { type EarthCredit, earthCredits, regionalEarthAttribution } from './attribution';
 import { createEarthAudio, type EarthAudio, type EarthAudioOptions } from './audio';
 import { EarthAudioTerrain, type EarthAudioTerrainSample } from './audio-terrain';
-import { BoatAutopilot, DriveAutopilot, WalkAutopilot } from './autopilot';
+import { BoatAutopilot, DriveAutopilot, driveAutopilotBody, WalkAutopilot } from './autopilot';
 import { type EarthAvatarFrame, figureSwimDepth, seatedPose } from './avatar';
 import { type EarthBuildingSearchSource, findEarthBuildings } from './building-search';
 import {
@@ -316,6 +318,7 @@ import {
   type EarthFixedQuality,
   earthAdmission,
   earthArrivalAdmission,
+  earthFixedFarShadow,
   earthFixedObjectPixelError,
   earthFixedPixelRatio,
   earthFixedPreset,
@@ -357,7 +360,7 @@ import {
   earthRegionalLook,
 } from './regional-ground';
 import { createRegionalWaterTint } from './regional-water';
-import { earthClipRidden } from './replay-subject';
+import { EARTH_CLIP_PLAYER, earthClipRidden } from './replay-subject';
 import {
   type EarthResourceReport,
   earthResourceReport,
@@ -373,6 +376,7 @@ import {
 import { createEarthRoadAlignments } from './road-alignments';
 import { createEarthRoadSigns } from './road-signs';
 import { earthPrevailingWind } from './sail-trim';
+import { ShadowSubjects } from './shadow-subjects';
 import { sharedEarthWorkers } from './shared-workers';
 import { createEarthSiteGradingStages } from './site-grades';
 import { EarthSiteSurvey, surveyEarth } from './site-survey';
@@ -872,11 +876,12 @@ export interface EarthViewOptions {
    */
   flyby?: boolean;
   /**
-   * Ctrl+R leaves the flown aircraft by whatever way is open, the ejection seat in flight (see
+   * Ctrl+J leaves the flown aircraft by whatever way is open, the ejection seat in flight (see
    * {@link EarthView.eject}). On by default; while an aircraft is flown or its pilot is under the
-   * canopy, the view keeps Ctrl+R from reloading the page (Ctrl+Shift+R still does). `false`
-   * leaves Ctrl+R to the host, which can still call `eject()`. The input profiles leave Ctrl free
-   * for chords like this one, so it is not a bindable action.
+   * canopy, the view keeps Ctrl+J from the browser (its downloads list in Chrome, Edge and
+   * Firefox on Windows). `false` leaves Ctrl+J to the host, which can still call `eject()`. The
+   * input profiles leave Ctrl free for chords like this one, so it is not a bindable action. (It
+   * was Ctrl+R until 2026-12: wherever the view did not claim it, a slip reloaded the page.)
    */
   ejectKey?: boolean;
   /** What the interact key (R) reaches on foot; change it later with {@link EarthView.setInteraction}. */
@@ -1785,7 +1790,7 @@ export interface EarthView {
    */
   recover(): boolean;
   /**
-   * Leave the flown aircraft by whatever way is open (Ctrl+R, see `ejectKey`): the normal exit
+   * Leave the flown aircraft by whatever way is open (Ctrl+J, see `ejectKey`): the normal exit
    * when it is landed, stopped and shut down, climbing out of a wreck at rest (as R does), and
    * otherwise the ejection seat, in flight or from a wreck still moving. The seat fires the viewer
    * clear and the view switches to walk (a `modechange`); a parachute opens and glides down,
@@ -2042,6 +2047,8 @@ const RECOVER_ROAD_M = 80;
 const VERTICAL_FOV_DEGREES = 60;
 /** Degrees an interactive replay camera turns for a CSS pixel of drag. */
 const REPLAY_DRAG_DEGREES = 0.25;
+/** A playback camera lower than this over the ground, m, takes a driven car's shadow square. */
+const PLAYBACK_GROUND_CAMERA = 30;
 /** Radians, as terrain views take it; the landmark streamer takes degrees. */
 const VERTICAL_FOV = THREE.MathUtils.degToRad(VERTICAL_FOV_DEGREES);
 /** The entity that stands for the viewer in the shared world (seats, avatar). */
@@ -2872,6 +2879,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         : undefined;
     const ambientBudget = () =>
       (automatic ? tier : earthPerformanceTier(earthQualityLevel(quality()))).ambient;
+    /** How near parked cars take their full model: as far as traffic does, and curbs nearer. */
+    const parkedModelReach = (): { parked?: number; crowd?: number } => {
+      const budget = ambientBudget();
+      return {
+        ...(budget.detailedCarReach !== undefined ? { parked: budget.detailedCarReach } : {}),
+        ...(budget.curbCarReach !== undefined ? { crowd: budget.curbCarReach } : {}),
+      };
+    };
     const environment = { groundHeight };
 
     const createStack = async (
@@ -3523,6 +3538,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               })
             : undefined;
         if (vehicles !== undefined) parts.push(() => vehicles.dispose());
+        vehicles?.setModelReach(parkedModelReach());
         const trains =
           rail !== undefined && vehicles !== undefined && content?.types !== undefined
             ? new EarthTrains({ vehicles, rail, types: content.types })
@@ -4020,14 +4036,20 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     ): ((near: number, far: number) => boolean) | undefined => {
       const ambient = current.ambient;
       if (ambient === undefined) return undefined;
-      const half = (current.world.get(car, Vehicle)?.spec.length ?? 4.6) / 2;
+      const spec = current.world.get(car, Vehicle)?.spec;
+      const half = (spec?.length ?? 4.6) / 2;
+      // As wide as the vehicle with a margin: a car's is its lane (about 1.2 m each side), a
+      // bicycle's its own width. Lane-wide for a bicycle, which rides near the centre line, the box
+      // took in the oncoming lane where the road curves, and the rider stopped for every car
+      // coming the other way.
+      const side = Math.max(0.6, (spec?.width ?? 1.8) / 2 + 0.3);
       const fx = Math.sin(heading);
       const fz = -Math.cos(heading);
       return (near, far) => {
         const middle = half + (near + far) / 2;
         return ambient.handle.blocks({
           center: [(at[0] ?? 0) + fx * middle, (at[1] ?? 0) + 1, (at[2] ?? 0) + fz * middle],
-          halfSize: [1.2, 1.2, Math.max(0.5, (far - near) / 2)],
+          halfSize: [side, 1.2, Math.max(0.5, (far - near) / 2)],
           // Kernel yaw: 0 faces +Z (south); a compass heading 0 faces north.
           yaw: Math.PI - heading,
         });
@@ -4284,9 +4306,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     let chute: { parachute: EarthParachute; stack: EarthStack } | undefined;
     let chuteView: 'cockpit' | 'chase' = 'chase';
     const chuteLook = { yaw: 0, pitch: 0 };
-    /** Ctrl+R ejects (`options.ejectKey`). */
+    /** Ctrl+J ejects (`options.ejectKey`). */
     const ejectKey = options.ejectKey !== false;
-    /** The R of the Ctrl+R that ejected is still held: its repeats are not reloads either. */
+    /** The J of the Ctrl+J that ejected is still held: its repeats are not the browser's either. */
     let ejectKeyHeld = false;
     /** The viewer is under the canopy (or still in the seat), not yet on foot. */
     const underCanopy = (): boolean => mode === 'walk' && chute?.parachute.active === true;
@@ -4654,7 +4676,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         if (!force) {
           const why = aircraft.message || 'Cannot leave the aircraft here';
           emit('message', {
-            text: ejectKey && aircraft.ejectable ? `${why} · Ctrl+R ejects` : why,
+            text: ejectKey && aircraft.ejectable ? `${why} · Ctrl+J ejects` : why,
           });
           return false;
         }
@@ -5309,7 +5331,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     };
 
     /**
-     * Ctrl+R and `eject()`: out of the flown aircraft by whatever way is open. On the ground, or in
+     * Ctrl+J and `eject()`: out of the flown aircraft by whatever way is open. On the ground, or in
      * a wreck at rest, that is R's way (the normal exit, or climbing out); otherwise the seat fires
      * and a parachute carries the viewer down in walk mode (see chuteFrame).
      */
@@ -5489,17 +5511,17 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       follow.reset();
     };
 
-    // Ctrl+R ejects (options.ejectKey), wherever focus is, except while typing in a field. It is
-    // never a reload while an aircraft is flown, its pilot is under the canopy, or the R that fired
-    // the seat is still down (a held key repeats); Ctrl+Shift+R still reloads. The input profiles
-    // ignore keys pressed with Ctrl, so R alone stays the interact key.
+    // Ctrl+J ejects (options.ejectKey), wherever focus is, except while typing in a field. The
+    // browser never gets it (its downloads list) while an aircraft is flown, its pilot is under the
+    // canopy, or the J that fired the seat is still down (a held key repeats). The input profiles
+    // ignore keys pressed with Ctrl, so J alone stays the pilot's thrust-vectoring key.
     if (
       ejectKey &&
       typeof window !== 'undefined' &&
       typeof window.addEventListener === 'function'
     ) {
       const onEjectKeyDown = (event: KeyboardEvent): void => {
-        if (event.code !== 'KeyR' || !event.ctrlKey) return;
+        if (event.code !== 'KeyJ' || !event.ctrlKey) return;
         if (event.altKey || event.metaKey || event.shiftKey) return;
         const current = stack;
         const flying =
@@ -5517,7 +5539,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         ejectFrom(current);
       };
       const onEjectKeyUp = (event: KeyboardEvent): void => {
-        if (event.code === 'KeyR') ejectKeyHeld = false;
+        if (event.code === 'KeyJ') ejectKeyHeld = false;
       };
       const onEjectBlur = (): void => {
         ejectKeyHeld = false;
@@ -6457,6 +6479,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           current?.ambient?.setBudget(ambientBudget());
           current?.wildlife?.setBudget(ambientBudget());
           current?.harbors?.setBudget(ambientBudget());
+          current?.vehicles?.setModelReach(parkedModelReach());
+          // Rails in 3D as far as the level draws them (the shared material: every stack's).
+          setTerrainPavementRailFootprint(pavementMaterial, tier.railFootprint);
         },
         () => {
           if (live()) renderer.setShadowQuality(shadowQuality());
@@ -7174,7 +7199,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 )
               : driveAutopilot.step(
                   current.ambient?.handle.network,
-                  { x: at[0], z: at[2], heading, speed: vehicles.speed },
+                  {
+                    x: at[0],
+                    z: at[2],
+                    heading,
+                    speed: vehicles.speed,
+                    // A cycle keeps to the kerb and steers gently (autopilot.ts).
+                    ...driveAutopilotBody(current.world.get(mounted, Vehicle)?.spec),
+                  },
                   dt,
                   trafficAhead(current, mounted, at, heading),
                 );
@@ -7186,8 +7218,15 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       const holding = drive.forward === 0 && Math.abs(vehicles.speed) < 0.6;
       if (frameInput.actuators) vehicles.toggleActuators(frameInput.actuators);
       // The driven car casts from a sun map of its own where there is one (WebGL). Without it,
-      // from the driver's seat the car leaves a map too coarse for its cabin: last frame's.
-      vehicles.shadowTexel = renderer.setShadowSubject(vehicles.shadowSubject)
+      // from the driver's seat the car leaves a map too coarse for its cabin: last frame's. The
+      // viewer's body casts into it too where it is drawn (a cycle's rider, seen from outside).
+      const drivenId = vehicles.mountedId;
+      const rider = actorDirector.avatarBody;
+      vehicles.shadowTexel = renderer.setShadowSubject(
+        drivenId === undefined
+          ? undefined
+          : vehicles.subjectOf(drivenId, rider === undefined ? undefined : [rider]),
+      )
         ? undefined
         : renderer.shadowTexelSize;
       // A mapped brake pedal brakes as hard as it is pressed; the brake key brakes fully.
@@ -7343,14 +7382,30 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     }
 
     // The square the sun's shadow covers: around the orbit target and sized to the view, or a
-    // little ahead of the walker, car or aircraft, where most of the frame is.
-    const shadowFocus = (
+    // little ahead of the walker, car or aircraft, where most of the frame is. A playback's camera
+    // is a free camera wherever the view's own orbit stands: its shadow follows that camera, as a
+    // flown aircraft's does, in a driven car's square near the ground. (Centred on the orbit
+    // target, an exported film kept its shadows round wherever the view had been left, and a
+    // camera kilometers off drew only the far map's.)
+    const viewShadowFocus = (
       current: NavigationPose,
+      playback: boolean,
     ): {
       center: [number, number, number];
       radius: number;
       far: { center: [number, number, number]; radius: number };
     } => {
+      if (playback) {
+        const [x, y, z] = current.position;
+        const ground = groundHeight(x, z) ?? y;
+        return earthShadowFocus(
+          y - ground < PLAYBACK_GROUND_CAMERA ? 'drive' : 'fly',
+          current.position,
+          current.direction,
+          ground,
+          Math.hypot(current.lookAt[0] - x, current.lookAt[1] - y, current.lookAt[2] - z),
+        );
+      }
       // A staged shot frames its subject, as a flown aircraft's camera does.
       const staged = stagePlayer.subjectDistance;
       if (staged !== undefined) {
@@ -7386,6 +7441,29 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         walking && walker.ready && walker.feet.y - ground > 20 ? walker.feet.y : ground,
         Math.hypot(current.lookAt[0] - x, current.lookAt[1] - y, current.lookAt[2] - z),
       );
+    };
+    // At a quality drawn without a frame rate to keep (`earthFixedFarShadow`: 'cinema', or
+    // 'ultra' while an export draws), the far map covers everything in view that casts a shadow
+    // anyone could make out, so none comes in as the camera nears it.
+    const shadowFocus = (
+      current: NavigationPose,
+      playback = false,
+    ): {
+      center: [number, number, number];
+      radius: number;
+      far: { center: [number, number, number]; radius: number; mapSize?: number };
+    } => {
+      const focus = viewShadowFocus(current, playback);
+      const wide = automatic ? undefined : earthFixedFarShadow(fixedQuality, exporting);
+      if (wide === undefined) return focus;
+      return {
+        ...focus,
+        far: {
+          center: focus.far.center,
+          radius: Math.max(focus.far.radius, wide.radius),
+          mapSize: wide.mapSize,
+        },
+      };
     };
 
     /** Units of a driven vehicle's speedometer (a boat's read knots). */
@@ -7706,6 +7784,24 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       });
       return { figures: changed ? out : figures, unseated };
     };
+    /** Bodies on foot measured as shadow subjects, one per drawn body. */
+    const bodySubjects = new ShadowSubjects<THREE.Object3D>();
+    /**
+     * The player in a playback, casting from a sun map of its own as in the live view: the
+     * vehicle or aircraft they ride with their seated body, or their body on foot. In the main
+     * map, snapped to the ground, a rider's shadow changed outline every frame of an export (the
+     * focus 280 m around the camera draws 14 cm texels).
+     */
+    const playbackShadowSubject = (current: EarthStack): ShadowSubject | undefined => {
+      const body = playbackFigures?.bodyOf(EARTH_CLIP_PLAYER);
+      const riders = body === undefined ? undefined : [body];
+      const ridden = current.world.get(EARTH_CLIP_PLAYER, Mounted)?.vehicle;
+      if (ridden !== undefined)
+        return (
+          current.vehicles?.subjectOf(ridden, riders) ?? current.aircraft?.subjectOf(ridden, riders)
+        );
+      return body === undefined ? undefined : bodySubjects.get(body, body);
+    };
     const playbackFrame = (playing: ClipPlayer, now: number, dt: number): void => {
       // The pointer, read every frame so nothing piles up; acted on while interactive (a drag
       // turns the replay camera, the wheel or a pinch zooms it).
@@ -7781,8 +7877,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         clip.tickRate,
       );
       sceneryLight(current, pose, tick / clip.tickRate);
-      if (shadowsOn) renderer.setShadowFocus(shadowFocus(pose));
-      renderer.setShadowSubject(undefined);
+      if (shadowsOn) renderer.setShadowFocus(shadowFocus(pose, true));
+      renderer.setShadowSubject(playbackShadowSubject(current));
       renderer.setReflectionSubject(undefined);
       viewer.setCamera(
         pose.rotation !== undefined

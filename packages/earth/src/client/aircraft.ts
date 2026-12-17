@@ -6,11 +6,7 @@
 // loaded; a host boarding the pilot at once `stage`s the model first and spawns when it is ready,
 // so nobody flies an aircraft that is not there yet.
 
-import {
-  measureShadowSubject,
-  readModelSignals,
-  type ShadowSubject,
-} from '@bendyline/molen-client';
+import { readModelSignals, type ShadowSubject } from '@bendyline/molen-client';
 import {
   type AircraftCameraPose,
   type AircraftCockpitSession,
@@ -97,6 +93,7 @@ import { OBB } from 'three/addons/math/OBB.js';
 import { Livery, markLivery, selectLivery } from './liveries';
 import { EarthMapScreen, type EarthMovingMap } from './moving-map';
 import type { EarthEjectionSeat } from './parachute';
+import { ShadowSubjects } from './shadow-subjects';
 
 /** The actor that boards vehicles; shared with {@link EarthVehicles}. */
 const PLAYER = 'world-player';
@@ -221,6 +218,13 @@ export interface EarthFlightStatus {
   stalled: boolean;
   grounded: boolean;
   crashed: boolean;
+  /**
+   * Whether the ejection seat would fire now (`EarthAircraft.ejectable`, the Earth view's
+   * `eject()`): in flight, or in a wreck still moving. False on the ground intact and in a wreck
+   * at rest, which are left the normal way. For a host's own eject control (a button held to
+   * eject), shown only while it would fire.
+   */
+  ejectable: boolean;
   waitingForTerrain: boolean;
   /**
    * The camera: the pilot's seat, behind the aircraft, or (in the Earth view's `vehicleStatus`)
@@ -368,7 +372,7 @@ export class EarthAircraft {
   private readonly mapScreen: EarthMapScreen | undefined;
   /** Each loaded aircraft's instruments, cropped out of its cockpit when first asked for. */
   private readonly instrumentViews = new WeakMap<AircraftVisual, AircraftInstrumentView[]>();
-  private readonly shadowSubjects = new WeakMap<AircraftVisual, ShadowSubject>();
+  private readonly shadowSubjects = new ShadowSubjects<AircraftVisual>();
   private readonly modelLoads = new Map<string, object>();
   /** Models loaded ahead of a spawn ({@link stage}), by type: each is taken by one spawn. */
   private readonly staged = new Map<string, StagedAircraft>();
@@ -810,15 +814,16 @@ export class EarthAircraft {
     return id === undefined ? undefined : this.subjectOf(id);
   }
 
-  private subjectOf(id: string): ShadowSubject | undefined {
+  /**
+   * Aircraft `id`'s model as a shadow subject (see {@link shadowSubject}), with `riders`: bodies
+   * drawn elsewhere that sit in it (a playback's seated pilot), measured with it and cast into its
+   * map too. `undefined` while it has no model.
+   */
+  subjectOf(id: string, riders?: readonly THREE.Object3D[]): ShadowSubject | undefined {
     const visual = this.visuals.get(id);
-    if (visual === undefined) return undefined;
-    let subject = this.shadowSubjects.get(visual);
-    if (subject === undefined) {
-      subject = measureShadowSubject(visual.object);
-      this.shadowSubjects.set(visual, subject);
-    }
-    return subject;
+    return visual === undefined
+      ? undefined
+      : this.shadowSubjects.get(visual, visual.object, riders);
   }
 
   /**
@@ -1904,6 +1909,7 @@ export class EarthAircraft {
       stalled: state.stalled,
       grounded: state.grounded,
       crashed: state.crashed,
+      ejectable: this.ejectable,
       waitingForTerrain: state.waitingForTerrain,
       view: this.view,
       instruments: (this.mountedInstruments() ?? []).map(({ kind, unit }) =>

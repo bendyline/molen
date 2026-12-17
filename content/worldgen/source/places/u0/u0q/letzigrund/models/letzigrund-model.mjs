@@ -131,7 +131,9 @@ function roofCover(out, level) {
       tri(out, 'timber', shift(A, -0.34), shift(B, -0.34), shift(C, -0.34), timber);
       tri(out, 'timber', shift(A, -0.34), shift(C, -0.34), shift(D, -0.34), timber);
     }
-    if (Math.min(a.foot[1], b.foot[1]) > 41 && Math.max(a.foot[0], b.foot[0]) > 14) {
+    // Generic placement of the operator's published 2,500 m2 of photovoltaics: the southernmost roof
+    // sections (both feet more than 30.5 m south of the anchor), about 2,540 m2 at full detail.
+    if (Math.min(frame.xy(...a.foot)[1], frame.xy(...b.foot)[1]) > 30.5) {
       const left = edge(A, B, 0.12),
         right = edge(A, B, 0.88),
         endLeft = edge(D, C, 0.12),

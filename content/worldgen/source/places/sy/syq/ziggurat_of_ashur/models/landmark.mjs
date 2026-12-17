@@ -76,8 +76,9 @@ function siteHeight(u, v) {
   const wall = smooth((edge - 0.033 + wallRidges) / (0.076 + 0.021 * Math.sin(11 * u - 2.6 * v)));
   const ledge =
     wall * (2.97 + 0.81 * v + 0.84 * Math.sin(9.8 * u + 2.6 * v) + 0.49 * Math.sin(21 * u - 8 * v));
-  const x = (u - 0.57) / (u < 0.57 ? 0.49 : 0.395),
-    z = (v - 0.438) / (v < 0.438 ? 0.385 : 0.453);
+  // Crest centred on the mapped quadrangle; spreads are the former per-axis means, applied evenly.
+  const x = (u - 0.5) / 0.4425,
+    z = (v - 0.5) / 0.419;
   const angle = Math.atan2(z, x);
   let radial = 0.73 * Math.hypot(x, z) + 0.27 * Math.max(Math.abs(x), Math.abs(z));
   radial +=

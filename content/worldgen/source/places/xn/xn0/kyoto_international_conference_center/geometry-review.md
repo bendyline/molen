@@ -14,3 +14,5 @@ The native mask replaces one main-and-Annex polygon and preserves 583 other buil
 | Closeup | 6,876 | 64,000 | 6 |
 
 The render preserves the warm neutral gray of boardformed concrete, pale edge beams, slate roofs and subdued blue-gray glazing from the reference daylight. The Annex roof is approximated at 17.01 m against the 19.3 m municipal height field. Minor rooftop fittings, glazing reflections and internal rooms remain simplified. Deterministic master generation, all four imported runtime hashes, scene validation, simulation and the [native review proof](native-placement-review.json) passed. The earlier [draft diagnostic](native-placement-diagnostic.json) retains the original pose for reference.
+
+Commercial imagery references were removed on 2026-12-15. The roof ranges, Annex lantern and lobby, west arrival and garden terrace were re-laid as generic rules on the OpenStreetMap outline, footway 473990227 and Sachigaike pond way 473990226, with PLATEAU heights; the views and triangle counts above predate that change.

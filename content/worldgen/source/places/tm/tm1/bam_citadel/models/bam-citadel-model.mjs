@@ -29,6 +29,37 @@ const at = ([x, z], y) => [x, y, z];
 const delta = (a, b) => b.map((v, i) => v - a[i]);
 const lerp = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
 
+// Skyline walls drop vertices within `tolerance` metres of the chord in plan, width and height.
+function thin(points, tolerance) {
+  if (points.length < 3) return points;
+  const centre = (p) => lerp(p[0], p[1], 0.5),
+    span = (p) => Math.hypot(...delta(p[0], p[1]));
+  const first = points[0],
+    last = points.at(-1),
+    chord = delta(centre(first), centre(last)),
+    length = chord[0] ** 2 + chord[1] ** 2;
+  let worst = 0,
+    split = 0;
+  for (let i = 1; i < points.length - 1; i++) {
+    const p = points[i],
+      q = delta(centre(first), centre(p));
+    const t =
+      length > 1e-9 ? Math.max(0, Math.min(1, (q[0] * chord[0] + q[1] * chord[1]) / length)) : 0;
+    const off = Math.max(
+      Math.hypot(q[0] - t * chord[0], q[1] - t * chord[1]),
+      Math.abs(span(p) - mix(span(first), span(last), t)) / 2,
+      Math.abs(p[2] - mix(first[2], last[2], t)),
+      Math.abs(p[3] - mix(first[3], last[3], t)),
+    );
+    if (off > worst) [worst, split] = [off, i];
+  }
+  if (worst <= tolerance) return [first, last];
+  return [
+    ...thin(points.slice(0, split + 1), tolerance).slice(0, -1),
+    ...thin(points.slice(split), tolerance),
+  ];
+}
+
 function roundedCrown(out, f, u, top, width, y, detail) {
   const half = width / 2;
   const profile =
@@ -67,7 +98,7 @@ function roundedCrown(out, f, u, top, width, y, detail) {
 
 function rampart(out, wall, level) {
   const { points, count, crown } = wall;
-  const keep = level === 0 ? wall.skyline : points;
+  const keep = level === 0 ? thin(wall.skyline, 1.5) : points;
   for (let i = 1; i < keep.length; i++) {
     const a = keep[i - 1],
       b = keep[i];
@@ -112,7 +143,7 @@ function rampart(out, wall, level) {
 
 function tower(out, t, level) {
   if (level === 0 && t.detail > 0) return;
-  const n = [6, 8, 12, 16][level];
+  const n = [5, 8, 12, 16][level];
   const ring = (y, scale) =>
     Array.from({ length: n }, (_, i) => {
       const a = (-i * Math.PI * 2) / n;
@@ -165,7 +196,7 @@ function gate(out, g, level) {
   const { P: p } = facade(g.center, g.along);
   const back = -g.depth / 2,
     front = g.depth / 2;
-  const outline = pointedArch(g.clear / 2, g.rise, level === 3 ? 7 : 4);
+  const outline = pointedArch(g.clear / 2, g.rise, level === 3 ? 7 : level === 0 ? 1 : 4);
   const top = g.floor + g.height,
     spring = g.floor + g.spring;
   function wall(lo, hi, h, k) {

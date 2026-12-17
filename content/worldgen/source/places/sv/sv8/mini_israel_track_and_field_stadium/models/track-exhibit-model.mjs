@@ -24,9 +24,7 @@ const plinth = [0.64, 0.59, 0.48];
 const concrete = [0.67, 0.65, 0.59];
 const turf = [0.18, 0.37, 0.137];
 const track = [0.58, 0.255, 0.225];
-const trackEdge = [0.66, 0.33, 0.28];
 const lane = [0.9, 0.78, 0.64];
-const dark = [0.055, 0.075, 0.065];
 const metal = [0.52, 0.51, 0.43];
 const seatBands = [
   [0.49, 0.55, 0.57],
@@ -35,11 +33,23 @@ const seatBands = [
   [0.42, 0.52, 0.49],
 ];
 
-export const footprint = { minX: -2.49, maxX: 3.04, minZ: -3.22, maxZ: 3.24 };
+// Generic 1:25 miniature of a standard 400 m track: 84.39 m straights, 36.5 m inner bend
+// radius and eight 1.22 m lanes. A single grandstand lines the +X straight.
+const scale = 1 / 25;
+const halfStraight = (84.39 / 2) * scale;
+const innerRadius = 36.5 * scale;
+const laneCount = 8;
+const outerRadius = innerRadius + laneCount * 1.22 * scale;
+const standFront = outerRadius + 0.15;
+const standDepth = 1;
+const margin = 0.25;
+export const footprint = {
+  minX: -(outerRadius + margin),
+  maxX: standFront + standDepth + 0.065 + margin,
+  minZ: -(halfStraight + outerRadius + margin),
+  maxZ: halfStraight + outerRadius + margin,
+};
 const grade = 0.13;
-const halfStraight = 1.27;
-const innerRadius = 1.13;
-const outerRadius = 1.49;
 const tiers = {
   skyline: { segments: 10, lanes: false, rows: 2, details: 0 },
   district: { segments: 16, lanes: true, rows: 6, details: 1 },
@@ -78,31 +88,16 @@ function trackFloor(out, tier) {
   strip(out, 'track', innerRadius, outerRadius, grade + 0.005, segments, track);
   const border = oval(innerRadius, grade + 0.006, segments).reverse();
   out.addConvexPolygon('field', ref, border, [0, 1, 0], [], turf);
-  // The camera shows the sprint straight extending beyond both bend tangencies.
-  horizontal(
-    out,
-    'track',
-    [
-      [1.492, grade + 0.005, -1.92],
-      [1.604, grade + 0.005, -1.92],
-      [1.604, grade + 0.005, 1.92],
-      [1.492, grade + 0.005, 1.92],
-    ],
-    trackEdge,
-  );
   if (lanes) {
-    const width = (outerRadius - innerRadius) / 6;
-    for (let i = 0; i <= 6; i++) {
+    const width = (outerRadius - innerRadius) / laneCount;
+    for (let i = 0; i <= laneCount; i++) {
       const r = innerRadius + width * i;
       strip(out, 'field', r - 0.004, r + 0.004, grade + 0.008, segments, lane);
     }
-    for (const [x, z, dx, dz] of [
-      [1.35, 1.12, 0.24, 0.011],
-      [1.35, -1.04, 0.23, 0.011],
-      [1.598, 0, 0.004, 1.89],
-      [-1.8, 0.18, 0.26, 0.005],
-      [-1.8, 0.45, 0.26, 0.005],
-    ]) {
+    // Finish line across the home straight in front of the stand.
+    const middle = (innerRadius + outerRadius) / 2;
+    const half = (outerRadius - innerRadius) / 2;
+    for (const [x, z, dx, dz] of [[middle, -halfStraight + 0.01, half, 0.008]]) {
       const y = grade + 0.012;
       horizontal(
         out,
@@ -117,26 +112,30 @@ function trackFloor(out, tier) {
       );
     }
   }
-  box(out, 'track', [-2.1, grade, -0.82], [-1.57, grade + 0.004, 0.73], trackEdge);
-  box(out, 'track', [-0.036, grade, 2.06], [0.036, grade + 0.008, 2.4], trackEdge);
-  // Dark equipment box documented in the infield photograph.
-  box(out, 'steel', [0.6, grade, 0.33], [0.96, grade + 0.075, 0.57], dark);
 }
 
 function stand(out, tier) {
-  const front = 1.67;
-  const depth = 1.27;
-  const half = 2.5;
+  // Generic single uncovered stand along the home straight, 25 m deep and 15 m high at full size.
+  const front = standFront;
+  const depth = standDepth;
+  const half = halfStraight;
   const rows = tier.rows;
   const tread = depth / rows;
-  const rise = 0.95 / rows;
+  const rise = 0.6 / rows;
   box(out, 'concrete', [front - 0.052, grade, -half], [front, grade + 0.13, half], concrete);
   for (let i = 0; i < rows; i++) {
     const x = front + i * tread;
     const y = grade + 0.12 + (i + 1) * rise;
     box(out, 'concrete', [x, grade, -half], [x + tread, y, half], i % 2 ? concrete : plinth);
     if (!tier.details) continue;
-    const breaks = [-half + 0.079, -1.51, -1.38, -0.39, -0.24, 0.75, 0.9, 1.89, 2.03, half - 0.08];
+    // Four equal seating sections separated by 3 m aisles at full size.
+    const aisle = 0.12;
+    const start = -half + 0.08;
+    const length = (2 * half - 0.16 - 3 * aisle) / 4;
+    const breaks = [0, 1, 2, 3].flatMap((k) => [
+      start + k * (length + aisle),
+      start + k * (length + aisle) + length,
+    ]);
     for (let section = 0; section < breaks.length; section += 2) {
       const z0 = breaks[section],
         z1 = breaks[section + 1];
@@ -167,11 +166,6 @@ function stand(out, tier) {
     [front + depth + 0.065, back + 0.07, half],
     concrete,
   );
-  if (tier.details) {
-    box(out, 'concrete', [2.56, back, -2.45], [2.99, back + 0.32, -1.95], plinth);
-    box(out, 'steel', [2.544, back + 0.11, -2.38], [2.564, back + 0.24, -2.02], dark);
-    box(out, 'steel', [2.54, back + 0.32, -2.47], [3.012, back + 0.356, -1.93], metal);
-  }
 }
 
 function light(out, tier, x, z) {
@@ -214,13 +208,9 @@ export function buildTrackExhibit(out, level = 'master') {
   loft(out, 'field', [corners.map(([x, z]) => [x, grade - 0.014, z]), ground], turf);
   trackFloor(out, tier);
   stand(out, tier);
-  for (const [x, z] of [
-    [-2.19, 2.68],
-    [1.68, 2.71],
-    [-2.19, -2.68],
-    [1.68, -2.71],
-  ])
-    light(out, tier, x, z);
+  // Floodlight masts at the four plinth corners.
+  for (const x of [minX + 0.15, maxX - 0.15])
+    for (const z of [minZ + 0.15, maxZ - 0.15]) light(out, tier, x, z);
 }
 
 export const buildSkyline = (out) => buildTrackExhibit(out, 'skyline');

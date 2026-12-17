@@ -2,7 +2,7 @@
 
 Reviewed 2026-12-11 in World Explorer. The four primary roof corners and raised stage tower follow the two mapped polygons. The 220 m slab length resolves the architect's section at a 10 m main terrace, 30 m roof and 40 m stage tower. Both main plates retain their published 1.7 m thickness. Three supported ramp decks use the observed public paths and fit the visible host terrain at the landings.
 
-Nelson Kon's daylight exterior shows pale warm-gray exposed concrete, slender gray rails and muted blue-gray reflective glazing. Shared concrete graphs carry those surfaces with restrained tints. Recent overhead imagery shows regular dark gray photovoltaic rows, which remain legible above the roof at district distance. The reflecting water and public paths below the building remain native.
+Nelson Kon's daylight exterior shows pale warm-gray exposed concrete, slender gray rails and muted blue-gray reflective glazing. Shared concrete graphs carry those surfaces with restrained tints. The roof is a plain concrete plate; rooftop panels and plant boxes are omitted because no open source places them. Commercial imagery references were removed on 2026-12-15, together with the photovoltaic rows and roof boxes they had supplied. The reflecting water and public paths below the building remain native.
 
 | Level | Triangles | Observed detail |
 | --- | ---: | --- |

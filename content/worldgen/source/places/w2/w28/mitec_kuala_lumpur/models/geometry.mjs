@@ -38,7 +38,7 @@ const bright = rgb('e2e5e0');
 const up = [0, 1, 0];
 
 // Both roof end lips and the broadside stations come from the archived MITEC outline,
-// reconciled with the completed basemap aerial. Width is not inferred from hall area.
+// OSM way 498363051 (within about 1 m). Width is not inferred from hall area.
 // Z, west lip, east lip, west shoulder, east shoulder, crest.
 const sections = [
   [-143.1, -24.1, 24.4, 24.6, 25.3, 31.1],
@@ -59,7 +59,8 @@ const sections = [
   [139, -32.54, 29.9, 29.6, 29.8, 35.4],
   [143.1, -24.9, 24.9, 27.8, 28.1, 33.0],
 ];
-// The east and west additions belong to the exhibition building's separate exterior tiers.
+// The east and west additions belong to the exhibition building's separate exterior tiers
+// (OSM roof ways 596763541 and 596763543).
 const serviceEdge = [
   [-141, 49.8],
   [-123, 58.0],

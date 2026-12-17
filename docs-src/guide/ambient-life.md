@@ -348,7 +348,9 @@ in front), `water` (`swim` 0..1 eases the figure from standing to swimming, its 
 its feet to the water's surface by the same share; `depth` holds a wader's hands clear of deep
 water) and `lookAt` (a world point the head turns toward). A seated, swimming or eye-anchored figure
 is drawn only at the animated detail tiers. The Earth view draws its actors and the walker's avatar
-this way.
+this way. `bodyOf(id)` is a walker's body as drawn now (its root under `group`), `undefined` while
+it has none on show; the Earth view passes the player's to `Renderer.setShadowSubject` as a rider of
+the vehicle they sit on. A change of detail or look swaps the root, so read it each frame.
 
 ## In the Earth view
 
@@ -419,8 +421,8 @@ already gone. It is one-way; an actor never returns to the pool.
 
 Traffic cars carry people: always a driver, in about a third of cars someone beside them, and in
 one car in ten a third person in the back. They are drawn from the chest up behind the car's
-glass, and only in the cars that hold their full model: within 45 m of the camera, and no more
-cars than the tier's full-model count. A view from the air draws none.
+glass, and only in the cars that hold their full model: within 45 m of the camera (70 m at High,
+100 m at Ultra), and no more cars than the tier's full-model count. A view from the air draws none.
 
 Each is a husk: the top of a figure as one rigid mesh of 400 to 500 triangles, with no skeleton
 and no pose (`figureHusk` in `@bendyline/molen-figures/client`). The people who ride in cars are

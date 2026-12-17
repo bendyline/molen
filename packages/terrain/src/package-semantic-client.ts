@@ -675,6 +675,8 @@ export async function createTerrainPackageSemanticLayers(
         ...(decodedTileCache !== undefined ? { cacheScale: decodedTileCache } : {}),
         ...roadGrading,
         ...(roadGround ? { correctReferenceGround: roadGround } : {}),
+        // Staging's bank caps, worked out between frames before the grading asks for them.
+        ...(staging ? { prepareReferenceGround: staging.prepareReferenceGround } : {}),
         // The plain road tiles, shared with every other reader of this sidecar.
         features: unstagedFeatures as TerrainPackageSemanticSource,
         minLevel: detailLevel,

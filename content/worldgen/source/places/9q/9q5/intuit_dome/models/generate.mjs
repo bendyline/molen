@@ -94,7 +94,7 @@ await emit('spec.json', {
   nativeAxes: {
     up: '+Y',
     front: '+Z toward the reference-facing facade',
-    origin: 'Aerial shell center at local arena grade',
+    origin: 'OpenStreetMap outline centre at local arena grade',
   },
   sourceFacts: meta.facts,
   materialMethod: 'Shared architectural surfaces with tinted local accents.',

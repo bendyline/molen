@@ -15389,6 +15389,11 @@ Required: `speed`, `steer`, `yaw`, `pitch`, `roll`, `vy`, `grounded`, `waitingFo
       "type": "number",
       "minimum": 0
     },
+    "surfaceRoughness": {
+      "description": "0–1 unevenness of the ground under the wheels, with lying snow blended in: what shakes the body on its springs. Absent on pavement and smooth ground.",
+      "type": "number",
+      "minimum": 0
+    },
     "snowDepth": {
       "description": "Meters of lying snow under the vehicle (the weather snow cover, less what a ploughed road clears); absent on bare ground.",
       "type": "number",

@@ -140,7 +140,7 @@ await emit('spec.json', {
   fidelityTarget: 'medium-fi',
   fidelityStatus: reviewed ? 'reviewed-medium-fi' : 'pending',
   limitations: [
-    'Bowl proportions, upper seams, reflecting-basin edges and footbridge follow public views and floor plans. Individual shell dimensions, cladding and terrain are approximate.',
+    'Roof lobes, basin and footbridge follow the OpenStreetMap outline, pond and footways; upper seams follow public views and floor plans. Skylights are a generic pattern. Individual shell dimensions, cladding and terrain are approximate.',
     'The water uses a portable color and gloss. Live reflections, media lighting, landscape and interiors are outside this exterior study.',
   ],
   qaCameras: [

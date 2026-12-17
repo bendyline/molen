@@ -3,6 +3,7 @@ import { getSchema, type JsonValue, registerSchema } from '@bendyline/molen-sche
 import {
   plantPresetSchema,
   scatterSchema,
+  scatterSurfaceSchema,
   styleRuleSchema,
 } from '@bendyline/molen-worldgen/kernel';
 import { z } from 'zod';
@@ -31,6 +32,7 @@ export const regionalCatalogSchema: z.ZodType<RegionalCatalogDoc> = z.strictObje
       priority: z.int(),
       match: regionalMatchSchema,
       scatter: id.optional(),
+      surface: scatterSurfaceSchema.optional(),
       shore: id.optional(),
       buildings: z.array(styleRuleSchema).optional(),
       wildlife: id.optional(),

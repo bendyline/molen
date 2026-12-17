@@ -33,21 +33,24 @@ const glazing = ['42616e', '4b6a73', '4d6872', '536c75'].map(rgb);
 const entryGlass = rgb('333f43');
 const step = rgb('aaa9a1');
 
+// Glazed walls: halfway between the OSM roof part 325726727 edge and the outer mapped building edge
+// (15 m body parts 325730125/325730126 where mapped, else arena way 325726729); the arena way
+// beyond the mapped roof at the north nose. Sampled in this frame at the same stations.
 const wallOutline = [
-  [-89, 0, 5],
-  [-82, -23, 25],
-  [-72, -37, 38],
-  [-51, -44, 47],
-  [-32, -52, 50],
-  [-15, -54, 50],
-  [3, -53, 49],
-  [19, -51, 46],
-  [34, -46, 41],
-  [47, -39, 34],
-  [58, -31, 27],
-  [69, -24, 15],
-  [80, -17, 6],
-  [89, -12.5, 0.25],
+  [-89, -10.7, 13.5],
+  [-82, -31.9, 33],
+  [-72, -37.8, 33.8],
+  [-51, -46.5, 44.5],
+  [-32, -49.9, 48.9],
+  [-15, -51.5, 49.7],
+  [3, -51.2, 48.1],
+  [19, -50.2, 44.3],
+  [34, -44, 38.6],
+  [47, -37.9, 31.6],
+  [58, -30.1, 23.8],
+  [69, -24.2, 14.5],
+  [80, -18.8, 7.2],
+  [89, -14.4, 1.2],
 ];
 const ribsTop = [19.7, 22.1, 20.13, 20.51, 20.29, 22.18];
 const sample = (start, end, count) =>

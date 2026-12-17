@@ -5,6 +5,7 @@
 
 import * as THREE from 'three';
 import type { ModelSignals } from '../model-signals';
+import { CONSOLE_FONT, canvas2d } from '../speedometer';
 import { PEDAL_LEAN } from './camera';
 
 /** A kit control: its group, how it is posed, and the geometry it owns. */
@@ -580,5 +581,164 @@ export function kitSteeringWheel(): KitControl {
       wheel.rotation.z = (signals.steering ?? 0) * 2.5;
     },
     dispose: own(root),
+  };
+}
+
+/** The reading that works a kit door handle where no thumb previews it (0 at rest, 1 pulled). */
+export const DOOR_HANDLE_SIGNAL = 'door-handle';
+/** How far a kit door handle's lever swings down when pulled, radians. */
+export const DOOR_HANDLE_SWING: number = THREE.MathUtils.degToRad(15);
+/** Its lever's length from the middle of the rose to the tip, metres. */
+const HANDLE_LENGTH = 0.112;
+/** Lettering texture size, px: about four times what a phone shows. */
+const LETTERING_PX: readonly [number, number] = [512, 136];
+
+const handleMaterials = {
+  /**
+   * Satin chrome. Only half metal: the console's scenes have no surroundings to reflect, and a
+   * full metal drew the lever nearly black.
+   */
+  chrome: new THREE.MeshStandardMaterial({ color: '#dde2e6', roughness: 0.34, metalness: 0.5 }),
+  /** The rose: dark trim, as round a car's or an aircraft's door handle. */
+  trim: new THREE.MeshStandardMaterial({ color: '#626a71', roughness: 0.45, metalness: 0.25 }),
+};
+
+/** The lever's outline, in the plane facing the operator: from the hub to its rounded tip, fuller underneath toward the tip as a door handle's grip is. */
+function leverShape(): THREE.Shape {
+  const tip = -HANDLE_LENGTH;
+  const shape = new THREE.Shape();
+  // +X is the operator's left: the lever runs to their right, toward -X.
+  shape.moveTo(0.012, 0.0095);
+  shape.lineTo(tip + 0.014, 0.0125);
+  shape.quadraticCurveTo(tip, 0.0125, tip, 0);
+  shape.quadraticCurveTo(tip, -0.0145, tip + 0.016, -0.0145);
+  shape.lineTo(0.012, -0.0095);
+  shape.quadraticCurveTo(0.0215, -0.0095, 0.0215, 0);
+  shape.quadraticCurveTo(0.0215, 0.0095, 0.012, 0.0095);
+  return shape;
+}
+
+/** Paint `label` dark on transparent, as lettering pressed into the grip, sized to fit. */
+function paintLettering(label: string): THREE.Texture | undefined {
+  const [width, height] = LETTERING_PX;
+  const paint = canvas2d(width, height);
+  if (!paint) return undefined;
+  const { context } = paint;
+  let size = Math.round(height * 0.78);
+  const font = (px: number): string => `700 ${px}px ${CONSOLE_FONT}`;
+  context.font = font(size);
+  const room = width * 0.94;
+  const measured = context.measureText(label).width;
+  if (measured > room) size = Math.max(12, Math.floor((size * room) / measured));
+  context.font = font(size);
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
+  const x = width / 2;
+  const y = height / 2 + size * 0.04;
+  // A light edge under the letters, as the lip of a pressed-in groove catches the light.
+  context.fillStyle = 'rgb(255 255 255 / 55%)';
+  context.fillText(label, x, y + Math.max(1, size * 0.05));
+  context.fillStyle = '#1f252a';
+  context.fillText(label, x, y);
+  const map = new THREE.CanvasTexture(paint.canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 4;
+  return map;
+}
+
+/**
+ * A door's lever handle, as on a car's or an aircraft's door: a round rose of dark trim on the
+ * door, and from its middle a chrome lever running to the operator's right, `label` lettered
+ * along its grip. Pulled (`preview`, else the {@link DOOR_HANDLE_SIGNAL} reading, 0..1), the lever
+ * swings down about the rose. For a host's own leave control (`VehicleConsole.setHostControl`).
+ * Lettering needs a 2D canvas; without one the grip is plain.
+ */
+export function kitDoorHandle(label?: string): KitControl {
+  const root = new THREE.Group();
+  // The rose: a domed disc on the door, its face toward the operator (-Z). The profile runs from
+  // the rim in, so the lathe's faces look out.
+  const profile = [
+    [0.028, 0],
+    [0.0272, 0.0022],
+    [0.0245, 0.0046],
+    [0.019, 0.0064],
+    [0.011, 0.0074],
+    [0, 0.0078],
+  ].map(([r, h]) => new THREE.Vector2(r, h));
+  const rose = new THREE.Mesh(
+    new THREE.LatheGeometry(profile, 40).rotateX(-Math.PI / 2),
+    handleMaterials.trim,
+  );
+  root.add(rose);
+  // The neck from the rose to the lever, which turns about it.
+  const neck = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.0085, 0.0095, 0.016, 20)
+      .rotateX(Math.PI / 2)
+      .translate(0, 0, -0.014),
+    handleMaterials.chrome,
+  );
+  root.add(neck);
+  const arm = new THREE.Group();
+  const depth = 0.009;
+  const bevel = 0.0032;
+  const lever = new THREE.Mesh(
+    new THREE.ExtrudeGeometry(leverShape(), {
+      depth,
+      bevelEnabled: true,
+      bevelThickness: bevel,
+      bevelSize: bevel,
+      bevelSegments: 4,
+      curveSegments: 10,
+    }).translate(0, 0, -0.022 - depth),
+    handleMaterials.chrome,
+  );
+  arm.add(lever);
+  const front = -0.022 - depth - bevel;
+  // A cap over the lever's root, where it turns.
+  const cap = new THREE.Mesh(
+    new THREE.SphereGeometry(0.0082, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2)
+      .rotateX(-Math.PI / 2)
+      .scale(1, 1, 0.45)
+      .translate(0.003, 0, front + 0.0004),
+    handleMaterials.chrome,
+  );
+  arm.add(cap);
+  let lettering: THREE.Mesh | undefined;
+  const map = label ? paintLettering(label) : undefined;
+  if (map) {
+    // Along the grip, from past the cap to short of the tip.
+    const from = -0.017;
+    const to = -HANDLE_LENGTH + 0.009;
+    const width = from - to;
+    lettering = new THREE.Mesh(
+      new THREE.PlaneGeometry(width, (width * LETTERING_PX[1]) / LETTERING_PX[0])
+        .rotateY(Math.PI)
+        .translate((from + to) / 2, -0.0008, front - 0.0003),
+      new THREE.MeshStandardMaterial({
+        map,
+        transparent: true,
+        roughness: 0.55,
+        metalness: 0.2,
+        depthWrite: false,
+      }),
+    );
+    lettering.renderOrder = 1;
+    arm.add(lettering);
+  }
+  root.add(arm);
+  const ownGeometry = own(root);
+  return {
+    root,
+    moving: [arm],
+    pose(signals, preview) {
+      const pulled = Math.min(1, Math.max(0, preview ?? signals[DOOR_HANDLE_SIGNAL] ?? 0));
+      // About +Z, the tip (toward -X) goes down.
+      arm.rotation.z = pulled * DOOR_HANDLE_SWING;
+    },
+    dispose() {
+      ownGeometry();
+      if (lettering) (lettering.material as THREE.Material).dispose();
+      map?.dispose();
+    },
   };
 }

@@ -11,7 +11,22 @@ import { bindMaterialGroups } from './material-groups';
 import { ScreenSpaceLod, type ScreenSpaceLodPolicy } from './screen-space-lod';
 import type { WorldgenMaterialSet } from './upload';
 
-/** Three detail levels share compact cell-local attributes and full-detail indices. */
+/**
+ * The set's materials for vertices colored with their surface means, as prepared cells are: a
+ * set without them draws with its generated materials (each surface at its mean twice over).
+ */
+function meanColoredMaterials(materials: WorldgenMaterialSet): WorldgenMaterialSet {
+  const mean = materials.meanColoredMaterialFor?.bind(materials);
+  return mean === undefined ? materials : { materialFor: mean, generatedMaterialFor: mean };
+}
+
+/**
+ * Three detail levels share compact cell-local attributes and full-detail indices. Their vertex
+ * colors carry each surface's mean (see `PreparedBuildingCell.colors`): the textured level draws
+ * the set's `meanColoredMaterialFor`, and `flatMaterial`, which draws the two plain levels,
+ * should be colored 1 (a vertex-color set's `meanColoredMaterialFor('wall', ...)`), so each
+ * surface keeps its shade from one level to the next.
+ */
 export function createBuildingDetailLod(
   buffers: MeshBuffers,
   materials: WorldgenMaterialSet,
@@ -61,6 +76,8 @@ export function createBuildingCellLod(
     color: paddedVec3Attribute(cell.colors),
   };
   const fullIndex = new THREE.BufferAttribute(cell.indices, 1);
+  // The cell's vertex colors carry each surface's mean (`PreparedBuildingCell.colors`).
+  const meanColored = meanColoredMaterials(materials);
   const lod = new ScreenSpaceLod(policy, radius);
   lod.name = `${name}:${cell.key}`;
   // The full index preserves doorway openings, steps and balconies even when a
@@ -77,7 +94,8 @@ export function createBuildingCellLod(
     geometry.setIndex(
       detail === 2 ? new THREE.BufferAttribute(cell.structuralIndices, 1) : fullIndex,
     );
-    const list = detail === 0 ? bindMaterialGroups(geometry, cell.groups, materials) : flatMaterial;
+    const list =
+      detail === 0 ? bindMaterialGroups(geometry, cell.groups, meanColored) : flatMaterial;
     geometry.boundingBox = localBounds.clone();
     geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(), radius / scale + step);
     const mesh = new THREE.Mesh(geometry, list);

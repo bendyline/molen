@@ -4,6 +4,7 @@ import {
   extrude,
   facade,
   fbox,
+  fan,
   gableRoof,
   lathe,
   opening,
@@ -12,6 +13,7 @@ import {
   tower,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import fit from '../native-map.json' with { type: 'json' };
+import site from '../site-controls.json' with { type: 'json' };
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'plaster_lime', roughness: 0.89 },
@@ -41,44 +43,91 @@ const tone = Object.fromEntries(
   }).map(([k, v]) => [k, rgb(v)]),
 );
 
-const run = fit.roofLocal[1].map((v, i) => v - fit.roofLocal[0][i]);
-const axis = run.map((v) => v / Math.hypot(...run)),
-  toward = [-axis[1], axis[0]];
-export const mapPoint = (u, v) => [
-  axis[0] * u + toward[0] * v * 0.76,
-  axis[1] * u + toward[1] * v * 0.76,
+// Plan (2026-12-16). The wing arrangement follows the published first-floor plan of the museum's
+// restoration (Mario Pérez de Arce Arquitectos, "PLPRIMERA 1:200", ArchDaily 764404), read in
+// drawn metres: s runs along the Montealegre facade from the east corner to the south corner, n
+// from that facade into the site. The plan is registered to OpenStreetMap by putting its two
+// Montealegre corners on the corner nodes of the palace outline (way/334756681: east corner node
+// 5343949010, south corner node 6475513754); that fixes position, direction and one uniform
+// scale. Spanish Wikipedia's description agrees: Baburizza's house and the second house behind
+// it form one continuous street front, joined by an interior patio and a glazed bridge.
+const R = 6378137,
+  K = Math.PI / 180;
+const local = ([lon, lat]) => [
+  (lon - site.anchor[0]) * K * R * Math.cos(site.anchor[1] * K),
+  -(lat - site.anchor[1]) * K * R,
 ];
-const p = mapPoint;
-export const northwestFooting = [
-  [-22.4, 3.13],
-  [-17.2, 3.13],
-  [-17.2, 2.42],
-  [-7.2, 2.42],
-  [-7.2, 7.1],
-  [-22.4, 7.1],
-].map(([u, v]) => p(u, v));
-export const northwestGroundCap = 0.82;
-const point = (u, y, v) => {
-  const [x, z] = p(u, v);
-  return [x, y, z];
+const eastCorner = local(fit.nativePolygon[2]),
+  southCorner = local(fit.nativePolygon[1]);
+const FRONT = 28.3; // drawn metres between the two Montealegre corners
+const span = southCorner.map((v, i) => v - eastCorner[i]);
+const scale = Math.hypot(...span) / FRONT;
+const alongS = span.map((v) => v / Math.hypot(...span)),
+  inward = [-alongS[1], alongS[0]];
+const neg = (v) => v.map((x) => -x);
+export const P = (s, n) => [
+  eastCorner[0] + (alongS[0] * s + inward[0] * n) * scale,
+  eastCorner[1] + (alongS[1] * s + inward[1] * n) * scale,
+];
+const planOf = ([x, z]) => {
+  const dx = x - eastCorner[0],
+    dz = z - eastCorner[1];
+  return [(dx * alongS[0] + dz * alongS[1]) / scale, (dx * inward[0] + dz * inward[1]) / scale];
 };
-const mainNorth = facade(
-  p(0, 3.95),
-  axis.map((v) => -v),
-);
-const mainSouth = facade(p(0, 25.98), axis);
-const sideWest = facade(p(-22, 0), toward);
-const forePavilion = facade(
-  p(-12.3, 3.3),
-  axis.map((v) => -v),
-);
-const bg = (u0, u1, v0, v1) => [p(u0, v0), p(u1, v0), p(u1, v1), p(u0, v1)];
 
-function rangeBody(out, u0, u1, v0, v1, eave) {
+// Masses read from the plan, [s0, s1, n0, n1] in drawn metres.
+const JUNCTION = 18.3;
+const plan = {
+  mansion: [0, JUNCTION, 0, 9.6], // street range of Baburizza's house
+  second: [JUNCTION, FRONT, 0, 10.3], // street range of the second house
+  hall: [5.55, 13.1, 9.6, 16], // tall gabled range toward the garden
+  salon: [13.1, 18.7, 9.6, 22.5], // low salon wing with a roof terrace
+  rear: [18.7, FRONT, 14.5, 22.6], // garden range of the second house
+  bridge: [22, 25, 10.3, 14.5], // glazed bridge over the open interior patio
+};
+const ring = ([s0, s1, n0, n1]) => [P(s0, n0), P(s1, n0), P(s1, n1), P(s0, n1)];
+const len = (a, b) => (b - a) * scale;
+
+// Ground under the whole building is capped so the coarse elevation tiles never rise into it.
+export const groundOutline = [
+  [0, 0],
+  [FRONT, 0],
+  [FRONT, 22.6],
+  [13.1, 22.6],
+  [13.1, 16],
+  [5.55, 16],
+  [5.55, 9.6],
+  [0, 9.6],
+].map(([s, n]) => P(s, n));
+export const groundCap = 0.82;
+
+// Facade frames (u in metres). Montealegre: u from the south corner toward the east corner.
+const front = facade(P(FRONT, 0), neg(alongS));
+const frontU = (s) => (FRONT - s) * scale;
+// Paseo Yugoslavo end of the mansion: u from the east corner toward the garden.
+const paseo = facade(P(0, 0), inward);
+// Garden (north-west) faces at plan line n, u from s0; north-east faces at plan line s, u from n0.
+const garden = (s0, n) => facade(P(s0, n), alongS);
+const northeast = (s, n0) => facade(P(s, n0), inward);
+const southwest = (s, n1) => facade(P(s, n1), neg(inward));
+const point = (F, u, y, d = 0) => F.P(u, y, d);
+const xz = ([x, , z]) => [x, z];
+
+const sub = (a, b) => a.map((v, i) => v - b[i]);
+const cross = (a, b) => [
+  a[1] * b[2] - a[2] * b[1],
+  a[2] * b[0] - a[0] * b[2],
+  a[0] * b[1] - a[1] * b[0],
+];
+const facing = (points, hint) => {
+  const n = cross(sub(points[1], points[0]), sub(points[2], points[0]));
+  return n[0] * hint[0] + n[1] * hint[1] + n[2] * hint[2] >= 0 ? points : points.toReversed();
+};
+
+function rangeBody(out, box, eave) {
   const shell = withFootprintCaps(out);
-  const trace = bg(u0, u1, v0, v1);
-  extrude(shell, 'base', trace, -9.66, 1.24, tone.base);
-  extrude(shell, 'wall', trace, 1.24, eave, tone.stucco);
+  extrude(shell, 'base', ring(box), -9.66, 1.24, tone.base);
+  extrude(shell, 'wall', ring(box), 1.24, eave, tone.stucco);
 }
 
 function curvedEaves(out, F, u0, u1, depth, yAt, lod) {
@@ -120,80 +169,60 @@ function curvedEaves(out, F, u0, u1, depth, yAt, lod) {
   }
 }
 
-function mansionRoof(out, lod) {
-  const u0 = -22.36,
-    u1 = 5.58;
+// Generic mansard over a range whose ridge runs along s: steep lower slope from the eave to a
+// break 1.35 m inside the wall line, then a low upper slope to the photographed 14.03 m ridge.
+function mansard(out, [s0, s1, n0, n1], eave, lod) {
+  const depth = len(n0, n1);
   const profile = [
-    [3.34, 8.7],
-    [4.5, 9.2],
-    [6.76, 11.8],
-    [8.11, 12.86],
-    [11.84, 14.03],
+    [-0.35, eave - 0.25],
+    [1.35, 12.1],
+    [depth / 2, 14.03],
+    [depth - 1.35, 12.1],
+    [depth + 0.35, eave - 0.25],
   ];
-  for (const side of [-1, 1]) {
-    const strips = profile.map(([v, y]) => [11.84 + (11.84 - v) * side, y]);
-    for (let i = 0; i + 1 < strips.length; i++) {
-      const [[v0, y0], [v1, y1]] = strips.slice(i, i + 2);
-      const vertices = [point(u0, y0, v0), point(u1, y0, v0), point(u1, y1, v1), point(u0, y1, v1)];
-      quad4(out, 'copper', ...(side === 1 ? vertices : vertices.toReversed()), tone.copper);
-      if (lod > 1) {
-        const divisions = lod === 2 ? 21 : 47;
-        for (let j = 1; j < divisions; j++) {
-          const u = u0 + ((u1 - u0) * j) / divisions;
-          beamPath(
-            out,
-            'copper',
-            [point(u, y0 + 0.017, v0), point(u, y1 + 0.017, v1)],
-            0.034,
-            0.047,
-            tone.seam,
-          );
-        }
+  const at = (s, d, y) => {
+    const [x, z] = P(s, n0 + d / scale);
+    return [x, y, z];
+  };
+  for (let i = 0; i + 1 < profile.length; i++) {
+    const [[d0, y0], [d1, y1]] = profile.slice(i, i + 2);
+    const quad = [at(s0, d0, y0), at(s1, d0, y0), at(s1, d1, y1), at(s0, d1, y1)];
+    quad4(out, 'copper', ...facing(quad, [0, 1, 0]), tone.copper);
+    if (lod > 1) {
+      const divisions = Math.round(len(s0, s1) / (lod === 2 ? 1.3 : 0.6));
+      for (let j = 1; j < divisions; j++) {
+        const s = s0 + ((s1 - s0) * j) / divisions;
+        beamPath(
+          out,
+          'copper',
+          [at(s, d0, y0 + 0.017), at(s, d1, y1 + 0.017)],
+          0.034,
+          0.047,
+          tone.seam,
+        );
       }
     }
   }
-  const cross = [
-    ...profile,
-    ...profile
-      .slice(0, -1)
-      .toReversed()
-      .map(([v, y]) => [23.68 - v, y]),
-  ];
-  const endPanel = [[3.97, 8.971], ...cross.slice(1, -1), [19.71, 8.971]];
-  for (const side of [-1, 1]) {
-    const u = side === 1 ? 5.196 : -22.005;
-    for (let i = 0; i + 1 < endPanel.length; i++) {
-      const [[a, h], [b, k]] = endPanel.slice(i, i + 2);
-      const end = [point(u, 8.963, a), point(u, 8.963, b), point(u, k, b), point(u, h, a)];
-      quad4(out, 'wall', ...(side === -1 ? end : end.toReversed()), tone.stucco);
-    }
+  const end = profile.slice(1, -1);
+  for (const [s, hint] of [
+    [s0, [-alongS[0], 0, -alongS[1]]],
+    [s1, [alongS[0], 0, alongS[1]]],
+  ]) {
+    const panel = [at(s, 0, eave), ...end.map(([d, y]) => at(s, d, y)), at(s, depth, eave)];
+    fan(out, 'wall', facing(panel, hint), tone.stucco);
   }
   if (lod > 0) {
-    for (const v of [3.34, 20.34]) {
-      beamPath(out, 'oak', [point(u0, 8.62, v), point(u1, 8.62, v)], 0.24, 0.34, tone.ink);
-      if (lod > 1)
-        for (let u = -21.89; u < 5.4; u += 0.49) {
-          const inside = v < 10 ? 0.31 : -0.31;
-          beamPath(
-            out,
-            'oak',
-            [point(u, 8.48, v), point(u, 8.48, v + inside)],
-            0.078,
-            0.071,
-            tone.yellow,
-          );
-        }
-    }
-    for (const u of [u0, u1]) {
+    for (const d of [-0.3, depth + 0.3])
+      beamPath(out, 'oak', [at(s0, d, eave - 0.3), at(s1, d, eave - 0.3)], 0.24, 0.34, tone.ink);
+    for (const s of [s0, s1])
       beamPath(
         out,
         'oak',
-        cross.map(([v, y]) => point(u, y - 0.105, v)),
+        profile.map(([d, y]) => at(s, d, y - 0.105)),
         0.202,
         0.195,
         tone.ink,
       );
-    }
   }
 }
 
@@ -208,11 +237,11 @@ function roofRun(out, a, b, width, eave, ridge, lod) {
     a,
     b.map((v, i) => v - a[i]),
   );
-  const len = Math.hypot(...b.map((v, i) => v - a[i]));
+  const length = Math.hypot(...b.map((v, i) => v - a[i]));
   const h = width / 2 + 0.39,
     down = ((ridge - eave) * 0.39) / (width * 0.5);
   const start = -0.401,
-    end = len + 0.401;
+    end = length + 0.401;
   for (const side of [-1, 1]) {
     const z = h * side;
     const e = eave - down - 0.075;
@@ -220,7 +249,7 @@ function roofRun(out, a, b, width, eave, ridge, lod) {
     for (const u of [start, end])
       beamPath(out, 'oak', [F.P(u, ridge + 0.04, 0), F.P(u, e, z)], 0.207, 0.19, tone.wood);
     if (lod > 1) {
-      const steps = lod === 2 ? 13 : 30;
+      const steps = Math.max(4, Math.round(length / (lod === 2 ? 1.1 : 0.5)));
       for (let i = 1; i < steps; i++) {
         const u = start + ((end - start) * i) / steps;
         beamPath(
@@ -258,7 +287,8 @@ function windows(out, f, list, lod) {
       frameSlot: 'oak',
       glass: tone.windows,
       frame: tone.sage,
-      frameWidth: 0.091,
+      // The 9 cm surrounds and sills are below the district error; street and closer frame them.
+      frameWidth: lod > 1 ? 0.091 : 0,
       frameDepth: 0.13,
       d: 0.052,
       mullions: lod > 1 ? Math.max(1, Math.round(w / 0.96) - 1) : 0,
@@ -266,6 +296,15 @@ function windows(out, f, list, lod) {
       sill: !round,
     });
   }
+}
+
+// Generic bay rule for plain wall runs: one window per ~3.4 m, evenly spaced, round-headed
+// ground-floor sash under rectangular upper sash (sizes read from the Commons photographs).
+function bays(u0, u1, rows, spacing = 3.4) {
+  const count = Math.max(1, Math.round((u1 - u0) / spacing));
+  return Array.from({ length: count }, (_, i) => u0 + ((u1 - u0) * (i + 0.5)) / count).flatMap(
+    (u) => rows.map((row) => ({ u, ...row })),
+  );
 }
 
 function checker(out, F, u0, u1, y0, y1, lod) {
@@ -292,20 +331,17 @@ function checker(out, F, u0, u1, y0, y1, lod) {
   }
 }
 
-function turret(out, u, v, base, neck, cap, height, lod, main) {
+function turret(out, center, base, neck, cap, height, lod, main, facingAngle) {
   const shell = withFootprintCaps(out);
-  const center = p(u, v);
   const n = [6, 12, 18, 24][lod],
-    r = main ? 2.38 : 1.17;
+    r = main ? 1.7 : 1.17;
   if (main) tower(shell, 'base', center, r + 0.06, n, -7.95, base + 0.12, tone.base);
   tower(shell, 'wall', center, r, n, base, neck, tone.stucco);
   (lod === 0 ? [neck - 0.09] : [base + 0.17, neck - 0.59, neck - 0.09]).forEach((h, i) => {
     tower(shell, 'wall', center, r + 0.1 + i * 0.038, n, h - 0.12, h + 0.115, tone.shade);
   });
   if (lod > 0) {
-    const angles = main
-      ? [-Math.PI * 0.47, -Math.PI * 0.82, Math.PI * 0.82]
-      : [Math.PI * 0.95, Math.PI * 1.32];
+    const angles = (main ? [-0.55, 0, 0.55] : [-0.4, 0.4]).map((a) => facingAngle + a);
     for (const a of angles) {
       const nx = Math.cos(a),
         nz = Math.sin(a);
@@ -316,7 +352,7 @@ function turret(out, u, v, base, neck, cap, height, lod, main) {
       windows(
         out,
         frame,
-        [{ u: 0, y: neck - (main ? 2.6 : 1.8), w: main ? 0.96 : 0.48, h: main ? 1.75 : 1.13 }],
+        [{ u: 0, y: neck - (main ? 2.6 : 1.8), w: main ? 0.8 : 0.48, h: main ? 1.75 : 1.13 }],
         lod,
       );
     }
@@ -351,26 +387,56 @@ function turret(out, u, v, base, neck, cap, height, lod, main) {
   );
 }
 
-function northFront(out, lod) {
-  const f = mainNorth;
-  extrude(withFootprintCaps(out), 'base', northwestFooting, -0.38, 0.77, tone.base);
-  rangeBody(out, -22, 5.2, 3.97, 19.7, 8.98);
-  mansionRoof(out, lod);
-  rangeBody(out, -16.31, -8.59, 3.34, 10.73, 10.01);
-  roofRun(out, p(-12.45, 3.32), p(-12.45, 11.31), 7.74, 9.98, 16.04, lod);
-  turret(out, 2.64, 5.29, -1.05, 13.14, 13.7, 5.91, lod, true);
-  turret(out, 6.02, 9.38, 4.93, 10.46, 10.74, 1.48, lod, false);
-  checker(out, f, 0.04, 7.92, 1.39, 4.28, lod);
-  checker(out, f, 16.85, 21.79, 1.48, 4.04, lod);
+// Montealegre elevation, east to west as the Commons photographs show it: corner oriel, chimney,
+// mansard range with a dormer, gabled pavilion with the two balconies, tower; the second house
+// continues the same front. Positions along the front follow those photographs' proportions.
+const towerU = frontU(JUNCTION) + 1.9;
+const pavilion = [towerU + 1.85, towerU + 1.85 + 6];
+const pavilionU = (pavilion[0] + pavilion[1]) / 2;
+const chimneyU = frontU(0) - 2.9;
+
+function mansionStreetRange(out, lod) {
+  rangeBody(out, plan.mansion, 8.98);
+  mansard(out, plan.mansion, 8.98, lod);
+  const f = front;
+  // Gabled pavilion projecting 0.5 m from the front, ridge running back into the range.
+  const body = [
+    xz(point(f, pavilion[0], 0, 0.5)),
+    xz(point(f, pavilion[1], 0, 0.5)),
+    xz(point(f, pavilion[1], 0, -5.5)),
+    xz(point(f, pavilion[0], 0, -5.5)),
+  ];
+  const shell = withFootprintCaps(out);
+  extrude(shell, 'base', body, -9.66, 1.24, tone.base);
+  extrude(shell, 'wall', body, 1.24, 10.01, tone.stucco);
+  roofRun(
+    out,
+    xz(point(f, pavilionU, 0, 0.52)),
+    xz(point(f, pavilionU, 0, -5.5)),
+    6,
+    9.98,
+    16.04,
+    lod,
+  );
+  const outwardAngle = Math.atan2(f.normal[1], f.normal[0]);
+  turret(out, xz(point(f, towerU, 0, -0.7)), -1.05, 13.14, 13.7, 5.91, lod, true, outwardAngle);
+  const forePavilion = facade(xz(point(f, pavilionU, 0, 0.5)), f.along);
+  const mansardRun = [pavilion[1] + 0.3, chimneyU - 0.6];
+  checker(out, f, mansardRun[0], frontU(0) - 2.2, 1.39, 4.28, lod);
   windows(
     out,
     f,
     [
-      { u: 18.82, y: 1.41, w: 3.02, h: 3.69, round: true },
-      { u: 1.95, y: 1.48, w: 1.52, h: 3.07, round: true },
-      { u: 5.34, y: 5.51, w: 3.26, h: 2.67 },
-      { u: 17.8, y: 5.51, w: 2.39, h: 2.51 },
-      { u: 20.55, y: 5.51, w: 2.39, h: 2.51 },
+      ...bays(
+        mansardRun[0],
+        mansardRun[1],
+        [
+          { y: 1.48, w: 1.3, h: 3.07, round: true },
+          { y: 5.51, w: 1.25, h: 2.51 },
+        ],
+        1.7,
+      ),
+      { u: chimneyU + 1.6, y: 1.41, w: 1.2, h: 3.0, round: true },
     ],
     lod,
   );
@@ -387,31 +453,15 @@ function northFront(out, lod) {
     lod,
   );
   if (lod > 0) {
-    const upperGable = facade(
-      p(-12.3, 3.26),
-      axis.map((v) => -v),
-    );
     for (let i = -4; i <= 4; i++) {
-      const u = i * 0.78,
-        t = 1 - Math.abs(u / 3.92),
-        high = 10.03 + 5.34 * t;
+      const u = i * 0.74,
+        high = 16.04 - (6.06 * Math.abs(u)) / 3 - 0.45;
       if (Math.abs(u) < 1.6 && Math.abs(u) >= 0.55) continue;
-      fbox(out, 'oak', upperGable, u - 0.067, u + 0.067, 9.99, high, 0.018, 0.1, tone.wood);
+      fbox(out, 'oak', forePavilion, u - 0.067, u + 0.067, 9.99, high, 0.018, 0.1, tone.wood);
     }
     for (const u of [-1.55, 1.54]) {
       fbox(out, 'wall', forePavilion, u - 1.29, u + 1.29, 4.92, 5.61, 0.1, 1.3, tone.stucco);
-      checker(
-        out,
-        facade(
-          p(-12.3, 2.04),
-          axis.map((v) => -v),
-        ),
-        u - 1.2,
-        u + 1.23,
-        5.04,
-        5.34,
-        lod,
-      );
+      checker(out, facade(xz(point(f, pavilionU, 0, 1.8)), f.along), u - 1.2, u + 1.23, 5.04, 5.34, lod);
       for (const side of [-1, 1]) {
         beamPath(
           out,
@@ -427,144 +477,216 @@ function northFront(out, lod) {
         );
       }
     }
-    fbox(out, 'slate', f, 15.52, 16.54, 1.01, 12.77, 0.028, 0.34, tone.ink);
-    const shed = facade(
-      p(-19.67, 6.75),
-      axis.map((v) => -v),
-    );
+    fbox(out, 'slate', f, chimneyU - 0.51, chimneyU + 0.51, 1.01, 12.77, 0.028, 0.34, tone.ink);
+    // Dormer on the mansard between the pavilion and the chimney.
+    const dormerU = (pavilion[1] + chimneyU) / 2;
+    const shed = facade(xz(point(f, dormerU, 0, -1.2)), f.along);
     fbox(out, 'wall', shed, -1.68, 1.68, 11.6, 13.15, -2.02, 0.19, tone.stucco);
     fbox(out, 'copper', shed, -1.86, 1.86, 13.12, 13.32, -2.28, 0.42, tone.copper);
-    const dormerFront = facade(
-      p(-19.67, 6.47),
-      axis.map((v) => -v),
-    );
-    windows(out, dormerFront, [{ u: 0, y: 11.71, w: 2.36, h: 1.24 }], lod);
+    windows(out, facade(xz(point(f, dormerU, 0, -1.0)), f.along), [{ u: 0, y: 11.71, w: 2.36, h: 1.24 }], lod);
   }
+  // Paseo Yugoslavo end: tall round-headed window between checker panels, three sash above.
+  const endWidth = len(0, 9.6);
+  checker(out, paseo, 1.9, endWidth / 2 - 1.85, 1.39, 4.28, lod);
+  checker(out, paseo, endWidth / 2 + 1.85, endWidth - 0.4, 1.39, 4.28, lod);
   windows(
     out,
-    sideWest,
+    paseo,
     [
-      { u: 8.67, y: 1.91, w: 2.58, h: 3.06, round: true },
-      { u: 13.18, y: 1.91, w: 2.6, h: 3.18, round: true },
-      { u: 7.65, y: 5.17, w: 3.15, h: 2.64 },
-      { u: 13.25, y: 5.16, w: 2.39, h: 2.57 },
+      { u: endWidth / 2, y: 1.41, w: 3.02, h: 3.69, round: true },
+      ...[-1.45, 0, 1.45].map((k) => ({ u: endWidth / 2 + k, y: 5.6, w: 1.2, h: 1.9 })),
+      ...[-1.1, 0, 1.1].map((k) => ({ u: endWidth / 2 + k, y: 9.6, w: 0.8, h: 0.9 })),
     ],
     lod,
   );
-  const shell = withFootprintCaps(out);
-  const bay = [
-    p(-22.01, 6.28),
-    p(-23.28, 5.76),
-    p(-23.87, 4.51),
-    p(-23.22, 3.24),
-    p(-21.86, 3.36),
-    p(-21.06, 4.57),
-  ];
-  extrude(shell, 'wall', bay, 4.63, 9.02, tone.stucco);
+  // Corner oriel on the upper floor at the east corner, facing the paseo, the plaza and Montealegre.
+  const corner = P(0.6, 0.6);
+  const outward = Math.atan2(-(alongS[1] + inward[1]), -(alongS[0] + inward[0]));
+  const bay = Array.from({ length: 6 }, (_, i) => {
+    const a = outward + ((i - 2.5) * Math.PI) / 3;
+    return [corner[0] + 1.75 * Math.cos(a), corner[1] + 1.75 * Math.sin(a)];
+  });
+  extrude(withFootprintCaps(out), 'wall', bay, 4.63, 9.02, tone.stucco);
   if (lod > 0) {
-    for (let i = 1; i < 5; i++) {
+    for (let i = 0; i < 6; i++) {
       const a = bay[i],
-        b = bay[i + 1];
-      const face = facade(
-        b,
-        a.map((v, j) => v - b[j]),
-      );
-      const len = Math.hypot(...a.map((v, j) => v - b[j]));
-      windows(out, face, [{ u: len / 2, y: 5.79, w: len * 0.73, h: 2.28 }], lod);
-      checker(out, face, 0.028, len - 0.028, 4.88, 5.48, lod);
-      fbox(out, 'oak', face, -0.039, len + 0.038, 8.77, 8.98, 0.035, 0.129, tone.ink);
+        b = bay[(i + 1) % 6];
+      const [s, n] = planOf([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]);
+      if (s > 0.05 && n > 0.05) continue;
+      const face = facade(a, b.map((v, j) => v - a[j]));
+      const width = Math.hypot(...b.map((v, j) => v - a[j]));
+      const mid = [(a[0] + b[0]) / 2 - corner[0], (a[1] + b[1]) / 2 - corner[1]];
+      const F =
+        face.normal[0] * mid[0] + face.normal[1] * mid[1] > 0
+          ? face
+          : facade(
+              b,
+              a.map((v, j) => v - b[j]),
+            );
+      windows(out, F, [{ u: width / 2, y: 5.79, w: width * 0.73, h: 2.28 }], lod);
+      checker(out, F, 0.028, width - 0.028, 4.88, 5.48, lod);
+      fbox(out, 'oak', F, -0.039, width + 0.038, 8.77, 8.98, 0.035, 0.129, tone.ink);
     }
   }
 }
 
-function southeastEntrance(out, lod) {
-  rangeBody(out, -17.4, 8.21, 18.14, 25.98, 8.93);
-  roofRun(out, p(-17.39, 22.06), p(8.19, 22.06), 5.96, 8.92, 12.77, lod);
-  rangeBody(out, -3.43, 7.88, 17.43, 27.62, 11.62);
-  roofRun(out, p(2.22, 17.41), p(2.22, 27.59), 11.31, 11.62, 15.7, lod);
-  rangeBody(out, 7.9, 16.9, 14.25, 28.29, 7.84);
-  roofRun(out, p(7.87, 19.35), p(16.91, 19.35), 7.9, 8.22, 11.06, lod);
-  const f = mainSouth,
-    g = facade(p(0, 27.62), axis);
-  const gallery = facade(p(0, 28.29), axis);
-  const end = facade(
-    p(16.91, 28.29),
-    toward.map((v) => -v),
-  );
+function secondHouse(out, lod) {
+  const [s0, s1, n0, n1] = plan.second;
+  rangeBody(out, plan.second, 8.93);
+  roofRun(out, P(s0, (n0 + n1) / 2), P(s1, (n0 + n1) / 2), len(n0, n1), 8.93, 12.77, lod);
+  const width = frontU(JUNCTION);
+  checker(out, front, 0.4, width - 0.4, 1.48, 4.04, lod);
   windows(
     out,
-    f,
-    [
-      { u: -13.58, y: 4.2, w: 1.93, h: 3.02 },
-      { u: -13.6, y: 7.85, w: 2.38, h: 1.0 },
-      { u: -7.54, y: 5.34, w: 2.47, h: 3.66, round: true },
-    ],
-    lod,
-  );
-  windows(
-    out,
-    g,
-    [-1.97, 0.55, 3.13, 5.7].flatMap((u) => [
-      { u, y: 8.42, w: 1.35, h: 2.3 },
-      { u, y: 5.18, w: 1.08, h: 2.04 },
+    front,
+    bays(0, width, [
+      { y: 1.48, w: 1.52, h: 3.07, round: true },
+      { y: 5.4, w: 1.6, h: 2.3 },
     ]),
     lod,
   );
-  windows(
+  const end = southwest(s1, n1);
+  windows(out, end, bays(0, len(n0, n1), [{ y: 5.4, w: 1.4, h: 2.2 }], 4), lod);
+  turret(
     out,
-    gallery,
-    [9.04, 10.93, 13.16, 15.52].map((u) => ({ u, y: 5.09, w: 1.3, h: 1.68 })),
+    xz(point(front, 0.75, 0, -0.75)),
+    4.93,
+    10.46,
+    10.74,
+    1.48,
     lod,
+    false,
+    Math.atan2(front.normal[1], front.normal[0]) + 0.6,
   );
-  windows(
-    out,
-    end,
-    [1.63, 4.15, 7.3].map((u) => ({ u, y: 4.61, w: 1.06, h: 2.0, round: true })),
-    lod,
-  );
-  fbox(out, 'wall', gallery, 7.79, 17.0, 7.18, 7.91, -0.95, 0.28, tone.stucco);
-  fbox(out, 'base', gallery, 7.76, 17.06, 7.73, 7.97, -0.99, 0.34, tone.tileWhite);
-  fbox(out, 'wall', gallery, 8.45, 16.72, 7.82, 8.64, -2.97, -1.6, tone.stucco);
-  fbox(out, 'copper', gallery, 8.33, 16.84, 8.63, 8.79, -3.6, -1.49, tone.copper);
-  checker(out, f, -11.79, -5.51, 4.06, 5.42, lod);
-  curvedEaves(out, f, -15.55, -11.6, 1.4, () => 7.56, lod);
-  curvedEaves(
-    out,
-    f,
-    -10.7,
-    -4.39,
-    1.17,
-    (u) => 9.62 + 0.7 * Math.sin((Math.PI * (u + 10.7)) / 6.31),
-    lod,
-  );
-  if (lod > 0) {
-    for (const u of [-2.96, -0.67, 1.84, 4.45, 6.83])
-      fbox(out, 'oak', g, u - 0.068, u + 0.068, 4.63, 11.54, 0.025, 0.12, tone.sage);
-    for (const u of [-15.24, -11.88]) {
-      beamPath(
+}
+
+function gardenRanges(out, lod) {
+  // Tall gabled range: ridge runs toward the garden, gable end over the garden.
+  {
+    const [s0, s1, n0, n1] = plan.hall;
+    rangeBody(out, plan.hall, 11.62);
+    const mid = (s0 + s1) / 2;
+    roofRun(out, P(mid, n0), P(mid, n1), len(s0, s1), 11.62, 15.7, lod);
+    const g = garden(s0, n1),
+      width = len(s0, s1);
+    windows(
+      out,
+      g,
+      bays(0, width, [
+        { y: 8.42, w: 1.35, h: 2.3 },
+        { y: 5.18, w: 1.08, h: 2.04 },
+      ], width / 4),
+      lod,
+    );
+    windows(
+      out,
+      northeast(s0, n0),
+      bays(len(n0, 11.4), len(n0, n1), [
+        { y: 8.42, w: 1.2, h: 2.2 },
+        { y: 5.18, w: 1.08, h: 2.04 },
+      ]),
+      lod,
+    );
+    if (lod > 0) {
+      for (let i = 0; i <= 4; i++) {
+        const u = Math.min(Math.max((width * i) / 4, 0.07), width - 0.07);
+        fbox(out, 'oak', g, u - 0.068, u + 0.068, 4.63, 11.54, 0.025, 0.12, tone.sage);
+      }
+      fbox(out, 'base', g, -0.05, width + 0.05, 4.81, 5.05, 0.016, 0.23, tone.tileWhite);
+    }
+  }
+  // Low salon wing with a roof terrace and a long run of gallery sash toward the garden.
+  {
+    const [s0, s1, n0, n1] = plan.salon;
+    rangeBody(out, plan.salon, 7.84);
+    const ne = northeast(s0, n0),
+      nw = garden(s0, n1);
+    const runs = [
+      [ne, len(n0, 16) + 0.3, len(n0, n1)],
+      [nw, 0, len(s0, s1)],
+    ];
+    for (const [F, u0, u1] of runs) {
+      fbox(out, 'wall', F, u0, u1, 7.84, 8.6, -0.22, 0, tone.stucco);
+      fbox(out, 'base', F, u0 - 0.03, u1 + 0.03, 8.6, 8.72, -0.26, 0.06, tone.tileWhite);
+      windows(
         out,
-        'oak',
-        [f.P(u, 6.7, 0.12), f.P(u, 7.09, 0.57), f.P(u, 7.37, 1.25)],
-        0.195,
-        0.2,
-        tone.wood,
+        F,
+        bays(u0, u1, [
+          { y: 5.09, w: 1.3, h: 1.68 },
+          { y: 1.9, w: 1.5, h: 2.5 },
+        ], 2.3),
+        lod,
       );
+      if (lod > 0) {
+        const count = Math.max(1, Math.round((u1 - u0) / 2.3));
+        for (let i = 0; i <= count; i++) {
+          const u = Math.min(Math.max(u0 + ((u1 - u0) * i) / count, u0 + 0.12), u1 - 0.12);
+          fbox(out, 'wall', F, u - 0.112, u + 0.112, 4.55, 7.17, 0.027, 0.17, tone.shade);
+        }
+      }
     }
-    fbox(out, 'wall', f, -14.93, -12.23, 7.22, 7.46, 0.062, 0.16, tone.tileWhite);
-    fbox(out, 'base', g, -3.52, 7.97, 4.81, 5.05, 0.016, 0.23, tone.tileWhite);
-    for (const u of [8.2, 9.91, 12.0, 14.38, 16.48]) {
-      fbox(out, 'wall', gallery, u - 0.112, u + 0.112, 4.55, 7.17, 0.027, 0.17, tone.shade);
-    }
+  }
+  // Garden range of the second house.
+  {
+    const [s0, s1, n0, n1] = plan.rear;
+    rangeBody(out, plan.rear, 8.93);
+    roofRun(out, P(s0, (n0 + n1) / 2), P(s1, (n0 + n1) / 2), len(n0, n1), 8.93, 12.77, lod);
+    windows(
+      out,
+      garden(s0, n1),
+      bays(0, len(s0, s1), [
+        { y: 1.6, w: 1.06, h: 2.0, round: true },
+        { y: 5.2, w: 1.2, h: 2.2 },
+      ]),
+      lod,
+    );
+  }
+  // Glazed bridge on the upper floor across the open interior patio.
+  const shell = withFootprintCaps(out);
+  extrude(shell, 'dark', ring(plan.bridge), 4.9, 8.0, tone.windows);
+  extrude(shell, 'copper', ring([22 - 0.2, 25 + 0.2, 10.3, 14.5]), 8.0, 8.18, tone.copper);
+}
+
+// Entrance from the garden: steps up to a porch with two columns under the curved canopy.
+function entrance(out, lod) {
+  const s0 = 1.4,
+    s1 = 5.3;
+  const F = garden(s0, 11.4),
+    width = len(s0, s1);
+  extrude(withFootprintCaps(out), 'base', ring([s0, s1, 9.6, 11.4]), -1.0, 1.24, tone.base);
+  for (const u of [0.55, width - 0.55]) {
+    lathe(
+      out,
+      'wall',
+      xz(F.P(u, 0, -0.3)),
+      [
+        [1.24, 0.3, 0.3],
+        [1.5, 0.24, 0.24],
+        [3.9, 0.21, 0.21],
+        [4.05, 0.3, 0.3],
+        [4.25, 0.3, 0.3],
+      ],
+      [6, 10, 14, 16][lod],
+      tone.shade,
+    );
+  }
+  fbox(out, 'wall', F, 0, width, 4.25, 4.6, -1.7, 0.08, tone.stucco);
+  fbox(out, 'copper', F, -0.1, width + 0.1, 4.6, 4.72, -1.9, 0.1, tone.copper);
+  curvedEaves(out, F, 0, width, 1.2, (u) => 4.85 + 0.55 * Math.sin((Math.PI * u) / width), lod);
+  checker(out, F, 0.95, width - 0.95, 4.28, 4.58, lod);
+  if (lod > 0) {
     for (let i = 0; i < 5; i++) {
-      const top = 4.11 - i * 0.157;
-      fbox(out, 'base', f, -15.31, -11.9, top - 0.32, top, 0.04, i * 0.24 + 1.17, tone.base);
+      const top = 1.24 - i * 0.25;
+      fbox(out, 'base', F, 0.6, width - 0.6, top - 0.3, top, 0.02, (i + 1) * 0.34, tone.base);
     }
   }
 }
 
 function build(out, lod) {
-  northFront(out, lod);
-  southeastEntrance(out, lod);
+  mansionStreetRange(out, lod);
+  secondHouse(out, lod);
+  gardenRanges(out, lod);
+  entrance(out, lod);
 }
 
 export const buildSkyline = (out) => build(out, 0);

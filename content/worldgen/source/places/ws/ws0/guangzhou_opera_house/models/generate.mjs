@@ -126,7 +126,7 @@ await json('spec.json', {
     datum: 'sea-level',
     elevation,
     groundModelY: 0,
-    note: 'Two envelopes follow the named OSM complex and aerial reference. The Earth placement and its signed review record govern runtime status.',
+    note: 'Two envelopes follow the named OSM complex, split at its passage notch. The Earth placement and its signed review record govern runtime status.',
   },
   runtimeLodOverlay: {
     level: 'skyline',

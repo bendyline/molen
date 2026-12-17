@@ -14,7 +14,6 @@ export const surfaces = {
   timber: { slot: 'roof', graph: 'wood_plain', roughness: 0.94 },
 };
 const tone = {
-  // biome-ignore lint/suspicious/noApproximativeNumericConstant: Limestone vertex color, not a mathematical constant.
   rubble: [0.55, 0.51, 0.434],
   joint: [0.4, 0.373, 0.328],
   lower: [0.65, 0.62, 0.55],

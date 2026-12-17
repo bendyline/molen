@@ -10,7 +10,8 @@
  *
  * `createVehicleConsole(container, { input })` adds it; `setSubject` tells it what the viewer is
  * in, and `update(now)` after each frame poses and draws it. The Earth view mounts it with its
- * `console` option.
+ * `console` option. A host's own control (a door handle to leave by) can be drawn as one of its
+ * parts with `setHostControl`.
  */
 export {
   aircraftDeck,
@@ -42,6 +43,9 @@ export type { ConsolePart } from './console/parts';
 export type { ConsoleRect } from './console/strip';
 export { actionKeys, keyName } from './console/tooltip';
 export {
+  type ConsoleHostControl,
+  type ConsoleHostControlInfo,
+  type ConsoleHostPart,
   createVehicleConsole,
   type VehicleConsole,
   type VehicleConsoleOptions,

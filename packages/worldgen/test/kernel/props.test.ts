@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { distancePointToRing, pointInPolygon } from '../../src/kernel/geometry2d';
+import { GROUND_FOOTPRINT_REACH, GroundFootprintIndex } from '../../src/kernel/ground-footprints';
 import { type PropContext, type PropPlacement, placeProps } from '../../src/kernel/props';
 import type { RecipeProp } from '../../src/kernel/recipe';
 import type { Vec2 } from '../../src/kernel/types';
@@ -81,5 +82,77 @@ describe('ground props', () => {
       expect(pointInPolygon([shrub.x, shrub.z], outline)).toBe(false);
       expect(distancePointToRing([shrub.x, shrub.z], outline)).toBeGreaterThan(0.45);
     }
+  });
+
+  it('keeps out of the house next door and off its wall', () => {
+    const outline: Vec2[] = [
+      [0, 0],
+      [12, 0],
+      [12, 9],
+      [0, 9],
+    ];
+    // A neighbour against the right-hand wall, and one across a 0.8 m alley on the left.
+    const neighbours: Vec2[][] = [
+      [
+        [12, 0],
+        [20, 0],
+        [20, 9],
+        [12, 9],
+      ],
+      [
+        [-8.8, 0],
+        [-0.8, 0],
+        [-0.8, 9],
+        [-8.8, 9],
+      ],
+    ];
+    const index = new GroundFootprintIndex(neighbours.map((ring) => ({ outline: ring })));
+    const open: PropPlacement[] = [];
+    placeProps([{ ...shrubs, count: 40 }], { ...context(outline), clear: [] }, open);
+    const out: PropPlacement[] = [];
+    placeProps(
+      [{ ...shrubs, count: 40 }],
+      { ...context(outline), clear: [], blocked: (x, z, c) => index.blocks(x, z, c) },
+      out,
+    );
+    // Without the neighbours' ground, shrubs stood in both; with it, only the front and back.
+    expect(open.some((s) => s.x > 12 || s.x < 0)).toBe(true);
+    expect(out.length).toBeGreaterThan(8);
+    for (const shrub of out) {
+      expect(shrub.x).toBeGreaterThan(0);
+      expect(shrub.x).toBeLessThan(12);
+      for (const ring of neighbours)
+        expect(distancePointToRing([shrub.x, shrub.z], ring)).toBeGreaterThan(0.5);
+    }
+  });
+});
+
+describe('ground footprint index', () => {
+  const house: Vec2[] = [
+    [0, 0],
+    [10, 0],
+    [10, 10],
+    [0, 10],
+  ];
+  const yard: Vec2[] = [
+    [4, 4],
+    [6, 4],
+    [6, 6],
+    [4, 6],
+  ];
+
+  it('answers inside, near a wall, and in a courtyard', () => {
+    const footprint = { outline: house, holes: [yard] };
+    const index = new GroundFootprintIndex([footprint]);
+    expect(index.blocks(2, 2, 0)).toBe(true);
+    expect(index.blocks(-0.5, 5, 0.6)).toBe(true);
+    expect(index.blocks(-0.7, 5, 0.6)).toBe(false);
+    expect(index.blocks(5, 5, 0)).toBe(false);
+    expect(index.blocks(5, 5, 1.5)).toBe(true);
+    // Its own building never blocks a spot.
+    expect(index.blocks(2, 2, 0, footprint)).toBe(false);
+    // Far from any footprint, and past the reach a query may ask for.
+    expect(index.blocks(500, -300, 1)).toBe(false);
+    expect(index.blocks(-GROUND_FOOTPRINT_REACH - 0.1, 5, 10)).toBe(false);
   });
 });

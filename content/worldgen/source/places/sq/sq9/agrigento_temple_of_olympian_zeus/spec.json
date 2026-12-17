@@ -12,7 +12,7 @@
     "longitude": 13.584213,
     "latitude": 37.290828
   },
-  "visualBrief": "The surviving low, open ruins of Temple B at Agrigento, with stepped limestone fragments, an exposed cella return, angular collapse piles and several fallen rounded architectural pieces.",
+  "visualBrief": "The published five-step basement of the Temple of Olympian Zeus, 113.45 × 56.30 m, drawn as a low stepped limestone rim that is broken where visitor paths cross, with generic fallen blocks and drum fragments just inside it.",
   "sourceGeometry": {
     "module": "content/worldgen/source/places/sq/sq9/agrigento_temple_of_olympian_zeus/models/landmark.mjs",
     "export": "buildMaster"
@@ -22,9 +22,9 @@
     "https://www2.regione.sicilia.it/beniculturali/dirbenicult/musei/cartedelleareearcheologiche/ValleDeiTempliAgrigento.pdf#page=12",
     "https://www.parchium.it/it/visitare-la-valle-dei-templi/standard/poi/201/",
     "https://www.unipa.it/dipartimenti/cultureesocieta/Missioni-Archeologiche/Missioni-in-Sicilia/Agrigento/",
-    "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer",
     "https://www.openstreetmap.org/node/918323935",
-    "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/tile/19/203537/281927"
+    "https://www.openstreetmap.org/way/1093202753",
+    "https://www.openstreetmap.org/node/1506501737"
   ],
   "geographicProposal": {
     "id": "agrigento-temple-of-olympian-zeus",
@@ -39,10 +39,10 @@
     "datum": "sea-level",
     "elevation": 73.44716,
     "bounds": [
-      13.58365789902943,
-      37.29050751710299,
-      13.585107325809757,
-      37.291204708975286
+      13.583577674668582,
+      37.29044159866368,
+      13.585004147489977,
+      37.291174516137694
     ],
     "minLevel": 15,
     "status": "source-map-preview",
@@ -57,10 +57,10 @@
       ],
       "maxDistance": 30
     },
-    "source": "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/tile/19/203537/281927",
-    "note": "Additive exposed ruins on stock Terrarium at the mapped archaeological point. Preserve all routes, surrounding archaeological features and both telamon exhibit sites. Separate eastern altar outside the trace.",
+    "source": "https://www.openstreetmap.org/node/918323935",
+    "note": "Additive basement outline on stock Terrarium at the mapped archaeological point. Preserve all routes, surrounding archaeological features and both telamon exhibit sites. Separate eastern altar outside the platform. Position: the anchor is OpenStreetMap node 918323935 (\"Tempio di Giove Olimpico\"). The model is the published 113.45 × 56.30 m five-step basement, not a trace of the surviving stones. Its long axis is square to the long sides of the mapped altar (way 1093202753), and its centre is the middle of the positions where it stays clear of the mapped carob tree (node 1506501737) and the loop of visitor paths around the ruins. Both are approximate: the centre may be 15 to 20 m off and the bearing a few degrees.",
     "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:50473e4f8058e23e1cb127a2a1ece04b951b51cbd91004c1cf6a3d6975a02b09"
+    "mapGeometryHash": "sha256:b732816109b0bed49f4461ab99a2813f60977fb6fd0236adab3a41ded8922e56"
   },
   "runtimeLodOverlay": {
     "export": "buildSkyline",
@@ -143,9 +143,9 @@
     "scale": 1.75,
     "focus": {
       "center": [
-        14,
+        6.9,
         1.1,
-        0
+        2.22
       ]
     },
     "terrain": {
@@ -226,35 +226,36 @@
     }
   ],
   "limitations": [
-    "Aerial registration controls the visible course groups. Height, stone count, battered corners and the shapes of individual collapsed fragments are photo-based estimates.",
-    "Only exposed portions of the temple platform and collapse field are represented. Routes and stock terrain stay in place. The detached eastern altar, recumbent cast and reconstructed upright telamon are separate targets."
+    "The model is the published 113.45 x 56.30 m five-step basement, not a record of the surviving stones. Step sizes, the generic fallen blocks and the drum fragments are estimates, and the rim is left open where mapped paths cross it.",
+    "The bearing is set square to the mapped altar (OpenStreetMap way 1093202753) and the centre is the middle of the space left clear by the mapped carob tree and the visitor-path loop. Both are approximate: the centre may be 15 to 20 m off and the bearing a few degrees.",
+    "Routes and stock terrain stay in place. The detached eastern altar, recumbent cast and reconstructed upright telamon are separate targets."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -46.019020080566406,
-      -2.1653802394866943,
-      -36.19340133666992
+      -54.26564407348633,
+      -4.263603210449219,
+      -36.57364273071289
     ],
     "max": [
-      75.18157196044922,
-      3.955840587615967,
-      31.315603256225586
+      68.06564331054688,
+      2.4170749187469482,
+      41.01364517211914
     ]
   },
   "size": [
-    121.20059204101562,
-    6.121220827102661,
-    67.50900459289551
+    122.3312873840332,
+    6.680678129196167,
+    77.58728790283203
   ],
   "mesh": {
-    "triangles": 14692,
-    "vertices": 25392,
+    "triangles": 7444,
+    "vertices": 16536,
     "materials": 2,
-    "bytes": 1092468,
-    "sha256": "sha256:01fd4d0d749ead450d40785c00cc57e6eff6f746cc0671fbcf477e24baec0457"
+    "bytes": 686668,
+    "sha256": "sha256:93287f45f4aa2e24a85356bc2b4dc88b468741d261a867ed3b9e958dbca0958f"
   },
   "sharedSurfaces": [
     {

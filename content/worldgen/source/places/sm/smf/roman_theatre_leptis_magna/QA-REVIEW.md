@@ -4,4 +4,4 @@ The theatre’s stone tiers, open orchestra and low columned stage face the coas
 
 Six GLBs passed glTF validation with zero errors, warnings or embedded images. Skyline and district total 171,944 bytes. [QA record](qa.json)
 
-Native site geometry sets the placement and axis. The surviving masonry and its interruptions follow the observed exterior layout. Ground contact uses the available Terrarium samples. [Placement evidence](placement-report.json)
+OSM geometry sets the placement, axis, cavea and stage chord. Tiers, stage depth and heights are generic estimates. Ground contact uses the available Terrarium samples. Commercial imagery references were removed on 2026-12-15. [Placement evidence](placement-report.json)

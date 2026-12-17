@@ -129,8 +129,14 @@ function paving(out, lod) {
   const southRamp = (x, z) =>
     mix(grade(x, z), ground(x, z) + 0.11, Math.max(0, Math.min(1, z / south[1])));
   slab(out, layout.opening, southRamp);
-  const northRamp = (x, z) =>
-    mix(grade(x, z), ground(x, z) + 0.11, Math.max(0, Math.min(1, (x - 5) / 9.5)));
+  // The north ramp blends from the second wall's end to the mapped path at the area corner.
+  const [start, end] = [layout.second, layout.connections[1]];
+  const run = [end[0] - start[0], end[1] - start[1]],
+    span = run[0] ** 2 + run[1] ** 2;
+  const northRamp = (x, z) => {
+    const t = ((x - start[0]) * run[0] + (z - start[1]) * run[1]) / span;
+    return mix(grade(x, z), ground(x, z) + 0.11, Math.max(0, Math.min(1, t)));
+  };
   slab(out, layout.promenade, northRamp);
   if (lod < 1) return;
   // Fan-shaped brick lines align with the tower and terminate at the curved terrace edge.

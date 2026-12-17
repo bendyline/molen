@@ -6,4 +6,4 @@ The joined whitewashed trulli along Via Giuseppe Verdi and Via Duca degli Abruzz
 
 The source generator rebuilds the master GLB. Four authored detail levels use the shared material library. [Site controls](site-controls.json)
 
-This placement covers the five groups around the Verdi and Abruzzi junction. The model keeps the mapped lanes open and follows the stock grade. The roof profiles, finials, and door details use aerial and street photographs. [Placement review](placement-report.json) · [Visual review](qa.json)
+This placement covers the five groups around the Verdi and Abruzzi junction. The model keeps the mapped lanes open and follows the stock grade. The roof profiles, finials, and door details use street photographs; cone positions follow a generic rule on the mapped outlines. [Placement review](placement-report.json) · [Visual review](qa.json)

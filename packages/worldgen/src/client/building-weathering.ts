@@ -23,6 +23,8 @@ const PATCH = 2.5;
 /** Streak height: long enough to read as run-off, not as noise. */
 const STREAK_LENGTH = 6;
 
+// `weatherHash` below is Dave Hoskins' "Hash without Sine", MIT, Copyright (c) 2014 David Hoskins
+// (package NOTICE.md).
 const GLSL = /* glsl */ `
   varying vec3 vWeatherLocal;
   varying vec3 vWeatherNormal;
@@ -134,6 +136,7 @@ export async function createBuildingWeatheringAsync(
   type F = Node<'float'>;
   type V2 = Node<'vec2'>;
   type V3 = Node<'vec3'>;
+  // Dave Hoskins' "Hash without Sine", MIT, Copyright (c) 2014 David Hoskins (package NOTICE.md).
   const hash = (cell: V2): F => {
     const p = fract(vec3(cell.x, cell.y, cell.x).mul(0.1031));
     const q = p.add(dot(p, p.yzx.add(33.33)));

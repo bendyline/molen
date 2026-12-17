@@ -1,10 +1,15 @@
 import { defineConfig } from 'vite';
+import { thirdPartyNotices } from '../shared/third-party-notices.mjs';
+
+// THIRD-PARTY-NOTICES.txt in the build: the licences of the packages the page and Worker bundle.
+const notices = thirdPartyNotices();
 
 export default defineConfig({
   // Relative asset URLs, so one production build plays from any directory (molen.dev/play hosts
   // the samples beneath subdirectories).
   base: './',
-  worker: { format: 'es' },
+  plugins: [notices.page],
+  worker: { format: 'es', plugins: () => [notices.worker] },
   build: {
     target: 'es2022',
     // main.ts mounts with a top-level `await`, and the client lazy-loads its WebGPU driver. By

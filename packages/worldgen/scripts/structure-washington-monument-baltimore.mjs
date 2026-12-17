@@ -91,13 +91,15 @@ function ribbon(o, s, a, b, w, c = joint) {
 function gallery(o, d) {
   const n = d === 0 ? 16 : d === 1 ? 32 : 64;
   // The monument's own raised circular paved enclosure, not a replacement terrain surface.
+  // Its top edge sits 0.5 m outside the OpenStreetMap fence circle (ironwork.radius).
+  const pave = ironwork.radius + 0.5;
   round(
     o,
     [
-      [-0.8, 14.75],
-      [0.32, 14.75],
-      [0.48, 14.9],
-      [0.55, 14.9],
+      [-0.8, pave - 0.15],
+      [0.32, pave - 0.15],
+      [0.48, pave],
+      [0.55, pave],
     ],
     d,
     { n, c: vein },
@@ -167,10 +169,11 @@ function gallery(o, d) {
     );
   B(o, 'marble', 0, 6.46 + steps * 0.1, 0, 6.7, 1.25 - steps * 0.1, 6.7, white);
   B(o, 'marble', 0, 7.71, 0, 7.0, 0.24, 7.0, light);
-  // Four enlarged circular skylights are visible from above, rather than urns on roof corners.
+  // Four enlarged roof skylights (Mount Vernon Place Conservancy account). Generic placement:
+  // on the roof diagonals, midway between the lowest terrace step and the gallery roof edge.
   if (d > 0)
-    for (const x of [-5.05, 5.05])
-      for (const z of [-5.15, 5.15]) {
+    for (const x of [-6.65, 6.65])
+      for (const z of [-6.8, 6.8]) {
         round(
           o,
           [
@@ -484,13 +487,15 @@ function enclosure(o, d) {
   if (d === 0) {
     for (let k = 0; k < 4; k++)
       for (let j = 0; j < 3; j++) {
-        const a = (k * Math.PI) / 2 + 0.13 + ((Math.PI / 2 - 0.26) * j) / 3,
-          b = (k * Math.PI) / 2 + 0.13 + ((Math.PI / 2 - 0.26) * (j + 1)) / 3;
+        const s = ironwork.sectorStart,
+          R = ironwork.radius,
+          a = (k * Math.PI) / 2 + s + ((Math.PI / 2 - 2 * s) * j) / 3,
+          b = (k * Math.PI) / 2 + s + ((Math.PI / 2 - 2 * s) * (j + 1)) / 3;
         ribbon(
           o,
           'iron',
-          [14.35 * Math.sin(a), 1.55, 14.35 * Math.cos(a)],
-          [14.35 * Math.sin(b), 1.55, 14.35 * Math.cos(b)],
+          [R * Math.sin(a), 1.55, R * Math.cos(a)],
+          [R * Math.sin(b), 1.55, R * Math.cos(b)],
           0.08,
           iron,
         );
@@ -498,7 +503,7 @@ function enclosure(o, d) {
     return;
   }
   const panels = d === 0 ? 16 : d === 1 ? 32 : d === 2 ? 64 : 96,
-    R = 14.35;
+    R = ironwork.radius;
   for (let i = 0; i < panels; i++) {
     const a = (i / panels) * Math.PI * 2,
       b = ((i + 1) / panels) * Math.PI * 2,
@@ -528,8 +533,10 @@ function enclosure(o, d) {
     for (let j = 0; j < 4; j++)
       for (const sign of [-1, 1]) {
         const q = facing(o, (j * Math.PI) / 2);
-        B(q, 'iron', sign * 1.95, 0.55, 14.18, 0.22, 1.64, 0.22, iron);
-        B(q, 'iron', sign * 1.95, 2.19, 14.18, 0.32, 0.1, 0.32, iron);
+        const gx = sign * ironwork.gateHalfWidth,
+          gz = ironwork.gatePostZ;
+        B(q, 'iron', gx, 0.55, gz, 0.22, 1.64, 0.22, iron);
+        B(q, 'iron', gx, 2.19, gz, 0.32, 0.1, 0.32, iron);
         if (d > 1)
           round(
             q,
@@ -538,7 +545,7 @@ function enclosure(o, d) {
               [2.49, 0.025],
             ],
             d,
-            { x: sign * 1.95, z: 14.18, n: 8, c: iron, slot: 'iron' },
+            { x: gx, z: gz, n: 8, c: iron, slot: 'iron' },
           );
       }
 }

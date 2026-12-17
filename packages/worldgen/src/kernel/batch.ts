@@ -12,6 +12,7 @@ import { normalizeBudgets } from './budgets';
 import { type BoxPlacement, type BuildingResult, generateBuilding } from './building';
 import { analyzeFootprint, DEFAULT_FOOTPRINT_OPTIONS, type FootprintAnalysis } from './footprint';
 import { distancePointToRing, pointInRing, ringBounds, ringCentroid } from './geometry2d';
+import { GroundFootprintIndex } from './ground-footprints';
 import { MeshBufferBuilder, materialKey } from './mesh-buffers';
 import type { PropPlacement } from './props';
 import { buildingMetrics, resolveBuildingRecipe, WHITE_REF } from './recipe';
@@ -293,6 +294,8 @@ export function hashWorldgenOutput(
   for (const set of placements) {
     parts.push(new TextEncoder().encode(`${set.setId}|${set.modelRef}|${set.count}`));
     parts.push(new Uint8Array(set.data.buffer, set.data.byteOffset, set.data.byteLength));
+    if (set.finer !== undefined)
+      parts.push(new Uint8Array(set.finer.buffer, set.finer.byteOffset, set.finer.byteLength));
   }
   for (const [label, mesh] of [
     ['signs', signs],
@@ -515,6 +518,18 @@ export function* generateWorldgenBatchSteps(
   const interiors = catalog !== undefined ? { interiors: catalog } : {};
   // With a glyph atlas, storefronts that carry a name come back as sign placements.
   const named = input.glyphs !== undefined ? { namedSigns: true } : {};
+  // What a building sets out on the ground keeps off the other footprints (ground-footprints.ts),
+  // filed when the first one asks. A raised part (a skyway, a tower's upper stage) leaves the
+  // ground under it open.
+  let footprints: GroundFootprintIndex | undefined;
+  const groundBlocked =
+    (own: BuildingRequest) =>
+    (x: number, z: number, clearance: number): boolean => {
+      footprints ??= new GroundFootprintIndex(
+        input.buildings.filter((request) => !((request.minHeight ?? 0) > 0)),
+      );
+      return footprints.blocks(x, z, clearance, own);
+    };
   const signPlacements: SignPlacement[] = [];
   const stats = emptyWorldgenStats();
   stats.buildingsIn = input.buildings.length + (input.standIns?.length ?? 0);
@@ -799,6 +814,7 @@ export function* generateWorldgenBatchSteps(
             analysis: item.analysis,
             ...(drawn !== undefined ? { collapseMaterials: true, keepMaterials: drawn } : {}),
             ...interiors,
+            groundBlocked: groundBlocked(item.request),
           },
           candidate,
         );
@@ -823,6 +839,7 @@ export function* generateWorldgenBatchSteps(
               analysis: item.analysis,
               collapseMaterials: true,
               ...interiors,
+              groundBlocked: groundBlocked(item.request),
             },
             candidate,
           );
@@ -1053,7 +1070,18 @@ export function* generateWorldgenBatchSteps(
       data.set(set.data);
       data.set(mapped.data, set.data.length);
       placements.splice(at, 1);
-      placements.push({ ...set, count: set.count + mapped.count, data });
+      // A mapped plant is never widened: it keeps its size at every tier.
+      let finer: Float32Array | undefined;
+      if (set.finer !== undefined) {
+        finer = new Float32Array(set.count + mapped.count).fill(1);
+        finer.set(set.finer);
+      }
+      placements.push({
+        ...set,
+        count: set.count + mapped.count,
+        data,
+        ...(finer !== undefined ? { finer } : {}),
+      });
     }
     near = scattered.near;
     turf = scattered.turf;
@@ -1064,7 +1092,7 @@ export function* generateWorldgenBatchSteps(
     stats.meshBytes = buildings.bytes;
   }
   for (const set of placements) {
-    stats.instanceBytes += set.data.byteLength;
+    stats.instanceBytes += set.data.byteLength + (set.finer?.byteLength ?? 0);
     stats.placementsByModel[set.modelRef] =
       (stats.placementsByModel[set.modelRef] ?? 0) + set.count;
   }
@@ -1122,6 +1150,7 @@ export function worldgenTransferables(output: WorldgenBatchOutput): ArrayBuffer[
   }
   for (const set of output.placements) {
     if (set.data.buffer instanceof ArrayBuffer) buffers.push(set.data.buffer);
+    if (set.finer?.buffer instanceof ArrayBuffer) buffers.push(set.finer.buffer);
   }
   if (output.near !== undefined)
     for (const array of [

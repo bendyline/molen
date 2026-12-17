@@ -109,9 +109,10 @@ const rim = Array.from({ length: count }, (_, i) => {
     seed: i,
   };
 });
+// Two smaller interior stones (seen in ground photographs) at a generic spot: 0.8 m apart at the ring centre.
 const interior = [
-  { x: -2.61, z: 1.03, yaw: 0.23, along: 0.36, across: 0.25, height: 0.44, seed: 44 },
-  { x: -1.89, z: 1.09, yaw: 0.48, along: 0.28, across: 0.25, height: 0.19, seed: 49 },
+  { x: -0.4, z: 0, yaw: 0.23, along: 0.36, across: 0.25, height: 0.44, seed: 44 },
+  { x: 0.4, z: 0, yaw: 0.48, along: 0.28, across: 0.25, height: 0.19, seed: 49 },
 ];
 
 function build(out, level) {

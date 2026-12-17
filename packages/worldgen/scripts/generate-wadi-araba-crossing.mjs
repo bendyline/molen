@@ -76,7 +76,7 @@ const spec = {
   actualBounds,
   size: actualBounds.max.map((value, axis) => value - actualBounds.min[axis]),
   geometrySource:
-    'Original deterministic geometry from public photographs, mapped terminal footprints, aerial imagery and standard Terrarium elevations.',
+    'Original deterministic geometry from public photographs, mapped OSM terminal footprints and carriageways, and standard Terrarium elevations.',
   materialMethod:
     'Shared plaster, concrete, corrugated metal, painted steel, fencing and paving use metric UVs and vertex colors.',
   sharedSurfaces: materials.flatMap((m) => (m.sharedSurface ? [m.sharedSurface] : [])),

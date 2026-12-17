@@ -8,4 +8,4 @@ The city's9July2026 repair article and its7July2026 video were reviewed in-brows
 
 A1955 architecture book was searched but did not provide a Kievyan plan. JICA2012 inventory identifies this crossing asHRA-2; the main report points to a separate detailed data book without supplying dimensions here. These sources do not establish115m as an engineering dimension. Model span115m remains an explicit reconstruction needing further confirmation.
 
-Map geometry: © OpenStreetMap contributors, ODbL-1.0, exactrelation15750527/Q3114751. Aerial alignment was checked. Local zero is reconstructed foundation level; geographic vertical placement and riverbank contacts remain pending.
+Map geometry: © OpenStreetMap contributors, ODbL-1.0, exactrelation15750527/Q3114751. Local zero is reconstructed foundation level; geographic vertical placement and riverbank contacts remain pending.

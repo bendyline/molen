@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { earthPrevailingWind, SailTrimmer, sailTrimTarget } from '../src/client/sail-trim';
+import {
+  earthPrevailingMeanWind,
+  earthPrevailingWind,
+  SailTrimmer,
+  sailTrimTarget,
+} from '../src/client/sail-trim';
 
 const DEG = Math.PI / 180;
 /** Air blowing from compass bearing `from` (degrees) at `speed`, as [x east, z south]. */
@@ -103,5 +108,9 @@ describe('sail trim', () => {
       expect(speed).toBeLessThan(8.5);
       expect(earthPrevailingWind(47.6, t)[1]).toBe(0);
     }
+    // The mean, a weather's wind, holds its band's bearing and speed exactly.
+    expect(near(from(earthPrevailingMeanWind(47.6)), 250)).toBeLessThan(1e-9);
+    expect(near(from(earthPrevailingMeanWind(-15)), 120)).toBeLessThan(1e-9);
+    expect(Math.hypot(...earthPrevailingMeanWind(47.6))).toBeCloseTo(7, 12);
   });
 });

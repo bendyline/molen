@@ -46,6 +46,11 @@ PDFs and copied text are scratch too: keep each one's URL, date, license record 
 from it, not the copy. The detailed policy is in `content/ASSET-PACKS.md` under "Model review images"; `pnpm source:check` enforces
 that bulk captures stay out of Git.
 
+For a model of a real place in this repository, every reference must carry a licence that allows
+commercial reuse. That rules out Google, Esri, Bing, Apple, Maxar or other commercial map imagery,
+Street View, and all-rights-reserved, NC or ND images. See the root `AGENTS.md`,
+`content/worldgen/source/AGENTS.md` and "Source licences" in `content/ASSET-PACKS.md`.
+
 Prefer the CLI/MCP operations over source inspection. If a durable generator would need imports
 from another package's private `node_modules`, record that as missing authoring infrastructure
 instead of presenting the dependency as a stable public workflow.

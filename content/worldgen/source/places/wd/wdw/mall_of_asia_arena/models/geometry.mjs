@@ -150,15 +150,7 @@ function barrelRoof(out, detail) {
       surface(x, 71.7 - bow), surface(x, 71.7, 28.9)]);
   }
   loft(out, 'roof', skins, roof);
-  if (!detail) return;
-  for (const [x, z, width, depth] of [[-23, 53, 9, 13], [28.5, 54, 9.5, 13], [3, -66, 40, 11]]) {
-    const [, y] = surface(x, z);
-    box(out, 'metal', [x - width / 2, y - 1.7, z - depth / 2], [x + width / 2, y + .06, z + depth / 2], silver);
-    if (detail > 1) for (const gap of [-.28, 0, .28]) {
-      const px = x + width * gap;
-      box(out, 'metal', [px - .32, y + .06, z - depth / 2], [px + .32, y + .21, z + depth / 2], concrete);
-    }
-  }
+  // Rooftop plant is omitted: no open source documents its positions.
 }
 
 function entrance(out, detail, half, wallZ, canopyZ, apronZ, toe, floor, soffit) {
@@ -214,13 +206,15 @@ function entrance(out, detail, half, wallZ, canopyZ, apronZ, toe, floor, soffit)
   }
 }
 
+// Generic east entry: a 24 m canopy centred on the body's transverse centreline (z -1.8),
+// projecting 8 m beyond the door line, with the stair run starting 3 m beyond the canopy edge.
 function dioknoEntry(out, detail) {
-  box(out, 'metal', [-66, 5.76, -15.3], [-52.9, 6.44, 9.9], pale);
-  box(out, 'glass', [-53.2, 1.69, -14.8], [-51.4, 5.8, 9.3], shade);
+  box(out, 'metal', [-60.9, 5.76, -13.8], [-52.9, 6.44, 10.2], pale);
+  box(out, 'glass', [-53.2, 1.69, -13.3], [-51.4, 5.8, 9.7], shade);
   const steps = [1, 4, 6, 8][detail];
   for (let i = 0; i < steps; i++) {
-    box(out, 'wall', [-69 + 6.7 * i / steps, -1.32, -15.3],
-      [-51.2, -1.05 + (i + 1) * 2.75 / steps, 9.9], concrete);
+    box(out, 'wall', [-63.9 + 6.7 * i / steps, -1.32, -13.8],
+      [-51.2, -1.05 + (i + 1) * 2.75 / steps, 10.2], concrete);
   }
   if (detail) for (const z of [-12, -8, -4, 0, 4, 8]) {
     beam(out, 'metal', [-53.28, 1.72, z], [-53.28, 5.7, z], .13, .12, pale);
@@ -242,10 +236,11 @@ function buildArena(out, detail) {
   );
   barrelRoof(out, detail);
   entrance(out, detail, 28.2, 73.0, 79.1, 87.6, -.52, 1.84, 6.68);
-  entrance(out, detail, 30.5, -78.6, -89.6, -93.6, 2.31, 4.0, 8.02);
+  // Coral (south) plan mirrors the mapped Marina canopy (OSM way 1416361102) about the body centre z -1.8.
+  entrance(out, detail, 28.2, -76.6, -82.7, -91.2, 2.31, 4.0, 8.02);
   dioknoEntry(out, detail);
   eye(out, detail, 1, 0);
-  eye(out, detail, -1, 5.55);
+  eye(out, detail, -1, 3.6);
   if (detail) {
     for (const [z, entranceY] of [[63.2, 5.35], [-66.7, 4.9]]) {
       box(out, 'metal', [49.7, entranceY - .32, z - 3.1], [56.0, entranceY, z + 3.1], pale);

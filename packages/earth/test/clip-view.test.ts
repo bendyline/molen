@@ -319,10 +319,11 @@ it('draws a playback frame by frame at a fixed size, each once its ground has lo
   }
 });
 
-it('films a span at an export quality with an overlay, then hands the view back', async () => {
+it('films a span at an export quality with credits and an overlay, then hands the view back', async () => {
   const clip = await recordRide();
   const view = await mount(false, { clip, autoplay: false, camera: 'chase' });
   const overlays: { index: number; time: number }[] = [];
+  const credited: string[] = [];
   vi.stubGlobal('document', {
     hidden: false,
     visibilityState: 'visible',
@@ -336,6 +337,11 @@ it('films a span at an export quality with an overlay, then hands the view back'
         imageSmoothingQuality: 'low',
         clearRect: () => {},
         drawImage: () => {},
+        save: () => {},
+        restore: () => {},
+        measureText: (text: string) => ({ width: text.length * 6 }),
+        fillRect: () => {},
+        fillText: (text: string) => credited.push(text),
       }),
     }),
   });
@@ -354,6 +360,7 @@ it('films a span at an export quality with an overlay, then hands the view back'
       preloadStep: 0,
       prerollSeconds: 0.5,
       audio: false,
+      credits: true,
       overlay: (_context, frame) => overlays.push({ index: frame.index, time: frame.time }),
     });
     // A second at the clip's 30 samples a second, both ends drawn.
@@ -365,6 +372,8 @@ it('films a span at an export quality with an overlay, then hands the view back'
     const signal = new AbortController().signal;
     for (let k = 0; k < source.frameCount; k++) await pumping(source.frame(k, signal));
     expect(overlays.map((o) => o.index)).toEqual([...Array(31).keys()]);
+    // Every frame carries the view's map credit.
+    expect(credited).toEqual(Array(31).fill('© OpenStreetMap contributors'));
     expect(overlays[0]?.time).toBeCloseTo(from, 9);
     expect(overlays.at(-1)?.time).toBeCloseTo(to, 9);
     expect(source.incomplete).toEqual([]);

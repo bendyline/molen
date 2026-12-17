@@ -25,9 +25,24 @@ const plinth = rgb('a6a59b'),
   grass = rgb('769069'),
   clay = rgb('a47666'),
   chalk = rgb('c4c1ae');
+// Plan dimensions come from OpenStreetMap (ODbL): building=stadium relation 10973916 has a
+// round outer ring of about 145.5 m radius (the roof edge) and an oval inner ring of 74.7 m
+// east-west by 106.2 m north-south semi-axes (the roof opening and outer track edge). Pitch way
+// 789246089 measures about 72.7 m by 103.4 m. Runtime heading 0 keeps +X east.
+// The rest is a generic rule: a 12 m running track inside the opening, stands rising from the
+// track edge to 11 m inside the outer ring, outer wall and roof feet 6 m inside it, and a base
+// ring from 11 m to 2 m inside it.
+const outerRadius = 145.5;
+const openX = 74.7,
+  openZ = 106.2;
+const trackWidth = 12;
+const pitchX = 36.35,
+  pitchZ = 51.7;
+const standTop = outerRadius - 11,
+  wallFoot = outerRadius - 6,
+  braceFoot = outerRadius - 9;
 function ellipse(a, x, z, y, r = 1) {
-  const f = 1 + 0.038 * Math.pow(Math.cos(a), 2);
-  return [x * r * f * Math.cos(a), y, z * r * f * Math.sin(a)];
+  return [x * r * Math.cos(a), y, z * r * Math.sin(a)];
 }
 function annular(out, slot, n, inner, outer, color) {
   for (let i = 0; i < n; i++) {
@@ -37,24 +52,33 @@ function annular(out, slot, n, inner, outer, color) {
   }
 }
 function grounds(out, n, detail) {
-  abox(out, 'grass', [-57.6, 0, -34.14], [57.6, 0.25, 34.14], grass);
+  const inX = openX - trackWidth,
+    inZ = openZ - trackWidth;
+  abox(out, 'grass', [-pitchX, 0, -pitchZ], [pitchX, 0.25, pitchZ], grass);
   for (let i = 0; i < n; i++) {
     const a = (i * Math.PI * 2) / n,
       b = ((i + 1) * Math.PI * 2) / n;
-    tri(out, 'grass', [0, 0.22, 0], ellipse(b, 82, 46, 0.22), ellipse(a, 82, 46, 0.22), grass);
+    tri(
+      out,
+      'grass',
+      [0, 0.22, 0],
+      ellipse(b, inX + 4, inZ + 4, 0.22),
+      ellipse(a, inX + 4, inZ + 4, 0.22),
+      grass,
+    );
   }
   annular(
     out,
     'track',
     n,
-    (a) => ellipse(a, 78, 43, 0.28),
-    (a) => ellipse(a, 96, 57, 0.31),
+    (a) => ellipse(a, inX, inZ, 0.28),
+    (a) => ellipse(a, openX, openZ, 0.31),
     clay,
   );
   const k = detail === 'master' ? 6 : detail === 'district' ? 3 : 0;
   for (let i = 1; i <= k; i++) {
-    const x = 78 + (18 * i) / (k + 1),
-      z = 43 + (14 * i) / (k + 1);
+    const x = inX + (trackWidth * i) / (k + 1),
+      z = inZ + (trackWidth * i) / (k + 1);
     annular(
       out,
       'track',
@@ -68,14 +92,15 @@ function grounds(out, n, detail) {
     out,
     'base',
     n,
-    (a) => ellipse(a, 130, 99, 1.17),
-    (a) => ellipse(a, 139, 109, 0),
+    (a) => ellipse(a, standTop, standTop, 1.17),
+    (a) => ellipse(a, outerRadius - 2, outerRadius - 2, 0),
     plinth,
   );
 }
 function stands(out, detail, n) {
   const count = detail === 'master' ? 12 : detail === 'district' ? 7 : 3;
-  const at = (a, t, dy = 0) => ellipse(a, 96 + 34 * t, 57 + 42 * t, 0.39 + 20.45 * t + dy);
+  const at = (a, t, dy = 0) =>
+    ellipse(a, openX + (standTop - openX) * t, openZ + (standTop - openZ) * t, 0.39 + 20.45 * t + dy);
   for (let i = 0; i < n; i++) {
     const a = (2 * Math.PI * i) / n,
       b = (2 * Math.PI * (i + 1)) / n;
@@ -98,8 +123,8 @@ function stands(out, detail, n) {
       if (detail === 'master' && k % 2 === 0)
         quad4(out, 'stand', at(a, t, -0.2), at(b, t, -0.2), q, p, gray);
     }
-    const low = ellipse(a, 135, 103, 1.16),
-      base = ellipse(b, 135, 103, 1.16);
+    const low = ellipse(a, wallFoot, wallFoot, 1.16),
+      base = ellipse(b, wallFoot, wallFoot, 1.16);
     quad4(out, 'outer', low, at(a, 1), at(b, 1), base, red[i % 4]);
   }
 }
@@ -112,10 +137,15 @@ function roofPetal(out, k, detail) {
     const a = a0 + ((t + 0.13 * f) * 2 * Math.PI) / count;
     const wav = Math.sin(Math.PI * t);
     const outer = 1 + 0.022 * wav - 0.028 * Math.pow(1 - t, 2) * f;
-    const radius = (0.78 + 0.22 * f) * outer;
     const h =
       29.6 + 3.42 * Math.pow(wav, 1.4) + 4.78 * f + 3.1 * Math.sin(Math.PI * f) * (0.7 + 0.3 * t);
-    return ellipse(a, 141, 108, h + off, radius);
+    // The shell spans the mapped roof opening (f = 0) to the mapped outer ring (f = 1).
+    return ellipse(
+      a,
+      (openX + (outerRadius - openX) * f) * outer,
+      (openZ + (outerRadius - openZ) * f) * outer,
+      h + off,
+    );
   }
   for (let i = 0; i < r; i++)
     for (let j = 0; j < d; j++) {
@@ -142,14 +172,14 @@ function roofPetal(out, k, detail) {
   for (let i = 0; i < n; i++) {
     const t = (i + 0.5) / n,
       a = a0 + (t * 2 * Math.PI) / count;
-    const foot = ellipse(a, 135, 104, 1.2),
+    const foot = ellipse(a, wallFoot, wallFoot, 1.2),
       thetop = shell(t, 0.96, -1.13);
     beam(out, 'brace', foot, thetop, 0.64, 0.71, steel[(k + i) % 4]);
     if (detail === 'master')
       beam(
         out,
         'brace',
-        ellipse(a, 132, 101, 8.61),
+        ellipse(a, braceFoot, braceFoot, 8.61),
         shell(t + 0.022, 0.78, -1.16),
         0.39,
         0.42,

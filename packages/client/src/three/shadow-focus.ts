@@ -17,8 +17,12 @@ export interface ShadowFocus {
    * A second, wider map around `center` (absolute world coordinates) covering at least
    * ±`radius` meters, for the scenery named by `Renderer.setFarShadowCasters`: surfaces past the
    * focused map read it instead of ending in sunlight. WebGL.
+   *
+   * `mapSize`: texels across it (default the focused map's, at most 2048), held to the device's
+   * largest texture. A frame drawn offline can afford more: a far map 24 km in radius has 23 m
+   * texels at 2048 and 6 m at 8192, fine enough for a building's or a stand of trees' shadow.
    */
-  far?: { center: readonly [number, number, number]; radius: number };
+  far?: { center: readonly [number, number, number]; radius: number; mapSize?: number };
 }
 
 export const SHADOW_MAP_SIZE: Record<Exclude<ShadowQuality, 'off'>, number> = {

@@ -104,7 +104,7 @@ await emit('spec.json', {
     heading: frame.heading,
     groundModelY: 0,
     source: frame.sourceUrl,
-    orientationPolicy: 'mapped-frontage-and-aerial',
+    orientationPolicy: 'mapped-frontage',
     note: frame.note,
   },
   fidelityTarget: 'medium-fi',

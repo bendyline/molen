@@ -128,7 +128,7 @@ function skipWhenHidden(object: THREE.Object3D): void {
   };
 }
 export const AIRCRAFT_HELP: string =
-  'I engine · Z/C power · W/S pitch · A/D bank · Q/E pedals · Space brakes · G gear · F flaps · B speed brake · H hook · O canopy · J nozzle/nacelles · M assisted/direct controls (helicopter cyclic, airplane surfaces) · V cockpit/chase/flyby view · F5 flyby · R exit · Ctrl+R eject in flight · Backspace recover after impact';
+  'I engine · Z/C power · W/S pitch · A/D bank · Q/E pedals · Space brakes · G gear · F flaps · B speed brake · H hook · O canopy · J nozzle/nacelles · M assisted/direct controls (helicopter cyclic, airplane surfaces) · V cockpit/chase/flyby view · F5 flyby · R exit · Ctrl+J eject in flight · Backspace recover after impact';
 
 /** Whether `box` overlaps any parked or flying aircraft other than `except`: an obstacle for cars. */
 export function aircraftBlocks(world: World, box: OBB, except?: string): boolean {
@@ -1130,7 +1130,7 @@ export class WorldAircraft {
       .map(([id]) => id.replaceAll('-', ' '));
     const bailOut = this.bailOutMode(s);
     const alert = s.crashed
-      ? `${missing.length ? `Lost ${missing.join(', ')}` : 'Airframe damaged'} — Backspace recover · ${bailOut === 'eject' ? 'Ctrl+R eject' : 'R climb out'}`
+      ? `${missing.length ? `Lost ${missing.join(', ')}` : 'Airframe damaged'} — Backspace recover · ${bailOut === 'eject' ? 'Ctrl+J eject' : 'R climb out'}`
       : s.waitingForTerrain
         ? 'Waiting for terrain'
         : (s.departure ?? 0) > 0.8 && Math.abs(s.yawRate ?? 0) > 0.8
@@ -1209,7 +1209,7 @@ export class WorldAircraft {
   exitHint(): void {
     const s = this.state;
     this.message = `Land, stop (hold Space to brake), press I to shut down, and wait for the engine to stop before exiting${
-      s && this.bailOutMode(s) === 'eject' ? ' · Ctrl+R ejects' : ''
+      s && this.bailOutMode(s) === 'eject' ? ' · Ctrl+J ejects' : ''
     }`;
   }
   /**

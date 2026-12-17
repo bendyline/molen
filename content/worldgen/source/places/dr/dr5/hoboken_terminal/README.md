@@ -10,7 +10,7 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 New reconstructed-tower clock cases/radial Roman numerals/marks/hands,stepped hoods/cornices,eight pilaster mouldings/eight brackets/sixteen original simplified scrolls use exact local PedroXing2012self-CC0native and two exact named self-CC0tower originals. Full fixed joined terminal/ferry/rail scope retained; broader cleared facade/roof/gangway coverage still pending. Earlier attribution/private imagery controls are historical and excluded. Fine craft,lantern/roof proportions,current condition and hidden surfaces remain medium-fi estimates.
 
-Selected2010/2015 surviving exterior and focused2011/2012 originals, primary site/floor plans, mapped parts and aerial. Own joined terminal differentiated from western platform sheds/baggage/Pullman buildings. Exact ornamental profiles, window layouts/roof heights and buried/marine pile depths remain estimates, not survey/scans.
+Selected2010/2015 surviving exterior and focused2011/2012 originals, primary site/floor plans and mapped parts. Flat ferry-concourse roof uses a generic grey roofing tone. Own joined terminal differentiated from western platform sheds/baggage/Pullman buildings. Exact ornamental profiles, window layouts/roof heights and buried/marine pile depths remain estimates, not survey/scans.
 
 Replica clock tower225ft/68.58m follows reconstruction designer STV, consistent with historic nomination; operator203/230ft historical statements conflict. Four12ft dials follow operator reconstruction description. Tower is above main waiting room per primary description; plain north end, five plaza pavilions and six open slips remain distinct.
 

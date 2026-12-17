@@ -408,7 +408,10 @@ drags at the wheels, and deep enough it holds the car fast (`vehicleState.snowDe
 40% of its drag and half of the drag its bumps add: the stock off-road truck does about 90 km/h
 on grass and 80 on a forest floor. Surface and weather multiply: wet grass is worse than either.
 The callback is asked once per step for each moving car; `vehicleState.surfaceGrip` reports the
-result. In an Earth view the ground drawn under the car answers it (see below).
+result, and `vehicleState.surfaceRoughness` the ground's unevenness (with lying snow blended in;
+absent on pavement). The sound pack's car voices read it: tires squeal and roar only on pavement
+(on grass a car held at full throttle spins its wheels at `skid` 1 the whole time), and rough
+ground rumbles instead. In an Earth view the ground drawn under the car answers it (see below).
 
 Top and reverse speeds, rolling resistance, mass, wheel geometry and terrain tolerances come
 from `vehicle.spec` as before, and `yawInertia` defaults from the body size.
@@ -878,8 +881,10 @@ The driven vehicle casts its sun shadow from a map of its own, which travels wit
 on foot) to `renderer.setShadowSubject` each frame. The sun's main map is fixed to the ground, and
 a car at speed lands on different texels of it every frame, so its shadow on the road changed
 shape as it drove; from its own map the shadow holds still, in the chase view and in the cabin.
-See [the sky guide](sky.md) for the map itself. WebGL only: `setShadowSubject` returns false on
-WebGPU, and the rule below applies there instead.
+`EarthVehicles.subjectOf(id, riders)` is any vehicle's subject with bodies drawn elsewhere that
+sit on it (a cycle's rider), cast into its map too. See [the sky guide](sky.md) for the map
+itself. WebGL only: `setShadowSubject` returns false on WebGPU, and the rule below applies there
+instead.
 
 Without that map, while the view is from a vehicle's own seat (the cockpit view), hosts pass
 `renderer.shadowTexelSize` to that vehicle's `visual.updateShadows(texel)` each frame, and

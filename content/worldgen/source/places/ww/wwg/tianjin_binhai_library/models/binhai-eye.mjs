@@ -48,7 +48,8 @@ const white = [0.95, 0.935, 0.894];
 const ivory = [0.83, 0.807, 0.76];
 const shelving = [0.4, 0.39, 0.35];
 const roofY = 26.28;
-const sphereX = 4.1;
+// Generic rule: the auditorium sphere and skylight sit on the library centre.
+const sphereX = 0;
 const ref = 'palette:#ffffff';
 
 const east = {
@@ -278,9 +279,10 @@ function roof(out, tier) {
   const glassInset = 9.8;
   const sides = [12, 20, 40][tier];
   const point = (angle, y, r) => [sphereX + r * Math.cos(angle), y, r * Math.sin(angle)];
+  // Generic rule: two 11 m roof courts centred two-thirds of the half-length either side.
   const courts = [
-    [-40.5, -29.5],
-    [31.5, 42.5],
+    [-42.57, -31.57],
+    [31.57, 42.57],
   ];
   const boundaries = [
     -halfX + 0.08,
@@ -414,7 +416,8 @@ function shelves(out, tier) {
 function canopy(out, tier) {
   const { minX, maxX, minZ, maxZ } = entranceBay;
   const roof = 29.88;
-  const centers = [-12, 25];
+  // One umbrella column at the centre of each 30 m cell.
+  const centers = [-15, 15];
   const columnsZ = -42.8;
   if (tier === 0) {
     panel(

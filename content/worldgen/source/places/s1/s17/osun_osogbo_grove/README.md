@@ -10,8 +10,8 @@ for the landscape.
 | [Road entrance gate](../osun_grove_road_gate/QA-REVIEW.md) | Active mapped-road preview with aerial offset recorded |
 | [Suspension footbridge](../osun_grove_suspension_bridge/QA-REVIEW.md) | Reviewed mapped crossing |
 | [Ojúbọ Òṣogbo, First Palace](../osun_grove_first_palace/QA-REVIEW.md) | Entrance photograph and courtyard fit |
-| [Gateway to Ojúbọ Òṣogbo](../osun_grove_main_gateway/QA-REVIEW.md) | Panorama-based placement, verified on native terrain |
-| [Arugbá Gate](../osun_grove_arugba_gate/QA-REVIEW.md) | Panorama-based courtyard placement |
+| [Gateway to Ojúbọ Òṣogbo](../osun_grove_main_gateway/QA-REVIEW.md) | Survey-pin placement (SCIRP 2016 marker), verified on native terrain |
+| [Arugbá Gate](../osun_grove_arugba_gate/QA-REVIEW.md) | Rule-based placement at the grove road entrance |
 | [Ilédì Oǹtótóo, Second Palace](../osun_grove_second_palace/QA-REVIEW.md) | Draft near the archive capture area. Footprint and bearing pending. |
 | [Ìyá Mọòpó](../osun_grove_iya_mopo/QA-REVIEW.md) | Approximate southwest-facing placement from the aerial and clearing fit |
 | [Búsanyìn Shrine, circa 2015](../osun_grove_busanyin_shrine/QA-REVIEW.md) | Reviewed historical placement for 2015 |

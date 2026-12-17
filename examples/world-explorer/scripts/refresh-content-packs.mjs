@@ -258,8 +258,13 @@ export async function refreshContentPacks({
     try {
       if (isRegional) {
         const placements = (await readStructurePlacements()).entries;
-        const { core } = await buildRegionalPacks(sourceDir, { outDir, placements, compression });
+        const { core, removed } = await buildRegionalPacks(sourceDir, {
+          outDir,
+          placements,
+          compression,
+        });
         log(`  ${core.file} and its regional archives in ${seconds(Date.now() - buildStartedMs)}`);
+        if (removed.length) log(`  removed ${removed.length} superseded archives`);
       } else {
         const build = name === 'entities' ? buildEntityPack : buildPack;
         const built = await build(sourceDir, { outDir, compression, prepare: withTypeCatalog() });

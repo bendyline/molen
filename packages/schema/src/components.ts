@@ -2496,6 +2496,12 @@ registerComponent(
       .nonnegative()
       .optional()
       .describe('Grip of the surface under the wheels relative to dry pavement; 1 on the road.'),
+    surfaceRoughness: num
+      .nonnegative()
+      .optional()
+      .describe(
+        '0–1 unevenness of the ground under the wheels, with lying snow blended in: what shakes the body on its springs. Absent on pavement and smooth ground.',
+      ),
     snowDepth: num
       .nonnegative()
       .optional()

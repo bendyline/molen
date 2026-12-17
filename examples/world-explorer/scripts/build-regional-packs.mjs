@@ -2,7 +2,7 @@
 // styles, material graphs, catalogs and asset bounds are available before a model is requested.
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
-import { copyFile, mkdir, readFile, rename, stat, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { createPack, describePack, sha256 } from '@bendyline/molen-pack';
 import { listPackSource, openFilePack } from '@bendyline/molen-pack/node';
@@ -90,6 +90,36 @@ async function writeArchive(outDir, built, maxBytes) {
   };
 }
 
+const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
+ * Remove the hash-named archives of the pack `id` (its core and its regional model archives) from
+ * `outDir` that `keep` does not name. A build keeps the archives of the index it replaced as well
+ * as its own, so a viewer opened on the previous build can still request ranges from them; before
+ * this, every superseded archive stayed, and months of rebuilds left 40 GB of them in the
+ * explorer's public/packs, which Vite then copied into each example that serves it. A file
+ * modified at or after `since` is left alone: another build may have written it and not listed it
+ * yet. Returns the names removed.
+ */
+export async function removeSupersededArchives(outDir, id, keep, { since = Date.now() } = {}) {
+  const family = new RegExp(
+    `^${escapeRegExp(id)}(?:\\.models\\.(?:g_[0-9a-z]{2}|shared)\\.p\\d+)?-[0-9a-f]{12}\\.zip$`,
+  );
+  const removed = [];
+  for (const name of await readdir(outDir)) {
+    if (!family.test(name) || keep.has(name)) continue;
+    const path = join(outDir, name);
+    try {
+      if ((await stat(path)).mtimeMs >= since) continue;
+      await rm(path, { force: true });
+      removed.push(name);
+    } catch {
+      // A leftover is only disk space, so a failed removal is not a failed build.
+    }
+  }
+  return removed.sort();
+}
+
 /** Build worldgen's small style core plus lazily opened geographic model archives. */
 export async function buildRegionalPacks(
   sourceDir,
@@ -104,6 +134,7 @@ export async function buildRegionalPacks(
     onBuilt = () => {},
   } = {},
 ) {
+  const startedMs = Date.now();
   const source = await listPackSource(sourceDir);
   const { config } = source;
   const selected = new Set(source.paths);
@@ -286,8 +317,13 @@ export async function buildRegionalPacks(
   });
   entries[config.id] = await writeArchive(target, built, 512 * MiB);
   onBuilt(config.id, entries[config.id]);
+  // The archives of the build being replaced, which already-open viewers may still read from.
+  const keep = new Set();
   for (const id of Object.keys(index.packs))
-    if (id === config.id || id.startsWith(`${config.id}.models.`)) delete index.packs[id];
+    if (id === config.id || id.startsWith(`${config.id}.models.`)) {
+      keep.add(index.packs[id].file);
+      delete index.packs[id];
+    }
   Object.assign(index.packs, entries);
   index.packs = Object.fromEntries(
     Object.entries(index.packs).sort(([a], [b]) => a.localeCompare(b, 'en')),
@@ -295,6 +331,7 @@ export async function buildRegionalPacks(
   const temporary = join(target, `.index-regional-${process.pid}.json`);
   await writeFile(temporary, `${JSON.stringify(index, null, 2)}\n`);
   await rename(temporary, join(target, 'index.json'));
-  // Retain old hash-named archives: already-open viewers may still request ranges from them.
-  return { index, routes, core: entries[config.id], shards: entries };
+  for (const entry of Object.values(entries)) keep.add(entry.file);
+  const removed = await removeSupersededArchives(target, config.id, keep, { since: startedMs });
+  return { index, routes, core: entries[config.id], shards: entries, removed };
 }

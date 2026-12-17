@@ -813,6 +813,98 @@ describe('camera-distance instance LOD', () => {
       for (const object of [root, whole, few, solid]) disposeWorldgenObject(object);
     });
 
+    it('eases widened plants to their finer size as the handover nears, cells and all', () => {
+      // 400 plants twice the model; every other one widened 2.2 times where the finer tier
+      // widens it 1.41 times.
+      const set = grid(20, 30, 2);
+      const share = Math.SQRT2 / 2.2;
+      set.finer = new Float32Array(set.count).map((_, i) => (i % 2 === 0 ? share : 1));
+      let progress = 0;
+      const root = createInstancedPlacementLod(set, models, {
+        cellSize: Number.POSITIVE_INFINITY,
+        screenSpace: policy,
+        detailCells: { size: 150 },
+        handover: () => progress,
+      });
+      const lod = root.children[0] as THREE.LOD;
+      const mesh = lod.children[0] as THREE.InstancedMesh;
+      const parts = (lod.children[1] as THREE.Object3D).children.map(
+        (part) => part.children[0] as THREE.InstancedMesh,
+      );
+      expect(parts.length).toBeGreaterThan(1);
+      const placed = Array.from(mesh.instanceMatrix.array);
+      root.updateMatrixWorld(true);
+      camera.position.set(285, 3_000, 285);
+      camera.updateMatrixWorld();
+      const matrix = new THREE.Matrix4();
+      const scale = (batch: THREE.InstancedMesh, index: number): THREE.Vector3 => {
+        const size = new THREE.Vector3();
+        batch.getMatrixAt(index, matrix);
+        matrix.decompose(new THREE.Vector3(), new THREE.Quaternion(), size);
+        return size;
+      };
+      // Once drawn, a change in progress is crossed over a few frames.
+      const settle = (): void => {
+        for (let frame = 0; frame < 24; frame++) lod.update(camera);
+      };
+      // Far short of the handover: as placed, and nothing uploaded again.
+      const version = mesh.instanceMatrix.version;
+      progress = 0.4;
+      settle();
+      expect(Array.from(mesh.instanceMatrix.array)).toEqual(placed);
+      expect(mesh.instanceMatrix.version).toBe(version);
+      // Partway the widened plants are narrower; the rest keep their size.
+      progress = 0.7;
+      settle();
+      expect(mesh.instanceMatrix.version).toBeGreaterThan(version);
+      expect(scale(mesh, 0).x).toBeLessThan(2 * 0.95);
+      expect(scale(mesh, 0).x).toBeGreaterThan(2 * share * 1.05);
+      expect(scale(mesh, 1).x).toBeCloseTo(2, 5);
+      // A jump to the handover (a tile budget freeing room) does not snap them in one frame.
+      const before = scale(mesh, 0).x;
+      progress = 1;
+      lod.update(camera);
+      expect(scale(mesh, 0).x).toBeLessThan(before);
+      expect(scale(mesh, 0).x).toBeGreaterThan(before * share ** (3 / 24));
+      // By the handover each is its finer size, the height by the square root, in its place.
+      settle();
+      const eased = scale(mesh, 0);
+      expect(eased.x).toBeCloseTo(2 * share, 5);
+      expect(eased.z).toBeCloseTo(2 * share, 5);
+      expect(eased.y).toBeCloseTo(2 * Math.sqrt(share), 5);
+      expect(scale(mesh, 1).x).toBeCloseTo(2, 5);
+      for (let i = 0; i < set.count; i++)
+        for (const k of [12, 13, 14])
+          expect(mesh.instanceMatrix.array[i * 16 + k]).toBe(placed[i * 16 + k]);
+      // The cells drawn in its place near the camera carry the same matrices.
+      const byPlace = new Map<string, number[]>();
+      for (let i = 0; i < set.count; i++) {
+        const own = Array.from(mesh.instanceMatrix.array.slice(i * 16, i * 16 + 16));
+        byPlace.set(`${own[12]},${own[14]}`, own);
+      }
+      for (const part of parts)
+        for (let i = 0; i < part.count; i++) {
+          const own = Array.from(part.instanceMatrix.array.slice(i * 16, i * 16 + 16));
+          expect(own).toEqual(byPlace.get(`${own[12]},${own[14]}`));
+        }
+      // Backing away restores them exactly.
+      progress = 0;
+      settle();
+      expect(Array.from(mesh.instanceMatrix.array)).toEqual(placed);
+      disposeWorldgenObject(root);
+      // A batch first drawn at the handover starts at its finer size: none is seen shrinking.
+      const late = createInstancedPlacementLod(set, models, {
+        cellSize: Number.POSITIVE_INFINITY,
+        screenSpace: policy,
+        handover: () => 1,
+      });
+      const lateLod = late.children[0] as THREE.LOD;
+      late.updateMatrixWorld(true);
+      lateLod.update(camera);
+      expect(scale(lateLod.children[0] as THREE.InstancedMesh, 0).x).toBeCloseTo(2 * share, 5);
+      disposeWorldgenObject(late);
+    });
+
     it('hands closed canopy to its level without cards sooner than open ground', () => {
       // The same 24 m crowns (the model twelve times over): 100 m apart they cover 4% of their
       // ground, 20 m apart they overlap.

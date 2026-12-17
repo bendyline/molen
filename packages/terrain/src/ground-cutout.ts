@@ -61,6 +61,67 @@ function millimeters(value: number): number {
   return Math.round(value * 1000) / 1000;
 }
 
+/**
+ * Gives a ground geometry the bounds three would, read straight off its position array.
+ * computeBoundingBox and computeBoundingSphere walk the vertices through per-vertex accessors that
+ * box every coordinate; over a Sydney flight that was a quarter of the time spent cutting ground
+ * as tiles swapped in, and a large share of the page's garbage. Geometries this does not read
+ * plainly (interleaved, normalized or morphed positions) keep three's own.
+ */
+function ensureBounds(geometry: THREE.BufferGeometry): void {
+  if (geometry.boundingBox !== null && geometry.boundingSphere !== null) return;
+  const position = geometry.getAttribute('position');
+  if (
+    !(position instanceof THREE.BufferAttribute) ||
+    position.normalized ||
+    position.itemSize !== 3 ||
+    !ArrayBuffer.isView(position.array) ||
+    geometry.morphAttributes.position !== undefined
+  ) {
+    if (geometry.boundingBox === null) geometry.computeBoundingBox();
+    if (geometry.boundingSphere === null) geometry.computeBoundingSphere();
+    return;
+  }
+  const p = position.array as ArrayLike<number>;
+  const end = position.count * 3;
+  if (geometry.boundingBox === null) {
+    let minX = Number.POSITIVE_INFINITY,
+      minY = Number.POSITIVE_INFINITY,
+      minZ = Number.POSITIVE_INFINITY,
+      maxX = Number.NEGATIVE_INFINITY,
+      maxY = Number.NEGATIVE_INFINITY,
+      maxZ = Number.NEGATIVE_INFINITY;
+    for (let i = 0; i < end; i += 3) {
+      const x = p[i] as number,
+        y = p[i + 1] as number,
+        z = p[i + 2] as number;
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+      if (z < minZ) minZ = z;
+      if (z > maxZ) maxZ = z;
+    }
+    geometry.boundingBox = new THREE.Box3(
+      new THREE.Vector3(minX, minY, minZ),
+      new THREE.Vector3(maxX, maxY, maxZ),
+    );
+  }
+  if (geometry.boundingSphere === null) {
+    // Like three's: centered on the box, out to the farthest vertex.
+    const center = geometry.boundingBox.getCenter(new THREE.Vector3());
+    let farthest = 0;
+    for (let i = 0; i < end; i += 3) {
+      const dx = (p[i] as number) - center.x,
+        dy = (p[i + 1] as number) - center.y,
+        dz = (p[i + 2] as number) - center.z;
+      const d = dx * dx + dy * dy + dz * dz;
+      if (d > farthest) farthest = d;
+    }
+    geometry.boundingSphere = new THREE.Sphere(center, Math.sqrt(farthest));
+  }
+}
+
 function sameNumbers(a: readonly number[], b: readonly number[]): boolean {
   if (a.length !== b.length) return false;
   for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
@@ -1142,8 +1203,7 @@ function* terrainGroundCutSteps(
   }
   // A cut only removes ground, so the source's bounds still bound it: measuring every vertex
   // again cost a High-detail flight more than the cut itself.
-  if (!source.boundingBox) source.computeBoundingBox();
-  if (!source.boundingSphere) source.computeBoundingSphere();
+  ensureBounds(source);
   result.boundingBox = (source.boundingBox as THREE.Box3).clone();
   result.boundingSphere = (source.boundingSphere as THREE.Sphere).clone();
   // A bridge floor can add a cap below the original grid, extending its bounds downward.
@@ -1651,7 +1711,7 @@ export class TerrainGroundCutoutController {
       const placement = placementIn(root, mesh, new THREE.Matrix4(), parentPlacements);
       const scope = scopeOf(mesh);
       const versions = cutVersions(source);
-      if (!source.boundingBox) source.computeBoundingBox();
+      ensureBounds(source);
       // Bounds in the root's frame, like the openings' (see placementIn).
       const worldBox = source.boundingBox?.clone().applyMatrix4(placement);
       const near = worldBox

@@ -6,14 +6,14 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 38.75330556,
-    "latitude": 9.03319444
+    "longitude": 38.75254276,
+    "latitude": 9.03442618
   },
   "visualBrief": "A red-columned portico and deep glazed entrance face a paved memorial forecourt beside a rounded patterned wing.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z is the main plaza-facing red portico. The draft points that frontage generally northwest toward the civic side of the site.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +Z is the main plaza-facing red portico, the outward normal of the mapped west wall facing City Hall.",
+    "origin": "Local model grade at the centre of the mapped main outer's bounding box"
   },
   "sourceFacts": {
     "inauguration": "2024-02-11",
@@ -22,7 +22,7 @@
     "mayorsOfficeSiteHectares": 3.3,
     "reportedMainMuseumHectares": 1.5
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction on the OSM relation 20780702 plan, with elevations from published photographs.",
   "referencePages": [
     "https://www.eskinderarch.com/project/adwa-museum-zero-km-project/",
     "https://www.ena.et/web/eng/w/eng_4306417",
@@ -31,6 +31,7 @@
     "https://oncodaily.com/blog/ethiopian-society-of-hematology-288358",
     "https://hulunem.com/place/ethiopia/addis-ababa/addis-ababa/adwa-victory-memorial/",
     "https://www.wikidata.org/wiki/Q127326754",
+    "https://www.openstreetmap.org/relation/20780702",
     "https://mapcarta.com/W40162501",
     "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/19911/15558.png",
     "https://whc.unesco.org/en/statesparties/et/"
@@ -38,14 +39,14 @@
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      38.75330556,
-      9.03319444
+      38.75254276,
+      9.03442618
     ],
-    "heading": -2.235,
+    "heading": -2.022,
     "groundModelY": 0,
-    "source": "https://www.wikidata.org/wiki/Q127326754",
+    "source": "https://www.openstreetmap.org/relation/20780702",
     "sourceDocument": "site-reference.json",
-    "note": "The published Adwa 00KM museum point is from Wikidata Q127326754. The municipal and architect accounts place the project on Churchill Avenue across from City Hall and near Menelik II Square. The draft heading uses the approximate bearing to the mapped municipal building. The exact footprint and photographed red portico angle are unresolved. Cross-check the point against the civic forecourt and nearby street context before activation."
+    "note": "The anchor is the centre of the bounding box of the main outer of OSM relation 20780702, the mapped Adwa Victory Memorial Museum on Churchill Avenue across from City Hall. The heading turns local +Z to bearing 295.9 degrees, the outward normal of the mapped 76 m west wall, which faces City Hall. Grade contacts and the native footprint fit remain to be reviewed before activation."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -94,8 +95,8 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model represents the visible portico, rounded wing and immediate forecourt. The whole Zero KM civic project includes additional halls, a public plaza network and the bridge to City Hall.",
-    "The museum footprint, column rhythm, patterned panels and height are based on street and aerial imagery. Sculptures and interiors are separate work."
+    "The model represents the visible portico, its entrance steps and the rounded wing. The whole Zero KM civic project includes additional halls, a public plaza network and the bridge to City Hall.",
+    "The plan follows OSM relation 20780702: the main outer carries the podium, main mass and red portico, and the rounded wing is an equal-area cylinder on the smaller outer. Column rhythm, patterned panels and heights are estimates from the cited street photographs. Sculptures and interiors are separate work."
   ],
   "qaCameras": [
     {
@@ -115,28 +116,28 @@
     {
       "name": "rounded-wing",
       "position": [
-        117,
+        -150,
         41,
-        -62
+        110
       ],
       "lookAt": [
-        7,
+        -56,
         10,
-        -1
+        37
       ],
       "fov": 56
     },
     {
       "name": "red-portico",
       "position": [
-        -44,
+        -5,
         8,
-        58
+        82
       ],
       "lookAt": [
-        -15,
         14,
-        18
+        14,
+        40
       ],
       "fov": 67
     },
@@ -159,20 +160,20 @@
     "optimize": false
   },
   "size": [
-    139,
-    25.827999114990234,
-    96
+    130.41638565063477,
+    25.34670066833496,
+    117.08652114868164
   ],
   "actualBounds": {
     "min": [
-      -67,
+      -78.73651885986328,
       0,
-      -47
+      -57.900001525878906
     ],
     "max": [
-      72,
-      25.827999114990234,
-      49
+      51.679866790771484,
+      25.34670066833496,
+      59.186519622802734
     ]
   },
   "sharedSurfaces": [
@@ -198,10 +199,10 @@
     }
   ],
   "mesh": {
-    "triangles": 3368,
-    "vertices": 6660,
+    "triangles": 3125,
+    "vertices": 6203,
     "materials": 5,
-    "bytes": 283360,
-    "sha256": "sha256:502572d1cfad1b8cbaffa988eda03baf708112478c9f9fac2980fbfd04356355"
+    "bytes": 264056,
+    "sha256": "sha256:b97b2a8d33a7316fc81ea14ec29a533701003eabc49edcae0fadf57e72787b31"
   }
 }

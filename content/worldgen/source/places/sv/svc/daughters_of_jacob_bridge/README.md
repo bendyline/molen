@@ -6,7 +6,7 @@ Current Route91 Daughters of Jacob Bridge: full low blue plate-girder road deck,
 
 Rebuild: `node packages/worldgen/scripts/generate-daughters-of-jacob-bridge.mjs`;append `--check` for exact source bytes. Select import/LOD/placement with `--ids=daughters_of_jacob_bridge`. Detailed source and four browser tiers are separate ignored GLB outputs.
 
-Ordinary-picture exterior approximation. The public Jan2020 Yair SarfaTi panorama viewed south from the northern old crossing identifies the low blue road bridge and pale barriers; the older tan lattice photographs are excluded as primary geometry references. Current PMTiles and retained Q2916595/way30613435 control placement and signed axis.
+Ordinary-picture exterior approximation. Mark A. Wilson's public-domain 2009 Wikimedia Commons photograph (File:BnotYaakovBridge.JPG) shows the low blue-grey girder road bridge and pale barrier rails; the older tan lattice photographs are excluded as primary geometry references. Current PMTiles and retained Q2916595/way30613435 control placement and signed axis.
 
 The source envelope includes short end abutments beyond the47.176m retained centerline. Width, plate-girder depth, floor-beam/bearing details and concealed bank foundations are approximate. No assertion of a surveyed engineering arrangement, no private photo textures, readable signs, vehicles or copied meshes. Native terrain is coarse; physical-device timing remains unmeasured.
 

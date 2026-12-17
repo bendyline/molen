@@ -454,26 +454,7 @@ function shell(o, d) {
     for (let x = -5; x <= 5; x += 1) B(o, 'metal', x, 17.99, 1.4, 0.06, 0.08, 5.4, dark);
     for (let z = -1.2; z < 4.2; z += 0.9) B(o, 'metal', 0, 17.98, z, 10.8, 0.08, 0.06, dark);
   }
-  // Auditory roof equipment is low and independent of the pagoda silhouette.
-  if (d > 0) {
-    B(o, 'wall', 1.2, 18.23, -43, 29, 1, 4, shadow);
-    for (const z of [-39, -43])
-      for (let x = -12; x < 13; x += d === 1 ? 11 : 5.5) {
-        line(
-          o,
-          0,
-          [
-            [x, 19.23],
-            [x + 2.5, 21.15],
-            [x + 5, 19.23],
-          ],
-          z,
-          pale,
-          0.17,
-        );
-        rod(o, 0, 'metal', [x + 2.5, 21.15, z], [x + 2.5, 21.15, z - 3.7], 0.15, pale);
-      }
-  }
+  // Rooftop services are not modelled: no open source shows them, so the auditorium roof stays plain.
   if (d > 1)
     for (const s of [-1, 1])
       for (let z = -9; z > -57; z -= 7)
@@ -1542,7 +1523,7 @@ export const graumansChineseTheatreModel = {
   },
   limitations: [
     ...frame.limitations,
-    'Native auditorium18.1m and nominal27.432mpagoda top; roof curvature/court wall11.15m/gateway and spire heights/fine relief are unmeasured proportional estimates. Roof services generalized from aerial, not architectural survey.',
+    'Native auditorium18.1m and nominal27.432mpagoda top; roof curvature/court wall11.15m/gateway and spire heights/fine relief are unmeasured proportional estimates. Rooftop services are not modelled; no open source shows them.',
     'Court paving follows broad independent urban elevation; actual handprint panels and door threshold/interior floor relationships omitted or estimated. Guardian/mask/dragon/niche relief is original simplified geometric interpretation, not a replica of every sculptural detail. Opaque glazing and neutral display panels; no temporary ad content.',
   ],
 };

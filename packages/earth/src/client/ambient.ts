@@ -98,6 +98,15 @@ export interface EarthAmbientSettings {
   vehicleLoads?: number;
 }
 
+/**
+ * Bytes of traffic car models a view keeps (active and idle, `AmbientRenderBudget.vehicleModelBytes`)
+ * for `detailedCars` drawn in full: 2 MiB each and four idle, 32 MiB at least. A car model is about
+ * 0.6 MiB of geometry before its materials' textures.
+ */
+function earthVehicleModelBytes(detailedCars: number): number {
+  return Math.max(32, (Math.max(0, detailedCars) + 4) * 2) * 1024 * 1024;
+}
+
 /** Per-quality-tier caps (see `earthPerformanceTier(level).ambient`). */
 export interface EarthAmbientBudget {
   cars: number;
@@ -106,6 +115,17 @@ export interface EarthAmbientBudget {
   aircraft: number;
   boats?: number;
   detailedCars: number;
+  /**
+   * Meters within which traffic cars take their full model (default 45; `detailedCars` of
+   * them at most), given back past 1.45 times it. Parked cars follow it
+   * (`EarthVehicles.setModelReach`).
+   */
+  detailedCarReach?: number;
+  /**
+   * Meters within which cars parked along a curb take their full model (default 12), given back
+   * past 1.5 times it: a residential street lines hundreds of them.
+   */
+  curbCarReach?: number;
   skinnedFigures: number;
   figureRadius: number;
   activityRadius: number;
@@ -317,6 +337,8 @@ export class EarthAmbient implements SemanticTileObserver {
   private disposed = false;
   private readonly content: EarthAmbientContent | undefined;
   private readonly occupantsOn: boolean;
+  /** The host's own model byte budget (`EarthAmbientSettings.vehicleModelBytes`), if it set one. */
+  private readonly hostModelBytes: number | undefined;
   /** Walkers who stepped out of taken cars and are still about (see GUEST_ALLOWANCE). */
   private readonly guests = new Set<string>();
   private guestAllowance = 0;
@@ -447,6 +469,7 @@ export class EarthAmbient implements SemanticTileObserver {
     const content = options.content;
     this.content = content;
     this.occupantsOn = settings.occupants !== false;
+    this.hostModelBytes = settings.vehicleModelBytes;
     this.renderer = createAmbientRenderer({
       ...(options.figureStyle ? { figureStyle: options.figureStyle } : {}),
       budget: {
@@ -733,6 +756,12 @@ export class EarthAmbient implements SemanticTileObserver {
     });
     const render: Partial<AmbientRenderBudget> = {
       detailedCars: b.detailedCars,
+      ...(b.detailedCarReach !== undefined ? { detailedCarReach: b.detailedCarReach } : {}),
+      // Room for every car drawn in full and the pool's idle models: a model that would not fit
+      // is dropped, and its car stays a proxy. Unless the host chose a budget of its own.
+      ...(this.hostModelBytes === undefined
+        ? { vehicleModelBytes: earthVehicleModelBytes(b.detailedCars) }
+        : {}),
       detailedBoats: Math.min(4, b.boats ?? 4),
       skinnedFigures: b.skinnedFigures,
       figureRadius: b.figureRadius,

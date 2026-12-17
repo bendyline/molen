@@ -1,4 +1,4 @@
-/** The surviving masonry of Recinto 2 in the Chthonic Sanctuary at Agrigento. */
+/** The wall runs of Recinto 2 in the Chthonic Sanctuary at Agrigento, after Marconi's dimensioned plan. */
 import { loft } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   mix,

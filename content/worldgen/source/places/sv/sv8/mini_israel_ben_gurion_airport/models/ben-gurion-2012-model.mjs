@@ -22,19 +22,10 @@ const linen = [0.83, 0.84, 0.8];
 const blue = [0.083, 0.217, 0.29];
 const red = [0.65, 0.08, 0.049];
 const yellow = [0.85, 0.62, 0.11];
+// Generic white-and-grey airliner paint; only the DHL freighter keeps an operator livery.
 const livery = {
-  blue: {
-    upper: [0.57, 0.68, 0.7],
-    lower: blue,
-    fin: [0.086, 0.32, 0.41],
-    accent: [0.64, 0.31, 0.095],
-  },
   dhl: { upper: yellow, lower: [0.74, 0.49, 0.06], fin: yellow, accent: red },
-  'red-blue': { upper: [0.76, 0.75, 0.72], lower: [0.068, 0.117, 0.28], fin: red, accent: red },
-  'white-wide': { upper: linen, lower: [0.59, 0.63, 0.64], fin: [0.18, 0.24, 0.28] },
-  silver: { upper: [0.6, 0.63, 0.65], lower: [0.41, 0.45, 0.47], fin: [0.55, 0.58, 0.58] },
-  'rear-white': { upper: linen, lower: [0.53, 0.56, 0.56], fin: linen },
-  'rear-grey': { upper: [0.67, 0.69, 0.68], lower: [0.26, 0.31, 0.33], fin: blue },
+  generic: { upper: linen, lower: [0.59, 0.63, 0.64], fin: blue },
 };
 const profile = {
   'wide-twin': { body: 0.059, span: 0.48, sweep: 0.25, nacelle: 0.031, tTail: false },
@@ -227,7 +218,7 @@ function vane(out, points, color, quick) {
   }
 }
 function aircraft(out, plane, detail) {
-  const colors = livery[plane.id],
+  const colors = livery[plane.id] ?? livery.generic,
     form = profile[plane.profile];
   const [x, z] = plane.position;
   const length = plane.length;
@@ -304,7 +295,7 @@ function aircraft(out, plane, detail) {
       face(body, 'paint', intake, rubber);
     }
   }
-  if (plane.id === 'dhl' || plane.id === 'rear-white') {
+  if (plane.id === 'dhl') {
     beam(
       out,
       'paint',

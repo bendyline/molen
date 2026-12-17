@@ -32,8 +32,10 @@ const court = [0.194, 0.325, 0.299];
 const stripe = [0.79, 0.774, 0.665];
 const face = (out, slot, points, color) =>
   out.addQuad(slot, ref, points, normalFor(...points), [], color);
-// Reconstructed vertical proportion from the archived garden-facing panorama.
-export const heightScale = 1.64;
+// Vertical stretch of the authored proportions: the main roof (1.688) stands above the raised
+// floor (0.21) by the OSM height of King David Hotel (way 38548747, 36.83 m) at the park's 1:25,
+// after the placement scale 0.6328: 1.4732 / (1.478 * 0.6328) = 1.575.
+export const heightScale = 1.575;
 
 // Miniature dimensions in metres. +Z is the terraced garden facade in the archive.
 const raisedFloor = 0.21;

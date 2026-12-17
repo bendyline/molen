@@ -1,6 +1,6 @@
 # Museo Jumex geometry review
 
-The architect's ground and upper plans, published section and aerial photography agree on the trapezoidal upper pavilion, four west-facing roof lights and long raised plaza. The model places fourteen white-concrete supports at the ground-plan column locations and recesses the first-floor loggia and guardrail into the pale Xalapa travertine façade. The vertical scale uses the fabricator's 6 m exterior glazing and the architect section. The roof peak sits an estimated 35.77 m above the plaza surface.
+The architect's ground and upper plans and published section agree on the trapezoidal upper pavilion, four west-facing roof lights and long raised plaza. The model places fourteen white-concrete supports at the ground-plan column locations and recesses the first-floor loggia and guardrail into the pale Xalapa travertine façade. The vertical scale uses the fabricator's 6 m exterior glazing and the architect section. The roof peak sits an estimated 35.77 m above the plaza surface. Commercial imagery references were removed on 2026-12-15.
 
 The pavilion covers 1,102.03 m² and overlaps 99.75% of the archived footprint of way 885052520. The replacement mask covers that way alone. Cervantes Tower, Teatro Telcel, Museo Soumaya, the museum point and the rail corridor remain in the native map.
 

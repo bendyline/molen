@@ -6,15 +6,15 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 117.0019144,
-    "latitude": 36.6627913
+    "longitude": 117.0016944,
+    "latitude": 36.6628459
   },
   "visualBrief": "A slender rounded triangular glass skyscraper with rippling vertical metallic fins, setback crown and spire above a low retail podium.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Model +Z faces the nominal south plaza. Confirm leg orientation at the triangular street corner."
+    "origin": "Approximate local grade below the area centroid of the OSM tower outline (way 571837629)",
+    "note": "Model +Z is the corner of the triangular plan placed on the south-west corner of the OSM tower outline. Confirm the podium against the adjacent mapped retail buildings."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 303,
@@ -27,20 +27,20 @@
     "https://www.kone.cn/en/stories-and-references/references/greenland-puli-center.aspx",
     "https://www.zsoil.com/publications/ZsoilDay2015_Book.pdf#page=162",
     "https://mapcarta.com/W443816480",
-    "https://virtualglobetrotting.com/map/greenland-puli-center/",
+    "https://www.openstreetmap.org/way/571837629",
     "https://whc.unesco.org/en/statesparties/cn/"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      117.0019144,
-      36.6627913
+      117.0016944,
+      36.6628459
     ],
-    "heading": 0,
+    "heading": -0.8657,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/443816480",
+    "source": "https://www.openstreetmap.org/way/571837629",
     "sourceDocument": "site-reference.json",
-    "note": "OSM identifies the overall Greenland Puli campus. Two independent tower coordinates place the skyscraper toward the southwestern edge of the campus. The draft anchor is the identified tower coordinate, not the center of the commercial landuse. Adjacent freestanding retail buildings are outside the modeled asset."
+    "note": "OSM identifies the overall Greenland Puli campus (way 443816480) and maps the tower itself as building way 571837629. The anchor is the area centroid of that tower outline. The heading turns the triangular plan so its sides follow the length-weighted mean direction of the outline's straight sides longer than 15 m, with the model +Z corner on the outline's south-west corner. Adjacent freestanding retail buildings are outside the modeled asset."
   },
   "runtimeLodOverlay": {
     "level": "skyline",

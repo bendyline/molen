@@ -40,7 +40,6 @@ const slate = rgb('343f4a');
 const darkGlass = rgb('354953');
 const blue = ['405262', '4b5d6c', '4a5966', '3b4d58'].map(rgb);
 const stone = rgb('bab7aa');
-const timber = rgb('875d41');
 const tau = Math.PI * 2;
 
 // Visible envelope control points in height, lateral position, two radii, and twist.
@@ -271,22 +270,25 @@ function mast(out, detail) {
   }
 }
 
+// Canopy edge plan points: each snapped to the nearest mapped OSM path (footways 1087066092 and
+// 1087066087, steps 1087066090, service way 1025699994) and expressed in the frame whose +Z points at
+// the covered OSM entrance passage 1087066094. Heights and floor levels are unchanged.
 const ribbon = [
-  [-72.2, 9.9, 1.28, 0.52],
-  [-56.6, 11, 2.36, 0.78],
-  [-37.5, 13.5, 3.34, 0.53],
-  [-23.4, 16.2, 3.85, 0.18],
-  [-9.6, 24.8, 4.05, -0.62],
-  [4.3, 30.4, 4.4, -1.43],
-  [11.2, 31, 4.32, -1.61],
-  [18.8, 26.0, 4.0, -1.64],
-  [23.8, 17.2, 3.59, -1.73],
-  [25.9, 10.5, 3.11, -1.89],
-  [26.3, 2.6, 2.99, -1.72],
-  [19.9, -12.8, 3.08, -0.53],
-  [16.8, -26.4, 3.59, 0.72],
-  [9.9, -39, 4.04, 1.55],
-  [0.6, -46.4, 4.53, 2.34],
+  [-72.7, -7.1, 1.28, 0.52],
+  [-57.7, -3, 2.36, 0.78],
+  [-39.6, 3.6, 3.34, 0.53],
+  [-26.1, 9.3, 3.85, 0.18],
+  [-13.8, 19.7, 4.05, -0.62],
+  [-3, 28.6, 4.4, -1.43],
+  [4.6, 34.2, 4.32, -1.61],
+  [10.5, 28.4, 4.0, -1.64],
+  [17.7, 21.4, 3.59, -1.73],
+  [22.6, 16.6, 3.11, -1.89],
+  [27, 9.6, 2.99, -1.72],
+  [25.4, -7.8, 3.08, -0.53],
+  [24.1, -21.6, 3.59, 0.72],
+  [19.9, -35.9, 4.04, 1.55],
+  [12.8, -45.4, 4.53, 2.34],
 ];
 function podium(out, detail) {
   const inset = ([x, z, y], d, drop = 0) => {
@@ -347,11 +349,12 @@ function podium(out, detail) {
     }
   }
   if (!detail) return;
+  // Supports keep their segment, fraction and offset along the canopy edge.
   for (const [x, z, roofHeight, foot] of [
-    [-49.8, 11.9, 2.38, 1.46],
-    [-28, 15.1, 3.56, 0.12],
-    [25.0, 4.0, 2.94, -1.98],
-    [11.1, -36.4, 4.0, 1.48],
+    [-51.2, -0.6, 2.38, 1.46],
+    [-30.4, 7.2, 3.56, 0.12],
+    [25.1, 10.3, 2.94, -1.98],
+    [20.5, -33, 4.0, 1.48],
   ]) {
     box(
       out,
@@ -360,62 +363,6 @@ function podium(out, detail) {
       [x + 0.21, roofHeight - 0.77, z + 0.21],
       metalLite,
     );
-  }
-  // The park's small amphitheater steps descend toward the lower entrance path.
-  const amphitheater = [
-    [
-      [-34.1, 46.6],
-      [-31.75, 42.7],
-      [-24.25, 43.35],
-      [-13.25, 52.15],
-    ],
-    [
-      [-32.75, 49.1],
-      [-30.2, 45.05],
-      [-23.8, 45.5],
-      [-13.94, 53.97],
-    ],
-    [
-      [-31.9, 51.8],
-      [-28.9, 47.3],
-      [-23.1, 47.75],
-      [-14.7, 55.7],
-    ],
-    [
-      [-30.83, 54.35],
-      [-27.5, 49.7],
-      [-22.9, 49.99],
-      [-15.45, 57.1],
-    ],
-  ];
-  for (let i = 1; i < amphitheater.length; i++) {
-    const border = amphitheater[i - 1],
-      next = amphitheater[i],
-      y = -0.11 - i * 0.46;
-    for (let j = 1; j < border.length; j++) {
-      const p = border[j - 1],
-        q = border[j],
-        a = next[j - 1],
-        b = next[j];
-      panel(
-        out,
-        'wood',
-        [p[0], y, p[1]],
-        [a[0], y, a[1]],
-        [b[0], y, b[1]],
-        [q[0], y, q[1]],
-        timber,
-      );
-      panel(
-        out,
-        'concrete',
-        [a[0], y - 0.46, a[1]],
-        [b[0], y - 0.46, b[1]],
-        [b[0], y, b[1]],
-        [a[0], y, a[1]],
-        stone,
-      );
-    }
   }
 }
 

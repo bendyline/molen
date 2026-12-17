@@ -1,16 +1,17 @@
 {
   "title": "Adwa Victory Memorial Museum",
   "anchor": [
-    38.75330556,
-    9.03319444
+    38.75254276,
+    9.03442618
   ],
-  "heading": -2.235,
-  "source": "https://www.wikidata.org/wiki/Q127326754",
-  "axes": "Local +Z is the main plaza-facing red portico. The draft points that frontage generally northwest toward the civic side of the site.",
-  "basis": "The published Adwa 00KM museum point is from Wikidata Q127326754. The municipal and architect accounts place the project on Churchill Avenue across from City Hall and near Menelik II Square. The draft heading uses the approximate bearing to the mapped municipal building. The exact footprint and photographed red portico angle are unresolved. Cross-check the point against the civic forecourt and nearby street context before activation.",
+  "heading": -2.022,
+  "source": "https://www.openstreetmap.org/relation/20780702",
+  "axes": "Local +Z is the main plaza-facing red portico, the outward normal of the mapped west wall (bearing 295.9 degrees) facing City Hall. Local +X runs along that wall toward bearing 205.9 degrees.",
+  "basis": "OSM relation 20780702 maps the museum as two outers on Churchill Avenue across from City Hall, about 160 m north-northwest of the Wikidata Q127326754 point. The anchor is the centre of the main outer's bounding box in the model frame, and the heading points local +Z along the outward normal of its straight 76 m west wall. The main outer carries the podium, main mass and portico; the rounded wing is an equal-area cylinder (22.4 m radius) on the smaller outer. Grade contacts and the native footprint fit remain to be reviewed before activation.",
   "datum": "WGS84 longitude and latitude",
   "controls": {
     "wikidata": "Q127326754",
+    "openStreetMapRelation": 20780702,
     "accessStreet": "Churchill Avenue",
     "civicControl": {
       "name": "Addis Ababa City Hall",
@@ -28,7 +29,7 @@
         9.03584
       ]
     },
-    "coordinateConflict": "The similarly named Adwa Square is mapped separately in Addis Ababa. The building center still needs independent confirmation."
+    "coordinateConflict": "The similarly named Adwa Square is mapped separately in Addis Ababa. The Wikidata point lies about 160 m south-southeast of the mapped museum outline."
   },
   "standardTile": {
     "z": 15,
@@ -45,16 +46,16 @@
       {
         "name": "proposed anchor only",
         "coordinate": [
-          38.75330556,
-          9.03319444
+          38.75254276,
+          9.03442618
         ],
         "pixel": [
-          105,
-          89
+          87,
+          60
         ],
-        "heightMeters": 2457.1328
+        "heightMeters": 2464.3516
       }
     ]
   },
-  "sourceCoverage": "A retained Terrarium tile covers the proposed wiki point. The exact memorial outline and grade contacts remain unresolved."
+  "sourceCoverage": "A retained Terrarium tile covers the OSM-derived anchor. Grade contacts remain unresolved."
 }

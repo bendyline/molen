@@ -750,7 +750,9 @@ export class CloudUniforms {
 
   /**
    * Recompute for one frame. `far` bounds the draw distance; `pixelAngle` is the angle one pixel
-   * spans at the centre of the view, radians (the v2 volume's level of detail).
+   * spans at the centre of the view, radians (the v2 volume's level of detail). `drift` is how far
+   * the wind has carried the pattern, meters along world X and Z (CloudDrift; default the mean
+   * wind times `seconds`, as the schema's `cloudPatternOffset`).
    */
   update(
     weather: ResolvedWeather,
@@ -760,6 +762,7 @@ export class CloudUniforms {
     quality: CloudQuality,
     sky: SkyFrame | undefined,
     pixelAngle = 0.0015,
+    drift?: readonly [number, number],
   ): void {
     const { clouds, atmosphere, seed } = weather;
     const type = TYPES[clouds.type];
@@ -771,8 +774,8 @@ export class CloudUniforms {
     const sx = hash(seed, 1) * 1e5,
       sy = hash(seed, 2) * 1e5,
       sz = hash(seed, 3) * 1e5;
-    const ax = origin[0] - wind[0] * seconds + sx,
-      az = origin[2] - wind[2] * seconds + sz;
+    const ax = origin[0] - (drift ? drift[0] : wind[0] * seconds) + sx,
+      az = origin[2] - (drift ? drift[1] : wind[2] * seconds) + sz;
     const perMeter = type.frequency / clouds.scale;
     this.field.set(perMeter, fract(ax * perMeter), fract(az * perMeter), clouds.coverage);
     this.updateVolume(weather, ax, az, perMeter, pixelAngle, quality);

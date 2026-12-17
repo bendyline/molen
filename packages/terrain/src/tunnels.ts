@@ -213,6 +213,8 @@ interface BorePiece {
   az: number;
   bx: number;
   bz: number;
+  /** The centerline's length across the piece, ends to end (what `claimAt` divides by). */
+  span: number;
   /** Floor and top (roof, lid or the higher wall's top) at each end. */
   y0: number;
   y1: number;
@@ -700,6 +702,27 @@ function platformHeight(feature: TerrainTransportationFeature): number {
  * The stretches of a bore (meters along `path`) that ways cross at grade, each as long as the
  * crossing way's width takes along the bore, and a meter and a half either side.
  */
+type LineBounds = readonly [number, number, number, number];
+const lineBoundsKept = new WeakMap<readonly TerrainSemanticPoint[], LineBounds>();
+/** A road line's bounds in tile units (`crossedStretches`): every bore in a tile reads them. */
+function lineBounds(line: readonly TerrainSemanticPoint[]): LineBounds {
+  let bounds = lineBoundsKept.get(line);
+  if (bounds) return bounds;
+  let lowU = Number.POSITIVE_INFINITY,
+    lowV = Number.POSITIVE_INFINITY,
+    highU = Number.NEGATIVE_INFINITY,
+    highV = Number.NEGATIVE_INFINITY;
+  for (const [u, v] of line) {
+    lowU = Math.min(lowU, u);
+    highU = Math.max(highU, u);
+    lowV = Math.min(lowV, v);
+    highV = Math.max(highV, v);
+  }
+  bounds = [lowU, lowV, highU, highV];
+  lineBoundsKept.set(line, bounds);
+  return bounds;
+}
+
 function crossedStretches(
   path: TerrainLinePath,
   crossings: readonly TerrainTransportationFeature[] | undefined,
@@ -726,19 +749,17 @@ function crossedStretches(
       feature.subclass === 'ferry'
     )
       continue;
-    const width = transportWidth(feature);
+    // Worked out for a way that crosses, of the tile's hundreds each bore is tried against.
+    let width: number | undefined;
     for (const line of feature.lines) {
-      let lowX = Number.POSITIVE_INFINITY,
-        lowZ = Number.POSITIVE_INFINITY,
-        highX = Number.NEGATIVE_INFINITY,
-        highZ = Number.NEGATIVE_INFINITY;
-      for (const [u, v] of line) {
-        lowX = Math.min(lowX, u * tileSize);
-        highX = Math.max(highX, u * tileSize);
-        lowZ = Math.min(lowZ, v * tileSize);
-        highZ = Math.max(highZ, v * tileSize);
-      }
-      if (lowX > maxX || highX < minX || lowZ > maxZ || highZ < minZ) continue;
+      const [lowU, lowV, highU, highV] = lineBounds(line);
+      if (
+        lowU * tileSize > maxX ||
+        highU * tileSize < minX ||
+        lowV * tileSize > maxZ ||
+        highV * tileSize < minZ
+      )
+        continue;
       for (let j = 1; j < line.length; j++) {
         const [cu, cv] = line[j - 1] as TerrainSemanticPoint,
           [du, dv] = line[j] as TerrainSemanticPoint;
@@ -761,6 +782,7 @@ function crossedStretches(
           const at = from + (to - from) * t;
           if (at < 0.5 || at > path.length - 0.5) continue;
           const sine = Math.abs(denominator) / (Math.hypot(rx, rz) * Math.hypot(qx, qz));
+          width ??= transportWidth(feature);
           const half = width / 2 / Math.max(0.3, sine) + 1.5;
           found.push([at - half, at + half]);
         }
@@ -1314,6 +1336,7 @@ export function createTerrainTunnelObject(
           az: p0.z,
           bx: p1.x,
           bz: p1.z,
+          span: Math.hypot(p1.x - p0.x, p1.z - p0.z),
           y0,
           y1,
           c0: Math.max(l0, r0),
@@ -1492,10 +1515,10 @@ export function createTerrainTunnelObject(
       if (piece.bore === self.index) continue;
       const other = bores[piece.bore] as Bore;
       if (self.joined.has(other)) continue;
+      const span = piece.span;
+      if (span < 1e-9) continue;
       const dx = piece.bx - piece.ax,
         dz = piece.bz - piece.az;
-      const span = Math.hypot(dx, dz);
-      if (span < 1e-9) continue;
       const along = ((x - piece.ax) * dx + (z - piece.az) * dz) / span;
       // A little past either end of a piece, which closes the gaps between pieces at a bend;
       // but not past an end of the bore. A trough and its tunnel meet end to end, and each
@@ -1536,8 +1559,26 @@ export function createTerrainTunnelObject(
     return best;
   };
 
+  /**
+   * Cross-sections worked out, by piece and station: the lining and the fittings along it ask for
+   * the same piece ends, each dozens of `claimAt` calls beside another bore. Never changed once
+   * made.
+   */
+  const cuts = new Map<BorePiece, Map<number, Cut>>();
   /** The bore's cross-section at `d`, a station of `piece`: what of it is the bore's own. */
   const cut = (bore: Bore, piece: BorePiece, d: number): Cut => {
+    let known = cuts.get(piece);
+    const kept = known?.get(d);
+    if (kept) return kept;
+    const section = cutAt(bore, piece, d);
+    if (!known) {
+      known = new Map();
+      cuts.set(piece, known);
+    }
+    known.set(d, section);
+    return section;
+  };
+  const cutAt = (bore: Bore, piece: BorePiece, d: number): Cut => {
     const center = sampleTerrainLine(bore.path, d),
       across = sampleTerrainLine(bore.path, d, 1);
     const span = piece.d1 - piece.d0;

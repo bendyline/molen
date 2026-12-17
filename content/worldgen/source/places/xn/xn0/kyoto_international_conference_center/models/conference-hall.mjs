@@ -81,8 +81,10 @@ function perimeterBase(out, detail) {
     voids.map((r) => r.map((p) => new Vector2(p[0], p[1]))),
   );
   const top = ([x, z, ground]) => {
-    const lowerAnnex = x < -93 && z > 30;
-    const entrance = x < -48 && z < 24;
+    // Grade zones follow the outline: the Annex west of its east edge and south of the link,
+    // and the upper west arrival west of the courtyard and north of its south edge.
+    const lowerAnnex = x < annexRect[2] && z > linkRect[1];
+    const entrance = x < courtEast && z < HZ(7, 8);
     return lowerAnnex
       ? Math.max(0.6, ground + 0.07)
       : entrance
@@ -216,89 +218,89 @@ function trapezoid(out, detail, vol) {
   }
 }
 
-const halls = [
-  {
-    bounds: [-48.7, 3.7, -1.1, 25.7],
-    base: 3.3,
-    waist: 13.3,
-    roof: 23.3,
-    lift: [4.6, 2.4],
-    stone: t.ash,
-    windows: [0, 2, 3],
-  },
-  {
-    bounds: [-0.9, 4.1, 30.8, 25.2],
-    base: 3.17,
-    waist: 12.36,
-    roof: 20.75,
-    lift: [4, 2.2],
-    stone: t.ash,
-    windows: [0, 2],
-  },
-  {
-    bounds: [-73.1, 34.5, 7.0, 48.4],
-    base: 1.65,
-    waist: 7.9,
-    roof: 13.45,
-    lift: [2.84, 1.71],
-    stone: t.warm,
-    windows: [0, 2, 3],
-  },
-  {
-    bounds: [-55.35, -31.35, -1.85, -12.62],
-    base: 3.03,
-    waist: 8.44,
-    roof: 14.58,
-    lift: [2.95, 1.59],
-    stone: t.ash,
-    windows: [0, 2, 3],
-  },
-  {
-    bounds: [5.25, -57.3, 26.28, -12.04],
-    base: 0.45,
-    waist: 8.76,
-    roof: 16.35,
-    lift: [1.86, 3.58],
-    stone: t.cool,
-    windows: [0, 1, 3],
-  },
-  {
-    bounds: [30.53, -52.96, 65.64, -22.36],
-    base: 0.75,
-    waist: 7.15,
-    roof: 14.75,
-    lift: [2.1, 2.48],
-    stone: t.ash,
-    windows: [0, 1, 2],
-  },
-  {
-    bounds: [29.51, -20.6, 84.3, -1.62],
-    base: 2.08,
-    waist: 8.02,
-    roof: 13.4,
-    lift: [2.94, 1.65],
-    stone: t.cool,
-    windows: [0, 2],
-  },
-  {
-    bounds: [47.2, -2.65, 77.88, 29.55],
-    base: 2.7,
-    waist: 11.17,
-    roof: 21.64,
-    lift: [3.27, 3.5],
-    stone: t.ash,
-    windows: [0, 1, 2],
-  },
-  {
-    bounds: [36.8, 31.7, 86.17, 46.25],
-    base: 1.32,
-    waist: 6.68,
-    roof: 12.36,
-    lift: [2.83, 1.52],
-    stone: t.warm,
-    windows: [1, 2, 3],
-  },
+// Plan layout rules. Every plan position below comes from the retained OpenStreetMap outline in
+// footprint-controls.mjs (outer ring `o`, courtyard `h`), OpenStreetMap paths and ponds, or PLATEAU
+// measured heights. No imagery is used. Edge values average the named outline vertices.
+const [o, h] = footprint;
+const avg = (values) => Math.round((values.reduce((a, b) => a + b, 0) / values.length) * 100) / 100;
+const X = (...i) => avg(i.map((k) => o[k][0]));
+const Z = (...i) => avg(i.map((k) => o[k][1]));
+const HX = (...i) => avg(i.map((k) => h[k][0]));
+const HZ = (...i) => avg(i.map((k) => h[k][1]));
+const measuredTop = 27.8; // PLATEAU measured height of the main building.
+const tallRoof = measuredTop - 4.5; // Tall-tier eaves leave 4.5 m for the central service crown.
+const lowRoof = measuredTop / 2; // Low-tier eaves at half the measured height.
+
+function inside(ring, x, z) {
+  let hit = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, zi] = ring[i],
+      [xj, zj] = ring[j];
+    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) hit = !hit;
+  }
+  return hit;
+}
+const onFootprint = (x, z) => inside(o, x, z) && !inside(h, x, z);
+const corners = [...o, ...h];
+// Footing: lowest outline grade within 2 m of the rectangle (else the three nearest), plus 0.1 m.
+function footingBase([x0, z0, x1, z1]) {
+  const gap = (p) => Math.hypot(Math.max(x0 - p[0], 0, p[0] - x1), Math.max(z0 - p[1], 0, p[1] - z1));
+  const near = corners.filter((p) => gap(p) <= 2);
+  const pool = near.length ? near : corners.toSorted((a, b) => gap(a) - gap(b)).slice(0, 3);
+  return Math.max(0.45, Math.min(...pool.map((p) => p[2])) + 0.1);
+}
+// A side is exterior when the point 3 m outside its midpoint is off the mapped building.
+function exteriorSides([x0, z0, x1, z1]) {
+  const xm = (x0 + x1) / 2,
+    zm = (z0 + z1) / 2;
+  return [
+    [xm, z0 - 3],
+    [x1 + 3, zm],
+    [xm, z1 + 3],
+    [x0 - 3, zm],
+  ].flatMap(([x, z], side) => (onFootprint(x, z) ? [] : [side]));
+}
+
+// The main building is cut into rectangular ranges along its own outline and courtyard edges.
+const westFace = X(8, 9);
+const northLine = Z(9, 10);
+const notchWest = X(32, 33);
+const courtNorth = HZ(0, 9);
+const courtEast = HX(8, 9);
+const southEdge = Z(33, 34);
+const middleEast = X(18, 19, 31);
+const eastRangeWest = X(22, 23);
+const ranges = [
+  [westFace, northLine, notchWest, courtNorth],
+  [courtEast, courtNorth, notchWest, southEdge],
+  [HX(7), HZ(7, 8), courtEast, Math.min(o[35][1], o[36][1])],
+  [X(10, 11), Z(13, 14), X(16, 17), northLine],
+  [notchWest, northLine, middleEast, Z(31, 32)],
+  [middleEast, Z(21, 22), eastRangeWest, Z(23, 24)],
+  [eastRangeWest, Z(25, 26), X(26, 27), Z(27, 28)],
+  [middleEast, Z(23, 24), eastRangeWest, Z(27, 28)],
+  [Math.max(o[30][0], o[31][0]), Z(27, 28), X(28, 29), Math.min(o[29][1], o[30][1])],
 ];
+const stones = [t.ash, t.cool, t.warm];
+// Ranges at least 30 m deep carry the tall hall tier; the rest carry the low tier.
+const halls = ranges.map((bounds, i) => {
+  const [x0, z0, x1, z1] = bounds;
+  const base = footingBase(bounds);
+  const tall = Math.min(x1 - x0, z1 - z0) >= 30;
+  const roof = tall ? tallRoof : lowRoof;
+  return {
+    bounds,
+    tall,
+    base,
+    waist: base + 0.5 * (roof - base),
+    roof,
+    lift: [Math.min(4, 0.09 * (x1 - x0)), Math.min(4, 0.09 * (z1 - z0))],
+    stone: stones[i % 3],
+    windows: exteriorSides(bounds),
+  };
+});
+const area = ({ bounds: [x0, z0, x1, z1] }) => (x1 - x0) * (z1 - z0);
+const crowned = halls.filter((hall) => hall.tall).toSorted((a, b) => area(b) - area(a));
 
 function foldedEnd(out, detail, x, zc, spread, lower, upper, normal) {
   const mid = lower + (upper - lower) * 0.52;
@@ -365,111 +367,118 @@ function sunLedges(out, detail, span) {
   }
 }
 
-function lowerRooms(out, detail) {
-  const rows = [
-    [-43.35, -10.7, 31.66, 29.1, 4.0, 7.55],
-    [-73.25, 17.81, 18.0, 39.0, 2.63, 5.64],
-    [33.25, 21.0, 85.0, 38.9, 2.05, 6.14],
-    [26.5, -24.75, 87.88, 3.83, 2.58, 6.1],
-    [3.52, -59.25, 27.7, -6.66, 0.48, 5.6],
-    [-87.85, 28.8, -49.7, 37.48, 0.5, 4.08],
-  ];
-  for (const [x0, z0, x1, z1, bottom, top] of rows) {
-    box(out, 'concrete', [x0, bottom - 0.98, z0], [x1, top, z1], t.ashDark);
-    box(
-      out,
-      'trim',
-      [x0 - 0.43, top - 0.36, z0 - 0.42],
-      [x1 + 0.42, top + 0.16, z1 + 0.73],
-      t.pale,
-    );
-    if (detail > 0) {
-      const a = rectangle([x0, z0 - 0.07, x1, z1 + 0.07], bottom + 0.36);
-      const b = rectangle([x0, z0 - 0.07, x1, z1 + 0.07], top - 0.48);
-      band(out, a, b, 2, 0.03, 0.95, Math.max(4, Math.round((x1 - x0) / 4.3)), t.glass, detail);
-    }
-  }
-}
+// The Annex is the outline's western rectangle; the low link is the outline strip between the
+// Annex and the courtyard, topped at PLATEAU's 8.2 m low-part height.
+const annexRect = [X(48, 49), Z(49, 50), X(38, 39, 42, 43), Z(43, 44, 47, 48)];
+const linkRect = [X(50, 51), Z(0, 51), HX(3, 4, 5), Z(49, 50)];
+const lobby = [X(39, 42), Z(39, 40), X(40, 41), Z(41, 42)];
 
 function annex(out, detail) {
+  const [ax0, az0, ax1, az1] = annexRect.map((v, i) => v + (i < 2 ? 1.5 : -1.5));
+  const bounds = [ax0, az0, ax1, az1];
+  const base = footingBase(annexRect);
   trapezoid(out, detail, {
-    bounds: [-155.65, 41.7, -88.7, 86.65],
-    base: 0.8,
+    bounds,
+    base,
     waist: 7.25,
     roof: 13.5,
     lift: [1.67, 3.37],
     stone: t.annex,
-    windows: [0, 2, 3],
+    windows: exteriorSides(annexRect),
   });
-  box(out, 'concrete', [-125.84, 2.04, 31.68], [-89.24, 8.67, 45.12], t.cool);
-  box(out, 'trim', [-126.07, 8.63, 31.38], [-88.91, 9.12, 45.29], t.pale);
+  const [lx0, lz0, lx1, lz1] = linkRect;
+  const linkBase = footingBase(linkRect) - 0.4;
+  box(out, 'concrete', [lx0, linkBase, lz0], [lx1, 8.2, lz1], t.cool);
+  box(out, 'trim', [lx0 - 0.23, 8.16, lz0 - 0.3], [lx1 + 0.33, 8.65, lz1 + 0.17], t.pale);
+  // A lantern ridge centred on the Annex rectangle, inset from its eaves.
+  const depth = az1 - az0,
+    zc = (az0 + az1) / 2;
   const y0 = 13.52;
-  let lo = rectangle([-153.17, 53.3, -91.06, 72.83], y0);
-  let hi = rectangle([-153.17, 59.4, -91.06, 65.68], 15.2);
+  const lo = rectangle([ax0 + 2.5, zc - 0.21 * depth, ax1 - 2.5, zc + 0.21 * depth], y0);
+  const hi = rectangle([ax0 + 2.5, zc - 0.07 * depth, ax1 - 2.5, zc + 0.07 * depth], 15.2);
   fascia(out, lo, hi, t.seam, t.warm);
-  box(out, 'roofMetal', [-147.42, 15.18, 60.3], [-96.4, 16.32, 64.8], t.seam);
-  box(out, 'trim', [-143.1, 16.29, 60.58], [-100.41, 17.01, 64.72], t.pale);
+  box(out, 'roofMetal', [ax0 + 8, 15.18, zc - 2.25], [ax1 - 8, 16.32, zc + 2.25], t.seam);
+  box(out, 'trim', [ax0 + 12.5, 16.29, zc - 2.07], [ax1 - 12.5, 17.01, zc + 2.07], t.pale);
   if (detail > 0)
-    for (const x of [-145.8, -137.8, -129.8, -121.8, -113.8, -105.8, -97.8])
-      box(out, 'roofMetal', [x, 13.55, 68.72], [x + 2.65, 14.11, 72.33], t.ventilator);
+    for (let i = 0; i < 7; i++) {
+      const x = ax0 + 10 + (i * (ax1 - ax0 - 22.65)) / 6;
+      box(out, 'roofMetal', [x, 13.55, zc + 5.6], [x + 2.65, 14.11, zc + 9.2], t.ventilator);
+    }
   if (detail === 0) return;
-  // Three visible faces and a band of glazed lower access at the Annex entrance.
-  box(out, 'concrete', [-93.55, 0.01, 45.28], [-87.65, 4.52, 61.83], t.ashDark);
-  box(out, 'glass', [-87.72, 0.35, 46.51], [-87.61, 3.38, 60.64], t.glass);
+  // Glazed lobby filling the outline's eastern projection, with an apron outside it.
+  const [px0, pz0, px1, pz1] = lobby;
+  box(out, 'concrete', [ax1, 0.01, pz0], [px1, 4.52, pz1], t.ashDark);
+  box(out, 'glass', [px1 - 0.07, 0.35, pz0 + 2], [px1 + 0.04, 3.38, pz1 - 2], t.glass);
   surface(
     out,
     'trim',
     [
-      [-87.67, 0.34, 45.2],
-      [-83.24, 0.19, 44.9],
-      [-83.24, 0.22, 61.56],
-      [-87.67, 0.34, 61.83],
+      [px1 - 0.02, 0.34, o[36][1]],
+      [px1 + 4.43, 0.19, o[36][1]],
+      [px1 + 4.43, 0.22, pz1],
+      [px1 - 0.02, 0.34, pz1],
     ],
     [0, 1, 0],
     t.pale,
   );
   if (detail > 1)
-    for (let z = 47.25; z < 61; z += 1.62)
-      beam(out, 'trim', [-87.55, 0.37, z], [-87.55, 3.36, z], 0.12, 0.13, t.edge);
+    for (let z = pz0 + 2.1; z < pz1 - 2; z += 1.62)
+      beam(out, 'trim', [px1 + 0.12, 0.37, z], [px1 + 0.12, 3.36, z], 0.12, 0.13, t.edge);
 }
 
+// West arrival: the covered walk spans the outline's narrow western wing, and the entrance faces
+// the end of OpenStreetMap footway 473990227 on the outline's west face.
+const westWing = [X(6, 7), Z(7, 8), westFace, Z(1, 2)];
+const pavilion = [X(4, 5), Z(5, 6), X(3, 6), Z(3, 4)];
+const entryZ = 3.59;
+
 function arrival(out, detail) {
-  // The photographed entrance sits on the upper west forecourt. The separate lower links meet the Annex and pond.
+  const [wx0, wz0, wx1, wz1] = westWing;
+  const [e0, e1] = [entryZ - 10, entryZ + 10];
   surface(
     out,
     'trim',
     [
-      [-61.52, 3.58, -5.77],
-      [-49.91, 3.87, -5.77],
-      [-49.91, 3.87, 18.2],
-      [-61.52, 3.61, 18.2],
+      [westFace - 6, 3.58, e0],
+      [westFace, 3.87, e0],
+      [westFace, 3.87, e1],
+      [westFace - 6, 3.61, e1],
     ],
     [0, 1, 0],
     t.pale,
   );
-  box(out, 'trim', [-50.19, 3.72, -5.77], [-44.78, 3.87, 18.2], t.pale);
-  box(out, 'concrete', [-50.14, 3.82, -4.81], [-43.35, 7.37, 19.0], t.ashDark);
-  box(out, 'glass', [-50.29, 3.86, -2.83], [-50.11, 6.98, 16.94], t.glass);
+  box(out, 'concrete', [westFace - 0.8, 3.82, e0 + 1], [westFace + 4.8, 7.37, e1 - 1], t.ashDark);
+  box(out, 'glass', [westFace - 0.95, 3.86, e0 + 2.4], [westFace - 0.77, 6.98, e1 - 2.4], t.glass);
   if (detail > 0)
-    for (let z = -2.7; z < 17.1; z += 2.15)
-      box(out, 'trim', [-50.33, 3.86, z], [-50.05, 7.02, z + 0.17], t.edge);
+    for (let z = e0 + 2.5; z < e1 - 2.3; z += 2.15)
+      box(out, 'trim', [westFace - 0.99, 3.86, z], [westFace - 0.71, 7.02, z + 0.17], t.edge);
   if (detail > 1)
-    for (const z of [6.2, 10.52]) {
-      box(out, 'trim', [-50.38, 4.91, z], [-50.18, 5.03, z + 1.5], t.edge);
-      box(out, 'trim', [-50.38, 4.87, z + 0.72], [-50.18, 5.31, z + 0.81], t.edge);
+    for (const z of [entryZ - 2.9, entryZ + 1.4]) {
+      box(out, 'trim', [westFace - 1.04, 4.91, z], [westFace - 0.84, 5.03, z + 1.5], t.edge);
+      box(out, 'trim', [westFace - 1.04, 4.87, z + 0.72], [westFace - 0.84, 5.31, z + 0.81], t.edge);
     }
-  box(out, 'concrete', [-125.21, 7.61, 6.93], [-48.13, 8.74, 19.2], t.warm);
-  box(out, 'roof', [-124.8, 8.72, 7.22], [-48.18, 9.01, 18.91], t.roof);
+  box(out, 'concrete', [wx0, 7.61, wz0 + 0.4], [wx1, 8.74, wz1 - 0.4], t.warm);
+  box(out, 'roof', [wx0 + 0.4, 8.72, wz0 + 0.69], [wx1 - 0.05, 9.01, wz1 - 0.69], t.roof);
   const count = detail > 0 ? 10 : 2;
+  const zc = (wz0 + wz1) / 2;
   for (let i = 0; i < count; i++) {
-    const x = -121.5 + (i * 69) / (count - 1);
-    beam(out, 'trim', [x, 7.68, 8.27], [x + 2.0, 3.13, 13.14], 0.83, 0.72, t.edge);
-    beam(out, 'trim', [x, 7.68, 17.62], [x + 2.0, 3.13, 13.14], 0.83, 0.72, t.edge);
+    const x = wx0 + 3 + (i * (wx1 - wx0 - 8)) / (count - 1);
+    beam(out, 'trim', [x, 7.68, wz0 + 1.34], [x + 2.0, 3.13, zc], 0.83, 0.72, t.edge);
+    beam(out, 'trim', [x, 7.68, wz1 - 1.34], [x + 2.0, 3.13, zc], 0.83, 0.72, t.edge);
   }
+  // PLATEAU records the far end of the wing as a separate 4.1 m building.
+  const [px0, pz0, px1, pz1] = pavilion;
+  const grade = avg([3, 4, 5, 6].map((k) => o[k][2]));
+  box(out, 'concrete', [px0, grade - 0.5, pz0], [px1, grade + 4.1, pz1], t.cool);
   if (detail === 0) return;
-  box(out, 'trim', [3.55, -0.07, 30.98], [12.91, 2.03, 55.29], t.edge);
-  box(out, 'trim', [-5.2, -0.1, 59.97], [12.92, 0.56, 66.38], t.pale);
-  const terrace = { n: 7, x0: -3.1, x1: 12.89, z: 55.27, y: 2.05 };
+  // Garden terrace on the dry land between the outline and OpenStreetMap pond way 473990226:
+  // the notch west of the pond's east arm (x 16.77), then the landing down to its west inlet.
+  const pondEast = 16.77 - 0.5,
+    pondWest = -10.5 + 0.5,
+    shore = 57.5;
+  box(out, 'trim', [notchWest, -0.07, Z(31, 32)], [pondEast, 2.03, southEdge], t.edge);
+  box(out, 'trim', [pondWest, -0.07, southEdge], [pondEast, 2.05, shore], t.edge);
+  const terrace = { n: 7, x0: pondWest, x1: pondEast, z: shore, y: 2.05 };
   for (let j = 0; j < terrace.n; j++) {
     const { x0, x1, z, y, n } = terrace;
     box(
@@ -480,40 +489,55 @@ function arrival(out, detail) {
       t.pale,
     );
   }
-  box(out, 'trim', [12.87, -0.16, 30.95], [13.2, 2.1, 55.27], t.warm);
+  box(out, 'trim', [pondWest, -0.1, shore + 7 * 0.67], [pondEast, 0.56, 65.8], t.pale);
 }
 
 function skylineShape(out, detail) {
   perimeterBase(out, detail);
-  lowerRooms(out, detail);
   for (const vol of halls) trapezoid(out, detail, vol);
   annex(out, detail);
   arrival(out, detail);
-  for (const args of [
-    [-49.05, 13.85, 10.21, 4.23, 23.55, -1],
-    [30.1, 15.2, 9.61, 4.0, 21.53, 1],
-    [77.6, 13.4, 15.7, 3.5, 21.86, 1],
-    [-72.8, 41.35, 7.04, 1.99, 13.66, -1],
-  ])
-    foldedEnd(out, detail, ...args);
-  if (detail > 0) {
-    for (const args of [
-      [-45.9, -4.4, 24.7, 7.78],
-      [43.4, 82.97, 44.38, 3.92],
-      [-70.2, 4.71, 47.88, 3.25],
-    ])
-      sunLedges(out, detail, args);
+  // Folded concrete end frames on the exterior short ends of the tall ranges.
+  for (const { bounds, base, roof, tall, windows } of halls) {
+    if (!tall) continue;
+    const [x0, z0, x1, z1] = bounds;
+    for (const side of [1, 3])
+      if (windows.includes(side))
+        foldedEnd(
+          out,
+          detail,
+          side === 1 ? x1 + 0.35 : x0 - 0.35,
+          (z0 + z1) / 2,
+          0.4 * (z1 - z0),
+          base + 0.9,
+          roof + 0.25,
+          side === 1 ? 1 : -1,
+        );
   }
-  // Narrow service crowns rise behind flat horizontal eaves.
-  box(out, 'concrete', [-17.5, 8.9, 8.22], [-11.7, 27.8, 15.76], t.edge);
-  box(out, 'concrete', [56.1, 8.7, 9.25], [61.05, 25.65, 15.21], t.pale);
   if (detail > 0) {
-    for (const [x0, z0, x1, z1, y] of [
-      [-70.6, 35.8, 6.2, 47.15, 13.65],
-      [-55, -30.8, -3.2, -13.0, 14.82],
-      [39.77, 33.1, 84.8, 45.12, 12.63],
-      [35.4, -49.25, 62.51, -25.64, 15.0],
-    ]) {
+    // Sun ledges along the exterior garden (+Z) faces of the low ranges.
+    for (const { bounds, base, waist, lift, tall, windows } of halls) {
+      if (tall || !windows.includes(2)) continue;
+      const [x0, , x1, z1] = bounds;
+      const y = base + 2.6;
+      const face = z1 - 0.48 - ((lift[1] - 0.48) * (y - base)) / (waist - base);
+      sunLedges(out, detail, [x0 + 2, x1 - 2, face + 0.4, y]);
+    }
+  }
+  // Service crowns centred on the two largest tall ranges; the first reaches the measured top.
+  for (const [i, { bounds }] of crowned.slice(0, 2).entries()) {
+    const [x0, z0, x1, z1] = bounds;
+    const xm = (x0 + x1) / 2,
+      zm = (z0 + z1) / 2;
+    const top = i ? (tallRoof + measuredTop) / 2 : measuredTop;
+    box(out, 'concrete', [xm - 3, 8.9, zm - 3.75], [xm + 3, top, zm + 3.75], i ? t.pale : t.edge);
+  }
+  if (detail > 0) {
+    // Roof bar grids on every low-tier range, inset 2 m from its eaves.
+    for (const { bounds, roof, tall } of halls) {
+      if (tall) continue;
+      const [x0, z0, x1, z1] = bounds.map((v, i) => v + (i < 2 ? 2 : -2));
+      const y = roof + 0.22;
       beam(out, 'trim', [x0, y, z0], [x1, y, z0], 0.17, 0.26, t.edge);
       beam(out, 'trim', [x0, y, z1], [x1, y, z1], 0.17, 0.26, t.edge);
       for (let x = x0 + 1.6; x < x1; x += detail > 1 ? 3.08 : 12.9)

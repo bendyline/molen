@@ -10,7 +10,12 @@
  */
 
 import type { ArchFacadeDetails } from './archstyle-types';
-import { buildFacadeDetails, buildPorch, type FacadeDetailWindow } from './facade-details';
+import {
+  buildFacadeDetails,
+  buildPorch,
+  type FacadeDetailWindow,
+  roomInFront,
+} from './facade-details';
 import { distancePointToSegment } from './geometry2d';
 import type { BuildingOpening } from './interior-types';
 import type { MeshBufferBuilder } from './mesh-buffers';
@@ -123,6 +128,13 @@ export interface FacadeInput {
   seamEdges?: ReadonlySet<number>;
   /** Outer-ring edges that are party walls: no windows, bands, ornament or entrance. */
   blindEdges?: ReadonlySet<number>;
+  /**
+   * Room in front of outer-ring walls a road passes close to, meters by edge index
+   * (wall-room.ts): a veranda, awnings, a porch, door steps and balconies on such a wall reach no
+   * farther, and are left off where too little room is left for them. Walls not listed have room
+   * to spare.
+   */
+  wallRoom?: ReadonlyMap<number, number>;
   /** Ground frontage supplied by structural door/window openings. */
   openGroundEdges?: ReadonlySet<number>;
   structuralOpenings?: readonly {
@@ -1069,7 +1081,14 @@ export function buildFacade(input: FacadeInput, out: MeshBufferBuilder): FacadeS
         end = center + entrance.width / 2;
       input = { ...input, entranceReservation: { edge: entranceEdge.key, start, end } };
       if (input.groundAt !== undefined && input.plainEntrance !== true) {
-        entranceStoop = planStoop(wall, start, end, input.base + 0.035, input.groundAt);
+        entranceStoop = planStoop(
+          wall,
+          start,
+          end,
+          input.base + 0.035,
+          input.groundAt,
+          roomInFront(input, entranceEdge.key),
+        );
         if (entranceStoop !== undefined)
           input = { ...input, stoops: [...(input.stoops ?? []), entranceStoop] };
       }

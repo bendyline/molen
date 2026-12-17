@@ -10,3 +10,5 @@ The architect’s floor plans and completed photographs show a cloverleaf lower 
 | [Geometry preview](preview.png) | Daylight CPU view, SHA-256 `d4718a2eb7f1ae326bea6d1aacbd15f1db25bf7bca5d19ab0c6e6c258df2936d`. |
 
 The approved placement moves the tower about 70 m south to the registered footprint and turns the canopy toward the circular courtyard. The renderer removes three fully covered World One polygons. It retains the shared podium and World View. The 10.2 m entrance datum and lowered landing ramp seat the door and canopy against the paved court. Three final World Explorer views cover skyline, entry and west podium. [Native review](native-placement-review.json) · [Reference record](reference-rights/sources.json)
+
+Commercial imagery references were removed on 2026-12-15. The model frame now turns the canopy toward the centre of the OSM tree ring around the circular entry court (heading 1.7590 to 1.7883 rad); the tower outlines are re-expressed so they stay on the OSM footprint. The views above show the earlier canopy direction.

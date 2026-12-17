@@ -7,7 +7,6 @@ import {
   extrude,
   facade,
   fbox,
-  opening,
   outwardRing,
   quad4,
   rgb,
@@ -30,9 +29,9 @@ const carved = rgb('a39b8a');
 const walking = rgb('8b8881');
 const damp = rgb('736d5e');
 const timber = rgb('83705c');
-const shadow = rgb('45433a');
 const earth = rgb('697955');
-const plans = controls.photoTraces;
+// OpenStreetMap plans in the site frame; see site-controls.json osmSources.
+const plans = controls.osmPlans;
 const ringCenter = (ring) =>
   ring.reduce(([x, z], [u, v]) => [x + u / ring.length, z + v / ring.length], [0, 0]);
 
@@ -151,10 +150,17 @@ function lodge(out, plan, top, lod) {
     if (lod) fbox(out, 'dressed', F, 0, F.length, high - 0.12, high + 0.04, -0.795, 0.026, carved);
   }
   if (lod === 0) return;
-  const long = wallFace(plan[0], plan[1]);
+  // Cross walls run inward from the longest side, across the mapped depth.
+  const sides = plan.map((a, i) => wallFace(a, plan[(i + 1) % plan.length]));
+  const long = sides.reduce((best, side) => (side.length > best.length ? side : best));
+  const depth = Math.max(
+    ...plan.map(
+      ([x, z]) => (x - long.origin[0]) * long.normal[0] + (z - long.origin[1]) * long.normal[1],
+    ),
+  );
   for (const frac of [0.28, 0.56, 0.77]) {
     const a = long.P(long.length * frac, top, 0.12),
-      b = long.P(long.length * frac, top, 10.8);
+      b = long.P(long.length * frac, top, depth - 0.12);
     const F = wallFace([a[0], a[2]], [b[0], b[2]]);
     fbox(out, 'fill', F, 0, F.length, top - 0.12, top + 0.72, -0.58, 0, damp);
     if (lod >= 2)
@@ -220,29 +226,9 @@ function causeway(out, from, to, y0, y1, width, lod) {
   }
 }
 
-function casemates(out, lod) {
-  const edge = wallFace(plans.centralBastion[15], plans.centralBastion[14]);
-  const F = wallFace(horizontalPoint(edge, 0, 0.93), horizontalPoint(edge, edge.length, 0.93));
-  for (let i = 0; i < 6; i++) {
-    const u = 2.9 + ((i + 0.5) * (F.length - 5.8)) / 6;
-    opening(out, F, u, -0.28, 1.12, 1.76, {
-      head: 'round',
-      frameSlot: 'dressed',
-      glassSlot: 'fill',
-      frame: carved,
-      glass: shadow,
-      frameWidth: 0.14,
-      frameDepth: 0.077,
-      glassDepth: 0.011,
-      mullions: 0,
-      transoms: 0,
-      archSteps: lod >= 3 ? 12 : 7,
-    });
-  }
-}
-
+// The gate stands at the tunnel mouth where the mapped approach meets the rampart.
 function gateway(out, lod) {
-  const route = plans.outerBridge;
+  const route = plans.approach;
   const approach = wallFace(route.at(-2), route.at(-1));
   const F = facade(route.at(-1), approach.normal);
   const width = 1.27,
@@ -336,21 +322,19 @@ function easternBank(out, lod) {
 
 function build(out, lod) {
   const mesh = withFootprintCaps(out);
-  terrace(mesh, plans.centralBastion, -1.47, 3.67, lod, { access: plans.outerBridge });
-  terrace(mesh, plans.westCurtain, -2.55, 1.05, lod);
-  terrace(mesh, plans.southCurtain, -2.38, 1.34, lod);
-  terrace(mesh, plans.easternEarthwork, -0.36, 3.35, lod, {
+  terrace(mesh, plans.rampart, -1.47, 3.67, lod, { access: plans.approach });
+  terrace(mesh, plans.lunette, -0.36, 3.35, lod, {
     parapet: false,
     trim: false,
     capSlot: 'turf',
     capColor: earth,
   });
   easternBank(mesh, lod);
-  lodge(mesh, plans.barracks, -0.37, lod);
-  lodge(mesh, plans.magazine, -1.75, lod);
+  lodge(mesh, plans.cuarteles, -0.37, lod);
+  lodge(mesh, plans.alojamientoDelCastellano, -0.37, lod);
   roundLookout(mesh, plans.westTower, -2.19, lod);
   gateway(mesh, lod);
-  const bridge = plans.outerBridge;
+  const bridge = plans.approach;
   const bridgeGrade = [3.33, 3.29, 3.47, 3.69];
   for (let i = 1; i < bridge.length; i++) {
     causeway(
@@ -363,7 +347,6 @@ function build(out, lod) {
       lod,
     );
   }
-  if (lod) casemates(mesh, lod);
 }
 
 export const buildSkyline = (out) => build(out, 0);

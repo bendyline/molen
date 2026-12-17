@@ -119,8 +119,10 @@ Rendered wildlife is not voiced, except that crows are scheduled where the pack 
 
 Decisions taken on the recommendations below (the owner may reverse any): CC0 and generated only,
 no CC BY pack; chase view outside, held near; birds fall back to the regional bed where no curated
-recording sings; scripted synthesis yes, AI services no; indistinct crowd only, no bells or calls
-to prayer; loudness compressed, no "realistic" switch; H for the horn.
+recording sings; scripted synthesis yes, AI services no (revised 2026-12-15: generated audio is
+acceptable when its tool is documented and its terms allow a CC0 release; see the README's "Adding
+sounds"); indistinct crowd only, no bells or calls to prayer; loudness compressed, no "realistic"
+switch; H for the horn.
 
 Still open:
 

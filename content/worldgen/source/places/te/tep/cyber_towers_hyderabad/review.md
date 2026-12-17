@@ -14,3 +14,5 @@ The native footprint shifts the model center about 35 m from the provisional lan
 Deterministic geometry generation, runtime import verification, a valid portable scene and 30 simulated ticks passed.
 
 [Native placement review](native-placement-review.json) · [Credited references](reference-rights/sources.json) · [Summary preview](preview.png)
+
+Commercial imagery references were removed on 2026-12-15.

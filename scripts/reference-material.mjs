@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 
 // Research references and raw source downloads: reference photos and scans, plans, scanned books,
-// terrain source tiles, and the verbatim text of a document. No generator reads them (the asset
+// terrain source tiles, saved web pages, and the verbatim text of a document. No generator reads them (the asset
 // build's dependency records show it), so they are not build inputs. They are scratch: Git ignores
 // them, nothing keeps or publishes them, and no check needs them. What stays in Git is the record of
 // them: where each came from, when it was read, what was taken from it and what its license said
@@ -16,7 +16,16 @@ const DIRECTORIES = new Set([
   'terrain-sources',
 ]);
 const ANYWHERE = /\.(?:pdf|tiff?)$/;
-const TEXT = /\.(?:json|md|txt|py|mjs|js|csv|html?|xml|tfw|prj|asc|ya?ml|geojson|svg)$/;
+const TEXT = /\.(?:json|md|txt|py|mjs|js|csv|xml|tfw|prj|asc|ya?ml|geojson|svg)$/;
+// A saved web page is a copy of the page, like its PDF, wherever a bundle keeps its sources. Its record
+// (address, hash, the page's own words on rights, the facts taken from it) is JSON beside it.
+const PAGE = /\.html?$/;
+const SOURCE_FOLDERS = new Set([
+  ...DIRECTORIES,
+  'reference-rights',
+  'primary-source',
+  'map-sources',
+]);
 // The verbatim text of a report, paper or specification is a copy of it, like its PDF: the facts read
 // from it stay in Git with its URL and hash, the copy does not. A name that starts with a year is a
 // transcribed title page or credit of an old printed work, which is rights evidence and stays.
@@ -29,6 +38,7 @@ export function isReferenceMaterial(path) {
   const parts = path.split('/');
   const name = parts.at(-1);
   if (parts.at(-2) === 'reference-rights' && VERBATIM.test(name)) return true;
+  if (PAGE.test(name) && parts.slice(1, -1).some((part) => SOURCE_FOLDERS.has(part))) return true;
   return (
     parts.slice(1, -1).some((part) => DIRECTORIES.has(part)) &&
     name.includes('.') &&
