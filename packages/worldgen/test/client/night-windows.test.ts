@@ -640,6 +640,87 @@ describe('night window layers', () => {
     night.dispose();
   });
 
+  it('lights a seeded window by its wall, floor and bay, wherever it sits and however drawn', () => {
+    const SEED = 0xbeef;
+    const quad = (builder: MeshBufferBuilder, x0: number, x1: number, u0: number, u1: number) =>
+      builder.addQuad(
+        'window',
+        'palette:#53657a',
+        [
+          [x0, 0, 0],
+          [x1, 0, 0],
+          [x1, 1, 0],
+          [x0, 1, 0],
+        ],
+        [0, 0, 1],
+        [
+          [u0, 0],
+          [u1, 0],
+          [u1, 1],
+          [u0, 1],
+        ],
+        [0.2, 0.3, 0.4],
+      );
+    /** A floor of eight bays, after `before` unseeded windows: as windows of their own or a strip. */
+    const floor = (before: number, strip: boolean) => {
+      const builder = new MeshBufferBuilder();
+      for (let i = 0; i < before; i++) quad(builder, i * 2 - 40, i * 2 - 39, 0, 1);
+      builder.setNightSeed(SEED);
+      if (strip) quad(builder, 0, 24, 0, 8);
+      else for (let bay = 0; bay < 8; bay++) quad(builder, bay * 3, bay * 3 + 1.2, bay, bay + 1);
+      builder.setNightSeed(0);
+      return builder.finalize();
+    };
+    const night = new NightWindowLighting();
+    const materials = createVertexColorMaterialSet();
+    materials.nightWindows = night;
+    /** The seeded glass's cells in the overlay: whole for a strip, each lit window's own else. */
+    const seeded = (layer: THREE.Mesh): Set<number> => {
+      const pane = layer.geometry.getAttribute(NIGHT_PANE_ATTRIBUTE);
+      const cell = layer.geometry.getAttribute(NIGHT_CELL_ATTRIBUTE);
+      const bays = new Set<number>();
+      for (let v = 0; v < pane.count; v++)
+        if (Math.round(pane.getX(v) * 255) + 256 * Math.round(pane.getY(v) * 255) === SEED)
+          bays.add(Math.floor(cell.getX(v)));
+      return bays;
+    };
+    const uploaded = (buffers: ReturnType<typeof floor>) => {
+      const mesh = buffersToObject3D(buffers, materials);
+      const bays = seeded(mesh.children[0] as THREE.Mesh);
+      disposeWorldgenObject(mesh);
+      return bays;
+    };
+    const prepared = (buffers: ReturnType<typeof floor>) => {
+      const lod = createBuildingDetailLod(buffers, materials, materials.materialFor('wall', ''), {
+        maxPixelError: 2,
+        viewportHeight: 700,
+      });
+      // The windows before stand in a cell of their own, west of the floor's.
+      const bays = new Set<number>();
+      for (const cell of lod.children)
+        for (const bay of seeded(cell.children[0]?.children[0] as THREE.Mesh)) bays.add(bay);
+      disposeWorldgenObject(lod);
+      return bays;
+    };
+    // The windows lit at the evening peak: as the shader lights a strip's cells.
+    const share = Math.round(0.55 * 255) / 255 + 1e-6;
+    const lit = new Set(
+      [0, 1, 2, 3, 4, 5, 6, 7].filter((bay) => nightWindowHash(nightCellKey(SEED, bay, 0)) < share),
+    );
+    expect(lit.size).toBeGreaterThan(0);
+    expect(lit.size).toBeLessThan(8);
+    for (const before of [0, 7]) {
+      expect(uploaded(floor(before, false))).toEqual(lit);
+      expect(prepared(floor(before, false))).toEqual(lit);
+      // A strip of the floor is kept whole, its corners at cells 0 and 8, and the shader lights
+      // the cells between by the same seed.
+      expect(uploaded(floor(before, true))).toEqual(new Set([0, 8]));
+      expect(prepared(floor(before, true))).toEqual(new Set([0, 8]));
+    }
+    materials.dispose?.();
+    night.dispose();
+  });
+
   it("lights a plain shell's walls a building at a time, in cells a bay by a storey", () => {
     // Walls laid out as terrain extrudes a footprint: six vertices a wall, unindexed, U meters
     // round the ring and V meters up; a roof's triangles before them.

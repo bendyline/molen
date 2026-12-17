@@ -26,6 +26,7 @@ import {
 } from '@bendyline/molen-client/navigation';
 import { exportVideo } from '@bendyline/molen-client/video';
 import {
+  airportStandClear,
   ambientContentFromTypes,
   composeEarthGroundGrading,
   createAirportTerrainGrading,
@@ -2337,6 +2338,26 @@ async function main(): Promise<void> {
               pose.position[2] / metersPerUnit,
             );
             return { longitude, latitude, occupied: pose.occupied, speed: pose.speed };
+          },
+          // A building drawn there that the plan never saw (the layouts keep clear only what
+          // OpenStreetMap maps on the aprons).
+          blocked: (stand) => {
+            const [x, z] = wgs84ToWebMercator(stand.longitude, stand.latitude);
+            const hits =
+              worldgen?.buildingsNear(x * metersPerUnit, z * metersPerUnit, stand.radius) ?? [];
+            if (hits.length === 0) return false;
+            const outlines = hits.flatMap((hit) =>
+              hit.outlines.map((ring) =>
+                ring.map(([px, pz]) => webMercatorToWgs84(px / metersPerUnit, pz / metersPerUnit)),
+              ),
+            );
+            return !airportStandClear(stand, outlines);
+          },
+          // Admitted once the ground and buildings around the stand are drawn, so `blocked`
+          // judges it by them.
+          ready: (stand) => {
+            const [x, z] = wgs84ToWebMercator(stand.longitude, stand.latitude);
+            return stream.isAreaReady(x * metersPerUnit, z * metersPerUnit, stand.radius);
           },
         })
       : undefined;

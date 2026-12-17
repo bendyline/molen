@@ -23,7 +23,11 @@ export const QUANTIZED_MAX = 32767;
 
 export interface PreparedBuildingCell {
   key: string;
-  /** Normalized offsets from `center`, (x, y, z, pad) per vertex, in units of `positionScale`. */
+  /**
+   * Normalized offsets from `center`, (x, y, z, pad) per vertex, in units of `positionScale`.
+   * The pad carries the vertex's night seed (`MeshBuffers.nightSeeds`, 0 for none) as its 16
+   * bits: read it as `positions[v * 4 + 3] & 0xffff` (`cellNightSeed`). Nothing draws it.
+   */
   positions: Int16Array;
   /** Meters per normalized unit (uniform on every axis): the object scale a renderer applies. */
   positionScale: number;
@@ -172,6 +176,10 @@ export function prepareBuildingCells(buffers: MeshBuffers, cellSize = 512): Prep
       }
       uvs[index * 2] = buffers.uvs[old * 2] as number;
       uvs[index * 2 + 1] = buffers.uvs[old * 2 + 1] as number;
+      // The position's pad component carries its night seed (which of its windows are lit); an
+      // Int16Array keeps all 16 bits, as two's complement past 32767.
+      if (buffers.nightSeeds !== undefined)
+        positions[index * CELL_VERTEX_STRIDE + 3] = buffers.nightSeeds[old] as number;
       // The color's pad component carries the vertex's night row (who lives behind it).
       if (buffers.rows !== undefined)
         colors[index * CELL_VERTEX_STRIDE + 3] = buffers.rows[old] as number;
@@ -191,6 +199,11 @@ export function prepareBuildingCells(buffers: MeshBuffers, cellSize = 512): Prep
       bounds,
     };
   });
+}
+
+/** A prepared cell vertex's night seed, 0 for none (see `PreparedBuildingCell.positions`). */
+export function cellNightSeed(positions: Int16Array, vertex: number): number {
+  return (positions[vertex * CELL_VERTEX_STRIDE + 3] as number) & 0xffff;
 }
 
 export function buildingCellTransferables(cells: readonly PreparedBuildingCell[]): ArrayBuffer[] {

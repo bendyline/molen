@@ -41,10 +41,14 @@ export function buffersToObject3D(
   geometry.setAttribute('color', packedColorAttribute(buffers.colors));
   geometry.setIndex(new THREE.BufferAttribute(buffers.indices, 1));
   const rows = buffers.rows;
+  const seeds = buffers.nightSeeds;
   const night = materials.nightWindows?.createGeometry(
     geometry,
     buffers.groups.filter((g) => g.slot === 'window'),
-    rows !== undefined ? { rowOf: (vertex) => rows[vertex] as number } : {},
+    {
+      ...(rows !== undefined ? { rowOf: (vertex: number) => rows[vertex] as number } : {}),
+      ...(seeds !== undefined ? { seedOf: (vertex: number) => seeds[vertex] as number } : {}),
+    },
   );
   const list = bindMaterialGroups(geometry, buffers.groups, materials);
   geometry.computeBoundingSphere();

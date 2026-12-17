@@ -208,7 +208,7 @@ import {
   type EarthInstrument,
 } from './aircraft';
 import { EarthAirfields, type EarthPlace } from './airfields';
-import { EarthAirportPopulation } from './airport-population';
+import { airportStandClear, EarthAirportPopulation } from './airport-population';
 import { createAirportTerrainGrading } from './airport-terrain';
 import { withEarthAirports } from './airports';
 import {
@@ -6377,18 +6377,40 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               },
               remove: (id) => ownedApi.remove(id),
               pose: (id) => ownedApi.pose(id),
-              // A map override has taken the ground: its buildings and props stand there now.
               blocked: (stand) => {
+                // A map override has taken the ground: its buildings and props stand there now.
                 const reach = stand.radius / 111_195;
                 const across = reach / Math.max(0.05, Math.cos((stand.latitude * Math.PI) / 180));
-                return (
+                if (
                   overrideSet.query([
                     stand.longitude - across,
                     stand.latitude - reach,
                     stand.longitude + across,
                     stand.latitude + reach,
                   ]).length > 0
+                )
+                  return true;
+                // A building drawn there that the plan never saw (the layouts keep clear only what
+                // OpenStreetMap maps on the aprons; a package's building detail can add others).
+                const [x, z] = toWorld(stand.latitude, stand.longitude);
+                const hits = stack?.worldgen?.buildingsNear(x, z, stand.radius) ?? [];
+                if (hits.length === 0) return false;
+                const outlines = hits.flatMap((hit) =>
+                  hit.outlines.map((ring) =>
+                    ring.map(([px, pz]): [number, number] => {
+                      const { longitude, latitude } = toLatLon(px, pz);
+                      return [longitude, latitude];
+                    }),
+                  ),
                 );
+                return !airportStandClear(stand, outlines);
+              },
+              // Admitted once the ground and buildings around the stand are drawn, so `blocked`
+              // judges it by them: else a plane could park before the building it stands in.
+              ready: (stand) => {
+                if (!stack) return false;
+                const [x, z] = toWorld(stand.latitude, stand.longitude);
+                return stack.stream.isAreaReady(x, z, stand.radius);
               },
             },
             (error) => emit('message', { text: `Airport aircraft: ${String(error)}` }),

@@ -63,6 +63,12 @@ export interface MeshBuffers {
    * renderer's lit-window schedule. Absent when every vertex is 0.
    */
   rows?: Uint8Array;
+  /**
+   * Each vertex's night seed (`MeshBufferBuilder.setNightSeed`): which windows of its glass are
+   * lit, by a hash of the seed and the window's cell, the same however the buffer was built
+   * around it. 0 is none (a renderer derives one); absent when every vertex is 0.
+   */
+  nightSeeds?: Uint16Array;
   indices: Uint32Array;
   groups: MeshGroup[];
   vertexCount: number;

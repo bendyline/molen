@@ -26,6 +26,8 @@ interface Part {
   colors: number[];
   /** Each vertex's night row (`setNightRow`). */
   rows: number[];
+  /** Each vertex's night seed (`setNightSeed`). */
+  seeds: number[];
   indices: number[];
   /**
    * The part's whole content once other builders' geometry is appended to it (`append`); the
@@ -34,7 +36,7 @@ interface Part {
   merged: MergedPart | undefined;
 }
 
-type TypedNumbers = Float64Array | Uint32Array | Uint8Array;
+type TypedNumbers = Float64Array | Uint32Array | Uint16Array | Uint8Array;
 
 /** A typed array that grows by doubling, read through `view()`. */
 class GrowableNumbers<T extends TypedNumbers> {
@@ -75,10 +77,14 @@ class GrowableNumbers<T extends TypedNumbers> {
   }
 }
 
-type PartArrays<T> = Record<'positions' | 'normals' | 'uvs' | 'colors' | 'rows' | 'indices', T>;
+type PartArrays<T> = Record<
+  'positions' | 'normals' | 'uvs' | 'colors' | 'rows' | 'seeds' | 'indices',
+  T
+>;
 
 const float64 = (length: number): Float64Array => new Float64Array(length);
 const uint8 = (length: number): Uint8Array => new Uint8Array(length);
+const uint16 = (length: number): Uint16Array => new Uint16Array(length);
 const uint32 = (length: number): Uint32Array => new Uint32Array(length);
 
 /**
@@ -90,7 +96,7 @@ const uint32 = (length: number): Uint32Array => new Uint32Array(length);
  * share one 4 GiB pointer-compression cage, which five generation workers' garbage helped fill
  * until the page ran out of memory ("Out of Memory" after ten minutes over Rome). Typed arrays
  * keep their contents outside it. Positions, normals and UVs stay doubles, so every value is the
- * one the plain arrays held; colors, night rows and indices are small integers.
+ * one the plain arrays held; colors, night rows, night seeds and indices are small integers.
  */
 class MergedPart {
   readonly positions: GrowableNumbers<Float64Array>;
@@ -98,6 +104,7 @@ class MergedPart {
   readonly uvs: GrowableNumbers<Float64Array>;
   readonly colors: GrowableNumbers<Uint8Array>;
   readonly rows: GrowableNumbers<Uint8Array>;
+  readonly seeds: GrowableNumbers<Uint16Array>;
   readonly indices: GrowableNumbers<Uint32Array>;
 
   constructor(initial?: {
@@ -106,6 +113,7 @@ class MergedPart {
     uvs: Float64Array;
     colors: Uint8Array;
     rows: Uint8Array;
+    seeds: Uint16Array;
     indices: Uint32Array;
   }) {
     this.positions = new GrowableNumbers(float64, initial?.positions);
@@ -113,6 +121,7 @@ class MergedPart {
     this.uvs = new GrowableNumbers(float64, initial?.uvs);
     this.colors = new GrowableNumbers(uint8, initial?.colors);
     this.rows = new GrowableNumbers(uint8, initial?.rows);
+    this.seeds = new GrowableNumbers(uint16, initial?.seeds);
     this.indices = new GrowableNumbers(uint32, initial?.indices);
   }
 
@@ -124,6 +133,7 @@ class MergedPart {
     this.uvs.addAll(source.uvs);
     this.colors.addAll(source.colors);
     this.rows.addAll(source.rows);
+    this.seeds.addAll(source.seeds);
     this.indices.addAll(source.indices, offset);
   }
 
@@ -134,6 +144,7 @@ class MergedPart {
       uvs: this.uvs.view(),
       colors: this.colors.view(),
       rows: this.rows.view(),
+      seeds: this.seeds.view(),
       indices: this.indices.view(),
     };
   }
@@ -187,6 +198,8 @@ export class MeshBufferBuilder {
   private readonly parts = new Map<string, Part>();
   /** The night row every vertex emitted from now on carries (0 by default). */
   private nightRow = 0;
+  /** The night seed every vertex emitted from now on carries (0, none, by default). */
+  private nightSeed = 0;
 
   /**
    * Who lives behind the windows of what is emitted next, as a night row 0-15 (a renderer's
@@ -195,6 +208,18 @@ export class MeshBufferBuilder {
    */
   setNightRow(row: number): void {
     this.nightRow = Math.max(0, Math.min(15, Math.round(row)));
+  }
+
+  /**
+   * Whose lit windows the glass emitted next shows, as a 16-bit seed (1-65535; 0, the default,
+   * is none): a renderer lights each window cell by a hash of its pane's seed and the cell. A
+   * facade gives each wall's floor of windows its own, from the building and the wall alone, so
+   * the same windows light alike whatever else was built beside them and in whatever order (a
+   * renderer without a seed derives one from where the pane sits in the buffer). A buffer whose
+   * vertices are all 0 carries no seeds at all.
+   */
+  setNightSeed(seed: number): void {
+    this.nightSeed = Number.isFinite(seed) ? Math.round(seed) & 0xffff : 0;
   }
 
   private slotPart(slot: MaterialSlot, ref: string): Part {
@@ -210,6 +235,7 @@ export class MeshBufferBuilder {
         uvs: [],
         colors: [],
         rows: [],
+        seeds: [],
         indices: [],
         merged: undefined,
       };
@@ -235,6 +261,7 @@ export class MeshBufferBuilder {
     part.uvs = Array.from(content.uvs);
     part.colors = Array.from(content.colors);
     part.rows = Array.from(content.rows);
+    part.seeds = Array.from(content.seeds);
     part.indices = Array.from(content.indices);
     part.merged = undefined;
   }
@@ -253,6 +280,7 @@ export class MeshBufferBuilder {
     else part.uvs.push(uv[0] / scale[0], uv[1] / scale[1]);
     part.colors.push(toByte(color[0]), toByte(color[1]), toByte(color[2]));
     part.rows.push(this.nightRow);
+    part.seeds.push(this.nightSeed);
     return index;
   }
 
@@ -324,6 +352,7 @@ export class MeshBufferBuilder {
       part.uvs.push(0, 0);
       part.colors.push(r, g, b);
       part.rows.push(this.nightRow);
+      part.seeds.push(this.nightSeed);
     }
     for (let i = 0; i + 2 < indices.length; i += 3) {
       const ia = indices[i] as number;
@@ -423,6 +452,7 @@ export class MeshBufferBuilder {
           target.uvs = [];
           target.colors = [];
           target.rows = [];
+          target.seeds = [];
           target.indices = [];
         }
         target.merged = merged;
@@ -440,19 +470,23 @@ export class MeshBufferBuilder {
   compact(): void {
     let floats = 0;
     let bytes = 0;
+    let shorts = 0;
     let ints = 0;
     for (const part of this.parts.values()) {
       if (part.merged !== undefined) continue;
       floats += part.positions.length + part.normals.length + part.uvs.length;
       bytes += part.colors.length + part.rows.length;
+      shorts += part.seeds.length;
       ints += part.indices.length;
     }
-    if (floats + bytes + ints === 0) return;
+    if (floats + bytes + shorts + ints === 0) return;
     const floatData = new Float64Array(floats);
     const byteData = new Uint8Array(bytes);
+    const shortData = new Uint16Array(shorts);
     const intData = new Uint32Array(ints);
     let floatAt = 0;
     let byteAt = 0;
+    let shortAt = 0;
     let intAt = 0;
     const takeFloats = (values: readonly number[]): Float64Array => {
       floatData.set(values, floatAt);
@@ -463,6 +497,11 @@ export class MeshBufferBuilder {
       byteData.set(values, byteAt);
       byteAt += values.length;
       return byteData.subarray(byteAt - values.length, byteAt);
+    };
+    const takeShorts = (values: readonly number[]): Uint16Array => {
+      shortData.set(values, shortAt);
+      shortAt += values.length;
+      return shortData.subarray(shortAt - values.length, shortAt);
     };
     for (const part of this.parts.values()) {
       if (part.merged !== undefined) continue;
@@ -475,6 +514,7 @@ export class MeshBufferBuilder {
         uvs: takeFloats(part.uvs),
         colors: takeBytes(part.colors),
         rows: takeBytes(part.rows),
+        seeds: takeShorts(part.seeds),
         indices: intData.subarray(intAt - part.indices.length, intAt),
       });
       part.positions = [];
@@ -482,6 +522,7 @@ export class MeshBufferBuilder {
       part.uvs = [];
       part.colors = [];
       part.rows = [];
+      part.seeds = [];
       part.indices = [];
     }
   }
@@ -537,6 +578,7 @@ export class MeshBufferBuilder {
       part.uvs.length = (positions / 3) * 2;
       part.colors.length = positions;
       part.rows.length = positions / 3;
+      part.seeds.length = positions / 3;
       part.indices.length = indices;
     }
   }
@@ -591,6 +633,8 @@ export class MeshBufferBuilder {
     const colors = new Uint8Array(vertexTotal * 3);
     const rows = new Uint8Array(vertexTotal);
     let anyRow = false;
+    const seeds = new Uint16Array(vertexTotal);
+    let anySeed = false;
     const indices = new Uint32Array(indexTotal);
     const groups: MeshGroup[] = [];
     let vertexOffset = 0;
@@ -607,6 +651,14 @@ export class MeshBufferBuilder {
         if (row !== 0) {
           rows[vertexOffset + v] = row;
           anyRow = true;
+        }
+      }
+      const partSeeds = content.seeds;
+      for (let v = 0; v < partSeeds.length; v++) {
+        const seed = partSeeds[v] as number;
+        if (seed !== 0) {
+          seeds[vertexOffset + v] = seed;
+          anySeed = true;
         }
       }
       const partIndices = content.indices;
@@ -628,6 +680,7 @@ export class MeshBufferBuilder {
       uvs,
       colors,
       ...(anyRow ? { rows } : {}),
+      ...(anySeed ? { nightSeeds: seeds } : {}),
       indices,
       groups,
       vertexCount: vertexTotal,
