@@ -193,6 +193,11 @@ export class MarkerLayer {
   private gl: WebGL2RenderingContext | undefined;
   /** WebGL2: the marker whose draw a query is measuring right now (one query runs at a time). */
   private measuring: MarkerEntry | undefined;
+  /**
+   * WebGL2: a restored context is the same object as the lost one, but its queries died with it
+   * and are refused, so they never answer: every marker's occlusion stood as it was at the loss.
+   */
+  private readonly onContextRestored = (): void => this.forgetQueries();
 
   constructor(
     private readonly host: MarkerHost,
@@ -426,7 +431,23 @@ export class MarkerLayer {
     if (this.disposed) return;
     this.disposed = true;
     for (const [id, entry] of this.entries) this.remove(id, entry);
+    this.watchContext(undefined);
     this.object.removeFromParent();
+  }
+
+  /** WebGL2: drop every query, those of a context that is gone or was lost. */
+  private forgetQueries(): void {
+    for (const entry of this.entries.values()) {
+      entry.query = undefined;
+      entry.queryPending = false;
+    }
+    this.measuring = undefined;
+  }
+
+  /** WebGL2: hear `gl`'s restores (and stop hearing the last context's). */
+  private watchContext(gl: WebGL2RenderingContext | undefined): void {
+    this.gl?.canvas?.removeEventListener?.('webglcontextrestored', this.onContextRestored);
+    gl?.canvas?.addEventListener?.('webglcontextrestored', this.onContextRestored);
   }
 
   private worldPerPixel(viewportHeight: number): number {
@@ -496,10 +517,8 @@ export class MarkerLayer {
       if (gl === undefined) return;
       if (this.gl !== gl) {
         // A new context (the renderer was replaced): queries from the old one are gone.
-        for (const other of this.entries.values()) {
-          other.query = undefined;
-          other.queryPending = false;
-        }
+        this.forgetQueries();
+        this.watchContext(gl);
         this.gl = gl;
       }
       entry.query ??= gl.createQuery() ?? undefined;

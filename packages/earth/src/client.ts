@@ -67,7 +67,11 @@ export {
   runwayLights,
 } from './client/airport-lights';
 export type { EarthAirportPopulationHost, EarthAirportStand } from './client/airport-population';
-export { EarthAirportPopulation, planAirportApron } from './client/airport-population';
+export {
+  airportStandClear,
+  EarthAirportPopulation,
+  planAirportApron,
+} from './client/airport-population';
 export { createAirportTerrainGrading } from './client/airport-terrain';
 export {
   createEarthAirports,

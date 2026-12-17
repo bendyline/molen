@@ -2583,6 +2583,12 @@ The fleet and parking positions are simulated, not live aircraft tracking or exa
 A stand on ground a map override has taken (the override's bounds, grown by the aircraft's
 clearance) is left empty, and an unclaimed aircraft parked there is removed when the override is
 set; `EarthAirportPopulationHost.blocked` is the hook for a host composing its own loop.
+So is a stand where a building the view draws would stand within a metre of the airframe's
+footprint: the layouts keep clear only the buildings OpenStreetMap maps on the aprons, and a
+terrain package can draw others there (a building-detail tier with Google Open Buildings
+footprints, say). `airportStandClear` is that test. A stand is admitted only once the ground and
+buildings around it are on screen (`EarthAirportPopulationHost.ready`), so no aircraft parks
+before the building it would stand in.
 
 Walk to an aircraft's door and press **R** to board, **I** to start, and **Z/C** to adjust
 power. The same aircraft taxis and flies away; its original stand remains empty for the session.

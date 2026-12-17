@@ -28,7 +28,9 @@ type Call = [name: string, ...args: unknown[]];
 
 /**
  * Just enough of a WebGL 2 context and of three's renderer for the target: every call is recorded
- * in order, objects are tagged by kind, and a framebuffer is complete unless `complete` says no.
+ * in order, objects are tagged by kind and by the context that made them (`context`, a count of
+ * restores: an object of an earlier one is dead, as a real context refuses it), and a framebuffer
+ * is complete unless `complete` says no.
  */
 function fakeRenderer(
   options: {
@@ -43,7 +45,8 @@ function fakeRenderer(
   let made = 0;
   let lastSamples = 0;
   let lost = false;
-  const make = (kind: string) => () => ({ kind, id: ++made });
+  let context = 0;
+  const make = (kind: string) => () => ({ kind, id: ++made, context });
   const methods: Record<string, unknown> = {
     ...GL,
     createFramebuffer: make('framebuffer'),
@@ -122,6 +125,14 @@ function fakeRenderer(
     lose: (value: boolean) => {
       lost = value;
     },
+    /** The context comes back: a new one as far as its objects go, and the canvas says so. */
+    restore: () => {
+      lost = false;
+      context++;
+      listeners.get('webglcontextrestored')?.();
+    },
+    /** Which context is live: objects made under another are dead. */
+    context: () => context,
     current: () => current,
   };
 }
@@ -309,12 +320,53 @@ describe('FloatDepthTarget', () => {
     expect(target.begin()).toBe(false);
     expect(target.present()).toBe(false);
     expect(fake.named('setRenderTarget')).toHaveLength(0);
-    fake.lose(false);
-    fake.listeners.get('webglcontextrestored')?.();
+    fake.restore();
     expect(target.begin()).toBe(true);
     // Everything of the lost context went with it: built again, nothing deleted.
     expect(fake.named('createFramebuffer')).toHaveLength(2);
     expect(fake.named('deleteFramebuffer')).toHaveLength(0);
+    expect(fake.named('deleteProgram')).toHaveLength(0);
+  });
+
+  it('copies to the canvas with a program and vertex array of the restored context', () => {
+    const fake = fakeRenderer();
+    const target = FloatDepthTarget.create(fake.renderer, true) as FloatDepthTarget;
+    fake.lose(true);
+    fake.restore();
+    fake.calls.length = 0;
+    expect(target.begin()).toBe(true);
+    expect(target.present()).toBe(true);
+    // Kept from before, the program and vertex array were refused, and the frame never reached
+    // the canvas.
+    const live = (call: Call | undefined) =>
+      (call?.[1] as { context?: number } | undefined)?.context;
+    expect(live(fake.named('state.useProgram')[0])).toBe(fake.context());
+    expect(live(fake.named('bindVertexArray')[0])).toBe(fake.context());
+    expect(fake.named('drawArrays')).toEqual([['drawArrays', GL.TRIANGLES, 0, 3]]);
+    // Built once: the next frame copies with the same ones.
+    target.begin();
+    target.present();
+    expect(fake.named('createProgram')).toHaveLength(1);
+    expect(fake.named('createVertexArray')).toHaveLength(1);
+    // Released with the target, as the first ones would have been.
+    target.dispose();
+    expect(live(fake.named('deleteProgram')[0])).toBe(fake.context());
+    expect(live(fake.named('deleteVertexArray')[0])).toBe(fake.context());
+  });
+
+  it('draws the frame on the canvas where a restored context will not build the copy', () => {
+    const fake = fakeRenderer();
+    const target = FloatDepthTarget.create(fake.renderer, true) as FloatDepthTarget;
+    fake.restore();
+    (
+      fake.renderer.getContext() as unknown as { getProgramParameter: () => boolean }
+    ).getProgramParameter = () => false;
+    fake.calls.length = 0;
+    expect(target.begin()).toBe(false);
+    // Three keeps drawing into the canvas, and nothing is presented.
+    expect(fake.current()).toBeNull();
+    expect(target.present()).toBe(false);
+    expect(fake.named('deleteProgram')).toHaveLength(1);
   });
 
   it('releases everything once', () => {

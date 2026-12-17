@@ -384,6 +384,31 @@ describe('lamp field', () => {
     ).toThrow(RangeError);
   });
 
+  it('marks a beam without highlights by its reach’s sign, and lights the same', () => {
+    const field = new LampField();
+    field.setView({ anchor: [0, 0, 0], eye: [0, 2, 0], focus: [0, 0, 40], intensity: 0 });
+    const flood = {
+      position: [0, 1, 0] as const,
+      direction: [0, -1, 0] as const,
+      intensity: 0.22,
+      reach: 1.6,
+      cone: -1,
+      near: 0.3,
+    };
+    const point = new THREE.Vector3(0, 0.2, 0.6);
+    const toward = new THREE.Vector3(0, 0, -1);
+    field.setBeams([flood]);
+    const glossy = beamLight(field, point, toward);
+    expect(field.uniforms.molenLampBeams.value[2]?.w).toBe(1.6);
+    field.setBeams([{ ...flood, highlights: false }]);
+    expect(field.uniforms.molenLampBeams.value[2]?.w).toBe(-1.6);
+    expect(beamLight(field, point, toward)).toEqual(glossy);
+    expect(glossy[0]).toBeGreaterThan(0);
+    // The glint, and only the glint, reads the sign.
+    expect(LAMP_FIELD_GLSL).toContain('float(b)<cap && tint.w>0.0 && facing>0.0');
+    field.dispose();
+  });
+
   it('adds the light to the direct diffuse of every lit shader kind, and leaves unlit ones', () => {
     const field = new LampField();
     for (const kind of ['standard', 'physical', 'lambert', 'phong', 'toon'] as const) {

@@ -114,9 +114,18 @@ export function installWebGpuLampField(
       const rough = coated
         ? mix(roughness, min(roughness, clearcoatRoughness), clearcoat.mul(0.6))
         : roughness;
-      const highlight = (index: F, incident: V3, toLamp: V3, facing: F, inverse: F) => {
+      const highlight = (
+        index: F,
+        incident: V3,
+        toLamp: V3,
+        facing: F,
+        inverse: F,
+        // A beam's reach: negative marks one without highlights (a flight deck's flood).
+        reach?: F,
+      ) => {
         if (!specular) return;
-        If(index.lessThan(fade.w).and(rough.lessThan(0.72)).and(facing.greaterThan(0)), () => {
+        const shown = index.lessThan(fade.w).and(rough.lessThan(0.72)).and(facing.greaterThan(0));
+        If(reach === undefined ? shown : shown.and(reach.greaterThan(0)), () => {
           const h = eye.add(toLamp.mul(inverse)).toVar();
           const nh = max(0, dot(normal, h)).mul(inverseSqrt(max(dot(h, h), 0.0001)));
           const a = max(rough.mul(rough), 0.055);
@@ -238,7 +247,7 @@ export function installWebGpuLampField(
             )
             .toVar() as unknown as V3;
           total.addAssign(incident);
-          highlight(float(b) as F, incident, toLamp as V3, facing as F, inverse as F);
+          highlight(float(b) as F, incident, toLamp as V3, facing as F, inverse as F, tint.w as F);
         });
       });
       if (specular) (specular as V3 & { addAssign(node: unknown): void }).addAssign(highlights);

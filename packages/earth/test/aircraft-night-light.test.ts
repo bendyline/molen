@@ -138,6 +138,34 @@ describe('aircraft light on the world', () => {
     lighting.dispose();
   });
 
+  it('keeps every steady beam in its slot while strobes and beacon flash, the flood unglossed', () => {
+    const { world, visual, record, lighting } = scene();
+    world.spawnRaw(
+      {
+        transform: { pos: [1000, 0, 2030], rot: [0, 0, 0, 1] },
+        vehicle: { spec: { length: 4.6, width: 1.8, height: 1.45 } },
+        vehicleState: { speed: 10 },
+      },
+      'car',
+    );
+    const seat = { ...chase, camera: [1000.3, 101.75, 2000.35] } as const;
+    for (const id of ['land-left', 'land-right', 'flood']) visual.levels[index(visual, id)] = 1;
+    lighting.update(seat);
+    // Landing, flood, then the car's pair.
+    expect(record.beams.map((beam) => beam.reach)).toEqual([420, 1.6, undefined, undefined]);
+    const steady = structuredClone(record.beams);
+    for (const id of ['strobe-left', 'strobe-right', 'beacon'])
+      visual.levels[index(visual, id)] = 1;
+    lighting.update(seat);
+    // The field gives highlights to its leading beams by slot: a flash ahead of the flood moved
+    // it past that cap, so its glint came and went with the strobes.
+    expect(record.beams.slice(0, 4)).toEqual(steady);
+    expect(record.beams.slice(4).map((beam) => beam.reach)).toEqual([9, 11, 11]);
+    expect(record.beams[1]?.highlights).toBe(false);
+    expect(record.beams[0]?.highlights).toBeUndefined();
+    lighting.dispose();
+  });
+
   it('throws nothing by day, where the glows alone show', () => {
     const { visual, record, lighting } = scene();
     visual.levels.fill(1);

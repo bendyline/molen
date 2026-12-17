@@ -171,6 +171,8 @@ export interface FacadeStats {
 }
 
 const WINDOW_PROUD = 0.03;
+/** The `nightSeed` floor of door lights: below any storey a slope exposes. */
+const DOOR_FLOOR = -1024;
 const FLOOR_LINE_HEIGHT = 0.12;
 const MIN_STOREFRONT_LENGTH = 2;
 
@@ -208,7 +210,10 @@ function edgeOf(
   };
 }
 
-/** Quad on the wall plane between distances s0..s1 along the edge and heights y0..y1. */
+/**
+ * Quad on the wall plane between distances s0..s1 along the edge and heights y0..y1. Glass
+ * passes its `nightSeed`: which of its windows are lit at night.
+ */
 function wallQuad(
   edge: Edge,
   proud: number,
@@ -220,6 +225,7 @@ function wallQuad(
   surface: WallSurface,
   out: MeshBufferBuilder,
   sill?: RGB,
+  seed?: number,
 ): void {
   const ox = edge.normal[0] * proud;
   const oz = edge.normal[2] * proud;
@@ -228,6 +234,7 @@ function wallQuad(
     y,
     edge.a[1] + edge.dir[1] * s + oz,
   ];
+  if (seed !== undefined) out.setNightSeed(seed);
   out.addQuad(
     surface.slot,
     surface.ref,
@@ -237,6 +244,34 @@ function wallQuad(
     sill ?? surface.color,
     surface.color,
   );
+  if (seed !== undefined) out.setNightSeed(0);
+}
+
+const NIGHT_SALT = 0x6e1647;
+
+/**
+ * The night seed (`MeshBufferBuilder.setNightSeed`, 1-65535) of a wall's glass on one floor, or
+ * at one `spot` on it (a door's light): from the building's facade salt and the wall alone. A
+ * renderer lights each window by a hash of its glass's seed and its cell, and each window is its
+ * bay's cell of the floor (`bayUv`), drawn as a pane of its own or as one of a strip's. So a
+ * window keeps its light when the batch around the building changes, when the building is drawn
+ * at another tier, and when its floor turns from punched windows to a budget strip. Seeded by
+ * the window's place in the batch instead, every window in view was lit afresh each time a
+ * host built the batch again round a moving viewer.
+ */
+function nightSeed(salt: number, edgeKey: number, floor: number, spot = 0): number {
+  const floorKey = Math.imul(floor | 0, 0x9e3779b1) ^ (spot | 0);
+  return (hashCoord(edgeKey, floorKey, salt ^ NIGHT_SALT) % 65535) + 1;
+}
+
+/** UVs of a single window: its bay's cell of its floor's row (`nightSeed`). */
+function bayUv(bay: number): [Vec2, Vec2, Vec2, Vec2] {
+  return [
+    [bay, 0],
+    [bay + 1, 0],
+    [bay + 1, 1],
+    [bay, 1],
+  ];
 }
 
 /** A display or curtain catches warm light below a cooler reflection. The glass stays
@@ -567,6 +602,7 @@ function buildWindows(
         input.relief
           ? windowSill(input.window.color, unit01(input.salt, 91 + edge.key))
           : undefined,
+        nightSeed(input.salt, edge.key, floor),
       );
       stats.storefronts++;
       if (input.details) layout.push({ s0, s1, y0, y1, floor, bay: 0, storefront: true });
@@ -596,6 +632,8 @@ function buildWindows(
         ],
         input.window,
         out,
+        undefined,
+        nightSeed(input.salt, edge.key, floor),
       );
       stats.windows += bays;
       if (input.details)
@@ -622,6 +660,7 @@ function buildWindows(
       // One pane per bay, edge to edge: from a distance a floor of windows reads as a row.
       const s0 = start + (input.bayWidth - width) / 2;
       const s1 = start + bays * input.bayWidth - (input.bayWidth - width) / 2;
+      // Cell k is bay k, lit as that bay's own window is when the floor is drawn in full.
       wallQuad(
         edge,
         WINDOW_PROUD,
@@ -637,6 +676,8 @@ function buildWindows(
         ],
         input.window,
         out,
+        undefined,
+        nightSeed(input.salt, edge.key, floor),
       );
       stats.windows += bays;
       return;
@@ -662,12 +703,13 @@ function buildWindows(
         centre + width / 2,
         y0,
         y0 + height,
-        UNIT_UV,
+        bayUv(bay),
         input.window,
         out,
         input.relief && floor === 0 && !grid
           ? windowSill(input.window.color, unit01(hash, 37))
           : undefined,
+        nightSeed(input.salt, edge.key, floor),
       );
       stats.windows++;
       if (input.details)
@@ -816,6 +858,8 @@ function drawEntrance(
     return;
   }
   const panes = style === 'double' ? 2 : 1;
+  // A door's lights are lit together, by where on its wall the door stands.
+  const seed = nightSeed(input.salt, edge.key, DOOR_FLOOR, Math.round(start * 100));
   for (let pane = 0; pane < panes; pane++) {
     const centre = start + ((pane + 0.5) * width) / panes;
     const half = (width / panes) * 0.3;
@@ -829,6 +873,8 @@ function drawEntrance(
       UNIT_UV,
       input.window,
       out,
+      undefined,
+      seed,
     );
     if (plain) continue;
     wallQuad(
@@ -930,7 +976,16 @@ function buildLowerStoreys(
   const panes = storefront
     ? Math.max(1, Math.round(bayWidth / Math.min(bayWidth, windows.width)))
     : 1;
-  const glaze = (s0: number, s1: number, y0: number, y1: number, count: number): void => {
+  // A bay's glass is its cells of the storey's row: `count` panes from bay * count.
+  const glaze = (
+    s0: number,
+    s1: number,
+    y0: number,
+    y1: number,
+    count: number,
+    bay: number,
+    level: number,
+  ): void => {
     wallQuad(
       edge,
       WINDOW_PROUD,
@@ -939,13 +994,15 @@ function buildLowerStoreys(
       y0,
       y1,
       [
-        [0, 0],
-        [count, 0],
-        [count, 1],
-        [0, 1],
+        [bay * count, 0],
+        [(bay + 1) * count, 0],
+        [(bay + 1) * count, 1],
+        [bay * count, 1],
       ],
       input.window,
       out,
+      undefined,
+      nightSeed(input.salt, edge.key, -level),
     );
     glazingFrame(edge, input, out, s0, s1, y0, y1, count);
   };
@@ -1003,11 +1060,11 @@ function buildLowerStoreys(
           );
           // A transom of glass over the door, as the shopfront either side of it.
           const t0 = bottom + LOWER_DOOR_HEIGHT + 0.15;
-          if (top - 0.35 - t0 >= 0.3) glaze(w0, w1, t0, top - 0.35, panes);
+          if (top - 0.35 - t0 >= 0.3) glaze(w0, w1, t0, top - 0.35, panes, bay, level);
           continue;
         }
       }
-      glaze(w0, w1, y0, y1, panes);
+      glaze(w0, w1, y0, y1, panes, bay, level);
       stats.windows++;
     }
   }

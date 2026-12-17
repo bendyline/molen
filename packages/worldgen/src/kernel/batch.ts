@@ -1143,6 +1143,8 @@ export function worldgenTransferables(output: WorldgenBatchOutput): ArrayBuffer[
       output.buildings.normals,
       output.buildings.uvs,
       output.buildings.colors,
+      ...(output.buildings.rows !== undefined ? [output.buildings.rows] : []),
+      ...(output.buildings.nightSeeds !== undefined ? [output.buildings.nightSeeds] : []),
       output.buildings.indices,
     ]) {
       if (array.buffer instanceof ArrayBuffer) buffers.push(array.buffer);

@@ -3,6 +3,7 @@ import type { AircraftData } from '@bendyline/molen-schema';
 import { pointInPolygon } from '@bendyline/molen-terrain/kernel';
 import { describe, expect, it, vi } from 'vitest';
 import {
+  airportStandClear,
   EarthAirportPopulation,
   type EarthAirportStand,
   planAirportApron,
@@ -200,6 +201,106 @@ describe('airport apron population', () => {
     }
     expect(spawn).toHaveBeenCalled();
     expect(spawn.mock.calls.every(([stand]) => stand.id.startsWith('apron:SBBE:'))).toBe(true);
+    population.dispose();
+  });
+  it('judges a stand by its airframe footprint against buildings the plan never saw', () => {
+    const stand = planAirportApron(airport, layout, ENTITY_TYPES).find((s) =>
+      s.type.endsWith('.boeing_737_800'),
+    );
+    if (!stand) throw new Error('No 737 stand');
+    const [halfLength, halfSpan] = halves(stand);
+    expect([stand.length / 2, stand.span / 2]).toEqual([halfLength, halfSpan]);
+    // Metres along the nose (u) and across the wings (v) → WGS84, on the stand's heading.
+    const sx = 111_195 * Math.cos((stand.latitude * Math.PI) / 180);
+    const at = (u: number, v: number): [number, number] => {
+      const east = u * Math.sin(stand.heading) + v * Math.cos(stand.heading);
+      const north = u * Math.cos(stand.heading) - v * Math.sin(stand.heading);
+      return [stand.longitude + east / sx, stand.latitude + north / 111_195];
+    };
+    /** A square `size` metres across, centred `u`, `v` from the stand, closed as tiles draw them. */
+    const square = (u: number, v: number, size: number) => {
+      const h = size / 2;
+      return [
+        at(u - h, v - h),
+        at(u + h, v - h),
+        at(u + h, v + h),
+        at(u - h, v + h),
+        at(u - h, v - h),
+      ];
+    };
+    expect(airportStandClear(stand, [])).toBe(true);
+    // Under the fuselage, or the whole airframe inside a hangar-sized one.
+    expect(airportStandClear(stand, [square(0, 0, 8)])).toBe(false);
+    expect(airportStandClear(stand, [square(0, 0, 200)])).toBe(false);
+    // Off a wingtip: 0.5 m is too near, 2 m clear (the default gap is a metre).
+    expect(airportStandClear(stand, [square(0, halfSpan + 0.5 + 5, 10)])).toBe(false);
+    expect(airportStandClear(stand, [square(0, halfSpan + 2 + 5, 10)])).toBe(true);
+    expect(airportStandClear(stand, [square(0, halfSpan + 2 + 5, 10)], 3)).toBe(false);
+    // Beyond the footprint's corner but inside the clearance circle: the box decides.
+    const diagonal = Math.hypot(halfLength, halfSpan);
+    const out = (diagonal + 2.5) / diagonal;
+    expect(Math.hypot(halfLength * out, halfSpan * out)).toBeLessThan(stand.radius);
+    expect(airportStandClear(stand, [square(halfLength * out, halfSpan * out, 1)])).toBe(true);
+    // One overlapping outline among clear ones blocks it; degenerate rings do not.
+    expect(
+      airportStandClear(stand, [
+        square(0, halfSpan + 20, 10),
+        square(halfLength - 1, 0, 4),
+        [at(0, 0), at(1, 1)],
+      ]),
+    ).toBe(false);
+  });
+  it('holds back a stand the host is not ready for without holding back the rest', async () => {
+    const stands = planAirportApron(airport, layout, ENTITY_TYPES);
+    const observer = stands[0];
+    if (!observer) throw new Error('No stands');
+    const poses = new Map<
+      string,
+      { latitude: number; longitude: number; occupied: boolean; speed: number }
+    >();
+    const spawn = vi.fn((stand: EarthAirportStand) => {
+      poses.set(stand.id, { ...stand, occupied: false, speed: 0 });
+      return true;
+    });
+    const remove = vi.fn((id: string) => poses.delete(id));
+    const data: EarthAirports = {
+      layouts: [layout],
+      layoutsIn: async () => [layout],
+      attribution: [],
+      at: async () => [airport],
+      inBounds: async () => [airport],
+      augment: async (tile) => tile,
+    };
+    // The nearest stand's ground is still streaming.
+    const waiting = new Set([observer.id]);
+    let streaming = false;
+    const population = new EarthAirportPopulation(data, ENTITY_TYPES, {
+      spawn,
+      remove,
+      pose: (id) => poses.get(id),
+      ready: (stand) => !streaming && !waiting.has(stand.id),
+    });
+    for (let n = 0; n < 4; n++) {
+      population.update(n * 1000, observer);
+      await flush();
+    }
+    expect(spawn.mock.calls.length).toBeGreaterThanOrEqual(3);
+    expect(spawn.mock.calls.some(([stand]) => stand.id === observer.id)).toBe(false);
+    // Nothing is ready (a refresh under way, say): parked aircraft stay, and none are added.
+    streaming = true;
+    const parked = [...poses.keys()];
+    for (let n = 4; n < 7; n++) {
+      population.update(n * 1000, observer);
+      await flush();
+    }
+    expect(remove).not.toHaveBeenCalled();
+    expect([...poses.keys()]).toEqual(parked);
+    // Once it is drawn, the nearest stand is admitted.
+    streaming = false;
+    waiting.clear();
+    population.update(7000, observer);
+    await flush();
+    expect(spawn.mock.calls.some(([stand]) => stand.id === observer.id)).toBe(true);
     population.dispose();
   });
   it('leaves a stand the host says is taken empty, and clears an aircraft parked on one', async () => {

@@ -105,6 +105,7 @@ const page = `
   requestAnimationFrame(frame);
   window.consoleLayout = () => Object.fromEntries(vehicleConsole.layout?.rects ?? []);
   window.consoleShowing = () => vehicleConsole.showing;
+  window.consoleDrawing = () => vehicleConsole.drawing;
 `;
 
 /** Bundle the page and open it in a fresh browser with a console of the given display. */
@@ -206,6 +207,56 @@ it('works an aircraft console with two touches at once, a slide, a throw and a h
     expect((await read()).power).toBe(power);
     // The page never scrolled or zoomed under the touches.
     expect(await tab.evaluate(() => scrollY)).toBe(0);
+    expect(errors).toEqual([]);
+  } finally {
+    await browser.close();
+  }
+});
+
+it('outlines its controls while its context is lost, and draws them again once it is back', async () => {
+  const { browser, context, tab, errors, read } = await open('touch', {
+    viewport: { width: 852, height: 393 },
+    hasTouch: true,
+    isMobile: true,
+  });
+  try {
+    type Rect = { left: number; top: number; width: number; height: number };
+    const drawing = () => tab.evaluate('window.consoleDrawing()') as Promise<boolean>;
+    // A lost console shows each control's zone as an outline labelled with its id.
+    const outlined = () => tab.getByText('throttle', { exact: true }).count();
+    const stripDisplay = () =>
+      tab.locator('canvas.molen-console-strip').evaluate((e) => (e as HTMLElement).style.display);
+    // The strip's own context, as WebKit takes every context of a page at once (an iPad in flight).
+    const loseContext = (action: 'loseContext' | 'restoreContext') =>
+      tab.evaluate((call) => {
+        const strip = document.querySelector('canvas.molen-console-strip') as HTMLCanvasElement;
+        const gl = strip.getContext('webgl2') as WebGL2RenderingContext;
+        const extension = gl.getExtension('WEBGL_lose_context') as WEBGL_lose_context;
+        (window as unknown as { loseStrip?: WEBGL_lose_context }).loseStrip ??= extension;
+        (window as unknown as { loseStrip: WEBGL_lose_context }).loseStrip[call]();
+      }, action);
+    expect(await drawing()).toBe(true);
+    expect(await outlined()).toBe(0);
+
+    await loseContext('loseContext');
+    await expect.poll(drawing).toBe(false);
+    expect(await outlined()).toBe(1);
+    expect(await stripDisplay()).toBe('none');
+
+    await loseContext('restoreContext');
+    await expect.poll(drawing).toBe(true);
+    expect(await outlined()).toBe(0);
+    expect(await stripDisplay()).toBe('');
+
+    // Built again, the controls still work: the brakes while held.
+    const rects = (await tab.evaluate('window.consoleLayout()')) as Record<string, Rect>;
+    const brakes = rects.brakes as Rect;
+    const touch = await context.newCDPSession(tab);
+    const at = { x: brakes.left + brakes.width / 2, y: brakes.top + brakes.height / 2, id: 1 };
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [at] });
+    await expect.poll(async () => (await read()).brake).toBe(true);
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await expect.poll(async () => (await read()).brake).toBe(false);
     expect(errors).toEqual([]);
   } finally {
     await browser.close();

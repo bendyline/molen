@@ -913,3 +913,130 @@ describe('bands at corners', () => {
     expect(planArea(facade(ring), 9.5)).toBeCloseTo(0.24 * perimeter - 0.24 * 0.24, 4);
   });
 });
+
+describe('night seeds of facade glass', () => {
+  // A 30 x 8 m block: nine bays along each long wall, more than a budget facade's three columns.
+  const ring: Vec2[] = [
+    [0, 0],
+    [30, 0],
+    [30, 8],
+    [0, 8],
+  ];
+  const facade = (budget: boolean, out = new MeshBufferBuilder()) => {
+    buildFacade(
+      {
+        rings: [ring],
+        base: 0,
+        topAt: () => 12,
+        floorHeight: 3,
+        groundFloorHeight: 3,
+        bayWidth: 3,
+        cornerMargin: 0.5,
+        salt: 11,
+        windows: {
+          style: 'punched',
+          width: 1.2,
+          height: 1.3,
+          sill: 0.9,
+          probabilityPerBay: 0.8,
+          groundFloor: 'same',
+        },
+        ...(budget ? { maxWindowColumns: 3, maxWindowRows: 3, windowStrips: true } : {}),
+        window: { slot: 'window', ref: 'palette:#ffffff', color: [0.3, 0.4, 0.5] },
+        trim: { slot: 'trim', ref: 'palette:#ffffff', color: [0.9, 0.9, 0.9] },
+      },
+      out,
+    );
+    return out.finalize();
+  };
+  /** Each window cell of the glass, as `seed:bay`, from each quad's seed and UV span. */
+  const cells = (buffers: MeshBuffers): string[] => {
+    const seen: string[] = [];
+    for (const group of buffers.groups) {
+      if (group.slot !== 'window') continue;
+      // A quad is two triangles, six indices over its four corners.
+      for (let i = group.start; i < group.start + group.count; i += 6) {
+        const corners = [...new Set(buffers.indices.subarray(i, i + 6))];
+        const seed = buffers.nightSeeds?.[corners[0] as number] ?? 0;
+        for (const v of corners) expect(buffers.nightSeeds?.[v] ?? 0).toBe(seed);
+        const us = corners.map((v) => buffers.uvs[v * 2] as number);
+        for (let bay = Math.min(...us); bay < Math.max(...us); bay++) seen.push(`${seed}:${bay}`);
+      }
+    }
+    return seen.sort();
+  };
+
+  it('seeds each window by its wall and floor, the same punched or in a budget strip', () => {
+    const full = facade(false);
+    const strips = facade(true);
+    const punched = cells(full);
+    expect(punched.length).toBeGreaterThan(20);
+    // Every window is seeded, and each floor of each wall has a seed of its own: four walls of
+    // four floors, less any floor of a short wall whose two bays drew no window.
+    expect(punched.every((cell) => !cell.startsWith('0:'))).toBe(true);
+    const seeds = new Set(punched.map((cell) => cell.split(':')[0]));
+    expect(seeds.size).toBeGreaterThan(12);
+    expect(seeds.size).toBeLessThanOrEqual(16);
+    // A punched window is its bay's cell of its floor's strip: lit alike either way.
+    const strip = new Set(cells(strips));
+    for (const cell of punched) expect(strip.has(cell)).toBe(true);
+  });
+
+  it('lights a building’s windows alike in full, simplified and at a coarser tier', () => {
+    const doc = style({});
+    const windows = (tier: number, simplified: boolean) =>
+      new Set(
+        cells(
+          build(doc, {
+            request: {
+              identity: 'f:9',
+              labels: ['office'],
+              outline: [
+                [0, 0],
+                [30, 0],
+                [30, 10],
+                [0, 10],
+              ] as Vec2[],
+              levels: 5,
+            },
+            tier,
+            simplified,
+          }).buffers,
+        ),
+      );
+    const full = windows(0, false);
+    expect(full.size).toBeGreaterThan(50);
+    expect([...full].some((cell) => cell.startsWith('0:'))).toBe(false);
+    // Every window drawn in full is the same cell of the same seed when the building is drawn
+    // simplified (outside a batch's focus, its long walls in strips) or a tier coarser.
+    for (const other of [windows(0, true), windows(1, false), windows(1, true)])
+      for (const cell of full) expect(other.has(cell)).toBe(true);
+  });
+
+  it('seeds a building’s windows alike whatever was built before it', () => {
+    const alone = cells(facade(false));
+    const out = new MeshBufferBuilder();
+    out.setNightSeed(1234);
+    out.addQuad(
+      'window',
+      'palette:#ffffff',
+      [
+        [-5, 0, -5],
+        [-4, 0, -5],
+        [-4, 1, -5],
+        [-5, 1, -5],
+      ],
+      [0, 0, -1],
+      [
+        [0, 0],
+        [1, 0],
+        [1, 1],
+        [0, 1],
+      ],
+      [0.3, 0.4, 0.5],
+    );
+    out.setNightSeed(0);
+    const after = cells(facade(false, out)).filter((cell) => cell !== '1234:0');
+    expect(after).toEqual(alone);
+  });
+});

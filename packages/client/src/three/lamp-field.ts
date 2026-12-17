@@ -95,7 +95,8 @@ export interface LampFieldUniforms {
   /**
    * Beams, three vectors each: position from the anchor and the near distance, m (0 ends the
    * list); direction and the cosine of the cone's edge (-1 or less: all round); linear colour
-   * times candela on the axis, and the reach, m.
+   * times candela on the axis, and the reach, m, negative for a beam without highlights (the
+   * shaders use the reach only squared, except to test that sign).
    */
   molenLampBeams: { value: THREE.Vector4[] };
 }
@@ -118,6 +119,13 @@ export interface LampFieldBeam {
   cone?: number;
   /** Meters closer than which it stops brightening; default 0.1. */
   near?: number;
+  /**
+   * Whether glossy surfaces show its highlight, as one of the leading beams (`setHighlights`);
+   * default true. A soft fill gives none: a flight deck's flood, a hand's width above the pilot's
+   * eye, glinted across the whole face of every glossy display in front of it, so the black
+   * screens read pale.
+   */
+  highlights?: boolean;
 }
 
 /** A beam's default near distance: three's floor on a point light's squared distance, 0.01. */
@@ -451,7 +459,7 @@ export class LampField {
         r * beam.intensity,
         g * beam.intensity,
         b * beam.intensity,
-        reach,
+        beam.highlights === false ? -reach : reach,
       );
       n++;
     }
@@ -599,7 +607,8 @@ vec3 molenLampLight( vec3 viewPosition, vec3 viewNormal, float rough, vec3 f0, i
 		float facing = max( dot( normal, toLamp ), 0.0 ) * inverse;
     vec3 incident=tint.rgb * ( cone * facing * molenLampFalloff( distanceSquared, tint.w, beam.w * beam.w ) );
     light+=incident;
-    if(float(b)<cap && facing>0.0) glints+=incident*molenGlint(eye,normal,toLamp*inverse,f0,rough);
+    // A negative reach marks a beam without highlights (a flight deck's flood).
+    if(float(b)<cap && tint.w>0.0 && facing>0.0) glints+=incident*molenGlint(eye,normal,toLamp*inverse,f0,rough);
 	}
 	return light;
 }

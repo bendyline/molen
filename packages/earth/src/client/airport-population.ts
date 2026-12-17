@@ -12,6 +12,9 @@ export interface EarthAirportStand extends EarthPlace {
   heading: number;
   /** Conservative clearance circle around the airframe, metres. */
   radius: number;
+  /** The airframe's footprint on `heading`, metres: nose to tail, then wingtip to wingtip. */
+  length: number;
+  span: number;
 }
 
 const fleets = {
@@ -78,6 +81,70 @@ function boxSegmentDistance(a: Point, b: Point, hu: number, hv: number): number 
     ...corners.map((c) => edgeDistance(c, a, b)),
   );
 }
+/** A parked heading's axes, `[sin, cos]` of the compass bearing: east and north along the nose. */
+type Axis = readonly [number, number];
+/** `q` in the frame of an airframe parked at `center`: along its nose, then across its wings. */
+function airframeFrame(q: Point, center: Point, [fu, fv]: Axis): Point {
+  const dx = q[0] - center[0],
+    dz = q[1] - center[1];
+  return [dx * fu + dz * fv, dx * fv - dz * fu];
+}
+/** Whether the footprint `half` at `center` keeps `gap` from every edge of `line`. */
+function footprintClearOf(
+  line: readonly Point[],
+  center: Point,
+  half: Point,
+  gap: number,
+  ring: boolean,
+  axis: Axis,
+): boolean {
+  // Beyond the footprint's corners an edge is clear; most are, and cheaper to rule out.
+  const corner = Math.hypot(half[0], half[1]) + gap;
+  for (let i = 0; i < line.length - (ring ? 0 : 1); i++) {
+    const a = line[i] as Point;
+    const b = line[(i + 1) % line.length] as Point;
+    if (edgeDistance(center, a, b) >= corner) continue;
+    const near = boxSegmentDistance(
+      airframeFrame(a, center, axis),
+      airframeFrame(b, center, axis),
+      half[0],
+      half[1],
+    );
+    if (near < gap) return false;
+  }
+  return true;
+}
+
+/**
+ * Whether an airframe parked at `stand` keeps `gap` metres (default 1) from every outline (WGS84
+ * `[longitude, latitude]` rings), by its footprint on the stand's heading. For the buildings a
+ * host draws that the plan never saw: the layouts keep clear only what OpenStreetMap maps on the
+ * aprons, and a terrain package can draw footprints from other sources there (Qualla's building
+ * detail adds Google Open Buildings). The plan keeps 3 m from what it knew; the default allows for
+ * a drawn copy of one of those lying a metre or so off the layout's simplified outline.
+ */
+export function airportStandClear(
+  stand: EarthAirportStand,
+  outlines: readonly (readonly TerrainSemanticPoint[])[],
+  gap = 1,
+): boolean {
+  const sx = 111_195 * Math.cos((stand.latitude * Math.PI) / 180),
+    sz = 111_195;
+  const center: Point = [0, 0];
+  const half: Point = [stand.length / 2, stand.span / 2];
+  const axis: Axis = [Math.sin(stand.heading), Math.cos(stand.heading)];
+  return outlines.every((outline) => {
+    if (outline.length < 3) return true;
+    const ring = outline.map(
+      (p): Point => [(p[0] - stand.longitude) * sx, (p[1] - stand.latitude) * sz],
+    );
+    // A building around the whole airframe has no edge near it.
+    return (
+      !pointInPolygon(center, { outer: ring }) &&
+      footprintClearOf(ring, center, half, gap, true, axis)
+    );
+  });
+}
 
 /** Uses mapped apron polygons only. No guessed stands beside a runway or on unknown ground. */
 export function planAirportApron(
@@ -124,6 +191,8 @@ export function planAirportApron(
       {
         type,
         radius: Math.hypot(spec.span, spec.length) / 2 + 3,
+        length: spec.length,
+        span: spec.span,
         half: [spec.length / 2, spec.span / 2] as Point,
       },
     ];
@@ -205,26 +274,10 @@ export function planAirportApron(
   // across) is a box in a frame shared by all stands. Same clearances as the circles above, which
   // overstate an airframe across its diagonal: a terminal apron between a building line and a
   // taxilane is rarely deep enough for the circle of a 737.
-  const [fu, fv] = [Math.sin(heading), Math.cos(heading)];
-  /** `q` in the frame of an airframe parked at `center`: along its nose, then across its wings. */
-  const frame = (q: Point, center: Point): Point => {
-    const dx = q[0] - center[0],
-      dz = q[1] - center[1];
-    return [dx * fu + dz * fv, dx * fv - dz * fu];
-  };
-  /** Whether the footprint `half` at `center` keeps `gap` from every edge of `line`. */
-  const clearOf = (line: Point[], center: Point, half: Point, gap: number, ring: boolean) => {
-    // Beyond the footprint's corners an edge is clear; most are, and cheaper to rule out.
-    const corner = Math.hypot(half[0], half[1]) + gap;
-    for (let i = 0; i < line.length - (ring ? 0 : 1); i++) {
-      const a = line[i] as Point;
-      const b = line[(i + 1) % line.length] as Point;
-      if (edgeDistance(center, a, b) >= corner) continue;
-      if (boxSegmentDistance(frame(a, center), frame(b, center), half[0], half[1]) < gap)
-        return false;
-    }
-    return true;
-  };
+  const axis: Axis = [Math.sin(heading), Math.cos(heading)];
+  const frame = (q: Point, center: Point): Point => airframeFrame(q, center, axis);
+  const clearOf = (line: Point[], center: Point, half: Point, gap: number, ring: boolean) =>
+    footprintClearOf(line, center, half, gap, ring, axis);
   const fitsFootprint = (
     center: Point,
     half: Point,
@@ -307,6 +360,8 @@ export function planAirportApron(
               ...geo(center),
               heading,
               radius,
+              length: choice.length,
+              span: choice.span,
             });
             occupied.push({ p: center, radius, half: choice.half });
             count++;
@@ -325,11 +380,18 @@ export interface EarthAirportPopulationHost {
   remove(id: string): void;
   pose(id: string): (EarthPlace & { occupied: boolean; speed: number }) | undefined;
   /**
-   * Whether something else has taken a stand's ground (a map override stands there). Such a stand
-   * is left empty, and an aircraft parked on it is removed as one out of range is (a taken one
-   * stays its taker's).
+   * Whether something else has taken a stand's ground: a map override stands there, or a building
+   * the host draws that the plan did not know of (see `airportStandClear`). Such a stand is left
+   * empty, and an aircraft parked on it is removed as one out of range is (a taken one stays its
+   * taker's).
    */
   blocked?(stand: EarthAirportStand): boolean;
+  /**
+   * False holds a stand back from admission for now, as while the buildings around it stream in
+   * and `blocked` cannot judge it yet. The stands after it are admitted meanwhile; a parked
+   * aircraft is never removed for this.
+   */
+  ready?(stand: EarthAirportStand): boolean;
 }
 
 /** A taken aircraft remains the same host-owned entity and its original stand stays empty. */
@@ -417,7 +479,9 @@ export class EarthAirportPopulation {
           }
         // Serialize heavy model admissions: terrain and an already boarded aircraft retain priority.
         if (this.loading.size) return;
-        const stand = desired.find((s) => !this.resident.has(s.id));
+        const stand = desired.find(
+          (s) => !this.resident.has(s.id) && this.host.ready?.(s) !== false,
+        );
         if (!stand) return;
         this.loading.add(stand.id);
         this.resident.set(stand.id, stand);

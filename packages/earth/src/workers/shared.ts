@@ -44,8 +44,16 @@ interface PageLink {
   addEventListener(type: 'message', listener: (event: MessageEvent<SharedRequest>) => void): void;
 }
 
+/**
+ * This start of the worker. A page that hears another id on its port knows the worker was started
+ * again (WebKit does that after the process of a `SharedWorker` ends) and its roles are gone.
+ */
+const instance = Math.random().toString(36).slice(2, 10);
+
 /** Serve one page's requests; `left` is called when it says it is done. */
 function serve(page: PageLink, left?: () => void): void {
+  /** Role requests this start has had from this page: a page that sent more knows some never arrived. */
+  let roles = 0;
   // Share only within a page. A short idle timeout drops the last decoded neighborhood
   // while standing still. A new role can still reconstruct it from the wire packet.
   const reader = createTerrainSemanticReader();
@@ -69,7 +77,9 @@ function serve(page: PageLink, left?: () => void): void {
     // The page asks whether this worker is still there: one in a process of its own can be
     // ended by the system, and nothing tells the page.
     if (request.ping !== undefined)
-      page.postMessage({ molenShared: { pong: request.ping, semanticCache: reader.stats() } });
+      page.postMessage({
+        molenShared: { pong: request.ping, instance, roles, semanticCache: reader.stats() },
+      });
     if (request.close === true) {
       clearTimeout(idle);
       reader.clear();
@@ -77,6 +87,7 @@ function serve(page: PageLink, left?: () => void): void {
       return;
     }
     if (request.role === undefined || request.port === undefined) return;
+    roles++;
     const install = installers[request.role];
     if (install === undefined) {
       request.port.close();

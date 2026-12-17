@@ -126,7 +126,11 @@ export interface VehicleConsole {
   readonly subject: ConsoleSubject | undefined;
   /** Where everything went, after the latest layout. */
   readonly layout: ConsoleLayout | undefined;
-  /** False once WebGL is unavailable: the controls still work, drawn as plain outlines. */
+  /**
+   * False while WebGL is unavailable: the controls still work, drawn as plain outlines. A lost
+   * context makes it false until the context is restored; a host that drew a control of its own
+   * meanwhile (`setHostControl` answered undefined) may hand it back once this is true again.
+   */
   readonly drawing: boolean;
   /**
    * The subject's top buttons (change the view, leave the vehicle), drawn in the corner unless
@@ -372,12 +376,32 @@ export function createVehicleConsole(
   };
 
   let drawing = true;
-  const strip = createConsoleStrip(canvas, () => {
-    drawing = false;
-    canvas.style.display = 'none';
-    joystick.setAppearance('circles');
-    for (const slot of slots) if (slot.zone) outline(slot.zone, slot.item);
-  });
+  const strip = createConsoleStrip(
+    canvas,
+    () => {
+      drawing = false;
+      canvas.style.display = 'none';
+      joystick.setAppearance('circles');
+      for (const slot of slots) if (slot.zone) outline(slot.zone, slot.item);
+    },
+    () => {
+      // The context is back: the controls as parts again, built afresh as for a new subject
+      // (their zones were outlined), and the hosts' parts compiled again before they show.
+      drawing = true;
+      canvas.style.display = '';
+      clearSlots();
+      if (subject) build(subject);
+      for (const [id, host] of hosts) {
+        host.ready = false;
+        void strip.prepare([host.part]).then(() => {
+          if (hosts.get(id) !== host) return;
+          host.ready = true;
+          dirty = true;
+        });
+      }
+      show();
+    },
+  );
 
   // --- Navigation actions: each held by a software device of its own. ---
   const held = new Set<string>();

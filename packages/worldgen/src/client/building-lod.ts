@@ -1,6 +1,7 @@
 /** Spatial building batches retain structural faces and windows at every detail level. */
 import * as THREE from 'three';
 import {
+  cellNightSeed,
   type PreparedBuildingCell,
   prepareBuildingCells,
   QUANTIZED_MAX,
@@ -115,15 +116,18 @@ export function createBuildingCellLod(
   const lighting = materials.nightWindows;
   const owner = levels[0]?.geometry;
   // Level 1 retains the original index order even when batching reordered level 0.
-  // Reuse its position, UV and index. The color pad stores the night row.
+  // Reuse its position, UV and index. The color pad stores the night row, and the position pad
+  // the night seed: lit windows that stay lit when the cell is built again.
   const source = levels[1]?.geometry;
   if (lighting && owner && source) {
     const ranges = cell.groups.filter((g) => g.slot === 'window');
     if (ranges.length > 0) {
       const colors = cell.colors;
+      const positions = cell.positions;
       const build = (): THREE.Mesh[] | undefined => {
         const night = lighting.createGeometry(source, ranges, {
           rowOf: (vertex) => colors[vertex * 4 + 3] as number,
+          seedOf: (vertex) => cellNightSeed(positions, vertex),
         });
         if (!night) return undefined;
         return levels.map((mesh, detail) => {

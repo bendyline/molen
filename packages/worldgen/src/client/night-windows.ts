@@ -39,8 +39,9 @@ export interface NightWindowRange {
 export interface NightWindowGeometryOptions {
   /**
    * `uv` (default): the glass's own UVs, one unit a cell, as generated facades lay them out (a
-   * ribbon of windows runs 0..bays). `position`: a frame on the glass itself, a cell every `bay`
-   * meters along a wall and every `floor` meters up, for authored models whose UVs map a texture.
+   * ribbon of windows runs 0..bays, and a window of its own spans its bay's cell). `position`: a
+   * frame on the glass itself, a cell every `bay` meters along a wall and every `floor` meters
+   * up, for authored models whose UVs map a texture.
    */
   cells?: 'uv' | 'position';
   /** Meters per geometry unit, for `position` cells (a quantized model's scale). Default 1. */
@@ -50,6 +51,12 @@ export interface NightWindowGeometryOptions {
    * these are, for how many are lit by the hour. Default homes (lamps always).
    */
   rowOf?: (vertex: number) => number;
+  /**
+   * A vertex's night seed, 1-65535, or 0 for none (kernel `MeshBuffers.nightSeeds`): a pane
+   * whose first vertex has one lights its cells by it. Without one a pane's seed comes from where
+   * it sits in the buffer (`nightPaneSeed`), and changes whenever the buffer is built again.
+   */
+  seedOf?: (vertex: number) => number;
   /** sRGB colour of glass the windows' light comes through (gold, emerald); default clear. */
   glassTint?: string;
 }
@@ -129,7 +136,7 @@ const DEFAULT_FLOOR = 3.6;
 const WINDOW_OCCUPANCY = 0.55;
 /** Shell vertices `shellGeometrySteps` works through between pauses: under a millisecond. */
 const SHELL_SLICE_VERTICES = 16_384;
-/** A single cell's coordinate: the middle of cell (0, 0), with no gradient to cut it. */
+/** A single window's coordinate within its cell: the middle, with no gradient to cut it. */
 const ONE_CELL = 0.5;
 
 function hash(value: number): number {
@@ -185,6 +192,15 @@ export function nightPaneSeed(
 ): number {
   const h = hash((vertex + rangeStart * 31) ^ positionHash(x, y, z));
   return (h ^ (h >>> 16)) & 0xffff;
+}
+
+/**
+ * The cell a single window's UVs span from `low` to `high`: the floor of their middle, as the
+ * shader cuts it. A window's UVs span one cell; anything else is read at its middle too.
+ */
+function singleCell(low: number, high: number): number {
+  const middle = Math.floor((low + high) / 2);
+  return Number.isFinite(middle) && Math.abs(middle) < 32_768 ? middle : 0;
 }
 
 /** Equal as their text is (the key these positions once had): 0 is -0, and NaN is NaN. */
@@ -526,6 +542,12 @@ interface PaneLayout {
   mode: 'shared' | 'faces' | 'dark';
   /** For shared panes: the single cell, or the source UVs as cells. */
   cells: 'one' | 'uv';
+  /**
+   * A single window's cell, at its middle: the cell its UVs span (a facade's window is its bay's
+   * cell of its floor's row, lit as it is in a strip of that row), or (0, 0) without UVs.
+   */
+  cellX: number;
+  cellY: number;
   /** Its schedule class (night row). */
   row: number;
 }
@@ -719,18 +741,26 @@ export class NightWindowLighting {
         }
       const layouts = new Map<number, PaneLayout>();
       for (const [r, v] of first) {
-        const seed = nightPaneSeed(v, range.start, x(v), y(v), z(v));
+        const given = options.seedOf?.(v) ?? 0;
+        const seed =
+          given > 0 && given <= 0xffff ? given : nightPaneSeed(v, range.start, x(v), y(v), z(v));
         const paneRow =
           light?.kind === 'lamp' || options.rowOf === undefined ? kind : options.rowOf(v);
         const box = span.get(r);
         const many = byPosition
           ? (area.get(r) ?? 0) > SINGLE_PANE_AREA
           : box !== undefined && (box[2] - box[0] > 1.5 || box[3] - box[1] > 1.5);
-        const dark = !many && nightWindowHash(nightCellKey(seed, 0, 0)) >= share / 255 + 1e-6;
+        // A single window's cell: the one its UVs span (unit UVs, as most models have, span 0).
+        const cellX = box !== undefined && !byPosition ? singleCell(box[0], box[2]) : 0;
+        const cellY = box !== undefined && !byPosition ? singleCell(box[1], box[3]) : 0;
+        const dark =
+          !many && nightWindowHash(nightCellKey(seed, cellX, cellY)) >= share / 255 + 1e-6;
         layouts.set(r, {
           seed,
           mode: dark ? 'dark' : many && byPosition ? 'faces' : 'shared',
           cells: many ? 'uv' : 'one',
+          cellX,
+          cellY,
           row: paneRow,
         });
       }
@@ -790,7 +820,7 @@ export class NightWindowLighting {
             place[v] =
               layout.cells === 'uv' && uv !== undefined
                 ? push(x(v), y(v), z(v), uv.getX(v), uv.getY(v), layout)
-                : push(x(v), y(v), z(v), ONE_CELL, ONE_CELL, layout);
+                : push(x(v), y(v), z(v), layout.cellX + ONE_CELL, layout.cellY + ONE_CELL, layout);
           indices.push(place[v] as number);
         }
       }
