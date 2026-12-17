@@ -244,6 +244,77 @@ describe('terrain layer fades', () => {
     }
   });
 
+  it('keeps the ground unready to stand on while the level it replaced is still fading out', async () => {
+    const real = performance.now.bind(performance);
+    let offset = 0;
+    vi.spyOn(performance, 'now').mockImplementation(() => real() + offset);
+    const pyramid: TerrainPyramidDescriptor = { ...d, rootSize: 64, minLevel: 0, maxLevel: 1 };
+    const material = new THREE.MeshBasicMaterial();
+    const stream = createTerrainPyramidStream(
+      pyramid,
+      {
+        load: async (address) => {
+          const size = terrainPyramidTileSize(pyramid, address.level);
+          return new Heightfield(new Float32Array(9).fill(0.1), 3, 3, {
+            origin: terrainPyramidTileOrigin(pyramid, address),
+            worldSize: [size, size],
+            height: pyramid.height,
+          });
+        },
+      },
+      {
+        maxScreenSpaceError: 100,
+        viewDistance: 400,
+        maxSelectedTiles: 16,
+        maxResidentTiles: 40,
+        maxConcurrentLoads: 4,
+        maxConcurrentLayerLoads: 4,
+        prepareObject: prepare,
+        layers: [
+          {
+            id: 'landcover',
+            category: 'classification',
+            createTile() {
+              const cover = new THREE.Group();
+              cover.userData[TERRAIN_COVERS_GROUND] = true;
+              cover.add(new THREE.Mesh(new THREE.BoxGeometry(), material));
+              return cover;
+            },
+          },
+        ],
+      },
+    );
+    const far = { ...VIEW, position: [32, 300, 32] as [number, number, number] };
+    const near = { ...VIEW, position: [32, 4, 32] as [number, number, number] };
+    try {
+      stream.update(far);
+      await stream.whenIdle();
+      offset += 1_000;
+      stream.updateTransitions();
+      expect(stream.isAreaReady(16, 16, 2)).toBe(true);
+
+      // Refined: the four children are on screen, but the root's cover is still dissolving out
+      // over them, solid to a walker, at its own heights (a coarse tile's can stand far above the
+      // finer ground on a slope). Not ready until it has gone.
+      stream.update(near);
+      await stream.whenIdle();
+      expect(
+        stream
+          .displayedTiles()
+          .map(terrainPyramidTileKey)
+          .every((key) => key.startsWith('1/')),
+      ).toBe(true);
+      expect(stream.object.getObjectByName('tile:0/0/0')).toBeDefined();
+      expect(stream.isAreaReady(16, 16, 2)).toBe(false);
+      offset += 1_000;
+      stream.updateTransitions();
+      expect(stream.object.getObjectByName('tile:0/0/0')).toBeUndefined();
+      expect(stream.isAreaReady(16, 16, 2)).toBe(true);
+    } finally {
+      stream.dispose();
+    }
+  });
+
   it('changes at once without a preparing renderer', async () => {
     const objects = new Map<string, THREE.Group>();
     const stream = createTerrainPyramidStream(

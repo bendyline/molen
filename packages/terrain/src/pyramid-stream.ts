@@ -616,8 +616,10 @@ export interface TerrainPyramidStream {
    * True when the view's terrain and enabled layers within `radius` of (x, z) are on screen:
    * every selected tile there is displayed with its layers published (a layer that failed for
    * good does not hold it back), none of them still showing what a `refreshLayers` call is
-   * replacing. Loads elsewhere in the view do not count, so a host can act on the ground around
-   * a point, such as landing a walker, while the rest of the view streams in.
+   * replacing, and no tile they replaced still fading out there (its ground is still drawn, and
+   * solid to a walker, until the fade ends). Loads elsewhere in the view do not count, so a host
+   * can act on the ground around a point, such as landing a walker, while the rest of the view
+   * streams in.
    */
   isAreaReady(x: number, z: number, radius: number): boolean;
   setLayerVisible(id: string, visible: boolean): void;
@@ -2831,6 +2833,17 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
           return false;
       }
       covered = true;
+    }
+    // Nor while a tile the selection replaced is still fading out over the area: its layers stay
+    // on screen until the fade ends (stream-fades.ts, `lingers`), and a walker's collision takes
+    // what is on screen. A coarse tile's land cover spans a slope in a few large triangles, so at a
+    // lake's bank it stood some 45 m over the finer ground: a walker landed in those few hundred
+    // milliseconds found every dry spot "under a roof" and was stood in the shallows instead.
+    if (covered) {
+      for (const [key, tile] of this.resident) {
+        if (this.selected.has(key) || !this.layerFades.lingers(key)) continue;
+        if (boxesIntersect(tileBounds(this.descriptor, tile.address), area)) return false;
+      }
     }
     return covered;
   }

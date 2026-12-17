@@ -36,8 +36,11 @@ const reply = (worker: Worker): Promise<unknown> =>
 
 /**
  * A stand-in for a `SharedWorker` and the script behind it: the page's end of a channel is its
- * `port`, and the other end answers as `workers/shared.ts` does (roles, checks, the goodbye)
- * until `silent` is set, which is what a worker whose process has been ended looks like.
+ * `port`, and the other end answers as `workers/shared.ts` does (roles, checks with the start's
+ * `instance` and its count of `roles`, the goodbye) until `silent` is set, which is what a worker
+ * whose process has been ended looks like. `restart()` is WebKit starting it again on the same
+ * port: a new instance that has had none of the roles. `dropRoles` loses role requests on the
+ * way; `legacy` answers as an older worker did, with no instance or count.
  */
 function fakeSharedWorker() {
   const state = {
@@ -45,7 +48,15 @@ function fakeSharedWorker() {
     roles: [] as string[],
     closed: 0,
     silent: false,
+    dropRoles: false,
+    legacy: false,
+    instance: 'first',
+    served: 0,
     workers: [] as EventTarget[],
+    restart() {
+      state.instance = `start-${Math.random()}`;
+      state.served = 0;
+    },
   };
   const create = (name: string): SharedWorker => {
     state.names.push(name);
@@ -58,11 +69,13 @@ function fakeSharedWorker() {
         inside.postMessage({
           molenShared: {
             pong: request.ping,
+            ...(state.legacy ? {} : { instance: state.instance, roles: state.served }),
             semanticCache: { hits: 3, misses: 1, entries: 1, bytes: 30, peakBytes: 90 },
           },
         });
       if (request.close === true) state.closed++;
-      if (request.role === undefined) return;
+      if (request.role === undefined || state.dropRoles) return;
+      state.served++;
       state.roles.push(request.role);
       const port: MessagePort = request.port;
       port.addEventListener('message', (message) =>
@@ -206,6 +219,66 @@ describe('shared Earth workers', () => {
     expect(await answer).toEqual({ role: 'surface', echo: { id: 9 } });
     again.terminate();
     await until(() => state.closed === 1);
+  });
+
+  it('fails the roles of a SharedWorker started again on the same port, which still answers', async () => {
+    const { state, create } = fakeSharedWorker();
+    const lost: Error[] = [];
+    const workers = sharedEarthWorkers(create, {
+      heartbeatMs: 5,
+      missedHeartbeats: 50,
+      onLost: (error) => lost.push(error),
+    });
+    const surface = workers.surface();
+    const failures: string[] = [];
+    surface.addEventListener('error', (event) =>
+      failures.push((event as unknown as { message: string }).message),
+    );
+    await until(() => workers.semanticCache !== undefined);
+    expect(lost).toEqual([]);
+    // The system ends its process and WebKit starts it again: it answers every check.
+    state.restart();
+    await until(() => lost.length === 1);
+    expect(lost[0]?.message).toMatch(/started again/);
+    expect(failures).toHaveLength(1);
+    expect(workers.open).toBe(0);
+    surface.terminate();
+  });
+
+  it('fails the roles of a SharedWorker that answers but never had them', async () => {
+    const { state, create } = fakeSharedWorker();
+    const lost: Error[] = [];
+    const workers = sharedEarthWorkers(create, {
+      heartbeatMs: 5,
+      missedHeartbeats: 50,
+      onLost: (error) => lost.push(error),
+    });
+    const first = workers.elevation();
+    await until(() => workers.semanticCache !== undefined);
+    // A role asked for now never reaches the worker that answers the checks after it.
+    state.dropRoles = true;
+    const second = workers.landcover();
+    await until(() => lost.length === 1);
+    expect(lost[0]?.message).toMatch(/lost its roles \(serves 1 of 2\)/);
+    first.terminate();
+    second.terminate();
+  });
+
+  it('keeps a SharedWorker that answers as an older worker did, without its instance or roles', async () => {
+    const { state, create } = fakeSharedWorker();
+    state.legacy = true;
+    state.dropRoles = true;
+    const lost: Error[] = [];
+    const workers = sharedEarthWorkers(create, {
+      heartbeatMs: 5,
+      missedHeartbeats: 50,
+      onLost: (error) => lost.push(error),
+    });
+    const surface = workers.surface();
+    for (let i = 0; i < 20; i++) await new Promise((r) => setTimeout(r, 5));
+    expect(workers.semanticCache?.hits).toBe(3);
+    expect(lost).toEqual([]);
+    surface.terminate();
   });
 
   it('reports a SharedWorker whose script fails to start', () => {

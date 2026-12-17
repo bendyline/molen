@@ -17,6 +17,13 @@
 // its ports, and one the page cannot terminate and is not told about when the system ends it: so
 // this module asks it to close, and checks that it still answers. See
 // docs-src/guide/webkit-memory.md, "The worker in a process of its own".
+//
+// An answer alone is not enough. WebKit can start a `SharedWorker` again after its process ends
+// and connect the page's port to the new one, which answers every check while the roles' ports
+// went with the old process: on an iPhone and an iPad (2026-12-16) loads then waited for minutes
+// and nothing failed. So each answer says which start of the worker gave it (`instance`) and how
+// many roles that start has been given on this port (`roles`), and the link counts the worker
+// lost when the instance changes or it serves fewer roles than were asked for before the check.
 
 import type { EarthViewWorkers } from './worldgen';
 
@@ -65,6 +72,10 @@ type SemanticCacheStats = ReturnType<
 interface SharedWorkerNote {
   semanticCache?: SemanticCacheStats;
   pong?: number;
+  /** Which start of the worker answered (a random id it made when it started). */
+  instance?: string;
+  /** Role requests that start has had on this page's port. */
+  roles?: number;
   fault?: 'error' | 'rejection';
   message?: string;
 }
@@ -101,6 +112,11 @@ function sharedWorkerLink(
   let sent = 0;
   let answered = 0;
   let ended = false;
+  /** Roles asked for over this port so far, and at the time each unanswered check was sent. */
+  let rolesPosted = 0;
+  const rolesAtCheck = new Map<number, number>();
+  /** The start of the worker that first answered. */
+  let instance: string | undefined;
   let timer: ReturnType<typeof setInterval> | undefined;
   const stop = (): void => {
     ended = true;
@@ -122,6 +138,24 @@ function sharedWorkerLink(
     if (note === undefined) return;
     if (note.semanticCache) semanticCache = note.semanticCache;
     if (note.pong !== undefined && note.pong > answered) answered = note.pong;
+    // A worker started again by the system, answering on the page's port without the roles.
+    if (note.instance !== undefined) {
+      instance ??= note.instance;
+      if (note.instance !== instance) {
+        lose('The shared Earth worker was started again (its process was ended)');
+        return;
+      }
+    }
+    if (note.pong !== undefined) {
+      const asked = rolesAtCheck.get(note.pong);
+      for (const check of rolesAtCheck.keys()) if (check <= note.pong) rolesAtCheck.delete(check);
+      // Messages on a port arrive in order: every role asked for before this check had reached
+      // the worker that answered it.
+      if (note.roles !== undefined && asked !== undefined && note.roles < asked) {
+        lose(`The shared Earth worker lost its roles (serves ${note.roles} of ${asked})`);
+        return;
+      }
+    }
     // The worker's own uncaught error, which a `Worker` would have raised here as an `error`
     // event; and a rejection nothing in it handled, which would otherwise be seen by nobody.
     if (note.fault === 'error') lose(note.message ?? 'Uncaught error in the shared Earth worker');
@@ -142,13 +176,20 @@ function sharedWorkerLink(
   timer = setInterval(() => {
     if (sent - answered >= allowed)
       lose(`The shared Earth worker stopped answering (${allowed} checks, ${every} ms apart)`);
-    else port.postMessage({ molenShared: { ping: ++sent } });
+    else {
+      rolesAtCheck.set(++sent, rolesPosted);
+      port.postMessage({ molenShared: { ping: sent } });
+    }
   }, every);
   return {
     get semanticCache() {
       return semanticCache;
     },
-    post: (message, transfer) => port.postMessage(message, transfer),
+    post: (message, transfer) => {
+      if ((message as { molenShared?: { role?: string } } | null)?.molenShared?.role !== undefined)
+        rolesPosted++;
+      port.postMessage(message, transfer);
+    },
     errors: worker,
     end: () => {
       if (ended) return;

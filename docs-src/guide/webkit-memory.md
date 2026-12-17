@@ -260,6 +260,17 @@ Three things a `Worker` never needed:
   an `error` event; a `SharedWorker`'s is posted back by the entry). Mount a new view then, with
   a `Worker` this time: a worker that could not start in its own process will not start there
   for the next view either.
+- **An answer is not proof that it works.** On an iPhone 14 Pro Max and an iPad Pro (December
+  2026) the worker went on answering every check while it built nothing: loads waited for
+  minutes, the ground already drawn was evicted tile by tile, and nothing failed. WebKit can
+  start a `SharedWorker` again after its process ends and connect the page's port to the new
+  one, which has none of the roles' ports. So each answer names the start of the worker that
+  gave it (`instance`, made at random when the script starts) and counts the role requests it
+  has had on that port (`roles`); the view counts the worker lost, as above, when the instance
+  changes or the count is below the roles asked for before that check (messages on one port
+  arrive in order). An older entry sends neither, and is only checked for answering. A host
+  that wants more can watch the stream itself: loads waiting and no new resident tile for long
+  stretches of time the view was free to load.
 - **Its unhandled rejections are written to the page's console**, since no inspector shows a
   worker's own on a phone.
 - **Offer it where the limit is, and where it was measured.** Elsewhere it costs the copies and

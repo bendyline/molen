@@ -502,7 +502,10 @@ gives each pixel to one level or the other, in complementary halves of the patte
 shows both or neither. Nothing is sorted or blended, depth is written as usual, and while a fade
 runs both levels cast shadows.
 
-- A tile whose layer is fading out stays on screen until the fade ends.
+- A tile whose layer is fading out stays on screen until the fade ends. Until then `isAreaReady`
+  is false where it lies: its layers are still drawn, and solid to a walker, at their own heights.
+  A coarse tile spans a slope in a few large triangles, so at a lake's bank its land cover can
+  stand tens of metres over the finer ground that replaced it.
 - A ground cover fading in onto bare ground does not hide that ground until the cover is whole.
   A cover taking over from covers that fade out across its whole tile (a parent's landcover
   giving way to its four children's, or theirs to the parent's) hides the bare ground at once,
