@@ -162,8 +162,7 @@ for (const model of authoredPlaceModels.filter(
     },
     referencePages: [
       ...new Set(
-        [...refs.references, ...(refs.externalReferences ?? [])]
-          .map((r) => r.sourceUrl)
+        [(model.referencePages ?? []), [...refs.references, ...(refs.externalReferences ?? [])].map((r) => r.sourceUrl)].flat()
           .filter(Boolean),
       ),
     ],
@@ -226,7 +225,7 @@ for (const model of authoredPlaceModels.filter(
       source: frame.sourceUrl,
       mapGeometrySource: 'map-frame.json',
       mapGeometryHash: hashEvidenceText(fs.readFileSync(path.join(dir, 'map-frame.json'))),
-      notes: frame.notes,
+      notes: model.geographicNotes ?? frame.notes,
     },
     sharedSurfaces: [...used]
       .filter(([, s]) => s.graph)
@@ -352,6 +351,7 @@ for (const model of authoredPlaceModels.filter(
           'README.md',
           'map-frame.json',
           'reference-images.json',
+          ...(model.referenceDocuments ?? []),
           ...(hasTerrain
             ? ['terrain-grid.json', 'terrain-review.terrain.json', 'terrain-review.height.png']
             : []),
@@ -367,7 +367,7 @@ for (const model of authoredPlaceModels.filter(
     ['source.json', source],
     [
       'README.md',
-      `# ${model.title}\n\n${model.brief}\n\n![Molen preview](preview.png)\n\nAuthoring state: **${model.reviewStatus ?? 'draft exterior; geographic activation pending'}**. Current completion evidence is in [qa.json](qa.json) and the [${model.progressLedger ? 'completion ledger' : 'local 100 ledger'}](../../../../qualla-structures/batches/${model.progressLedger ?? 'PROGRESS.md'}).\n\n${refs.stories.map((s) => `- [${s.title}](${s.url})`).join('\n')}\n\n${limitations.join('\n\n')}\n\nBuild: \`node ${sourcePath}/models/generate-house.mjs\`. Add \`--check\` to verify exact regeneration. ${mesh.triangleCount} triangles; ${mesh.groups.length} materials; no embedded photographs.\n`,
+      `# ${model.title}\n\n${model.brief}\n\n![Molen preview](preview.png)\n\nAuthoring state: **${model.reviewStatus ?? 'draft exterior; geographic activation pending'}**. Current completion evidence is in [qa.json](qa.json) and the [${model.progressLedger ? 'completion ledger' : 'local 100 ledger'}](../../../../qualla-structures/batches/${model.progressLedger ?? 'PROGRESS.md'}).\n\n[Photo attribution and observations](reference-rights/office-facade.json) · [Model and placement review](qa.json)\n\n${limitations.join('\n\n')}\n\nBuild: \`node ${sourcePath}/models/generate-house.mjs\`. Add \`--check\` to verify exact regeneration. ${mesh.triangleCount} triangles; ${mesh.groups.length} materials; no embedded photographs.\n`,
     ],
   ])
     emit(path.join(dir, name), value);

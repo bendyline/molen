@@ -160,7 +160,7 @@ export function createAircraftCockpit(model: THREE.Object3D, spec: AircraftSpec)
   ] as const)
     if (spec.actuators?.[action]) add(action, label, []);
   if (
-    (spec.model === 'airplane' && !spec.airplane?.fixedGear) ||
+    (spec.model === 'airplane' && !spec.guidedFlight && !spec.airplane?.fixedGear) ||
     spec.helicopter?.fixedGear === false
   )
     add('gear', 'Landing gear', [
@@ -393,7 +393,7 @@ export function applyAircraftControl(
     case 'gear':
       if (
         (spec.model === 'airplane'
-          ? spec.airplane?.fixedGear
+          ? spec.guidedFlight || spec.airplane?.fixedGear
           : spec.helicopter?.fixedGear !== false) ||
         !state ||
         state.grounded

@@ -118,12 +118,14 @@ export function buildHouse(o, _frame, lod = 3) {
   componentEvidence.length = 0;
   const n = P.segmentCounts[lod],
     floor = P.floor;
+  // Close the inset base at nominal grade while retaining the shell dimensions above it.
   profile(
     o,
     'shell',
     0,
     0,
     [
+      [1.69, 0],
       [1.71, floor],
       [1.8, floor + 0.08],
       [1.8, 1.39],
@@ -223,8 +225,9 @@ export function buildHouse(o, _frame, lod = 3) {
     ],
     Math.max(6, n / 4),
   );
-  strut(o, 'steel', [-1, 1.52, -1.1], [0, 3, -1.56], 0.035);
-  strut(o, 'steel', [1, 1.52, -1.1], [0, 3, -1.56], 0.035);
+  // Keep the mast braces below the backs of both photovoltaic panels.
+  strut(o, 'steel', [-1, 1.52, -1.1], [0, 2.05, -1.56], 0.035);
+  strut(o, 'steel', [1, 1.52, -1.1], [0, 2.05, -1.56], 0.035);
   // Radio boom and simple rod array are illustrative, not an asserted antenna model.
   strut(o, 'steel', [0, 3.8, -1.45], [0, 3.8, -2.05], 0.025);
   const rods = lod >= 2 ? 5 : 2;
@@ -309,10 +312,14 @@ export const houseModel = {
   qaCameras: [
     {
       name: 'three-hatches-electronics-cover-and-battery',
-      position: [3.6, 4.5, 4.6],
-      lookAt: [0, 1.6, 0.1],
+      position: [4.8, 5.25, 5.7],
+      lookAt: [0, 1.55, 0.2],
     },
-    { name: 'solar-panels-mast-and-tank', position: [4, 3.8, -5], lookAt: [0, 2, -0.5] },
+    {
+      name: 'solar-panels-mast-and-tank',
+      position: [6.3, 4.6, -7.4],
+      lookAt: [0, 2, -0.25],
+    },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
     name: 'whole-detector-' + reviewLod,

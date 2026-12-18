@@ -222,7 +222,10 @@ function stonePier(out, edge, u, low, high, lod, depth = 0.24, half = 0.24) {
 }
 
 function historicWalls(out, lod) {
-  const ring = outline.slice(11, 27);
+  const facade = outline.slice(11, 27);
+  // These two forward vertices mark the outer portico rather than the wall behind it.
+  const porticoEdge = ringEdges(facade)[7];
+  const ring = [...facade.slice(0, 7), ...facade.slice(9)];
   for (const [i, edge] of ringEdges(ring).entries()) {
     if (i === ring.length - 1) continue;
     const { length } = edge;
@@ -231,8 +234,9 @@ function historicWalls(out, lod) {
     band(out, 'brick', edge, section.floorBreak, section.eaves, 0, color.brick);
     band(out, 'stone', edge, 5.2, 5.56, lod ? 0.115 : 0.012, color.stone);
     band(out, 'stone', edge, 9.95, section.eaves, lod ? 0.26 : 0.012, color.stone);
-    if (i === 7) {
+    if (i === 6) {
       entrance(out, edge, lod);
+      portico(out, porticoEdge, lod);
       continue;
     }
     if (length < 5) continue;
@@ -257,18 +261,25 @@ function historicWalls(out, lod) {
 function entrance(out, edge, lod) {
   const u = edge.length / 2;
   window(out, edge, u, 0.62, 3.18, 3.85, lod, 1.04, true);
-  window(out, edge, u, 6.28, 1.72, 2.26, lod, 0.33);
+  const upper = { ...edge, at: (x, y, depth = 0) => edge.at(x, y, depth + 0.74) };
+  panel(out, 'stone', upper, u - 2.58, u + 2.58, 5.57, 10.52, 0, color.stone);
+  window(out, upper, u, 6.49, 1.94, 2.20, lod, 0.55);
+  if (lod) {
+    for (const x of [-2.20, -1.70, 1.70, 2.20]) {
+      stonePier(out, upper, u + x, 5.80, 10.12, lod, 0.18, 0.15);
+    }
+  }
   for (const x of [u - 2.62, u + 2.62]) {
     stonePier(out, edge, x, 0.62, 5.44, lod, 0.32, 0.43);
     stonePier(out, edge, x, 5.55, 10.11, lod, 0.25, 0.38);
   }
-  const a = edge.at(0.14, 10.47, 0.14);
-  const b = edge.at(edge.length - 0.14, 10.47, 0.14);
-  const peak = edge.at(u, 12.42, 0.14);
+  const a = edge.at(u - 2.71, 10.47, 0.89);
+  const b = edge.at(u + 2.71, 10.47, 0.89);
+  const peak = edge.at(u, 12.42, 0.89);
   face(out, 'stone', [a, b, peak], edge.normal, color.stone);
   const rear = edge.at(u, 12.42, -2.65);
-  const left = edge.at(0.14, 10.47, -2.65),
-    right = edge.at(edge.length - 0.14, 10.47, -2.65);
+  const left = edge.at(u - 2.71, 10.47, -2.65),
+    right = edge.at(u + 2.71, 10.47, -2.65);
   face(out, 'copper', [a, peak, rear, left], up, color.copper);
   face(out, 'copper', [peak, b, right, rear], up, color.copper);
   face(
@@ -281,20 +292,22 @@ function entrance(out, edge, lod) {
   if (lod) {
     for (const end of [a, b]) beam(out, 'stone', end, peak, 0.2, 0.21, color.shade);
   }
-  for (let i = 0; i < 3; i++) {
-    const y = 0.22 * i,
-      distance = 1.1 - i * 0.3;
+  const steps = lod ? 4 : 2;
+  const rise = 0.62 / steps;
+  for (let i = 0; i < steps; i++) {
+    const y = rise * i,
+      distance = 1.16 - i * 1.16 / steps;
     const x1 = u - 2.43,
       x2 = u + 2.43;
-    panel(out, 'stone', edge, x1, x2, i ? y : -0.35, y + 0.22, distance, color.plinth);
+    panel(out, 'stone', edge, x1, x2, i ? y : -0.35, y + rise, distance, color.plinth);
     face(
       out,
       'stone',
       [
-        edge.at(x1, y + 0.22, distance),
-        edge.at(x2, y + 0.22, distance),
-        edge.at(x2, y + 0.22, distance - 0.3),
-        edge.at(x1, y + 0.22, distance - 0.3),
+        edge.at(x1, y + rise, distance),
+        edge.at(x2, y + rise, distance),
+        edge.at(x2, y + rise, distance - 1.16 / steps),
+        edge.at(x1, y + rise, distance - 1.16 / steps),
       ],
       up,
       color.stone,
@@ -310,8 +323,8 @@ function entrance(out, edge, lod) {
         [
           edge.at(x, i ? y : -0.35, 0),
           edge.at(x, i ? y : -0.35, distance),
-          edge.at(x, y + 0.22, distance),
-          edge.at(x, y + 0.22, 0),
+          edge.at(x, y + rise, distance),
+          edge.at(x, y + rise, 0),
         ],
         n,
         color.plinth,
@@ -319,6 +332,46 @@ function entrance(out, edge, lod) {
     }
   }
 }
+
+function portico(out, front, lod) {
+  const center = front.length / 2;
+  const width = center - 0.09;
+  const top = 5.0;
+  const roofDepth = 4.2;
+  const rect = (u, half, near, far) => [
+    front.at(u - half, 0, near),
+    front.at(u + half, 0, near),
+    front.at(u + half, 0, far),
+    front.at(u - half, 0, far),
+  ].map(([x, , z]) => [x, z]);
+  const prism = (ring, low, high, tint, bottom = false) => {
+    joinRings(out, 'stone', ring, ring, low, high, tint, true);
+    cap(out, ring, high, 'stone', tint);
+    if (bottom) {
+      const [a, b, c, d] = ring.map(([x, z]) => [x, low, z]);
+      face(out, 'stone', [a, b, c, d], [0, -1, 0], tint);
+    }
+  };
+  prism(rect(center, width, 0, -roofDepth), top, top + 0.43, color.stone, true);
+  if (lod) prism(rect(center, width - 0.11, -0.1, -0.68), top + 0.43, top + 0.62, color.shade);
+  for (const sign of [-1, 1]) {
+    const outer = center + sign * (width - 0.5);
+    const inner = center + sign * (width - 1.36);
+    const ring = rect(outer, 0.31, -0.13, -0.89);
+    prism(ring, -0.27, top, color.stone);
+    if (lod) {
+      prism(rect(outer, 0.39, -0.05, -1.02), -0.31, 0.62, color.plinth);
+      const [x, , z] = front.at(inner, 0, -0.58);
+      const sides = lod === 1 ? 6 : 10;
+      const base = circle([x, z], 0.282, sides);
+      const shaft = circle([x, z], 0.224, sides);
+      joinRings(out, 'stone', base, shaft, 0.42, top - 0.18, color.stone, true);
+      prism(base, -0.25, 0.42, color.shade);
+      prism(base, top - 0.22, top, color.stone);
+    }
+  }
+}
+
 
 function circle([x, z], radius, count) {
   return Array.from({ length: count }, (_, i) => {
@@ -399,6 +452,44 @@ function inset(ring, fraction) {
   return ring.map((p) => p.map((n, i) => n + (center[i] - n) * fraction));
 }
 
+function centralMansard(out, lod) {
+  const front = ringEdges(outline)[18];
+  const middle = front.length / 2;
+  const profile = [
+    { y: section.eaves, half: 5.7, near: -4.0, far: -14.8 },
+    { y: 13.65, half: 5.46, near: -4.56, far: -14.26 },
+    { y: 16.1, half: 4.58, near: -5.48, far: -13.34 },
+    { y: 17.13, half: 3.97, near: -6.3, far: -12.52 },
+  ];
+  const ring = ({ half, near, far }) => [
+    front.at(middle - half, 0, near),
+    front.at(middle + half, 0, near),
+    front.at(middle + half, 0, far),
+    front.at(middle - half, 0, far),
+  ].map(([x, , z]) => [x, z]);
+  for (let i = 1; i < profile.length; i++) {
+    const low = profile[i - 1];
+    const high = profile[i];
+    joinRings(out, 'copper', ring(low), ring(high), low.y, high.y, color.copper);
+  }
+  cap(out, ring(profile.at(-1)), profile.at(-1).y, 'copper', color.copperDark);
+  if (!lod) return;
+  const dormer = {
+    ...front,
+    at: (u, y, offset = 0) => front.at(u, y, offset - 4.62),
+  };
+  panel(out, 'copper', dormer, middle - 1.63, middle + 1.63, 14.38, 15.89, 0, color.copperDark);
+  for (const u of [middle - 0.93, middle, middle + 0.93]) {
+    window(out, dormer, u, 14.58, 0.62, 1.0, lod);
+  }
+  arch(out, 'copper', dormer, middle, 1.08, 15.87, 0.49, 0.02, color.copperDark, 8);
+  const a = dormer.at(middle - 1.69, 15.92);
+  const b = dormer.at(middle + 1.69, 15.92);
+  face(out, 'copper', [a, b, dormer.at(middle + 1.69, 16.58, -1.65),
+    dormer.at(middle - 1.69, 16.58, -1.65)], up, color.copper);
+}
+
+
 function mansards(out, lod) {
   for (const ring of section.historicRoofSections) {
     const breakRing = inset(ring, 0.38),
@@ -407,6 +498,7 @@ function mansards(out, lod) {
     joinRings(out, 'copper', breakRing, ridge, 13.46, 14.36, color.copper);
     cap(out, ridge, 14.36, 'copper', color.copperDark);
   }
+  centralMansard(out, lod);
   if (!lod) return;
   const edges = ringEdges(outline);
   for (const index of [11, 16, 25]) {

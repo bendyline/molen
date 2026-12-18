@@ -49,8 +49,8 @@ function sail(out, rig, mastAt, headY) {
     ];
   }
 
-  const us = [0, 0.025, 0.2, 0.4, 0.6, 0.8, 0.973, 1];
-  const vs = [0, 0.018, 0.15, 0.3, 0.45, 0.6, 0.75, 0.88, 1];
+  const us = [0, 0.025, 0.32, 0.68, 0.973, 1];
+  const vs = [0, 0.018, 0.24, 0.52, 0.79, 1];
   // At the head each skin finishes at a single point. Every other row has full-width panels.
   const skin = (depth) => vs.map((v) => (v === 1 ? [0] : us).map((u) => point(u, v, depth)));
   const front = skin(0.01);
@@ -99,7 +99,7 @@ function rigging(out, rig) {
       [0.064, 0.47],
       [0, 0.47],
     ],
-    16,
+    6,
     color.stainless,
     { center: [x, z] },
   );
@@ -115,15 +115,15 @@ function rigging(out, rig) {
         [0.015, 0.346],
         [0, 0.346],
       ],
-      6,
+      4,
       color.stainless,
       { center },
     );
   }
   const top = baseTop + rig.height;
-  tube(out, 'steel', mastAt(0.44), mastAt(top), 0.04, color.stainless, 10);
+  tube(out, 'steel', mastAt(0.44), mastAt(top), 0.04, color.stainless, 8);
   const clew = sail(out, rig, mastAt, top - 0.085);
-  tube(out, 'steel', mastAt(0.405), clew, 0.01, color.stainless, 8);
+  tube(out, 'steel', mastAt(0.405), clew, 0.01, color.stainless, 6);
 }
 
 function build(out) {

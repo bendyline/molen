@@ -1,0 +1,1697 @@
+{
+  "reviewedOn": "2026-12-17",
+  "scope": "with-landings",
+  "archive": {
+    "address": {
+      "level": 15,
+      "x": 11071,
+      "z": 19745
+    },
+    "featureHash": "sha256:d705653265084a07fe99fc40bd6e1fd65f746d1d7f07903e009556cf1249f50f",
+    "vectorHash": "sha256:df54a9faf123e90ee3811dee031f693c4b4fec0025fa91f9569db3c6cb4d470f",
+    "elevationHash": "sha256:aee587e7e09b1e4e96ba8c0be07f4f480cce959420df8ecbb026d410fec7859e",
+    "provenance": {
+      "format": "molen/terrain-sources@1",
+      "coverageBounds": [
+        -58.446,
+        -34.655,
+        -58.3,
+        -34.555
+      ],
+      "detailBounds": [
+        -58.384,
+        -34.628,
+        -58.337,
+        -34.588
+      ],
+      "elevation": {
+        "id": "mapzen-terrain-tiles",
+        "urlTemplate": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "encoding": "terrarium",
+        "minLevel": 8,
+        "maxLevel": 15,
+        "overviewMaxLevel": 10,
+        "outputEncoding": "png16",
+        "outputHeightRange": {
+          "min": 0,
+          "max": 5000
+        },
+        "observedHeightRange": [
+          0,
+          96
+        ],
+        "flattenedSubseaSamples": 357832,
+        "subseaPolicy": "Negative Terrarium values are flattened to the sea/lake surface datum (0 m); this fixture does not encode bathymetry.",
+        "attribution": "Mapzen; terrain data courtesy of the U.S. Geological Survey",
+        "licenseReference": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      },
+      "features": {
+        "id": "protomaps-basemap",
+        "release": "2026-12-08 daily archive",
+        "url": "https://build.protomaps.com/20261208.pmtiles",
+        "profile": "protomaps-basemap@1",
+        "maxLevel": 15,
+        "attribution": "© OpenStreetMap contributors",
+        "extractMinLevel": 0,
+        "layersPresent": [
+          "boundaries",
+          "buildings",
+          "earth",
+          "landcover",
+          "landuse",
+          "places",
+          "pois",
+          "roads",
+          "water"
+        ],
+        "note": "The extract keeps zooms 0-maxLevel, so the archive also carries layers the app never reads: landcover (zoom 0-7), earth, boundaries and places.",
+        "dataLicenses": [
+          {
+            "source": "OpenStreetMap",
+            "license": "ODbL-1.0",
+            "attribution": "© OpenStreetMap contributors",
+            "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+            "appliesTo": "roads, buildings, water, landuse, earth, boundaries, places, pois"
+          },
+          {
+            "source": "Daylight Landcover, derived from ESA WorldCover",
+            "license": "CC-BY-4.0",
+            "attribution": "© ESA WorldCover project; contains modified Copernicus Sentinel data processed by the ESA WorldCover consortium",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "appliesTo": "landcover layer, zoom 0-7"
+          },
+          {
+            "source": "Natural Earth",
+            "license": "public domain",
+            "attribution": "Natural Earth",
+            "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "appliesTo": "low-zoom context attributes in boundaries/places and the places minzoom configuration"
+          }
+        ],
+        "licenseReference": "https://github.com/protomaps/basemaps/blob/main/LICENSE_DATA.md"
+      }
+    },
+    "bareEarthArchive": {
+      "source": "https://s3.opengeohub.org/global/edtm/filtered.dtm_edtm_m_30m_s_20060101_20151231_go_epsg.4326.3855_v20250619.tif",
+      "hash": "sha256:7d31e12764efc470604b6e411a42a5d2db1e6f92c39ea586f118cddb3c51782d",
+      "license": "CC BY 4.0",
+      "datum": "EGM2008 orthometric heights (EPSG:3855), WGS84 geographic (EPSG:4326)",
+      "referenceMeters": 5.480872325433266
+    }
+  },
+  "shoreline": [
+    {
+      "id": 23641630,
+      "kind": "water",
+      "subclass": "river"
+    }
+  ],
+  "nativeWays": [
+    {
+      "id": 307155460,
+      "version": 3,
+      "timestamp": "2026-03-18T15:31:39Z",
+      "nodes": [
+        94327864,
+        256203525
+      ],
+      "coordinates": [
+        [
+          -58.3660141,
+          -34.6080874
+        ],
+        [
+          -58.366048,
+          -34.6080892
+        ]
+      ],
+      "residualMeters": 0.0013036476945075478
+    },
+    {
+      "id": 307155462,
+      "version": 4,
+      "timestamp": "2023-07-31T20:07:09Z",
+      "nodes": [
+        3122197929,
+        94327864
+      ],
+      "coordinates": [
+        [
+          -58.364244,
+          -34.6079452
+        ],
+        [
+          -58.3660141,
+          -34.6080874
+        ]
+      ],
+      "residualMeters": 0.0013352726773162703
+    },
+    {
+      "id": 23648273,
+      "version": 15,
+      "timestamp": "2024-12-01T16:17:57Z",
+      "nodes": [
+        256203524,
+        3122197929
+      ],
+      "coordinates": [
+        [
+          -58.3641917,
+          -34.6079405
+        ],
+        [
+          -58.364244,
+          -34.6079452
+        ]
+      ],
+      "residualMeters": 0.001403705212948218
+    }
+  ],
+  "receivingSupport": {
+    "id": 4443088257,
+    "version": 2,
+    "timestamp": "2024-11-12T22:37:22Z",
+    "coordinate": [
+      -58.3647478,
+      -34.6085866
+    ],
+    "nativeWater": [
+      {
+        "id": 23641630,
+        "kind": "water",
+        "subclass": "river"
+      }
+    ],
+    "rawTerrainMeters": 2.063134838487325
+  },
+  "footprint": [
+    {
+      "source": "published",
+      "tier": "skyline",
+      "nativeTransportRetained": 92,
+      "bridgeChanges": [
+        {
+          "id": 35184679244294,
+          "name": "Puente de la Mujer",
+          "priorLines": 1,
+          "finalLines": 0
+        }
+      ],
+      "buildingOverlap": []
+    },
+    {
+      "source": "published",
+      "tier": "district",
+      "nativeTransportRetained": 92,
+      "bridgeChanges": [
+        {
+          "id": 35184679244294,
+          "name": "Puente de la Mujer",
+          "priorLines": 1,
+          "finalLines": 0
+        }
+      ],
+      "buildingOverlap": []
+    },
+    {
+      "source": "published",
+      "tier": "street",
+      "nativeTransportRetained": 92,
+      "bridgeChanges": [
+        {
+          "id": 35184679244294,
+          "name": "Puente de la Mujer",
+          "priorLines": 1,
+          "finalLines": 0
+        }
+      ],
+      "buildingOverlap": []
+    },
+    {
+      "source": "published",
+      "tier": "closeup",
+      "nativeTransportRetained": 92,
+      "bridgeChanges": [
+        {
+          "id": 35184679244294,
+          "name": "Puente de la Mujer",
+          "priorLines": 1,
+          "finalLines": 0
+        }
+      ],
+      "buildingOverlap": []
+    },
+    {
+      "source": "finish-prototype",
+      "tier": "skyline",
+      "nativeTransportRetained": 92,
+      "bridgeChanges": [
+        {
+          "id": 35184679244294,
+          "name": "Puente de la Mujer",
+          "priorLines": 1,
+          "finalLines": 0
+        }
+      ],
+      "buildingOverlap": []
+    },
+    {
+      "source": "finish-prototype",
+      "tier": "district",
+      "nativeTransportRetained": 92,
+      "bridgeChanges": [
+        {
+          "id": 35184679244294,
+          "name": "Puente de la Mujer",
+          "priorLines": 1,
+          "finalLines": 0
+        }
+      ],
+      "buildingOverlap": []
+    },
+    {
+      "source": "finish-prototype",
+      "tier": "street",
+      "nativeTransportRetained": 92,
+      "bridgeChanges": [
+        {
+          "id": 35184679244294,
+          "name": "Puente de la Mujer",
+          "priorLines": 1,
+          "finalLines": 0
+        }
+      ],
+      "buildingOverlap": []
+    },
+    {
+      "source": "finish-prototype",
+      "tier": "closeup",
+      "nativeTransportRetained": 92,
+      "bridgeChanges": [
+        {
+          "id": 35184679244294,
+          "name": "Puente de la Mujer",
+          "priorLines": 1,
+          "finalLines": 0
+        }
+      ],
+      "buildingOverlap": []
+    }
+  ],
+  "archivedTerrain": {
+    "preservedHashes": {
+      "grid": "sha256:d6bf6fe9fd80e470980a4ad9b32a4c932cf60e0a0f703a16b54d55c5bd0acd8c",
+      "descriptor": "sha256:658245f516418402c0a3213a8980d241fee6ad9855ba5b18c97478af730df7fb",
+      "image": "sha256:5d31686b4def4ab9f98110056af49b2d1610afd04c75e49d8070772a878ee7ef",
+      "inventory": "sha256:3e91604a579685f7537f80d6b1901b0d025aa87f62423e81dd3d7a01ec456c8f",
+      "rights": "sha256:9d20d0f15dc05c036cec714915c2a5b9c213320deb6afdbbf85280d2355dacd5"
+    },
+    "groundReferenceMeters": 8.630652413857504
+  },
+  "shorelineApproximation": {
+    "rendererDerivedStageMeters": [
+      4.327893067136105
+    ],
+    "shoreStations": [
+      4.5,
+      164.5
+    ],
+    "water": [
+      {
+        "id": 23641630,
+        "elevation": 4.3,
+        "stageOutline": [
+          [
+            -58.367,
+            -34.60512
+          ],
+          [
+            -58.3629,
+            -34.60512
+          ],
+          [
+            -58.3629,
+            -34.61207
+          ],
+          [
+            -58.367,
+            -34.61207
+          ]
+        ],
+        "reference": "https://www.openstreetmap.org/way/23641630",
+        "basis": "Retain one approximate archival display level between the Macacha Güemes and Azucena Villaflor dock crossings. Native ODbL shoreline limits the water mesh. This is the retained elevation tile’s lower-quartile datum."
+      }
+    ],
+    "grades": [
+      {
+        "name": "Puente de la Mujer deck reach in Dique 3",
+        "anchor": [
+          -58.365157228051835,
+          -34.608017840123516
+        ],
+        "heading": 0.09702162171868352,
+        "elevation": 3.8499999999999996,
+        "bounds": [
+          -64,
+          -23,
+          63,
+          23
+        ],
+        "blend": 10,
+        "reference": "https://www.openstreetmap.org/way/23641630",
+        "basis": "Constrain the estimated native DEM mound to below the archived dock surface only inside the mapped central water reach. The measured water stage from the same tile is for display.",
+        "gridSamples": 480
+      },
+      {
+        "name": "Puente de la Mujer western pedestrian landing",
+        "anchor": [
+          -58.366124056509896,
+          -34.60809528867715
+        ],
+        "heading": 0.09702162171868352,
+        "elevation": 9.598852413857504,
+        "bounds": [
+          -12,
+          -9,
+          8.5,
+          9
+        ],
+        "blend": 9,
+        "beforeRoads": true,
+        "reference": "https://doi.org/10.5281/zenodo.15645631",
+        "basis": "Local display interpolation to the mapped pedestrian landing, the existing structure deck terminal and the independent relative bare-earth trend. The west pre-road shoulder includes a local correction for the measured difference between its terrain input and its smoothed native walkway seam.",
+        "gridSamples": 120
+      },
+      {
+        "name": "Puente de la Mujer eastern pedestrian landing",
+        "anchor": [
+          -58.36406004070056,
+          -34.607929948980754
+        ],
+        "heading": 0.09702162171868352,
+        "elevation": 9.678852413857504,
+        "bounds": [
+          -15.5,
+          -29,
+          10,
+          29
+        ],
+        "blend": 9,
+        "beforeRoads": true,
+        "reference": "https://doi.org/10.5281/zenodo.15645631",
+        "basis": "Local display interpolation to the mapped pedestrian landing, the existing structure deck terminal and the independent relative bare-earth trend.",
+        "gridSamples": 420
+      }
+    ],
+    "dockProfile": {
+      "waterMeters": 4.3,
+      "bedBounds": [
+        -64,
+        -23,
+        63,
+        23
+      ],
+      "bedBlend": 10,
+      "verifiedAllCornersInDock": true,
+      "candidates": [
+        {
+          "station": 0,
+          "local": [
+            -85.03896265147354,
+            -19.408553220003856
+          ],
+          "coordinate": [
+            -58.36604801382217,
+            -34.60808919722049
+          ],
+          "rawTerrainMeters": 8.976930426298397,
+          "independentBareEarthMeters": 4.387787558146146,
+          "dock": [],
+          "bridgeDeck": 10.078852413857504,
+          "prototypeMeters": 8.976930426298397
+        },
+        {
+          "station": 3.11,
+          "local": [
+            -81.94358869127525,
+            -19.70981730104631
+          ],
+          "coordinate": [
+            -58.366014229142344,
+            -34.608086490873184
+          ],
+          "rawTerrainMeters": 8.462200454876044,
+          "independentBareEarthMeters": 4.2780942110641105,
+          "dock": [],
+          "bridgeDeck": 10.15825134877477,
+          "prototypeMeters": 8.462200454876044
+        },
+        {
+          "station": 4.5,
+          "local": [
+            -80.56012573157248,
+            -19.84446587746078
+          ],
+          "coordinate": [
+            -58.365999129237224,
+            -34.608085281283834
+          ],
+          "rawTerrainMeters": 8.265731998268961,
+          "independentBareEarthMeters": 4.228878064223344,
+          "dock": [
+            {
+              "id": 23641630,
+              "kind": "water",
+              "subclass": "river"
+            }
+          ],
+          "bridgeDeck": 10.19271013130647,
+          "prototypeMeters": 8.265731998124387
+        },
+        {
+          "station": 23,
+          "local": [
+            -62.147129505312556,
+            -21.636551247005922
+          ],
+          "coordinate": [
+            -58.36579815927684,
+            -34.60806918243119
+          ],
+          "rawTerrainMeters": 6.552803967102281,
+          "independentBareEarthMeters": 3.723255738250903,
+          "dock": [
+            {
+              "id": 23641630,
+              "kind": "water",
+              "subclass": "river"
+            }
+          ],
+          "bridgeDeck": 10.590847873255932,
+          "prototypeMeters": 3.8499999209307134
+        },
+        {
+          "station": 46.5533,
+          "local": [
+            -38.7045984774224,
+            -23.918147156979302
+          ],
+          "coordinate": [
+            -58.365542294100194,
+            -34.60804868615067
+          ],
+          "rawTerrainMeters": 7.97236922830203,
+          "independentBareEarthMeters": 3.466917660155354,
+          "dock": [
+            {
+              "id": 23641630,
+              "kind": "water",
+              "subclass": "river"
+            }
+          ],
+          "bridgeDeck": 10.93491938771574,
+          "prototypeMeters": 3.8499999209307134
+        },
+        {
+          "station": 70,
+          "local": [
+            -15.36816611967923,
+            -26.189416780444926
+          ],
+          "coordinate": [
+            -58.36528758694506,
+            -34.60802828262934
+          ],
+          "rawTerrainMeters": 10.363275692100533,
+          "independentBareEarthMeters": 3.3435965726178916,
+          "dock": [
+            {
+              "id": 23641630,
+              "kind": "water",
+              "subclass": "river"
+            }
+          ],
+          "bridgeDeck": 11.096286980602414,
+          "prototypeMeters": 3.8499999209307134
+        },
+        {
+          "station": 85,
+          "local": [
+            -0.4387097200090295,
+            -27.64245897196801
+          ],
+          "coordinate": [
+            -58.365124638328524,
+            -34.60801522949685
+          ],
+          "rawTerrainMeters": 14.390672816362247,
+          "independentBareEarthMeters": 3.2436189238172597,
+          "dock": [
+            {
+              "id": 23641630,
+              "kind": "water",
+              "subclass": "river"
+            }
+          ],
+          "bridgeDeck": 11.104723288495281,
+          "prototypeMeters": 3.8499999209307134
+        },
+        {
+          "station": 102,
+          "local": [
+            16.481340866283873,
+            -29.289240122360845
+          ],
+          "coordinate": [
+            -58.3649399632298,
+            -34.60800043594422
+          ],
+          "rawTerrainMeters": 16.82349867580578,
+          "independentBareEarthMeters": 3.101796265891191,
+          "dock": [
+            {
+              "id": 23641630,
+              "kind": "water",
+              "subclass": "river"
+            }
+          ],
+          "bridgeDeck": 11.024861339848622,
+          "prototypeMeters": 3.8499999209307134
+        },
+        {
+          "station": 113.20299269975553,
+          "local": [
+            27.63164693673879,
+            -30.37446819329884
+          ],
+          "coordinate": [
+            -58.36481826241904,
+            -34.60799068699794
+          ],
+          "rawTerrainMeters": 16.18750829642167,
+          "independentBareEarthMeters": 3.0083351957974482,
+          "dock": [
+            {
+              "id": 23641630,
+              "kind": "water",
+              "subclass": "river"
+            }
+          ],
+          "bridgeDeck": 10.920294967570342,
+          "prototypeMeters": 3.8499999209307134
+        },
+        {
+          "station": 130,
+          "local": [
+            44.3496594790016,
+            -32.00158554653727
+          ],
+          "coordinate": [
+            -58.36463579247894,
+            -34.60797607008707
+          ],
+          "rawTerrainMeters": 9.795092429216455,
+          "independentBareEarthMeters": 2.8682060080646092,
+          "dock": [
+            {
+              "id": 23641630,
+              "kind": "water",
+              "subclass": "river"
+            }
+          ],
+          "bridgeDeck": 10.686204338096388,
+          "prototypeMeters": 3.8499999209307134
+        },
+        {
+          "station": 155,
+          "local": [
+            69.23208681178527,
+            -34.42332253240908
+          ],
+          "coordinate": [
+            -58.3643642114514,
+            -34.60795431485143
+          ],
+          "rawTerrainMeters": 1.6440811427502233,
+          "independentBareEarthMeters": 2.8827974760710613,
+          "dock": [
+            {
+              "id": 23641630,
+              "kind": "water",
+              "subclass": "river"
+            }
+          ],
+          "bridgeDeck": 10.166027595417145,
+          "prototypeMeters": 1.7078134478734868
+        },
+        {
+          "station": 164.5,
+          "local": [
+            78.68740919824306,
+            -35.34358258704037
+          ],
+          "coordinate": [
+            -58.364261010660954,
+            -34.60794604786041
+          ],
+          "rawTerrainMeters": 1.1841677960028452,
+          "independentBareEarthMeters": 3.0280479311756587,
+          "dock": [
+            {
+              "id": 23641630,
+              "kind": "water",
+              "subclass": "river"
+            }
+          ],
+          "bridgeDeck": 9.914484660706844,
+          "prototypeMeters": 1.184167796028121
+        },
+        {
+          "station": 170.8815653596444,
+          "local": [
+            85.03896265147354,
+            -35.96176150140874
+          ],
+          "coordinate": [
+            -58.36419168617783,
+            -34.60794049456061
+          ],
+          "rawTerrainMeters": 1.597704926050191,
+          "independentBareEarthMeters": 3.1286848833776095,
+          "dock": [],
+          "bridgeDeck": 9.728852413857505,
+          "prototypeMeters": 1.5977049259285845
+        }
+      ]
+    },
+    "landingRoadAudit": {
+      "sampleCount": 95,
+      "maxDifferenceMeters": 0.037,
+      "controlledHeights": [
+        {
+          "description": "landing",
+          "s": 0,
+          "v": 0,
+          "before": 8.977,
+          "after": 9.599,
+          "difference": 0.622
+        },
+        {
+          "description": "landing",
+          "s": 0,
+          "v": 0,
+          "before": 8.977,
+          "after": 9.599,
+          "difference": 0.622
+        },
+        {
+          "description": "landing",
+          "s": 170.882,
+          "v": 0,
+          "before": 1.598,
+          "after": 9.582,
+          "difference": 7.984
+        },
+        {
+          "description": "landing",
+          "s": 172,
+          "v": 0,
+          "before": 1.664,
+          "after": 9.589,
+          "difference": 7.925
+        }
+      ]
+    },
+    "walkingSurfaceAboveDeckDatumMeters": 0.04,
+    "independentContours": {
+      "dataset": "https://data.buenosaires.gob.ar/es/dataset/elevacion-terreno",
+      "license": "CC BY 2.5 Argentina",
+      "archiveSHA256": "a43a1d3adcb67edc4fb8351514b861c8cf94457780abd39fb53f0b6793622476",
+      "projection": "PROJCS[\"Argentina_GKBsAs\",GEOGCS[\"GCS_Campo_Inchauspe\",DATUM[\"D_Campo_Inchauspe\",SPHEROID[\"International_1924\",6378388.0,297.0]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",100000.0],PARAMETER[\"False_Northing\",100000.0],PARAMETER[\"Central_Meridian\",-58.4627],PARAMETER[\"Scale_Factor\",0.999998],PARAMETER[\"Latitude_Of_Origin\",-34.6297166],UNIT[\"Meter\",1.0]]",
+      "datumTransform": "Inverse of EPSG:1127 before the local transverse Mercator. Regional metre-scale horizontal uncertainty.",
+      "method": "Closest contour line segments to the southwest reference and exact frozen OSM footprint vertices. The nearest contour is a comparison, not a surveyed point.",
+      "shapefileRecordCount": 83874,
+      "nearbyLineParts": 132,
+      "nearbyContourElevations": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "selected": [
+        {
+          "name": "anchor",
+          "lonLat": [
+            -58.36511985,
+            -34.608263550000004
+          ],
+          "projectedMeters": [
+            109005.16258555089,
+            102325.99492148166
+          ],
+          "nearby": [
+            {
+              "distanceMeters": 143,
+              "elevationMeters": 6,
+              "record": 73020,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 143.21,
+              "elevationMeters": 6,
+              "record": 73015,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 144.01,
+              "elevationMeters": 6,
+              "record": 73010,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 144.36,
+              "elevationMeters": 6,
+              "record": 73025,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 144.81,
+              "elevationMeters": 6,
+              "record": 73031,
+              "layer": "LINEAS-NIVEL-1M"
+            }
+          ]
+        },
+        {
+          "name": "southwest-reference",
+          "lonLat": [
+            -58.3664295730617,
+            -34.609161861175
+          ],
+          "projectedMeters": [
+            108884.93821894247,
+            102226.4575761565
+          ],
+          "nearby": [
+            {
+              "distanceMeters": 17.47,
+              "elevationMeters": 6,
+              "record": 72988,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 22.29,
+              "elevationMeters": 6,
+              "record": 72992,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 23.8,
+              "elevationMeters": 6,
+              "record": 72997,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 25.01,
+              "elevationMeters": 6,
+              "record": 73002,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 26.2,
+              "elevationMeters": 6,
+              "record": 72857,
+              "layer": "LINEAS-NIVEL-1M"
+            }
+          ]
+        },
+        {
+          "name": "osm-node-256203525",
+          "lonLat": [
+            -58.366048,
+            -34.6080892
+          ],
+          "projectedMeters": [
+            108920.05015980695,
+            102345.41812473128
+          ],
+          "nearby": [
+            {
+              "distanceMeters": 60.76,
+              "elevationMeters": 6,
+              "record": 73039,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 60.84,
+              "elevationMeters": 6,
+              "record": 73031,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 61.17,
+              "elevationMeters": 6,
+              "record": 73025,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 61.19,
+              "elevationMeters": 6,
+              "record": 73020,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 68.67,
+              "elevationMeters": 6,
+              "record": 72901,
+              "layer": "LINEAS-NIVEL-1M"
+            }
+          ]
+        },
+        {
+          "name": "osm-node-94327864",
+          "lonLat": [
+            -58.3660141,
+            -34.6080874
+          ],
+          "projectedMeters": [
+            108923.1597036079,
+            102345.61482534609
+          ],
+          "nearby": [
+            {
+              "distanceMeters": 63.87,
+              "elevationMeters": 6,
+              "record": 73039,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 63.93,
+              "elevationMeters": 6,
+              "record": 73031,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 64.24,
+              "elevationMeters": 6,
+              "record": 73025,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 64.25,
+              "elevationMeters": 6,
+              "record": 73020,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 71.55,
+              "elevationMeters": 6,
+              "record": 72901,
+              "layer": "LINEAS-NIVEL-1M"
+            }
+          ]
+        },
+        {
+          "name": "osm-node-3122197929",
+          "lonLat": [
+            -58.364244,
+            -34.6079452
+          ],
+          "projectedMeters": [
+            109085.53099597935,
+            102361.23252968822
+          ],
+          "nearby": [
+            {
+              "distanceMeters": 226.85,
+              "elevationMeters": 6,
+              "record": 73020,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 226.85,
+              "elevationMeters": 6,
+              "record": 73025,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 226.86,
+              "elevationMeters": 6,
+              "record": 73031,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 226.86,
+              "elevationMeters": 6,
+              "record": 73039,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 229.28,
+              "elevationMeters": 6,
+              "record": 73015,
+              "layer": "LINEAS-NIVEL-1M"
+            }
+          ]
+        },
+        {
+          "name": "osm-node-256203524",
+          "lonLat": [
+            -58.3641917,
+            -34.6079405
+          ],
+          "projectedMeters": [
+            109090.32853801944,
+            102361.7492338474
+          ],
+          "nearby": [
+            {
+              "distanceMeters": 231.67,
+              "elevationMeters": 6,
+              "record": 73020,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 231.67,
+              "elevationMeters": 6,
+              "record": 73025,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 231.68,
+              "elevationMeters": 6,
+              "record": 73031,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 231.68,
+              "elevationMeters": 6,
+              "record": 73039,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 234.05,
+              "elevationMeters": 6,
+              "record": 73015,
+              "layer": "LINEAS-NIVEL-1M"
+            }
+          ]
+        },
+        {
+          "name": "osm-node-4443088257",
+          "lonLat": [
+            -58.3647478,
+            -34.6085866
+          ],
+          "projectedMeters": [
+            109039.25263042373,
+            102290.12479603667
+          ],
+          "nearby": [
+            {
+              "distanceMeters": 174.76,
+              "elevationMeters": 6,
+              "record": 73010,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 174.81,
+              "elevationMeters": 6,
+              "record": 72848,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 175.07,
+              "elevationMeters": 6,
+              "record": 73002,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 175.83,
+              "elevationMeters": 6,
+              "record": 73015,
+              "layer": "LINEAS-NIVEL-1M"
+            },
+            {
+              "distanceMeters": 175.83,
+              "elevationMeters": 6,
+              "record": 73020,
+              "layer": "LINEAS-NIVEL-1M"
+            }
+          ]
+        }
+      ]
+    },
+    "independentBareEarthEstimate": [
+      {
+        "v": -35,
+        "values": [
+          {
+            "s": -40,
+            "point": [
+              -58.366519548575695,
+              -34.607811068055426
+            ],
+            "dock": false,
+            "rawTerrainMeters": 13.824180151691321,
+            "independentBareEarthMeters": 7.039629896821796
+          },
+          {
+            "s": -25,
+            "point": [
+              -58.366356599959175,
+              -34.60779801488878
+            ],
+            "dock": false,
+            "rawTerrainMeters": 13.937824838089757,
+            "independentBareEarthMeters": 6.313336982865758
+          },
+          {
+            "s": -12,
+            "point": [
+              -58.36621537782485,
+              -34.60778670214271
+            ],
+            "dock": false,
+            "rawTerrainMeters": 13.212563350211921,
+            "independentBareEarthMeters": 5.479740113007248
+          },
+          {
+            "s": -6,
+            "point": [
+              -58.36615019837824,
+              -34.60778148087478
+            ],
+            "dock": false,
+            "rawTerrainMeters": 12.956675158007984,
+            "independentBareEarthMeters": 5.089830242763091
+          },
+          {
+            "s": 0,
+            "point": [
+              -58.36608501893163,
+              -34.60777625960649
+            ],
+            "dock": false,
+            "rawTerrainMeters": 12.871651684777472,
+            "independentBareEarthMeters": 4.779572104273324
+          },
+          {
+            "s": 3,
+            "point": [
+              -58.36605242920832,
+              -34.60777364897224
+            ],
+            "dock": false,
+            "rawTerrainMeters": 12.82242717625809,
+            "independentBareEarthMeters": 4.650257464727931
+          },
+          {
+            "s": 167,
+            "point": [
+              -58.364270857667634,
+              -34.60763093417458
+            ],
+            "dock": false,
+            "rawTerrainMeters": 12.10703707832388,
+            "independentBareEarthMeters": 3.4001748241789036
+          },
+          {
+            "s": 171,
+            "point": [
+              -58.36422740470322,
+              -34.6076274533228
+            ],
+            "dock": false,
+            "rawTerrainMeters": 11.50801377832348,
+            "independentBareEarthMeters": 3.4916672180648574
+          },
+          {
+            "s": 176,
+            "point": [
+              -58.36417308849772,
+              -34.60762310225786
+            ],
+            "dock": false,
+            "rawTerrainMeters": 10.722310165346748,
+            "independentBareEarthMeters": 3.608844680776573
+          },
+          {
+            "s": 183,
+            "point": [
+              -58.36409704581,
+              -34.60761701076655
+            ],
+            "dock": false,
+            "rawTerrainMeters": 9.981156151775346,
+            "independentBareEarthMeters": 3.8006415821886916
+          },
+          {
+            "s": 195,
+            "point": [
+              -58.363966686916775,
+              -34.607606568209
+            ],
+            "dock": false,
+            "rawTerrainMeters": 10.107740936310963,
+            "independentBareEarthMeters": 4.194885644361316
+          },
+          {
+            "s": 214,
+            "point": [
+              -58.36376028533584,
+              -34.607590034156864
+            ],
+            "dock": false,
+            "rawTerrainMeters": 11.709109977937572,
+            "independentBareEarthMeters": 4.720915967682519
+          }
+        ]
+      },
+      {
+        "v": -15,
+        "values": [
+          {
+            "s": -40,
+            "point": [
+              -58.36649840279887,
+              -34.607989889618594
+            ],
+            "dock": false,
+            "rawTerrainMeters": 13.81848957502607,
+            "independentBareEarthMeters": 6.4271391477051925
+          },
+          {
+            "s": -25,
+            "point": [
+              -58.36633545418234,
+              -34.60797683648007
+            ],
+            "dock": false,
+            "rawTerrainMeters": 13.77783466018131,
+            "independentBareEarthMeters": 5.853466826678472
+          },
+          {
+            "s": -12,
+            "point": [
+              -58.36619423204801,
+              -34.607965523758345
+            ],
+            "dock": false,
+            "rawTerrainMeters": 12.990721564161381,
+            "independentBareEarthMeters": 5.1489889962481
+          },
+          {
+            "s": -6,
+            "point": [
+              -58.36612905260142,
+              -34.60796030250166
+            ],
+            "dock": false,
+            "rawTerrainMeters": 12.12429037880155,
+            "independentBareEarthMeters": 4.818672540418875
+          },
+          {
+            "s": 0,
+            "point": [
+              -58.3660638731548,
+              -34.60795508124463
+            ],
+            "dock": false,
+            "rawTerrainMeters": 11.124784895702394,
+            "independentBareEarthMeters": 4.575059727027675
+          },
+          {
+            "s": 3,
+            "point": [
+              -58.36603128343149,
+              -34.60795247061599
+            ],
+            "dock": false,
+            "rawTerrainMeters": 10.58328635383135,
+            "independentBareEarthMeters": 4.455402116097226
+          },
+          {
+            "s": 167,
+            "point": [
+              -58.3642497118908,
+              -34.607809756125704
+            ],
+            "dock": false,
+            "rawTerrainMeters": 7.141657479467498,
+            "independentBareEarthMeters": 3.1918324575228025
+          },
+          {
+            "s": 171,
+            "point": [
+              -58.364206258926394,
+              -34.60780627528141
+            ],
+            "dock": false,
+            "rawTerrainMeters": 6.7065237944075635,
+            "independentBareEarthMeters": 3.271010058686275
+          },
+          {
+            "s": 176,
+            "point": [
+              -58.36415194272088,
+              -34.607801924225846
+            ],
+            "dock": false,
+            "rawTerrainMeters": 6.151520500417516,
+            "independentBareEarthMeters": 3.370662698979353
+          },
+          {
+            "s": 183,
+            "point": [
+              -58.36407590003318,
+              -34.60779583274766
+            ],
+            "dock": false,
+            "rawTerrainMeters": 6.051938908947414,
+            "independentBareEarthMeters": 3.5507268546052297
+          },
+          {
+            "s": 195,
+            "point": [
+              -58.363945541139955,
+              -34.607785390212605
+            ],
+            "dock": false,
+            "rawTerrainMeters": 6.9093394385104485,
+            "independentBareEarthMeters": 3.8998069211349042
+          },
+          {
+            "s": 214,
+            "point": [
+              -58.36373913955902,
+              -34.60776885619607
+            ],
+            "dock": false,
+            "rawTerrainMeters": 9.523559472250065,
+            "independentBareEarthMeters": 4.415279451124958
+          }
+        ]
+      },
+      {
+        "v": 0,
+        "values": [
+          {
+            "s": -40,
+            "point": [
+              -58.366482543466255,
+              -34.60812400553823
+            ],
+            "dock": false,
+            "rawTerrainMeters": 12.631079174182423,
+            "independentBareEarthMeters": 5.961175765578022
+          },
+          {
+            "s": -25,
+            "point": [
+              -58.36631959484972,
+              -34.608110952420795
+            ],
+            "dock": false,
+            "rawTerrainMeters": 12.44977621968048,
+            "independentBareEarthMeters": 5.486195978038507
+          },
+          {
+            "s": -12,
+            "point": [
+              -58.366178372715396,
+              -34.60809963971735
+            ],
+            "dock": false,
+            "rawTerrainMeters": 11.033855087133645,
+            "independentBareEarthMeters": 4.871769611483402
+          },
+          {
+            "s": -6,
+            "point": [
+              -58.36611319326879,
+              -34.608094418469086
+            ],
+            "dock": false,
+            "rawTerrainMeters": 10.056662182319673,
+            "independentBareEarthMeters": 4.597761102318508
+          },
+          {
+            "s": 0,
+            "point": [
+              -58.36604801382217,
+              -34.60808919722049
+            ],
+            "dock": false,
+            "rawTerrainMeters": 8.976930426298397,
+            "independentBareEarthMeters": 4.387787558146146
+          },
+          {
+            "s": 3,
+            "point": [
+              -58.366015424098876,
+              -34.60808658659607
+            ],
+            "dock": false,
+            "rawTerrainMeters": 8.477748318419659,
+            "independentBareEarthMeters": 4.281984022765461
+          },
+          {
+            "s": 167,
+            "point": [
+              -58.36423385255819,
+              -34.6079438723363
+            ],
+            "dock": false,
+            "rawTerrainMeters": 1.343042705785908,
+            "independentBareEarthMeters": 3.067179251761159
+          },
+          {
+            "s": 171,
+            "point": [
+              -58.36419039959378,
+              -34.60794039149763
+            ],
+            "dock": false,
+            "rawTerrainMeters": 1.6051248074566569,
+            "independentBareEarthMeters": 3.130575879112389
+          },
+          {
+            "s": 176,
+            "point": [
+              -58.36413608338827,
+              -34.60793604044908
+            ],
+            "dock": false,
+            "rawTerrainMeters": 1.8553362677734453,
+            "independentBareEarthMeters": 3.211182938369162
+          },
+          {
+            "s": 183,
+            "point": [
+              -58.36406004070056,
+              -34.607929948980754
+            ],
+            "dock": false,
+            "rawTerrainMeters": 2.3900115608649264,
+            "independentBareEarthMeters": 3.3899634800376317
+          },
+          {
+            "s": 195,
+            "point": [
+              -58.363929681807335,
+              -34.60791950646256
+            ],
+            "dock": false,
+            "rawTerrainMeters": 3.58727273676727,
+            "independentBareEarthMeters": 3.715355845608062
+          },
+          {
+            "s": 214,
+            "point": [
+              -58.363723280226395,
+              -34.60790297247273
+            ],
+            "dock": false,
+            "rawTerrainMeters": 7.091548929236599,
+            "independentBareEarthMeters": 4.230560427657327
+          }
+        ]
+      },
+      {
+        "v": 15,
+        "values": [
+          {
+            "s": -40,
+            "point": [
+              -58.36646668413364,
+              -34.608258121241235
+            ],
+            "dock": false,
+            "rawTerrainMeters": 9.495956866531435,
+            "independentBareEarthMeters": 5.6005511797360334
+          },
+          {
+            "s": -25,
+            "point": [
+              -58.36630373551711,
+              -34.608245068144875
+            ],
+            "dock": false,
+            "rawTerrainMeters": 8.325999491903259,
+            "independentBareEarthMeters": 5.125654137090787
+          },
+          {
+            "s": -12,
+            "point": [
+              -58.36616251338278,
+              -34.60823375545971
+            ],
+            "dock": false,
+            "rawTerrainMeters": 6.5093612919118895,
+            "independentBareEarthMeters": 4.577995123696288
+          },
+          {
+            "s": -6,
+            "point": [
+              -58.366097333936175,
+              -34.608228534219876
+            ],
+            "dock": false,
+            "rawTerrainMeters": 6.157211423599561,
+            "independentBareEarthMeters": 4.3503970873625795
+          },
+          {
+            "s": 0,
+            "point": [
+              -58.36603215448956,
+              -34.608223312979725
+            ],
+            "dock": false,
+            "rawTerrainMeters": 5.801858861335438,
+            "independentBareEarthMeters": 4.160198492870622
+          },
+          {
+            "s": 3,
+            "point": [
+              -58.36599956476626,
+              -34.60822070235952
+            ],
+            "dock": false,
+            "rawTerrainMeters": 5.694813961466862,
+            "independentBareEarthMeters": 4.064690814788607
+          },
+          {
+            "s": 167,
+            "point": [
+              -58.36421799322558,
+              -34.60807798833028
+            ],
+            "dock": false,
+            "rawTerrainMeters": 0,
+            "independentBareEarthMeters": 2.968029765890406
+          },
+          {
+            "s": 171,
+            "point": [
+              -58.36417454026115,
+              -34.60807450749723
+            ],
+            "dock": false,
+            "rawTerrainMeters": 0,
+            "independentBareEarthMeters": 3.0129542794489437
+          },
+          {
+            "s": 176,
+            "point": [
+              -58.364120224055654,
+              -34.60807015645572
+            ],
+            "dock": false,
+            "rawTerrainMeters": 0,
+            "independentBareEarthMeters": 3.077274457851341
+          },
+          {
+            "s": 183,
+            "point": [
+              -58.36404418136793,
+              -34.608064064997215
+            ],
+            "dock": false,
+            "rawTerrainMeters": 0.36918175122926455,
+            "independentBareEarthMeters": 3.2670866585902325
+          },
+          {
+            "s": 195,
+            "point": [
+              -58.36391382247472,
+              -34.60805362249588
+            ],
+            "dock": false,
+            "rawTerrainMeters": 1.9182931482427765,
+            "independentBareEarthMeters": 3.592479003893142
+          },
+          {
+            "s": 214,
+            "point": [
+              -58.363707420893775,
+              -34.60803708853276
+            ],
+            "dock": false,
+            "rawTerrainMeters": 5.618555705107547,
+            "independentBareEarthMeters": 4.107683553908298
+          }
+        ]
+      },
+      {
+        "v": 35,
+        "values": [
+          {
+            "s": -40,
+            "point": [
+              -58.3664455383568,
+              -34.60843694184158
+            ],
+            "dock": false,
+            "rawTerrainMeters": 4.542259447270682,
+            "independentBareEarthMeters": 5.194962025634047
+          },
+          {
+            "s": -25,
+            "point": [
+              -58.36628258974028,
+              -34.608423888773345
+            ],
+            "dock": false,
+            "rawTerrainMeters": 2.6483812003882585,
+            "independentBareEarthMeters": 4.715885284061252
+          },
+          {
+            "s": -12,
+            "point": [
+              -58.366141367605955,
+              -34.608412576112535
+            ],
+            "dock": false,
+            "rawTerrainMeters": 1.9637025352486137,
+            "independentBareEarthMeters": 4.227878659932955
+          },
+          {
+            "s": -6,
+            "point": [
+              -58.366076188159354,
+              -34.60840735488395
+            ],
+            "dock": false,
+            "rawTerrainMeters": 2.401554912569285,
+            "independentBareEarthMeters": 4.039969994620595
+          },
+          {
+            "s": 0,
+            "point": [
+              -58.366011008712746,
+              -34.60840213365504
+            ],
+            "dock": false,
+            "rawTerrainMeters": 2.856445078480182,
+            "independentBareEarthMeters": 3.8640664406827705
+          },
+          {
+            "s": 3,
+            "point": [
+              -58.36597841898942,
+              -34.60839952304046
+            ],
+            "dock": false,
+            "rawTerrainMeters": 3.0693934879750393,
+            "independentBareEarthMeters": 3.7757062835521213
+          },
+          {
+            "s": 167,
+            "point": [
+              -58.36419684744874,
+              -34.608256809318576
+            ],
+            "dock": false,
+            "rawTerrainMeters": 0,
+            "independentBareEarthMeters": 2.889798293006135
+          },
+          {
+            "s": 171,
+            "point": [
+              -58.364153394484326,
+              -34.60825332849302
+            ],
+            "dock": false,
+            "rawTerrainMeters": 0,
+            "independentBareEarthMeters": 2.9259529947580325
+          },
+          {
+            "s": 176,
+            "point": [
+              -58.36409907827881,
+              -34.60824897746089
+            ],
+            "dock": false,
+            "rawTerrainMeters": 0,
+            "independentBareEarthMeters": 3.002337200226321
+          },
+          {
+            "s": 183,
+            "point": [
+              -58.36402303559111,
+              -34.6082428860155
+            ],
+            "dock": false,
+            "rawTerrainMeters": 0,
+            "independentBareEarthMeters": 3.1590955399204486
+          },
+          {
+            "s": 195,
+            "point": [
+              -58.36389267669789,
+              -34.608232443536664
+            ],
+            "dock": false,
+            "rawTerrainMeters": 1.8749162858917154,
+            "independentBareEarthMeters": 3.4347212240439324
+          },
+          {
+            "s": 214,
+            "point": [
+              -58.363686275116955,
+              -34.608215909609164
+            ],
+            "dock": false,
+            "rawTerrainMeters": 5.482572409790268,
+            "independentBareEarthMeters": 3.9438481265929046
+          }
+        ]
+      }
+    ],
+    "limitation": "Regional relative terrain, approximate present-day archived landings and displayed dock stage. No surveyed pier founding, bathymetry, controlled tidal datum or precise entrance grade.",
+    "nativeLandingMeasurements": [
+      {
+        "coordinate": [
+          -58.36604801382217,
+          -34.60808919722049
+        ],
+        "groundMeters": 10.278989739038362,
+        "deckSurfaceMeters": 10.118852413857503,
+        "differenceMeters": 0.16013732518085888
+      },
+      {
+        "coordinate": [
+          -58.36419168617783,
+          -34.60794049456061
+        ],
+        "groundMeters": 9.582192171311537,
+        "deckSurfaceMeters": 9.768852413857504,
+        "differenceMeters": -0.18666024254596714
+      }
+    ]
+  }
+}

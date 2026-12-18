@@ -16,8 +16,8 @@
     "terrain-review.height.png": "sha256:9a39325cf8a4eed5f38f2ad4a8c37281136d25eb3cf31e2a4ab75bc75b38e85e",
     "terrain-sources/terrarium-15-10050-19840.png": "sha256:8e8adbc69b77af818edb6bde412309c9c9e85c91628df1a57a8495fdab76c72a"
   },
-  "geometryBasis": "Whole independent native building/all original corners/full exterior body/roof/base and estimated closed entrances/windows. Main includes curved multi-corner office outline, north wing and narrow connecting projection; assembly separate whole large rear building. Exact height/roof profile/vertical section/finish/facade openings unestablished and estimated; original2011map geometry approximates2018phase. Every photograph/diagram/plan/image-derived description unused; whole observatory unfinished.",
-  "sectionBasis": "Whole independent native building/all original corners/full exterior body/roof/base and estimated closed entrances/windows. Main includes curved multi-corner office outline, north wing and narrow connecting projection; assembly separate whole large rear building. Exact height/roof profile/vertical section/finish/facade openings unestablished and estimated; original2011map geometry approximates2018phase. Every photograph/diagram/plan/image-derived description unused; whole observatory unfinished. Entire original mapped building/all exterior walls/full roof/base retained. Vertical dimensions/roof profile/window-door arrangement/material colours are unsurveyed medium-fi estimates, height/component uncertainty2.5m. Main office roof estimated4.5m; assembly roof estimated5.5m eave/7.8m ridge. No interior floor plan or detailed photographic reconstruction claimed. Independent256m129x129field/16641heights/1rawtiles/datum1415.3101m fixed before floor.25m/foundation-.6..+.25m/sections. Original source grade/contact approximate. No field/frame/floor/mainsection cut/mask/flatten/refetch/reframe/refit. Published Qualla corpus first27families/0conflicts, no qualifying architectural public-domain photograph adopted. All photographs/figures/diagrams/plans/image-derived web descriptions unused; only written primary role/address facts and original numerical footprint. Roof/façade not reverse-engineered from unapproved photography. Native exact named address304AvSanMartinNorte identifies main office/control/visitor-centre building; all19nativeoutlinecorners, curved office chain/north wing/narrow connecting projection retained. Exact external sections and finish unestablished. Parent observatory unfinished; adjacent campus tower/main/assembly/utility structures separate, no standalone wing used as whole observatory.",
+  "geometryBasis": "The nineteen exterior corners match OpenStreetMap way 88327479 v7 (2023-08-18), with the latest retained node edits on 2014-11-15. The main office and public visitor center occupy the same mapped building.",
+  "sectionBasis": "Roberto Fiadone’s public-domain exterior photograph from February 2007 supports the white wing with horizontal window bands, the peach office walls and circular glazing, the shallow roof, and the pale entry canopy. Exact sections and the assignment of facade details to OSM wall segments are approximate.",
   "nativeFeatureId": "way/88327479",
   "nativeRing": [
     [
@@ -100,17 +100,16 @@
   "floor": 0.25,
   "foundationBottom": -0.6,
   "foundationTop": 0.25,
-  "eave": 4.5,
-  "ridge": 4.5,
+  "eave": 4.7,
+  "ridge": 5.6,
   "estimatedHeightUncertaintyMeters": 2.5,
   "estimatedComponentUncertaintyMeters": 2.5,
   "limitations": [
-    "Whole independent native building/all original corners/full exterior body/roof/base and estimated closed entrances/windows. Main includes curved multi-corner office outline, north wing and narrow connecting projection; assembly separate whole large rear building. Exact height/roof profile/vertical section/finish/facade openings unestablished and estimated; original2011map geometry approximates2018phase. Every photograph/diagram/plan/image-derived description unused; whole observatory unfinished.",
-    "Entire original mapped building/all exterior walls/full roof/base retained. Vertical dimensions/roof profile/window-door arrangement/material colours are unsurveyed medium-fi estimates, height/component uncertainty2.5m. Main office roof estimated4.5m; assembly roof estimated5.5m eave/7.8m ridge. No interior floor plan or detailed photographic reconstruction claimed.",
-    "Independent256m129x129field/16641heights/1rawtiles/datum1415.3101m fixed before floor.25m/foundation-.6..+.25m/sections. Original source grade/contact approximate. No field/frame/floor/mainsection cut/mask/flatten/refetch/reframe/refit.",
-    "Published Qualla corpus first27families/0conflicts, no qualifying architectural public-domain photograph adopted. All photographs/figures/diagrams/plans/image-derived web descriptions unused; only written primary role/address facts and original numerical footprint. Roof/façade not reverse-engineered from unapproved photography.",
-    "Native exact named address304AvSanMartinNorte identifies main office/control/visitor-centre building; all19nativeoutlinecorners, curved office chain/north wing/narrow connecting projection retained. Exact external sections and finish unestablished.",
-    "Parent observatory unfinished; adjacent campus tower/main/assembly/utility structures separate, no standalone wing used as whole observatory."
+    "The nineteen exterior corners match OpenStreetMap way 88327479 v7 (2023-08-18), with the latest retained node edits on 2014-11-15. The main office and public visitor center occupy the same mapped building.",
+    "Roberto Fiadone’s public-domain exterior photograph from February 2007 supports the white wing with horizontal window bands, the peach office walls and circular glazing, the shallow roof, and the pale entry canopy. Exact sections and the assignment of facade details to OSM wall segments are approximate.",
+    "The peach office uses 4.7 m eaves and a 5.6 m shallow ridge. The pale wing uses 4.05 m eaves and a 4.7 m ridge. A 3.75 m canopy sits within the mapped projection. These are geometric estimates derived from the contrast in the source photograph and the mapped plan.",
+    "The complete exterior outline and foundation support the mapped footprint. Window proportions away from the photographed facade and the ground-contact height are approximate. The 2 m review grid interpolates coarser Terrarium source data.",
+    "The adjacent assembly and service buildings, communications tower, site artwork and vegetation have their own placements or are outside this model."
   ],
   "requiredSourceDocuments": [
     "plan-controls.json",
@@ -120,5 +119,8 @@
     "native-map/original-building-context.json",
     "reference-rights/primary-building.txt",
     "imagery-evidence.json"
-  ]
+  ],
+  "wingEave": 4.05,
+  "wingRidge": 4.7,
+  "canopyHeight": 3.75
 }

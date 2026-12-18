@@ -332,13 +332,41 @@ describe('world aircraft', () => {
     flight.dispose();
     vehicles.dispose();
   });
+  it('boards the sleigh at the bench, lifts from rest and comes back to hover', async () => {
+    const { flight, vehicles } = await setup();
+    const kind = 'santas_sleigh';
+    expect(flight.choices).toContainEqual({ kind, label: "Santa's Sleigh" });
+    await flight.request(kind);
+    expect(flight.enter(flight.visitPosition(kind))).toBe(true);
+    expect(flight.help).toContain('S lift');
+    flight.key('KeyI');
+    const advance = (keys: string[]) => {
+      for (let tick = 0; tick < 60; tick++) {
+        flight.input(1 / 60, controls(keys));
+        vehicles.update(1 / 60, { throttle: 0, steering: 0, brake: false });
+      }
+    };
+    advance(['KeyS']);
+    expect(flight.state?.altitudeAGL).toBeGreaterThan(3);
+    advance([]);
+    expect(flight.status()).toContain('0 mph');
+    expect(flight.status()).toContain('Hovering');
+    expect(flight.state).toMatchObject({
+      grounded: false,
+      stalled: false,
+      crashed: false,
+      airspeed: 0,
+    });
+    flight.dispose();
+    vehicles.dispose();
+  });
   it('loads the selected catalog aircraft only, evicts the previous addition and boards it', async () => {
     const loads: string[] = [];
     const { vehicles, flight } = await setup(async (id) => {
       loads.push(id);
       return new THREE.Group();
     });
-    expect(flight.choices).toHaveLength(54);
+    expect(flight.choices).toHaveLength(55);
     expect(loads).toHaveLength(3);
     await flight.request('f_16b');
     await flight.request('f_16b');

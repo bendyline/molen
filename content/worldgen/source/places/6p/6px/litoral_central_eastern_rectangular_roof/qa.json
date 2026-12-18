@@ -2,14 +2,16 @@
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.litoral_central_eastern_rectangular_roof",
   "status": "completed",
-  "reviewedOn": "2026-11-02",
-  "reviewedBy": "Codex",
-  "inputHash": "sha256:a43c49f78e206604424a3906784228938123c40edef39645d4e38061a02eece9",
+  "reviewedOn": "2026-12-17",
+  "reviewedBy": "OpenAI Codex",
+  "inputHash": "sha256:adc2b49e2951beb27dbd380558d5a477a7ebf3bd1778c8309af2148e72947728",
   "sourceHash": "sha256:74cac1b3a2a285e58f3f657400bb557662af7a20e09540ca93b2dbdab99c2644",
   "runtimeHash": "sha256:4115385dfc26d205ef9457dcfd4bf046ed0608086c77d7ca1615c1549e8b2f0b",
+  "captureReportHash": "sha256:0b6ebcb206e7b9a2a2d6dd33c01162fbf2da4b6969a06291282834833bc012d3",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:612bc25d7990a1651560fbb95df44c6586dbe371942bcac3697e7c005d91043f",
+    "inputHash": "sha256:adc2b49e2951beb27dbd380558d5a477a7ebf3bd1778c8309af2148e72947728",
+    "captureReportHash": "sha256:0b6ebcb206e7b9a2a2d6dd33c01162fbf2da4b6969a06291282834833bc012d3",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -19,11 +21,43 @@
       "shots/whole-independent-roofed-block-and-windows.png",
       "shots/opposite-closed-entry-and-roof.png"
     ],
-    "notes": "All7current portable and7shared-material views personally inspected. Complete original 4-corner source outline, closed walls/flat roof/parapet/foundation, one estimated closed doorway/canopy and3estimated high barred windows retained. Stucco, membrane, painted-metal and concrete shared surfaces bind correctly. Close views refine shallow physical opening recesses, frames/bars and canopy supports. Exact facade/color/material/use, floor census, openings and roof profile remain original estimates; no photograph match claimed."
+    "inspectedFrameHashes": [
+      {
+        "path": "preview.png",
+        "hash": "sha256:8846f75a16b1889df374bd393cc19681b38c9d22539afe4625a4cf0cd81bd2dc"
+      },
+      {
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:fac87504e03aa21229d9c67075cc0b655eac70aaf4de1859f4c4e390c31d0498"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:703becd0f0580a87e871a75307f85858b0a67e36af6198fd28c81e2d5cd22709"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:431da8e2575fd11889f6f7f837937cd6dfc68f8ebf044c49e36bd0bd7f513279"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:fb5f487c22de81c058b8e9e3f986010fa04eadc8f0b9ca099fefaff10b9a0603"
+      },
+      {
+        "path": "shots/whole-independent-roofed-block-and-windows.png",
+        "hash": "sha256:8846f75a16b1889df374bd393cc19681b38c9d22539afe4625a4cf0cd81bd2dc"
+      },
+      {
+        "path": "shots/opposite-closed-entry-and-roof.png",
+        "hash": "sha256:9e843fabf76d4808ec2af7f5c8e6685213438a12e8882dd3b6f6d5133235fd12"
+      }
+    ],
+    "notes": "Inspected the lit preview, all four rotations and both named angles. The small closed rectangular volume maintains continuous base and wall edges. The parapet surrounds the recessed flat roof. The generic canopy, closed opening and inset window details remain readable in the near views.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=litoral_central_eastern_rectangular_roof --reflections --antialias --fit-shadows --force"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:889058855969d54d1c29ffeae45fcd9582fe085e3718ecb371c0e84d9e64988b",
+    "inputHash": "sha256:adc2b49e2951beb27dbd380558d5a477a7ebf3bd1778c8309af2148e72947728",
+    "captureReportHash": "sha256:526c5be78162e717dae40b3a5adf2b77261efc58fca0c51463435ba43c84e21a",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -33,11 +67,67 @@
       "shots/shared/opposite-closed-entry-and-roof.png",
       "shots/shared/placement.png"
     ],
-    "notes": "All7current portable and7shared-material views personally inspected. Complete original 4-corner source outline, closed walls/flat roof/parapet/foundation, one estimated closed doorway/canopy and3estimated high barred windows retained. Stucco, membrane, painted-metal and concrete shared surfaces bind correctly. Close views refine shallow physical opening recesses, frames/bars and canopy supports. Exact facade/color/material/use, floor census, openings and roof profile remain original estimates; no photograph match claimed."
+    "inspectedFrameHashes": [
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:21aa3b67cc91488f3d5ed0e391ffa759ecabddc4a9ac2d6e5429b3fd58d26202"
+      },
+      {
+        "path": "shots/shared/angle-1.png",
+        "hash": "sha256:8b2610e43bd6cf0ce3d0dcbd17257a51b46c6c951fa03aa183726d85cd76ac26"
+      },
+      {
+        "path": "shots/shared/angle-2.png",
+        "hash": "sha256:aab14180e52c577a10e612f2f5b95b149a492261e98f34f5bf3b5434ce41fdc0"
+      },
+      {
+        "path": "shots/shared/angle-3.png",
+        "hash": "sha256:5aadc7c3a427ff7c46ffb5da5b4b8afa0cbd0bd5180f4bd650519a16e7435f80"
+      },
+      {
+        "path": "shots/shared/whole-independent-roofed-block-and-windows.png",
+        "hash": "sha256:607975ec5a38d2a6c7cd07a5500ca7aeea439b33acb302d83316cee9a3ad9bfc"
+      },
+      {
+        "path": "shots/shared/opposite-closed-entry-and-roof.png",
+        "hash": "sha256:a3a0089d48a9e7db37e4cb78a72a0b2370e220801141acdf1448913505fd5b5f"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:f6df746b716fc4ba630e4a3b75b18d84850ca360a7ef88116308307f6fd18739"
+      }
+    ],
+    "notes": "Inspected four rotations, two named obliques and north-up placement. The four exterior corners follow the source outline in the flat-datum placement view. The plain wall fields, roof membrane, low foundation course and metal trim remain distinct from both sides. The corner close-ups show continuous roof and wall edges. The overlay shows the generic canopy extending slightly from the mapped roof body.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=litoral_central_eastern_rectangular_roof --reflections --adaptive-clipping --target-only --bounded-placement",
+    "placementHash": "sha256:230cf4a8d1456a2db54f0491b4aa614c79559fc30215c6ea7b3fb1cc95bbb83b",
+    "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+    "materialGraphs": {
+      "matgraph:molen.worldgen.material.stucco": {
+        "path": "materials/stucco.matgraph.json",
+        "hash": "sha256:d96343590b745615051aa42e86e1117bce5a4b4f7607fa129a99d6b1bece8119"
+      },
+      "matgraph:molen.worldgen.material.membrane": {
+        "path": "materials/membrane.matgraph.json",
+        "hash": "sha256:e2f0fb4aa24f75d296c063c00cc5e533bc545dae394e630915c2c4092d1cc3e4"
+      },
+      "matgraph:molen.worldgen.material.metal_painted": {
+        "path": "materials/metal_painted.matgraph.json",
+        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+      },
+      "matgraph:molen.worldgen.material.concrete_plain": {
+        "path": "materials/concrete_plain.matgraph.json",
+        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
+      }
+    },
+    "colorReview": {
+      "status": "passed",
+      "notes": "Under portable daylight the walls read warm beige-gray over a darker olive-gray foundation. Shared daylight moves the stucco toward pale neutral gray while the membrane and metal accents remain cooler. The Earth rig preserves the pale wall band and darker roof and base in both sun positions. The material bindings resolve consistently. Surface colors and finishes are generic authoring choices because the licensed numerical sources supply no appearance observations."
+    }
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:87d3ffd738eec0eacd84b04f08f7a4a0f7ba6ecfe26bf21aa5658e95a6e3e906",
+    "inputHash": "sha256:adc2b49e2951beb27dbd380558d5a477a7ebf3bd1778c8309af2148e72947728",
+    "captureReportHash": "sha256:2a43d14324b5d653246eabc36f337163836935e5b54fbe319216f6bdb9cee1cb",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -63,64 +153,151 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "All23current medium-fi frames personally inspected across high/economy, noon/late, near/far, silhouette, whole/opposite views and four actual detail levels/transitions. Whole source outline and closed exterior are retained. Skyline/district simplify opening detail; street/close retain physical recesses and bars. LODs102/126/516/588; small bodies remain appropriately small at distance. Own original unmasked256m source field personally inspected. Full roof, upper walls, entry and windows remain visible; coarse grade partly covers the lower foundation. Original field, frame, initial floor0.25m and main sections remain unchanged, without masks, flattening, cutout, grade/pose fitting or relocation. Exact historical grade and vertical tie remain unsurveyed."
+    "inspectedFrameHashes": [
+      {
+        "path": "medium-fi/street-noon-economy.png",
+        "hash": "sha256:6a99d7bb5bc24972843e57065201276b6c2653dd8414a33ac1b889f7790ec6ae"
+      },
+      {
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:664a329fe58b3d97345eedfc7d8d2d52be9b2073e92b33b267b4302e7a31ee97"
+      },
+      {
+        "path": "medium-fi/street-late-economy.png",
+        "hash": "sha256:6cf024a87468b6ff1c3b32b7411c2fca51dc55e1ee1616d693c22909f6c99760"
+      },
+      {
+        "path": "medium-fi/street-late-high.png",
+        "hash": "sha256:744e02d03944fa49205fc2696cdfa9f66fc476f1170cbff926ae485f6ecb481d"
+      },
+      {
+        "path": "medium-fi/block-noon-economy.png",
+        "hash": "sha256:3d92738cd005746abe1092e8a4088f20230ffde0ca1ada02e7197ca4dd85578d"
+      },
+      {
+        "path": "medium-fi/block-noon-high.png",
+        "hash": "sha256:2ac4ea6a6fd82a82466ebd63e972bbe570a34bd9bb14772e530e5e1906f1055a"
+      },
+      {
+        "path": "medium-fi/block-late-economy.png",
+        "hash": "sha256:26171a09d96668e02a1d82049f53494874f51d75618be800ec21061ff3e24007"
+      },
+      {
+        "path": "medium-fi/block-late-high.png",
+        "hash": "sha256:bae9305912f8648455067bb5016ffd75058abdb13313c016c063bdf9813ce21a"
+      },
+      {
+        "path": "medium-fi/skyline-noon-economy.png",
+        "hash": "sha256:217b2f3a3d51f154d5b6f4378fa9d0f9fa3fa02c651edc2962cb49276dfd4624"
+      },
+      {
+        "path": "medium-fi/skyline-noon-high.png",
+        "hash": "sha256:9f67f70b63239f69f2c46550953f3366994f40c13863ff009f00ba537f7c1858"
+      },
+      {
+        "path": "medium-fi/skyline-late-economy.png",
+        "hash": "sha256:04ba3215fbfa0f531bc25a6b9be2d24398458f66d63dde1bfa536ce290985457"
+      },
+      {
+        "path": "medium-fi/skyline-late-high.png",
+        "hash": "sha256:b689575cba326656d96433e191bad3da8dcb3cf2d355848ead52a641116e8dbf"
+      },
+      {
+        "path": "medium-fi/silhouette.png",
+        "hash": "sha256:b97bd4720b6455a46fcde02b603eae254530bda1d7825ac5d5de0af258ea83ed"
+      },
+      {
+        "path": "medium-fi/whole-independent-roofed-block-and-windows.png",
+        "hash": "sha256:57563c67c4e7ea5f310cf30410d6f3c7ef3dde37e4e92a58ea493bb56c91b04a"
+      },
+      {
+        "path": "medium-fi/opposite-closed-entry-and-roof.png",
+        "hash": "sha256:4f441ae0844dfc187721f86a49e05249c1ff6d0806fdb1ab7db21bcf73044b22"
+      },
+      {
+        "path": "medium-fi/whole-pavilion-block-skyline.png",
+        "hash": "sha256:387fed10605ba97e97a334810d97e6cf7db5fb3929daf8f8aaf9a8286e941066"
+      },
+      {
+        "path": "medium-fi/whole-pavilion-block-district.png",
+        "hash": "sha256:b4601f88c9645d73f47623c2c60b607bfbea5605a246e0d2951c4a03bd671c5d"
+      },
+      {
+        "path": "medium-fi/whole-pavilion-block-street.png",
+        "hash": "sha256:4d6896df8e6c6abe94b53a6ebacad6da74c4138dd4a3e9056dba6bf67fafd394"
+      },
+      {
+        "path": "medium-fi/whole-pavilion-block-closeup.png",
+        "hash": "sha256:57563c67c4e7ea5f310cf30410d6f3c7ef3dde37e4e92a58ea493bb56c91b04a"
+      },
+      {
+        "path": "medium-fi/transition-skyline.png",
+        "hash": "sha256:8eba347a44df2b4c436b2f391828ae7757323cf1ebd8144d4528788cab232f53"
+      },
+      {
+        "path": "medium-fi/transition-district.png",
+        "hash": "sha256:2ac4ea6a6fd82a82466ebd63e972bbe570a34bd9bb14772e530e5e1906f1055a"
+      },
+      {
+        "path": "medium-fi/transition-street.png",
+        "hash": "sha256:3f84fe12aea690c03f92a8c599caa00c860cf9c6507312f88392d21591c0faae"
+      },
+      {
+        "path": "medium-fi/transition-closeup.png",
+        "hash": "sha256:d132502e2b7c2a9bb308ae27adce83f8fac7774acee245161555f75622d21aa1"
+      }
+    ],
+    "notes": "Inspected all 23 current medium-fi images, including both lighting and rendering modes, the silhouette, both named close angles, four forced levels and four transition images. The small roofed volume stays grounded and reads at the intended distances. Distant levels simplify window cues while the near views show the frames and shallow recesses. The larger surrounding grade patch and synthetic buildings belong to the isolated scale fixture.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=litoral_central_eastern_rectangular_roof"
   },
-  "captureReportHash": "sha256:612bc25d7990a1651560fbb95df44c6586dbe371942bcac3697e7c005d91043f",
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The verified Microsoft-sourced Overture footprint is a complete small four-corner rectangular volume. All original corners, the low parapet and continuous foundation remain throughout the four distance levels. The strictly numerical roof source provides no measured height, floor count, roof shape or finish. The review preserves the inherited fixed 5.5 m visualization estimate with its 5 m height allowance, and identifies appearance details as generic estimates."
+  },
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:40d8d69df4ccb28c7df38e485009f854da77d77c5684a29fa18463d98ff7e375",
+    "placementHash": "sha256:230cf4a8d1456a2db54f0491b4aa614c79559fc30215c6ea7b3fb1cc95bbb83b",
     "mapGeometryHash": "sha256:b0e0790ebe7a63fd1d201d459a5806d41b17812cb70e985e7505143702f5a613",
+    "scope": "approximate geographic preview of an openly published inferred footprint",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "datedPhysicalPresenceVerified": false,
+    "surveyedVerticalRegistration": false,
+    "notes": "The preview follows the complete four-corner roof inferred by Microsoft and published by Overture. Its WKB matches the October and December 2026 releases byte for byte. In four matched views per field, both the retained raw and the independent filtered surface meet the entire footing. The raw grade partly covers the narrow concrete course on one wall. The roof, wall faces, canopy and closed opening remain visible. The raw perimeter sample gives at least 0.857 m of foundation embedment. This is an approximate placement registered to an open inferred outline and modeled ground. The feature’s physical presence at a specific date, the inferred roof height and any surveyed vertical tie remain unverified. Current OpenStreetMap maps no separate building at this footprint, and an independent 2023 numerical screen gives no qualifying presence or height.",
     "terrain": {
       "path": "terrain-grid.json",
       "hash": "sha256:4588626dd699f5443c477293f62dd8b03995d0676c0339e3fd25a5f871f9220d",
       "descriptorHash": "sha256:e72f20411e18185fb406f0818e8949dce21355df3f4b1ec5eead0f3b18de7a90",
       "heightfieldHash": "sha256:8076a157a5ec33100b410cb0410a3f5ed7c069be8ff77611ccaae1a9a7f6ebcc",
-      "sourceFieldUnchanged": true,
-      "originalFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 1,
-      "datumElevationMeters": 9.0847,
-      "absoluteHeightRangeMeters": [
-        5.6825,
-        19.8821
-      ],
-      "heightmapRoundTripMaxErrorMeters": 0.00012254180908222168,
       "originalUnmaskedFieldPersonallyInspected": true,
+      "sourceFieldUnchanged": true,
       "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false,
-      "observedSourceGrade": "Own original unmasked256m source field personally inspected. Full roof, upper walls, entry and windows remain visible; coarse grade partly covers the lower foundation. Original field, frame, initial floor0.25m and main sections remain unchanged, without masks, flattening, cutout, grade/pose fitting or relocation. Exact historical grade and vertical tie remain unsurveyed."
-    },
-    "groundContactVerified": false,
-    "approximateGeographicPreview": true,
-    "notes": "Exact original Overture2026-10-21 Microsoft ML Buildings source record overture/8b49dd9e-3e24-448b-9305-68b413d52bf9, source version2026-08-11, ODbL-1.0; whole WKB controls retained inside named original Litoral perimeter46012320. Native source height, confidence, image date and exact function absent. No Google confidence, threshold or per-building accuracy probability assigned. The local dataset hash binds the retained full-record extraction, not the remote partition bytes. No qualified original2023height/presence observation exists for this outline; this is not absence proof or confirmed2023presence. Original centroid and longest-edge orientation retained, with15m horizontal allowance as an authoring estimate. Own original unmasked256m source field personally inspected. Full roof, upper walls, entry and windows remain visible; coarse grade partly covers the lower foundation. Original field, frame, initial floor0.25m and main sections remain unchanged, without masks, flattening, cutout, grade/pose fitting or relocation. Exact historical grade and vertical tie remain unsurveyed."
-  },
-  "fidelityReview": {
-    "target": "medium-fi",
-    "status": "passed",
-    "scope": "Whole independent 4-corner small building inside the Litoral site, inside original named prison46012320. Every original Overture WKB corner retained; adjacent bodies/open yards remain separate.",
-    "notes": "Whole original machine-inferred numerical roof body with complete closed exterior, not a site/yard boundary. The5.5m above-floor roof height and facade/roof/material/window/door/condition details are original visualization estimates with5m height/3m component allowances, not measured errors or observed values. Physical presence/date and full2023continuity remain unverified. The estimate represents the retained unresolved source envelope explicitly; it does not claim independent confirmation of Microsoft by Overture. Whole prison assembly remains pending; accepted173members unchanged. Exact original Overture2026-10-21 Microsoft ML Buildings source record overture/8b49dd9e-3e24-448b-9305-68b413d52bf9, source version2026-08-11, ODbL-1.0; whole WKB controls retained inside named original Litoral perimeter46012320. Native source height, confidence, image date and exact function absent. No Google confidence, threshold or per-building accuracy probability assigned. The local dataset hash binds the retained full-record extraction, not the remote partition bytes. No qualified original2023height/presence observation exists for this outline; this is not absence proof or confirmed2023presence. Original centroid and longest-edge orientation retained, with15m horizontal allowance as an authoring estimate. All23current medium-fi frames personally inspected across high/economy, noon/late, near/far, silhouette, whole/opposite views and four actual detail levels/transitions. Whole source outline and closed exterior are retained. Skyline/district simplify opening detail; street/close retain physical recesses and bars. LODs102/126/516/588; small bodies remain appropriately small at distance."
+      "contactScope": "continuous modeled contact on the retained open terrain",
+      "evidence": "reference-rights/open-numerical-review-20261217.json"
+    }
   },
   "imageryReview": {
     "policy": "qualla-public-domain-imagery@1",
     "status": "not-used",
-    "imageryUsed": false,
     "scope": "no-reference-imagery-used",
-    "notes": "Qualla-first one unrelated public-domain portrait, excluded from architectural use. Every photograph, source-image pixel, illustrated map, plan, figure, art and photographic texture remains unused. Original numerical WKB/provider/license and retained lack of qualified2023height/presence values are hash-bound. Four negative hash/nativeidentity/heightmeasurement/nativecorner mutations per model rejected; no measured height or positive historical presence manufactured."
+    "imageryUsed": false,
+    "inputHash": "sha256:adc2b49e2951beb27dbd380558d5a477a7ebf3bd1778c8309af2148e72947728",
+    "reviewedOn": "2026-12-17",
+    "imageryEvidenceHash": "sha256:4c2720f9379be3748f7144e4b334e6aa043c16193acfb8d3035c9cb2cb9820d7",
+    "notes": "Ran the current Qualla-first inventory and factual audit. The sole unrelated portrait was excluded unopened. The Overture/Microsoft numerical roof, mapped OSM boundary and separately published Google historical numerical screen are credited under ODbL 1.0. OpenGeoHub GEDTM30 terrain is CC BY 4.0. No positive source height or dated presence was found."
   },
   "primaryFactsReview": {
     "status": "passed",
     "method": "primary-facts-only",
     "imageryUsed": false,
-    "evidenceHash": "sha256:5d7c8bed8338674e4e96bd5569b1ed6138a641f7c39c4cdae4d0690c7f1641cc",
+    "evidenceHash": "sha256:77b455ba276a43a168829c7a3f90245b6b6dcb9b9246c3d8921578f1ac3ecb50",
     "notes": "Whole original Microsoft-source WKB outline, ODbL-1.0, no Google ID/score/precision claim.5.5m height and exterior are original estimates; physical presence, exact source-date/2023continuity/grade unverified. All appearance images unused. Whole prison unfinished.",
-    "inputHash": "sha256:a43c49f78e206604424a3906784228938123c40edef39645d4e38061a02eece9"
+    "inputHash": "sha256:adc2b49e2951beb27dbd380558d5a477a7ebf3bd1778c8309af2148e72947728"
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:a1e2ffbdae2d406c91ed497101b1313ddce3ed04bcabfdceaee4c66096471172",
+    "recipeHash": "sha256:26affea952fe080d672e55ef83217b50e79f9e1db17f90ea691d288a291a194e",
     "levels": [
       {
         "name": "skyline",
@@ -175,28 +352,14 @@
   "validation": {
     "completed": true,
     "exactSourceRegeneration": true,
-    "assetInspectVerified": true,
-    "mediumFiAudit": "passed without findings",
-    "currentFramesInspected": 37,
-    "activePlacement": "litoral-central-eastern-rectangular-roof",
-    "storyAnnotation": "linked-and-repeat-verified",
+    "strictMediumFiAudit": true,
+    "khronosGLBValidation": true,
     "sceneValidation": true,
     "simulationTicks": 30,
     "stateHash": "sha256:fa17bd8febd26b75769e389c240dd8e6ff9fcbcf5e7fbd0b78fcc85c4f1603d5",
-    "sharedCaptureScope": "Whole original numerical roof outline, approximate2023historical preview/currentWorldEligiblefalse. All original corners retained; height/appearance/physical presence/date remain explicitly unverified estimates. Other173accepted members unchanged.",
-    "viewingDate": "2023-12-31",
-    "historicalDatePlacementVerified": true,
-    "storySyncGroup": "litoral-final-three-Microsoft-estimated-roofs",
-    "storySyncChanged": 0,
-    "storyRepeatChanged": 0,
-    "storyIntegrityVerified": true,
-    "originalFieldViewsInspected": 1,
-    "actualGeometryRays": 20,
-    "validationGroups": 5,
-    "negativeProvenanceCases": 4,
-    "sourcePresence2023Verified": false,
-    "heightMeasured": false,
-    "estimatedHeightAboveFloorMeters": 5.5
+    "currentPreviewPlacement": "litoral-central-eastern-rectangular-roof",
+    "currentFramesInspected": 37,
+    "originalTerrainViewsInspected": 8
   },
   "limitations": [
     "Whole independent 4-corner small building inside the Litoral site, inside original named prison46012320. Every original Overture WKB corner retained; adjacent bodies/open yards remain separate. Microsoft ML Buildings numeric geometry republished by Overture2026-10-21, ODbL-1.0; original source height, confidence, image date, floor count and exact function absent. Google detection thresholds do not apply. Overture is not independent confirmation of its provider. No qualified original2023height/presence observation exists for this outline; that does not prove absence. Original nominal height/detail/roof estimates will be recorded explicitly,15m horizontal/5m height/3m component allowances are not measured bounds. Historical2023continuity is unverified. Qualla-first single unrelated portrait and all other appearance images unused.",
@@ -204,7 +367,8 @@
     "Microsoft ML Buildings republished by Overture2026-10-21, source version2026-08-11, ODbL-1.0. Exact original WKB coordinate values retained; source-record native height, source image date and confidence absent. No Google score or tile-precision threshold assigned. No qualified original2023numerical height or presence observation exists for this source outline. No observed5.5m height or positive2023presence is claimed; lack of qualified observations does not prove absence.",
     "The native record sourceDatasetHash labels the retained full-record extraction JSON hash, not the remote complete GeoParquet partition bytes. Actual adopted single full record and its WKB are preserved in required source files and bound by SHA256.",
     "15m horizontal/5m height/3m component/30degree facing allowances are original modeling estimates, not survey error bounds. No claim of measured roof pitch, floor count or historical ground contact.",
-    "Own original256m129x129 source field and two raw tiles acquired before floor/mainsections. Original field/frame/floor/mainsections frozen without masks, flattening, cutout, fitting or relocation. Coarse host grade and exact vertical tie remain unsurveyed.",
-    "Four levels retain whole body/roof/foundation and estimated one closed entry and a sparse high-window census. Near levels refine shallow physical opening recesses, frames/bars/canopy supports. Every image/plan/figure/art/photographic texture unused; Qualla first portrait unrelated architecture. Whole prison remains unfinished; no yard or compound roof."
+    "The original 256 m, 129 by 129 source field uses one pinned public Terrarium elevation tile. Original field/frame/floor/mainsections frozen without masks, flattening, cutout, fitting or relocation. Coarse host grade and exact vertical tie remain unsurveyed.",
+    "Four levels retain whole body/roof/foundation and estimated one closed entry and a sparse high-window census. Near levels refine shallow physical opening recesses, frames/bars/canopy supports. Every image/plan/figure/art/photographic texture unused; Qualla first portrait unrelated architecture. Whole prison remains unfinished; no yard or compound roof.",
+    "The current geographic preview follows a machine-inferred four-corner outline from the 2026 Overture release. Its capture date, physical presence and exact 2023 continuity remain unverified. The recipe represents one closed volume with a generic fixed 5.5 m visualization height, a flat roof and sparse exterior details."
   ]
 }

@@ -8,7 +8,7 @@ A glossy red ribbon rises from a dark disk, turns edge-on at one shoulder and ro
 
 A reusable **sculpture** for hosts that build their own places, not a named landmark and not
 placed by any map rule. The loop is about 4.2 m tall and 3.2 m across, formed from a 0.70 m wide, 0.05 m thick band. The 1.2 m steel plate stands 0.04 m above a 1.6 m concrete pad with 0.08 m of exposed height. Up is +Y and the front faces +Z. Y=0 is the center of the round pad at garden grade. The footing reaches -0.4 m and the crown leans toward the +Z approach.
-Envelope 3.28 × 4.57 × 2.14 m (X × Y × Z, footing included); bounds -1.53, -0.40, -0.79 to 1.75, 4.17, 1.35.
+Envelope 3.28 × 4.56 × 2.14 m (X × Y × Z, footing included); bounds -1.52, -0.40, -0.79 to 1.75, 4.16, 1.35.
 
 ## Placing it
 
@@ -42,7 +42,7 @@ Original deterministic geometry from `packages/worldgen/scripts/attraction-sculp
 helpers in `attraction-structure-kit.mjs`; no downloaded mesh, photograph or texture. Shared
 material graphs (concrete_plain) carry the
 surfaces with metric repeat UVs and vertex tints from the palette in `spec.json`.
-2,592 source triangles, 5,232 vertices, 2 materials, 221,360 bytes. Source SHA-256: `sha256:273b3a01bee25affea3618e0f5699461e9663813a1aa7ba0597e3a13091d29e9`.
+992 source triangles, 2,032 vertices, 2 materials, 86,960 bytes. Source SHA-256: `sha256:48f8705df3e5917c9139a053b485933d0735d5f6aeaea9d6bd4230a96c83a310`.
 
 Regenerate with `node packages/worldgen/scripts/generate-attraction-structures.mjs --ids=attraction_sculpture_ribbon`
 (`--check` verifies the committed outputs), then import with

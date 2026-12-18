@@ -540,7 +540,7 @@ export const swimmingPool = {
     overrideSize: [50, 34],
     surface: 'paved',
     notes:
-      'At scale 1 cut the terrain at the two inside rectangles in model coordinates. Main pool spans X [-18, 7], Z [-4.75, 7.75]. Learner pool spans X [11, 19], Z [-2, 4]. Keep the paved ground beneath the deck surface and leave the central +Z gateway clear.',
+      'Set the model override groundCutout to two rings in model coordinates: [[[-18, -4.75], [7, -4.75], [7, 7.75], [-18, 7.75]], [[11, -2], [19, -2], [19, 4], [11, 4]]]. Keep the paved ground beneath the deck surface and leave the central +Z gateway clear.',
   },
   limits:
     'Static water, equipment and changing-room doors. TourCo supplies the swimmers, loungers and umbrellas.',
@@ -549,6 +549,12 @@ export const swimmingPool = {
     { name: 'poolside', position: [8.8, 1.65, 4.95], lookAt: [-14, -0.1, 1.65] },
     { name: 'aerial-300m', position: [150, 120, 230], lookAt: [0, 1, 0], reviewLod: 'skyline' },
   ],
-  mediumFiContext: { scale: 0.35, neighborStyle: 'molen.worldgen.generic.house' },
+  mediumFiContext: {
+    scale: 0.62,
+    neighborStyle: 'molen.worldgen.generic.house',
+    groundY: -0.025,
+    groundOpening: JSON.stringify(corners(main.rect)),
+    additionalGroundOpenings: JSON.stringify([corners(learner.rect)]),
+  },
   build,
 };

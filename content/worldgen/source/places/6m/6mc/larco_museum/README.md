@@ -12,4 +12,4 @@ The roof and blind rear elevations are estimated below the parapets. The sole cl
 
 The wall height, projected door relief, ramp grade and small planting layouts are approximate. The reconstruction covers the main house and immediate approach.
 
-Build: `node content/worldgen/source/places/6m/6mc/larco_museum/models/generate-larco-museum.mjs`. Add `--check` to verify exact regeneration. 5198 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/6m/6mc/larco_museum/models/generate-larco-museum.mjs`. Add `--check` to verify exact regeneration. 5334 triangles; 6 materials; no embedded photographs.

@@ -18,6 +18,6 @@ Visible lowerVglazing is vertical in its original nativeplan, with photo-basedlo
 
 Diamondouterdome rebuilt as intersecting thinmetalstripgeometry withrealapertures over a separateopaqueinnerhemisphere. It is an architectural mediumfi approximation, not exact panel/fastener/LEDcensus. Closeup144stripfamilieseachway, lowerlevelsreducepattern; skylineaverageclosedoutertone preservesradius/silhouette.
 
-Original160m81x81Terrariumfield/6561values/2tiles/heightPNGfrozenbeforegeometry atnativeouterbridgepoint. RawDEMmayblurvegetation/buildingorvoids; no flattening/earthcut/fittedslab. Exactownbasement/legcontactcompatiblelivehostterrainnotverified; previewonly,replaceFootprint=false.
+The three existing leg perimeter rings keep their exact horizontal controls and their lower profiles meet independently reconstructed review grade. The tapered entry pier follows the visible architecture in the licensed photograph. Its depth and the lightwell extents are approximate. The bridge datum, original terrain and preview-only placement are retained.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=galileo_galilei_planetarium`. Add `--check` to verify exact regeneration. 37774 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=galileo_galilei_planetarium`. Add `--check` to verify exact regeneration. 38154 triangles; 5 materials; no embedded photographs.

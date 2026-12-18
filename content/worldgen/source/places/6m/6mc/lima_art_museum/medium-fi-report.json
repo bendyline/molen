@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.lima_art_museum",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.lima_art_museum",
-    "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013"
+    "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13"
   },
-  "sourceHash": "sha256:6e91727131fc7ffbde0b77ffe1ead1737e5c5925b5017f61077813b95bde2c5e",
-  "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:7e5660e67017e341635e689d121879a59193f93129e8a2fc2e7752b4b15c68a0",
+  "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,50 +42,50 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:c9b5462db649b614f8b51c0581bf84c34a7b655c1226709968c2c3ed92a9835b",
-      "bytes": 74092,
-      "gzipBytes": 15964,
-      "triangles": 994,
-      "cpuBytes": 67920,
-      "gpuBytes": 67920,
+      "hash": "sha256:d13f64f89471e225332baa50bac7a7c38e1dc3c84ef6f885d316c8bb086a9b35",
+      "bytes": 75628,
+      "gzipBytes": 16229,
+      "triangles": 998,
+      "cpuBytes": 68376,
+      "gpuBytes": 68376,
       "errorMeters": 1.25,
-      "drawCalls": 5
+      "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:f1cac92d5139c1800407bd111a0467beef0be5fa8a79c172b0a0596fe0f86bc0",
-      "bytes": 187888,
-      "gzipBytes": 34774,
-      "triangles": 2574,
-      "cpuBytes": 180504,
-      "gpuBytes": 180504,
+      "hash": "sha256:8dafcfce0b56044f381f06b754ca932172357da2abf6e26b2d718c4d94b6f83d",
+      "bytes": 189880,
+      "gzipBytes": 35084,
+      "triangles": 2582,
+      "cpuBytes": 181416,
+      "gpuBytes": 181416,
       "errorMeters": 0.6,
-      "drawCalls": 6
+      "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:9b45267602725276d93fb173ca602708174796a950ce7fe55b9fa4a6171b5a96",
-      "bytes": 1080248,
-      "gzipBytes": 223243,
-      "triangles": 14139,
-      "cpuBytes": 1072820,
-      "gpuBytes": 1072820,
+      "hash": "sha256:9137d9fbd597ce5e6c0d021d4687e15bb7fc10e35d345a5b84910e185f500331",
+      "bytes": 1082244,
+      "gzipBytes": 223542,
+      "triangles": 14147,
+      "cpuBytes": 1073732,
+      "gpuBytes": 1073732,
       "errorMeters": 0.24,
-      "drawCalls": 6
+      "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:65687fe18b8e4b44b349e0d3c867f879c42a5f616bfa3cd2a096621d0ae4d60e",
-      "bytes": 3908024,
-      "gzipBytes": 831726,
-      "triangles": 52279,
-      "cpuBytes": 3900576,
-      "gpuBytes": 3900576,
+      "hash": "sha256:644d5a301108810ae853769f8ca1e41fb480534cd36b349e90ea107cadefc9ff",
+      "bytes": 3910020,
+      "gzipBytes": 832092,
+      "triangles": 52287,
+      "cpuBytes": 3901488,
+      "gpuBytes": 3901488,
       "errorMeters": 0.071,
-      "drawCalls": 6
+      "drawCalls": 7
     }
   ],
   "terrainFixture": {
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:2474339249510558e22920d6a9e6fe2839e72da46e817225ec816ff9aa860782",
+      "hash": "sha256:f7fc4d49f191dc81e65a71d9919aa42ec0e069ad44348df93acaacfb481f7665",
       "state": {
         "assetId": "molen.worldgen.structure.lima_art_museum",
-        "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-        "lodHash": "sha256:65687fe18b8e4b44b349e0d3c867f879c42a5f616bfa3cd2a096621d0ae4d60e",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:644d5a301108810ae853769f8ca1e41fb480534cd36b349e90ea107cadefc9ff",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 91289,
+        "drawCalls": 13,
+        "triangles": 91297,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
@@ -151,22 +158,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.17,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:dd0f2e06336793dc4a5a7d327fd003ab2cddcfe7f7490f40b4838c5a2f2622de",
+      "hash": "sha256:50eb04c3c805a4a33e0e6389a9bf9b262f420706334a446b629b40ac4f486a63",
       "state": {
         "assetId": "molen.worldgen.structure.lima_art_museum",
-        "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-        "lodHash": "sha256:65687fe18b8e4b44b349e0d3c867f879c42a5f616bfa3cd2a096621d0ae4d60e",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:644d5a301108810ae853769f8ca1e41fb480534cd36b349e90ea107cadefc9ff",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 91289,
+        "drawCalls": 13,
+        "triangles": 91297,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
@@ -203,22 +210,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.17,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:e57395ae0a80f54db981f3fcfdbf4cbafe384f4ad9fd04d466c8a9063b4e3443",
+      "hash": "sha256:f090eb3a7b53b1fdcd725d7d76957d2c2bbd9358e941d0792f6d3ff32c61d1df",
       "state": {
         "assetId": "molen.worldgen.structure.lima_art_museum",
-        "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-        "lodHash": "sha256:65687fe18b8e4b44b349e0d3c867f879c42a5f616bfa3cd2a096621d0ae4d60e",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:644d5a301108810ae853769f8ca1e41fb480534cd36b349e90ea107cadefc9ff",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 91289,
+        "drawCalls": 13,
+        "triangles": 91297,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
@@ -255,22 +262,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.17,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:f0df77675c334e4a264a2c5efede05aad9323910c11f631ed9c5587e8b93504f",
+      "hash": "sha256:5530f9f8a9ec3746554c1540660dd800d9898bd1eb189e6bfdf46900b32a0cbb",
       "state": {
         "assetId": "molen.worldgen.structure.lima_art_museum",
-        "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-        "lodHash": "sha256:65687fe18b8e4b44b349e0d3c867f879c42a5f616bfa3cd2a096621d0ae4d60e",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:644d5a301108810ae853769f8ca1e41fb480534cd36b349e90ea107cadefc9ff",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 91289,
+        "drawCalls": 13,
+        "triangles": 91297,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
@@ -307,22 +314,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.17,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:2b672f1626f75aca631d78266bea7d47f627d4d023d65b8530b4f2f7399e33bd",
+      "hash": "sha256:3c6f3649215b6b3cade18cd3fa5ee6b46bb2d827646a5ba34ac95a528ecd7a3a",
       "state": {
         "assetId": "molen.worldgen.structure.lima_art_museum",
-        "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-        "lodHash": "sha256:f1cac92d5139c1800407bd111a0467beef0be5fa8a79c172b0a0596fe0f86bc0",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:8dafcfce0b56044f381f06b754ca932172357da2abf6e26b2d718c4d94b6f83d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 41584,
+        "drawCalls": 13,
+        "triangles": 41592,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
@@ -359,22 +366,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.17,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:662efec130ca4b2f5494e92b96830c5b6be4c95269f6844193c34e2358a880c5",
+      "hash": "sha256:f68b794e0f93786200cfbed4fa0d1f091697113a147b44ce3b4e584d7883f31f",
       "state": {
         "assetId": "molen.worldgen.structure.lima_art_museum",
-        "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-        "lodHash": "sha256:f1cac92d5139c1800407bd111a0467beef0be5fa8a79c172b0a0596fe0f86bc0",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:8dafcfce0b56044f381f06b754ca932172357da2abf6e26b2d718c4d94b6f83d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 41584,
+        "drawCalls": 13,
+        "triangles": 41592,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
@@ -411,22 +418,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.17,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:151b57bb66bf0facee7262a905811ccba153126d48588a87374c7e819123a6fa",
+      "hash": "sha256:4797e4d1fe6426546b7c9698edb5af974fba3f9ae79d9b4d8953ba3f19b67519",
       "state": {
         "assetId": "molen.worldgen.structure.lima_art_museum",
-        "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-        "lodHash": "sha256:f1cac92d5139c1800407bd111a0467beef0be5fa8a79c172b0a0596fe0f86bc0",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:8dafcfce0b56044f381f06b754ca932172357da2abf6e26b2d718c4d94b6f83d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 41584,
+        "drawCalls": 13,
+        "triangles": 41592,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.17,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:1928cb64c152632042d00e63f7c525ec33cd37169f59e589b78db2c0dcf969d4",
+      "hash": "sha256:b549775059c84a1f0072bcafe7cd7986588e72913ee0a8279d2dc70d9cf68b4f",
       "state": {
         "assetId": "molen.worldgen.structure.lima_art_museum",
-        "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-        "lodHash": "sha256:f1cac92d5139c1800407bd111a0467beef0be5fa8a79c172b0a0596fe0f86bc0",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:8dafcfce0b56044f381f06b754ca932172357da2abf6e26b2d718c4d94b6f83d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 41584,
+        "drawCalls": 13,
+        "triangles": 41592,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
@@ -515,22 +522,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.17,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:16ed758f3dd363bda25debb27935d1e539c4a1fa5d4f304c67bb35c8a9475a13",
+      "hash": "sha256:22044334a6d1bca77f16d55b213e855cb807a2be5bdb7586a065595cd974e401",
       "state": {
         "assetId": "molen.worldgen.structure.lima_art_museum",
-        "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-        "lodHash": "sha256:c9b5462db649b614f8b51c0581bf84c34a7b655c1226709968c2c3ed92a9835b",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:d13f64f89471e225332baa50bac7a7c38e1dc3c84ef6f885d316c8bb086a9b35",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 40004,
+        "drawCalls": 12,
+        "triangles": 40008,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
@@ -567,22 +574,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.17,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:bfbd677a93696f9b35710a1cfc930ded680b04843ea06e258f7ef05e9b964e18",
+      "hash": "sha256:29d6b60ede3ff22cb2ee87ba9c3f82b00b19304cb13dfce738c6cb514f20b784",
       "state": {
         "assetId": "molen.worldgen.structure.lima_art_museum",
-        "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-        "lodHash": "sha256:c9b5462db649b614f8b51c0581bf84c34a7b655c1226709968c2c3ed92a9835b",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:d13f64f89471e225332baa50bac7a7c38e1dc3c84ef6f885d316c8bb086a9b35",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 40004,
+        "drawCalls": 12,
+        "triangles": 40008,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
@@ -619,22 +626,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.17,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:bf29c3e3959728a4e8ff1f2313356abb9e25332fe878606d4cca2331f53c61e5",
+      "hash": "sha256:dce06804bb5b6a16c3a986da4a608fd066153e37e69147cb65c858297621248a",
       "state": {
         "assetId": "molen.worldgen.structure.lima_art_museum",
-        "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-        "lodHash": "sha256:c9b5462db649b614f8b51c0581bf84c34a7b655c1226709968c2c3ed92a9835b",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:d13f64f89471e225332baa50bac7a7c38e1dc3c84ef6f885d316c8bb086a9b35",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 40004,
+        "drawCalls": 12,
+        "triangles": 40008,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
@@ -671,22 +678,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.17,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:47d7bfa5277ba54a1e4b5ce2f1f1bd801dba96324c0d11c966184e530d586a71",
+      "hash": "sha256:b613aa7fe7e5d202773fd37f7d346e01730fc07eba59e3958e7d07bff0c58bde",
       "state": {
         "assetId": "molen.worldgen.structure.lima_art_museum",
-        "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-        "lodHash": "sha256:c9b5462db649b614f8b51c0581bf84c34a7b655c1226709968c2c3ed92a9835b",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:d13f64f89471e225332baa50bac7a7c38e1dc3c84ef6f885d316c8bb086a9b35",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 40004,
+        "drawCalls": 12,
+        "triangles": 40008,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
@@ -723,22 +730,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.17,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:9cb5bfd252e94822924a3331ab80ec62de46641904060de830d00a1f9649deb5",
+      "hash": "sha256:41361972d7bc888bf390c7c305674be83c2ef37f3cf1313752535d5f46df7aca",
       "state": {
         "assetId": "molen.worldgen.structure.lima_art_museum",
-        "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-        "lodHash": "sha256:c9b5462db649b614f8b51c0581bf84c34a7b655c1226709968c2c3ed92a9835b",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:d13f64f89471e225332baa50bac7a7c38e1dc3c84ef6f885d316c8bb086a9b35",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 7,
-        "triangles": 33764,
+        "drawCalls": 8,
+        "triangles": 33768,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
@@ -775,36 +782,36 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.17,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/paseo-colon-and-northeast-corner.png",
-      "hash": "sha256:23d482cef4205e48869feff4fff883bd4b6fcfd47758e1a73aa44a5f8f1fd24b",
+      "hash": "sha256:8c65c62353d10c53774377a5ce549642f510f80a0d5184c2d0ae16eb0ff7d586",
       "state": {
         "assetId": "molen.worldgen.structure.lima_art_museum",
-        "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-        "lodHash": "sha256:65687fe18b8e4b44b349e0d3c867f879c42a5f616bfa3cd2a096621d0ae4d60e",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:644d5a301108810ae853769f8ca1e41fb480534cd36b349e90ea107cadefc9ff",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 91289,
+        "drawCalls": 13,
+        "triangles": 91297,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.height.png"
         },
         "position": [
-          110,
-          63,
-          140
+          84,
+          49,
+          109
         ],
         "lookAt": [
           0,
           7,
-          5
+          3
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -827,22 +834,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.17,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/paseo-colon-three-portal-front.png",
-      "hash": "sha256:8c10e5b4d9b01a8c882a4c3ed599092d08d97e865353a10161843661f83d945c",
+      "hash": "sha256:7bb5ddf9f5a88910ee900465723f778e01815b08c7a151b172f7306208f652c6",
       "state": {
         "assetId": "molen.worldgen.structure.lima_art_museum",
-        "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-        "lodHash": "sha256:65687fe18b8e4b44b349e0d3c867f879c42a5f616bfa3cd2a096621d0ae4d60e",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:644d5a301108810ae853769f8ca1e41fb480534cd36b349e90ea107cadefc9ff",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 91289,
+        "drawCalls": 13,
+        "triangles": 91297,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
@@ -879,22 +886,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.17,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/park-entrance-and-southern-pavilion.png",
-      "hash": "sha256:e754353f16a33add30bea48107cc9ca1d732bdbb4e3c130849287150f83688fe",
+      "hash": "sha256:5ca692d71ee41cb174ddf01ae1eacf30521d411ad9f51ec6ea9245147fed45a9",
       "state": {
         "assetId": "molen.worldgen.structure.lima_art_museum",
-        "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-        "lodHash": "sha256:65687fe18b8e4b44b349e0d3c867f879c42a5f616bfa3cd2a096621d0ae4d60e",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:644d5a301108810ae853769f8ca1e41fb480534cd36b349e90ea107cadefc9ff",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 91289,
+        "drawCalls": 13,
+        "triangles": 91297,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
@@ -931,22 +938,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.17,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/central-courtyard-and-roof-bands.png",
-      "hash": "sha256:a1fb16f62c0177768a96a82fef94e7bf002a7bc6a25659a30cf36a66af098012",
+      "hash": "sha256:1a7e4e024583edb4fb84b17e698ce0be664ecb3feae52ce6224767fea468ea04",
       "state": {
         "assetId": "molen.worldgen.structure.lima_art_museum",
-        "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-        "lodHash": "sha256:65687fe18b8e4b44b349e0d3c867f879c42a5f616bfa3cd2a096621d0ae4d60e",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:644d5a301108810ae853769f8ca1e41fb480534cd36b349e90ea107cadefc9ff",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 91289,
+        "drawCalls": 13,
+        "triangles": 91297,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
@@ -959,7 +966,7 @@
         ],
         "lookAt": [
           0,
-          5,
+          12,
           0
         ],
         "graphReads": {
@@ -983,36 +990,88 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.17,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/central-court-cover-and-galleries.png",
+      "hash": "sha256:66a0e9c0625a8ac403f4f5fcb64eb0572434fb1744720c07e14c1839bf8454f4",
+      "state": {
+        "assetId": "molen.worldgen.structure.lima_art_museum",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:644d5a301108810ae853769f8ca1e41fb480534cd36b349e90ea107cadefc9ff",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 91297,
+        "groundY": -6,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.height.png"
+        },
+        "position": [
+          -8,
+          4,
+          -8
+        ],
+        "lookAt": [
+          7,
+          12,
+          7
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.plaster_tadelakt": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 0.81,
+        "reviewCenter": [
+          0,
+          7,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0.17,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/palace-skyline.png",
-      "hash": "sha256:b361e7383f98eb2cf325b6372c21c6add1cb12a032995acf9ef345eb05b59be8",
+      "hash": "sha256:558bf454a40693ce70d7880ba770e560d34c17cf39f6c04f72e4d5384dcbb4dc",
       "state": {
         "assetId": "molen.worldgen.structure.lima_art_museum",
-        "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-        "lodHash": "sha256:c9b5462db649b614f8b51c0581bf84c34a7b655c1226709968c2c3ed92a9835b",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:d13f64f89471e225332baa50bac7a7c38e1dc3c84ef6f885d316c8bb086a9b35",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 40004,
+        "drawCalls": 12,
+        "triangles": 40008,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.height.png"
         },
         "position": [
-          110,
-          63,
-          140
+          84,
+          49,
+          109
         ],
         "lookAt": [
           0,
           7,
-          5
+          3
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1035,36 +1094,36 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.17,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/palace-district.png",
-      "hash": "sha256:71eb7cb6a3b233d746571e70c4a0baedf27906f76423ec0142fbbbc4061f9e51",
+      "hash": "sha256:5c2f8aeca76a0551cd78afeb5f56093f45f9cb86b912f324489f7b912d146502",
       "state": {
         "assetId": "molen.worldgen.structure.lima_art_museum",
-        "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-        "lodHash": "sha256:f1cac92d5139c1800407bd111a0467beef0be5fa8a79c172b0a0596fe0f86bc0",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:8dafcfce0b56044f381f06b754ca932172357da2abf6e26b2d718c4d94b6f83d",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 41584,
+        "drawCalls": 13,
+        "triangles": 41592,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.height.png"
         },
         "position": [
-          110,
-          63,
-          140
+          84,
+          49,
+          109
         ],
         "lookAt": [
           0,
           7,
-          5
+          3
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1087,36 +1146,36 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.17,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/palace-street.png",
-      "hash": "sha256:f84649dfa3d0ebae45da2f27af21e4fef7a321ce93fdb98578b15efb2b1efc35",
+      "hash": "sha256:933091f07a7d8dac6e19644f1f536bcc2ba1871e8c7390d82dd0d3e662698bcf",
       "state": {
         "assetId": "molen.worldgen.structure.lima_art_museum",
-        "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-        "lodHash": "sha256:9b45267602725276d93fb173ca602708174796a950ce7fe55b9fa4a6171b5a96",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:9137d9fbd597ce5e6c0d021d4687e15bb7fc10e35d345a5b84910e185f500331",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 53149,
+        "drawCalls": 13,
+        "triangles": 53157,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.height.png"
         },
         "position": [
-          110,
-          63,
-          140
+          84,
+          49,
+          109
         ],
         "lookAt": [
           0,
           7,
-          5
+          3
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1139,36 +1198,36 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.17,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/palace-closeup.png",
-      "hash": "sha256:23d482cef4205e48869feff4fff883bd4b6fcfd47758e1a73aa44a5f8f1fd24b",
+      "hash": "sha256:8c65c62353d10c53774377a5ce549642f510f80a0d5184c2d0ae16eb0ff7d586",
       "state": {
         "assetId": "molen.worldgen.structure.lima_art_museum",
-        "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-        "lodHash": "sha256:65687fe18b8e4b44b349e0d3c867f879c42a5f616bfa3cd2a096621d0ae4d60e",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:644d5a301108810ae853769f8ca1e41fb480534cd36b349e90ea107cadefc9ff",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 91289,
+        "drawCalls": 13,
+        "triangles": 91297,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.height.png"
         },
         "position": [
-          110,
-          63,
-          140
+          84,
+          49,
+          109
         ],
         "lookAt": [
           0,
           7,
-          5
+          3
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1191,22 +1250,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.17,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:ed9216f9e86a77777637135e6b34768db719138c2ceab1d3968bc5962d410884",
+      "hash": "sha256:17127bbea620b351ad432b6c8101c679f40403193f1e412b7818337c906bf731",
       "state": {
         "assetId": "molen.worldgen.structure.lima_art_museum",
-        "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-        "lodHash": "sha256:c9b5462db649b614f8b51c0581bf84c34a7b655c1226709968c2c3ed92a9835b",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:d13f64f89471e225332baa50bac7a7c38e1dc3c84ef6f885d316c8bb086a9b35",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 40004,
+        "drawCalls": 12,
+        "triangles": 40008,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
@@ -1243,22 +1302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.17,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:662efec130ca4b2f5494e92b96830c5b6be4c95269f6844193c34e2358a880c5",
+      "hash": "sha256:f68b794e0f93786200cfbed4fa0d1f091697113a147b44ce3b4e584d7883f31f",
       "state": {
         "assetId": "molen.worldgen.structure.lima_art_museum",
-        "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-        "lodHash": "sha256:f1cac92d5139c1800407bd111a0467beef0be5fa8a79c172b0a0596fe0f86bc0",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:8dafcfce0b56044f381f06b754ca932172357da2abf6e26b2d718c4d94b6f83d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 41584,
+        "drawCalls": 13,
+        "triangles": 41592,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
@@ -1295,22 +1354,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.17,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:e5f17972fe9943bbf432caf1ef371483a54f29d9e76ed5218bd1cc26a3fd8f03",
+      "hash": "sha256:9d45aaa4f1af5095f7430eda3e17cddd127e39494513db35c8c1721b7f0e8cb0",
       "state": {
         "assetId": "molen.worldgen.structure.lima_art_museum",
-        "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-        "lodHash": "sha256:9b45267602725276d93fb173ca602708174796a950ce7fe55b9fa4a6171b5a96",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:9137d9fbd597ce5e6c0d021d4687e15bb7fc10e35d345a5b84910e185f500331",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 53149,
+        "drawCalls": 13,
+        "triangles": 53157,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
@@ -1347,22 +1406,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.17,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c69cf904aefe8a5e165691e98604c9205673ef33742804cfcdd5c120827bd05e",
+      "hash": "sha256:91f13eede3054fa43ecad636527ef9c368d1b581eaa47030ffb8336ed47ca911",
       "state": {
         "assetId": "molen.worldgen.structure.lima_art_museum",
-        "runtimeHash": "sha256:2bc2d2ea85d8269610ca8233175b1b0e6ad34cc3baf12189723c127623f52013",
-        "lodHash": "sha256:65687fe18b8e4b44b349e0d3c867f879c42a5f616bfa3cd2a096621d0ae4d60e",
+        "runtimeHash": "sha256:038095bf7bda5076755f7cbe768f7e8695808db54ed678db0c8e5376b0093f13",
+        "lodHash": "sha256:644d5a301108810ae853769f8ca1e41fb480534cd36b349e90ea107cadefc9ff",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 91289,
+        "drawCalls": 13,
+        "triangles": 91297,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/lima_art_museum/terrain-review.terrain.json",
@@ -1399,7 +1458,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.17,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -1,10 +1,47 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.attraction_agility_course",
-  "reviewedOn": "2026-12-01",
-  "inputHash": "sha256:fc5e93790fe42a5b7be6d611f10ad042aea23f2dbbaa310318056b5246101665",
-  "sourceHash": "sha256:0fb4fe06f9cf2b94bb568b5aec7e66c680050a23b4867a1d3fed85088cb9fd56",
-  "runtimeHash": "sha256:53bb636e9f4afa35ac3a78f10f5e24da81b6d7e58096c35e1905facdccf4c6e0",
+  "reviewedOn": "2026-12-17",
+  "inputHash": "sha256:b0588628990320fe96fd111436f3de326a71e9bb547f436b438a7c17b3ad028a",
+  "sourceHash": "sha256:49968cd7d582295af689b87258151742e41d9f95af0d1efc0e56328febb104d9",
+  "runtimeHash": "sha256:5acc70818d7ec8c4fd464fdacf717c1951d911579eef255a4e4de39aa234afd5",
+  "captureReportHash": "sha256:92a9da7a1836c1d2fd73254ad78f6f97833ad400300f76a92e195c154b3c6b32",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/eye-30m.png",
+      "shots/a-frame.png",
+      "shots/tunnel-mouth.png",
+      "shots/aerial-300m.png"
+    ],
+    "notes": "The lit preview and four turntable angles show the complete obstacle circuit. The new tunnel-mouth camera shows the dark lining receding around the bend under the royal-blue outer ribs. The A-frame slats, yellow contact zone and ground contact read in a-frame and eye-30m.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=attraction_agility_course --reflections --antialias --fit-shadows"
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/eye-30m.png",
+      "shots/shared/a-frame.png",
+      "shots/shared/tunnel-mouth.png",
+      "shots/shared/aerial-300m.png"
+    ],
+    "notes": "The shared viewer retains the blue and yellow deck, white painted-metal trestles and striped jumps. The tunnel-mouth view resolves the recessed liner against the raised hoop rim. The four gallery angles show contact with the review plane. The capture reports clean unload.",
+    "captureReportHash": "sha256:21263bf489583347de58611e70e5d4569c9e1919d1a35a30f085a95205c44162",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=attraction_agility_course --reflections --adaptive-clipping",
+    "colorReview": {
+      "status": "passed",
+      "notes": "The original royal-blue cloth, navy liner, yellow contact zones, white rails and red and yellow tyre remain distinct in the shared a-frame and tunnel-mouth views. Blue and yellow stay visible at block distance. Skyline preserves the large color patches while the low equipment shrinks against the block."
+    }
+  },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
@@ -23,22 +60,28 @@
       "medium-fi/silhouette.png",
       "medium-fi/eye-30m.png",
       "medium-fi/a-frame.png",
+      "medium-fi/tunnel-mouth.png",
       "medium-fi/aerial-300m.png",
       "medium-fi/transition-skyline.png",
       "medium-fi/transition-district.png",
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/agility-course.md (Qualla) and accepted without corrections. Inspected the street, block and skyline frames at noon and late afternoon in Economy and High, the untextured silhouette, the four level transitions and the model cameras eye-30m and a-frame. At 30 m it reads as club agility equipment on a lawn: a blue A-frame with yellow contact zones and slats, a dog walk on trestles, a bent blue pipe tunnel with sandbags, weave poles, striped bar jumps, a tyre jump and a pause table. The a-frame camera shows slats, contact zones and the open tunnel mouth. At 300 m the pieces are a scatter of small coloured marks, the silhouette barely visible, as expected for low equipment.",
-    "captureReportHash": "sha256:340bc3401041a696bbdf8a40c7b29b92895f81709ff2c4a166008a928de1354c",
-    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_grandstand,attraction_skate_park,attraction_garden_shed,attraction_agility_course"
+    "notes": "At street and block distance the A-frame, dog walk and blue tunnel anchor the circuit in both light settings and rendering modes. Late High casts neighboring shadows across the lawn equipment. At skyline distance the untextured silhouette resolves low equipment as small marks. Forced levels retain the main obstacle shapes from the same block camera as poles and slats become less distinct.",
+    "captureReportHash": "sha256:5ef3d1032556e8ec0342f8a37e94c3a50605018b04d8b7b18541f597d8366f3b",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_agility_course"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Original generic dog-club circuit under the repository MIT license. The authored scale uses 2.7 m A-frame panels, 3.6 m planks, a 5 m tunnel and 0.6 m weave spacing. The renders show the recipe-defined obstacles and an open curved entrance. The surfaces and dimensions are original generic design choices."
   },
   "runtimeLods": [
     {
       "name": "skyline",
       "triangles": 1000,
       "drawCalls": 1,
-      "bytes": 37600,
+      "bytes": 37616,
       "errorMeters": 0.15989362295480686
     },
     {
@@ -65,17 +108,17 @@
   ],
   "geometryValidation": {
     "checks": [
-      "generate-attraction-structures.mjs --check: byte-stable regeneration",
-      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
-      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
-      "check-landmark-lods.mjs --ids=attraction_agility_course: source, runtime and derivative hashes, bindings and layouts",
-      "check-medium-fi.mjs --ids=attraction_agility_course --strict: no level-budget, material, draw-call or palette findings"
+      "generate-attraction-structures.mjs --ids=attraction_agility_course --check: identical source GLB and generated definitions",
+      "validateAuthoredMesh: finite attributes, triangle area and winding",
+      "import-structure-models.mjs --ids=attraction_agility_course: verified runtime import",
+      "check-landmark-lods.mjs --ids=attraction_agility_course: four derivative layouts and shared material bindings",
+      "check-medium-fi.mjs --ids=attraction_agility_course --strict: no audit findings",
+      "SHA-256 verified for the source, runtime, each detail level and every inspected image"
     ],
     "errors": []
   },
   "limitations": [
-    "Generic club equipment, not a replica; static (the see-saw is drawn at rest).",
-    "Low pieces vanish at skyline distance by design; the host draws the park around them.",
-    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+    "The 1.7 m equipment resolves into small color marks at 300 m. The host supplies the lawn, fencing, dogs and course logic.",
+    "Terrain contact was checked on the synthetic fixture. The asset is intended for level grass and has no geographic placement."
   ]
 }

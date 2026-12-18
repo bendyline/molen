@@ -666,6 +666,17 @@ export interface AircraftSpec extends JsonObject {
   /** Named independent propeller engines. Currently supported by the airplane model. */
   engines?: AircraftNamedEngineSpec[];
   airplane?: AirplanePhysicsSpec;
+  /** For fictional fixed-gear aircraft with airplane controls and powered hover, in place of wing physics. */
+  guidedFlight?: {
+    /** Speed at full throttle, m/s. */
+    maxSpeed: number;
+    /** Rate of change of speed, m/s². */
+    acceleration: number;
+    /** Braking rate in flight and on the ground, m/s². */
+    brakeDeceleration: number;
+    /** Vertical speed available with no forward travel, m/s. */
+    hoverClimb: number;
+  };
   helicopter?: HelicopterPhysicsSpec;
   /** Dimensions of the undercarriage; omitted, they follow from the airframe's size. */
   gear?: AircraftGearSpec;

@@ -20,7 +20,7 @@ const palette = {
   iron: '#f2f0ea',
   shadow: '#8baba0',
   bronze: '#b89555',
-  glass: '#cfe8d8',
+  glass: '#a4c5bd',
   brick: '#9a4f3b',
   paving: '#d8d0c2',
   curb: '#c2b59e',
@@ -40,6 +40,11 @@ const samples = (intervals, fn) =>
 
 function bar(out, a, b, width, tint = c.iron, depth = width) {
   beam(out, 'matte', a, b, width, depth, tint);
+}
+
+function pane(out, a, b, d, e) {
+  triangle(out, 'glass', [a, b, d], c.glass);
+  triangle(out, 'glass', [a, d, e], c.glass);
 }
 
 function base(out) {
@@ -107,7 +112,7 @@ function sash(out, a, b, bays, heights) {
   const at = (t, y) => [x + dx * t, y, z + dz * t];
   const low = heights[0],
     high = heights.at(-1);
-  beam(out, 'glass', at(0, (low + high) / 2), at(1, (low + high) / 2), 0.021, high - low, c.glass);
+  pane(out, at(0, low), at(1, low), at(1, high), at(0, high));
   for (let i = 1; i < bays; i++) {
     const major = i % 3 === 0;
     bar(out, at(i / bays, low), at(i / bays, high), major ? 0.108 : 0.052);
@@ -126,26 +131,21 @@ function sash(out, a, b, bays, heights) {
   }
 }
 
-const wingArc = samples(10, (t) => [-5 * Math.cos(t * Math.PI), 4.5 + 2.5 * Math.sin(t * Math.PI)]);
-
-function vaultSection(thickness) {
-  return [
-    ...wingArc,
-    ...wingArc
-      .toReversed()
-      .map(([z, y]) => [z * (1 - thickness / 5), 4.5 + (y - 4.5) * (1 - thickness / 2.5)]),
-  ];
-}
+const wingArc = samples(12, (t) => [-5 * Math.cos(t * Math.PI), 4.5 + 2.5 * Math.sin(t * Math.PI)]);
 
 function wing(out, sign) {
   const inner = 6 * sign,
     outer = 16.93 * sign;
   const left = Math.min(inner, outer),
     right = Math.max(inner, outer);
-  sweep(out, 'glass', vaultSection(0.024), left, right, c.glass);
-  for (let i = 0; i <= 9; i++) {
-    const x = inner + ((outer - inner) * i) / 9;
-    const w = i % 3 === 0 ? 0.135 : 0.062;
+  const arch = (x, i) => [x, wingArc[i][1], wingArc[i][0]];
+  // The narrow glazing bars give the vault physical depth. Each pane has a single double-sided
+  // surface so the same sheet cannot blend over itself when viewed from the garden or the lawn.
+  for (let i = 1; i < wingArc.length; i++)
+    pane(out, arch(left, i - 1), arch(left, i), arch(right, i), arch(right, i - 1));
+  for (let i = 0; i <= 8; i++) {
+    const x = inner + ((outer - inner) * i) / 8;
+    const w = i % 2 === 0 ? 0.135 : 0.062;
     // A triangular glazing bead has a proud ridge outside and two shoulders inside.
     loft(
       out,
@@ -160,13 +160,14 @@ function wing(out, sign) {
   }
   for (const [z, y] of wingArc.slice(1, -1))
     bar(out, [left, y + 0.022, z], [right, y + 0.022, z], 0.055);
-  for (const z of [-5, 5]) sash(out, [inner, z], [outer, z], 9, [0.64, 1.75, 3.13, 4.5]);
+  for (const z of [-5, 5]) sash(out, [inner, z], [outer, z], 8, [0.64, 1.75, 3.13, 4.5]);
   sash(out, [outer, -5], [outer, 5], 8, [0.64, 1.75, 3.13, 4.5]);
   for (const z of [-5, 5]) bar(out, [outer, 0.58, z], [outer, 4.52, z], 0.145);
 
   // A single glazed lunette closes the end, with radial bars meeting at an iron boss.
-  sweep(out, 'glass', wingArc, outer - 0.013, outer + 0.013, c.glass);
-  for (const i of [2, 4, 5, 6, 8])
+  for (let i = 1; i < wingArc.length; i++)
+    triangle(out, 'glass', [[outer, 4.5, 0], arch(outer, i), arch(outer, i - 1)], c.glass);
+  for (const i of [2, 4, 6, 8, 10])
     bar(out, [outer, 4.52, 0], [outer, wingArc[i][1], wingArc[i][0]], 0.067);
   const crown = [outer, 4.5, 0];
   bar(out, [crown[0] - 0.08, crown[1], 0], [crown[0] + 0.08, crown[1], 0], 0.25, c.bronze);
@@ -198,30 +199,27 @@ const around = (radius, y) =>
   });
 
 function dome(out) {
-  // The square-to-round skirt has glass hips at the four corners. Its inner skin
-  // follows the outer one all the way up to the curb of the roof lantern.
+  // The square-to-round skirt has glass hips at the four corners. Glazing reaches
+  // the curb of the roof lantern above the last ring.
   const eave = around(6, 7.12).map(([x, y, z]) => {
     const scale = 6 / Math.max(Math.abs(x), Math.abs(z));
     return [x * scale, y, z * scale];
   });
   const rings = [
     eave,
-    ...samples(6, (t) => {
+    ...samples(4, (t) => {
       const a = t * 1.425;
       return around(5.88 * Math.cos(a), 7.44 + 5.62 * Math.sin(a));
     }),
   ];
   // The apron changes from a square to a circle. Split its twisted panels on
   // the diagonal, using each triangle's own normal.
-  const inner = rings.map((r) => r.map(([x, y, z]) => [x * 0.997, y - 0.022, z * 0.997]));
-  const shell = [...rings, ...inner.toReversed(), rings[0]];
-  for (let j = 1; j < shell.length; j++) {
-    const lo = shell[j - 1],
-      hi = shell[j];
+  for (let j = 1; j < rings.length; j++) {
+    const lo = rings[j - 1],
+      hi = rings[j];
     for (let i = 0; i < domeSides; i++) {
       const k = (i + 1) % domeSides;
-      triangle(out, 'glass', [lo[i], lo[k], hi[k]], c.glass);
-      triangle(out, 'glass', [lo[i], hi[k], hi[i]], c.glass);
+      pane(out, lo[i], lo[k], hi[k], hi[i]);
     }
   }
   for (let i = 0; i < domeSides; i++) {
@@ -234,25 +232,6 @@ function dome(out) {
       w,
       c.iron,
     );
-    // A lighter intermediate bar divides the wide lower lights. It dies into
-    // the fourth hoop, where the converging main ribs can carry a single pane.
-    const next = (i + 1) % domeSides;
-    const halfBay = rings.slice(0, 6).map((ring) => {
-      const a = ring[i],
-        b = ring[next];
-      const dx = b[0] - a[0],
-        dz = b[2] - a[2];
-      const span = Math.hypot(dx, dz);
-      const x = (a[0] + b[0]) / 2,
-        z = (a[2] + b[2]) / 2;
-      const across = 0.026 / span;
-      return [
-        [x + across * dx, a[1] - 0.02, z + across * dz],
-        [x - across * dx, a[1] - 0.02, z - across * dz],
-        [x - (0.032 * dz) / span, a[1] + 0.035, z + (0.032 * dx) / span],
-      ];
-    });
-    loft(out, 'matte', halfBay, c.iron);
   }
   for (let j = 1; j < rings.length; j++) {
     const r = rings[j][0][0],
@@ -662,7 +641,8 @@ export const conservatory = {
       roughness: 0.38,
       metallic: 0,
       alphaMode: 'BLEND',
-      baseColorFactor: [1, 1, 1, 0.28],
+      // Keep the pale green glazing in the opaque skyline color bake.
+      baseColorFactor: [1, 1, 1, 0.5],
       doubleSided: true,
     },
     lamp: {

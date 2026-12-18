@@ -11,23 +11,23 @@
     "latitude": 19.8228888
   },
   "size": [
-    32.5,
-    31.419999539852142,
-    40.087514877319336
+    41.725637435913086,
+    29.529999256134033,
+    32.80000019073486
   ],
   "actualBounds": {
     "min": [
-      -16.399999618530273,
-      -0.9399999976158142,
-      -23.837514877319336
+      -18.479999542236328,
+      -2.059999942779541,
+      -9.460000038146973
     ],
     "max": [
-      16.100000381469727,
-      30.479999542236328,
-      16.25
+      23.245637893676758,
+      27.469999313354492,
+      23.34000015258789
     ]
   },
-  "visualBrief": "The white rotating observatory on Maunakea, with its dark bearing ring, recessed shutter and north entrance.",
+  "visualBrief": "The white rotating observatory on Maunakea, with its dark bearing ring, recessed shutter and eastern entrance.",
   "nativeAxes": {
     "x": "east",
     "y": "up",
@@ -205,7 +205,7 @@
     "orientationPolicy": "mapped-footprint",
     "status": "active-geographic-preview",
     "groundContactReviewed": true,
-    "groundContactBasis": "Original USGS/NOAA 1-metre terrain at the north entrance landing.",
+    "groundContactBasis": "The 1 m public-domain bare-earth grade at the eastern concrete landing.",
     "anchor": [
       -155.4769764,
       19.8228888
@@ -216,11 +216,11 @@
     "groundModelY": 0,
     "terrainReference": {
       "anchor": [
-        -155.4769437426593,
-        19.82308714710744
+        -155.4767607851598,
+        19.822828613151277
       ],
-      "modelHeight": 0,
-      "basis": "Original USGS/NOAA 1-metre terrain at the north entrance landing."
+      "modelHeight": -1.72,
+      "basis": "The 1 m public-domain bare-earth grade at the eastern concrete landing."
     },
     "replaceFootprint": false,
     "buildingCutout": {
@@ -323,15 +323,15 @@
         ]
       ],
       "minimumCoverage": 0.91,
-      "basis": "Mapped circular base and entry. The original elevation field is preserved."
+      "basis": "The unchanged ODbL way 48029286 masks the earlier map extrusion. USGS surface returns independently locate the authored shell and east entrance."
     },
     "featureIds": [
       "way/48029286"
     ],
-    "source": "https://www.openstreetmap.org/way/48029286",
+    "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/HI_Hawaii_Island_2017/ept.json",
     "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:fa5518fe2780f8f7b4f85345cc86e1d475bf96598fc7d1dd5fe71aa75e6f65b5",
-    "notes": "The University of Hawaiʻi conservation district application documents a 100-foot high white enclosure. The operator describes a co-rotating building housing the 15-metre dish."
+    "mapGeometryHash": "sha256:b6a6a94ae82e76302eb5cc1fe7ad871a11e42170b6e5fc5465b62f0646423d88",
+    "notes": "The geographic coordinate origin is retained for the terrain grid. The measured drum centre moves inside that fixed frame. The OSM-based map-extrusion mask stays fixed over the original map feature."
   },
   "sharedSurfaces": [
     {
@@ -363,80 +363,80 @@
     }
   ],
   "limitations": [
-    "The capture represents one closed position of the revolving shell. Roof shutter bearings, maintenance features and small openings are interpreted from the exterior reference.",
-    "The 15-metre reflector and its mechanisms remain inside the exterior shell. Adjacent observatories are outside this entry."
+    "The capture represents one exterior pose of the revolving enclosure. The shutter rails, panel seams and entry trim represent the public-domain appearance reference at medium fidelity.",
+    "The observed roof fit is based on one lidar acquisition. The nominal 100-foot planning dimension is retained as a source fact. The reflector and adjacent observatories are outside this exterior entry."
   ],
-  "sourceLicense": "Original 3D work under the repository license, based on OpenStreetMap geometry (ODbL) and USGS/NOAA public-domain terrain.",
+  "sourceLicense": "Original 3D work under the repository license, based on public-domain USGS 3DEP surface and terrain data, OpenStreetMap (ODbL) and the public-domain A. Woodcraft photograph.",
   "qaLodCameras": [
     {
       "name": "james-clerk-maxwell-telescope-skyline",
       "position": [
-        -54,
+        58,
         38,
-        -64
+        38
       ],
       "lookAt": [
-        0,
-        14,
-        -2
+        -1,
+        12,
+        7
       ],
       "reviewLod": "skyline"
     },
     {
       "name": "james-clerk-maxwell-telescope-district",
       "position": [
-        -54,
+        58,
         38,
-        -64
+        38
       ],
       "lookAt": [
-        0,
-        14,
-        -2
+        -1,
+        12,
+        7
       ],
       "reviewLod": "district"
     },
     {
       "name": "james-clerk-maxwell-telescope-street",
       "position": [
-        -54,
+        58,
         38,
-        -64
+        38
       ],
       "lookAt": [
-        0,
-        14,
-        -2
+        -1,
+        12,
+        7
       ],
       "reviewLod": "street"
     },
     {
       "name": "james-clerk-maxwell-telescope-closeup",
       "position": [
-        -54,
+        58,
         38,
-        -64
+        38
       ],
       "lookAt": [
-        0,
-        14,
-        -2
+        -1,
+        12,
+        7
       ],
       "reviewLod": "closeup"
     }
   ],
   "qaCameras": [
     {
-      "name": "north-entry-and-bearing",
+      "name": "east-entry-and-bearing",
       "position": [
-        4,
+        52,
         5.1,
-        -43
+        8
       ],
       "lookAt": [
-        3,
+        15,
         7.5,
-        -14
+        6.7
       ]
     },
     {
@@ -460,9 +460,9 @@
         43
       ],
       "lookAt": [
-        0,
-        13,
-        0
+        -2,
+        12,
+        7
       ]
     }
   ],
@@ -470,10 +470,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2618,
-    "vertices": 7854,
+    "triangles": 2626,
+    "vertices": 7878,
     "materials": 5,
-    "bytes": 402752,
-    "sha256": "sha256:4b2bb7e1dc1024d61bc5bd705f27365f753fb5b0e9f0d6170c23c7ce6786ac2b"
+    "bytes": 403724,
+    "sha256": "sha256:c81a2834df78162e18b10c77ea2773a4a547273c0932396787b064de7275b615"
   }
 }

@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:bc7453eba4e7e4874e312b395c284cae7d8391e861af5a1653f53520301c7656",
   "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -97,7 +104,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:efd7d67d084623a20c279aea6063e09039ebe78b7368ba7ae570d3b5f1352c30",
+      "hash": "sha256:99d4058eaa3b4d4653a18ce92f8dd1ed7afbbeccaf9dd020d1bc5d6e7cc763e1",
       "state": {
         "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
         "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
@@ -133,13 +140,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7.1613,
+          -11.1652,
+          15.8451
+        ],
+        "cameraFar": 20000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:40edb20e1f2238eb56adbfa4cde1416e7fb59a01ca373c424e30dddd7b82becd",
+      "hash": "sha256:8da5caca1f582483bafa323dcd027f86b980a04b186bf994ea52e2f76440bbec",
       "state": {
         "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
         "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
@@ -175,13 +190,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7.1613,
+          -11.1652,
+          15.8451
+        ],
+        "cameraFar": 20000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:202faa92ffe850f7158b8c6eab5f11bcb4b5075ee32aa42de2f5300d500761a3",
+      "hash": "sha256:a32bad4c299c950f67512f072ae780363ed4adfd9fd457b5124b49ebee9637ce",
       "state": {
         "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
         "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
@@ -217,13 +240,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7.1613,
+          -11.1652,
+          15.8451
+        ],
+        "cameraFar": 20000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:df6e5a4447e4988d2faf8c67bfe70762d41a06a23305dfa85cdf1f301f9b5e4e",
+      "hash": "sha256:23927196f60a23438a85cc82eb7f1afb17813ec7a2d01b4738d81a0cf700011d",
       "state": {
         "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
         "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
@@ -259,13 +290,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7.1613,
+          -11.1652,
+          15.8451
+        ],
+        "cameraFar": 20000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d784fd6d552f95cfcc675b0ef8a25540a1349f00c7078d26eea3a537023c02db",
+      "hash": "sha256:7fcbd92cfaaf1363d220bfa2c4f159938949eb55c2ec9edf2a751248d89f4d23",
       "state": {
         "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
         "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
@@ -301,13 +340,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7.1613,
+          -11.1652,
+          15.8451
+        ],
+        "cameraFar": 20000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:1f1edb27766dd5483606a39c4175b383587e7077b59e2449435f994351a1640a",
+      "hash": "sha256:ed0925f88f8bb28b646778c589ad2dd5b1e156ddbea172ba13af878615197f6e",
       "state": {
         "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
         "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
@@ -343,13 +390,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7.1613,
+          -11.1652,
+          15.8451
+        ],
+        "cameraFar": 20000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:17c9f4477cdaa5ad8b8c6699a37b775639371aec2f63ab0c9cb8165700d45d56",
+      "hash": "sha256:048913f8bb3e3bfd30e759033de0eef4b92bac4bb15731f795dd4ca6092c49f1",
       "state": {
         "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
         "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
@@ -385,13 +440,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7.1613,
+          -11.1652,
+          15.8451
+        ],
+        "cameraFar": 20000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:62a9a11865b2b03351ed1d673ee3b3ca06ac49350287ceb0d288ef9db7b99d8b",
+      "hash": "sha256:f01a93d3773a97c79db02f160d7c638df9b1f02018b6c0c189153d8acf047245",
       "state": {
         "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
         "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
@@ -427,13 +490,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7.1613,
+          -11.1652,
+          15.8451
+        ],
+        "cameraFar": 20000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:d42f59ac21782f04ab49b40aea66feb2bcdfd58fffa0f84dcee71243a13a3ef9",
+      "hash": "sha256:5466c38b0d2c901c890201cefe3e6cdc5bcd1bce460ddcf5c6e28bf5be988ead",
       "state": {
         "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
         "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
@@ -469,13 +540,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7.1613,
+          -11.1652,
+          15.8451
+        ],
+        "cameraFar": 20000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ad4369d67cd2cd5e8800b8af95253ec7da9ed3394c85c5a2a43240c1be9a3940",
+      "hash": "sha256:314253458c4db2dbdf489a072c20f7b2397151f3b1834f24cf7c7169fc2ff146",
       "state": {
         "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
         "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
@@ -511,13 +590,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7.1613,
+          -11.1652,
+          15.8451
+        ],
+        "cameraFar": 20000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:7298601fc172d41f72c2eb81af3412e0a738a815622ec5cea7f382d612920bbb",
+      "hash": "sha256:7b8b14e6cb58df917665eba46036fa2b0db0474d103ef1efa9bf311f25e0eabe",
       "state": {
         "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
         "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
@@ -553,13 +640,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7.1613,
+          -11.1652,
+          15.8451
+        ],
+        "cameraFar": 20000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:6400a0ce1099bc55ef58ad13045c37f9d78ad151b50fdf3b41789207e9bbbfe9",
+      "hash": "sha256:5b18386d41a055c494ccfe40bf96f9c22bca8941e5f493684bc3e3030d8706e1",
       "state": {
         "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
         "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
@@ -595,13 +690,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7.1613,
+          -11.1652,
+          15.8451
+        ],
+        "cameraFar": 20000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:2d5de6371160b00ae5dacd739addfc7f5babb8b509f0f494e23f96af8744d65a",
+      "hash": "sha256:c05aa33c21abc25c0c3ea04e743e9555b79bef27569fce34a24e8d7c595fee39",
       "state": {
         "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
         "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
@@ -637,13 +740,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7.1613,
+          -11.1652,
+          15.8451
+        ],
+        "cameraFar": 20000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-main-dam-crest-bridge-and-enlarged-spillway.png",
-      "hash": "sha256:e0fc72b9c3aa671d695def138aaef91f42616ce005b100c0d6e5336f0306f054",
+      "hash": "sha256:960caa9d9959b51db0108ebac6fb0179a93e53bd39734535a06cc4f7fd9a086f",
       "state": {
         "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
         "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
@@ -679,13 +790,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7.1613,
+          -11.1652,
+          15.8451
+        ],
+        "cameraFar": 20000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-downstream-embankment-and-spillway.png",
-      "hash": "sha256:d3b1421c70ef3d75964819d9e72a4c6051bad252f6e1222be01b0641814b1d03",
+      "hash": "sha256:e98f261d53088bd0abccc1889283517406fe469a1c295e7105da4a542abf8d34",
       "state": {
         "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
         "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
@@ -721,13 +840,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7.1613,
+          -11.1652,
+          15.8451
+        ],
+        "cameraFar": 20000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-control-tower-intake-and-access.png",
-      "hash": "sha256:671f68a08ff8b2327599b34dade91d031a079c882b177e9acadb2bf888955e02",
+      "hash": "sha256:c7684f1e08e63b3b4c447629968ee7da9c243226e6357efc49c1663884d11cbe",
       "state": {
         "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
         "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
@@ -763,13 +890,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7.1613,
+          -11.1652,
+          15.8451
+        ],
+        "cameraFar": 20000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/full-post2001-enlarged-ungated-canal.png",
-      "hash": "sha256:b251091ee6f3a5d51c5a5b44002755c56d74c275789f0b81065016695b69ccbc",
+      "hash": "sha256:3cf3a598179ecf1d6e14e760d986ab83e919ba8ea3e194159a41876816cb07a9",
       "state": {
         "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
         "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
@@ -805,13 +940,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7.1613,
+          -11.1652,
+          15.8451
+        ],
+        "cameraFar": 20000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-serpentine-skyline.png",
-      "hash": "sha256:e5ab1e3ac07bfaef070829fda1cd3bcfcce72ab9b33b53898321740e0eafb55a",
+      "hash": "sha256:dd6056d4bcdc9cfe36667eee6f2eae0b5c3e12813dd10fbf489d4bd7c208ba17",
       "state": {
         "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
         "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
@@ -847,13 +990,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7.1613,
+          -11.1652,
+          15.8451
+        ],
+        "cameraFar": 20000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-serpentine-district.png",
-      "hash": "sha256:dbc389ff3c09e04470952b820b7b967baf43c7be1939c612f9fc88e2cafed7e5",
+      "hash": "sha256:3c1e89fc1d432d26869aec2c8a050847aba99e2f545d7dc266033ab08d338d5d",
       "state": {
         "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
         "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
@@ -889,13 +1040,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7.1613,
+          -11.1652,
+          15.8451
+        ],
+        "cameraFar": 20000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-serpentine-street.png",
-      "hash": "sha256:75d4eb59f5acbe2e2e80b091627a5e93bd3588d677a9ea067e9b574a87c91410",
+      "hash": "sha256:70b2a380b26b4932b83c527212a234c3bebcf9f8ce36039512b8f0592b8a1a05",
       "state": {
         "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
         "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
@@ -931,13 +1090,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7.1613,
+          -11.1652,
+          15.8451
+        ],
+        "cameraFar": 20000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-serpentine-closeup.png",
-      "hash": "sha256:e0fc72b9c3aa671d695def138aaef91f42616ce005b100c0d6e5336f0306f054",
+      "hash": "sha256:960caa9d9959b51db0108ebac6fb0179a93e53bd39734535a06cc4f7fd9a086f",
       "state": {
         "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
         "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
@@ -973,13 +1140,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7.1613,
+          -11.1652,
+          15.8451
+        ],
+        "cameraFar": 20000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:9bab8a2b569250ab421c3493a6da2ecfdfed1fa72b54168cce95bc16f6514f8c",
+      "hash": "sha256:a35efcec908d3488dcb0f7f61d222338cbb50fb857ecc9064d047538766b17f8",
       "state": {
         "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
         "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
@@ -1015,13 +1190,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7.1613,
+          -11.1652,
+          15.8451
+        ],
+        "cameraFar": 20000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:1f1edb27766dd5483606a39c4175b383587e7077b59e2449435f994351a1640a",
+      "hash": "sha256:ed0925f88f8bb28b646778c589ad2dd5b1e156ddbea172ba13af878615197f6e",
       "state": {
         "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
         "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
@@ -1057,13 +1240,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7.1613,
+          -11.1652,
+          15.8451
+        ],
+        "cameraFar": 20000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:86bbd3d9efdf3893e2721b20acc716efd3607406861ef98fcf60de88bfe05302",
+      "hash": "sha256:f208b64fa71d602fdd6be96568e7a0188d4d76dcefd9bf2b33a7c9d100971b4c",
       "state": {
         "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
         "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
@@ -1099,13 +1290,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7.1613,
+          -11.1652,
+          15.8451
+        ],
+        "cameraFar": 20000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:23929451184184047c124fbe8480c87de7c8d314568517eb8fc0f7275f9c8d4b",
+      "hash": "sha256:3585ca26d7678aa35dfcfa41ed8a3d4565cd948bf3e7ab0853080928385f224c",
       "state": {
         "assetId": "molen.worldgen.structure.serpentine_dam_western_australia",
         "runtimeHash": "sha256:0a96b32b370e1542aadfff5e1ecdb28e3ff5c305e19ee2d138e80359b38b24dd",
@@ -1141,8 +1340,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7.1613,
+          -11.1652,
+          15.8451
+        ],
+        "cameraFar": 20000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

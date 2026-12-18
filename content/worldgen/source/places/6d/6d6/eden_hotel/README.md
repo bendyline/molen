@@ -14,7 +14,9 @@ Independent200m/16641sample field/two raw tiles/PNG frozen before any geometry. 
 
 Complete actual main10-corner gross hotel envelope and adjacent8-corner northern L-gallery, paired faceted towers/tile hips/oculi, two genuinely open two-level front verandas/square columns/balusters, glazed central winter garden/upper bays/curved pediment and bounded original rosette, raised main12-riser stair/terrace/stone plinth, room wings/estimated rear roofs and observed open courtyard/small curved outdoor stage/6-riser stair/pierced balustrades. Detached southern unknown building/whole park/estate/hills/trees/furniture/lion statues/people/text/interiors excluded.
 
-Two exact cleared2816x2112 ClaudioElias2009 own/PD-self Qualla originals individually inspected/native byte matched; no attribution-only hero or other dubious imagery, new external photo fetch, borrowed mesh or generated bitmap. Front/northern court appearance is2009-supported surviving museum, not a survey of every later restoration detail.
+Two exact 2816×2112 public-domain Qualla originals by Claudio Elias were opened and matched to their published native bytes. They show the surviving museum in 2009. Later restoration details remain outside this comparison.
+
+The public-domain courtyard photograph shows the orange gallery roof falling toward the court. The model uses a generic 6.5-degree rise away from the observed eave and a separate flat return where the pitch is unobserved.
 
 Whole native gross main/gallery boundaries retained; upper room/roof divisions/hidden interior patio sections/tower dimensions/entry/stair census/stage coordinates/fine window census/ornamental relief are original bounded photographic estimates. Source map does not separately delineate roof parts/interior courts; only the actually observed external north courtyard is asserted open. No fake entire courtyard pad or roof over the observed outdoor stage.
 
@@ -22,4 +24,4 @@ Six actual canonical slots: pale stucco wall/trim, fired-clay roof, rough stone 
 
 Independent16641value200m source field/two raw tiles/PNG frozen before geometry and unchanged. Flat/isolated appearance accepted with source-field limitation evidence; coarse local grades disagree with common building/platform levels, so exact foundation/threshold/courtyard contact remains unverified and replacementfalse. No fitting/flattening/reacquisition or surrounding ground pad.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=eden_hotel`. Add `--check` to verify exact regeneration. 16015 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=eden_hotel`. Add `--check` to verify exact regeneration. 15855 triangles; 6 materials; no embedded photographs.

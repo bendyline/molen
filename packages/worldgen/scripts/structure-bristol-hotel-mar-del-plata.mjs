@@ -316,7 +316,28 @@ function flatFrontBeam(o, slot, a, b, width, _depth, color) {
     color,
   );
 }
-function crossGable(o, x, z, w, length, eave, ridge, d) {
+function curvedGableBraces(o, frontBeam, x, front, w, eave, ridge, segments) {
+  const rise = ridge - eave;
+  const start = [0.38, 0.03],
+    control = [0.05, 0.36],
+    end = [0.18, 0.62];
+  for (const sign of [-1, 1]) {
+    const at = (t) => {
+      const u = 1 - t;
+      const along = (index) =>
+        start[index] * u * u + 2 * control[index] * u * t + end[index] * t * t;
+      return [x + sign * w * along(0), eave + rise * along(1), front + 0.06];
+    };
+    let previous = at(0);
+    for (let i = 1; i <= segments; i++) {
+      const next = at(i / segments);
+      frontBeam(o, 'wood', previous, next, 0.13, 0.1, C.wood);
+      previous = next;
+    }
+  }
+}
+
+function crossGable(o, x, z, w, length, eave, ridge, d, curved) {
   const frontBeam = d === 3 ? beam : flatFrontBeam;
   const front = z + length / 2,
     back = z - length / 2;
@@ -392,31 +413,36 @@ function crossGable(o, x, z, w, length, eave, ridge, d) {
       );
     if (d > 1) {
       const y = eave + (ridge - eave) * 0.45;
-      for (const sg of [-1, 1]) {
-        frontBeam(
-          o,
-          'wood',
-          [x + sg * w * 0.3, eave + 0.2, front + 0.06],
-          [x, y, front + 0.06],
-          0.12,
-          0.1,
-          C.wood,
-        );
-        frontBeam(
-          o,
-          'wood',
-          [x, y, front + 0.06],
-          [x + sg * w * 0.15, ridge - 1, front + 0.06],
-          0.12,
-          0.1,
-          C.wood,
-        );
+      if (curved) {
+        curvedGableBraces(o, frontBeam, x, front, w, eave, ridge, d === 3 ? 6 : 2);
+      } else {
+        for (const sg of [-1, 1]) {
+          frontBeam(
+            o,
+            'wood',
+            [x + sg * w * 0.3, eave + 0.2, front + 0.06],
+            [x, y, front + 0.06],
+            0.12,
+            0.1,
+            C.wood,
+          );
+          frontBeam(
+            o,
+            'wood',
+            [x, y, front + 0.06],
+            [x + sg * w * 0.09, ridge - (ridge - eave) * 0.26, front + 0.06],
+            0.12,
+            0.1,
+            C.wood,
+          );
+        }
       }
+      const collarHalfWidth = w * 0.265;
       frontBeam(
         o,
         'wood',
-        [x - w * 0.31, y, front + 0.06],
-        [x + w * 0.31, y, front + 0.06],
+        [x - collarHalfWidth, y, front + 0.06],
+        [x + collarHalfWidth, y, front + 0.06],
         0.14,
         0.12,
         C.wood,
@@ -486,6 +512,7 @@ function tudor(o, v, d, main = false) {
       eave,
       ridge,
       d,
+      main && (i === 0 || i === n - 1),
     );
   if (d > 0)
     for (const y of main ? [4.3, 8.1] : [4.3]) {
@@ -713,6 +740,7 @@ export const bristolHotelMarDelPlataModel = {
     },
   },
   limitations: [
+    'The 1913 lodging-house photograph shows curved timber braces in the outer front gables. Two mirrored curves approximate those braces. Their sections and exact profiles are estimated.',
     'Historical1913only; no default current eligibility. Full three-block scope retained: original mainTudorhouse/related1904and1908lodging wings, separate pre1920sUpublic/dining block and separate post1910four-floor academicist guest annex. No modern Bristol Center or same-name modern hotel. Exact additional-wing/annex details/census are bounded reconstructions, not photographically verified replicas.',
     'Three exact already-published Qualla mechanical originals inspected:1899Carnaghi y Moodypublic overview/terrace, and uncredited original-house plate in WJHolland1913NewYorkbook. Exact nativeSHA1s, named periodical/BNEissue/PD-AR-Photo/PD-US-expired grants and UC-library1913USNOT_IN_COPYRIGHTbook metadata/plate caption bound. No creator invented, media metadata untouched, questionable circa1930Kohlmann/anonymous web photos unused, no supplemental photo/copied pixels/generated bitmap.',
     'Photo-established main-house four front gables, timber grid/representative geometric tracery, three floors over arched masonry base, upper projecting balconies, steep slate roofs/two text-documented pyramidal turrets retained. Main45x28mcomes from secondary description; exact floor heights, turret positions, return roof junctions, exposed back/extra lodging houses and neutral historic colors estimated.',

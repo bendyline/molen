@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-    "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9"
+    "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3"
   },
-  "sourceHash": "sha256:5cd049e40f9008ee2a37e7e50588e03190ec6fa669fe27ed894b008dda79aa12",
-  "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-  "fixtureHash": "sha256:7f6f28b6ee9789493aba2adb8000cb511b3e6e56fece1ff5db9e9b81ac411093",
+  "sourceHash": "sha256:f2889891bfec195c1221e91b78fbea08907720cdcaf7ebce980bf47a5281705c",
+  "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:9c7ff5af8f08932140ebb51d94382c844412177830e2d001aacfa32ebe66f50a",
-      "bytes": 75684,
-      "gzipBytes": 18159,
-      "triangles": 996,
-      "cpuBytes": 68400,
-      "gpuBytes": 68400,
+      "hash": "sha256:c429f455d4d2bf740f216262cdd0328378ef7b7ff1df5e44453b60c854df3215",
+      "bytes": 75912,
+      "gzipBytes": 18182,
+      "triangles": 998,
+      "cpuBytes": 68628,
+      "gpuBytes": 68628,
       "errorMeters": 0.8,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:2f57a6dd3223b8c906f8d577f522ca9f1ae2b06c56da4aa51a82350fd5d33683",
-      "bytes": 274448,
-      "gzipBytes": 67185,
-      "triangles": 3781,
-      "cpuBytes": 267092,
-      "gpuBytes": 267092,
+      "hash": "sha256:299a064fa05e450e9a48de9896aaa226311b466154429228bfbbe9a5db3a3ddd",
+      "bytes": 288452,
+      "gzipBytes": 70639,
+      "triangles": 3967,
+      "cpuBytes": 281096,
+      "gpuBytes": 281096,
       "errorMeters": 0.4,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:69ac370fa51213389b9c242536494ff8b3e3c1b40ab81de61b110a3a6fc8f0ac",
-      "bytes": 684600,
-      "gzipBytes": 173672,
-      "triangles": 8199,
-      "cpuBytes": 677216,
-      "gpuBytes": 677216,
+      "hash": "sha256:a12f1db9be0bc3dd657355a4f525a8c05b4b2acc966143b612ab286499524df0",
+      "bytes": 696856,
+      "gzipBytes": 176765,
+      "triangles": 8369,
+      "cpuBytes": 689468,
+      "gpuBytes": 689468,
       "errorMeters": 0.08,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:0756bffe0571de3ee610dab5ee7ec3de634b1869ba80f72738f407060531884b",
-      "bytes": 2676288,
-      "gzipBytes": 714122,
-      "triangles": 29932,
-      "cpuBytes": 2668848,
-      "gpuBytes": 2668848,
+      "hash": "sha256:0f0f34f76e93ff61193b9b611e619a265def5b935e4399e9fd6a9bcc615fcc79",
+      "bytes": 2682996,
+      "gzipBytes": 715763,
+      "triangles": 30054,
+      "cpuBytes": 2675556,
+      "gpuBytes": 2675556,
       "errorMeters": 0,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:7623cfa97d1df01771e782e852093d9a53b379610a47b89fb8b729492d1ad6d3",
+      "hash": "sha256:35ce1d3143b7cdaec268dd0dd572b81a3253fec3765fae2b1304e56f2afa7202",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:0756bffe0571de3ee610dab5ee7ec3de634b1869ba80f72738f407060531884b",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:0f0f34f76e93ff61193b9b611e619a265def5b935e4399e9fd6a9bcc615fcc79",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 68942,
+        "triangles": 69064,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -135,23 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:a422216516f4142cbd8aecda98bef83109af04871bb3b23fdbcc9ebcf540f434",
+      "hash": "sha256:a3d74b286d17445a8301af5543ab0302127050e9c8ccb279de3b41311be2a154",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:0756bffe0571de3ee610dab5ee7ec3de634b1869ba80f72738f407060531884b",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:0f0f34f76e93ff61193b9b611e619a265def5b935e4399e9fd6a9bcc615fcc79",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 68942,
+        "triangles": 69064,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -179,23 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:8b143cad95685581de4a8f3f142efd2fa72a03f3ac8e46a7e3e045928bdb8cae",
+      "hash": "sha256:8dab9ead92252f771e1062f52d45af04fbb561b29cc04fde064e0689caf26494",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:0756bffe0571de3ee610dab5ee7ec3de634b1869ba80f72738f407060531884b",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:0f0f34f76e93ff61193b9b611e619a265def5b935e4399e9fd6a9bcc615fcc79",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 68942,
+        "triangles": 69064,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -223,23 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:534e0421ef0aa35c960dd686903a6407a27381208b67606bd53774fac91aff37",
+      "hash": "sha256:553672e4c85962cdaee633375a66ace7119fc1171d2feaaf4ef6814ae8e6a51a",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:0756bffe0571de3ee610dab5ee7ec3de634b1869ba80f72738f407060531884b",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:0f0f34f76e93ff61193b9b611e619a265def5b935e4399e9fd6a9bcc615fcc79",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 68942,
+        "triangles": 69064,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -267,23 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:e867c4a67b144d73b6198a75266f581a04db533708fbaa2f25c41a50551afea7",
+      "hash": "sha256:7655e88221787bb869d54d7bb4243f769b8cb71acf18dd7ca214d283cdf42e42",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:2f57a6dd3223b8c906f8d577f522ca9f1ae2b06c56da4aa51a82350fd5d33683",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:299a064fa05e450e9a48de9896aaa226311b466154429228bfbbe9a5db3a3ddd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42791,
+        "triangles": 42977,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -311,23 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:3dad04c33df7a261305ca48c6186104366cc5e8bf856a478f73e4e330f26da80",
+      "hash": "sha256:654e4247f350b16e279968620c4b429761f0123af606ade5fa80466dd4c16a0c",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:2f57a6dd3223b8c906f8d577f522ca9f1ae2b06c56da4aa51a82350fd5d33683",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:299a064fa05e450e9a48de9896aaa226311b466154429228bfbbe9a5db3a3ddd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42791,
+        "triangles": 42977,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -355,23 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:84ac449688bba77a56f61304930e95957d967003f0dc3228b0468efd2d690fef",
+      "hash": "sha256:cac48b059ab046637f43cc0b28df39b8e7fd8091ce66f8dca3dee2287f97998d",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:2f57a6dd3223b8c906f8d577f522ca9f1ae2b06c56da4aa51a82350fd5d33683",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:299a064fa05e450e9a48de9896aaa226311b466154429228bfbbe9a5db3a3ddd",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42791,
+        "triangles": 42977,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -399,23 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:7d774811fcc674fb8f46a66b7451fecc92411e964733daf21d19c407a44e680e",
+      "hash": "sha256:6b9a31dc1c6983dde5b381fb9b3be2aeae24c933387c09c6b3ac6f63127302b8",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:2f57a6dd3223b8c906f8d577f522ca9f1ae2b06c56da4aa51a82350fd5d33683",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:299a064fa05e450e9a48de9896aaa226311b466154429228bfbbe9a5db3a3ddd",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42791,
+        "triangles": 42977,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -443,23 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:719924b28f122694ce3a92e3421a2608bb7b86a9bdca8f5c52edc3173a522b00",
+      "hash": "sha256:067d85ce101915e394725f28cf27995b769e7c6502a88eb9dc933917e5e0aa2c",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:9c7ff5af8f08932140ebb51d94382c844412177830e2d001aacfa32ebe66f50a",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:c429f455d4d2bf740f216262cdd0328378ef7b7ff1df5e44453b60c854df3215",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40006,
+        "triangles": 40008,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -487,23 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b1ac569031013f9b684e4d685303f7a060f56cf36b1c1b09191cf9e5bf78a34d",
+      "hash": "sha256:d168ba73120d2073e019a26d65dea7398133d4bbf521906fede03534918c7ad1",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:9c7ff5af8f08932140ebb51d94382c844412177830e2d001aacfa32ebe66f50a",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:c429f455d4d2bf740f216262cdd0328378ef7b7ff1df5e44453b60c854df3215",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40006,
+        "triangles": 40008,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -531,23 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:31a09c5ec1da3a175506774ebe7e7ff3007824f56618493af4c10b5ce33d40ff",
+      "hash": "sha256:8e9dc708af34594e7ee19c3a0234915ddbb660781af7cfcd319b19460a4469d4",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:9c7ff5af8f08932140ebb51d94382c844412177830e2d001aacfa32ebe66f50a",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:c429f455d4d2bf740f216262cdd0328378ef7b7ff1df5e44453b60c854df3215",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40006,
+        "triangles": 40008,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -575,23 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:a7efd5263679394ca76b55a7c13c5526b1553f4099df62869b2f79e9141bb74f",
+      "hash": "sha256:3830513c33d6aab9ccf148995237b4f34dd550736765d8c947aafebd315120c8",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:9c7ff5af8f08932140ebb51d94382c844412177830e2d001aacfa32ebe66f50a",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:c429f455d4d2bf740f216262cdd0328378ef7b7ff1df5e44453b60c854df3215",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40006,
+        "triangles": 40008,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -619,23 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:c72632334618c6ca9fa7b1c271a1975c9b0e76c8464e96aba9bc71529fdbea76",
+      "hash": "sha256:ddd56fd9c25bf063f26e1e07f028f057ce5d312531aaae57656c1d2e1871413a",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:9c7ff5af8f08932140ebb51d94382c844412177830e2d001aacfa32ebe66f50a",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:c429f455d4d2bf740f216262cdd0328378ef7b7ff1df5e44453b60c854df3215",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33766,
+        "triangles": 33768,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -663,23 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-original-theatre-classical-portico-and-all-wings.png",
-      "hash": "sha256:1bc048e0ea847fd88a73dca7c96005a1d75ddf05cda71b8160d9f657cc0e07e5",
+      "hash": "sha256:a5aece7895794870d57b917842b7918b18560614da976c19dec1073ca547a1a3",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:0756bffe0571de3ee610dab5ee7ec3de634b1869ba80f72738f407060531884b",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:0f0f34f76e93ff61193b9b611e619a265def5b935e4399e9fd6a9bcc615fcc79",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 68942,
+        "triangles": 69064,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -707,23 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-estimated-rear-stage-and-open-courts.png",
-      "hash": "sha256:ddc010e70448ff1303abe137b08b7838ac6e394f37c64b35480045ed0ba4aed4",
+      "hash": "sha256:270ff86de52783b53b048b2e351277c35881364c4331c71efbe9e4f28b455480",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:0756bffe0571de3ee610dab5ee7ec3de634b1869ba80f72738f407060531884b",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:0f0f34f76e93ff61193b9b611e619a265def5b935e4399e9fd6a9bcc615fcc79",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 68942,
+        "triangles": 69064,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -751,23 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/seven-open-arches-twelve-columns-and-sixteen-pilasters.png",
-      "hash": "sha256:707781715f23073644d5fcfccc015dba9d5254f0521520cc0d70b22707ae8f5b",
+      "hash": "sha256:8163e26844603fbcd34cf74c35274604f2ff4a844096b5c2388a11d652810473",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:0756bffe0571de3ee610dab5ee7ec3de634b1869ba80f72738f407060531884b",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:0f0f34f76e93ff61193b9b611e619a265def5b935e4399e9fd6a9bcc615fcc79",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 68942,
+        "triangles": 69064,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -795,23 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/inside-original-open-portico-and-vestibule-doors.png",
-      "hash": "sha256:73e7c4093a0d37b070d67fac143f5391d278ca0afb5f9a7f13457c5ed8dd9d40",
+      "hash": "sha256:3a1f39c529c745f0ecf05e5e9d5348edcff4c9e39a186e7449248809a68f0f4b",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:0756bffe0571de3ee610dab5ee7ec3de634b1869ba80f72738f407060531884b",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:0f0f34f76e93ff61193b9b611e619a265def5b935e4399e9fd6a9bcc615fcc79",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 68942,
+        "triangles": 69064,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -839,23 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/upper-arched-bays-and-classical-pediment.png",
-      "hash": "sha256:9243838290e5146359da3e7150dac92800352dc4d650093db524d1ec0bcf1239",
+      "hash": "sha256:6cc4517a08ff792af34d9c2bacc94c0bb84d998cc3874892b7ef1ea4ce239653",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:0756bffe0571de3ee610dab5ee7ec3de634b1869ba80f72738f407060531884b",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:0f0f34f76e93ff61193b9b611e619a265def5b935e4399e9fd6a9bcc615fcc79",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 68942,
+        "triangles": 69064,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -883,23 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-original-theatre-skyline.png",
-      "hash": "sha256:e622ee922407ad99d9c4c45db98c6c44a83c86d993109a8de1c248d58cded721",
+      "hash": "sha256:392d29e2acc549f92f62b08985a149bc35514bfd6b230b1e4ceb2b1fc9dac7e3",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:9c7ff5af8f08932140ebb51d94382c844412177830e2d001aacfa32ebe66f50a",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:c429f455d4d2bf740f216262cdd0328378ef7b7ff1df5e44453b60c854df3215",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40006,
+        "triangles": 40008,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -927,23 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-original-theatre-district.png",
-      "hash": "sha256:5744d3a3a6a6ab2cfb45c85a76ae1ff8559392188994119bf7579e2ce5bbade3",
+      "hash": "sha256:85961343d05788733492ff1abb30088239fffb3929f72d60b6db7582b111c2b1",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:2f57a6dd3223b8c906f8d577f522ca9f1ae2b06c56da4aa51a82350fd5d33683",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:299a064fa05e450e9a48de9896aaa226311b466154429228bfbbe9a5db3a3ddd",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42791,
+        "triangles": 42977,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -971,23 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-original-theatre-street.png",
-      "hash": "sha256:3de10ef2a756e992d3fd8fabdf71ccfce672fb24e135df53e43ed583dc35388d",
+      "hash": "sha256:838c2544d4613ac871b85d1300da5baae5e0cca517156220c8b7affc77693b3e",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:69ac370fa51213389b9c242536494ff8b3e3c1b40ab81de61b110a3a6fc8f0ac",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:a12f1db9be0bc3dd657355a4f525a8c05b4b2acc966143b612ab286499524df0",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47209,
+        "triangles": 47379,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -1015,23 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-original-theatre-closeup.png",
-      "hash": "sha256:1bc048e0ea847fd88a73dca7c96005a1d75ddf05cda71b8160d9f657cc0e07e5",
+      "hash": "sha256:a5aece7895794870d57b917842b7918b18560614da976c19dec1073ca547a1a3",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:0756bffe0571de3ee610dab5ee7ec3de634b1869ba80f72738f407060531884b",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:0f0f34f76e93ff61193b9b611e619a265def5b935e4399e9fd6a9bcc615fcc79",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 68942,
+        "triangles": 69064,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -1059,23 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:d63542c066d9b17cbc8a5204ff9950309371b58289ba888e7dd1bf7815d168b2",
+      "hash": "sha256:55c96c9205086a0e4baba81b36f9adb9d2744b1e2a8b0cc7c1479923d878d944",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:9c7ff5af8f08932140ebb51d94382c844412177830e2d001aacfa32ebe66f50a",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:c429f455d4d2bf740f216262cdd0328378ef7b7ff1df5e44453b60c854df3215",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40006,
+        "triangles": 40008,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -1103,23 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:3dad04c33df7a261305ca48c6186104366cc5e8bf856a478f73e4e330f26da80",
+      "hash": "sha256:654e4247f350b16e279968620c4b429761f0123af606ade5fa80466dd4c16a0c",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:2f57a6dd3223b8c906f8d577f522ca9f1ae2b06c56da4aa51a82350fd5d33683",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:299a064fa05e450e9a48de9896aaa226311b466154429228bfbbe9a5db3a3ddd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42791,
+        "triangles": 42977,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -1147,23 +1338,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:9dceeddd891726c9ce97df268f5495ba0dfec0fdcb34b8d0e1149cee2429a410",
+      "hash": "sha256:f970285d818ef7eb1d323523aa32704390b45ea7a0c98cf21b0cb42b1ecd94c5",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:69ac370fa51213389b9c242536494ff8b3e3c1b40ab81de61b110a3a6fc8f0ac",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:a12f1db9be0bc3dd657355a4f525a8c05b4b2acc966143b612ab286499524df0",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 47209,
+        "triangles": 47379,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -1191,23 +1390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:8442586699aab44ad31099de297d6ece2acf4fc361008813e5ba8fd10e0bfa27",
+      "hash": "sha256:eb7503f39a1be4cba197c81e5fbf2df72282bb6667094c99e9bb475117592bea",
       "state": {
         "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
-        "runtimeHash": "sha256:3c8420b5728c14ec878eae2d2e29dc0ac7a64ad3ca263ac875c4b9b6ebdb47a9",
-        "lodHash": "sha256:0756bffe0571de3ee610dab5ee7ec3de634b1869ba80f72738f407060531884b",
+        "runtimeHash": "sha256:0666e6078dc5bd831dcca9403f337862d876e7eb5cb34de7c9471ad2bb0d02a3",
+        "lodHash": "sha256:0f0f34f76e93ff61193b9b611e619a265def5b935e4399e9fd6a9bcc615fcc79",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 68942,
+        "triangles": 69064,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/terrain-review.terrain.json",
@@ -1235,8 +1442,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8124,
+          8.3024,
+          -17.5644
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -2,8 +2,13 @@
   "format": "molen/structure-placement-review@1",
   "candidateId": "ahu_hanga_tee",
   "assetId": "molen.worldgen.structure.ahu_hanga_tee",
+  "reviewedOn": "2026-12-17",
   "placementId": "ahu-hanga-tee",
-  "placementHash": "sha256:8a85de89cb628e6b85692dc401692da96a8a1e1131a4ef77aaccd27004297a84",
+  "placementHash": "sha256:289e7536d2f18a801462b646b6e91bb786f56fff89915ea74ecb2fbdfad913fa",
+  "inputHash": "sha256:4abf4202d7f5de28d87b6bd27cd9eceb15ae289ccfdbe0d007c52d99b1ab4cfe",
+  "sourceHash": "sha256:d89363be12703d60d416d3469167100d1e705c7c532a4da22398f6872c5ef4b9",
+  "runtimeHash": "sha256:687832f7831bca2a49e8dd591b1716694c7dbb33cb76276a20e9830630785df0",
+  "mapGeometryHash": "sha256:4e938aead461f78bc721abf1ed5a465c817ca1eb7d1f3c0dd578f0352994d2f4",
   "anchor": [
     -109.3620803,
     -27.1658953
@@ -509,7 +514,6 @@
         ],
         "length": 4,
         "width": 1.9,
-        "rise": 1.35,
         "skew": 0.116361
       },
       {
@@ -525,7 +529,6 @@
         ],
         "length": 4,
         "width": 1.9,
-        "rise": 1.43,
         "skew": 0.116361
       },
       {
@@ -541,7 +544,6 @@
         ],
         "length": 4,
         "width": 1.9,
-        "rise": 1.15,
         "skew": 0.116361
       },
       {
@@ -557,7 +559,6 @@
         ],
         "length": 4,
         "width": 1.9,
-        "rise": 1.48,
         "skew": 0.116361
       },
       {
@@ -573,7 +574,6 @@
         ],
         "length": 4,
         "width": 1.9,
-        "rise": 1.12,
         "skew": 0.116361
       },
       {
@@ -589,7 +589,6 @@
         ],
         "length": 4,
         "width": 1.9,
-        "rise": 1.41,
         "skew": 0.116361
       },
       {
@@ -605,7 +604,6 @@
         ],
         "length": 4,
         "width": 1.9,
-        "rise": 1.83,
         "skew": 0.116361
       },
       {
@@ -621,7 +619,6 @@
         ],
         "length": 4,
         "width": 1.9,
-        "rise": 1.96,
         "skew": 0.116361
       }
     ],
@@ -636,9 +633,7 @@
           -2.568995
         ],
         "width": 0.9,
-        "depth": 0.8,
-        "height": 1.31,
-        "type": "upright"
+        "depth": 0.8
       },
       {
         "geo": [
@@ -650,9 +645,7 @@
           -2.919664
         ],
         "width": 0.9,
-        "depth": 0.8,
-        "height": 0.67,
-        "type": "broken"
+        "depth": 0.8
       },
       {
         "geo": [
@@ -664,15 +657,11 @@
           -3.270332
         ],
         "width": 0.9,
-        "depth": 0.8,
-        "height": 0.54,
-        "type": "side"
+        "depth": 0.8
       }
     ],
-    "preservedPaina": {
-      "approximateDiameter": 10,
-      "basis": "The park operator documents a separate Paina ring of about ten metres inland of the platform. OpenStreetMap does not map it, so no position is recorded here and it stays outside this asset."
-    }
+    "figureCoordinateResidualMeters": 0.00007330911531567702,
+    "capCoordinateResidualMeters": 0.000022808192921472182
   },
   "terrain": [
     {
@@ -694,6 +683,16 @@
       "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/6429/18955.png"
     }
   ],
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:daa24006aa0ea594e7ed7f7117cf94bcf526eadb7fa9e10f0614dda40f169be0"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:1262c77bd86bf640bb8a5cbb397f5aac48907ddc0e2a9363280ad5af29a97bfc"
+    }
+  },
   "groundOpeningLifecycle": {
     "applicable": false,
     "unchanged": true
@@ -702,7 +701,19 @@
     "path": "native-water.json",
     "hash": "sha256:e88e2e2f55f31449edcb1b4329e0377ffadf8633e12ee431f077ea2bf8be68a3"
   },
+  "minimumModelElevationAboveFixtureSeaLevelMeters": 3.2408285636901857,
   "visualFixture": "geographic-flat-terrain",
+  "placementFrame": {
+    "path": "shots/shared/placement.png",
+    "hash": "sha256:bdd1a16bd6250648d49c80401514847b53648f308472e9de90e93f50e6a5d153"
+  },
+  "terrainFrame": {
+    "path": "medium-fi/coastal-aprons-and-grade.png",
+    "hash": "sha256:49645a3a6794115873dfc4f517b74901a83ca3160e4e5a522b707108f62da6c8"
+  },
+  "sharedCaptureReportHash": "sha256:fac45fdcbf21c3304764f7a4142cdda4c1b7a1bfaf307e9faad6d6e546494497",
+  "mediumFiCaptureReportHash": "sha256:73ba9b59d40023bf86a2a1c2e58e30bc9ed8f5e7a05bf7f9fd9d623b28e888dc",
+  "boundedTransformMaxErrorMeters": 0.000001905485987663269,
   "rendererUnloadPassed": true,
-  "notes": "Bilinear Terrarium z15 terrain in site-local east and south coordinates. Commercial imagery references were removed on 2026-12-15; the platform, figures and scoria fragments were re-derived from the OpenStreetMap marker row and attraction way with generic rules."
+  "notes": "Matched the 16 control elements to the retained OpenStreetMap ODbL snapshot and checked the current preview transform in a north-up plan. The figure centers resolve within 0.1 mm in the local conversion. The center terrace follows the generalized way and the apron ends extend beyond its limits. In the mapped-water check the nearest model vertex lies about 20.75 m from the retained water polygon, and the lowest model vertex lies 3.24 m above the fixture sea datum. The flat placement stage verifies horizontal registration. Ground and water fit were inspected independently against the retained Mapzen Terrarium fixture and mapped water. Its 1 m grid interpolates coarser source samples and resolves only the broad grade."
 }

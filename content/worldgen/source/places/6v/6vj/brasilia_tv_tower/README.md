@@ -14,10 +14,10 @@ Three exact2012 Daderot own CC0 originals individually inspected: already publis
 
 Full original native triangle defines mezzanine perimeter/orientation; all three V supports with curved openings, glazed volume/structural soffit/roof, center ground access core, whole open steel lattice, lift/stair cage, observation and service decks, red/white mast and needle retained. Native imported18.09m height/min20m tags conflict; not used as whole-tower height. Operator confirms224m and75m observation deck.
 
-Mezzanine25..32m section, V curves/foot positions/thickness, main lattice top154m, upper mast199m/224m and service deck85m are photographic estimates. Hidden basement/interiors, exact antenna/dish count and current fixture alterations are not reconstructed. Optical glass is average neutral glazing; no reflected photo environment baked.
+Mezzanine25..32m section, V curves/foot positions/thickness, main lattice top154m, upper mast199m/224m and service deck85m are photographic estimates. Hidden basement/interiors, exact antenna/dish count and current fixture alterations are not reconstructed. Neutral-gray glazing and silver-gray lattice follow the three dated CC0 photographs. No reflected photo environment is baked.
 
 Lower detail levels reduce truss bays, supports curves, mullions and antenna fixtures while preserving triangular body, open base, narrow complete mast and principal decks. No square lattice or opaque cone substitute. Interior maintenance stairs approximate the externally visible switchback pattern.
 
-Independent180m91x91 Terrariumfield and raw source tiles frozen before geometry; no flattened/fitted whole park ground. Model pier and access-core footings extend0.5m below datum; exact compatible live host terrain/contact unverified. Preview placement only, replaceFootprint=false. No fountain/market/plaza/landscape/paths/people/vehicles/signage/sculpture.
+Independent180m91x91 Terrariumfield and raw source tiles frozen before geometry; no flattened/fitted whole park ground. The three pier bases extend to 1.35 m and the access core to 0.8 m below the approach datum. These visualization depths follow the range of the independent bare-earth samples. Preview placement only, replaceFootprint=false. No fountain/market/plaza/landscape/paths/people/vehicles/signage/sculpture.
 
 Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=brasilia_tv_tower`. Add `--check` to verify exact regeneration. 13141 triangles; 4 materials; no embedded photographs.

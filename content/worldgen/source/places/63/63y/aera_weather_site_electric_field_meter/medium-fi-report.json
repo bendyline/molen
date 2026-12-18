@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:d348f4663ffed1853298981a3475dc4cd00d96c61c9841dda532649c7edbfac5",
   "runtimeHash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -97,7 +104,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:7ba13f85b5a20aab08c2fff9283bdcb18cff96f35c89a8c81ef2ee7f07b71dca",
+      "hash": "sha256:c674ade70dc83c0a6a70aad8d2b49e7dc59dd1b1f14e390d802740e91da6220c",
       "state": {
         "assetId": "molen.worldgen.structure.aera_weather_site_electric_field_meter",
         "runtimeHash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
@@ -133,13 +140,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          -0.006,
+          0.845,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:6b39cd3a2adeefd6e609faa7611307d75efed13c70fdff2c05a3854aa74b2cee",
+      "hash": "sha256:fd7455416c36c8560e3c197ca3df21d4779d6b292a64463836cbdf99a834f0c4",
       "state": {
         "assetId": "molen.worldgen.structure.aera_weather_site_electric_field_meter",
         "runtimeHash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
@@ -175,13 +190,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          -0.006,
+          0.845,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:1a99fc8dc2caa2a63d2e3c2d64953d3787715b97490c1a939cc39b3ef28d9b9c",
+      "hash": "sha256:711e65818444f8e1ba59832e1ddde063f243d84a1c30864cbe6dc571e89b187a",
       "state": {
         "assetId": "molen.worldgen.structure.aera_weather_site_electric_field_meter",
         "runtimeHash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
@@ -217,13 +240,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          -0.006,
+          0.845,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:5220eb1b78e8f1b9ae83a6f78250cdc3b7af21f75c43a63542a9f1bc68392844",
+      "hash": "sha256:790fbe65a5c4b92569325520f55052e009a00e02439f494085c4ba6601c797fe",
       "state": {
         "assetId": "molen.worldgen.structure.aera_weather_site_electric_field_meter",
         "runtimeHash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
@@ -259,13 +290,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          -0.006,
+          0.845,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:317bf8b48cd3e9f54675a7e5c8c541ff6062443bbbf559360c2b3da0879acb3b",
+      "hash": "sha256:801bf95e189172bb7086eabf0286bcc6c26b66231e2bafcdf91643181211e642",
       "state": {
         "assetId": "molen.worldgen.structure.aera_weather_site_electric_field_meter",
         "runtimeHash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
@@ -301,13 +340,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          -0.006,
+          0.845,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:6bc269e0795f5c01cd729b431efb4e7bb89bcb3063e62cb00375b7204d98abe7",
+      "hash": "sha256:e480e0f56403389704c346c13723accbcee713f265f2ca80d55a181c221f6cd7",
       "state": {
         "assetId": "molen.worldgen.structure.aera_weather_site_electric_field_meter",
         "runtimeHash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
@@ -343,13 +390,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          -0.006,
+          0.845,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:8c676dc5ddfa4fd33c0cfc5eb7041df56a40eb5f7fc49bb1f128faf5e0fd7f73",
+      "hash": "sha256:f098f94462c53b5fb4ba4719835125784d48e4db5ea652c52d76424e2945e45c",
       "state": {
         "assetId": "molen.worldgen.structure.aera_weather_site_electric_field_meter",
         "runtimeHash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
@@ -385,13 +440,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          -0.006,
+          0.845,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:dc0aacc36adcc959c158d6236532b8d3df3b019307b79495c0387aa575293e02",
+      "hash": "sha256:2c30992c7d277ccc2a6911a870ad4865e04c1662eb5c923d16ff6b20684e6e0a",
       "state": {
         "assetId": "molen.worldgen.structure.aera_weather_site_electric_field_meter",
         "runtimeHash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
@@ -427,13 +490,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          -0.006,
+          0.845,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:4c94047ba05092e3909105150f444d57b9998408a0da351619a2793454a85066",
+      "hash": "sha256:92f0746fca7f33ebac9fc26d208bbc2886ae6597c90047cd8b768788da07cf27",
       "state": {
         "assetId": "molen.worldgen.structure.aera_weather_site_electric_field_meter",
         "runtimeHash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
@@ -469,13 +540,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          -0.006,
+          0.845,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:068d70a12a5d9c6995680ad56ea79450fb89c35fb6194b576bbba66b6975ca4d",
+      "hash": "sha256:02d21d72ad3d4bb2114aaa481ff29d3bc7bc37de901b9f100cdcfd62c2e5a486",
       "state": {
         "assetId": "molen.worldgen.structure.aera_weather_site_electric_field_meter",
         "runtimeHash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
@@ -511,13 +590,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          -0.006,
+          0.845,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:8252dd30dfa91817fd8b1d4eef51e46e1c8af9f018a3ce755be7e4997d971d71",
+      "hash": "sha256:dc706a06bb89ee540a2e8209f4695b67be22b27a1b85e3a83fd4928b7f4362ac",
       "state": {
         "assetId": "molen.worldgen.structure.aera_weather_site_electric_field_meter",
         "runtimeHash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
@@ -553,13 +640,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          -0.006,
+          0.845,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:489cd07439560f379e6e4f60efc2ce6a4dbaee1119c78e44a708be5c64c87c6a",
+      "hash": "sha256:8ddcfde0b0fc6c7620104e1407eafe2fdb639acfef9a51c4fbc57c3c4c7da108",
       "state": {
         "assetId": "molen.worldgen.structure.aera_weather_site_electric_field_meter",
         "runtimeHash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
@@ -595,13 +690,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          -0.006,
+          0.845,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:9ea22d561041dcbe284a2d7be59af926ebce1a958c94e693aa5844e36bdf628c",
+      "hash": "sha256:1a88bc708b95f09cd3af456b0a27917728d789008cd156fccf169711a69e2e20",
       "state": {
         "assetId": "molen.worldgen.structure.aera_weather_site_electric_field_meter",
         "runtimeHash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
@@ -637,13 +740,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          -0.006,
+          0.845,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-older-electric-field-meter-and-estimated-support.png",
-      "hash": "sha256:0fbebcf0e75e70e764b63ffaa22c029611047d4f73b29d0b92494c98ea937db2",
+      "hash": "sha256:ac8d2142f9eef34d029beca1a81dd16045f9dbcf4f537b47ef6b539a9f8dace7",
       "state": {
         "assetId": "molen.worldgen.structure.aera_weather_site_electric_field_meter",
         "runtimeHash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
@@ -679,13 +790,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          -0.006,
+          0.845,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-meter-opposite-face-and-estimated-grounding.png",
-      "hash": "sha256:bae248cec2224f744146d73fb348c9abc73dc4120d581a950279b10233489cfe",
+      "hash": "sha256:dac936f392e19a31776b3514db7320570ce6f02f336437894df7d00d9e28a8a4",
       "state": {
         "assetId": "molen.worldgen.structure.aera_weather_site_electric_field_meter",
         "runtimeHash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
@@ -721,13 +840,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          -0.006,
+          0.845,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-older-electric-field-meter-skyline.png",
-      "hash": "sha256:1b329299322a7ff40e412e38f5eb80256ef03302afe3b4aaac3816e5acd5e38b",
+      "hash": "sha256:d1deee0a83979042e170cbb57b44d0164e3a532d072e791e7d8d07eccf4cd9aa",
       "state": {
         "assetId": "molen.worldgen.structure.aera_weather_site_electric_field_meter",
         "runtimeHash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
@@ -763,13 +890,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          -0.006,
+          0.845,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-older-electric-field-meter-district.png",
-      "hash": "sha256:0b6ef751776aaaed2a97cb9410b22209569b7647585eaf5405999a7ebf6ed4e9",
+      "hash": "sha256:052f89a2b3678d38423ab22ead25aa80fdd4c9af0c3c65909cb9f1634f7dd52e",
       "state": {
         "assetId": "molen.worldgen.structure.aera_weather_site_electric_field_meter",
         "runtimeHash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
@@ -805,13 +940,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          -0.006,
+          0.845,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-older-electric-field-meter-street.png",
-      "hash": "sha256:eaf28ce4bf01e98c37aa3a923c619634a68b7b82cd0b6371aa1b357581ff66cd",
+      "hash": "sha256:759632dfacbe1d5b5dd9fbdc6a82aa66b43b7ccb0b989a756dbb958927b19082",
       "state": {
         "assetId": "molen.worldgen.structure.aera_weather_site_electric_field_meter",
         "runtimeHash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
@@ -847,13 +990,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          -0.006,
+          0.845,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-older-electric-field-meter-closeup.png",
-      "hash": "sha256:0fbebcf0e75e70e764b63ffaa22c029611047d4f73b29d0b92494c98ea937db2",
+      "hash": "sha256:ac8d2142f9eef34d029beca1a81dd16045f9dbcf4f537b47ef6b539a9f8dace7",
       "state": {
         "assetId": "molen.worldgen.structure.aera_weather_site_electric_field_meter",
         "runtimeHash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
@@ -889,13 +1040,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          -0.006,
+          0.845,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:e0d8003f00f05c66b97bd3ad60374e47f272ea803ee6add682983b76c71ecc62",
+      "hash": "sha256:4dba92ce9547517c6b6d16e0fe11bd1003afb2bf27fddbb0ca8ac85d0b61847b",
       "state": {
         "assetId": "molen.worldgen.structure.aera_weather_site_electric_field_meter",
         "runtimeHash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
@@ -931,13 +1090,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          -0.006,
+          0.845,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:6bc269e0795f5c01cd729b431efb4e7bb89bcb3063e62cb00375b7204d98abe7",
+      "hash": "sha256:e480e0f56403389704c346c13723accbcee713f265f2ca80d55a181c221f6cd7",
       "state": {
         "assetId": "molen.worldgen.structure.aera_weather_site_electric_field_meter",
         "runtimeHash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
@@ -973,13 +1140,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          -0.006,
+          0.845,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:49d229a25709dc89a4998b96310391cbbf369b38aa4663fa5bce404669eb033b",
+      "hash": "sha256:0fc372f54d2911b2616e67a0021bfa11f19d338888a6b3cd9ff2ae310ee4998a",
       "state": {
         "assetId": "molen.worldgen.structure.aera_weather_site_electric_field_meter",
         "runtimeHash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
@@ -1015,13 +1190,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          -0.006,
+          0.845,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f807072fa831d321165029e84555f20154161a496a648dca3abfc80df59ee624",
+      "hash": "sha256:127e0510a838662c37e20e8dc72b9e88878e035e451b2f3901073389e942b19a",
       "state": {
         "assetId": "molen.worldgen.structure.aera_weather_site_electric_field_meter",
         "runtimeHash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
@@ -1057,6 +1240,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          -0.006,
+          0.845,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

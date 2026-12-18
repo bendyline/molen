@@ -145,6 +145,7 @@ for (const model of models.filter((entry) => !selected || selected.includes(entr
     importOptions: { optimize: false },
     importReason:
       'Preserve the shared-surface UVs, vertex tints and slender ironwork; the registered runtime LOD job derives the detail levels.',
+    runtimeLodOverlay: model.runtimeLodOverlay,
     qaCameras: model.qaCameras,
     mediumFiContext: model.mediumFiContext,
     mesh: {

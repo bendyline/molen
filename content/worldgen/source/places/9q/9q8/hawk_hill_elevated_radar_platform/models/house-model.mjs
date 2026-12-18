@@ -1,4 +1,4 @@
-/** Complete separate historical elevated radar platform; exact dimensions are original estimates. */
+/** Historic FA772 raised deck with a six-edge open-data outline and estimated support section. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import fs from 'node:fs';
 import { MeshBufferBuilder } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
@@ -9,13 +9,11 @@ import {
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 export const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
 export const surfaces = {
-  concrete: { slot: 'wall', graph: 'concrete_plain', roughness: 0.97, metallic: 0 },
   foundation: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.98, metallic: 0 },
   deck: { slot: 'roof', graph: 'concrete_plain', roughness: 0.95, metallic: 0 },
   steel: { slot: 'trim', graph: 'metal_painted', roughness: 0.86, metallic: 0.25 },
 };
 const colors = {
-  concrete: rgb('c0c1b1'),
   foundation: rgb('90998d'),
   deck: rgb('c9cbbb'),
   steel: rgb('b0bdb6'),
@@ -116,8 +114,6 @@ export function buildHouse(o, _frame, lod = 3) {
   }
   let braces = 0,
     girders = 0,
-    railPosts = 0,
-    railRuns = 0,
     plates = 0;
   for (let i = 0; i < 4; i++) {
     const a = legs[i],
@@ -129,22 +125,13 @@ export function buildHouse(o, _frame, lod = 3) {
     beam(o, 'steel', A(P.floor + 0.15), B(P.deckBottom - 0.35), 0.13, 0.13, colors.steel);
     beam(o, 'steel', B(P.floor + 0.15), A(P.deckBottom - 0.35), 0.13, 0.13, colors.steel);
     braces += 2;
-    const r = P.nativeRing[i],
-      s = P.nativeRing[(i + 1) % 4];
-    for (const y of [P.deckTop + 0.5, P.railTop]) {
-      beam(o, 'steel', [r[0], y, r[1]], [s[0], y, s[1]], 0.055, 0.055, colors.steel);
-      railRuns++;
-    }
-    const count = lod > 0 ? 4 : 2;
-    for (let j = 0; j < count; j++) {
-      const t = j / count,
-        x = r[0] + (s[0] - r[0]) * t,
-        z = r[1] + (s[1] - r[1]) * t;
-      beam(o, 'steel', [x, P.deckTop, z], [x, P.railTop, z], 0.055, 0.055, colors.steel);
-      railPosts++;
+    if (lod >= 1) {
+      beam(o, 'steel', A(P.deckBottom - 0.31), B(P.deckBottom - 0.31), 0.42, 0.055, colors.steel);
     }
     if (lod > 1) {
-      for (const y of [P.floor + 0.2, P.deckBottom - 0.4]) {
+      const plateHeights = [P.floor + 0.2, P.deckBottom - 0.4];
+      if (lod === 3) plateHeights.push(P.deckBottom - 0.87);
+      for (const y of plateHeights) {
         const w = 0.2;
         prism(
           o,
@@ -160,24 +147,13 @@ export function buildHouse(o, _frame, lod = 3) {
         );
         plates++;
       }
-      beam(o, 'steel', A(P.deckBottom - 0.31), B(P.deckBottom - 0.31), 0.42, 0.055, colors.steel);
       beam(o, 'steel', A(P.deckBottom - 0.015), B(P.deckBottom - 0.015), 0.42, 0.055, colors.steel);
     }
-  }
-  const segments = [8, 12, 20, 32][lod],
-    ring = Array.from({ length: segments }, (_, i) => [
-      Math.cos((i * Math.PI * 2) / segments) * P.footingRadius,
-      Math.sin((i * Math.PI * 2) / segments) * P.footingRadius,
-    ]);
-  prism(o, 'concrete', ring, P.deckTop, P.footingTop);
-  if (lod > 1) {
-    const inner = ring.map((p) => p.map((v) => v * 0.75));
-    prism(o, 'concrete', inner, P.footingTop, P.footingTop + 0.08);
   }
   componentEvidence.push({
     lod,
     wholeIndependentElevatedPlatform: true,
-    estimatedPlanControls: 4,
+    estimatedPlanControls: P.nativeRing.length,
     bodyCoordinateSurveyed: false,
     footprintMeasured: false,
     heightMeasured: false,
@@ -186,9 +162,6 @@ export function buildHouse(o, _frame, lod = 3) {
     separateColumnPads: 4,
     girders,
     crossBraces: braces,
-    roundRadarFooting: true,
-    railRuns,
-    railPosts,
     jointPlates: plates,
     noAntennaOrRadome: true,
     no2025BridgeAssignedTo2013: true,
@@ -228,7 +201,7 @@ export const houseModel = {
   embeddedCanonicalGraphs: ['concrete_plain', 'metal_painted'],
   qaCameras: [
     { name: 'whole-elevated-deck-four-legs-and-cross-bracing', position: camera, lookAt: look },
-    { name: 'opposite-central-footing-supports-and-rail', position: [-14, 10, -14], lookAt: look },
+    { name: 'opposite-six-edge-deck-and-supports', position: [-14, 10, -14], lookAt: look },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
     name: 'whole-elevated-platform-' + reviewLod,
@@ -250,5 +223,5 @@ export const houseModel = {
   },
   limitations: P.limitations,
   sourceLicense:
-    'Original deterministic geometry under repository license. Exact original public-domain NPS aerial with individual Frank Schmidt NPS credit and explicit agency public-domain policy. Native OSM summit/footway context © OpenStreetMap contributors, ODbL-1.0; no body footprint. Platform coordinate, facing, plan, dimensions, support/rail arrangement and precise2013phase are explicit original estimates. No photograph texture, unverified radar antenna or2025bridge assigned to2013.',
+    "Original geometry under the repository license. USDA public-domain orthophotography and National Park Service credited public-domain imagery. OpenStreetMap contributors under ODbL 1.0. Explicit generic vertical sections and unknown rear access. No photographic texture.",
 };

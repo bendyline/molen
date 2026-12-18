@@ -1,6 +1,6 @@
 # Coihueco HEAT 1 telescope enclosure
 
-Whole independent native HEAT enclosure or service container. Level parked telescope/closed shutters, complete steel housing/roof/base, estimated hydraulic/pivot support or closed service entry/ventilation. Written construction facts and numerical original footprint; every image unused.
+Independent HEAT 1 enclosure with closed optical shutters in the horizontal parked pose. The complete steel housing rests on a plate and concrete foundation, with schematic hydraulic links and a rear service entry. The footprint follows the named mapped building.
 
 ![Molen preview](preview.png)
 
@@ -20,4 +20,4 @@ Qualla first27families/0conflicts; every photo/figure/diagram/plan unused. Quest
 
 Four detail levels retain whole enclosure/roof/base/closed entry and telescope shutter/hydraulic support where applicable. Panel joints/vents/hinges/ram curvature/handles simplify with distance. Independent asset and placement, no compositeHEAT or wholeobservatory proxy; parent still unfinished.
 
-Build: `node content/worldgen/source/places/63/63y/coihueco_heat_telescope_1/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 636 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/63/63y/coihueco_heat_telescope_1/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 684 triangles; 4 materials; no embedded photographs.

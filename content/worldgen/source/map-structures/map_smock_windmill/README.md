@@ -2,22 +2,24 @@
 
 ![Lit Molen preview](preview.png)
 
-Octagonal brick base, tapered timber smock with individually lapped boards, framed windows, supported timber gallery, ogee cap, four lattice-and-cloth sails, windshaft, manual winding tailpole and access stair.
+Octagonal brick base, lapped timber smock, accessible gallery and interior stairs, four canvas common sails, and a working gear train and millstone.
 
-## Identity and scale
+The mill is an original generic Kent-style design. Historic sources inform its construction and appearance. Meter-scale dimensions and gear counts are representative estimates.
 
-This is a reusable **windmill category** model, not a named landmark. Original generic gallery-mill design, not a measured replica. Construction vocabulary is based on museum/archival descriptions; dimensions are authored art values. Front/rotor axis is +Z, up is +Y and ground base is Y=0. Native declared envelope: 23.3 × 30.6 × 16.5 m. Actual static AABB: -11.500, 0.000, -9.029 to 11.500, 30.541, 7.408.
+A 40-second demonstration turns the sails on a 10-degree shaft and yaws the cap through about 15 degrees. Coupled gearing turns the upright shaft and millstone.
 
-## Source and materials
+The model sources are in `packages/worldgen/scripts/map-smock-windmill-operating.mjs`. The `Operating` clip ships at all four detail levels. The closeup master has 23,280 triangles, 8 material groups and SHA-256 `sha256:6e17d42cf8b9449fe68d4a4d26872a1ee07baee0ed9687ebbb292c45827b63a6`.
 
-Original deterministic geometry from `packages/worldgen/scripts/map-structure-models.mjs`; no downloaded mesh, trademark or photographic texture. Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Standalone GLB keeps portable PBR fallback materials. Textures are resolved from the shared library and are not duplicated per model. References: [source](https://collection.sciencemuseumgroup.org.uk/objects/co50772/sectioned-model-scale-1-24-of-smock-windmill-from-cranbrook-kent-c-1840-windmills), [source](https://millsarchive.org/2019/09/13/technical-descriptions-of-english-windmills/20/). Reference documents inform the model and are not redistributed.
+## References
 
-15,730 source triangles, 31,324 vertices, 8 material groups, 1,321,080 bytes. Source SHA-256: `sha256:2b3179965cc3b66a6bb337915e467d42e8c1f8cfa35f8b1c7cdd973e7ff5944f`.
+See [reference observations](reference-observations.json) for the sources, licenses and the model decisions each supports.
 
-Regenerate with `node packages/worldgen/scripts/generate-map-structures.mjs`; verify reproducibility with `--check`. Import through `import-structure-models.mjs` or the normal `molen asset import` workflow with `--no-optimize`. Runtime asset: `molen.worldgen.structure.map_smock_windmill`. The generator refuses to overwrite a GLB whose hash differs from its source manifest.
+## Rebuild
 
-## Remaining limitations
+`node packages/worldgen/scripts/generate-map-structures.mjs --ids=map_smock_windmill` rebuilds the source. Run the same command with `--check` to prove reproducibility, then import and build the same ID through the normal structure commands.
 
-Exterior only; no milling machinery, working yaw/sail animation, collision refinement or site-specific mill identity. Do not replace a uniquely identified mill with this class fallback when a dedicated model is available.
+## Scope
 
-The source scene and near/far camera fixtures support visual review. A valid GLB is not evidence of visual acceptance; see the capture report for inspected views.
+The operating cycle illustrates one generic milling arrangement. The site of a mapped instance supplies its terrain and heading. An independently modeled and identified mill takes precedence.
+
+The two nearest details include the floors, stairs and rotating machinery. Digital walking uses stationary surfaces and stair collision ramps. Mechanical loads, grain handling and the movement of the air are outside the model.

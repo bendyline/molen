@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -88,7 +95,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:b870d2b20b5f3e285e52daab64453aac8af934ff3309c1e7a3efbccddf42fa59",
+      "hash": "sha256:c9ea38a32c0f8d7f5ffc083a6795ab9edb94e6c8faf9a13cc3d77c82563d215e",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_garden_shed",
         "runtimeHash": "sha256:58a4b7e20bf93fc3e52219992b23be1932aafa509f73187cbe95a6d6b7b0f73b",
@@ -139,7 +146,7 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:28d8524eb73b7d579660b43c4a08890e68a9decb53f9eae3cb7c3ebb7298b5ea",
+      "hash": "sha256:53c786671ebd75f76e766f47b17802ecac274f087c18ce8a020a689c2f8e196e",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_garden_shed",
         "runtimeHash": "sha256:58a4b7e20bf93fc3e52219992b23be1932aafa509f73187cbe95a6d6b7b0f73b",
@@ -190,7 +197,7 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:e9b31cb38bce19a7f4db97eda1ca2fc09b157da61026bc8365b2e98e6db295cc",
+      "hash": "sha256:09f6a7c79891911462a6f57b1a0bb43e2aad3281c9db97125dacf07f55528b1b",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_garden_shed",
         "runtimeHash": "sha256:58a4b7e20bf93fc3e52219992b23be1932aafa509f73187cbe95a6d6b7b0f73b",
@@ -241,7 +248,7 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:f7354952043b1399fc0cdf988289b6f38e1dcb7bc53e2a0ae1a68f6fa8575e06",
+      "hash": "sha256:ad68fd64b4fc3e6396b9445c7e679b2c533a519957817394fcaf3ad1ac14a9cb",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_garden_shed",
         "runtimeHash": "sha256:58a4b7e20bf93fc3e52219992b23be1932aafa509f73187cbe95a6d6b7b0f73b",
@@ -292,7 +299,7 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:df49c9c1d75f7d176c8c4f3ef72dec90f80758195d30bdc69ed999aa698fa56a",
+      "hash": "sha256:22d6c0e29f84980b9026ff9f86b41a22feeabf30e30180dba5c4f3c55e7af827",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_garden_shed",
         "runtimeHash": "sha256:58a4b7e20bf93fc3e52219992b23be1932aafa509f73187cbe95a6d6b7b0f73b",
@@ -343,7 +350,7 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:4fe96829e4fbdcc5a55d3cec3fba8dd70bf4e1d438233012d5f994faa1ad4268",
+      "hash": "sha256:9859326be296d1ebf7ae19b61e302d75aa74fb5fa55ed49c300f82809788e11e",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_garden_shed",
         "runtimeHash": "sha256:58a4b7e20bf93fc3e52219992b23be1932aafa509f73187cbe95a6d6b7b0f73b",
@@ -394,7 +401,7 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:9bd2a700952e024f182b8315b895ff4ba299ffc26fbbca34c4398c33643405c3",
+      "hash": "sha256:bf903f9386ebd7fe2dae1b8811b0a742054bd3244c8fbfeec96e66ff075097a4",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_garden_shed",
         "runtimeHash": "sha256:58a4b7e20bf93fc3e52219992b23be1932aafa509f73187cbe95a6d6b7b0f73b",
@@ -445,7 +452,7 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:bd849677d6018b9c67509aa251bca738cb5a805bb0cf2c10e4925e9415844386",
+      "hash": "sha256:2d9d2e1e4604e88116544dcf6adabcb7b149053bed8994830d079f8b9106e7de",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_garden_shed",
         "runtimeHash": "sha256:58a4b7e20bf93fc3e52219992b23be1932aafa509f73187cbe95a6d6b7b0f73b",
@@ -496,7 +503,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:44476f4d60208e91124d29663ee2cafe22a186f4b970b5a486bcf09162985394",
+      "hash": "sha256:36911857a80bcd1b1cc07bdd1bd2c8273f68c2dc7647bc5b0f19c73205db99c4",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_garden_shed",
         "runtimeHash": "sha256:58a4b7e20bf93fc3e52219992b23be1932aafa509f73187cbe95a6d6b7b0f73b",
@@ -547,7 +554,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:fa704278b8e67e5507b31528dda4e67a4b3edcafda2af548c6af09a0b109403b",
+      "hash": "sha256:a0390f8e11796578437159df9b27bf1b258f22f73bd2324ce26a5a9f93243970",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_garden_shed",
         "runtimeHash": "sha256:58a4b7e20bf93fc3e52219992b23be1932aafa509f73187cbe95a6d6b7b0f73b",
@@ -598,7 +605,7 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:222518faf261d70fc6a25961e6b835c2a4174dfc785eb26a2fd48f09c2b13a09",
+      "hash": "sha256:9eff18547246033e59f82b24a806b5cf976c4f852b516412509464a1c3ad9d0a",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_garden_shed",
         "runtimeHash": "sha256:58a4b7e20bf93fc3e52219992b23be1932aafa509f73187cbe95a6d6b7b0f73b",
@@ -649,7 +656,7 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:5e3cba10348b5d65a1e684de17e78b4b9ffc1afc2d9b587dd61b83e375a8499a",
+      "hash": "sha256:087fd3d4a14d077aea15efaa220d646e883d5ed0876540d97b82dc07a3563949",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_garden_shed",
         "runtimeHash": "sha256:58a4b7e20bf93fc3e52219992b23be1932aafa509f73187cbe95a6d6b7b0f73b",
@@ -700,7 +707,7 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:64c98bb3d98ca054aac59525263a16681fc62cbbae23528494e39552f1bbdaf0",
+      "hash": "sha256:ad4ce4684aae27333c72d083346d7ed49673a1512d36f1c127f3ad63c2c5f60d",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_garden_shed",
         "runtimeHash": "sha256:58a4b7e20bf93fc3e52219992b23be1932aafa509f73187cbe95a6d6b7b0f73b",
@@ -751,7 +758,7 @@
     },
     {
       "path": "medium-fi/eye-30m.png",
-      "hash": "sha256:0b669f2f9e6706f15826da98a0d90a23fe3b7e9e4f2a4ccba6c3c8ef9d0ca7d1",
+      "hash": "sha256:85e948746b96721b07acfc4c0587a360db8f3d036d28ac7a85ef887a23f345c6",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_garden_shed",
         "runtimeHash": "sha256:58a4b7e20bf93fc3e52219992b23be1932aafa509f73187cbe95a6d6b7b0f73b",
@@ -802,7 +809,7 @@
     },
     {
       "path": "medium-fi/potting-bench.png",
-      "hash": "sha256:c1df092adca2a798d5105135a64e8d06cdc1af18c5dd706bc70e21a1f468b457",
+      "hash": "sha256:3c76bf7df0b84db4a5341bcb76821a681889cde0f74e12e330107060084c8713",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_garden_shed",
         "runtimeHash": "sha256:58a4b7e20bf93fc3e52219992b23be1932aafa509f73187cbe95a6d6b7b0f73b",
@@ -816,14 +823,14 @@
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          -4.95,
-          1.68,
-          1.36
+          -7.1,
+          2.65,
+          2.6
         ],
         "lookAt": [
           -1.83,
-          0.77,
-          0
+          0.74,
+          0.1
         ],
         "graphReads": {
           "molen.worldgen.material.brick": 1,
@@ -853,7 +860,7 @@
     },
     {
       "path": "medium-fi/aerial-300m.png",
-      "hash": "sha256:976051322ffffea8a145b48581bb43ee3fb25a0f8a31a2c7d75a1de1015791b6",
+      "hash": "sha256:47c17f54157cbe740fb012faaf549874e18107f097936ecefe4ec15b8bac81d2",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_garden_shed",
         "runtimeHash": "sha256:58a4b7e20bf93fc3e52219992b23be1932aafa509f73187cbe95a6d6b7b0f73b",
@@ -904,7 +911,7 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:84230b52472f5757f624434afd1eeb69c3aacfcf1b5a2cf3797944fb089509a5",
+      "hash": "sha256:35ddc266d0ada562b534103f81f0277535c4ca2724dd1c3bf6a94b2302fdba20",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_garden_shed",
         "runtimeHash": "sha256:58a4b7e20bf93fc3e52219992b23be1932aafa509f73187cbe95a6d6b7b0f73b",
@@ -955,7 +962,7 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:4fe96829e4fbdcc5a55d3cec3fba8dd70bf4e1d438233012d5f994faa1ad4268",
+      "hash": "sha256:9859326be296d1ebf7ae19b61e302d75aa74fb5fa55ed49c300f82809788e11e",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_garden_shed",
         "runtimeHash": "sha256:58a4b7e20bf93fc3e52219992b23be1932aafa509f73187cbe95a6d6b7b0f73b",
@@ -1006,7 +1013,7 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c27933e4999949caa3d9145bd8b3690468838688d42c80ff9d15510c3cc12b16",
+      "hash": "sha256:a56ff55bef1092ad36ace92a687860f9e3d72e58c9cce4401fb183652725975c",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_garden_shed",
         "runtimeHash": "sha256:58a4b7e20bf93fc3e52219992b23be1932aafa509f73187cbe95a6d6b7b0f73b",
@@ -1057,7 +1064,7 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:5bfe03b16ca0c08a2ad5baa9445691a251f1568179a996864bd32a9d0c8caa48",
+      "hash": "sha256:632cc4aba7d8cd615470bd7298b3e526a512ba4cb2fe2c2bf9160fda1f546f96",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_garden_shed",
         "runtimeHash": "sha256:58a4b7e20bf93fc3e52219992b23be1932aafa509f73187cbe95a6d6b7b0f73b",

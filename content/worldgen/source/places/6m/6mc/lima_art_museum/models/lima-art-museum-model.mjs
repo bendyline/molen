@@ -25,6 +25,7 @@ const surfaces = {
   roof: { slot: 'roof', graph: 'metal_corrugated', roughness: 0.87, metallic: 0.08 },
   inset: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.8 },
   iron: { slot: 'door', graph: 'metal_painted', roughness: 0.78, metallic: 0.15 },
+  courtCover: { slot: 'roof', localRef: 'palette:#fdfdfd', roughness: 0.95 },
 };
 const palette = Object.fromEntries(
   Object.entries({
@@ -35,6 +36,7 @@ const palette = Object.fromEntries(
     roof: '908b82',
     roofLight: 'beb9ac',
     court: 'cfc5b6',
+    cover: 'dedbd2',
     glass: '415058',
     deep: '343631',
     wood: '766a57',
@@ -575,7 +577,27 @@ function courtGallery(out, a, b, lod) {
   if (lod > 0) rail(transform(local, 0, [0, 0, 1.4]), span, 8.06, lod, 0.84);
 }
 
+function courtyardCover(out, lod) {
+  // Written studies confirm a 25 m covered court. Use a low generic membrane form
+  // supported by the four roof edges until its profile and material can be sourced.
+  const corner = h + 0.1;
+  const corners = [
+    [-corner, wallTop, -corner],
+    [-corner, wallTop, corner],
+    [corner, wallTop, corner],
+    [corner, wallTop, -corner],
+  ];
+  const crown = [0, wallTop + 2.4, 0];
+  for (let i = 0; i < corners.length; i++) {
+    const a = corners[i],
+      b = corners[(i + 1) % corners.length];
+    triangle(out, 'courtCover', [a, b, crown], palette.cover);
+    if (lod > 0) triangle(out, 'courtCover', [b, a, crown], palette.cover);
+  }
+}
+
 function courtyard(out, lod) {
+  courtyardCover(out, lod);
   solid(out, 'stone', -h, h, base, 0.76, -h, h, 'court');
   if (lod > 0) {
     const corners = [
@@ -624,8 +646,8 @@ export const limaArtMuseumDistrict = (out) => build(out, 1);
 export const limaArtMuseumStreet = (out) => build(out, 2);
 export const limaArtMuseumCloseup = (out) => build(out, 3);
 const recipe = 'lima-art-museum-model.mjs';
-const camera = [110, 63, 140],
-  lookAt = [0, 7, 5];
+const camera = [84, 49, 109],
+  lookAt = [0, 7, 3];
 export const limaArtMuseumModel = {
   id: plan.model,
   key: plan.model,
@@ -645,11 +667,11 @@ export const limaArtMuseumModel = {
   buildingCutout: {
     outline: frame.geometry.polygons[0],
     minimumCoverage: 0.85,
-    basis: 'Mapped standing Palacio de la Exposición perimeter.',
+    basis: 'Mapped standing Palacio de la Exposición perimeter, including its separately mapped courtyard cover.',
   },
   progressLedger: 'qualla-003.PROGRESS.md',
   brief:
-    'The oyster-white neorenaissance Exhibition Palace in Lima, with round-headed twin windows, strong cornices, two projecting porticos and an iron-columned central court.',
+    'The oyster-white neorenaissance Exhibition Palace in Lima, with round-headed twin windows, strong cornices, two projecting porticos and a covered, iron-columned central court.',
   camera,
   lookAt,
   sunDirection: [-98, 120, 130],
@@ -666,7 +688,8 @@ export const limaArtMuseumModel = {
     { name: 'paseo-colon-and-northeast-corner', position: camera, lookAt },
     { name: 'paseo-colon-three-portal-front', position: [-12, 11, 88], lookAt: [0, 10, 44] },
     { name: 'park-entrance-and-southern-pavilion', position: [-54, 23, -94], lookAt: [-6, 8, -26] },
-    { name: 'central-courtyard-and-roof-bands', position: [-28, 48, 12], lookAt: [0, 5, 0] },
+    { name: 'central-courtyard-and-roof-bands', position: [-28, 48, 12], lookAt: [0, 12, 0] },
+    { name: 'central-court-cover-and-galleries', position: [-8, 4, -8], lookAt: [7, 12, 7] },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
     name: 'palace-' + reviewLod,

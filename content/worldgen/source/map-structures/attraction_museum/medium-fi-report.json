@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,25 +42,25 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:5ed5bb8d5eb80efb9939095811d89d7b6b1568c9622c156f8aa8b3fbf686f336",
-      "bytes": 44708,
-      "gzipBytes": 13523,
-      "triangles": 960,
-      "cpuBytes": 43664,
-      "gpuBytes": 43664,
-      "errorMeters": 1.7772000450146292,
+      "hash": "sha256:701dab4486d28adc2281dd3851c796b4f7f4f3cf3cd753eeb70d9a8c55cd3539",
+      "bytes": 64788,
+      "gzipBytes": 16782,
+      "triangles": 850,
+      "cpuBytes": 63384,
+      "gpuBytes": 63384,
+      "errorMeters": 2.5,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:dd3f0aa1476dfefd973b46b4b2b9e76554f0f890d2c75bd387cc4ab4c180f74f",
-      "bytes": 459896,
-      "gzipBytes": 84180,
-      "triangles": 4456,
-      "cpuBytes": 453732,
-      "gpuBytes": 453732,
-      "errorMeters": 0.2738700751781839,
+      "hash": "sha256:799e637747a5e24b3d510825b19c1582ccccd0124b787f61e716fc6771f32815",
+      "bytes": 409780,
+      "gzipBytes": 74980,
+      "triangles": 3940,
+      "cpuBytes": 403620,
+      "gpuBytes": 403620,
+      "errorMeters": 0.7238700751781839,
       "drawCalls": 5
     },
     {
@@ -88,7 +95,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:2d988cbb9c29377d42435f61a2744aaf24ded5b6271de237ee5a984cd0f7b56f",
+      "hash": "sha256:fe758ebd21663314e3f8ba8d70257615a93814e240b98981b2c07712fa3258e9",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_museum",
         "runtimeHash": "sha256:2dac1784724c2b530e97ad6f7642df9124283bbec974437d020c3677fc624d69",
@@ -102,13 +109,13 @@
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          16.799999999999997,
-          9.1,
-          29.049999999999997
+          31.200000000000003,
+          16.900000000000002,
+          53.95
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          7.15,
           0
         ],
         "graphReads": {
@@ -123,7 +130,7 @@
           "molen.worldgen.material.fabric_canvas": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.65,
         "reviewCenter": [
           0,
           0,
@@ -138,7 +145,7 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:9c60fc73c37af272379e4ea28690c2f1458e063e428af8c17648a2fd9ebe6f07",
+      "hash": "sha256:dfd902c2551c57c79ea47a1a62ba9158e806cdfa01caa1c61659a578182c7466",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_museum",
         "runtimeHash": "sha256:2dac1784724c2b530e97ad6f7642df9124283bbec974437d020c3677fc624d69",
@@ -152,13 +159,13 @@
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          16.799999999999997,
-          9.1,
-          29.049999999999997
+          31.200000000000003,
+          16.900000000000002,
+          53.95
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          7.15,
           0
         ],
         "graphReads": {
@@ -173,7 +180,7 @@
           "molen.worldgen.material.fabric_canvas": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.65,
         "reviewCenter": [
           0,
           0,
@@ -188,7 +195,7 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:480504bc08e34e7056e9f3a5485d93abd028539ae3104103ad920c730b591c6f",
+      "hash": "sha256:fcdf514205eed70037711a174b015bd13854474cb0d8c82c3b8761145e4ee3fd",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_museum",
         "runtimeHash": "sha256:2dac1784724c2b530e97ad6f7642df9124283bbec974437d020c3677fc624d69",
@@ -202,13 +209,13 @@
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          16.799999999999997,
-          9.1,
-          29.049999999999997
+          31.200000000000003,
+          16.900000000000002,
+          53.95
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          7.15,
           0
         ],
         "graphReads": {
@@ -223,7 +230,7 @@
           "molen.worldgen.material.fabric_canvas": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.65,
         "reviewCenter": [
           0,
           0,
@@ -238,7 +245,7 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:73f789bf934fe6bd59b47843ecfa16101ee1e560709fd0c6f7563ecf6df124a0",
+      "hash": "sha256:afdb3130cdf75c5fc4017acccbe19998a7909a99c06fb83551c7e6d2b0771da0",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_museum",
         "runtimeHash": "sha256:2dac1784724c2b530e97ad6f7642df9124283bbec974437d020c3677fc624d69",
@@ -252,13 +259,13 @@
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          16.799999999999997,
-          9.1,
-          29.049999999999997
+          31.200000000000003,
+          16.900000000000002,
+          53.95
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          7.15,
           0
         ],
         "graphReads": {
@@ -273,7 +280,7 @@
           "molen.worldgen.material.fabric_canvas": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.65,
         "reviewCenter": [
           0,
           0,
@@ -288,27 +295,27 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:077834911d1b933a188cd157e319937ef7906faf8d8c53a37f707da3f8b5a704",
+      "hash": "sha256:ea91789fb12ecf2970ca202c4fdbcac5de55085c3db2bbe7c15385b137aa4996",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_museum",
         "runtimeHash": "sha256:2dac1784724c2b530e97ad6f7642df9124283bbec974437d020c3677fc624d69",
-        "lodHash": "sha256:dd3f0aa1476dfefd973b46b4b2b9e76554f0f890d2c75bd387cc4ab4c180f74f",
+        "lodHash": "sha256:799e637747a5e24b3d510825b19c1582ccccd0124b787f61e716fc6771f32815",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 12252,
+        "triangles": 11736,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          33.949999999999996,
-          21.7,
-          58.8
+          63.050000000000004,
+          40.300000000000004,
+          109.2
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          7.15,
           0
         ],
         "graphReads": {
@@ -323,7 +330,7 @@
           "molen.worldgen.material.fabric_canvas": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.65,
         "reviewCenter": [
           0,
           0,
@@ -338,27 +345,27 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:62ef0fd1cffa6c034b0ef2d73e55fa5ea5b3c8ed6d41c9f597993223a2de36da",
+      "hash": "sha256:facd24c5b6d514d8423a992342b2df3fb45f0a4318805810bdb9117f6ece9094",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_museum",
         "runtimeHash": "sha256:2dac1784724c2b530e97ad6f7642df9124283bbec974437d020c3677fc624d69",
-        "lodHash": "sha256:dd3f0aa1476dfefd973b46b4b2b9e76554f0f890d2c75bd387cc4ab4c180f74f",
+        "lodHash": "sha256:799e637747a5e24b3d510825b19c1582ccccd0124b787f61e716fc6771f32815",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 12252,
+        "triangles": 11736,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          33.949999999999996,
-          21.7,
-          58.8
+          63.050000000000004,
+          40.300000000000004,
+          109.2
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          7.15,
           0
         ],
         "graphReads": {
@@ -373,7 +380,7 @@
           "molen.worldgen.material.fabric_canvas": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.65,
         "reviewCenter": [
           0,
           0,
@@ -388,27 +395,27 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:8300a7119f3de579b533a1153b3e4b1985e22e1294ddfcc97d13422fcd497a06",
+      "hash": "sha256:d089a246edb8e9e597f839643e449414a372f256a355cd091be4e8655a16ffbd",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_museum",
         "runtimeHash": "sha256:2dac1784724c2b530e97ad6f7642df9124283bbec974437d020c3677fc624d69",
-        "lodHash": "sha256:dd3f0aa1476dfefd973b46b4b2b9e76554f0f890d2c75bd387cc4ab4c180f74f",
+        "lodHash": "sha256:799e637747a5e24b3d510825b19c1582ccccd0124b787f61e716fc6771f32815",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 12252,
+        "triangles": 11736,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          33.949999999999996,
-          21.7,
-          58.8
+          63.050000000000004,
+          40.300000000000004,
+          109.2
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          7.15,
           0
         ],
         "graphReads": {
@@ -423,7 +430,7 @@
           "molen.worldgen.material.fabric_canvas": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.65,
         "reviewCenter": [
           0,
           0,
@@ -438,27 +445,27 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:166042d52aa16a63c6dd64dc8d0caeb9b42fdd33f4d55e576d85529db604de52",
+      "hash": "sha256:0e3ce88e8f38af82fb0704b64ef5004d6b3e67cac41fb4ad9b80426418b208a5",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_museum",
         "runtimeHash": "sha256:2dac1784724c2b530e97ad6f7642df9124283bbec974437d020c3677fc624d69",
-        "lodHash": "sha256:dd3f0aa1476dfefd973b46b4b2b9e76554f0f890d2c75bd387cc4ab4c180f74f",
+        "lodHash": "sha256:799e637747a5e24b3d510825b19c1582ccccd0124b787f61e716fc6771f32815",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 12252,
+        "triangles": 11736,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          33.949999999999996,
-          21.7,
-          58.8
+          63.050000000000004,
+          40.300000000000004,
+          109.2
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          7.15,
           0
         ],
         "graphReads": {
@@ -473,7 +480,7 @@
           "molen.worldgen.material.fabric_canvas": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.65,
         "reviewCenter": [
           0,
           0,
@@ -488,27 +495,27 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:9168087f68617252980fe05335b0451027e10f42099ebdfcc4ee9ee7381191bc",
+      "hash": "sha256:c41a8f15d0e95cde9cd15fa3289d8fa2dbba062f58a48d628d495bd00882b315",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_museum",
         "runtimeHash": "sha256:2dac1784724c2b530e97ad6f7642df9124283bbec974437d020c3677fc624d69",
-        "lodHash": "sha256:5ed5bb8d5eb80efb9939095811d89d7b6b1568c9622c156f8aa8b3fbf686f336",
+        "lodHash": "sha256:701dab4486d28adc2281dd3851c796b4f7f4f3cf3cd753eeb70d9a8c55cd3539",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 8616,
+        "triangles": 8506,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          67.89999999999999,
-          35,
-          117.6
+          126.10000000000001,
+          65,
+          218.4
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          7.15,
           0
         ],
         "graphReads": {
@@ -523,7 +530,7 @@
           "molen.worldgen.material.fabric_canvas": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.65,
         "reviewCenter": [
           0,
           0,
@@ -538,27 +545,27 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:af037d0608e7a089053a663e2d76c19d187ac19197340024fd08891193ee5f7b",
+      "hash": "sha256:0f516e996a8943056f3f00aeb238d261b3f87cbabbe0c705e74390f06ca2c66c",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_museum",
         "runtimeHash": "sha256:2dac1784724c2b530e97ad6f7642df9124283bbec974437d020c3677fc624d69",
-        "lodHash": "sha256:5ed5bb8d5eb80efb9939095811d89d7b6b1568c9622c156f8aa8b3fbf686f336",
+        "lodHash": "sha256:701dab4486d28adc2281dd3851c796b4f7f4f3cf3cd753eeb70d9a8c55cd3539",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 8616,
+        "triangles": 8506,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          67.89999999999999,
-          35,
-          117.6
+          126.10000000000001,
+          65,
+          218.4
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          7.15,
           0
         ],
         "graphReads": {
@@ -573,7 +580,7 @@
           "molen.worldgen.material.fabric_canvas": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.65,
         "reviewCenter": [
           0,
           0,
@@ -588,27 +595,27 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:e3af645f0865a91acda9ab48de164b1c6457ae41ff00a61c691590bce3a89ad0",
+      "hash": "sha256:44da5c09ccd1ef235451aa8a51489dc10d886501e5e3801f0b14d19871adf302",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_museum",
         "runtimeHash": "sha256:2dac1784724c2b530e97ad6f7642df9124283bbec974437d020c3677fc624d69",
-        "lodHash": "sha256:5ed5bb8d5eb80efb9939095811d89d7b6b1568c9622c156f8aa8b3fbf686f336",
+        "lodHash": "sha256:701dab4486d28adc2281dd3851c796b4f7f4f3cf3cd753eeb70d9a8c55cd3539",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 8616,
+        "triangles": 8506,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          67.89999999999999,
-          35,
-          117.6
+          126.10000000000001,
+          65,
+          218.4
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          7.15,
           0
         ],
         "graphReads": {
@@ -623,7 +630,7 @@
           "molen.worldgen.material.fabric_canvas": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.65,
         "reviewCenter": [
           0,
           0,
@@ -638,27 +645,27 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:bdd7097f4db6c25f1119e03b501fca2a30d044f5f9fc56dfb816f1cabdea1fe4",
+      "hash": "sha256:d86d384e36c880b55fb867fe64ed9d5669cf8feec51935c167353046381c83cb",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_museum",
         "runtimeHash": "sha256:2dac1784724c2b530e97ad6f7642df9124283bbec974437d020c3677fc624d69",
-        "lodHash": "sha256:5ed5bb8d5eb80efb9939095811d89d7b6b1568c9622c156f8aa8b3fbf686f336",
+        "lodHash": "sha256:701dab4486d28adc2281dd3851c796b4f7f4f3cf3cd753eeb70d9a8c55cd3539",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 8616,
+        "triangles": 8506,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          67.89999999999999,
-          35,
-          117.6
+          126.10000000000001,
+          65,
+          218.4
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          7.15,
           0
         ],
         "graphReads": {
@@ -673,7 +680,7 @@
           "molen.worldgen.material.fabric_canvas": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.65,
         "reviewCenter": [
           0,
           0,
@@ -688,27 +695,27 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:c1820d8d76db1439493222fb1a6f7c8547cd571aab8fa4b3cbef35ebe67e7a2d",
+      "hash": "sha256:d31f9a515c311d667cd785badc418db806965c6c63ea6a7f41902c459bdedafa",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_museum",
         "runtimeHash": "sha256:2dac1784724c2b530e97ad6f7642df9124283bbec974437d020c3677fc624d69",
-        "lodHash": "sha256:5ed5bb8d5eb80efb9939095811d89d7b6b1568c9622c156f8aa8b3fbf686f336",
+        "lodHash": "sha256:701dab4486d28adc2281dd3851c796b4f7f4f3cf3cd753eeb70d9a8c55cd3539",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 2,
-        "triangles": 962,
+        "triangles": 852,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          67.89999999999999,
-          35,
-          117.6
+          126.10000000000001,
+          65,
+          218.4
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          7.15,
           0
         ],
         "graphReads": {
@@ -723,7 +730,7 @@
           "molen.worldgen.material.fabric_canvas": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.65,
         "reviewCenter": [
           0,
           0,
@@ -738,7 +745,7 @@
     },
     {
       "path": "medium-fi/eye-30m.png",
-      "hash": "sha256:84f64183bb240274169094cbc66c2fe4da0b5c84a2b320671e2b9c95bad32fc9",
+      "hash": "sha256:4ee7ca9e38b004ee91d6bbecfad342e77f10fd954f40aa77605334166a4441dd",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_museum",
         "runtimeHash": "sha256:2dac1784724c2b530e97ad6f7642df9124283bbec974437d020c3677fc624d69",
@@ -773,7 +780,7 @@
           "molen.worldgen.material.fabric_canvas": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.65,
         "reviewCenter": [
           0,
           0,
@@ -788,7 +795,7 @@
     },
     {
       "path": "medium-fi/in-the-hall.png",
-      "hash": "sha256:820c76d5aefa779d5857ea9ceaac737b1bf09967098896821ce05b68f64b401e",
+      "hash": "sha256:f41dc776e89d349bdc043378288898d688d8fac944c05586867e581ac66f33b2",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_museum",
         "runtimeHash": "sha256:2dac1784724c2b530e97ad6f7642df9124283bbec974437d020c3677fc624d69",
@@ -823,7 +830,7 @@
           "molen.worldgen.material.fabric_canvas": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.65,
         "reviewCenter": [
           0,
           0,
@@ -838,17 +845,17 @@
     },
     {
       "path": "medium-fi/aerial-300m.png",
-      "hash": "sha256:834d22c0d99f76ad7082cec126cd2dc15a2667406d226b5341305bcc74f85a93",
+      "hash": "sha256:2e02762a89a63e7ea6405c2f09ee373bbaff9d09585be89bb2a8b25cdce48f52",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_museum",
         "runtimeHash": "sha256:2dac1784724c2b530e97ad6f7642df9124283bbec974437d020c3677fc624d69",
-        "lodHash": "sha256:5ed5bb8d5eb80efb9939095811d89d7b6b1568c9622c156f8aa8b3fbf686f336",
+        "lodHash": "sha256:701dab4486d28adc2281dd3851c796b4f7f4f3cf3cd753eeb70d9a8c55cd3539",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 8616,
+        "triangles": 8506,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -873,7 +880,7 @@
           "molen.worldgen.material.fabric_canvas": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.65,
         "reviewCenter": [
           0,
           0,
@@ -888,27 +895,27 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:373f60ac7dc0e2eaaf6e53085ddb60e3cac733d020afb7662e8b9a4ba2337fe9",
+      "hash": "sha256:46a955287184416a6ac3c35e807afb20e8e14b83ecd04ebbdb2396710ca86cb3",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_museum",
         "runtimeHash": "sha256:2dac1784724c2b530e97ad6f7642df9124283bbec974437d020c3677fc624d69",
-        "lodHash": "sha256:5ed5bb8d5eb80efb9939095811d89d7b6b1568c9622c156f8aa8b3fbf686f336",
+        "lodHash": "sha256:701dab4486d28adc2281dd3851c796b4f7f4f3cf3cd753eeb70d9a8c55cd3539",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 8616,
+        "triangles": 8506,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          33.949999999999996,
-          21.7,
-          58.8
+          63.050000000000004,
+          40.300000000000004,
+          109.2
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          7.15,
           0
         ],
         "graphReads": {
@@ -923,7 +930,7 @@
           "molen.worldgen.material.fabric_canvas": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.65,
         "reviewCenter": [
           0,
           0,
@@ -938,27 +945,27 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:b2f617fded1501797145b56e5350513cb9a105f9e1101a21f81abb12cecf4ac9",
+      "hash": "sha256:facd24c5b6d514d8423a992342b2df3fb45f0a4318805810bdb9117f6ece9094",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_museum",
         "runtimeHash": "sha256:2dac1784724c2b530e97ad6f7642df9124283bbec974437d020c3677fc624d69",
-        "lodHash": "sha256:dd3f0aa1476dfefd973b46b4b2b9e76554f0f890d2c75bd387cc4ab4c180f74f",
+        "lodHash": "sha256:799e637747a5e24b3d510825b19c1582ccccd0124b787f61e716fc6771f32815",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 12252,
+        "triangles": 11736,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          33.949999999999996,
-          21.7,
-          58.8
+          63.050000000000004,
+          40.300000000000004,
+          109.2
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          7.15,
           0
         ],
         "graphReads": {
@@ -973,7 +980,7 @@
           "molen.worldgen.material.fabric_canvas": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.65,
         "reviewCenter": [
           0,
           0,
@@ -988,7 +995,7 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:9b48d17d949c37fa353b686f966169109204040e890de5d4c49c116e94b51c86",
+      "hash": "sha256:53b16c6d04770f3c059fc2b1e53fc4099f29dc45ad54d6434ce36fc3a0cbbf7b",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_museum",
         "runtimeHash": "sha256:2dac1784724c2b530e97ad6f7642df9124283bbec974437d020c3677fc624d69",
@@ -1002,13 +1009,13 @@
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          33.949999999999996,
-          21.7,
-          58.8
+          63.050000000000004,
+          40.300000000000004,
+          109.2
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          7.15,
           0
         ],
         "graphReads": {
@@ -1023,7 +1030,7 @@
           "molen.worldgen.material.fabric_canvas": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.65,
         "reviewCenter": [
           0,
           0,
@@ -1038,7 +1045,7 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:89126337992128a36f67990a4685ff87508a7e50a8839e55ef8afee784b6fbfd",
+      "hash": "sha256:944c77858e5a81e182a2aa1ece45dc1bb2a37c1eb5e161d9af6269737fb9697e",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_museum",
         "runtimeHash": "sha256:2dac1784724c2b530e97ad6f7642df9124283bbec974437d020c3677fc624d69",
@@ -1052,13 +1059,13 @@
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          33.949999999999996,
-          21.7,
-          58.8
+          63.050000000000004,
+          40.300000000000004,
+          109.2
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          7.15,
           0
         ],
         "graphReads": {
@@ -1073,7 +1080,7 @@
           "molen.worldgen.material.fabric_canvas": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.65,
         "reviewCenter": [
           0,
           0,

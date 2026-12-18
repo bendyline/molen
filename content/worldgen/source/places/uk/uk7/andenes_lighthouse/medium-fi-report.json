@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.andenes_lighthouse",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.andenes_lighthouse",
-    "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22"
+    "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5"
   },
-  "sourceHash": "sha256:73c9eaa78fbe4278c74f7a4aa177c8cccb73145a8c52a5c4599386221a2505ea",
-  "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:1b9734af9df19e5af8e8d1d57d721a1f42bf4c9d59988b312257760a1abd3a36",
+  "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -47,36 +54,36 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:47c0ea1e418390bd50e86eeb209bd7cb4d65e0ccb6fb795b7551a63b159d33f7",
-      "bytes": 180468,
-      "gzipBytes": 31221,
-      "triangles": 2618,
-      "cpuBytes": 174396,
-      "gpuBytes": 174396,
+      "hash": "sha256:787d76aea8ab9420509c0a5dd037eea9c0cf97e813c5515e9f211f157b4f9bd9",
+      "bytes": 183108,
+      "gzipBytes": 32009,
+      "triangles": 2679,
+      "cpuBytes": 177032,
+      "gpuBytes": 177032,
       "errorMeters": 0.09,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e53ed0d6f1363d9bbb2e157b57d945fd4352c67514508e95c16498c31bfbf1fa",
-      "bytes": 554792,
-      "gzipBytes": 96335,
-      "triangles": 8386,
-      "cpuBytes": 548700,
-      "gpuBytes": 548700,
+      "hash": "sha256:f72e9bf478e4cd720406d0cbc6a26176177f582cc6baad7511fdf5ea39a8a845",
+      "bytes": 557428,
+      "gzipBytes": 97027,
+      "triangles": 8447,
+      "cpuBytes": 551336,
+      "gpuBytes": 551336,
       "errorMeters": 0.03,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:860d62c64fb4b95c5b865a8ebfb4667c7fd581b236d403a1397be37976cea68e",
-      "bytes": 1104480,
-      "gzipBytes": 188910,
-      "triangles": 15614,
-      "cpuBytes": 1098372,
-      "gpuBytes": 1098372,
+      "hash": "sha256:630f27927916b1ce672c1228709761ea5d548afa1f0b104eb1fc37db1b7b2ec7",
+      "bytes": 1107116,
+      "gzipBytes": 189449,
+      "triangles": 15675,
+      "cpuBytes": 1101008,
+      "gpuBytes": 1101008,
       "errorMeters": 0,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:661536da6dac4e55a9526845a31dad8e9767fcb9d3981400927f59218d3bbd25",
+      "hash": "sha256:feccca26317f323d7b194947f4ad266bab41bde89eb5694eb60f83fb9a680466",
       "state": {
         "assetId": "molen.worldgen.structure.andenes_lighthouse",
-        "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
-        "lodHash": "sha256:860d62c64fb4b95c5b865a8ebfb4667c7fd581b236d403a1397be37976cea68e",
+        "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
+        "lodHash": "sha256:630f27927916b1ce672c1228709761ea5d548afa1f0b104eb1fc37db1b7b2ec7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 54624,
+        "triangles": 54685,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uk/uk7/andenes_lighthouse/terrain-review.terrain.json",
@@ -115,12 +122,12 @@
         },
         "position": [
           48.2339,
-          45.9,
+          45.8,
           82.9604
         ],
         "lookAt": [
           0.2339,
-          30.9,
+          30.8,
           -0.0396
         ],
         "graphReads": {
@@ -133,23 +140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.2339,
+          19.8,
+          -0.0396
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:0544dd853e10b0d70c3f694b700f6c57b8e336ef5bd8d2eb005b276271212ece",
+      "hash": "sha256:2638380106f8f3618f13db73bd708b7d93e06ffff84a98035d69833b6cc5066c",
       "state": {
         "assetId": "molen.worldgen.structure.andenes_lighthouse",
-        "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
-        "lodHash": "sha256:860d62c64fb4b95c5b865a8ebfb4667c7fd581b236d403a1397be37976cea68e",
+        "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
+        "lodHash": "sha256:630f27927916b1ce672c1228709761ea5d548afa1f0b104eb1fc37db1b7b2ec7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54624,
+        "triangles": 54685,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uk/uk7/andenes_lighthouse/terrain-review.terrain.json",
@@ -157,12 +172,12 @@
         },
         "position": [
           48.2339,
-          45.9,
+          45.8,
           82.9604
         ],
         "lookAt": [
           0.2339,
-          30.9,
+          30.8,
           -0.0396
         ],
         "graphReads": {
@@ -175,23 +190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.2339,
+          19.8,
+          -0.0396
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:cc50103ce5cf6f23914fa1f032ed81795f7d62418079f08ec996994fd27ae57e",
+      "hash": "sha256:47b225d7b3d9ca5461c3ab51b73f1bcd1abc456194080a4cb931003a0fe009fe",
       "state": {
         "assetId": "molen.worldgen.structure.andenes_lighthouse",
-        "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
-        "lodHash": "sha256:860d62c64fb4b95c5b865a8ebfb4667c7fd581b236d403a1397be37976cea68e",
+        "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
+        "lodHash": "sha256:630f27927916b1ce672c1228709761ea5d548afa1f0b104eb1fc37db1b7b2ec7",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 54624,
+        "triangles": 54685,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uk/uk7/andenes_lighthouse/terrain-review.terrain.json",
@@ -199,12 +222,12 @@
         },
         "position": [
           48.2339,
-          45.9,
+          45.8,
           82.9604
         ],
         "lookAt": [
           0.2339,
-          30.9,
+          30.8,
           -0.0396
         ],
         "graphReads": {
@@ -217,23 +240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.2339,
+          19.8,
+          -0.0396
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:f44ea08c20c36426c04c92111d0b9b694a7f741934f05dceea49fc6a12ce7e80",
+      "hash": "sha256:cff36d342783058e07aa0f42708436815d47b8cc2cd3ea5706db7da253ffe1b7",
       "state": {
         "assetId": "molen.worldgen.structure.andenes_lighthouse",
-        "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
-        "lodHash": "sha256:860d62c64fb4b95c5b865a8ebfb4667c7fd581b236d403a1397be37976cea68e",
+        "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
+        "lodHash": "sha256:630f27927916b1ce672c1228709761ea5d548afa1f0b104eb1fc37db1b7b2ec7",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54624,
+        "triangles": 54685,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uk/uk7/andenes_lighthouse/terrain-review.terrain.json",
@@ -241,12 +272,12 @@
         },
         "position": [
           48.2339,
-          45.9,
+          45.8,
           82.9604
         ],
         "lookAt": [
           0.2339,
-          30.9,
+          30.8,
           -0.0396
         ],
         "graphReads": {
@@ -259,23 +290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.2339,
+          19.8,
+          -0.0396
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:1314ec7002159cdc28cf89ef47b774d2a381e48625b3b8bbc5f7e8640d94d668",
+      "hash": "sha256:94cd5ba6ec1bc0fcdafe9d5adeb75c42fb620e9b00af7d34d34eea7ef4a96651",
       "state": {
         "assetId": "molen.worldgen.structure.andenes_lighthouse",
-        "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
-        "lodHash": "sha256:47c0ea1e418390bd50e86eeb209bd7cb4d65e0ccb6fb795b7551a63b159d33f7",
+        "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
+        "lodHash": "sha256:787d76aea8ab9420509c0a5dd037eea9c0cf97e813c5515e9f211f157b4f9bd9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41628,
+        "triangles": 41689,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uk/uk7/andenes_lighthouse/terrain-review.terrain.json",
@@ -283,12 +322,12 @@
         },
         "position": [
           97.2339,
-          81.9,
+          81.8,
           167.9604
         ],
         "lookAt": [
           0.2339,
-          30.9,
+          30.8,
           -0.0396
         ],
         "graphReads": {
@@ -301,23 +340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.2339,
+          19.8,
+          -0.0396
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:1165afabb452a942f9520b17e6dce9937180e263351af4a218178b63cec90e94",
+      "hash": "sha256:d2501ba95e33aff6105bf3b8de3868bdf57a281fb6656738dd746cca4d9bc83f",
       "state": {
         "assetId": "molen.worldgen.structure.andenes_lighthouse",
-        "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
-        "lodHash": "sha256:47c0ea1e418390bd50e86eeb209bd7cb4d65e0ccb6fb795b7551a63b159d33f7",
+        "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
+        "lodHash": "sha256:787d76aea8ab9420509c0a5dd037eea9c0cf97e813c5515e9f211f157b4f9bd9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41628,
+        "triangles": 41689,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uk/uk7/andenes_lighthouse/terrain-review.terrain.json",
@@ -325,12 +372,12 @@
         },
         "position": [
           97.2339,
-          81.9,
+          81.8,
           167.9604
         ],
         "lookAt": [
           0.2339,
-          30.9,
+          30.8,
           -0.0396
         ],
         "graphReads": {
@@ -343,23 +390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.2339,
+          19.8,
+          -0.0396
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:2f1db933137bac56ba86ef599413792ccc10fdde779d0bfae154fa2e9166e695",
+      "hash": "sha256:79a0ca15db6e1e4a0f30926af5ec8c83a27018e485af514ff28b00c6845f04bb",
       "state": {
         "assetId": "molen.worldgen.structure.andenes_lighthouse",
-        "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
-        "lodHash": "sha256:47c0ea1e418390bd50e86eeb209bd7cb4d65e0ccb6fb795b7551a63b159d33f7",
+        "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
+        "lodHash": "sha256:787d76aea8ab9420509c0a5dd037eea9c0cf97e813c5515e9f211f157b4f9bd9",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41628,
+        "triangles": 41689,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uk/uk7/andenes_lighthouse/terrain-review.terrain.json",
@@ -367,12 +422,12 @@
         },
         "position": [
           97.2339,
-          81.9,
+          81.8,
           167.9604
         ],
         "lookAt": [
           0.2339,
-          30.9,
+          30.8,
           -0.0396
         ],
         "graphReads": {
@@ -385,23 +440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.2339,
+          19.8,
+          -0.0396
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:16de24600869d5dc75153a5df129be9308040c8887260839c831bd00a6a25b91",
+      "hash": "sha256:38066ee1f46d15a4af9b1eee62d7222a54990ba24c3ecb77ec030d0bbf3ea4f1",
       "state": {
         "assetId": "molen.worldgen.structure.andenes_lighthouse",
-        "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
-        "lodHash": "sha256:47c0ea1e418390bd50e86eeb209bd7cb4d65e0ccb6fb795b7551a63b159d33f7",
+        "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
+        "lodHash": "sha256:787d76aea8ab9420509c0a5dd037eea9c0cf97e813c5515e9f211f157b4f9bd9",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41628,
+        "triangles": 41689,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uk/uk7/andenes_lighthouse/terrain-review.terrain.json",
@@ -409,12 +472,12 @@
         },
         "position": [
           97.2339,
-          81.9,
+          81.8,
           167.9604
         ],
         "lookAt": [
           0.2339,
-          30.9,
+          30.8,
           -0.0396
         ],
         "graphReads": {
@@ -427,16 +490,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.2339,
+          19.8,
+          -0.0396
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:64eb19df0690e39146b5c88a7c22918747009c5225731295fb700e21521c6c60",
+      "hash": "sha256:0562d019697f0f962e8706faf1b8c2a8cd1e6850e095ecc9a96e416be433139f",
       "state": {
         "assetId": "molen.worldgen.structure.andenes_lighthouse",
-        "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
+        "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
         "lodHash": "sha256:fd03517e73d33aaba27096cb09a8e19f45e0a22b7ab02e648c136e43ffb6c1e9",
         "level": "skyline",
         "distance": "skyline",
@@ -451,12 +522,12 @@
         },
         "position": [
           194.2339,
-          119.9,
+          119.8,
           335.9604
         ],
         "lookAt": [
           0.2339,
-          30.9,
+          30.8,
           -0.0396
         ],
         "graphReads": {
@@ -469,16 +540,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.2339,
+          19.8,
+          -0.0396
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:88cf9b16fa0ca4a545d49b1552c367964e3ccb63a9448960e8d570b8d1d8908b",
+      "hash": "sha256:8eb1a52e2204e7939b881c06c1b0c80800d0862bec889c0a8e9b305ab07294d6",
       "state": {
         "assetId": "molen.worldgen.structure.andenes_lighthouse",
-        "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
+        "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
         "lodHash": "sha256:fd03517e73d33aaba27096cb09a8e19f45e0a22b7ab02e648c136e43ffb6c1e9",
         "level": "skyline",
         "distance": "skyline",
@@ -493,12 +572,12 @@
         },
         "position": [
           194.2339,
-          119.9,
+          119.8,
           335.9604
         ],
         "lookAt": [
           0.2339,
-          30.9,
+          30.8,
           -0.0396
         ],
         "graphReads": {
@@ -511,16 +590,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.2339,
+          19.8,
+          -0.0396
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:7279010ef4d1333c4ef5f86eda90e1942a535262feecdef808aeee9afd19b07b",
+      "hash": "sha256:1c6254d2f3fb8af84b5e408dd981e7f8f7adea09172968ecb7672b3d71d8541f",
       "state": {
         "assetId": "molen.worldgen.structure.andenes_lighthouse",
-        "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
+        "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
         "lodHash": "sha256:fd03517e73d33aaba27096cb09a8e19f45e0a22b7ab02e648c136e43ffb6c1e9",
         "level": "skyline",
         "distance": "skyline",
@@ -535,12 +622,12 @@
         },
         "position": [
           194.2339,
-          119.9,
+          119.8,
           335.9604
         ],
         "lookAt": [
           0.2339,
-          30.9,
+          30.8,
           -0.0396
         ],
         "graphReads": {
@@ -553,16 +640,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.2339,
+          19.8,
+          -0.0396
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:ebdb2fe7dbcda793783e03f573f30b189aaa4e283ec10d9065e2b9c76f099145",
+      "hash": "sha256:8932186ab11e2f0de233cf2e989399f59249b391a583834da618a9dc562c9463",
       "state": {
         "assetId": "molen.worldgen.structure.andenes_lighthouse",
-        "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
+        "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
         "lodHash": "sha256:fd03517e73d33aaba27096cb09a8e19f45e0a22b7ab02e648c136e43ffb6c1e9",
         "level": "skyline",
         "distance": "skyline",
@@ -577,12 +672,12 @@
         },
         "position": [
           194.2339,
-          119.9,
+          119.8,
           335.9604
         ],
         "lookAt": [
           0.2339,
-          30.9,
+          30.8,
           -0.0396
         ],
         "graphReads": {
@@ -595,16 +690,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.2339,
+          19.8,
+          -0.0396
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d6ce5a0c252d926d49fc7481e79dc6131ebcf6cac67b8b7d795787796441a38f",
+      "hash": "sha256:d5b0b23330019c029c1d72b4bcf1f8eeee692a4aec3840fcc27d9d0413a9cb76",
       "state": {
         "assetId": "molen.worldgen.structure.andenes_lighthouse",
-        "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
+        "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
         "lodHash": "sha256:fd03517e73d33aaba27096cb09a8e19f45e0a22b7ab02e648c136e43ffb6c1e9",
         "level": "skyline",
         "distance": "skyline",
@@ -619,12 +722,12 @@
         },
         "position": [
           194.2339,
-          119.9,
+          119.8,
           335.9604
         ],
         "lookAt": [
           0.2339,
-          30.9,
+          30.8,
           -0.0396
         ],
         "graphReads": {
@@ -637,23 +740,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.2339,
+          19.8,
+          -0.0396
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-forty-metre-lighthouse-and-base.png",
-      "hash": "sha256:a7a26d593314ac00f69e5430cbca15752e65caf771544fd0069b46c6318e2818",
+      "hash": "sha256:5b3ba90c0f1dbace9a1c221ef076da37c40e0534cb755fce26ce16a6ddd21b6f",
       "state": {
         "assetId": "molen.worldgen.structure.andenes_lighthouse",
-        "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
-        "lodHash": "sha256:860d62c64fb4b95c5b865a8ebfb4667c7fd581b236d403a1397be37976cea68e",
+        "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
+        "lodHash": "sha256:630f27927916b1ce672c1228709761ea5d548afa1f0b104eb1fc37db1b7b2ec7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54624,
+        "triangles": 54685,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uk/uk7/andenes_lighthouse/terrain-review.terrain.json",
@@ -679,17 +790,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.2339,
+          19.8,
+          -0.0396
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/both-galleries-lantern-and-conical-roof.png",
-      "hash": "sha256:636f30ef99b60389f6eaed6e20a2b56244f447540824f0ac6a390dcdd22906e8",
+      "hash": "sha256:f3fc12c84bab3b13fe1f6ad5a2b0bf80b62ea681d34f1e293268fea23b656ff2",
       "state": {
         "assetId": "molen.worldgen.structure.andenes_lighthouse",
-        "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
-        "lodHash": "sha256:860d62c64fb4b95c5b865a8ebfb4667c7fd581b236d403a1397be37976cea68e",
+        "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
+        "lodHash": "sha256:630f27927916b1ce672c1228709761ea5d548afa1f0b104eb1fc37db1b7b2ec7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -721,23 +840,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.2339,
+          19.8,
+          -0.0396
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rear-whole-native-tower.png",
-      "hash": "sha256:1f41ea5fbed389ea066b13a425e743720b7e4476fbe48086486024f3fefc4583",
+      "hash": "sha256:37804d8b38089cc86eab4f6c9c0f5a55d628a24fdc94eb98282f63808eb87638",
       "state": {
         "assetId": "molen.worldgen.structure.andenes_lighthouse",
-        "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
-        "lodHash": "sha256:860d62c64fb4b95c5b865a8ebfb4667c7fd581b236d403a1397be37976cea68e",
+        "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
+        "lodHash": "sha256:630f27927916b1ce672c1228709761ea5d548afa1f0b104eb1fc37db1b7b2ec7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54624,
+        "triangles": 54685,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uk/uk7/andenes_lighthouse/terrain-review.terrain.json",
@@ -763,23 +890,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.2339,
+          19.8,
+          -0.0396
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/teak-entry-native-foundation-and-iron-panels.png",
-      "hash": "sha256:693d48906bd2819932e6277852635296218325b20201b00b97b2b78af0300077",
+      "hash": "sha256:647fe295f81f27a91b22fd5836a522a6c8642c3753181c35170b5f2c74469c82",
       "state": {
         "assetId": "molen.worldgen.structure.andenes_lighthouse",
-        "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
-        "lodHash": "sha256:860d62c64fb4b95c5b865a8ebfb4667c7fd581b236d403a1397be37976cea68e",
+        "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
+        "lodHash": "sha256:630f27927916b1ce672c1228709761ea5d548afa1f0b104eb1fc37db1b7b2ec7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54624,
+        "triangles": 54685,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uk/uk7/andenes_lighthouse/terrain-review.terrain.json",
@@ -805,16 +940,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.2339,
+          19.8,
+          -0.0396
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-andenes-skyline.png",
-      "hash": "sha256:d8b5ed37dcfa7f423528eca001c2b89b24ae497a2c76129663a1b506d3ee985c",
+      "hash": "sha256:c5161aabe01bc23c6beb676261167bb29e5a06a96832251d135e6f3c01d3c534",
       "state": {
         "assetId": "molen.worldgen.structure.andenes_lighthouse",
-        "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
+        "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
         "lodHash": "sha256:fd03517e73d33aaba27096cb09a8e19f45e0a22b7ab02e648c136e43ffb6c1e9",
         "level": "skyline",
         "distance": "street",
@@ -847,23 +990,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.2339,
+          19.8,
+          -0.0396
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-andenes-district.png",
-      "hash": "sha256:6d3eeef0dd28b1e2bb75ed23f1f57d8ba71b39dbcf69e638b866f94e81469c20",
+      "hash": "sha256:8b602188c2688e81d373654e676371995757ba260479367c192bfbac3a6272c8",
       "state": {
         "assetId": "molen.worldgen.structure.andenes_lighthouse",
-        "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
-        "lodHash": "sha256:47c0ea1e418390bd50e86eeb209bd7cb4d65e0ccb6fb795b7551a63b159d33f7",
+        "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
+        "lodHash": "sha256:787d76aea8ab9420509c0a5dd037eea9c0cf97e813c5515e9f211f157b4f9bd9",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41628,
+        "triangles": 41689,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uk/uk7/andenes_lighthouse/terrain-review.terrain.json",
@@ -889,23 +1040,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.2339,
+          19.8,
+          -0.0396
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-andenes-street.png",
-      "hash": "sha256:8ca4bda9681d6a08d210953c68b3191ad8d942cbe066e01aab245efb9add9f34",
+      "hash": "sha256:c46db2deae85fb8110f4dafc4b24bb14584fa476d7133776f2c759d441e9217a",
       "state": {
         "assetId": "molen.worldgen.structure.andenes_lighthouse",
-        "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
-        "lodHash": "sha256:e53ed0d6f1363d9bbb2e157b57d945fd4352c67514508e95c16498c31bfbf1fa",
+        "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
+        "lodHash": "sha256:f72e9bf478e4cd720406d0cbc6a26176177f582cc6baad7511fdf5ea39a8a845",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 47396,
+        "triangles": 47457,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uk/uk7/andenes_lighthouse/terrain-review.terrain.json",
@@ -931,23 +1090,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.2339,
+          19.8,
+          -0.0396
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-andenes-closeup.png",
-      "hash": "sha256:a7a26d593314ac00f69e5430cbca15752e65caf771544fd0069b46c6318e2818",
+      "hash": "sha256:5b3ba90c0f1dbace9a1c221ef076da37c40e0534cb755fce26ce16a6ddd21b6f",
       "state": {
         "assetId": "molen.worldgen.structure.andenes_lighthouse",
-        "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
-        "lodHash": "sha256:860d62c64fb4b95c5b865a8ebfb4667c7fd581b236d403a1397be37976cea68e",
+        "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
+        "lodHash": "sha256:630f27927916b1ce672c1228709761ea5d548afa1f0b104eb1fc37db1b7b2ec7",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54624,
+        "triangles": 54685,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uk/uk7/andenes_lighthouse/terrain-review.terrain.json",
@@ -973,16 +1140,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.2339,
+          19.8,
+          -0.0396
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:c5a5061c50439d23b5f5b9374d594e15ab2a7f131b96e07ae22fe80e8337fe58",
+      "hash": "sha256:1600f7ccc918445f5bfd3525ea4425b7a1d9d02ea68327b91ea9aed4f59adb0a",
       "state": {
         "assetId": "molen.worldgen.structure.andenes_lighthouse",
-        "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
+        "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
         "lodHash": "sha256:fd03517e73d33aaba27096cb09a8e19f45e0a22b7ab02e648c136e43ffb6c1e9",
         "level": "skyline",
         "distance": "block",
@@ -997,12 +1172,12 @@
         },
         "position": [
           97.2339,
-          81.9,
+          81.8,
           167.9604
         ],
         "lookAt": [
           0.2339,
-          30.9,
+          30.8,
           -0.0396
         ],
         "graphReads": {
@@ -1015,23 +1190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.2339,
+          19.8,
+          -0.0396
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:1165afabb452a942f9520b17e6dce9937180e263351af4a218178b63cec90e94",
+      "hash": "sha256:d2501ba95e33aff6105bf3b8de3868bdf57a281fb6656738dd746cca4d9bc83f",
       "state": {
         "assetId": "molen.worldgen.structure.andenes_lighthouse",
-        "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
-        "lodHash": "sha256:47c0ea1e418390bd50e86eeb209bd7cb4d65e0ccb6fb795b7551a63b159d33f7",
+        "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
+        "lodHash": "sha256:787d76aea8ab9420509c0a5dd037eea9c0cf97e813c5515e9f211f157b4f9bd9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41628,
+        "triangles": 41689,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uk/uk7/andenes_lighthouse/terrain-review.terrain.json",
@@ -1039,12 +1222,12 @@
         },
         "position": [
           97.2339,
-          81.9,
+          81.8,
           167.9604
         ],
         "lookAt": [
           0.2339,
-          30.9,
+          30.8,
           -0.0396
         ],
         "graphReads": {
@@ -1057,23 +1240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.2339,
+          19.8,
+          -0.0396
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:42b977b1c536d6d8be30749f68b770bf4cc6240cbc28e6794840c9c3d150cd38",
+      "hash": "sha256:635008cb1609deb99783b6b257c13b2a4a223f5fac2783aa4ebb2ef1ad9a8f65",
       "state": {
         "assetId": "molen.worldgen.structure.andenes_lighthouse",
-        "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
-        "lodHash": "sha256:e53ed0d6f1363d9bbb2e157b57d945fd4352c67514508e95c16498c31bfbf1fa",
+        "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
+        "lodHash": "sha256:f72e9bf478e4cd720406d0cbc6a26176177f582cc6baad7511fdf5ea39a8a845",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 47396,
+        "triangles": 47457,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uk/uk7/andenes_lighthouse/terrain-review.terrain.json",
@@ -1081,12 +1272,12 @@
         },
         "position": [
           97.2339,
-          81.9,
+          81.8,
           167.9604
         ],
         "lookAt": [
           0.2339,
-          30.9,
+          30.8,
           -0.0396
         ],
         "graphReads": {
@@ -1099,23 +1290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.2339,
+          19.8,
+          -0.0396
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:217ced9cec4e101ef40319d8366782e0f8d5279923cf140183ff8f229c52ecba",
+      "hash": "sha256:a4ff919bce39f928a141b0ac411f0c1019a56250c0a6c7d868ef98d65825cb26",
       "state": {
         "assetId": "molen.worldgen.structure.andenes_lighthouse",
-        "runtimeHash": "sha256:41ea3047d867b2dc67ca1954a332bfd054134b1214dc7589d62b37ad99b21e22",
-        "lodHash": "sha256:860d62c64fb4b95c5b865a8ebfb4667c7fd581b236d403a1397be37976cea68e",
+        "runtimeHash": "sha256:9d879e334690f9eb268edb79767ddb9bf70926e9cc4b4ac2263391543f71b9a5",
+        "lodHash": "sha256:630f27927916b1ce672c1228709761ea5d548afa1f0b104eb1fc37db1b7b2ec7",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54624,
+        "triangles": 54685,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/uk/uk7/andenes_lighthouse/terrain-review.terrain.json",
@@ -1123,12 +1322,12 @@
         },
         "position": [
           97.2339,
-          81.9,
+          81.8,
           167.9604
         ],
         "lookAt": [
           0.2339,
-          30.9,
+          30.8,
           -0.0396
         ],
         "graphReads": {
@@ -1141,8 +1340,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.2339,
+          19.8,
+          -0.0396
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

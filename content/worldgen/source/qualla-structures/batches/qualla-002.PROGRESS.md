@@ -4,7 +4,7 @@
 
 Arena da Amazônia and the Great Mosque of Herat passed current catalog review, including all four detail levels and geographic placement. Both story links are ready. [Round closeout](research/round-002-closeout-2026-11-09.json).
 
-**Saved strict readiness rows: 167 / 300.** Older accepted approvals are retained; current construction progress is tracked separately in the [continuation ledger](REGIONAL-CONTINUATION-2026-10-25.json).
+**Saved strict readiness rows: 163 / 300.** Older accepted approvals are retained; current construction progress is tracked separately in the [continuation ledger](REGIONAL-CONTINUATION-2026-10-25.json).
 
 The strict ledger preserves its earlier checks. The two closeout entries carry current catalog reviews and retain their inherited authoring provenance.
 
@@ -96,15 +96,15 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 82 | [Homer Tunnel](https://qualla.com/homer-tunnel/) | In review | shared-surface-review-missing-or-unbound; medium-fi-fidelity-review-missing-or-unbound; geographic-review-missing-or-unbound; current-asset-render-identity-unverified |
 | 83 | [Friendship Bridge (Brazil–Paraguay)](https://qualla.com/friendship-bridge-brazil-paraguay/) | In review | medium-fi-fidelity-review-missing-or-unbound; current-asset-render-identity-unverified |
 | 84 | [Buenos Aires Central Post Office](https://qualla.com/buenos-aires-central-post-office/) | In review | review-inputs-stale-or-missing; visual-review-missing-or-unbound; shared-surface-review-missing-or-unbound; medium-fi-fidelity-review-missing-or-unbound; geographic-review-missing-or-unbound; current-asset-render-identity-unverified; public-domain-fidelity-review-missing-or-unbound |
-| 85 | [Bristol Hotel, Mar del Plata](https://qualla.com/bristol-hotel-mar-del-plata/) | In review | medium-fi-fidelity-review-missing-or-unbound; current-asset-render-identity-unverified |
+| 85 | [Bristol Hotel, Mar del Plata](https://qualla.com/bristol-hotel-mar-del-plata/) | In review | geographic-review-missing-or-unbound |
 | 86 | [Fray Bentos Pulp Mill](https://qualla.com/uruguay-river-pulp-mill-dispute/) | Complete | 62 independent structures; machinery dimensions and placement estimates documented |
-| 87 | [JK Memorial](https://qualla.com/jk-memorial/) | In review | medium-fi-fidelity-review-missing-or-unbound; current-asset-render-identity-unverified |
+| 87 | [JK Memorial](https://qualla.com/jk-memorial/) | In review | geographic-review-missing-or-unbound |
 | 88 | [Galileo Galilei Planetarium](https://qualla.com/galileo-galilei-planetarium/) | In review | medium-fi-fidelity-review-missing-or-unbound; current-asset-render-identity-unverified |
 | 89 | [Fortress of Humaitá](https://qualla.com/fortress-of-humaita/) | Complete | All required evidence current |
 | 90 | [Wire Opera House](https://qualla.com/wire-opera-house/) | In review | medium-fi-fidelity-review-missing-or-unbound; current-asset-render-identity-unverified |
 | 91 | [Basilica of Our Lady of Copacabana](https://qualla.com/basilica-of-our-lady-of-copacabana/) | Complete | All required evidence current |
 | 92 | [Mansión Seré](https://qualla.com/mansion-sere/) | Complete | All required evidence current |
-| 93 | [Brasília TV Tower](https://qualla.com/brasilia-tv-tower/) | In review | medium-fi-fidelity-review-missing-or-unbound; current-asset-render-identity-unverified |
+| 93 | [Brasília TV Tower](https://qualla.com/brasilia-tv-tower/) | In review | geographic-review-missing-or-unbound |
 | 94 | [Las Raíces Tunnel](https://qualla.com/las-raices-tunnel/) | Complete | All required evidence current |
 | 95 | [Pamban Bridge](https://qualla.com/pamban-bridge/) | In review | medium-fi-fidelity-review-missing-or-unbound; current-asset-render-identity-unverified |
 | 96 | [Cellular Jail](https://qualla.com/cellular-jail/) | In review | medium-fi-fidelity-review-missing-or-unbound; current-asset-render-identity-unverified |
@@ -193,15 +193,15 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 179 | [Shrine of Remembrance, Brisbane](https://qualla.com/shrine-of-remembrance-brisbane/) | Complete | All required evidence current |
 | 180 | [Government House, Brisbane](https://qualla.com/government-house-brisbane/) | Complete | All required evidence current |
 | 181 | [Tunnel Beach](https://qualla.com/tunnel-beach/) | Complete | All required evidence current |
-| 182 | [Puente Colgante de Santa Fe](https://qualla.com/puente-colgante-de-santa-fe/) | Complete | All required evidence current |
+| 182 | [Puente Colgante de Santa Fe](https://qualla.com/puente-colgante-de-santa-fe/) | In review | visual-review-missing-or-unbound; shared-surface-review-missing-or-unbound; medium-fi-fidelity-review-missing-or-unbound; geographic-review-missing-or-unbound; terrain-review-missing-or-unbound; current-asset-render-identity-unverified; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 183 | [Kavanagh Building](https://qualla.com/kavanagh-building/) | Complete | All required evidence current |
-| 184 | [Eden Hotel](https://qualla.com/eden-hotel/) | Complete | All required evidence current |
+| 184 | [Eden Hotel](https://qualla.com/eden-hotel/) | In review | geographic-review-missing-or-unbound |
 | 185 | [Atacama Cosmology Telescope](https://qualla.com/atacama-cosmology-telescope/) | In review | reference-review-stale-or-missing; primary-facts-reconstruction-missing-or-unbound |
-| 186 | [Latin America Memorial](https://qualla.com/latin-america-memorial/) | Complete | All required evidence current |
+| 186 | [Latin America Memorial](https://qualla.com/latin-america-memorial/) | In review | geographic-review-missing-or-unbound |
 | 187 | [Las Campanas Observatory](https://qualla.com/las-campanas-observatory/) | Complete | All required evidence current |
 | 188 | [La Moneda Palace](https://qualla.com/la-moneda-palace/) | Complete | All required evidence current |
 | 189 | [Municipal Theatre Ignacio A. Pane](https://qualla.com/municipal-theatre-ignacio-a-pane/) | Complete | All required evidence current |
-| 190 | [Basilica of the Eternal Father, Trindade](https://qualla.com/basilica-of-the-eternal-father-trindade/) | Complete | All required evidence current |
+| 190 | [Basilica of the Eternal Father, Trindade](https://qualla.com/basilica-of-the-eternal-father-trindade/) | In review | geographic-review-missing-or-unbound |
 | 191 | [Villa Grimaldi](https://qualla.com/villa-grimaldi/) | Complete | All required evidence current |
 | 192 | [Godavari Arch Bridge](https://qualla.com/godavari-arch-bridge/) | Complete | All required evidence current |
 | 193 | [Frere Hall](https://qualla.com/frere-hall/) | Complete | All required evidence current |
@@ -287,7 +287,7 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 273 | [Caseros Prison](https://qualla.com/caseros-prison/) | Complete | All required evidence current |
 | 274 | [Hotel de Inmigrantes](https://qualla.com/hotel-de-inmigrantes/) | Complete | All required evidence current |
 | 275 | [Giant Magellan Telescope](https://qualla.com/giant-magellan-telescope/) | In progress | 11 completed independent support buildings, story-linked; whole project unfinished. [Latest completed model](research/giant-magellan-outer-western-support-building-completion-2026-11-03.json) |
-| 276 | [National Flag Memorial](https://qualla.com/national-flag-memorial-argentina/) | In review | review-inputs-stale-or-missing; visual-review-missing-or-unbound; shared-surface-review-missing-or-unbound; medium-fi-fidelity-review-missing-or-unbound; geographic-review-missing-or-unbound; public-domain-fidelity-review-missing-or-unbound |
+| 276 | [National Flag Memorial](https://qualla.com/national-flag-memorial-argentina/) | In review | geographic-review-missing-or-unbound |
 | 277 | [Pierre Auger Observatory](https://qualla.com/pierre-auger-observatory/) | Complete | 29 model types / 1,813 placements; original detector positions, estimated radio layout, story-linked / repeat zero |
 | 278 | [National Congress Palace](https://qualla.com/national-congress-palace/) | In review | review-inputs-stale-or-missing; visual-review-missing-or-unbound; shared-surface-review-missing-or-unbound; medium-fi-fidelity-review-missing-or-unbound; geographic-review-missing-or-unbound; public-domain-fidelity-review-missing-or-unbound |
 | 279 | [Municipal Theatre of Santiago](https://qualla.com/municipal-theatre-of-santiago/) | Complete | All required evidence current |

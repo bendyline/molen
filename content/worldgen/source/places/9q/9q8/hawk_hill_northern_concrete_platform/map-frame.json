@@ -3,69 +3,114 @@
   "candidateId": "QS-7f8b4f9c284b",
   "title": "Hawk Hill northern concrete platform",
   "anchor": [
-    -122.498755,
-    37.828704
+    -122.49882296745658,
+    37.828445349478905
   ],
   "heading": 0,
   "coordinateSpace": "model-local-xz",
   "nativeAxes": {
-    "x": "estimated along northern platform edge",
+    "x": "east in the local model frame",
     "y": "up",
-    "z": "estimated across northern platform"
+    "z": "south in the local model frame"
   },
-  "axis": "+X along estimated deck edge; +Y up; +Z across whole deck. Not a surveyed facing.",
-  "source": "Original approximate northern concrete platform placement using cleared NPS agency ground/aerial views and native named Hawk Hill summit/footway context. The native peak is not a building point or footprint.25m nominal horizontal allowance, not measured error bound.",
-  "sourceUrl": "https://www.nps.gov/goga/learn/nature/hawk-hill-visitor-improvement-project.htm",
-  "identityStatus": "Official NPS original aerial and March2025path photograph show a low concrete platform at the northern summit beyond the station and elevated radar deck. Its precise identity as the programme report North Platform remains approximate; no dome or unrelated bunker is substituted. Body coordinate/facing/footprint unmeasured. Native summit is context only.",
-  "geometryLabel": "Estimated whole10x7m northern concrete platform, not an original mapped outline, whole hill or lower casemate.",
+  "axis": "The model frame is grid aligned. Both approximate angled rectangles are defined in this local frame.",
+  "source": "The openly attributed NPS landscape inventory and dated federal ortho imagery.",
+  "sourceUrl": "https://irma.nps.gov/DataStore/FileSource/Get/2251762?filename=GOGA_BBC_Vol2_final.pdf#page=111",
+  "identityStatus": "The NPS inventory names FA784, standby generator pad, and FA785, fuel tank pad. Exact programme relationship remains unknown.",
+  "geometryLabel": "Approximate separate visible FA784 and FA785 concrete pad outlines.",
   "geometry": {
     "polygons": [
       [
         [
-          -5,
-          -3.5
+          -1.0578634687495028,
+          -2.286771563395785
         ],
         [
-          5,
-          -3.5
+          1.505542059994999,
+          -0.0247087644368047
         ],
         [
-          5,
-          3.5
+          3.37318521057133,
+          -2.1589852212844733
         ],
         [
-          -5,
-          3.5
+          0.8097795405905299,
+          -4.421049185442914
+        ]
+      ],
+      [
+        [
+          -4.321572586085467,
+          2.26456421811998
+        ],
+        [
+          -0.7921358578958192,
+          5.379093671565983
+        ],
+        [
+          2.006252083023673,
+          2.181193538295435
+        ],
+        [
+          -1.5231849349946283,
+          -0.9333383227880918
         ]
       ]
     ]
   },
   "features": [
     {
-      "id": "estimate/hawk-hill-northern-concrete-platform",
-      "role": "whole-northern-platform-explicit-estimated-outline",
+      "id": "estimate/hawk-hill-fa784",
+      "role": "standby generator pad",
       "points": [
         [
-          -5,
-          -3.5
+          -1.0578634687495028,
+          -2.286771563395785
         ],
         [
-          5,
-          -3.5
+          1.505542059994999,
+          -0.0247087644368047
         ],
         [
-          5,
-          3.5
+          3.37318521057133,
+          -2.1589852212844733
         ],
         [
-          -5,
-          3.5
+          0.8097795405905299,
+          -4.421049185442914
         ]
       ],
       "properties": {
-        "originalPeakContext": "node/358833288",
-        "footprintMeasured": false,
-        "coordinateSurveyed": false
+        "npsFeatureId": "FA784",
+        "coordinateSurveyed": false,
+        "footprintMeasured": false
+      }
+    },
+    {
+      "id": "estimate/hawk-hill-fa785",
+      "role": "fuel tank pad",
+      "points": [
+        [
+          -4.321572586085467,
+          2.26456421811998
+        ],
+        [
+          -0.7921358578958192,
+          5.379093671565983
+        ],
+        [
+          2.006252083023673,
+          2.181193538295435
+        ],
+        [
+          -1.5231849349946283,
+          -0.9333383227880918
+        ]
+      ],
+      "properties": {
+        "npsFeatureId": "FA785",
+        "coordinateSurveyed": false,
+        "footprintMeasured": false
       }
     }
   ],
@@ -73,26 +118,23 @@
     "name": "Hawk Hill northern concrete platform",
     "parentCollection": "golden_gate_raptor_observatory",
     "featureIds": [
-      "estimate/hawk-hill-northern-concrete-platform"
+      "estimate/hawk-hill-fa784",
+      "estimate/hawk-hill-fa785"
     ],
     "contextFeatureIds": [
       "node/358833288",
       "way/135624502"
     ],
     "nativeSource": {
-      "path": "native-map/placement-estimate.json",
-      "hash": "sha256:c2a27c47dea2f532b34a2e774c553472231fc57fd88575fe78362699016e8c36"
+      "path": "reference-observations.json",
+      "hash": "sha256:45fc054db51bc3852e344bb1880182f29d92ad8b70f6347f3ec1452dec56bb59"
     }
   },
   "orientationControl": {
     "status": "reviewed-approximation",
-    "reviewedOn": "2026-11-02",
     "headingRadians": 0,
-    "uncertaintyDegrees": 90,
-    "basis": "Original visual estimate; exact surveyed body-facing unknown. No source field or finished model fitted to a photograph.",
-    "referencePages": [
-      "https://www.nps.gov/goga/learn/nature/hawk-hill-visitor-improvement-project.htm"
-    ]
+    "uncertaintyDegrees": 15,
+    "basis": "Ortho-estimated individual outline orientation in a fixed east/south frame. The allowance is a generic presentation bound."
   },
   "terrainContact": {
     "local": [
@@ -100,12 +142,12 @@
       0
     ],
     "modelY": 0,
-    "basis": "Approximate geographic body origin chosen before independent source field, floor and main sections. No surveyed vertical tie."
+    "basis": "The pair shares the independent source sample between the two slabs. Native preview uses the separate unmodified host datum."
   },
   "historicalAppearance": {
     "representedDate": "2013-02-10",
     "validFrom": "2013-01-01",
     "validUntil": "2014-01-01"
   },
-  "notes": "Whole separate northern concrete observation platform at Hawk Hill: complete low concrete deck and retaining body, stepped adjoining deck portion and small raised mounting plinth. Station and elevated radar deck remain separate. Exact programme identity as the named GGRO North Platform is not independently surveyed; this is the visually evidenced northern physical platform. Original coordinate [-122.498755,37.828704] and heading0 are visual estimates north of the native summit context. All10x7m plan, step, mounting-plinth dimensions, facing, precise2013condition and vertical tie are original estimates. Nominal25m horizontal/2m height/component/90degree facing allowances are not measured bounds. Original2013agency aerial supplies historical site appearance; March2025NPS path view supplies broad bare-concrete stepped-platform morphology, without a precise2013continuity claim. Construction fences, graffiti, equipment and nearby natural hill are excluded. This member alone does not complete the GGRO site."
+  "notes": "Approximate February 2013 exterior context for the two distinct historic concrete pads beside the northern Hawk Hill approach. The 2014 National Park Service plan identifies the standby-generator pad FA784 with a small mounting block and adjacent fuel-tank pad FA785. Public-domain 2012, 2014 and 2024 USDA surveys support the area. The 2024 exposed corners and the separately credited March 2025 NPS view guide approximate outlines, a narrow bevel, warm-cool gray concrete and the mounting rise. The distant February 2013 original provides period context. Exact section heights, corners, mount dimensions and bare-pad condition in February 2013 remain approximate. Independent one-meter USGS 3DEP and both public native terrain archives constrain the existing slope. Each specimen deck uses a small original upstand over the highest sampled perimeter. The separate platform, station, public trail, neighboring features and host grade keep their existing scopes. No equipment, graffiti, temporary construction or program name inference."
 }

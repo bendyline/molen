@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:9719326eab4387731bcda6d83239c07fa053e45044d7bc68e18f26ac3bc6e0ea",
   "runtimeHash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -97,7 +104,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:445aa8f557bf7d14f8a5b37263769ac677532fe0015be353bd190ecf791ee6e5",
+      "hash": "sha256:da7839f39773877b6d6d9a4d12be523f3ac131ac2c1ebd249451b35ca893a8b9",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_assembly_building",
         "runtimeHash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
@@ -134,13 +141,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.0261,
+          3.6358,
+          3.2004
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:0c1561f539954f2197ecd3e1cb8dd5edcdea7e4c1dcb9c36b24c74010c0f4ed2",
+      "hash": "sha256:d5abcb048609de8db7790e1daaba287abf00187f67d9117c097ed0b2b5317e4a",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_assembly_building",
         "runtimeHash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
@@ -177,13 +192,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.0261,
+          3.6358,
+          3.2004
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:e9d0f2f3e761926f5b42462a5e18d57bfc28b31140e8c05b60be646c5d0fb95f",
+      "hash": "sha256:053a6817445041af7bb8bd856a7de94bb10e8748f2bdc2a5b8b311e1072edea7",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_assembly_building",
         "runtimeHash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
@@ -220,13 +243,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.0261,
+          3.6358,
+          3.2004
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:7b80d401f09120007c8dac1d6f3ffe621f3c2d787003f1ff8655890c5671138c",
+      "hash": "sha256:b10bcaacda39e0e4cf8a2d84ccb056c72c91c87209c5aaaf5c65c4986d03947b",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_assembly_building",
         "runtimeHash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
@@ -263,13 +294,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.0261,
+          3.6358,
+          3.2004
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:c4f79d6e820369f0b6036c10634eed5b51378913c0f61e55980be9c6f1f2866a",
+      "hash": "sha256:1ab30e0b52a6830d0d00b19f51fbf530e6df484dc52d639ffd0fef72696aca55",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_assembly_building",
         "runtimeHash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
@@ -306,13 +345,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.0261,
+          3.6358,
+          3.2004
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:f01f50364ddaffe50a89c60fb8eaf7ae348097c81d9c24038400c8d5287cf3d1",
+      "hash": "sha256:e3401393a29d141357ce0d704ad618c0585af72295a2571f7eeaa0c2be7141fb",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_assembly_building",
         "runtimeHash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
@@ -349,13 +396,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.0261,
+          3.6358,
+          3.2004
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:f04bbd2d95de55cb9f555c336511ba414554a98a6a5b09bedd9adebe229b1b85",
+      "hash": "sha256:1704e3bc0691ef2bb1bd817222893df15fb41e1e4735a5184172f2b14a9f0683",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_assembly_building",
         "runtimeHash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
@@ -392,13 +447,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.0261,
+          3.6358,
+          3.2004
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:6eeba9f2c45f05823763a6bc0d228feb1f187c73caebbeb00b3fe66e40f691c8",
+      "hash": "sha256:cae1d3e80993b030c8e9d2ef86e92b1b4901d8cd07752a3f486a836a29316517",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_assembly_building",
         "runtimeHash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
@@ -435,13 +498,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.0261,
+          3.6358,
+          3.2004
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:1fa5f794e71dcf13e4a0c2b631b086d398ee88eebb856dbbe80d2e52ccd35237",
+      "hash": "sha256:8b8e4e3904c0c6bf5609024232683b34ba4d09bd13b7238f408ff326948dcafa",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_assembly_building",
         "runtimeHash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
@@ -478,13 +549,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.0261,
+          3.6358,
+          3.2004
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:5f26b3b4e2cfb274785a2dbec71cc7924f10559ad5bbab1e9f234e897b565e9a",
+      "hash": "sha256:bcd4a6ef92772640e8a6da945ca79a5cfe6fe96da807b0f451e03991509889cd",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_assembly_building",
         "runtimeHash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
@@ -521,13 +600,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.0261,
+          3.6358,
+          3.2004
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:5c347303b4040242341ab5363be6ff25991416406966a544132079bb9537e2dd",
+      "hash": "sha256:ee4d42c691991590631545faf9fc52334c9199dfd15bf60340bb84c264600a92",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_assembly_building",
         "runtimeHash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
@@ -564,13 +651,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.0261,
+          3.6358,
+          3.2004
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:9fcf35ccf94364f7226bc6f62232a743a992711985507efefb0a3373eb5370ca",
+      "hash": "sha256:66079587029b73d7458c906c9348caa5df5ae11f882637ff585b256b8647e591",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_assembly_building",
         "runtimeHash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
@@ -607,13 +702,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.0261,
+          3.6358,
+          3.2004
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:e2a51dafb49d3b342b01308131d9b9ec6c687f4c9004f1a3512d99e77bae4d7c",
+      "hash": "sha256:90654a5f319d445a9e5d8187e5edb6fabc8a7d2f39bdaa976601254de189a55d",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_assembly_building",
         "runtimeHash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
@@ -650,13 +753,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.0261,
+          3.6358,
+          3.2004
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-native-body-roof-and-front-entries.png",
-      "hash": "sha256:611e5b1bd7758d7578a835548078ba844db48247bfedcf8dba9533600107c215",
+      "hash": "sha256:af5e5ccc8bb60973e5f777d66943f26d0b617cdf0397fa72fb48e17e20e64363",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_assembly_building",
         "runtimeHash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
@@ -693,13 +804,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.0261,
+          3.6358,
+          3.2004
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-rear-body-roof-and-projections.png",
-      "hash": "sha256:5448964f7b13cb843f0d36100397cabafcf1d7f588bcbb3c70a29c1a13a3abff",
+      "hash": "sha256:315749fa161e70ca4eccfd9e9319c5299e2682f09d3af473bbb0d4c44f59ee5c",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_assembly_building",
         "runtimeHash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
@@ -736,13 +855,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.0261,
+          3.6358,
+          3.2004
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-building-skyline.png",
-      "hash": "sha256:b67babc2c156a5407b88dedf4305def0f55f1c1f3816115bb46ffdbeb93c824f",
+      "hash": "sha256:79caeb6f61db05a25b1e02fe4b7445027a11190a2a71d9da060a8f51f1e74bc8",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_assembly_building",
         "runtimeHash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
@@ -779,13 +906,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.0261,
+          3.6358,
+          3.2004
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-building-district.png",
-      "hash": "sha256:57f4f6c71801a5eb32c25a454599cc418b97b8226b09e41034aec28b8ba354e8",
+      "hash": "sha256:a251e2ab956311c618a9e69a0f41b97ac61d716ea60285e30340031828f30449",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_assembly_building",
         "runtimeHash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
@@ -822,13 +957,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.0261,
+          3.6358,
+          3.2004
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-building-street.png",
-      "hash": "sha256:3acffea8dd72cf5190d52891812b9bcdc84ce5384b3a88a1632015533ec9642f",
+      "hash": "sha256:3b673f08da0606a7aab8eceaad7cee500aa7c0db6d2140ae87dcc30adee853b2",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_assembly_building",
         "runtimeHash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
@@ -865,13 +1008,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.0261,
+          3.6358,
+          3.2004
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-building-closeup.png",
-      "hash": "sha256:72dd3129c831b7808924f0b9552f51b59443670d7d894e3e9a66e9bc7d6ce07d",
+      "hash": "sha256:94b0cba3f2d35542c7086fff0262e279c193d46fdc0332481c22303a977dfcc8",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_assembly_building",
         "runtimeHash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
@@ -908,13 +1059,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.0261,
+          3.6358,
+          3.2004
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:a58f691f3b66a2237efad01b9adcfb5f4a8bf13f764bd180c7f02d4e45b06fdd",
+      "hash": "sha256:c47c6932212fe3f8430e071066c4e79cc2fac49e2d3d8ad5ea2b6a860245ce17",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_assembly_building",
         "runtimeHash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
@@ -951,13 +1110,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.0261,
+          3.6358,
+          3.2004
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:f01f50364ddaffe50a89c60fb8eaf7ae348097c81d9c24038400c8d5287cf3d1",
+      "hash": "sha256:e3401393a29d141357ce0d704ad618c0585af72295a2571f7eeaa0c2be7141fb",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_assembly_building",
         "runtimeHash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
@@ -994,13 +1161,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.0261,
+          3.6358,
+          3.2004
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:d58aa6a7171462a7ecdf73a4ba413c09a5536d5dfaf9cc0813b136a8f8c67fbf",
+      "hash": "sha256:e1549e77c231da912f8f422eb09676a776bb57e65a04377455f33210e830eccc",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_assembly_building",
         "runtimeHash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
@@ -1037,13 +1212,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.0261,
+          3.6358,
+          3.2004
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c5566b8a0214fd1d6377c7b44df3ae6aa0d4fd9e3020ea486c2d9918c8b42f24",
+      "hash": "sha256:58600769553075221013ae5714d70146ff49070eb2b8d4655d1260d2a60e5883",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_assembly_building",
         "runtimeHash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
@@ -1080,8 +1263,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.0261,
+          3.6358,
+          3.2004
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

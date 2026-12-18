@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:9b508fcb1b947054a48a71ad87e9e3c98e1738f83edcc9222ea843ebc08dfd57",
   "runtimeHash": "sha256:b59975f7cac3e95ff75c09b91681e1e918e9e428aee536505aa314f3ccc47298",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -97,7 +104,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:ccfb658da6a7ce032dddcfe80831976d001f44efbe0d3937cf11491f8fa24622",
+      "hash": "sha256:fe6830c1dc35472ea4081c97610ae939f70e30b43579e478f23b6247434a2a7d",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_main_chimney",
         "runtimeHash": "sha256:b59975f7cac3e95ff75c09b91681e1e918e9e428aee536505aa314f3ccc47298",
@@ -133,13 +140,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          59.725,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:d960a096f30497f613626df1c78a17cfe9dc3e7a1ad772a9a8ecb30582ef9dc3",
+      "hash": "sha256:a53db04132bb577c2ab7fc24805b72ff088ef9d097f99a2e6ebaf2e471480c98",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_main_chimney",
         "runtimeHash": "sha256:b59975f7cac3e95ff75c09b91681e1e918e9e428aee536505aa314f3ccc47298",
@@ -175,13 +190,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          59.725,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:0f2e287060fbafd3416f4f91c1222c06d9df1d6dc7bd01057d129e68cc8a84ac",
+      "hash": "sha256:79d4137ba371c8274a7818ffb77f0f10b49a32db562d825be1100274b8f9ea2a",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_main_chimney",
         "runtimeHash": "sha256:b59975f7cac3e95ff75c09b91681e1e918e9e428aee536505aa314f3ccc47298",
@@ -217,13 +240,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          59.725,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:75c0a91f6d4b724b129b73d62af6ad765f13a32b5f1b0b1795f4e7d8a7886b09",
+      "hash": "sha256:ea5f34b7aeba584ffa8339903d495dfb7a1575d6b1b047c550bbda4407b66ed2",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_main_chimney",
         "runtimeHash": "sha256:b59975f7cac3e95ff75c09b91681e1e918e9e428aee536505aa314f3ccc47298",
@@ -259,13 +290,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          59.725,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:27e72789827d2edcaae2830dfd123e8235a76ffb3be02e6b78b066f45dddb935",
+      "hash": "sha256:9925e141398d3aaab2ba90ac7e1e85528bf66b9713b2625117d23f69c5683445",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_main_chimney",
         "runtimeHash": "sha256:b59975f7cac3e95ff75c09b91681e1e918e9e428aee536505aa314f3ccc47298",
@@ -301,13 +340,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          59.725,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:56f08492638e0f3e214da34b08df0f37d19105098073b678d532c2bf55a23228",
+      "hash": "sha256:b5b96130b79e6c693c619b3659eeb7c4fc4c3d907f00df9099f9edae1c86810c",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_main_chimney",
         "runtimeHash": "sha256:b59975f7cac3e95ff75c09b91681e1e918e9e428aee536505aa314f3ccc47298",
@@ -343,13 +390,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          59.725,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:ee09b388c4e44d53263f83a821372150169a7ad5571d22d66fbc5f9500516785",
+      "hash": "sha256:9d163d081c2b3be58595b94ebd54eede3f7afbe6ef895b59ae8e982d705a8e77",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_main_chimney",
         "runtimeHash": "sha256:b59975f7cac3e95ff75c09b91681e1e918e9e428aee536505aa314f3ccc47298",
@@ -385,13 +440,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          59.725,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:a661c975a6f225951273cdd3ebc748839686b0d062f8d2b384baf94d480f7612",
+      "hash": "sha256:5ec3f4e3fdbb77c6bd87d7d7881e904ebd171081ac2a76c6d93d405a7f79084f",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_main_chimney",
         "runtimeHash": "sha256:b59975f7cac3e95ff75c09b91681e1e918e9e428aee536505aa314f3ccc47298",
@@ -427,13 +490,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          59.725,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:b2113a94ebfafe5c9d623ffd900e0611ebdc82337123b8ee1b94a4f93a37e423",
+      "hash": "sha256:393fc9eebf80b24db7bc83110a8d52fdb2ae7f5f6178e865d93720e1b7f57622",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_main_chimney",
         "runtimeHash": "sha256:b59975f7cac3e95ff75c09b91681e1e918e9e428aee536505aa314f3ccc47298",
@@ -469,13 +540,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          59.725,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:e4c8936eac23c875182c765dbfd6281af6935dd64daba400b1b857029f4c0c5e",
+      "hash": "sha256:87e6ac95519d290eaa8e8cd212f4c7b513452c8a444af197d0b72c2bb0d715dd",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_main_chimney",
         "runtimeHash": "sha256:b59975f7cac3e95ff75c09b91681e1e918e9e428aee536505aa314f3ccc47298",
@@ -511,13 +590,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          59.725,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:1fa8cbb05c5c983c0ac0227937eaa707b308ddc9a7d94908a02b95bc82c8ef4e",
+      "hash": "sha256:7f0747d148a8b1e6b8310e66f355b2bee93d34a1ab8b1b8798e3225597d2c1f0",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_main_chimney",
         "runtimeHash": "sha256:b59975f7cac3e95ff75c09b91681e1e918e9e428aee536505aa314f3ccc47298",
@@ -553,13 +640,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          59.725,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:7788810c1ab58e68776dc61697d3d19af0ba02e1a0fca98b9221eacb13ce60ea",
+      "hash": "sha256:30aa02880cf9ca5161dd786e3e08512c4b3fd749f6ad984a9bb167e7540cf03b",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_main_chimney",
         "runtimeHash": "sha256:b59975f7cac3e95ff75c09b91681e1e918e9e428aee536505aa314f3ccc47298",
@@ -595,13 +690,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          59.725,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:98bf9df27a6e4dbf6261e2baaefc62746cc4d34ffe5d92958c23538e45d5293a",
+      "hash": "sha256:ab645e401e214ffa7de43348574aea8c37c95e420a300fecb9060ac5081436ba",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_main_chimney",
         "runtimeHash": "sha256:b59975f7cac3e95ff75c09b91681e1e918e9e428aee536505aa314f3ccc47298",
@@ -637,13 +740,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          59.725,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/upper-civil-rim-five-flues-and-gallery.png",
-      "hash": "sha256:90109a0df45880766a1933ed9d23d8439953e25086cfb6dd9a28ee8e77e68ac9",
+      "hash": "sha256:a45185992ebcae1b3d7745de2c0e8c5930372b69e5a0c01fdf0b93d396f7dd48",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_main_chimney",
         "runtimeHash": "sha256:b59975f7cac3e95ff75c09b91681e1e918e9e428aee536505aa314f3ccc47298",
@@ -679,13 +790,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          59.725,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lower-complete-shell-foundation-entry.png",
-      "hash": "sha256:522633bad8a185b75534ff19fc724828d01c5921a2f7e38c01ca1727bad007b9",
+      "hash": "sha256:51232e16efaf38bfc7756c5a99f60826ae159d2363b5f5070cf2b8a19cefed6e",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_main_chimney",
         "runtimeHash": "sha256:b59975f7cac3e95ff75c09b91681e1e918e9e428aee536505aa314f3ccc47298",
@@ -721,13 +840,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          59.725,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-chimney-skyline.png",
-      "hash": "sha256:72f914d7548d7b3c4c60c1dd4308585fdcfb8955c0748bcf37218894ed4eae2d",
+      "hash": "sha256:ff27297d6e02f8ecc982b14d1a9e12e9db6eea9ef15103ff0aba86e50cf11c6b",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_main_chimney",
         "runtimeHash": "sha256:b59975f7cac3e95ff75c09b91681e1e918e9e428aee536505aa314f3ccc47298",
@@ -763,13 +890,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          59.725,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-chimney-district.png",
-      "hash": "sha256:148d56f1e0017d7077ad10303a43c64af2065b83a6e13322891bfeefcc4738a0",
+      "hash": "sha256:65f81f0e4c85f1615ed52f1123f316eaa081e2b5e056a33f402f349df7a418de",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_main_chimney",
         "runtimeHash": "sha256:b59975f7cac3e95ff75c09b91681e1e918e9e428aee536505aa314f3ccc47298",
@@ -805,13 +940,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          59.725,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-chimney-street.png",
-      "hash": "sha256:bfce9f39e036564395e0146835ae4a0bdfb903c62f164bd8753acc5a1f8b25f5",
+      "hash": "sha256:856ade40386c951f8620a3ec389f3d045c9d875677c1ee3481fe6ae14c6fb502",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_main_chimney",
         "runtimeHash": "sha256:b59975f7cac3e95ff75c09b91681e1e918e9e428aee536505aa314f3ccc47298",
@@ -847,13 +990,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          59.725,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-chimney-closeup.png",
-      "hash": "sha256:5f247ef8c9225e542c68e2cef338fc0e41220a0e3620e9339f14d0aff63fafdd",
+      "hash": "sha256:917e02c3e4fd98008f7b6917ba8b2460b076b12d5d080203e4f1a7769315731f",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_main_chimney",
         "runtimeHash": "sha256:b59975f7cac3e95ff75c09b91681e1e918e9e428aee536505aa314f3ccc47298",
@@ -889,13 +1040,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          59.725,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:1f7006070038550129a06fb2d3675357d5c9828d7be102b02c83af5fd2fcfa1d",
+      "hash": "sha256:ecccd228462a7ca2d82ef978a60090750cb88addcbbd3db282644579bbee0d09",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_main_chimney",
         "runtimeHash": "sha256:b59975f7cac3e95ff75c09b91681e1e918e9e428aee536505aa314f3ccc47298",
@@ -931,13 +1090,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          59.725,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:56f08492638e0f3e214da34b08df0f37d19105098073b678d532c2bf55a23228",
+      "hash": "sha256:b5b96130b79e6c693c619b3659eeb7c4fc4c3d907f00df9099f9edae1c86810c",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_main_chimney",
         "runtimeHash": "sha256:b59975f7cac3e95ff75c09b91681e1e918e9e428aee536505aa314f3ccc47298",
@@ -973,13 +1140,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          59.725,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:172b3060437834e9c4f2435db6fd2836c65c80f6893c243c73eacae8d300ef60",
+      "hash": "sha256:8521a292a262f9e6c28d875fd25f1bb5adc2593b951fb18bf2aee595e7c45988",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_main_chimney",
         "runtimeHash": "sha256:b59975f7cac3e95ff75c09b91681e1e918e9e428aee536505aa314f3ccc47298",
@@ -1015,13 +1190,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          59.725,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:6c05251c14b539ea61d9d69dd4ff0eeda32ca996c57d395d1ca0ff2e4398ff79",
+      "hash": "sha256:673161329f07a8a3589295203676506e9ee5ba849189286ca0a1e8b1f37b2a78",
       "state": {
         "assetId": "molen.worldgen.structure.fray_bentos_mill_main_chimney",
         "runtimeHash": "sha256:b59975f7cac3e95ff75c09b91681e1e918e9e428aee536505aa314f3ccc47298",
@@ -1057,8 +1240,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          59.725,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -32,7 +32,7 @@ const stratum = rgb('967455');
 const ochre = rgb('c28b62');
 const mortar = rgb('8a6251');
 const worn = rgb('665747');
-const pierGray = rgb('655248');
+const pierGray = rgb('50423a');
 const sillGray = rgb('77614d');
 
 function wallSection(out, slot, f, a, b, base0, base1, top0, top1, depth, color, ends = false) {
@@ -57,7 +57,7 @@ function courses(out, f, base, top, depth, width, level, seed, side = 1) {
     const y = base + ((top - base) * (row + 1)) / (layers + 1);
     for (let x = 0.13 + (row % 2) * 0.35, i = 0; x < width - 0.22; x += gap, i++) {
       const q = noise(seed + row * 23 + i);
-      if (q < 0.43) continue;
+      if (q < 0.62) continue;
       const x1 = Math.min(width - 0.08, x + (0.45 + q * 0.45) * gap);
       const y1 = y + 0.09 + 0.18 * q;
       const p = [f.P(x, y, op), f.P(x1, y, op), f.P(x1, y1, op), f.P(x, y1, op)];
@@ -65,7 +65,7 @@ function courses(out, f, base, top, depth, width, level, seed, side = 1) {
         out,
         'ashlar',
         ...(side === 1 ? p : p.toReversed()),
-        mix(q > 0.82 ? worn : mortar, ochre, 0.33 + q * 0.39),
+        mix(q > 0.82 ? worn : mortar, ochre, 0.21 + q * 0.31),
       );
     }
   }
@@ -132,16 +132,16 @@ function portals(out, level) {
   const f = face(east, west),
     depth = 0.94,
     d = depth / 2,
-    base = 2.19,
+    base = 1.93,
     top = 10.79;
-  const m = f.length * 0.49;
+  const m = 10.72;
   const head = level === 0 ? 0 : 1;
   const openings = [
-    [4.72, 0.86, 6.05, 0.86],
-    [m, 1.27, 6.22, 1.3],
-    [f.length - 4.92, 0.94, 6.06, 0.9],
+    [3.04, 0.91, 6.61, 1.03],
+    [m, 1.22, 6.93, 1.27],
+    [16.0, 0.94, 7.0, 0.97],
   ];
-  const towerWidths = [3.44, f.length - 3.95];
+  const towerWidths = [1.02, 18.07];
   let from = towerWidths[0];
   for (const [i, [c, half, spring, rise]] of openings.entries()) {
     const path = trefoil(half, rise, head).map(([x, y]) => [c + x, y + spring]);
@@ -157,8 +157,10 @@ function portals(out, level) {
         depth,
         mix(wallRed, stratum, 0.21 + noise(k) * 0.22),
       );
-    const outer = trefoil(half + 0.2, rise + 0.19, head).map(([x, y]) => [c + x, y + spring]);
-    rim(out, f, path, outer, d + 0.035, sillGray);
+    const outer = trefoil(half + 0.5, rise + 0.52, head).map(([x, y]) => [c + x, y + spring]);
+    rim(out, f, path, outer, d + 0.035, mix(sillGray, ochre, 0.35));
+    const band = trefoil(half + 0.135, rise + 0.13, head).map(([x, y]) => [c + x, y + spring]);
+    if (level > 0) rim(out, f, path, band, d + 0.057, worn);
     if (level > 1) rim(out, f, path, outer, -d - 0.028, sillGray, -1);
     for (const sign of level === 0 ? [] : [-1, 1]) {
       const x = c + sign * half;
@@ -178,6 +180,18 @@ function portals(out, level) {
     from = c + half;
   }
   fbox(out, 'block', f, from, towerWidths[1], base, top, -d, d, wallRed);
+  if (level > 1) {
+    // The original moulded plinth survives between the passage openings. Follow the coarse grade.
+    for (const [a, b, y] of [
+      [1.05, 2.13, 2.86],
+      [3.95, 9.5, 3.46],
+      [11.94, 15.06, 4.11],
+      [16.94, 18.06, 4.38],
+    ]) {
+      fbox(out, 'ashlar', f, a, b, y, y + 0.135, d - 0.035, d + 0.16, sillGray);
+      fbox(out, 'sill', f, a, b, y + 0.14, y + 0.205, d - 0.035, d + 0.19, worn);
+    }
+  }
   for (const x of [(openings[0][0] + m) / 2, (openings[2][0] + m) / 2]) {
     const half = 0.71,
       spring = 6.03,
@@ -223,23 +237,24 @@ function portals(out, level) {
       }
     }
   }
-  // Strong cornice and frieze run across the five central bays.
-  fbox(out, 'sill', f, 3.14, f.length - 3.72, 10.13, 10.31, d - 0.077, d + 0.245, sillGray, {
+  // Dark drip moulding, a projecting sandstone cornice and the broken upper course.
+  fbox(out, 'sill', f, 0.94, 18.39, 10.13, 10.31, d - 0.077, d + 0.245, worn, {
     bottom: true,
   });
-  fbox(out, 'ashlar', f, 3.04, f.length - 3.62, 10.33, 10.54, d - 0.064, d + 0.248, ochre, {
+  fbox(out, 'ashlar', f, 0.91, 18.45, 10.31, 10.54, d - 0.064, d + 0.248, ochre, {
     bottom: true,
   });
   if (level > 0) {
-    fbox(out, 'ashlar', f, 3.09, f.length - 3.68, 9.94, 10.074, d - 0.036, d + 0.128, sillGray);
-    for (const x of [3.61, 6.84, 10.25, 14.25, 17.49]) {
-      fbox(out, 'ashlar', f, x - 0.135, x + 0.135, 4.92, 9.92, d - 0.016, d + 0.098, stratum);
+    fbox(out, 'ashlar', f, 0.98, 18.2, 9.94, 10.074, d - 0.036, d + 0.128, sillGray);
+    for (const x of [1.34, 4.54, 8.22, 12.02, 14.74, 17.54]) {
+      fbox(out, 'ashlar', f, x - 0.135, x + 0.135, 4.35, 9.92, d - 0.016, d + 0.12, stratum);
       fbox(out, 'sill', f, x - 0.238, x + 0.238, 9.48, 9.76, d - 0.004, d + 0.182, sillGray);
+      fbox(out, 'sill', f, x - 0.215, x + 0.215, 4.48, 4.66, d - 0.01, d + 0.19, sillGray);
     }
     for (let i = 0; i < 10; i++) {
       if (noise(i + 6) < 0.4) continue;
-      const x = 3.49 + i * 1.72,
-        z = Math.min(x + 0.72 + noise(i) * 0.27, f.length - 3.69);
+      const x = 1.03 + i * 1.72,
+        z = Math.min(x + 0.72 + noise(i) * 0.43, 18.1);
       if (z > x)
         wallSection(
           out,
@@ -249,101 +264,140 @@ function portals(out, level) {
           z,
           10.755,
           10.755,
-          10.895 + noise(i) * 0.25,
-          10.86 + noise(i + 8) * 0.25,
+          11.01 + noise(i) * 0.42,
+          10.97 + noise(i + 8) * 0.42,
           0.78,
-          stratum,
+          mix(stratum, worn, 0.43 + noise(i) * 0.26),
           true,
         );
     }
   }
-  // Heavy front towers survive as roofless blocks with a vertical slit in the west stub.
-  for (const [a, b, h, seed] of [
-    [0, 3.44, 12.56, 6],
-    [f.length - 3.95, f.length, 13.37, 12],
-  ]) {
-    const left = seed === 6;
-    const opening = (a + b) * 0.5;
-    const baseTower = left ? 1.97 : 3.59;
-    if (left) {
-      wallSection(out, 'block', f, a, b, baseTower, baseTower, h, h - 0.76, depth, wallRed, true);
-      continue;
-    }
-    const bottom = 9.47,
-      top = 11.76;
-    fbox(out, 'block', f, a, opening - 0.55, baseTower, h, -d, d, wallRed);
+  // One exposed wall end and one deep, unfinished tower define this asymmetric ruin.
+  wallSection(out, 'block', f, 0, 1.04, 1.88, 1.88, 12.72, 12.56, depth, wallRed, true);
+  const endStart = face([10.63, -37.66], [10.75, -32.39]);
+  wallSection(out, 'block', endStart, 0, 4.0, 1.88, 1.61, 12.68, 11.39, 0.98, wallRed, true);
+  const frontTower = face(interpolate(east, west, 18.07 / f.length), west);
+  towerFace(out, frontTower, level, 3.82, 2.44, true, 14);
+  const returnTower = face(west, observed.westWall[1]);
+  towerFace(out, returnTower, level, 3.5, 2.81, false, 21);
+  const towerInner = face([-7.49, -37.71], [-7.42, -31.07]);
+  wallSection(
+    out,
+    'block',
+    towerInner,
+    0,
+    towerInner.length,
+    3.2,
+    2.7,
+    13.34,
+    12.24,
+    0.83,
+    wallRed,
+    true,
+  );
+}
+
+function towerFace(out, f, level, base, center, main, seed) {
+  const depth = 1.13;
+  const half = 0.59;
+  const lower = 10.88;
+  const upper = 12.76;
+  const yTop = (u) => (main ? 14.02 + u * 0.112 : 14.53 - u * 0.22);
+  const block = (a, b, y, z, color = wallRed) =>
+    fbox(out, 'block', f, a, b, y, z, -depth / 2, depth / 2, color, { bottom: true });
+  wallSection(
+    out,
+    'block',
+    f,
+    0,
+    center - half,
+    base,
+    base,
+    yTop(0),
+    yTop(center - half),
+    depth,
+    wallRed,
+    true,
+  );
+  wallSection(
+    out,
+    'block',
+    f,
+    center + half,
+    f.length,
+    base,
+    base,
+    yTop(center + half),
+    yTop(f.length),
+    depth,
+    wallRed,
+    true,
+  );
+  block(center - half, center + half, main ? 5.96 : base, lower);
+  wallSection(
+    out,
+    'block',
+    f,
+    center - half,
+    center + half,
+    upper,
+    upper,
+    yTop(center - half),
+    yTop(center + half),
+    depth,
+    wallRed,
+    true,
+  );
+  if (main) {
+    // The low rectangular doorway on the photographed front has an inset dark timber closure.
     fbox(
       out,
-      'block',
+      'exposed',
       f,
-      opening + 0.55,
-      b,
-      baseTower,
-      h - 0.1,
-      -d,
-      d,
-      mix(wallRed, stratum, 0.22),
+      center - half + 0.014,
+      center + half - 0.014,
+      base - 0.03,
+      5.96,
+      -0.34,
+      -0.24,
+      pierGray,
     );
-    fbox(out, 'block', f, opening - 0.55, opening + 0.55, 5.57, bottom, -d, d, wallRed, {
-      bottom: true,
-    });
-    fbox(out, 'block', f, opening - 0.55, opening + 0.55, top, h - 0.17, -d, d, wallRed, {
-      bottom: true,
-    });
-    fbox(
-      out,
-      'sill',
-      f,
-      a + 0.03,
-      b - 0.03,
-      baseTower + 2.92,
-      baseTower + 3.1,
-      d - 0.022,
-      d + 0.12,
-      sillGray,
-      { bottom: true },
-    );
-    const ends = [a + 0.11, b - 0.11];
-    for (const u of level > 0 ? ends : [])
-      fbox(
-        out,
-        'ashlar',
-        f,
-        Math.max(a, u - 0.17),
-        Math.min(b, u + 0.17),
-        baseTower + 0.32,
-        h - 0.24,
-        d - 0.015,
-        d + 0.089,
-        stratum,
-      );
-    const strip = face(
-      interpolate(east, west, a / f.length),
-      interpolate(east, west, b / f.length),
-    );
-    courses(out, strip, baseTower + 0.1, bottom - 0.2, d, b - a, level, seed);
   }
-  // Cap the fronts of the side return walls behind both unfinished towers.
-  for (const [u, v, baseY, crest] of [
-    [11.14, -38.5, 1.98, 12.48],
-    [-12.46, -38.5, 3.56, 13.15],
-  ]) {
-    const g = face([u, v], [u + 0.11, v + 6.27]);
+  const bands =
+    level > 0
+      ? [
+          [6.53, 6.7, 0.74, worn],
+          [6.7, 6.91, 0.71, sillGray],
+        ]
+      : [[6.53, 6.91, 0.73, worn]];
+  for (const [low, high, projection, color] of bands) {
+    fbox(out, 'sill', f, 0.01, f.length - 0.01, low, high, 0.51, projection, color, {
+      bottom: true,
+    });
+  }
+  if (level === 0) return;
+  for (const u of [0.18, f.length * (main ? 0.3 : 0.59), f.length - 0.22]) {
+    fbox(out, 'ashlar', f, u - 0.14, u + 0.14, base, yTop(u) - 0.19, 0.53, 0.65, stratum);
+  }
+  for (let i = 0; i < 6; i++) {
+    const a = (i * f.length) / 6;
+    const b = a + f.length * (0.08 + noise(seed + i) * 0.08);
     wallSection(
       out,
-      'block',
-      g,
-      0,
-      g.length,
-      baseY,
-      baseY - 0.48,
-      crest,
-      crest - 1.77,
-      0.95,
-      wallRed,
+      'exposed',
+      f,
+      a,
+      b,
+      yTop(a) - 0.28,
+      yTop(b) - 0.28,
+      yTop(a) + 0.11 + noise(seed + i) * 0.31,
+      yTop(b) + 0.09,
+      depth + 0.028,
+      mix(worn, stratum, noise(seed + i)),
       true,
     );
   }
+  courses(out, f, 6.91, 10.44, depth / 2, f.length, level, seed);
 }
 
 function flank(out, line, level, side) {
@@ -351,7 +405,7 @@ function flank(out, line, level, side) {
   const y0 = side === 'east' ? 1.72 : 3.36;
   const y1 = -1.92;
   const f = face(...(side === 'east' ? [start, end] : [end, start]));
-  const h = (i, n) => 10.06 - (2.48 * i) / n;
+  const h = (i, count) => 11.95 - (3.38 * i) / count;
   const n = 10,
     band = f.length / n,
     d = 0.47;
@@ -361,19 +415,21 @@ function flank(out, line, level, side) {
     const towardsFront = side === 'east' ? i : n - 1 - i;
     const t = (towardsFront + 0.5) / n;
     const base = y0 + (y1 - y0) * t + (t > 0.64 ? -0.48 : 0);
-    const top = h(towardsFront, n) + 0.1 * (noise(i + 15) - 0.5);
+    const top = h(towardsFront, n) + 0.14 * (noise(i + 15) - 0.5);
     const opening = i === 2 || i === 4 || i === 7 ? 1.2 : 0;
     const middle = (a + b) * 0.5;
+    const bandY = top - 1.82;
+    const bodyTop = level > 0 ? bandY : top;
     if (opening > 0) {
-      fbox(out, 'block', f, a, middle - opening * 0.5, base - 0.49, top, -d, d, wallRed);
+      fbox(out, 'block', f, a, middle - opening * 0.5, base - 1.03, bodyTop, -d, d, wallRed);
       fbox(
         out,
         'block',
         f,
         middle + opening * 0.5,
         b,
-        base - 0.49,
-        top,
+        base - 1.03,
+        bodyTop,
         -d,
         d,
         mix(wallRed, mortar, 0.09),
@@ -384,8 +440,8 @@ function flank(out, line, level, side) {
         f,
         middle - opening * 0.5,
         middle + opening * 0.5,
-        base + 2.17,
-        top,
+        base + 2.23,
+        bodyTop,
         -d,
         d,
         mix(wallRed, stratum, 0.12),
@@ -398,48 +454,71 @@ function flank(out, line, level, side) {
         f,
         a,
         b,
-        base - 0.81,
-        base - 0.82,
-        top,
-        top - 0.05,
+        base - 1.09,
+        base - 1.11,
+        bodyTop,
+        bodyTop,
         0.94,
         mix(wallRed, mortar, 0.13 + noise(i + 5) * 0.21),
         true,
       );
     }
     if (level > 0) {
-      // Blind relieving arches are readable from within the grass nave.
-      const half = (band - 0.43) * 0.5,
-        spring = top - 1.41,
-        low = top - 1.69;
+      // Form the blind relieving arches as actual recesses above the continuous cornice.
+      const half = (band - 0.41) * 0.5;
+      const spring = bandY + 0.04;
+      const recess = 0.185;
       const arc = roundArch(half, level === 1 ? 5 : 11).map(([u, v]) => [
         middle + u,
-        spring + v * 0.39,
+        spring + v * 0.424,
       ]);
-      panel(
-        out,
-        'exposed',
-        f,
-        [[middle - half, low], [middle + half, low], ...arc.toReversed()],
-        d + 0.014,
-        mix(wallRed, worn, 0.29),
-      );
-      const edge = roundArch(half + 0.14, arc.length - 1).map(([u, v]) => [
-        middle + u,
-        spring + 0.05 + v * 0.4,
-      ]);
-      rim(out, f, arc, edge, d + 0.062, sillGray);
+      const cap = mix(wallRed, worn, 0.32 + 0.16 * noise(i + 2));
+      fbox(out, 'block', f, a, b, bandY, top, -d, recess, cap);
+      fbox(out, 'block', f, a, middle - half, bandY, top, recess, d, cap);
+      fbox(out, 'block', f, middle + half, b, bandY, top, recess, d, cap);
+      for (let k = 1; k < arc.length; k++) {
+        const [[x0, y0], [x1, y1]] = arc.slice(k - 1, k + 1);
+        quad4(out, 'block', f.P(x0, y0, d), f.P(x1, y1, d), f.P(x1, top, d), f.P(x0, top, d), cap);
+        quad4(
+          out,
+          'sill',
+          f.P(x1, y1, d),
+          f.P(x0, y0, d),
+          f.P(x0, y0, recess),
+          f.P(x1, y1, recess),
+          worn,
+        );
+      }
+      if (level > 1) {
+        const edge = roundArch(half + 0.13, arc.length - 1).map(([u, v]) => [
+          middle + u,
+          spring + 0.05 + v * 0.449,
+        ]);
+        rim(out, f, arc, edge, d + 0.057, sillGray);
+        fbox(
+          out,
+          'sill',
+          f,
+          a,
+          b,
+          bandY - 1.93,
+          bandY - 1.82,
+          -d - 0.064,
+          -d + 0.014,
+          mix(worn, stratum, 0.3),
+        );
+      }
       fbox(
         out,
         'sill',
         f,
         a + 0.012,
         b - 0.012,
-        top - 1.777,
-        top - 1.679,
-        d - 0.054,
-        d + 0.123,
-        sillGray,
+        bandY - 0.11,
+        bandY + 0.039,
+        d - 0.06,
+        d + 0.18,
+        worn,
       );
       fbox(
         out,
@@ -447,11 +526,11 @@ function flank(out, line, level, side) {
         f,
         a + 0.17,
         a + 0.37,
-        base - 0.09,
-        top - 1.84,
-        d - 0.052,
-        d + 0.069,
-        mix(ochre, sillGray, 0.42),
+        base - 0.18,
+        bandY - 0.1,
+        d - 0.045,
+        d + 0.094,
+        mix(ochre, rgb('d6bda4'), 0.44),
       );
       if (level > 1) {
         const p = interpolate(
@@ -465,7 +544,7 @@ function flank(out, line, level, side) {
           (i + 1) / n,
         );
         const g = wallFace(p, q);
-        if (!opening) courses(out, g, base + 0.15, top - 1.73, d, g.length, level, 29 + i);
+        if (!opening) courses(out, g, base + 0.15, bandY, d, g.length, level, 29 + i);
         courses(out, g, base + 2.29, top, d, g.length, level, 38 + i, -1);
       }
     }
@@ -473,38 +552,55 @@ function flank(out, line, level, side) {
 }
 
 function piers(out, level) {
-  // Ground under each pier, re-interpolated along the nave at the generic pier stations.
+  // Terrarium centre samples at the existing generic pier stations, rounded to a centimetre.
   const [eastBase, westBase] = [
-    [1.92, 1.28, 0.62, 0.02, -0.45, -0.88, -1.32],
-    [3, 2, 0.99, 0.17, -0.46, -0.88, -1.4],
+    [2.5, 1.63, 0.87, 0.33, -0.03, -0.44, -0.96],
+    [3.28, 2.21, 1.22, 0.49, 0.03, -0.4, -0.94],
   ];
   for (const [side, line, base] of [
     [0, observed.eastPiers, eastBase],
     [1, observed.westPiers, westBase],
   ]) {
     for (const [i, [u, v]] of line.entries()) {
-      const b = base[i],
-        g = level === 0 ? 1 : 1.05;
-      const box = (slot, w, d, a, h, color) =>
-        extrude(
-          out,
-          slot,
-          [
-            [u - w, v - d],
-            [u + w, v - d],
-            [u + w, v + d],
-            [u - w, v + d],
-          ].map(xz),
-          a,
-          h,
-          color,
-        );
-      const top = b + 1.37 + noise(i + side * 8) * 0.57;
-      if (level > 0) box('sill', 0.95, 0.99, b, b + 0.3, sillGray);
-      box('ashlar', 0.7 * g, 0.67 * g, b + 0.26, top, mix(pierGray, mortar, 0.36));
+      const b = base[i];
+      const box = (slot, w, a, h, color) => {
+        const corners =
+          level < 2
+            ? [
+                [u - w, v - w],
+                [u + w, v - w],
+                [u + w, v + w],
+                [u - w, v + w],
+              ]
+            : [
+                [u - w + 0.13, v - w],
+                [u + w - 0.13, v - w],
+                [u + w, v - w + 0.13],
+                [u + w, v + w - 0.13],
+                [u + w - 0.13, v + w],
+                [u - w + 0.13, v + w],
+                [u - w, v + w - 0.13],
+                [u - w, v - w + 0.13],
+              ];
+        extrude(out, slot, corners.map(xz), a, h, color);
+      };
+      const top = b + 1.78 + noise(i + side * 8) * 0.48;
+      const darkStone = mix(pierGray, mortar, 0.19 + noise(i + side * 3) * 0.12);
+      if (level > 0) box('sill', 0.73, b - 0.28, b + 0.19, darkStone);
+      box('ashlar', 0.52, level > 0 ? b + 0.15 : b - 0.24, top, darkStone);
+      if (level > 0) box('sill', 0.64, b + 0.18, b + 0.32, mix(darkStone, sillGray, 0.34));
       if (level > 1) {
-        box('ashlar', 0.76, 0.75, b + 0.31, b + 0.42, worn);
-        box('block', 0.68, 0.65, top - 0.06, top + 0.13, noise(i + 1) > 0.6 ? stratum : mortar);
+        for (let row = 1; row < 6; row++) {
+          const height = b + 0.33 + (row * (top - b - 0.49)) / 6;
+          box(
+            'ashlar',
+            0.522 + noise(i + row) * 0.01,
+            height,
+            height + 0.034,
+            mix(darkStone, sillGray, 0.2 + 0.43 * noise(row + i * 3)),
+          );
+        }
+        box('block', 0.5, top - 0.05, top + 0.061, mix(darkStone, worn, 0.34));
       }
     }
   }
@@ -516,12 +612,13 @@ function chancel(out, level) {
     base = -1.96,
     depth = 1.15;
   const spans = [
-    [0, 5.28, 6.88, 6.3],
-    [5.28, 10.67, 6.3, 7.02],
-    [10.67, 13.92, 7.02, 7.26],
-    [13.92, 18.63, 7.26, 6.65],
-    [18.63, 24.02, 6.65, 6.95],
-    [24.02, f.length, 6.95, 7.03],
+    [0, 4.74, 7.31, 8.26],
+    [4.74, 7.02, 8.26, 8.2],
+    [7.02, 9.22, 7.64, 8.12],
+    [9.22, 13.51, 8.37, 8.45],
+    [13.51, 15.48, 8.02, 7.82],
+    [15.48, 18.44, 8.16, 8.11],
+    [18.44, f.length, 8.11, 7.34],
   ];
   for (const [a, b, h, k] of spans) {
     wallSection(
@@ -538,43 +635,44 @@ function chancel(out, level) {
       mix(wallRed, mortar, 0.2 + noise(Math.round(a)) * 0.15),
       a === 0 || b === f.length,
     );
-    if (level > 0) fbox(out, 'sill', f, a + 0.02, b - 0.02, 4.104, 4.257, -0.718, -0.548, sillGray);
-  }
-  const [wf, ef, er, wr] = observed.chancelCorners;
-  for (const [front, rear, seed] of [
-    [wf, wr, 12],
-    [ef, er, 16],
-  ]) {
-    const s = face(front, rear),
-      l = s.length;
-    wallSection(out, 'block', s, 0, l, -1.31, -1.9, 3.05, 5.72, 0.95, wallRed, true);
-    if (level > 0) {
-      for (const x of [1.25, l * 0.58, l - 1.36])
-        fbox(out, 'ashlar', s, x - 0.27, x + 0.27, -1.82, 3.09, -0.49, 0.66, stratum);
-      courses(out, s, -1.14, 2.76, 0.473, l, level, seed);
-    }
   }
   if (level > 0) {
     const front = face(east, west);
     const span = front.length;
-    for (const m of [3.17, span * 0.48, span - 3.69]) {
-      const half = m > 4 && m < span - 4 ? 1.64 : 1.04,
-        spring = 4.12;
+    for (const [m, half, spring, rise] of [
+      [3.77, 3.43, 5.44, 0.63],
+      [11.18, 3.51, 5.57, 0.51],
+      [18.85, 3.45, 5.44, 0.63],
+    ]) {
       const arch = roundArch(half, level === 1 ? 6 : 12).map(([x, y]) => [
         m + x,
-        spring + y * 0.76,
+        spring + y * rise,
       ]);
-      panel(
-        out,
-        'exposed',
-        front,
-        [[m - half, 0.81], [m + half, 0.81], ...arch.toReversed()],
-        0.592,
-        mix(wallRed, worn, 0.42),
-      );
-      const upper = arch.map(([x, y]) => [m + (x - m) * 1.13, y + 0.16]);
+      const upper = arch.map(([x, y]) => [m + (x - m) * 1.035, y + 0.16]);
       rim(out, front, arch, upper, 0.635, sillGray);
     }
+    for (const x of [7.74, 15.1]) {
+      fbox(
+        out,
+        'ashlar',
+        front,
+        x - 0.37,
+        x + 0.37,
+        base,
+        7.87,
+        0.553,
+        1.22,
+        mix(wallRed, stratum, 0.41),
+      );
+      fbox(out, 'sill', front, x - 0.45, x + 0.45, 4.98, 5.2, 0.548, 1.32, sillGray);
+    }
+    for (const [a, b] of [
+      [0.08, 7.19],
+      [15.58, span - 0.08],
+    ]) {
+      fbox(out, 'sill', front, a, b, 4.99, 5.18, 0.54, 0.71, worn);
+    }
+    courses(out, front, -0.74, 4.88, 0.575, span, level, 32);
   }
 }
 
@@ -582,9 +680,8 @@ function build(out, level) {
   const mesh = withFootprintCaps(out);
   portals(mesh, level);
   flank(mesh, observed.eastWall, level, 'east');
-  // The slightly splayed north return is inside the independent adjacent ruins boundary.
-  const [w, , e] = observed.westWall;
-  flank(mesh, [w, e], level, 'west');
+  // The west flank starts at the tower return, leaving the tower side opening clear.
+  flank(mesh, observed.westWall.slice(1), level, 'west');
   piers(mesh, level);
   chancel(mesh, level);
 }

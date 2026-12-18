@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:d86dbce36ed5522887949cbecca0f17d625e9663bd206de959a3815931c18775",
   "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
-  "fixtureHash": "sha256:7f6f28b6ee9789493aba2adb8000cb511b3e6e56fece1ff5db9e9b81ac411093",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,12 +42,12 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:e379974d253d40ffd9eccaa2fe5edac3d7510b52a9a26a594e8be15796416b7a",
-      "bytes": 100680,
-      "gzipBytes": 29471,
-      "triangles": 949,
-      "cpuBytes": 94436,
-      "gpuBytes": 94436,
+      "hash": "sha256:7f1eeda031485fd1576102190d8bc709a98741f04bb1094fc6ac8ce0f9ca0388",
+      "bytes": 105624,
+      "gzipBytes": 32798,
+      "triangles": 988,
+      "cpuBytes": 99384,
+      "gpuBytes": 99384,
       "errorMeters": 12,
       "drawCalls": 5
     },
@@ -97,7 +104,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:d2ce9abf59065d0914e9ecbad2c84aabb5c8e2cda8c78f536fccbb5392c2e0ac",
+      "hash": "sha256:cbc32a09857b39ea31fa5532c1d43194625f67bd494e4b896611aca8fd5f00c0",
       "state": {
         "assetId": "molen.worldgen.structure.fortress_of_humaita",
         "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
@@ -107,7 +114,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 54232,
+        "triangles": 54163,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6e/6en/fortress_of_humaita/terrain-review.terrain.json",
@@ -136,8 +143,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 45,
+        "reviewCenter": [
+          -3055.845,
+          10.6592,
+          2704.3713
+        ],
+        "cameraFar": 40000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 366,
           "outlines": 59,
@@ -153,7 +168,7 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:1b1fac92afd02edced9f906d549a2d55d0f424db2237b9c2e860ac1d5e5d39e7",
+      "hash": "sha256:ce394bdfc967ea40f140a8414eef4dbd89d57787f4e3f0ffe9961bb808583005",
       "state": {
         "assetId": "molen.worldgen.structure.fortress_of_humaita",
         "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
@@ -163,7 +178,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54232,
+        "triangles": 54163,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6e/6en/fortress_of_humaita/terrain-review.terrain.json",
@@ -192,8 +207,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 45,
+        "reviewCenter": [
+          -3055.845,
+          10.6592,
+          2704.3713
+        ],
+        "cameraFar": 40000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 366,
           "outlines": 59,
@@ -209,7 +232,7 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:0a241fad0be30ea92de583a74381697dd408165617d970518c1ac7507a1bd5d3",
+      "hash": "sha256:aff3d0ca3e0c4d3fb19b5f1260ab7f3a65eddaa1bfa2f1a6707e391dd1c1bb94",
       "state": {
         "assetId": "molen.worldgen.structure.fortress_of_humaita",
         "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
@@ -219,7 +242,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 54232,
+        "triangles": 54163,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6e/6en/fortress_of_humaita/terrain-review.terrain.json",
@@ -248,8 +271,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 45,
+        "reviewCenter": [
+          -3055.845,
+          10.6592,
+          2704.3713
+        ],
+        "cameraFar": 40000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 366,
           "outlines": 59,
@@ -265,7 +296,7 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:165afc43f63e7ffcec25dc727df55fe01d2e9d8ccfcb787aaa55e67e682de1a7",
+      "hash": "sha256:181bad5d394462b09ba196c954c91645eba846a8135a266088792fde4b1c0955",
       "state": {
         "assetId": "molen.worldgen.structure.fortress_of_humaita",
         "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
@@ -275,7 +306,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54232,
+        "triangles": 54163,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6e/6en/fortress_of_humaita/terrain-review.terrain.json",
@@ -304,8 +335,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 45,
+        "reviewCenter": [
+          -3055.845,
+          10.6592,
+          2704.3713
+        ],
+        "cameraFar": 40000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 366,
           "outlines": 59,
@@ -321,7 +360,7 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:eae78fa35e44d4e86341f354d830df920ebdba3f8d6cff4f869f3dadb94c153d",
+      "hash": "sha256:e7f55faf7344220342fa64b47625c0e3a7adb76ecb8f4bc71c2961efd786430b",
       "state": {
         "assetId": "molen.worldgen.structure.fortress_of_humaita",
         "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
@@ -331,7 +370,7 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 45022,
+        "triangles": 44953,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6e/6en/fortress_of_humaita/terrain-review.terrain.json",
@@ -360,8 +399,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 45,
+        "reviewCenter": [
+          -3055.845,
+          10.6592,
+          2704.3713
+        ],
+        "cameraFar": 40000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 366,
           "outlines": 59,
@@ -377,7 +424,7 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:fce2293c880bdf845ed327712a1d3f07f8616e002d99bd0caa79764b8d9a76fb",
+      "hash": "sha256:868d3b460a80d44ed090b39b34d20eab61d0b088b79a482ff930f608cd1abb66",
       "state": {
         "assetId": "molen.worldgen.structure.fortress_of_humaita",
         "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
@@ -387,7 +434,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45022,
+        "triangles": 44953,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6e/6en/fortress_of_humaita/terrain-review.terrain.json",
@@ -416,8 +463,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 45,
+        "reviewCenter": [
+          -3055.845,
+          10.6592,
+          2704.3713
+        ],
+        "cameraFar": 40000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 366,
           "outlines": 59,
@@ -433,7 +488,7 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:5eb4fd2dd615d20bb414908656310a12ad55df8e96227b56d73bedee82cbb5f9",
+      "hash": "sha256:ae4eb384bd11fcedd92af2b8d35d55af1eba0ca8d5caa60125cd33e32057b8bf",
       "state": {
         "assetId": "molen.worldgen.structure.fortress_of_humaita",
         "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
@@ -443,7 +498,7 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 45022,
+        "triangles": 44953,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6e/6en/fortress_of_humaita/terrain-review.terrain.json",
@@ -472,8 +527,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 45,
+        "reviewCenter": [
+          -3055.845,
+          10.6592,
+          2704.3713
+        ],
+        "cameraFar": 40000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 366,
           "outlines": 59,
@@ -489,7 +552,7 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:206631fbd1fa57ffde197f8ad90342079afa181fd9f94af0b139c2158dab56fa",
+      "hash": "sha256:cb4eccff894a8365b802fa96f2a0e1f50c6085600fe65526373a8340ac83b49d",
       "state": {
         "assetId": "molen.worldgen.structure.fortress_of_humaita",
         "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
@@ -499,7 +562,7 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45022,
+        "triangles": 44953,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6e/6en/fortress_of_humaita/terrain-review.terrain.json",
@@ -528,8 +591,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 45,
+        "reviewCenter": [
+          -3055.845,
+          10.6592,
+          2704.3713
+        ],
+        "cameraFar": 40000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 366,
           "outlines": 59,
@@ -545,17 +616,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:f6408ced0238c069042dbf381dee965a7d83660b07f36563bf3edca99aee6161",
+      "hash": "sha256:765a258e68d547bcaf9c7dde9639578a7d7e8829021a46eb94b0d2732aeb268d",
       "state": {
         "assetId": "molen.worldgen.structure.fortress_of_humaita",
         "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
-        "lodHash": "sha256:e379974d253d40ffd9eccaa2fe5edac3d7510b52a9a26a594e8be15796416b7a",
+        "lodHash": "sha256:7f1eeda031485fd1576102190d8bc709a98741f04bb1094fc6ac8ce0f9ca0388",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42169,
+        "triangles": 42139,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6e/6en/fortress_of_humaita/terrain-review.terrain.json",
@@ -584,8 +655,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 45,
+        "reviewCenter": [
+          -3055.845,
+          10.6592,
+          2704.3713
+        ],
+        "cameraFar": 40000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 366,
           "outlines": 59,
@@ -601,17 +680,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:c76aaa7a9e39354a7e0867053dee2d8d8de7150d6f3f6e8fc29bad980b76f521",
+      "hash": "sha256:0ea8708c3020bc3c91f5384c26f10b0de60eadcdf0064ad6b7bdcd3cf2c4ab84",
       "state": {
         "assetId": "molen.worldgen.structure.fortress_of_humaita",
         "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
-        "lodHash": "sha256:e379974d253d40ffd9eccaa2fe5edac3d7510b52a9a26a594e8be15796416b7a",
+        "lodHash": "sha256:7f1eeda031485fd1576102190d8bc709a98741f04bb1094fc6ac8ce0f9ca0388",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42169,
+        "triangles": 42139,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6e/6en/fortress_of_humaita/terrain-review.terrain.json",
@@ -640,8 +719,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 45,
+        "reviewCenter": [
+          -3055.845,
+          10.6592,
+          2704.3713
+        ],
+        "cameraFar": 40000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 366,
           "outlines": 59,
@@ -657,17 +744,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:db43fcfac5333528987e96fe7a76117291cd37acb79fdd41e70ffc711cf6c30b",
+      "hash": "sha256:bd402d5f5542b602e59efd2e87d556b563017739078bc1548ced8490300f90d2",
       "state": {
         "assetId": "molen.worldgen.structure.fortress_of_humaita",
         "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
-        "lodHash": "sha256:e379974d253d40ffd9eccaa2fe5edac3d7510b52a9a26a594e8be15796416b7a",
+        "lodHash": "sha256:7f1eeda031485fd1576102190d8bc709a98741f04bb1094fc6ac8ce0f9ca0388",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42169,
+        "triangles": 42139,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6e/6en/fortress_of_humaita/terrain-review.terrain.json",
@@ -696,8 +783,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 45,
+        "reviewCenter": [
+          -3055.845,
+          10.6592,
+          2704.3713
+        ],
+        "cameraFar": 40000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 366,
           "outlines": 59,
@@ -713,17 +808,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:918ee13a8ef0e811c74415ead103849c7e4e24060158026676b32680e15389ab",
+      "hash": "sha256:a0613984365a6650b00c46138e1b49c9e31f07f397488ed9ed2451d31786c2be",
       "state": {
         "assetId": "molen.worldgen.structure.fortress_of_humaita",
         "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
-        "lodHash": "sha256:e379974d253d40ffd9eccaa2fe5edac3d7510b52a9a26a594e8be15796416b7a",
+        "lodHash": "sha256:7f1eeda031485fd1576102190d8bc709a98741f04bb1094fc6ac8ce0f9ca0388",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42169,
+        "triangles": 42139,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6e/6en/fortress_of_humaita/terrain-review.terrain.json",
@@ -752,8 +847,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 45,
+        "reviewCenter": [
+          -3055.845,
+          10.6592,
+          2704.3713
+        ],
+        "cameraFar": 40000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 366,
           "outlines": 59,
@@ -769,17 +872,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:68f2294186e8944d703098fba98dbf5ed83d5f071787d1c46dfaf87a060e6c6c",
+      "hash": "sha256:11a527a745396cc743ae68a103265b5cbcd848de9e0b882c4e5778778047d12b",
       "state": {
         "assetId": "molen.worldgen.structure.fortress_of_humaita",
         "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
-        "lodHash": "sha256:e379974d253d40ffd9eccaa2fe5edac3d7510b52a9a26a594e8be15796416b7a",
+        "lodHash": "sha256:7f1eeda031485fd1576102190d8bc709a98741f04bb1094fc6ac8ce0f9ca0388",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 35929,
+        "triangles": 35899,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6e/6en/fortress_of_humaita/terrain-review.terrain.json",
@@ -808,8 +911,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 45,
+        "reviewCenter": [
+          -3055.845,
+          10.6592,
+          2704.3713
+        ],
+        "cameraFar": 40000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 366,
           "outlines": 59,
@@ -825,7 +936,7 @@
     },
     {
       "path": "medium-fi/whole-fortress-and-outer-quadrilateral.png",
-      "hash": "sha256:23510100b9cff170adae250dd79c0f85e60c5f31191b019f628f37225307c08f",
+      "hash": "sha256:309be94d27b44b7eae222533393a019dae7a1183373ed2ae321455988a359e67",
       "state": {
         "assetId": "molen.worldgen.structure.fortress_of_humaita",
         "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
@@ -835,7 +946,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54232,
+        "triangles": 54163,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6e/6en/fortress_of_humaita/terrain-review.terrain.json",
@@ -864,8 +975,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 45,
+        "reviewCenter": [
+          -3055.845,
+          10.6592,
+          2704.3713
+        ],
+        "cameraFar": 40000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 366,
           "outlines": 59,
@@ -881,7 +1000,7 @@
     },
     {
       "path": "medium-fi/complete-riverfront-core-and-internal-buildings.png",
-      "hash": "sha256:0266f4e72aa0bea8958bb28fafab266e52a9f1d25c0e25925e8c620e536a9f24",
+      "hash": "sha256:b2014fa018d34f3fde2efd8de311a8cead5d18ae5e1304ce622f47c144509cf7",
       "state": {
         "assetId": "molen.worldgen.structure.fortress_of_humaita",
         "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
@@ -891,7 +1010,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54232,
+        "triangles": 54163,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6e/6en/fortress_of_humaita/terrain-review.terrain.json",
@@ -920,8 +1039,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 45,
+        "reviewCenter": [
+          -3055.845,
+          10.6592,
+          2704.3713
+        ],
+        "cameraFar": 40000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 366,
           "outlines": 59,
@@ -937,7 +1064,7 @@
     },
     {
       "path": "medium-fi/londres-arched-ports-vault-depth-and-earth-roof.png",
-      "hash": "sha256:12fa9542bbeffa406313851a8e55c837e917953dbec7710c05c55fedaa1cb7a6",
+      "hash": "sha256:a05c2882cdfaf7c907d603a480b8381298789442fb6d9f0393005e4cf13e5aeb",
       "state": {
         "assetId": "molen.worldgen.structure.fortress_of_humaita",
         "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
@@ -947,7 +1074,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54232,
+        "triangles": 54163,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6e/6en/fortress_of_humaita/terrain-review.terrain.json",
@@ -976,8 +1103,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 45,
+        "reviewCenter": [
+          -3055.845,
+          10.6592,
+          2704.3713
+        ],
+        "cameraFar": 40000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 366,
           "outlines": 59,
@@ -993,7 +1128,7 @@
     },
     {
       "path": "medium-fi/three-tower-san-carlos-open-front-arcade.png",
-      "hash": "sha256:5a4e7495015131996811854c70d6e727ae0d7ed67a01c4fcf3e176f8dbbab0ef",
+      "hash": "sha256:ed6c931d90eb3b7a318e7eda6a7bcc58350dbc0139ba06196a31ebdbb9a7a8a6",
       "state": {
         "assetId": "molen.worldgen.structure.fortress_of_humaita",
         "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
@@ -1003,7 +1138,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54232,
+        "triangles": 54163,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6e/6en/fortress_of_humaita/terrain-review.terrain.json",
@@ -1032,8 +1167,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 45,
+        "reviewCenter": [
+          -3055.845,
+          10.6592,
+          2704.3713
+        ],
+        "cameraFar": 40000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 366,
           "outlines": 59,
@@ -1049,17 +1192,17 @@
     },
     {
       "path": "medium-fi/fortress-core-skyline.png",
-      "hash": "sha256:ee3e8a7c06cfec5323b4b753324f8c8b6c38a218f4f1eb3dd55c699380f31202",
+      "hash": "sha256:6d4c4c6f842a6013b5869f939a86d570a6a78eb482c2de7891ff397a2b07a464",
       "state": {
         "assetId": "molen.worldgen.structure.fortress_of_humaita",
         "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
-        "lodHash": "sha256:e379974d253d40ffd9eccaa2fe5edac3d7510b52a9a26a594e8be15796416b7a",
+        "lodHash": "sha256:7f1eeda031485fd1576102190d8bc709a98741f04bb1094fc6ac8ce0f9ca0388",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42169,
+        "triangles": 42139,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6e/6en/fortress_of_humaita/terrain-review.terrain.json",
@@ -1088,8 +1231,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 45,
+        "reviewCenter": [
+          -3055.845,
+          10.6592,
+          2704.3713
+        ],
+        "cameraFar": 40000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 366,
           "outlines": 59,
@@ -1105,7 +1256,7 @@
     },
     {
       "path": "medium-fi/fortress-core-district.png",
-      "hash": "sha256:8131341d3c678e0fa43a33b9b916ef1b6735257e0ad1f697273f7f9dcc03d197",
+      "hash": "sha256:903d07848e3695cf8ab04618a7be5bb10d724f5ea88be4c2e78c9dc80bea14d9",
       "state": {
         "assetId": "molen.worldgen.structure.fortress_of_humaita",
         "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
@@ -1115,7 +1266,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45022,
+        "triangles": 44953,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6e/6en/fortress_of_humaita/terrain-review.terrain.json",
@@ -1144,8 +1295,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 45,
+        "reviewCenter": [
+          -3055.845,
+          10.6592,
+          2704.3713
+        ],
+        "cameraFar": 40000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 366,
           "outlines": 59,
@@ -1161,7 +1320,7 @@
     },
     {
       "path": "medium-fi/fortress-core-street.png",
-      "hash": "sha256:960ab95b1beeea8315d4d87d3e112d6bff1ab7835d2cf7686f3482a6467702fe",
+      "hash": "sha256:bb13c222dca9673c56ca9494af07f5b8a641ce3900dfa560b35e2ac5a71b4928",
       "state": {
         "assetId": "molen.worldgen.structure.fortress_of_humaita",
         "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
@@ -1171,7 +1330,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 52064,
+        "triangles": 51995,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6e/6en/fortress_of_humaita/terrain-review.terrain.json",
@@ -1200,8 +1359,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 45,
+        "reviewCenter": [
+          -3055.845,
+          10.6592,
+          2704.3713
+        ],
+        "cameraFar": 40000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 366,
           "outlines": 59,
@@ -1217,7 +1384,7 @@
     },
     {
       "path": "medium-fi/fortress-core-closeup.png",
-      "hash": "sha256:0266f4e72aa0bea8958bb28fafab266e52a9f1d25c0e25925e8c620e536a9f24",
+      "hash": "sha256:b2014fa018d34f3fde2efd8de311a8cead5d18ae5e1304ce622f47c144509cf7",
       "state": {
         "assetId": "molen.worldgen.structure.fortress_of_humaita",
         "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
@@ -1227,7 +1394,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54232,
+        "triangles": 54163,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6e/6en/fortress_of_humaita/terrain-review.terrain.json",
@@ -1256,8 +1423,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 45,
+        "reviewCenter": [
+          -3055.845,
+          10.6592,
+          2704.3713
+        ],
+        "cameraFar": 40000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 366,
           "outlines": 59,
@@ -1273,17 +1448,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:5e595c8617d1f8b0f915559c48ebaca54068a364c1413abbb86b27de8a16d2b9",
+      "hash": "sha256:bbc11a23242241900020d234122aab685e81d2ed0f8dc99cb15f234aca0b081e",
       "state": {
         "assetId": "molen.worldgen.structure.fortress_of_humaita",
         "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
-        "lodHash": "sha256:e379974d253d40ffd9eccaa2fe5edac3d7510b52a9a26a594e8be15796416b7a",
+        "lodHash": "sha256:7f1eeda031485fd1576102190d8bc709a98741f04bb1094fc6ac8ce0f9ca0388",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42169,
+        "triangles": 42139,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6e/6en/fortress_of_humaita/terrain-review.terrain.json",
@@ -1312,8 +1487,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 45,
+        "reviewCenter": [
+          -3055.845,
+          10.6592,
+          2704.3713
+        ],
+        "cameraFar": 40000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 366,
           "outlines": 59,
@@ -1329,7 +1512,7 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:fce2293c880bdf845ed327712a1d3f07f8616e002d99bd0caa79764b8d9a76fb",
+      "hash": "sha256:868d3b460a80d44ed090b39b34d20eab61d0b088b79a482ff930f608cd1abb66",
       "state": {
         "assetId": "molen.worldgen.structure.fortress_of_humaita",
         "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
@@ -1339,7 +1522,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45022,
+        "triangles": 44953,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6e/6en/fortress_of_humaita/terrain-review.terrain.json",
@@ -1368,8 +1551,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 45,
+        "reviewCenter": [
+          -3055.845,
+          10.6592,
+          2704.3713
+        ],
+        "cameraFar": 40000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 366,
           "outlines": 59,
@@ -1385,7 +1576,7 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:acc9d799d5a993b346fa6265a11fc5d6ac0c02e9cae1c4a3ef860713b8f0c72a",
+      "hash": "sha256:eee173ce0563e9f827da22e2b78e7cc5cc2240c82f04ea59185832b52cc1e133",
       "state": {
         "assetId": "molen.worldgen.structure.fortress_of_humaita",
         "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
@@ -1395,7 +1586,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 52064,
+        "triangles": 51995,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6e/6en/fortress_of_humaita/terrain-review.terrain.json",
@@ -1424,8 +1615,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 45,
+        "reviewCenter": [
+          -3055.845,
+          10.6592,
+          2704.3713
+        ],
+        "cameraFar": 40000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 366,
           "outlines": 59,
@@ -1441,7 +1640,7 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:2152dcde1873b252030980ce4b4288a66015037fcb1ed505421f1215937cd1db",
+      "hash": "sha256:d3923a5d74c5dac9489e63665bce89694a5411652eee5c918d0b25c9dd367111",
       "state": {
         "assetId": "molen.worldgen.structure.fortress_of_humaita",
         "runtimeHash": "sha256:1005eb058ce3e8417e8d5fde36dd66ac84ba337936feaba0c537a2388a244e99",
@@ -1451,7 +1650,7 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54232,
+        "triangles": 54163,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6e/6en/fortress_of_humaita/terrain-review.terrain.json",
@@ -1480,8 +1679,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 45,
+        "reviewCenter": [
+          -3055.845,
+          10.6592,
+          2704.3713
+        ],
+        "cameraFar": 40000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 366,
           "outlines": 59,

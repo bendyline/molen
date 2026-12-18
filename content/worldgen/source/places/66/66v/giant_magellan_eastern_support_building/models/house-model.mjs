@@ -172,31 +172,26 @@ export function buildHouse(o, _f, lod = 3) {
       if (p.length > 2 && Math.hypot(...p[0].map((v, j) => v - p.at(-1)[j])) < 1e-8) p.pop();
       if (p.length >= 3) face(o, 'wall', p, [n[0], 0, n[1]]);
     }
-    if (lod === 0) {
-      for (let f = 0; f < P.storeys; f++)
-        edgePanel(
-          o,
-          'glass',
-          a,
-          b,
-          0.5,
-          n,
-          L * 0.86,
-          0.025,
-          P.floor + f * floorStep + 0.9,
-          P.floor + f * floorStep + 1.9,
-          0.025,
-        );
-      continue;
-    }
     const count = Math.max(1, Math.floor(L / P.windowSpacing));
     for (let f = 0; f < P.storeys; f++)
       for (let j = 0; j < count; j++) {
         const t = (j + 0.5) / count;
-        if (f === 0 && i === P.entryEdge && Math.abs(t - 0.5) * L < 1.8) continue;
+        if (f === 0 && i === P.entryEdge && Math.abs(t - P.entryApproach.along) * L < 1.8) continue;
         const y = P.floor + f * floorStep + 0.85,
           w = P.windowWidth,
           h = P.windowHeight;
+        if (lod === 0) {
+          // A pair of triangles holds each opening at the same location as the closer tiers.
+          const start = t - w / (2 * L);
+          const end = t + w / (2 * L);
+          const at = (along, height) => [
+            a[0] + dx * along + n[0] * 0.035,
+            height,
+            a[1] + dz * along + n[1] * 0.035,
+          ];
+          face(o, 'glass', [at(start, y), at(end, y), at(end, y + h), at(start, y + h)], [n[0], 0, n[1]]);
+          continue;
+        }
         edgePanel(o, 'glass', a, b, t, n, w, 0.025, y, y + h, 0.035);
         if (lod >= 2) {
           edgePanel(o, 'trim', a, b, t, n, w + 0.14, 0.12, y - 0.07, y, 0.075);
@@ -239,14 +234,19 @@ export function buildHouse(o, _f, lod = 3) {
     dz = b[1] - a[1],
     L = Math.hypot(dx, dz),
     n = [(dz / L) * sg, (-dx / L) * sg];
-  edgePanel(o, 'glass', a, b, 0.5, n, 1.6, 0.035, P.floor + 0.02, P.floor + 2.15, 0.045);
+  const { along, landingDepth, tread, width, risers, rise, foundationBottom } = P.entryApproach;
+  edgePanel(o, 'glass', a, b, along, n, 1.6, 0.035, P.floor + 0.02, P.floor + 2.15, 0.045);
+  edgePanel(o, 'foundation', a, b, along, n, 1.8, landingDepth, foundationBottom, P.floor, landingDepth / 2);
+  for (let step = 1; step < risers; step++) {
+    const offset = landingDepth + (step - 0.5) * tread;
+    edgePanel(o, 'foundation', a, b, along, n, width, tread, foundationBottom, P.floor - rise * step, offset);
+  }
   if (lod >= 1) {
-    edgePanel(o, 'trim', a, b, 0.5, n, 1.85, 0.07, P.floor + 2.15, P.floor + 2.25, 0.07);
-    edgePanel(o, 'roof', a, b, 0.5, n, 2.15, 1.15, P.floor + 2.35, P.floor + 2.42, 0.58);
-    edgePanel(o, 'foundation', a, b, 0.5, n, 2.2, 0.95, P.floor - 0.2, P.floor, 0.5);
+    edgePanel(o, 'trim', a, b, along, n, 1.85, 0.07, P.floor + 2.15, P.floor + 2.25, 0.07);
+    edgePanel(o, 'roof', a, b, along, n, 2.15, 1.15, P.floor + 2.35, P.floor + 2.42, 0.58);
   }
   if (lod >= 2)
-    edgePanel(o, 'trim', a, b, 0.5, n, 0.04, 0.075, P.floor + 0.02, P.floor + 2.15, 0.08);
+    edgePanel(o, 'trim', a, b, along, n, 0.04, 0.075, P.floor + 0.02, P.floor + 2.15, 0.08);
   componentEvidence.push({
     lod,
     wholeOriginalSourceRing: true,
@@ -267,7 +267,8 @@ export const houseSkyline = (o, f) => buildHouse(o, f, 0),
   houseCloseup = (o, f) => buildHouse(o, f, 3);
 const root = 'content/worldgen/source/places/' + P.cell + '/' + P.model,
   span = Math.max(...P.nativeRing.map((p) => p[0])) - Math.min(...P.nativeRing.map((p) => p[0])),
-  camera = [span * 0.85, P.floor + span * 0.42, span * 0.8],
+  reach = Math.max(span, (P.roofTop - P.foundationBottom) * 1.18),
+  camera = [reach * 1.22, P.floor + reach * 0.62, reach * 1.16],
   look = [0, P.floor + (P.roofTop - P.floor) * 0.45, 0];
 export const houseModel = {
   id: P.model,
@@ -286,21 +287,26 @@ export const houseModel = {
     'Own source field fixed before initial corner-based nominal floor and retaining-base sections. Coarse hill grade is not a surveyed historic terrace; exact registration is approximate. Source frame/field remain unchanged.',
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-002.PROGRESS.md',
-  brief: P.limitations.join(' '),
+  brief: 'An independently mapped support building in the Giant Magellan Telescope personnel support area. Its modular exterior and higher-side concrete approach are schematic.',
   camera,
   lookAt: look,
   portableGroundY: P.floor - 0.18,
   mediumFiContext: {
-    scale: 0.12,
+    scale: Math.max(0.18, span / 75, (P.roofTop - P.foundationBottom) / 30),
     groundY: 0,
     terrain: { descriptor: 'terrain-review.terrain.json', heightmap: 'terrain-review.height.png' },
   },
   embeddedCanonicalGraphs: ['metal_painted', 'metal_corrugated', 'concrete_plain'],
   qaCameras: [
+    {
+      name: 'higher-side-entrance-and-grade',
+      position: [-17.49487,5.3004,1.10832],
+      lookAt: [-11.49313,3.0004,-1.88818],
+    },
     { name: 'whole-native-outline-estimated-modular-exterior', position: camera, lookAt: look },
     {
       name: 'whole-opposite-facade-and-original-returns',
-      position: [-span * 0.9, P.floor + span * 0.5, -span * 0.85],
+      position: [-reach * 1.12, P.floor + reach * 0.57, -reach * 1.1],
       lookAt: look,
     },
   ],

@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
 import { MeshBufferBuilder } from '../../../../../../../packages/worldgen/dist/kernel.mjs';
 import { validateAuthoredMesh } from '../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { hayashiDepartmentStore } from '../../../../../../../packages/worldgen/scripts/structure-hayashi-department-store.mjs';
@@ -15,15 +16,7 @@ const dir = new URL('.', import.meta.url),
   side = JSON.parse(fs.readFileSync(new URL('asset.json', runtime))),
   req = createRequire(new URL('packages/worldgen/package.json', root)),
   T = req('three'),
-  { GLTFLoader } = await import(req.resolve('three/addons/loaders/GLTFLoader.js'));
-assert.equal(
-  hashBytes(fs.readFileSync(new URL('terrain-grid.json', dir))),
-  'sha256:5ed45f12ed13d6bb6b74c158ebb44a5c41cea5160686b74eaa1a9815485c165e',
-);
-assert.equal(
-  hashBytes(fs.readFileSync(new URL('terrain-review.height.png', dir))),
-  'sha256:97de909c9f0445f6d511f260e1fdb40a53b1ac8d43ff01b33cb59df76fe62a0a',
-);
+  { GLTFLoader } = await import(pathToFileURL(req.resolve('three/addons/loaders/GLTFLoader.js')).href);
 const ring = frame.geometry.outline.slice(0, -1),
   r = ring,
   limits = [1000, 4000, 16000, 64000],
@@ -32,6 +25,9 @@ const ring = frame.geometry.outline.slice(0, -1),
   roofSamples = [],
   ground = read('terrain-grid.json'),
   heights = ground.heightsMeters;
+assert.equal(ground.sources[0].url, 'https://data.gov.tw/dataset/178729');
+assert.equal(ground.sourcePixelGroundSpacing, 20);
+assert.equal(hashBytes(fs.readFileSync(new URL('terrain-review.height.png', dir))), ground.reviewHeightfieldHash);
 function terrain(x, z) {
   const u = x - ground.origin[0],
     v = z - ground.origin[1],
@@ -268,6 +264,11 @@ for (let d = 0; d < 4; d++) {
   });
 }
 const contact = [];
+const foundationBottom = -0.6;
+const floor = 0.15;
+const entrance = [[10.3, -10.5], [10.65, -10.8], [11.05, -11.1], [11.45, -11.4], [11.85, -11.7], [12.25, -12]];
+const entranceGrade = entrance.map(([x, z]) => terrain(x, z));
+assert(entranceGrade.every((height) => height > foundationBottom && height < floor));
 for (let side = 0; side < r.length; side++) {
   const a = r[side],
     b = r[(side + 1) % r.length];
@@ -275,7 +276,7 @@ for (let side = 0; side < r.length; side++) {
     const x = a[0] + ((b[0] - a[0]) * i) / 40,
       z = a[1] + ((b[1] - a[1]) * i) / 40,
       h = terrain(x, z),
-      pass = h > -0.6 && h < 0.15;
+      pass = h > foundationBottom;
     contact.push({ x, z, ground: h, pass });
     if (!pass) failures.push({ name: 'ground contact', x, z, height: h });
   }
@@ -304,8 +305,11 @@ const report = {
   lodDifferences,
   terrainContact: {
     probes: contact.length,
-    ownFoundationBottom: -0.6,
-    ownFloor: 0.15,
+    ownFoundationBottom: foundationBottom,
+    ownFloor: floor,
+    mappedEntranceGrade: entranceGrade,
+    higherPerimeterProbes: contact.filter((p) => p.ground > floor).length,
+    referenceTerrain: ground.sources[0],
     relativeGroundRange: [
       Math.min(...contact.map((p) => p.ground)),
       Math.max(...contact.map((p) => p.ground)),
@@ -315,7 +319,7 @@ const report = {
   },
   failures,
   scope:
-    'Four actual imported LODs and source buffers. Native footprint coverage; true ground arcade, detailed balcony/porthole/rail/parapet openings; two roof wings and open fifth terrace. Opaque window backings checked separately. Existing floor/base and original independent source field; no terrain flattening, cutout or fitted pad. Detailed opening controls apply district/street/closeup; skyline uses ordinary opaque silhouette proxies. Photo-estimated exterior, not a measured height/roof plan, global geometric error bound or navigable interior.',
+    'Four actual imported LODs and source buffers. Native footprint coverage; true ground arcade, detailed balcony/porthole/rail/parapet openings; two roof wings and open fifth terrace. Opaque window backings checked separately. The open 20 m MOI fixture supports foundation contact and a dry corner approach. Outside the mapped entrance, some perimeter cells meet the façade above its floor. Detailed opening controls apply district/street/closeup; skyline uses ordinary opaque silhouette proxies. Photo-estimated exterior, not a measured height/roof plan, global geometric error bound or navigable interior.',
 };
 const out = process.argv.find((a) => a.startsWith('--out='))?.slice(6);
 if (out) fs.writeFileSync(out, `${JSON.stringify(report, null, 2)}\n`);

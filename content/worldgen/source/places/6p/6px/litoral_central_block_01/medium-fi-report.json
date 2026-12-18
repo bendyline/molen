@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:41ddc6a0257b2b9a363f6c067a4bf78f87b4ca584dfdf75885509ee34588e0a7",
   "runtimeHash": "sha256:eb6222124816b119a3f3a3ce6f834cc0126a36d0bd931c2c720cb726a540a6df",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -83,12 +90,12 @@
   ],
   "terrainFixture": {
     "descriptor": {
-      "path": "terrain-review.terrain.json",
-      "hash": "sha256:b061f3bded17a0e200874a372cf9bf9d4b54ab77fe67eebdee535e6db153d327"
+      "path": "terrain-bare-earth.terrain.json",
+      "hash": "sha256:4d1144bbf4a5d93e1fa125195ce8f7f6621e3bdfa722e3ffea5b147689219b11"
     },
     "heightmap": {
-      "path": "terrain-review.height.png",
-      "hash": "sha256:8faeccb9b1393c4b8b84fb9ca2ee8bc4625ed118e7743c5117295279e6a68540"
+      "path": "terrain-bare-earth.height.png",
+      "hash": "sha256:bcc22fb34ec48047c0353bbd3a49080784e72a7d2c77da08d94ef22dc81d970a"
     }
   },
   "fixtureEntities": [],
@@ -97,7 +104,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:d3d2750ff59e76ef95c6fed949bd6f3855a046162bc1b872c14db57aca94cd5e",
+      "hash": "sha256:27533037d06c1bf909d370b5e1af90372360a6efceb507cbf22cbb0b33c00065",
       "state": {
         "assetId": "molen.worldgen.structure.litoral_central_block_01",
         "runtimeHash": "sha256:eb6222124816b119a3f3a3ce6f834cc0126a36d0bd931c2c720cb726a540a6df",
@@ -108,10 +115,10 @@
         "mode": "economy",
         "drawCalls": 12,
         "triangles": 43996,
-        "groundY": -5,
+        "groundY": -2,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.height.png"
         },
         "position": [
           39.4612,
@@ -134,13 +141,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -8.5388,
+          1.135,
+          0.5135
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:87cf132e1e710f539721f44692df6e01fd6d0e348ac453ce00af6dd4e053f468",
+      "hash": "sha256:617e79349334e6a163020cf7e72b0aa7a6a53d8475c4b7c8a4f347d05b0b4dbf",
       "state": {
         "assetId": "molen.worldgen.structure.litoral_central_block_01",
         "runtimeHash": "sha256:eb6222124816b119a3f3a3ce6f834cc0126a36d0bd931c2c720cb726a540a6df",
@@ -151,10 +166,10 @@
         "mode": "high",
         "drawCalls": 12,
         "triangles": 43996,
-        "groundY": -5,
+        "groundY": -2,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.height.png"
         },
         "position": [
           39.4612,
@@ -177,13 +192,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -8.5388,
+          1.135,
+          0.5135
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:89e32c928bad1fdfa7f45b38992aea38fe6bfd4019e8448b571068ada15ad10d",
+      "hash": "sha256:338d75336bf75e6ee720ffd2a70a4654747e7569129a4aab8229d29ab78266de",
       "state": {
         "assetId": "molen.worldgen.structure.litoral_central_block_01",
         "runtimeHash": "sha256:eb6222124816b119a3f3a3ce6f834cc0126a36d0bd931c2c720cb726a540a6df",
@@ -194,10 +217,10 @@
         "mode": "economy",
         "drawCalls": 12,
         "triangles": 43996,
-        "groundY": -5,
+        "groundY": -2,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.height.png"
         },
         "position": [
           39.4612,
@@ -220,13 +243,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -8.5388,
+          1.135,
+          0.5135
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:8c3be2222b25168a99d0954e9eabbf9ed024371ebea3d38321b324d868ab864a",
+      "hash": "sha256:2258152d1b8757913f286a92be64ccf5009987c918a37cea0fe4bad8c28b2e8e",
       "state": {
         "assetId": "molen.worldgen.structure.litoral_central_block_01",
         "runtimeHash": "sha256:eb6222124816b119a3f3a3ce6f834cc0126a36d0bd931c2c720cb726a540a6df",
@@ -237,10 +268,10 @@
         "mode": "high",
         "drawCalls": 12,
         "triangles": 43996,
-        "groundY": -5,
+        "groundY": -2,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.height.png"
         },
         "position": [
           39.4612,
@@ -263,13 +294,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -8.5388,
+          1.135,
+          0.5135
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:95b2100ef6faf91143333f45ca3927621134fa8f6d5cad29b7ad8f0bc8ed5533",
+      "hash": "sha256:c0d14394557116dc77d5fc1a3d7efdf176b769f1b605160049f19a55f50ff684",
       "state": {
         "assetId": "molen.worldgen.structure.litoral_central_block_01",
         "runtimeHash": "sha256:eb6222124816b119a3f3a3ce6f834cc0126a36d0bd931c2c720cb726a540a6df",
@@ -280,10 +319,10 @@
         "mode": "economy",
         "drawCalls": 12,
         "triangles": 39246,
-        "groundY": -5,
+        "groundY": -2,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.height.png"
         },
         "position": [
           88.4612,
@@ -306,13 +345,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -8.5388,
+          1.135,
+          0.5135
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:ea2733223f3d489338dd627bcf1f628915329de7bda0122a0159fbf6bd9af5bb",
+      "hash": "sha256:5cb552308d806984b49596e912c96375786af55d28f3395d321a2a00047b17e5",
       "state": {
         "assetId": "molen.worldgen.structure.litoral_central_block_01",
         "runtimeHash": "sha256:eb6222124816b119a3f3a3ce6f834cc0126a36d0bd931c2c720cb726a540a6df",
@@ -323,10 +370,10 @@
         "mode": "high",
         "drawCalls": 12,
         "triangles": 39246,
-        "groundY": -5,
+        "groundY": -2,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.height.png"
         },
         "position": [
           88.4612,
@@ -349,13 +396,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -8.5388,
+          1.135,
+          0.5135
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:ef29c47296dab397ebd56414ca14379c9ba341e9dfbf65eaac3b51206cafbe27",
+      "hash": "sha256:65c3f3c35011b3d02dc89f79ca5c9d54dea0feb1ce23b52ae5f8aa50e80d9370",
       "state": {
         "assetId": "molen.worldgen.structure.litoral_central_block_01",
         "runtimeHash": "sha256:eb6222124816b119a3f3a3ce6f834cc0126a36d0bd931c2c720cb726a540a6df",
@@ -366,10 +421,10 @@
         "mode": "economy",
         "drawCalls": 12,
         "triangles": 39246,
-        "groundY": -5,
+        "groundY": -2,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.height.png"
         },
         "position": [
           88.4612,
@@ -392,13 +447,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -8.5388,
+          1.135,
+          0.5135
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:b1bda5b94d56267932e8edd0a035324ac521c10c95980fa888a8f66d9f3fce32",
+      "hash": "sha256:9b28c6feefeb3261939905c63a4e290417e4dfa4bcd612c0bb76bb14829cb083",
       "state": {
         "assetId": "molen.worldgen.structure.litoral_central_block_01",
         "runtimeHash": "sha256:eb6222124816b119a3f3a3ce6f834cc0126a36d0bd931c2c720cb726a540a6df",
@@ -409,10 +472,10 @@
         "mode": "high",
         "drawCalls": 12,
         "triangles": 39246,
-        "groundY": -5,
+        "groundY": -2,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.height.png"
         },
         "position": [
           88.4612,
@@ -435,13 +498,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -8.5388,
+          1.135,
+          0.5135
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:2abffa330913e236f5a618e13d274485ab239504ec96a7a42485d45c7836a229",
+      "hash": "sha256:47c70365ab07a5b55f26b437d383641f227b399c1b02b336af164cc74f3ffc6d",
       "state": {
         "assetId": "molen.worldgen.structure.litoral_central_block_01",
         "runtimeHash": "sha256:eb6222124816b119a3f3a3ce6f834cc0126a36d0bd931c2c720cb726a540a6df",
@@ -452,10 +523,10 @@
         "mode": "economy",
         "drawCalls": 11,
         "triangles": 39222,
-        "groundY": -5,
+        "groundY": -2,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.height.png"
         },
         "position": [
           185.4612,
@@ -478,13 +549,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -8.5388,
+          1.135,
+          0.5135
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:5add8298cf42af7a37cddf7eae42a332e0d10a44fb9e8be13f05d02b6c8ee34b",
+      "hash": "sha256:94d2d95e4205e963624e27164a3f8667cad1aa9c50fc4ef8831781da350566c0",
       "state": {
         "assetId": "molen.worldgen.structure.litoral_central_block_01",
         "runtimeHash": "sha256:eb6222124816b119a3f3a3ce6f834cc0126a36d0bd931c2c720cb726a540a6df",
@@ -495,10 +574,10 @@
         "mode": "high",
         "drawCalls": 11,
         "triangles": 39222,
-        "groundY": -5,
+        "groundY": -2,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.height.png"
         },
         "position": [
           185.4612,
@@ -521,13 +600,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -8.5388,
+          1.135,
+          0.5135
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:cff2ef16cf6225ba5f03dfc7350fe0620d3beebe8cdad3ff4b957ffec2dcfd49",
+      "hash": "sha256:e1dcb3b586352ad64d078b9e0e59202933544163c41e29a91a38f9deed2fcec5",
       "state": {
         "assetId": "molen.worldgen.structure.litoral_central_block_01",
         "runtimeHash": "sha256:eb6222124816b119a3f3a3ce6f834cc0126a36d0bd931c2c720cb726a540a6df",
@@ -538,10 +625,10 @@
         "mode": "economy",
         "drawCalls": 11,
         "triangles": 39222,
-        "groundY": -5,
+        "groundY": -2,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.height.png"
         },
         "position": [
           185.4612,
@@ -564,13 +651,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -8.5388,
+          1.135,
+          0.5135
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:fba7144bb97552d429e57123dd02abb0dd17c24756f8569fbb1a097334ecb679",
+      "hash": "sha256:11438c677826e534e0c6263d876cd14711efa9dc545082e240be181dd41843ae",
       "state": {
         "assetId": "molen.worldgen.structure.litoral_central_block_01",
         "runtimeHash": "sha256:eb6222124816b119a3f3a3ce6f834cc0126a36d0bd931c2c720cb726a540a6df",
@@ -581,10 +676,10 @@
         "mode": "high",
         "drawCalls": 11,
         "triangles": 39222,
-        "groundY": -5,
+        "groundY": -2,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.height.png"
         },
         "position": [
           185.4612,
@@ -607,13 +702,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -8.5388,
+          1.135,
+          0.5135
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:177c21a587fb9e50e2f9a5a0aeb3e95067b472e092fa6f610f87bd73ea33b09a",
+      "hash": "sha256:e713d27cde730efbda3618ed9f0dfa80b247af02eff62ad9817b2f4047d39aa5",
       "state": {
         "assetId": "molen.worldgen.structure.litoral_central_block_01",
         "runtimeHash": "sha256:eb6222124816b119a3f3a3ce6f834cc0126a36d0bd931c2c720cb726a540a6df",
@@ -624,10 +727,10 @@
         "mode": "economy",
         "drawCalls": 7,
         "triangles": 32982,
-        "groundY": -5,
+        "groundY": -2,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.height.png"
         },
         "position": [
           185.4612,
@@ -650,13 +753,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -8.5388,
+          1.135,
+          0.5135
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-independent-roofed-block-and-windows.png",
-      "hash": "sha256:e772f22c1d5e85221f6d1d03e197c0265f1637d1310acab032861d53937df3fc",
+      "hash": "sha256:c3161e32fee19b2341b063e081d81007641a395b07ee56ebc5232ec5009ed28e",
       "state": {
         "assetId": "molen.worldgen.structure.litoral_central_block_01",
         "runtimeHash": "sha256:eb6222124816b119a3f3a3ce6f834cc0126a36d0bd931c2c720cb726a540a6df",
@@ -667,10 +778,10 @@
         "mode": "high",
         "drawCalls": 12,
         "triangles": 43996,
-        "groundY": -5,
+        "groundY": -2,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.height.png"
         },
         "position": [
           71.92025647922823,
@@ -693,13 +804,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -8.5388,
+          1.135,
+          0.5135
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/opposite-closed-entry-and-roof.png",
-      "hash": "sha256:c4e37e77ccbf7d8b1ab6f36cfdba6bff1d39602de25609ade42b79f3dbc42e4e",
+      "hash": "sha256:4c0477c0e79d27baeaf5116ebd03dd490490fc5464c1a048c5bfe87b9e4afee9",
       "state": {
         "assetId": "molen.worldgen.structure.litoral_central_block_01",
         "runtimeHash": "sha256:eb6222124816b119a3f3a3ce6f834cc0126a36d0bd931c2c720cb726a540a6df",
@@ -710,10 +829,10 @@
         "mode": "high",
         "drawCalls": 12,
         "triangles": 43996,
-        "groundY": -5,
+        "groundY": -2,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.height.png"
         },
         "position": [
           -71.92025647922823,
@@ -736,13 +855,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -8.5388,
+          1.135,
+          0.5135
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-site-roofed-block-skyline.png",
-      "hash": "sha256:136fd219c809fb7b1ecd1376cf38f3bd675851987e28eb1ddda31d41e7423520",
+      "hash": "sha256:4003c2c396d7a7775c96c447aca61701ca722933fd7a5d293372ab38f1db164d",
       "state": {
         "assetId": "molen.worldgen.structure.litoral_central_block_01",
         "runtimeHash": "sha256:eb6222124816b119a3f3a3ce6f834cc0126a36d0bd931c2c720cb726a540a6df",
@@ -753,10 +880,10 @@
         "mode": "high",
         "drawCalls": 11,
         "triangles": 39222,
-        "groundY": -5,
+        "groundY": -2,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.height.png"
         },
         "position": [
           71.92025647922823,
@@ -779,13 +906,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -8.5388,
+          1.135,
+          0.5135
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-site-roofed-block-district.png",
-      "hash": "sha256:87014de330a23f4202de82f4cbb28dc9a4666f221ffad5463482a967c2297d55",
+      "hash": "sha256:ce9b962e357081c3e0b68f1bc8ed039e42896e60fc077232c1d9a604581d27fe",
       "state": {
         "assetId": "molen.worldgen.structure.litoral_central_block_01",
         "runtimeHash": "sha256:eb6222124816b119a3f3a3ce6f834cc0126a36d0bd931c2c720cb726a540a6df",
@@ -796,10 +931,10 @@
         "mode": "high",
         "drawCalls": 12,
         "triangles": 39246,
-        "groundY": -5,
+        "groundY": -2,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.height.png"
         },
         "position": [
           71.92025647922823,
@@ -822,13 +957,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -8.5388,
+          1.135,
+          0.5135
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-site-roofed-block-street.png",
-      "hash": "sha256:fdecdb9183602e6e06387560503761bd8704fa92444edfbc0f96070327dfc2e6",
+      "hash": "sha256:f9a63e47a97445bc0fcf84cbfb064c8c542004af2363bc204365b581af0f56ee",
       "state": {
         "assetId": "molen.worldgen.structure.litoral_central_block_01",
         "runtimeHash": "sha256:eb6222124816b119a3f3a3ce6f834cc0126a36d0bd931c2c720cb726a540a6df",
@@ -839,10 +982,10 @@
         "mode": "high",
         "drawCalls": 12,
         "triangles": 43156,
-        "groundY": -5,
+        "groundY": -2,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.height.png"
         },
         "position": [
           71.92025647922823,
@@ -865,13 +1008,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -8.5388,
+          1.135,
+          0.5135
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-site-roofed-block-closeup.png",
-      "hash": "sha256:e772f22c1d5e85221f6d1d03e197c0265f1637d1310acab032861d53937df3fc",
+      "hash": "sha256:c3161e32fee19b2341b063e081d81007641a395b07ee56ebc5232ec5009ed28e",
       "state": {
         "assetId": "molen.worldgen.structure.litoral_central_block_01",
         "runtimeHash": "sha256:eb6222124816b119a3f3a3ce6f834cc0126a36d0bd931c2c720cb726a540a6df",
@@ -882,10 +1033,10 @@
         "mode": "high",
         "drawCalls": 12,
         "triangles": 43996,
-        "groundY": -5,
+        "groundY": -2,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.height.png"
         },
         "position": [
           71.92025647922823,
@@ -908,13 +1059,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -8.5388,
+          1.135,
+          0.5135
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:7bcd5cf4c8cf066c3d8dec92b8ad896c55faf89803f23acea3d07dc91eeee01f",
+      "hash": "sha256:abccf029ef4a077844553e902bb205bb7f9a249e49ab9187aaf61e7e3c47658b",
       "state": {
         "assetId": "molen.worldgen.structure.litoral_central_block_01",
         "runtimeHash": "sha256:eb6222124816b119a3f3a3ce6f834cc0126a36d0bd931c2c720cb726a540a6df",
@@ -925,10 +1084,10 @@
         "mode": "high",
         "drawCalls": 11,
         "triangles": 39222,
-        "groundY": -5,
+        "groundY": -2,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.height.png"
         },
         "position": [
           88.4612,
@@ -951,13 +1110,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -8.5388,
+          1.135,
+          0.5135
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:ea2733223f3d489338dd627bcf1f628915329de7bda0122a0159fbf6bd9af5bb",
+      "hash": "sha256:5cb552308d806984b49596e912c96375786af55d28f3395d321a2a00047b17e5",
       "state": {
         "assetId": "molen.worldgen.structure.litoral_central_block_01",
         "runtimeHash": "sha256:eb6222124816b119a3f3a3ce6f834cc0126a36d0bd931c2c720cb726a540a6df",
@@ -968,10 +1135,10 @@
         "mode": "high",
         "drawCalls": 12,
         "triangles": 39246,
-        "groundY": -5,
+        "groundY": -2,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.height.png"
         },
         "position": [
           88.4612,
@@ -994,13 +1161,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -8.5388,
+          1.135,
+          0.5135
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:4c846f8e166a076bf405afbe75290cd4a1964f17413dcd62746971bf2ea53210",
+      "hash": "sha256:cc3a78b9ef0a2558d68bd2e6e8566664ac4d2055e0d3f620ed3e8f094188c9f5",
       "state": {
         "assetId": "molen.worldgen.structure.litoral_central_block_01",
         "runtimeHash": "sha256:eb6222124816b119a3f3a3ce6f834cc0126a36d0bd931c2c720cb726a540a6df",
@@ -1011,10 +1186,10 @@
         "mode": "high",
         "drawCalls": 12,
         "triangles": 43156,
-        "groundY": -5,
+        "groundY": -2,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.height.png"
         },
         "position": [
           88.4612,
@@ -1037,13 +1212,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -8.5388,
+          1.135,
+          0.5135
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c73463dc2b580eb99b5c40809f1c6f70aaa8e36f2d955371bfaeede6a436b19d",
+      "hash": "sha256:cb541ebbf4b8dbb0ad05e95305dfa41c4f1d0ca45a95cab54ce1b6c3f8b6eda3",
       "state": {
         "assetId": "molen.worldgen.structure.litoral_central_block_01",
         "runtimeHash": "sha256:eb6222124816b119a3f3a3ce6f834cc0126a36d0bd931c2c720cb726a540a6df",
@@ -1054,10 +1237,10 @@
         "mode": "high",
         "drawCalls": 12,
         "triangles": 43996,
-        "groundY": -5,
+        "groundY": -2,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/6p/6px/litoral_central_block_01/terrain-bare-earth.height.png"
         },
         "position": [
           88.4612,
@@ -1080,8 +1263,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -8.5388,
+          1.135,
+          0.5135
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

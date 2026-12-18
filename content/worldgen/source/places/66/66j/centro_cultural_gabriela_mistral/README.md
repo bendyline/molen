@@ -1,9 +1,7 @@
 # Centro Cultural Gabriela Mistral
 
-Two glass volumes behind perforated weathering-steel screens share a broad canopy over the open Plaza Central.
+Two glazed halls share a serrated canopy and an open passage to Alameda. Perforated weathering-steel screens, pale concrete piers and schematic rooftop solar banks depict the occupied Phase I building.
 
-The model covers the operating Phase I volumes and the open central passage. The unfinished Phase II theatre building is outside the model extent.
-
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
+[Site reference](site-reference.json) records the open footprint, proposed orientation and unresolved terrain transition. [Source rights](reference-rights/sources.json) lists the licensed architecture photographs, open data and published facts. Geographic review remains pending.
 
 `node content/worldgen/source/places/66/66j/centro_cultural_gabriela_mistral/models/generate.mjs`

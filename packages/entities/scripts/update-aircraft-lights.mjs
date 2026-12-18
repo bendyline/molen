@@ -34,6 +34,19 @@ profiles.set('p-51', {
   width: 1,
 });
 profiles.set('oh-6', { id: 'molen.entities.aircraft.oh6', category: 'helicopter', width: 1.4 });
+// No wings or gear to probe. The side lanterns, tailboard jewels and team lantern
+// are the lamp fittings, in the same frame as the model's runner contact.
+profiles.set('santas-sleigh', {
+  id: 'molen.entities.aircraft.santas_sleigh',
+  lights: [
+    { id: 'port', kind: 'navLeft', position: [0.721, 1.487, -4.579] },
+    { id: 'starboard', kind: 'navRight', position: [-0.721, 1.487, -4.579] },
+    { id: 'tail', kind: 'navTail', position: [0.479, 0.986, -6.932] },
+    { id: 'tail-right', kind: 'navTail', position: [-0.479, 0.986, -6.932] },
+    { id: 'leader', kind: 'beacon', position: [0, 1.32, 6.98], pattern: false, radius: 0.28 },
+    { id: 'bow', kind: 'landing', position: [0, 1.049, -4.483], color: '#ffe2b4' },
+  ],
+});
 profiles.set('airliner', {
   id: 'molen.entities.aircraft.airliner',
   category: 'airliner',
@@ -61,7 +74,9 @@ for (const slug of (await readdir(sources)).sort()) {
     bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
     '',
   );
-  const entry = planAircraftLights(scene, definition.components.aircraft.spec, profile);
+  const entry = profile.lights
+    ? { lights: profile.lights }
+    : planAircraftLights(scene, definition.components.aircraft.spec, profile);
   scene.traverse((node) => node.geometry?.dispose());
   // The catalog must still validate with them.
   const merged = structuredClone(document);

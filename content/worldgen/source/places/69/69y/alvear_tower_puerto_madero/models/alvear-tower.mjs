@@ -24,24 +24,23 @@ export const surfaces = {
   },
 };
 
-const glaze = rgb('7d8f94');
-const tallWindow = rgb('6e8c97');
-const darkRibbon = rgb('7d898b');
-const lobbyGlass = rgb('6d8086');
-const softGlass = rgb('94a6a6');
-const ivory = rgb('e4e3d9');
-const cream = rgb('d5d6cd');
+const glaze = rgb('667b84');
+const tallWindow = rgb('5e7886');
+const darkRibbon = rgb('67757b');
+const lobbyGlass = rgb('667980');
+const softGlass = rgb('8b9ca0');
+const ivory = rgb('e5e5df');
+const cream = rgb('d7d9d6');
 const dark = rgb('424950');
-const brass = rgb('be9b55');
 const roofStone = rgb('aaa89e');
 const lightStone = rgb('c4bcab');
-const warmFabric = rgb('e2d8c2');
+const translucentFabric = rgb('dce1dc');
 const tint = (color, amount) => color.map((v) => v * amount);
 const plans = [
   { base: 11.1, top: 92, rise: 20, ring: site.rings[1] },
   { base: 92, top: 116, rise: 6, ring: site.rings[2] },
   { base: 116, top: 149, rise: 8, ring: site.rings[3] },
-  { base: 149, top: 219.3, rise: 18, ring: site.rings[4] },
+  { base: 149, top: 218.4, rise: 18, ring: site.rings[4] },
 ];
 
 function panel(out, slot, points, color) {
@@ -137,7 +136,7 @@ function residentialFloors(out, span, detail) {
       const ratio = ribbon ? 0.15 : 0.6;
       const sill = y + rise * ratio;
       smooth(y, sill, 0, ribbon ? darkRibbon : tint(ivory, 0.95 + (i % 3) * 0.024), 'frame');
-      const windowTone = detail ? glaze : tint(ivory, 0.8);
+      const windowTone = detail ? glaze : tint(glaze, 1.22);
       smooth(
         sill,
         y + rise,
@@ -175,101 +174,103 @@ function residentialFloors(out, span, detail) {
 }
 
 function crown(out, detail) {
-  const segments = [12, 20, 28, 40][detail];
+  const segments = [12, 24, 40, 64][detail];
   const samples = Array.from({ length: segments }, (_, i) => {
     const a = (-2 * Math.PI * i) / segments;
     const x = Math.cos(a);
     const z = Math.sin(a);
-    return { x: 2.3 + x * 10.4, z: 0.7 + z * 13.7, y: 228.4 + (6.8 * (z + 1)) / 2 };
+    return { x: 2.3 + x * 10.4, z: 0.7 + z * 13.7, y: 232.7 + (2.5 * (z + 1)) / 2 };
   });
+  const collarBase = plans.at(-1).top;
+  const trimBase = 220.1;
   for (let i = 0; i < samples.length; i++) {
     const a = samples[i],
       b = samples[(i + 1) % samples.length];
     const ia = [2.3 + (a.x - 2.3) * 0.91, a.y - 0.16, 0.7 + (a.z - 0.7) * 0.91];
     const ib = [2.3 + (b.x - 2.3) * 0.91, b.y - 0.16, 0.7 + (b.z - 0.7) * 0.91];
+    panel(out, 'glass', [
+      [a.x, collarBase, a.z], [b.x, collarBase, b.z], [b.x, trimBase, b.z], [a.x, trimBase, a.z],
+    ], tint(glaze, 0.76));
     panel(
       out,
       'frame',
       [
-        [a.x, 218.5, a.z],
-        [b.x, 218.5, b.z],
+        [a.x, trimBase, a.z],
+        [b.x, trimBase, b.z],
         [b.x, b.y, b.z],
         [a.x, a.y, a.z],
       ],
       ivory,
     );
     panel(out, 'frame', [[a.x, a.y, a.z], [b.x, b.y, b.z], ib, ia], cream);
-    panel(out, 'frame', [ia, ib, [ib[0], 220.9, ib[2]], [ia[0], 220.9, ia[2]]], cream);
+    panel(out, 'frame', [ia, ib, [ib[0], trimBase + 0.3, ib[2]], [ia[0], trimBase + 0.3, ia[2]]], cream);
   }
   floorCap(
     out,
     samples.map((a) => [a.x, a.z]),
-    220.93,
+    trimBase + 0.3,
     roofStone,
   );
   if (detail > 0) {
-    box(out, 'roof', [-2.8, 220.9, -5.6], [5.4, 223.6, 5.0], roofStone);
-    box(out, 'frame', [-1.25, 223.6, -4.2], [3.9, 224.05, 3.4], cream);
+    box(out, 'roof', [-2.8, trimBase + 0.25, -5.6], [5.4, trimBase + 2.4, 5.0], roofStone);
+    box(out, 'frame', [-1.25, trimBase + 2.4, -4.2], [3.9, trimBase + 2.82, 3.4], cream);
   }
 }
 
-const canopyPoint = (u, v) => {
-  const x = 14.9 + 15.58 * u;
-  const midpoint = 1.24 + 0.23 * u;
-  const half = 5.5 + 0.69 * Math.sin(Math.PI * u);
-  const z = midpoint + half * v;
-  const curve = 1 + 0.62 * Math.sin(Math.PI * u);
-  return [x, 6.22 + u * 0.43 + curve * (1 - v * v) * 0.68, z];
-};
+const canopyRoot = 14.15;
+const canopySpan = 14.5;
+const canopyShape = [
+  [0, -5.55], [3.4, -6.57], [8.2, -6.83], [12.1, -6.01], [14.5, -4.39],
+  [14.5, 4.39], [12.1, 6.01], [8.2, 6.83], [3.4, 6.57], [0, 5.55],
+];
+const canopyOpenings = [
+  [[0.54, -4.89], [2.0, -5.79], [4.65, -5.97], [4.31, 5.82], [1.73, 5.36], [0.54, 4.87]],
+  [[5.32, -6.01], [7.79, -6.09], [9.35, -5.73], [9.62, 5.59], [7.87, 6.28], [5.35, 6.07]],
+  [[9.99, -5.71], [11.88, -5.42], [13.83, -4.04], [13.94, 3.96], [12.03, 5.23], [10.22, 5.55]],
+];
+
+function canopyPoint([x, z], offset = 0) {
+  const along = x / canopySpan;
+  return [canopyRoot + x, 6.37 + 0.27 * along + 0.55 * (1 - (z * z) / 49) + offset, z];
+}
+
+function canopySurface(out, outline, holes, depth, slot, color, up) {
+  const points = [outline, ...holes].flat();
+  const starts = [];
+  let length = outline.length;
+  for (const hole of holes) {
+    starts.push(length);
+    length += hole.length;
+  }
+  const indices = earcut(points.flat(), starts);
+  for (let index = 0; index < indices.length; index += 3) {
+    const vertices = indices.slice(index, index + 3).map((vertex) => canopyPoint(points[vertex], depth));
+    if ((normalFor(...vertices)[1] > 0) !== up) vertices.reverse();
+    triangle(out, slot, vertices, color);
+  }
+}
 
 function canopy(out, detail) {
-  const stations = detail ? [0, 0.18, 0.38, 0.57, 0.77, 1] : [0, 0.35, 0.68, 1];
-  for (const side of [-1, 1]) {
-    for (let i = 0; i < stations.length - 1; i++) {
-      beam(
-        out,
-        'frame',
-        canopyPoint(stations[i], side),
-        canopyPoint(stations[i + 1], side),
-        0.93,
-        0.46,
-        ivory,
-      );
+  const edge = detail > 0 ? canopyShape : canopyShape.filter((_, index) => index !== 2 && index !== 7);
+  const openings = detail > 0 ? canopyOpenings : [];
+  const thickness = 0.36;
+  canopySurface(out, edge, openings, 0, 'stone', ivory, true);
+  canopySurface(out, edge, openings, -thickness, 'stone', cream, false);
+  for (const ring of [edge, ...openings]) {
+    for (let index = 0; index < ring.length; index++) {
+      const a = ring[index];
+      const b = ring[(index + 1) % ring.length];
+      const side = [canopyPoint(a), canopyPoint(b), canopyPoint(b, -thickness), canopyPoint(a, -thickness)];
+      if (ring !== edge) side.reverse();
+      panel(out, 'stone', side, ivory);
     }
   }
-  const ribs = detail ? [-1, -0.52, -0.05, 0.41, 1] : [-1, 0, 1];
-  for (const edge of [0, 1]) {
-    for (let i = 0; i < ribs.length - 1; i++) {
-      beam(
-        out,
-        'frame',
-        canopyPoint(edge, ribs[i]),
-        canopyPoint(edge, ribs[i + 1]),
-        0.83,
-        0.44,
-        ivory,
-      );
+  for (const ring of openings) canopySurface(out, ring, [], -thickness * 0.48, 'infill', translucentFabric, true);
+  if (detail > 1) {
+    for (const z of [-4.9, 4.9]) {
+      const root = canopyPoint([0.36, z], -thickness);
+      beam(out, 'stone', [13.73, 5.97, z], root, 0.36, 0.42, cream);
     }
-  }
-  for (let i = 0; i < stations.length - 1; i++) {
-    for (let j = 0; j < ribs.length - 1; j++) {
-      const u0 = stations[i],
-        u1 = stations[i + 1],
-        v0 = ribs[j],
-        v1 = ribs[j + 1];
-      const a = canopyPoint(u0, v0),
-        b = canopyPoint(u0, v1),
-        c = canopyPoint(u1, v1),
-        d = canopyPoint(u1, v0);
-      panel(out, 'infill', [a, b, c, d], warmFabric);
-      if (detail > 0) {
-        beam(out, 'frame', a, (i + j) % 2 === 0 ? c : d, 0.29, 0.2, cream);
-        if (detail > 1 && i > 0) beam(out, 'frame', d, c, 0.4, 0.25, ivory);
-      }
-    }
-  }
-  for (const z of [-3.9, 6.7]) {
-    box(out, 'frame', [18.15, -0.5, z - 0.28], [18.71, 6.61, z + 0.28], dark);
   }
 }
 
@@ -282,18 +283,12 @@ function lobby(out, detail) {
   box(out, 'stone', [13.38, -0.46, -3.1], [16.24, 0.12, 3.19], lightStone);
   box(out, 'glass', [13.83, 0.12, -3.02], [14.05, 5.94, 3.05], softGlass);
   box(out, 'frame', [13.78, 5.82, -3.05], [14.23, 6.11, 3.07], dark);
-  box(out, 'frame', [14.02, 7.39, -2.42], [14.21, 9.95, 2.37], dark);
   if (detail > 0) {
     for (const z of [-5.9, -4.0, -2.86, -0.94, 0.99, 2.87, 4.1, 5.55]) {
       const x = Math.abs(z) > 3.01 ? 15.01 : 14.03;
       const width = Math.abs(z) > 3.01 ? 0.32 : 0.085;
       box(out, 'frame', [x - width, 0.14, z - width], [x + width, 10.61, z + width], cream);
     }
-    for (const side of [-1, 1]) {
-      beam(out, 'frame', [14.26, 8.04, side * 0.8], [14.26, 9.28, 0], 0.13, 0.08, brass);
-    }
-    beam(out, 'frame', [14.26, 8.49, -0.51], [14.26, 8.49, 0.51], 0.13, 0.08, brass);
-    beam(out, 'frame', [14.29, 8.39, 0], [14.29, 8.88, 0], 0.074, 0.05, brass);
   }
   canopy(out, detail);
 }

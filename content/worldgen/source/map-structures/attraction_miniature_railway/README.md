@@ -42,7 +42,7 @@ Original deterministic geometry from `packages/worldgen/scripts/attraction-minia
 helpers in `attraction-structure-kit.mjs`; no downloaded mesh, photograph or texture. Shared
 material graphs (gravel, metal_painted, wood_plain, stone_ashlar) carry the
 surfaces with metric repeat UVs and vertex tints from the palette in `spec.json`.
-11,798 source triangles, 26,672 vertices, 5 materials, 1,105,092 bytes. Source SHA-256: `sha256:aaa3311adea558c878aacdd522c836da27747230c2cc739897a24ba61dd41c44`.
+10,658 source triangles, 24,392 vertices, 5 materials, 1,009,332 bytes. Source SHA-256: `sha256:b4ab5111c8d738a8841a7210a0bb937c882d444758e4ff8de9f6dee5a1418569`.
 
 Regenerate with `node packages/worldgen/scripts/generate-attraction-structures.mjs --ids=attraction_miniature_railway`
 (`--check` verifies the committed outputs), then import with

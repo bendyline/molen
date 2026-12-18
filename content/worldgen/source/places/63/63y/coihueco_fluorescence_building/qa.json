@@ -2,14 +2,15 @@
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.coihueco_fluorescence_building",
   "status": "completed",
-  "reviewedOn": "2026-11-01",
+  "reviewedOn": "2026-12-17",
   "reviewedBy": "Codex",
-  "inputHash": "sha256:972f242061ae1a701f0a7b503feac5d24013f9e1a8a99e76363531001370038e",
-  "sourceHash": "sha256:cfa0fdaf9c14faba5d8b476a27907735713a7460ff40408fdd0d0b2612b69218",
-  "runtimeHash": "sha256:01b6f5f381c148ec56b11b5317e5bf1e5fd2b75d2f21f7b0ad17b0c2da5b3979",
+  "inputHash": "sha256:6cfae51a6e87f9c6d49c1b3d14e4576175ea61ce5fc3eb18fa643ba3c6477e5e",
+  "sourceHash": "sha256:457cf15b3c1e7f5c204378bb40e3c1ec29843b08cba60373980b22a8baa9173f",
+  "runtimeHash": "sha256:06929c48cb82eec1d3902850aab20f57d30fba3895e7bd8d6c183b12da153a15",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:663facd298c1e63d7f697d3a1900fe00bff249fe601c1e46fe2d1604a7f64079",
+    "inputHash": "sha256:6cfae51a6e87f9c6d49c1b3d14e4576175ea61ce5fc3eb18fa643ba3c6477e5e",
+    "captureReportHash": "sha256:c00163bfbee1840ad111c33eafa249df5c178d2f06b28b9eff4faa49751cf980",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -17,27 +18,147 @@
       "shots/turntable/angle_2.png",
       "shots/turntable/angle_3.png",
       "shots/whole-six-telescope-curved-facade.png",
+      "shots/opposite-curved-facade-and-shutter-joints.png",
       "shots/whole-backwall-roof-service-entry.png"
     ],
-    "notes": "Personally inspected all7 current portable frames: whole eleven-corner semicircular building, ten curved-side facade segments/long backwall/full roof/foundation, all six paired closed telescope shutters and rear entry/vents. Whole turntables and front/back cameras contain entire building; coping/frames/hardware present. Exact height/roof/section/facade/finish estimates retained; no photo-derived appearance claim."
+    "inspectedFrameHashes": [
+      {
+        "path": "preview.png",
+        "hash": "sha256:c5c9214acd437bf5836b0d1ffb20810da1b649be6bf95919a34be2a09eca2d7f"
+      },
+      {
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:6a8d9864d3459197bf4c0bbd3cf54443cde07944f8e6c237d41c3e5c634c159e"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:94d3addb77f4e82c644b5433d0513ebadc6ea214b3f55a024f9a951087d50630"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:a05a15fbed477631a295a76a9b7ba19c7af635ec5ea9cc410d9fd68fb10a65cb"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:d736c42b257d09aff3c5f10f5618bdaf1f055380dbc2efb08a5061bb3405332e"
+      },
+      {
+        "path": "shots/whole-six-telescope-curved-facade.png",
+        "hash": "sha256:5261c84d0835ddbf57a286ccd755a6c0a58fe36892e2a9f4032d1e2febc474cd"
+      },
+      {
+        "path": "shots/opposite-curved-facade-and-shutter-joints.png",
+        "hash": "sha256:27adbbceb994306e78583a462ac525b3f5fe730cfbf01902d856faa3f730487a"
+      },
+      {
+        "path": "shots/whole-backwall-roof-service-entry.png",
+        "hash": "sha256:a174a0ea0abd027395c5abf16b424d753e09f926ef3f606b508dbfb7759fcea8"
+      }
+    ],
+    "notes": "The current preview and four rotations show the whole low semicircular building and its shallow continuous roof. Two complementary facade angles show the paired shutter leaves fixed to individual wall facets without projecting past a corner. The rear view keeps the long service wall and roof edge in frame.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=coihueco_fluorescence_building --reflections --antialias --fit-shadows"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:ef26a7b7703b44d27e6f55b7cc392df98decbb254f8020472d213c49ea7db885",
+    "inputHash": "sha256:6cfae51a6e87f9c6d49c1b3d14e4576175ea61ce5fc3eb18fa643ba3c6477e5e",
+    "captureReportHash": "sha256:6896379632dd3e423a4b9e65a121d2f8068b0521500b036ea539ee9875c4dde7",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
       "shots/shared/angle-2.png",
       "shots/shared/angle-3.png",
       "shots/shared/whole-six-telescope-curved-facade.png",
+      "shots/shared/opposite-curved-facade-and-shutter-joints.png",
       "shots/shared/whole-backwall-roof-service-entry.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Personally inspected all7 current shared frames, including north-up original footprint overlay. All11nativecorners/entire roof/allwalls/six shutters match geographic footprint; plaster/standing-seam roof/painted trim/concrete shared materials bind correctly. Full front/back angles and details visible. Flat host is not surveyed contact evidence."
+    "inspectedFrameHashes": [
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:99d7a185802a977ad5bef1484e47fee1dd7fbf3d08d9491a0e0f211659896271"
+      },
+      {
+        "path": "shots/shared/angle-1.png",
+        "hash": "sha256:b3edb5fa36fef23289497ed1958604b7aef3891eeb4b071c5f9fb4d96a8cd6a8"
+      },
+      {
+        "path": "shots/shared/angle-2.png",
+        "hash": "sha256:9fd1e244ca5d0a2b4630ade7bfddd2a6edf5a279828c470b86fb97831fa7fa80"
+      },
+      {
+        "path": "shots/shared/angle-3.png",
+        "hash": "sha256:e73800222ff01a44742ff07681b5e34cfeede318d9dba74c15e76a1a3fe6131c"
+      },
+      {
+        "path": "shots/shared/whole-six-telescope-curved-facade.png",
+        "hash": "sha256:5f575215662ba6725b4ea7c72b25eb4fc7fce124a867ca2b1d41efb0b7cd1ddd"
+      },
+      {
+        "path": "shots/shared/opposite-curved-facade-and-shutter-joints.png",
+        "hash": "sha256:56cb80c71d2462ee525e960ba9892bf4c33cbaf2f1639b05c349a7d7dc450e40"
+      },
+      {
+        "path": "shots/shared/whole-backwall-roof-service-entry.png",
+        "hash": "sha256:fc976f8c60b344740f2ab94e70cd09611971a6842f000c970e71d3ff45342f22"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:fc53e1b3cebaa00402a71deb25957ef1a26ea5c15e237c6b66f54d608a73a876"
+      }
+    ],
+    "notes": "The shared-material angles show light gray standing-seam roofing, soft off-white walls toward daylight, gray shaded walls and subdued gray-green shutters and rear entries. The two wider facade cameras show the completed shutter joints around the curving shell. The north-up placement view follows the original rotated semicircular OSM outline.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=coihueco_fluorescence_building --reflections --adaptive-clipping --target-only --bounded-placement",
+    "materialGraphs": {
+      "matgraph:molen.worldgen.material.plaster_lime": {
+        "path": "materials/plaster_lime.matgraph.json",
+        "hash": "sha256:6fd11cfb3e828b576e578676b086ac725efde3e690d3ad77276d5b2d6a56867b"
+      },
+      "matgraph:molen.worldgen.material.metal_standing_seam": {
+        "path": "materials/metal_standing_seam.matgraph.json",
+        "hash": "sha256:d6c852efae1a3f20609dcca277110e774af539a79579dbd73533118a9c64f51d"
+      },
+      "matgraph:molen.worldgen.material.metal_painted": {
+        "path": "materials/metal_painted.matgraph.json",
+        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+      },
+      "matgraph:molen.worldgen.material.concrete_plain": {
+        "path": "materials/concrete_plain.matgraph.json",
+        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
+      }
+    },
+    "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+    "placementHash": "sha256:acb846b95499d640a4f1809724eea3594bfb4e92ea93bc36d42f5df62b104ac8",
+    "colorReview": {
+      "status": "passed",
+      "notes": "The rear matched-camera authored and neutral-tone frames match exactly. Neutral daylight shows the same pale gray roof and cool shaded rear wall, and front light lifts the wall toward warm off-white. The placed views preserve the subdued shutter and rear-entry contrasts. The wall tint was softened from beige and the roof lightened modestly. The 2025 CC BY-SA site comparison supports the muted palette, with exact earlier finishes estimated.",
+      "matchedCamera": {
+        "camera": "whole-backwall-roof-service-entry",
+        "reportHash": "sha256:f1be22f43fed011a2adbad815fad4804b117811ecc58b410403825f210706348",
+        "frames": [
+          {
+            "file": "01-authored-preview.png",
+            "hash": "sha256:247eaf117bc42fc6ec0b9be7b95e3265d0fd3aaad1bb9fdfd28e69c71422dfdf"
+          },
+          {
+            "file": "02-neutral-tone-mapping.png",
+            "hash": "sha256:247eaf117bc42fc6ec0b9be7b95e3265d0fd3aaad1bb9fdfd28e69c71422dfdf"
+          },
+          {
+            "file": "03-neutral-daylight.png",
+            "hash": "sha256:e0b39d4858506c5413e1ce130e8769755d11a8f32399c6439182b8b9bbfeeafa"
+          },
+          {
+            "file": "04-neutral-front-light.png",
+            "hash": "sha256:8a8cbaf93fda12842b41a28a27a2b68470a3eb03e5549f454353ad1ce0e8aae5"
+          }
+        ]
+      }
+    }
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:b6f82c7fc66e23c87a5ae0b93eab0336505e10f1aa0670022ce0eadf2a821064",
+    "inputHash": "sha256:6cfae51a6e87f9c6d49c1b3d14e4576175ea61ce5fc3eb18fa643ba3c6477e5e",
+    "captureReportHash": "sha256:6bce9e9bd83c45c449871ceaedabc22353e14c34756dd21d85c4831a394ae124",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -53,6 +174,7 @@
       "medium-fi/skyline-late-high.png",
       "medium-fi/silhouette.png",
       "medium-fi/whole-six-telescope-curved-facade.png",
+      "medium-fi/opposite-curved-facade-and-shutter-joints.png",
       "medium-fi/whole-backwall-roof-service-entry.png",
       "medium-fi/whole-six-bay-building-skyline.png",
       "medium-fi/whole-six-bay-building-district.png",
@@ -63,71 +185,182 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Personally inspected all23 current context frames: street/block/skyline noon/late economy/high, silhouette, front/back details, four authored LOD views and transitions. Whole body/complete roof/six closed shutters/rear entry retained at299/455/947/947triangles. Coping/vents/vertical trim/shutter seams and handles simplify with distance. Synthetic neighbor houses are capture context only."
+    "inspectedFrameHashes": [
+      {
+        "path": "medium-fi/street-noon-economy.png",
+        "hash": "sha256:801a7543fd4fb9157693e746c82bf053e9f5b6b96ab90b083ab9718ca4c96bd1"
+      },
+      {
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:43eeeb42cfc5bd24a3c8754b155e67d1e5a099885661ec0015810f21d57fd847"
+      },
+      {
+        "path": "medium-fi/street-late-economy.png",
+        "hash": "sha256:8b335a905f9bdcacf318d581dd63602c9325137d4b6f2f71ceea71c3652a2651"
+      },
+      {
+        "path": "medium-fi/street-late-high.png",
+        "hash": "sha256:e565a9d7f2f807591aba9cd30545dce52d6746a723b75f11ae802c5d7837a583"
+      },
+      {
+        "path": "medium-fi/block-noon-economy.png",
+        "hash": "sha256:78086aaddb39735e28d91b93c9acb0db66075a87d6ad0333546bf81a6f1aa5d5"
+      },
+      {
+        "path": "medium-fi/block-noon-high.png",
+        "hash": "sha256:3af122ec277cd7b5b7a989132fd1cb98375abbda6d711c8ebccbc7e675d485ab"
+      },
+      {
+        "path": "medium-fi/block-late-economy.png",
+        "hash": "sha256:abe005e37fb166962881c59ce40edb399c7760409275495b728d78fdad518e22"
+      },
+      {
+        "path": "medium-fi/block-late-high.png",
+        "hash": "sha256:13fa44448c5d1fecdf0e040cdd2aba316fbb82e0765b029cdfca1f7cc0ce5482"
+      },
+      {
+        "path": "medium-fi/skyline-noon-economy.png",
+        "hash": "sha256:74751b755649495fe97abf7fe41d043c751a804151a099e325f42468b8493565"
+      },
+      {
+        "path": "medium-fi/skyline-noon-high.png",
+        "hash": "sha256:14366d6d7b0e8cdfe779a1a299d8eb6636135801fa5eb7301441a78a6c3a8436"
+      },
+      {
+        "path": "medium-fi/skyline-late-economy.png",
+        "hash": "sha256:643a8c79f7ad1d62f5bb6e4a1aa6fdf66e87d07b9d9bdf891e5506b3d7908442"
+      },
+      {
+        "path": "medium-fi/skyline-late-high.png",
+        "hash": "sha256:a8f61a426cb5eda0b5f096025fcb83c39875159f2ef3a4ee4f1a17d9b5897f85"
+      },
+      {
+        "path": "medium-fi/silhouette.png",
+        "hash": "sha256:887077e70c2ec9ad293ad87e21df370a2067371a4be04e1e196aa2f342e48e06"
+      },
+      {
+        "path": "medium-fi/whole-six-telescope-curved-facade.png",
+        "hash": "sha256:c62dcc8b917ec6a4185a98bf9029a55cd8eb9f9c63155d541f2fa5c3bb0c202f"
+      },
+      {
+        "path": "medium-fi/opposite-curved-facade-and-shutter-joints.png",
+        "hash": "sha256:63082ec08dffbbc2eeec47d79d707ec6f0ecc5f82267deed38c0e485ddc88e6f"
+      },
+      {
+        "path": "medium-fi/whole-backwall-roof-service-entry.png",
+        "hash": "sha256:2d6c7e08aeeac8b7b31d9624949d66d3b54a279c6a88ea1e350c56239be91bdb"
+      },
+      {
+        "path": "medium-fi/whole-six-bay-building-skyline.png",
+        "hash": "sha256:fbf25fa3edece252fb07a9a2a2b56cc1579a20c7eab4af150abc00067e25576d"
+      },
+      {
+        "path": "medium-fi/whole-six-bay-building-district.png",
+        "hash": "sha256:a0a9126821d4fe473dc7651b71bd02ade103076f96bc97ed63d5516128150954"
+      },
+      {
+        "path": "medium-fi/whole-six-bay-building-street.png",
+        "hash": "sha256:03b865480d89cc966a100bdd0fd8008579167c8a3d8b6bff7277c4f7d1b51cd2"
+      },
+      {
+        "path": "medium-fi/whole-six-bay-building-closeup.png",
+        "hash": "sha256:e23c8a77a8178de401f5244791520cac0ac6c735f665ff0f18ccafdf8725d79e"
+      },
+      {
+        "path": "medium-fi/transition-skyline.png",
+        "hash": "sha256:b1f2e4571ca8cc6de4da74735f24c09417e6949f26f6afab68bd39384f71b823"
+      },
+      {
+        "path": "medium-fi/transition-district.png",
+        "hash": "sha256:3af122ec277cd7b5b7a989132fd1cb98375abbda6d711c8ebccbc7e675d485ab"
+      },
+      {
+        "path": "medium-fi/transition-street.png",
+        "hash": "sha256:f85ab0e2c9fc066495064e85083917055b4ef6fa4e8d9c22ec0f62e514436010"
+      },
+      {
+        "path": "medium-fi/transition-closeup.png",
+        "hash": "sha256:96270c25a9a09323ed2413214ca9e7308970eee9834e97386775a1f53913c105"
+      }
+    ],
+    "notes": "All 24 current economy/high, noon/late, street/block/skyline, silhouette, close-up, authored level and transition frames were inspected. The familiar curved massing, lighter continuous roof and shutter pattern stay readable into the district view. The roof gets cooler in late shade and the small hardware softens at skyline without changing the outline. The four levels contain 299, 455, 947 and 947 triangles.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=coihueco_fluorescence_building"
   },
-  "captureReportHash": "sha256:663facd298c1e63d7f697d3a1900fe00bff249fe601c1e46fe2d1604a7f64079",
+  "captureReportHash": "sha256:c00163bfbee1840ad111c33eafa249df5c178d2f06b28b9eff4faa49751cf980",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:12fc7ae4234455d54ba8a7adf6edee0ac4163c7489cd434373fad1f0a5ddf0c3",
+    "inputHash": "sha256:6cfae51a6e87f9c6d49c1b3d14e4576175ea61ce5fc3eb18fa643ba3c6477e5e",
+    "placementId": "coihueco-fluorescence-building",
+    "placementHash": "sha256:acb846b95499d640a4f1809724eea3594bfb4e92ea93bc36d42f5df62b104ac8",
+    "placementStatus": "preview",
     "mapGeometryHash": "sha256:7c5484fc9b25fd56583fbf14d140e902eb0c77505380e9946a18d7f00160f161",
+    "placementFrame": {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:fc53e1b3cebaa00402a71deb25957ef1a26ea5c15e237c6b66f54d608a73a876"
+    },
+    "boundedTransformMaxErrorMeters": 0.0000037485995036945496,
     "terrain": {
       "path": "terrain-grid.json",
       "hash": "sha256:43bb5c652911f0b6d144624b696999a4e52f8e3b8e7b0083ea60beb592f08356",
       "descriptorHash": "sha256:b2d0c19956e7272f4c3e6aae6500d5696bb110e68fbcad4bfa21c8ac4dc8e792",
       "heightfieldHash": "sha256:9bac8a6f948460193defd98d259bd3d0f37dced839c5aba7b55f9faa94266b49",
-      "sourceFieldUnchanged": true,
-      "originalFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 2,
       "datumElevationMeters": 1690.5484,
-      "absoluteHeightRangeMeters": [
-        1677.8822,
-        1699.9086
+      "deliveredTilePixelSpacingMeters": 3.9078839828364513,
+      "rawTiles": 2,
+      "rawTilesVerified": 2,
+      "rawTileSourceHashes": [
+        {
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10048/19801.png",
+          "sha256": "sha256:48098752f840acb3e2fcf087509e6e29734d00b57728d194fa1007582106f7f3"
+        },
+        {
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10049/19801.png",
+          "sha256": "sha256:d2d5e9b0ad6bf60727c7a9c288476f7266424ab19c0108222df7446d6559adbe"
+        }
       ],
-      "heightmapRoundTripMaxErrorMeters": 0.00018380813617113745,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
       "gradeApproximate": true,
       "verticalRegistrationVerified": false,
-      "observedSourceGrade": "Original source slope leaves parts of the front foundation above terrain while right base meets grade. Full roof/main body remain visible; no surveyed pad fit claimed."
+      "observedSourceGrade": "The native hilltop detail shows the narrow concrete base partly visible along the low contour. The rear midpoint used for the terrain datum is separate from the placement origin. Both archived public-domain DEM tiles match the recorded input hashes, and ground contact and lower wall cover remain approximate."
     },
+    "groundLifecycle": {
+      "applicable": false,
+      "unchanged": true
+    },
+    "rendererUnloadPassed": true,
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Original named way119495363/all11corners and original axis preserved. Independent256m129x129field/16641values/2rawtiles/datum1690.5484m fixed before floor.2/foundation-.6/roof5.4..6.2. Personally inspected original unmasked field. Original source slope leaves parts of the front foundation above terrain while right base meets grade. Full roof/main body remain visible; no surveyed pad fit claimed. No field/frame/floor/roof section cut/mask/flatten/refetch/reframe/refit. Native2011 footprint applied to approximate2018phase; independent individual geographic placement, no observatory centroid."
+    "notes": "The undated preview follows named OSM way 119495363, recorded in 2011. The rotated native polygon uses its existing placement anchor and orientation. The rear-wall midpoint remains the independent terrain contact reference position. The bounded capture preserves the original footprint and verifies model registration, with the base ground retained through mounting and unload."
   },
   "fidelityReview": {
     "target": "medium-fi",
     "status": "passed",
     "scope": "whole-independent-six-telescope-fluorescence-building-way119495363-2018",
-    "notes": "Whole named Coihueco building, six telescope stations and full external envelope. Primary written facts establish6telescopes/180degree view/1.1m optical diaphragm radius/daytime closed shutters; native footprint fixes entire semicircular body. Roof/elevation/height/bay centres/shutter dimensions/door/vent census/colors/finish remain explicit estimates with2m height/component uncertainty. Daytime shutters intentionally closed; hidden optics and adjacent independent tower/atmospheric/HEAT structures not claimed as part of this building. Parent remains unfinished."
+    "notes": "The curved outer shell follows all eleven native corners of OSM way 119495363. The operator documents six telescopes and their closed daytime shutters. All six full frames sit on their selected wall facets and have at least 8 cm of clearance from the neighboring corners. The twelve closed leaves meet their frames. Approximate shutters are distributed by arc length and moved within their facets as needed for frame clearance. The rear access, roof grade, height, fittings and exact historical finish are estimates."
   },
   "imageryReview": {
-    "policy": "qualla-public-domain-imagery@1",
-    "status": "not-used",
-    "imageryUsed": false,
-    "scope": "no-reference-imagery-used",
-    "notes": "Qualla first27families/0conflicts; every photo/figure/plan unused. Questionable PD-self tank image skipped without questions or metadata repair. Original named native numerical outline and operator2015written engineering facts only. ODbL attribution retained, no imagery licensing relaxed."
+    "status": "compared-open-reference",
+    "imageryUsed": true,
+    "geometryAuthoredFromImagery": false,
+    "notes": "The May 2025 CC BY-SA site image supports the pale sheet roof and muted, cool-gray shaded rear. It provides a later visual comparator for the independent fluorescence building. The native numerical footprint and operator text established the model geometry. Exact color in the modeled period and the sun-facing shutter elevations remain approximate."
   },
   "primaryFactsReview": {
     "status": "passed",
     "method": "primary-facts-only",
     "imageryUsed": false,
-    "evidenceHash": "sha256:34b7ddc197d8d280ae703700c8b2e13152cff427abbf9148437d6143a0648bdb",
+    "evidenceHash": "sha256:e7e99bf0ece606e5bf0ff1e8974945bd7c0e0106c529fab53f7fe99225ff442b",
     "notes": "Exact named original eleven-corner building and six telescope bays with daytime closed shutters. All imagery unused; height/roof/facade/finish/grade are estimates. Whole observatory and adjacent independent structures remain unfinished.",
-    "inputHash": "sha256:972f242061ae1a701f0a7b503feac5d24013f9e1a8a99e76363531001370038e"
+    "inputHash": "sha256:6cfae51a6e87f9c6d49c1b3d14e4576175ea61ce5fc3eb18fa643ba3c6477e5e"
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:ef01eb4479392a0b3e75b9caf298cdbfec7f7a75049b0174ee8cd66caba76505",
+    "recipeHash": "sha256:6a5458b66d61c323c30e2fb947241282bca4d8ad3e73b6739a04e8dd801e2c2c",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:d0edadb4d5f74950cf803d814de1327b12842f06d4607ed0cdb20688bfba1334",
+        "hash": "sha256:97ee54820cb72c82b2e657e43d185af79c53938d3a393b08d5a16195773dbba8",
         "bytes": 28392,
-        "gzipBytes": 6978,
+        "gzipBytes": 7000,
         "triangles": 299,
         "cpuBytes": 23324,
         "gpuBytes": 23324,
@@ -137,9 +370,9 @@
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:26aff1b2f06c555b76a921f7f7c9a3060bcf2713b951b9c6c1647e7eda03f7f6",
+        "hash": "sha256:53f273da44d933af1b156a6c398da649d9e65010093e5fd78cf7add1061d1df3",
         "bytes": 40560,
-        "gzipBytes": 11284,
+        "gzipBytes": 11310,
         "triangles": 455,
         "cpuBytes": 35492,
         "gpuBytes": 35492,
@@ -149,9 +382,9 @@
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:59f15ef0b174f3128514bb3681cd8caec0acb2f2e5df974530b90e6f1df75c9e",
+        "hash": "sha256:7597e21e4285b662fc93b08d4cda9df16f3f857749ceedc990c65ab964986edc",
         "bytes": 78944,
-        "gzipBytes": 19376,
+        "gzipBytes": 19413,
         "triangles": 947,
         "cpuBytes": 73868,
         "gpuBytes": 73868,
@@ -161,9 +394,9 @@
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:59f15ef0b174f3128514bb3681cd8caec0acb2f2e5df974530b90e6f1df75c9e",
+        "hash": "sha256:7597e21e4285b662fc93b08d4cda9df16f3f857749ceedc990c65ab964986edc",
         "bytes": 78944,
-        "gzipBytes": 19376,
+        "gzipBytes": 19413,
         "triangles": 947,
         "cpuBytes": 73868,
         "gpuBytes": 73868,
@@ -173,24 +406,57 @@
     ]
   },
   "validation": {
-    "completed": true,
     "exactSourceRegeneration": true,
-    "assetInspectVerified": true,
+    "runtimeImportVerified": true,
     "mediumFiAudit": "passed without findings",
-    "currentFramesInspected": 37,
     "activePlacement": "coihueco-fluorescence-building",
-    "storyAnnotation": "linked-and-repeat-verified",
-    "sceneValidation": true,
-    "simulationTicks": 30,
-    "stateHash": "sha256:bdec61137be9f5bbed903f11be8d93302c7f40f69242282230f1fef07e91cab6",
-    "sharedCaptureScope": "Whole independent Coihueco fluorescence building/all11originalcorners/fullbody/complete roof/six closed telescope shutters/rear entry. Independent placement; whole observatory remains unfinished.",
-    "viewingDate": "2018-08-31",
-    "historicalDatePlacementVerified": true,
-    "storySyncGroup": "auger-four-fd",
-    "storySyncChanged": 1,
-    "storyRepeatChanged": 0,
-    "storyIntegrityVerified": true,
-    "originalFieldViewsInspected": 1
+    "portableReplayStateHash": "sha256:bdec61137be9f5bbed903f11be8d93302c7f40f69242282230f1fef07e91cab6",
+    "currentFramesInspected": 40,
+    "geometry": [
+      {
+        "name": "source",
+        "hash": "sha256:457cf15b3c1e7f5c204378bb40e3c1ec29843b08cba60373980b22a8baa9173f",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 4
+      },
+      {
+        "name": "import",
+        "hash": "sha256:06929c48cb82eec1d3902850aab20f57d30fba3895e7bd8d6c183b12da153a15",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 4
+      },
+      {
+        "name": "skyline",
+        "hash": "sha256:97ee54820cb72c82b2e657e43d185af79c53938d3a393b08d5a16195773dbba8",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      },
+      {
+        "name": "district",
+        "hash": "sha256:53f273da44d933af1b156a6c398da649d9e65010093e5fd78cf7add1061d1df3",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      },
+      {
+        "name": "street",
+        "hash": "sha256:7597e21e4285b662fc93b08d4cda9df16f3f857749ceedc990c65ab964986edc",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      },
+      {
+        "name": "closeup",
+        "hash": "sha256:7597e21e4285b662fc93b08d4cda9df16f3f857749ceedc990c65ab964986edc",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      }
+    ],
+    "sourceGeometryReviewHash": "sha256:6f85c1af17a92aabb8a524563f49b88ea0c56668d65469201fee8bbac3aa603c"
   },
   "limitations": [
     "Whole independent Coihueco fluorescence building/all11nativecorners/full outer walls/complete roof/base/six telescope stations with closed paired shutters and rear service entries. Written operator facts only. Height/roof/casing/shutter/door/finish counts and dimensions are estimates. Adjacent communication tower/atmospheric instruments/HEAT are separate scope, not merged into this building. Parent observatory remains unfinished.",
@@ -198,6 +464,43 @@
     "Independent256m129x129sourcefield/16641heights/2rawtiles; datum1690.5484m/absolute range1677.8822..1699.9086m. Native long backwall midpoint contact fixed before field. Floor.2m/foundation-.6m/front roof5.4m/back roof6.2m chosen once afterward, no field/floor/section reframe/refetch/masking/flatten/refit. Coarse hilltop grade may expose or bury lower elevations; not surveyed vertical registration.",
     "All six telescope bays included with paired closed steel shutters/frames; whole independent outer envelope and full slightly sloped roof with edge coping. Exact optical interior/individual mirrors unseen and excluded. Communication tower, LIDAR/other atmospheric equipment, HEAT, and nearby independent shelters need separate physical scope; not merged into this asset.",
     "Qualla first27families/0conflicts, all images unused. Questionable PD-self tank photo unused. Written2015operator architecture facts/native named OSM numerical footprint only. ODbL attribution preserved. No photographic tracing/rightsrepair/imagery approval claimed.",
-    "Four detail levels retain whole11corner building/all walls/full roof/base/six closed telescope shutters and rear entry. Coping/panel seams/hinges/door hardware reduce at distance. Whole parent Pierre Auger Observatory remains incomplete."
-  ]
+    "Four detail levels retain whole11corner building/all walls/full roof/base/six closed telescope shutters and rear entry. Coping/panel seams/hinges/door hardware reduce at distance. Whole parent Pierre Auger Observatory remains incomplete.",
+    "The 2011 native outline and the later open photograph bound the building form and an approximate palette. The exact modeled-period wall finish, roof grade, shutter position and hardware remain estimates.",
+    "The original independent hilltop terrain and contact reference preserve approximate registration and exhibit variable lower-wall exposure. Exact historic grade and threshold height are unsurveyed."
+  ],
+  "sourceReview": {
+    "reviewedOn": "2026-12-17",
+    "references": [
+      {
+        "title": "Coihueco fluorescence building, way 119495363",
+        "author": "OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/way/119495363",
+        "licenseUrl": "https://www.openstreetmap.org/copyright",
+        "allowedUse": "ODbL numerical geographic data",
+        "usage": "Retained named building way and all eleven numerical corners. The documented 2011 outline supplies registration."
+      },
+      {
+        "title": "The Pierre Auger Cosmic Ray Observatory",
+        "author": "Pierre Auger Collaboration",
+        "url": "https://arxiv.org/abs/1502.01323",
+        "allowedUse": "Published written and numerical facts",
+        "usage": "Establishes the semicircular six-telescope building, combined field of view and daytime closure. The publication's figures, plans and photographs are excluded from the comparison."
+      },
+      {
+        "title": "DF-Coihueco.2025.jpg",
+        "author": "Beatriz.V1.0",
+        "url": "https://commons.wikimedia.org/wiki/File:DF-Coihueco.2025.jpg",
+        "date": "2025-05-30",
+        "allowedUse": "CC BY-SA 4.0",
+        "usage": "Later site daylight comparison showing the shallow pale roof and shaded cool-gray rear appearance. Exact color, hardware and earlier shutter layout are unresolved."
+      },
+      {
+        "title": "Mapzen Terrarium elevation tiles z15 x10048–10049 y19801",
+        "author": "Mapzen and USGS SRTM",
+        "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "allowedUse": "Public domain elevations, USGS SRTM",
+        "usage": "Verified both archived raw tiles against the recorded hashes. They supply the original local heightfield. The pixel delivery spacing oversamples the terrain source."
+      }
+    ]
+  }
 }

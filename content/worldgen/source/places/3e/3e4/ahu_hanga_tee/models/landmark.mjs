@@ -11,12 +11,10 @@ export const surfaces = {
 
 const { axis, front, core, frontEdge, wings, figures, caps, grades } = site;
 const earth = rgb('82775a');
-const masonry = rgb('655a49');
-const basalt = rgb('4f4c46');
+const masonry = rgb('544b41');
+const basalt = rgb('42403b');
 const scoria = rgb('8e4638');
-const tuffs = ['857655', '655d4d', '80765c', '6d6250', '85775b', '736751', '817457', '6d6451'].map(
-  rgb,
-);
+const tuff = rgb('887151');
 const tau = 2 * Math.PI;
 const mix = (a, b, t) => a + (b - a) * t;
 const tone = (color, ratio) => color.map((channel) => channel * ratio);
@@ -286,9 +284,11 @@ function recliningMoai(out, form, level, index) {
     uv: [u, v],
     length,
     width,
-    rise,
     skew,
   } = form;
+  // All eight markers get the same prone silhouette and exposed relief from the generic width.
+  const rise = width * 0.6;
+  const color = tone(tuff, 0.92 + 0.08 * Math.cos(index * 3.76));
   const [s, c] = [Math.sin(skew), Math.cos(skew)];
   const rows =
     level === 0
@@ -304,19 +304,15 @@ function recliningMoai(out, form, level, index) {
         : [-1, -0.82, -0.55, -0.23, 0.02, 0.26, 0.55, 0.83, 1];
   const base = (row, t, buried = false) => {
     const [long, wide, h] = body[row];
-    const blunt = index >= 6 && row < 7 ? 1.15 : 1;
-    const x = t * wide * width * blunt + 0.103 * Math.sin(row * 1.52 + index);
+    const x = t * wide * width + 0.055 * Math.sin(row * 1.52 + index);
     const z = long * length;
     const a = u + x * c + z * s,
       b = v - x * s + z * c;
-    const lift = (0.23 + 0.5 * (1 - row / (body.length - 1))) * (1 + 0.12 * Math.cos(index * 3.76));
-    const cleft = row === 5 && (index === 3 || index === 6) ? 0.14 : 0;
+    const lift = 0.16 + 0.22 * (1 - row / (body.length - 1));
     const y = buried
       ? -0.11
-      : lift +
-        h * rise * (1 - 0.61 * Math.pow(Math.abs(t), 2.8)) -
-        cleft +
-        0.08 * Math.sin(index + row * 4.11 + t * 2.1);
+      : lift + h * rise * (1 - 0.61 * Math.pow(Math.abs(t), 2.8)) +
+        0.055 * Math.sin(index + row * 4.11 + t * 2.1);
     return local(a, sample(a, b) + y, b);
   };
   for (let i = 1; i < rows.length; i++) {
@@ -332,7 +328,7 @@ function recliningMoai(out, form, level, index) {
         base(a, d0),
         base(b, d0),
         base(b, c0),
-        tone(tuffs[index], 0.92 + 0.11 * Math.sin(i * 2.87 + j * 4.32 + index * 1.84)),
+        tone(color, 0.92 + 0.11 * Math.sin(i * 2.87 + j * 4.32 + index * 1.84)),
       );
     }
     quad(
@@ -342,7 +338,7 @@ function recliningMoai(out, form, level, index) {
       base(a, -1),
       base(b, -1),
       base(b, -1, true),
-      tone(tuffs[index], 0.8),
+      tone(color, 0.8),
     );
     quad(
       out,
@@ -351,7 +347,7 @@ function recliningMoai(out, form, level, index) {
       base(b, 1),
       base(a, 1),
       base(a, 1, true),
-      tone(tuffs[index], 0.83),
+      tone(color, 0.83),
     );
   }
   for (let i = 1; i < across.length; i++) {
@@ -364,7 +360,7 @@ function recliningMoai(out, form, level, index) {
       base(0, b, true),
       base(0, b),
       base(0, a),
-      tone(tuffs[index], 0.86),
+      tone(color, 0.86),
     );
     const end = rows.at(-1);
     quad(
@@ -374,7 +370,7 @@ function recliningMoai(out, form, level, index) {
       base(end, a, true),
       base(end, a),
       base(end, b),
-      tone(tuffs[index], 0.87),
+      tone(color, 0.87),
     );
   }
 }
@@ -384,25 +380,16 @@ function pukao(out, fragment, level, index) {
     uv: [u, v],
     width,
     depth,
-    height,
-    type,
   } = fragment;
+  // Each represented fragment is a low broken cylinder, half its nominal radius in relief.
+  const height = width * 0.5;
   const n = [6, 11, 16, 23][level];
-  const profile =
-    type === 'upright'
-      ? [
-          [0, 0.9],
-          [0.24, 1],
-          [0.72, 0.94],
-          [0.91, 0.86],
-          [1, 0.76],
-        ]
-      : [
-          [0, 0.87],
-          [0.25, 1],
-          [0.69, 0.91],
-          [1, 0.62],
-        ];
+  const profile = [
+    [0, 0.87],
+    [0.25, 1],
+    [0.69, 0.91],
+    [1, 0.62],
+  ];
   const ground = sample(u, v) - 0.11;
   const rings = profile.map(([f, radius], row) =>
     Array.from({ length: n }, (_, i) => {

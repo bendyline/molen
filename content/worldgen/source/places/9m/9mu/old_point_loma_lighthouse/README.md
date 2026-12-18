@@ -14,4 +14,4 @@ The keeper’s cottage is the present reconstruction. Its eaves, sash pattern an
 
 The preserved lantern is represented as unlit. Lens and tower access details are simplified. Landscaping and temporary signage are outside the built scope.
 
-Build: `node content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/models/generate-old-point-loma-lighthouse.mjs`. Add `--check` to verify exact regeneration. 4974 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/models/generate-old-point-loma-lighthouse.mjs`. Add `--check` to verify exact regeneration. 5152 triangles; 8 materials; no embedded photographs.

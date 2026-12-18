@@ -1,14 +1,15 @@
 # Aircraft in the world explorer
 
-The world explorer includes 54 aircraft: the P-51D Mustang, OH-6 interpretation, Bendy Small Airliner
-and fifty-one additional real-type interpretations. Each has an editable GLB, reusable entity type,
-flight physics, an instrumented cockpit and a chase camera. The additions include ten helicopters,
+World Explorer includes 55 aircraft. The P-51D Mustang, OH-6 interpretation, Bendy Small Airliner
+and fifty-one additional real-type interpretations share the airfield with Santa's Sleigh.
+Each has an editable GLB, reusable entity type, flight physics, an instrumented cockpit and a
+chase camera. The real-type additions include ten helicopters,
 ten general aviation aircraft, ten fighters, five cargo transports, the MV-22B Osprey, AV-8B Harrier,
 thirteen utility, regional, historic and business aircraft, and the OV-10A Bronco twin-boom
 observation aircraft. All use clean configurations without external weapons.
 
 Compare national markings and camouflage in the [livery gallery](livery-gallery.md), then
-find every aircraft’s choices and reference evidence in the [livery catalog](livery-catalog.md#aircraft).
+find the operator schemes and reference evidence in the [livery catalog](livery-catalog.md#aircraft).
 
 Use the **P-51 Mustang**, **OH-6** or **Bendy Small Airliner** buttons to visit the practice airfield, then press **R** to
 board. The aircraft buttons also work from the example hub's world view. A direct link can use
@@ -18,7 +19,7 @@ the additional models; direct links also accept suffixes such as `?aircraft=uh_1
 The three original practice models load initially. Additional GLBs load on selection, with one
 additional request in flight and intermediate selections coalesced. Replacing a selection releases
 its model and ECS entity; an occupied aircraft is retained. The host's content-pack byte cache
-still follows its own cache budget. The catalog does not download all fifty-one new models on entry.
+still follows its own cache budget.
 See [Vehicle interiors and instruments](vehicle-interiors.md)
 for cockpit source files, per-model instrument bindings and the shared exterior/seated GLB
 contract.
@@ -27,6 +28,18 @@ The practice airfield is a raised 4,500-meter runway and helipad near the initia
 Its foundation clears streamed buildings; it is a fictional practice location, not a mapped airport.
 The aircraft stay in the ECS and retain their position throughout the session, across terrain
 streaming and floating-origin changes. Reloading starts a fresh session.
+
+## Santa's Sleigh
+
+Select **Santa's Sleigh** in **Aircraft catalog** or open World Explorer with
+`?aircraft=santas_sleigh`. Board with **R** and press **I** to start the team. Leave power at
+zero and hold **S** to lift straight up. Release **S** to hover. **Q** and **E** turn in place,
+**A** and **D** bank, and **W** brings the runners down. Press **V** to watch the team from behind.
+
+Raise power with **C** and lower it with **Z**. Half power gives 250 mph and full power gives
+1,000 mph. **Space** brakes in the air and on the ground, stopping the sleigh from full speed
+in under two seconds. Lower power to zero before releasing the brake to stay in a hover.
+Keep the team running until touchdown. Switching it off in the air lets the sleigh fall.
 
 ## Controls
 
@@ -248,7 +261,7 @@ keyframes; `crashed` means damage requiring recovery and no longer freezes motio
 
 ## Reuse in another experience
 
-All 54 aircraft are registered in the `molen.entities` content pack, with their type documents and models.
+All 55 aircraft are registered in the `molen.entities` content pack, with their type documents and models.
 `npx molen pack fetch https://molen.dev/packs/index.json molen.entities` downloads it and lists it
 in your project.json `packs`, and the CLI then resolves the types; in a browser, open it with `openPack` from `@bendyline/molen-pack` and pass
 `createPackSet([pack]).assetProvider()` as the client's asset provider. The entity type IDs and
@@ -256,10 +269,15 @@ glTF refs are `molen.entities.aircraft.p51d`, `molen.entities.aircraft.oh6` and
 `molen.entities.aircraft.airliner`. Fly them in
 [World Explorer](https://molen.dev/play/world-explorer/) to see the finished integration.
 
-These are not kernel presets. Each type document contains the concrete aircraft's mass and center
-of gravity, engine and thrust geometry, wing or rotor geometry, control response, lift/drag or
-rotor-force coefficients, landing limits, collision probes, GLB reference, animation-node bindings,
-seats, and behavior scripts. Molen supplies only the generic `airplane` and `helicopter` algorithms.
+Type documents supply the aircraft's mass and center of gravity, engine, landing limits, collision
+probes, GLB reference, animation bindings and seats. Conventional types also supply wing or rotor
+geometry, control response and aerodynamic coefficients.
+
+`molen.entities.aircraft.santas_sleigh` uses the `airplane` controls with a single engine and
+`spec.guidedFlight` in place of `spec.airplane`. The target speed relative to the ground is
+`maxSpeed * power * power`. The sleigh can climb or descend at `hoverClimb` with zero throttle.
+`acceleration` and `brakeDeceleration` limit velocity changes in m/s². The engine phase
+(`aircraftState.rotorAngle`) drives the nine reindeer and Santa's wave through `visual.animation`.
 
 ```js
 import { installAircraft, flyAircraft } from '@bendyline/molen-kernel/aircraft';
@@ -340,7 +358,7 @@ power for propellers and dry/reheat thrust for jets, with a transient RPM spool 
 
 ### Propulsion, altitude and performance
 
-All 54 shipped aircraft have separate performance profiles. `engine.propulsion: 'propeller'`
+The 54 conventional aircraft have separate performance profiles. `engine.propulsion: 'propeller'`
 uses shaft power, propeller efficiency and an altitude lapse, with `ratedDensityRatio` representing
 supercharging or flat rating. With `engine.propellerDiameter`, thrust follows momentum theory:
 the propeller turns power into thrust by speeding up the air through its disc, so the same power
@@ -689,7 +707,7 @@ defaults are about 0.71 and 1.9 lb/lbf/h) is why the afterburner is for moments:
 flies over half an hour at military power empties its tanks in about eight minutes with the
 burner lit. `aircraftTotalFuelFlow(spec, state, power)` from `@bendyline/molen-kernel/aircraft`
 is the burn the step applies, in kg/s, for a host's readout. Engines never burn less than an idle
-flow. All 54 shipped aircraft carry fuel, sized by class as a share of their mass (13–17% for
+flow. The 54 conventional aircraft carry fuel, sized by class as a share of their mass (13–17% for
 propeller aircraft, 22% for airliners and transports, 28% for fighters and small jets, 14% for
 helicopters): estimates, not flight-manual capacities. Recovering (Backspace) starts a fresh aircraft
 with full tanks, and so does boarding one that is parked: the Earth view and the world explorer
@@ -1122,7 +1140,7 @@ and also center on release. Drag a throttle or collective upward to increase its
 Modeled gear selectors toggle on click; flap and thrust-vector levers accept intermediate positions.
 Solid panel geometry blocks clicks behind it. Dragging empty space still looks around.
 
-All 54 bundled cockpits have physical controls for their supported systems, including engine
+All 55 bundled cockpits have physical controls for their supported systems, including engine
 master switches, individual engine switches and throttles for airplanes with named engine banks,
 parking brakes, and applicable gear, flap and nozzle controls. Supplemental labeled modules fill
 gaps in the original models; their layout approximates the aircraft rather than reproducing every
@@ -1228,7 +1246,7 @@ the modeled stick, pedals and levers out of the cockpit and pose them from `Airc
 Earth view's `EarthAircraft.controlSession()` is the cockpit session without its cockpit-view
 check.
 
-In the engine repository, build the client and kernel, then run a local live review of all 54 bundled aircraft:
+In the engine repository, build the client and kernel, then run a local live review of the 55 bundled aircraft.
 
 ```sh
 pnpm --filter @bendyline/molen-examples-world-explorer exec vite --config ../../packages/entities/scripts/cockpit-controls-vite.mjs

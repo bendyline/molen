@@ -34,7 +34,7 @@ view.overrides.set({
 
 `ground` stands it on the highest of nine ground samples over its footprint; the 2.4 m
 footing below the origin then fills the low side, so ground falling up to about 0.4 m across
-the footprint is covered. Steeper sites need leveled ground or a lower `fit`. At scale 1 cut the terrain at the two inside rectangles in model coordinates. Main pool spans X [-18, 7], Z [-4.75, 7.75]. Learner pool spans X [11, 19], Z [-2, 4]. Keep the paved ground beneath the deck surface and leave the central +Z gateway clear.
+the footprint is covered. Steeper sites need leveled ground or a lower `fit`. Set the model override groundCutout to two rings in model coordinates: [[[-18, -4.75], [7, -4.75], [7, 7.75], [-18, 7.75]], [[11, -2], [19, -2], [19, 4], [11, 4]]]. Keep the paved ground beneath the deck surface and leave the central +Z gateway clear.
 
 ## Source and materials
 

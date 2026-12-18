@@ -35,8 +35,8 @@ function plinth(out) {
   );
 }
 
-function sphere(out, radius, x, y, z) {
-  const bands = 16;
+function sphere(out, radius, x, y, z, sides = 16) {
+  const bands = 10;
   const steel = linear(palette.steel);
   const lowerSteel = linear(palette.lowerSteel);
   const profile = [[0, y - radius]];
@@ -48,7 +48,7 @@ function sphere(out, radius, x, y, z) {
     profile.push([radius * Math.cos(latitude), ringY, 'spheres', tint]);
   }
   profile.push([0, y + radius]);
-  lathe(out, 'spheres', profile, 24, steel, { center: [x, z], offset: 0 });
+  lathe(out, 'spheres', profile, sides, steel, { center: [x, z], offset: 0 });
 }
 
 // Measure the contact along the slanted line between centers.
@@ -66,7 +66,7 @@ function build(out) {
     crownZ = -0.2;
   const baseY = plinthHeight + base - contactDepth;
   const middleY = baseY + rise(base, middle, middleX);
-  sphere(out, base, 0, baseY, 0);
+  sphere(out, base, 0, baseY, 0, 20);
   sphere(out, middle, middleX, middleY, 0);
   sphere(out, crown, middleX, middleY + rise(middle, crown, crownZ), crownZ);
 }
@@ -77,7 +77,7 @@ export const sculptureSpheres = {
   title: 'Balance',
   category: 'sculpture',
   brief:
-    'Three mirror-polished stainless steel spheres balance on a low square granite plinth. The middle sphere leans right and the crown tips toward the rear.',
+    'Three brushed stainless steel spheres balance on a low square granite plinth. The middle sphere leans right and the crown tips toward the rear.',
   origin:
     'Y=0 is grade at the center of the plinth. The footing reaches Y=-0.3 m and the front faces +Z.',
   scaleBasis:

@@ -92,7 +92,7 @@ function buildPart(o, _frame, lod = 3, P) {
         return s + a[0] * b[1] - a[1] * b[0];
       }, 0),
     );
-  polygon(o, 'foundation', R, P.foundationBottom, P.floor);
+  polygon(o, 'foundation', R, P.contactFoundationBottom ?? P.foundationBottom, P.floor);
   cap(o, 'wall', R, P.floor, -1);
   polygon(o, 'roof', R, P.eave, P.roofTop);
   let recesses = 0,
@@ -331,5 +331,5 @@ export const houseModel = {
   },
   limitations: P.limitations,
   sourceLicense:
-    'Original deterministic exterior geometry under repository license. Original Google Open Buildings v3 numerical full source and complete outside sections credited ODbL. No qualified source height exists for these roofs. Original3.5m modeling height with5m allowance is not an observation or surveyed roof level;2023presence and floor census remain unverified. Initial floor is an own-field plinth or an explicitly estimated material-overlap neighboring floor; all appearance details and interfaces estimated. Every photograph, satellite image, map image, figure, drawing and appearance texture unused. All complete derived source complement pieces and corners retained; narrow roof-only join explicitly uncertain; facade, roof section, finish, floor census, condition and ground contact explicitly approximate.',
+    'Original deterministic exterior geometry under repository license. Microsoft Global ML Building Footprints via Overture Maps Buildings, release 2026-10-21, ODbL 1.0. The independently licensed Google Research Open Buildings Temporal v1 data supply a dated 2023 numerical relative height. The eight passing observations have a 4.5 m upper-middle value. All appearance is modeled from generic material and geometry estimates. No source imagery contributed.',
 };

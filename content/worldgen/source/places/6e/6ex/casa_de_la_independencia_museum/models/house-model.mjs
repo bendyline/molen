@@ -89,8 +89,10 @@ function rect(mesh, surface, left, front, right, back, low, high, tint) {
     tint,
   );
 }
-function shell(mesh, ring, floor, eave) {
-  prism(mesh, 'brick', ring, plan.foundationBottom, floor, rgb('c6bfb0'));
+function shell(mesh, ring, floor, eave, whitewashedBase = false) {
+  const foundationSurface = whitewashedBase ? 'wash' : 'brick';
+  const foundationTint = whitewashedBase ? colors.wash : rgb('c6bfb0');
+  prism(mesh, foundationSurface, ring, plan.foundationBottom, floor, foundationTint);
   prism(mesh, 'wash', ring, floor, eave);
 }
 function gable(mesh, ring, eave, ridge, lod, withEaves = true) {
@@ -271,35 +273,53 @@ function opening(mesh, side, center, bottom, width, shoulder, door, lod) {
     }
   }
 }
-function streetSteps(mesh, center, low, width, sideApproach = false) {
-  const levels = Math.ceil((plan.frontFloor - low) / 0.17);
-  for (let i = 0; i < levels; i++) {
-    const run = 0.31 * (levels - i);
-    const y = low + ((i + 1) / levels) * (plan.frontFloor - low);
-    if (sideApproach) {
-      rect(
-        mesh,
-        'brick',
-        center - run,
-        mainFront - 1.1,
-        center + 0.1,
-        mainFront + 0.04,
-        plan.foundationBottom,
-        y,
-      );
-    } else {
-      rect(
-        mesh,
-        'brick',
-        center - width / 2,
-        mainFront - run,
-        center + width / 2,
-        mainFront + 0.03,
-        plan.foundationBottom,
-        y,
-      );
+// The three door approaches shown in both the historic and current street photographs.
+// The lower tread elevations are visual estimates because the coarse terrain is inconsistent
+// with the photographed plinth heights. The existing house and terrace datum stays fixed.
+const streetTerraceDepth = 0.94;
+const crossStairs = [
+  { center: -13.05, width: 1.28, low: 0.54, count: 3 },
+  { center: -1.5, width: 1.58, low: 0.44, count: 3 },
+];
+const cornerStair = { top: 8.26, low: 0.32, count: 4, run: 1.16 };
+
+function streetTerrace(mesh) {
+  const deckFront = mainFront - streetTerraceDepth;
+  let deckStart = westCorner[0] + 0.28;
+  const deck = (left, right) => {
+    rect(mesh, 'wash', left, deckFront, right, mainFront + 0.03, plan.foundationBottom, plan.frontFloor - 0.06);
+    rect(mesh, 'brick', left, deckFront, right, mainFront + 0.03, plan.frontFloor - 0.06, plan.frontFloor);
+  };
+  for (const { center, width, low, count } of crossStairs) {
+    const left = center - width / 2;
+    const right = center + width / 2;
+    deck(deckStart, left);
+    for (let i = 0; i < count; i++) {
+      const front = deckFront + (streetTerraceDepth * i) / count;
+      const back = deckFront + (streetTerraceDepth * (i + 1)) / count;
+      const tread = low + ((i + 1) * (plan.frontFloor - low)) / count;
+      rect(mesh, 'brick', left, front, right, back, plan.foundationBottom, tread);
     }
+    deckStart = right;
   }
+  deck(deckStart, cornerStair.top);
+  const { top, low, count, run } = cornerStair;
+  const cheekFront = deckFront + 0.16;
+  for (let i = 0; i < count; i++) {
+    const left = top + (run * i) / count;
+    const right = top + (run * (i + 1)) / count;
+    const tread = plan.frontFloor - (i * (plan.frontFloor - low)) / count;
+    rect(mesh, 'brick', left, cheekFront, right, mainFront + 0.03, plan.foundationBottom, tread);
+  }
+  const cheekLow = low + 0.03;
+  const cheekHigh = plan.frontFloor + 0.025;
+  const cheek = (x, y, z) => [x, y, z];
+  face(mesh, 'wash', [cheek(top, plan.foundationBottom, deckFront), cheek(top + run, plan.foundationBottom, deckFront),
+    cheek(top + run, cheekLow, deckFront), cheek(top, cheekHigh, deckFront)], [0, 0, -1]);
+  face(mesh, 'wash', [cheek(top + run, plan.foundationBottom, deckFront), cheek(top + run, plan.foundationBottom, cheekFront),
+    cheek(top + run, cheekLow, cheekFront), cheek(top + run, cheekLow, deckFront)], [1, 0, 0]);
+  face(mesh, 'brick', [cheek(top, cheekHigh, deckFront), cheek(top + run, cheekLow, deckFront),
+    cheek(top + run, cheekLow, cheekFront), cheek(top, cheekHigh, cheekFront)], [0, 1, 0]);
 }
 function courtGateway(mesh, lod) {
   const start = plan.frontRearEdge,
@@ -371,13 +391,14 @@ export function buildHouse(mesh, _frame, lod = 3) {
     frontBackEast = eastAt(plan.frontRearEdge);
   const front = [westCorner, eastCorner, frontBackEast, frontBackWest];
   const rear = [westAt(plan.rearFrontEdge), eastAt(plan.rearFrontEdge), eastBack, westBack];
-  shell(mesh, front, plan.frontFloor, plan.mainEave);
+  shell(mesh, front, plan.frontFloor, plan.mainEave, true);
   shell(mesh, rear, plan.rearFloor, plan.backEave);
   gable(mesh, front, plan.mainEave, plan.mainRidge, lod);
   gable(mesh, rear, plan.backEave, plan.backRidge, lod, false);
   const franco = wall(westCorner, eastCorner);
   const side = wall(eastCorner, frontBackEast);
-  for (const [x, door] of [
+  for (const [x, door, width] of [
+    [-13.05, true, 1.12],
     [-10.15, false],
     [-5.9, false],
     [-1.5, true],
@@ -389,7 +410,7 @@ export function buildHouse(mesh, _frame, lod = 3) {
       franco,
       x - westCorner[0],
       plan.frontFloor + (door ? 0.01 : 0.55),
-      door ? 1.59 : 1.37,
+      width ?? (door ? 1.59 : 1.37),
       plan.frontFloor + (door ? 2.56 : 2.46),
       door,
       lod,
@@ -397,18 +418,7 @@ export function buildHouse(mesh, _frame, lod = 3) {
   }
   for (const u of [3.3, 6.5])
     opening(mesh, side, u, plan.frontFloor + 0.5, 1.21, plan.frontFloor + 2.32, false, lod);
-  rect(
-    mesh,
-    'wash',
-    westCorner[0] + 0.28,
-    mainFront - 0.7,
-    eastCorner[0] - 0.62,
-    mainFront + 0.035,
-    plan.foundationBottom,
-    plan.frontFloor,
-  );
-  streetSteps(mesh, -1.5, -0.08, 1.78);
-  streetSteps(mesh, 7.08, 0.34, 0, true);
+  streetTerrace(mesh);
 
   courtGateway(mesh, lod);
   const westWall = [
@@ -513,5 +523,5 @@ export const houseModel = {
   },
   limitations: plan.limitations,
   sourceLicense:
-    'Original deterministic geometry under the repository license. Exact published Qualla exterior photographs by Mil va and Fernando Boccia are public domain under their creator dedications. The map is attributed to OpenStreetMap contributors under ODbL.',
+    'Original deterministic geometry under the repository license. Public-domain Qualla exterior photographs by Mil va and Fernando Boccia and the CC0 2026 street photo by Chipachyryry support the façade. OpenStreetMap contributors supply the mapped control under ODbL.',
 };

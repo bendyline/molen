@@ -20,4 +20,4 @@ Detachedgarage/chaletpark/golfclub/widerboundarywalls withoutwholetrace/yardpavi
 
 Independent256m129x129field/all16641values/twooriginalrawtiles/PNG frozenbeforegeometry unchanged; providerNEapproachdatum74.8043m,absolute47.3–75.4315m,relative-27.5043–.6272m. Terrainfieldisnotfinefoundation/cliffthreshold survey; actualhostcontactunverified. No terrainfit/flatten/reacquisition.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=cromer_lighthouse`. Add `--check` to verify exact regeneration. 9900 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=cromer_lighthouse`. Add `--check` to verify exact regeneration. 9904 triangles; 5 materials; no embedded photographs.

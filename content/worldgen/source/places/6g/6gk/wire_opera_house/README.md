@@ -20,4 +20,4 @@ Bridgeintrinsiccircles/lowarches/railmotifanddecklatticefollowclearedviews; tiny
 
 Independent200m101x101Terrariumfield/10201values/2rawtiles fixedbeforegeometry. SourceDEMblursquarryvegetation/waterbedandisnotlakebathymetry; no sourceflattening/fitting/grounds slab. Modelhasa bounded-7.1munderstructurefromphotographicsection. Compatiblehostwater/terrain/ownfootingsnotcertified; previewonly,replaceFootprintfalse.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=wire_opera_house`. Add `--check` to verify exact regeneration. 52544 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=wire_opera_house`. Add `--check` to verify exact regeneration. 58208 triangles; 5 materials; no embedded photographs.

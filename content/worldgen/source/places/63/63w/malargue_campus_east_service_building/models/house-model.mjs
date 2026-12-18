@@ -175,7 +175,7 @@ export function buildHouse(o, _f, lod = 3) {
     if (first) {
       const W = assembly ? 3 : 1.8,
         y1 = assembly ? 4.6 : 2.7,
-        t = L / 2;
+        t = L * P.entryEdgeFraction;
       face(
         o,
         'steel',
@@ -198,9 +198,9 @@ export function buildHouse(o, _f, lod = 3) {
       const count = Math.max(1, Math.floor(L / (assembly ? 7 : 3.3)));
       for (let j = 0; j < count; j++) {
         const t = ((j + 0.5) * L) / count;
-        if (first && Math.abs(t - L / 2) < (assembly ? 2 : 1.6)) continue;
+        if (first && Math.abs(t - L * P.entryEdgeFraction) < (assembly ? 2 : 1.6)) continue;
         const W = Math.min(assembly ? 1.6 : 1.65, (L / count) * 0.6),
-          bottom = assembly ? 3.8 : 0.95,
+          bottom = assembly ? 3.8 : P.facadeWindowSill,
           top = assembly ? 4.6 : 2.55;
         const quad = [
           pt(t - W / 2, bottom),
@@ -252,7 +252,7 @@ export const houseModel = {
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-002.PROGRESS.md',
   brief:
-    'Whole original independent campus building/all original outline corners, full exterior walls/roof/base and estimated closed entries/facade windows. Written role/address facts and numerical outline only; exact vertical sections, roof and finish estimated. All photographs/figures/plans and image-derived descriptions unused.',
+    'One-story east outbuilding on the Malargüe campus. The OSM footprint fixes the plan. Roof, wall finish and closed openings follow generic service-building proportions.',
   camera,
   lookAt: look,
   portableGroundY: -0.63,
@@ -294,6 +294,7 @@ export const houseModel = {
     },
   },
   limitations: P.limitations,
+  geographicNotes: P.geometryBasis,
   sourceLicense:
     'Original procedural geometry under repository license. Native OSM numerical outlines with ODbL attribution. Written operator campus role/address facts; every source image/plan/diagram unused.',
 };

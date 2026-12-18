@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
-    "runtimeHash": "sha256:abd53b321e665bdc7511bb8ffad6545c6d96175ecd1e8692aeecb7eca2b4472b"
+    "runtimeHash": "sha256:4dd8141c61285c75adf80d0693b0edec19769688dd3769a5719f95b30514c7b8"
   },
-  "sourceHash": "sha256:a110cfbb26cfa5905bf40fcb1f0a6d2d30bef6b014d06ed55f419da26a0a5fde",
-  "runtimeHash": "sha256:abd53b321e665bdc7511bb8ffad6545c6d96175ecd1e8692aeecb7eca2b4472b",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:be95541a1260679d5c09577140cc551d0094205f05de57563a8341bc611db001",
+  "runtimeHash": "sha256:4dd8141c61285c75adf80d0693b0edec19769688dd3769a5719f95b30514c7b8",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,60 +42,60 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:8115f64bbdf455d402ec3d8823d0c1137412ea094411167dc7aab8a2a87b5c45",
-      "bytes": 5572,
-      "gzipBytes": 1260,
-      "triangles": 36,
-      "cpuBytes": 3024,
-      "gpuBytes": 3024,
-      "errorMeters": 0.2,
+      "hash": "sha256:dd1d792a52596dfd493eae29506117e28899e204f8bd29864e06f547d2f630fa",
+      "bytes": 5500,
+      "gzipBytes": 1714,
+      "triangles": 40,
+      "cpuBytes": 2832,
+      "gpuBytes": 2832,
+      "errorMeters": 0.12,
       "drawCalls": 2
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:4dd15f1bc0a3d295a195a68ec2277ddec73479736b577c2f212b5bcfb7a84dc5",
-      "bytes": 10760,
-      "gzipBytes": 1951,
-      "triangles": 84,
-      "cpuBytes": 7056,
-      "gpuBytes": 7056,
-      "errorMeters": 0.12,
-      "drawCalls": 3
+      "hash": "sha256:def9c1a5c04417e8a4561e7bd0cfefd5a844ad7086557cb2197c186059f6f1cb",
+      "bytes": 6140,
+      "gzipBytes": 1996,
+      "triangles": 48,
+      "cpuBytes": 3456,
+      "gpuBytes": 3456,
+      "errorMeters": 0.08,
+      "drawCalls": 2
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:393fcf2751c84920ab96f8da88a8d6bf7495350354946a26d91d03f00ec4c11d",
-      "bytes": 15804,
-      "gzipBytes": 2730,
-      "triangles": 144,
-      "cpuBytes": 12096,
-      "gpuBytes": 12096,
+      "hash": "sha256:1a1b1f3061832d3e6304b7512031e05d65ec2cb5c628c129c03482a7b0600433",
+      "bytes": 6764,
+      "gzipBytes": 2235,
+      "triangles": 56,
+      "cpuBytes": 4080,
+      "gpuBytes": 4080,
       "errorMeters": 0.04,
-      "drawCalls": 3
+      "drawCalls": 2
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:393fcf2751c84920ab96f8da88a8d6bf7495350354946a26d91d03f00ec4c11d",
-      "bytes": 15804,
-      "gzipBytes": 2730,
-      "triangles": 144,
-      "cpuBytes": 12096,
-      "gpuBytes": 12096,
+      "hash": "sha256:658fb7c873feffa460dd05f76f9d43a9902900f5d42276ed44ee86868919d854",
+      "bytes": 7392,
+      "gzipBytes": 2513,
+      "triangles": 64,
+      "cpuBytes": 4704,
+      "gpuBytes": 4704,
       "errorMeters": 0.02,
-      "drawCalls": 3
+      "drawCalls": 2
     }
   ],
   "terrainFixture": {
     "descriptor": {
       "path": "terrain-review.terrain.json",
-      "hash": "sha256:5121e32b58e237e934534e24e732609c4c3c703da3913f9d6c2886c3150cd1d6"
+      "hash": "sha256:84cd01c90dbfbdceefce037b61f2ec09592da3bb36b51d127f0cc306b8dd297d"
     },
     "heightmap": {
       "path": "terrain-review.height.png",
-      "hash": "sha256:42755b1d94ed46cb53d8c839cc1a592dddddaab6b8d500167a6de846d1e60703"
+      "hash": "sha256:b156ad6fe78264bfe6feac8c6cd7aacb95dfa545844df4efc56cc5b06fe70eb8"
     }
   },
   "fixtureEntities": [],
@@ -97,31 +104,31 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:14b9eff62589bbc9d0978dc87680bc766bf3e4eb87a0961e188819441cb8d5c4",
+      "hash": "sha256:dc0e37b32140d2cab5791a4a4cb0cc76a91e1867e879e70f32adf2a8e3dd1c8c",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
-        "runtimeHash": "sha256:abd53b321e665bdc7511bb8ffad6545c6d96175ecd1e8692aeecb7eca2b4472b",
-        "lodHash": "sha256:393fcf2751c84920ab96f8da88a8d6bf7495350354946a26d91d03f00ec4c11d",
+        "runtimeHash": "sha256:4dd8141c61285c75adf80d0693b0edec19769688dd3769a5719f95b30514c7b8",
+        "lodHash": "sha256:658fb7c873feffa460dd05f76f9d43a9902900f5d42276ed44ee86868919d854",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 9,
-        "triangles": 39154,
-        "groundY": -100,
+        "drawCalls": 8,
+        "triangles": 39074,
+        "groundY": -96,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.height.png"
         },
         "position": [
-          48,
-          25.0675,
-          83
+          47.5258,
+          25.675,
+          83.479
         ],
         "lookAt": [
-          0,
-          10.0675,
-          0
+          -0.4742,
+          10.675,
+          0.479
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -131,37 +138,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.4742,
+          -0.325,
+          0.479
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:455f2e4fa583d0e35ad46d1a4b0aaf6c4bd54127084be32cc150c5a8736a3a08",
+      "hash": "sha256:b7b9b0189fbbd9d5287312b35dc3b5fabc81505d2799e4833eca5a26bf2ba02d",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
-        "runtimeHash": "sha256:abd53b321e665bdc7511bb8ffad6545c6d96175ecd1e8692aeecb7eca2b4472b",
-        "lodHash": "sha256:393fcf2751c84920ab96f8da88a8d6bf7495350354946a26d91d03f00ec4c11d",
+        "runtimeHash": "sha256:4dd8141c61285c75adf80d0693b0edec19769688dd3769a5719f95b30514c7b8",
+        "lodHash": "sha256:658fb7c873feffa460dd05f76f9d43a9902900f5d42276ed44ee86868919d854",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 39154,
-        "groundY": -100,
+        "drawCalls": 8,
+        "triangles": 39074,
+        "groundY": -96,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.height.png"
         },
         "position": [
-          48,
-          25.0675,
-          83
+          47.5258,
+          25.675,
+          83.479
         ],
         "lookAt": [
-          0,
-          10.0675,
-          0
+          -0.4742,
+          10.675,
+          0.479
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -171,37 +186,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.4742,
+          -0.325,
+          0.479
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:dc0c82fb46e2600b138de35b396aeb46985996eaf0e6178991f7d96c56633548",
+      "hash": "sha256:ac977d9209f6f5be987b1da29a7a1d7f53659f387c853fb7c60ad69654f9da91",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
-        "runtimeHash": "sha256:abd53b321e665bdc7511bb8ffad6545c6d96175ecd1e8692aeecb7eca2b4472b",
-        "lodHash": "sha256:393fcf2751c84920ab96f8da88a8d6bf7495350354946a26d91d03f00ec4c11d",
+        "runtimeHash": "sha256:4dd8141c61285c75adf80d0693b0edec19769688dd3769a5719f95b30514c7b8",
+        "lodHash": "sha256:658fb7c873feffa460dd05f76f9d43a9902900f5d42276ed44ee86868919d854",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 9,
-        "triangles": 39154,
-        "groundY": -100,
+        "drawCalls": 8,
+        "triangles": 39074,
+        "groundY": -96,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.height.png"
         },
         "position": [
-          48,
-          25.0675,
-          83
+          47.5258,
+          25.675,
+          83.479
         ],
         "lookAt": [
-          0,
-          10.0675,
-          0
+          -0.4742,
+          10.675,
+          0.479
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -211,37 +234,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.4742,
+          -0.325,
+          0.479
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:c69aa5381946ffd510f95479f4ade4aa5c27795712f2e16bf666e399aa160805",
+      "hash": "sha256:3caa0528821eeb6ceab50d30a2c42f0f51cea790b8669f7ee2939c6b44903715",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
-        "runtimeHash": "sha256:abd53b321e665bdc7511bb8ffad6545c6d96175ecd1e8692aeecb7eca2b4472b",
-        "lodHash": "sha256:393fcf2751c84920ab96f8da88a8d6bf7495350354946a26d91d03f00ec4c11d",
+        "runtimeHash": "sha256:4dd8141c61285c75adf80d0693b0edec19769688dd3769a5719f95b30514c7b8",
+        "lodHash": "sha256:658fb7c873feffa460dd05f76f9d43a9902900f5d42276ed44ee86868919d854",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 39154,
-        "groundY": -100,
+        "drawCalls": 8,
+        "triangles": 39074,
+        "groundY": -96,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.height.png"
         },
         "position": [
-          48,
-          25.0675,
-          83
+          47.5258,
+          25.675,
+          83.479
         ],
         "lookAt": [
-          0,
-          10.0675,
-          0
+          -0.4742,
+          10.675,
+          0.479
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -251,37 +282,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.4742,
+          -0.325,
+          0.479
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:e3c444398e39c3eaad320168fd27bb0bada9a1b447f95f6d718ad5022eb1c970",
+      "hash": "sha256:d273dc9b430fe68f81c2ed44f63b5d0e90d5ed848d3b6069afea868b64bfd8c1",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
-        "runtimeHash": "sha256:abd53b321e665bdc7511bb8ffad6545c6d96175ecd1e8692aeecb7eca2b4472b",
-        "lodHash": "sha256:4dd15f1bc0a3d295a195a68ec2277ddec73479736b577c2f212b5bcfb7a84dc5",
+        "runtimeHash": "sha256:4dd8141c61285c75adf80d0693b0edec19769688dd3769a5719f95b30514c7b8",
+        "lodHash": "sha256:def9c1a5c04417e8a4561e7bd0cfefd5a844ad7086557cb2197c186059f6f1cb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 9,
-        "triangles": 39094,
-        "groundY": -100,
+        "drawCalls": 8,
+        "triangles": 39058,
+        "groundY": -96,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.height.png"
         },
         "position": [
-          97,
-          61.0675,
-          168
+          96.5258,
+          61.675,
+          168.479
         ],
         "lookAt": [
-          0,
-          10.0675,
-          0
+          -0.4742,
+          10.675,
+          0.479
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -291,37 +330,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.4742,
+          -0.325,
+          0.479
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:49c66d0718e97462e1ecdd8cdeb2fdcf6d17a87133a603d316cd6a27b85fba59",
+      "hash": "sha256:e0a27f99bb166cd4ce0bedbf5cd9d8049ff6890170e3ed5e01078bfe76365f1c",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
-        "runtimeHash": "sha256:abd53b321e665bdc7511bb8ffad6545c6d96175ecd1e8692aeecb7eca2b4472b",
-        "lodHash": "sha256:4dd15f1bc0a3d295a195a68ec2277ddec73479736b577c2f212b5bcfb7a84dc5",
+        "runtimeHash": "sha256:4dd8141c61285c75adf80d0693b0edec19769688dd3769a5719f95b30514c7b8",
+        "lodHash": "sha256:def9c1a5c04417e8a4561e7bd0cfefd5a844ad7086557cb2197c186059f6f1cb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 39094,
-        "groundY": -100,
+        "drawCalls": 8,
+        "triangles": 39058,
+        "groundY": -96,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.height.png"
         },
         "position": [
-          97,
-          61.0675,
-          168
+          96.5258,
+          61.675,
+          168.479
         ],
         "lookAt": [
-          0,
-          10.0675,
-          0
+          -0.4742,
+          10.675,
+          0.479
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -331,37 +378,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.4742,
+          -0.325,
+          0.479
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:132589155e04297e058f06dd101a9b419b235f2e719866a3dfb0ca869ab6fe7e",
+      "hash": "sha256:adb11d3cbada80e6400a09cbca893231897ea5cfd52f9e6cf6d5018caf21f349",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
-        "runtimeHash": "sha256:abd53b321e665bdc7511bb8ffad6545c6d96175ecd1e8692aeecb7eca2b4472b",
-        "lodHash": "sha256:4dd15f1bc0a3d295a195a68ec2277ddec73479736b577c2f212b5bcfb7a84dc5",
+        "runtimeHash": "sha256:4dd8141c61285c75adf80d0693b0edec19769688dd3769a5719f95b30514c7b8",
+        "lodHash": "sha256:def9c1a5c04417e8a4561e7bd0cfefd5a844ad7086557cb2197c186059f6f1cb",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 9,
-        "triangles": 39094,
-        "groundY": -100,
+        "drawCalls": 8,
+        "triangles": 39058,
+        "groundY": -96,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.height.png"
         },
         "position": [
-          97,
-          61.0675,
-          168
+          96.5258,
+          61.675,
+          168.479
         ],
         "lookAt": [
-          0,
-          10.0675,
-          0
+          -0.4742,
+          10.675,
+          0.479
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -371,37 +426,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.4742,
+          -0.325,
+          0.479
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:86f0b0cf64cf37bba9c12d059c39090d1e5d7eca5b14ae9c3a43c20e433a8847",
+      "hash": "sha256:e267d33550f7bdb292e5a9d7f298b1c4c1870d9f47d3149683812d95c2d37836",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
-        "runtimeHash": "sha256:abd53b321e665bdc7511bb8ffad6545c6d96175ecd1e8692aeecb7eca2b4472b",
-        "lodHash": "sha256:4dd15f1bc0a3d295a195a68ec2277ddec73479736b577c2f212b5bcfb7a84dc5",
+        "runtimeHash": "sha256:4dd8141c61285c75adf80d0693b0edec19769688dd3769a5719f95b30514c7b8",
+        "lodHash": "sha256:def9c1a5c04417e8a4561e7bd0cfefd5a844ad7086557cb2197c186059f6f1cb",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 39094,
-        "groundY": -100,
+        "drawCalls": 8,
+        "triangles": 39058,
+        "groundY": -96,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.height.png"
         },
         "position": [
-          97,
-          61.0675,
-          168
+          96.5258,
+          61.675,
+          168.479
         ],
         "lookAt": [
-          0,
-          10.0675,
-          0
+          -0.4742,
+          10.675,
+          0.479
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -411,37 +474,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.4742,
+          -0.325,
+          0.479
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:1bd51ef04a0875b53f06df042c571c2a22cd5714bc904d030fa699da9c0c2f88",
+      "hash": "sha256:6dd7468f57b19272f0181ce58ccd62fb4291cba65734200dea9d485c06ee96d7",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
-        "runtimeHash": "sha256:abd53b321e665bdc7511bb8ffad6545c6d96175ecd1e8692aeecb7eca2b4472b",
-        "lodHash": "sha256:8115f64bbdf455d402ec3d8823d0c1137412ea094411167dc7aab8a2a87b5c45",
+        "runtimeHash": "sha256:4dd8141c61285c75adf80d0693b0edec19769688dd3769a5719f95b30514c7b8",
+        "lodHash": "sha256:dd1d792a52596dfd493eae29506117e28899e204f8bd29864e06f547d2f630fa",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 39046,
-        "groundY": -100,
+        "triangles": 39050,
+        "groundY": -96,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.height.png"
         },
         "position": [
-          194,
-          99.0675,
-          336
+          193.5258,
+          99.675,
+          336.479
         ],
         "lookAt": [
-          0,
-          10.0675,
-          0
+          -0.4742,
+          10.675,
+          0.479
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -451,37 +522,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.4742,
+          -0.325,
+          0.479
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:c09787a92e39bd32fb074e504068a14a9741bef67bb89fdc7b5dff8c6399ad48",
+      "hash": "sha256:6f25e1addca870d4faaaf6a7f6aa2f5c4186714bf24b25b93c0307c831f29161",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
-        "runtimeHash": "sha256:abd53b321e665bdc7511bb8ffad6545c6d96175ecd1e8692aeecb7eca2b4472b",
-        "lodHash": "sha256:8115f64bbdf455d402ec3d8823d0c1137412ea094411167dc7aab8a2a87b5c45",
+        "runtimeHash": "sha256:4dd8141c61285c75adf80d0693b0edec19769688dd3769a5719f95b30514c7b8",
+        "lodHash": "sha256:dd1d792a52596dfd493eae29506117e28899e204f8bd29864e06f547d2f630fa",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 39046,
-        "groundY": -100,
+        "triangles": 39050,
+        "groundY": -96,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.height.png"
         },
         "position": [
-          194,
-          99.0675,
-          336
+          193.5258,
+          99.675,
+          336.479
         ],
         "lookAt": [
-          0,
-          10.0675,
-          0
+          -0.4742,
+          10.675,
+          0.479
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -491,37 +570,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.4742,
+          -0.325,
+          0.479
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:6e7209456599a4be543f7cfd16b42aa3b3d8aaac7c1590cd216ad324a60bdf1c",
+      "hash": "sha256:d7e23a1ce82282656c9c93f2d28ddb89f730330aec2709ac7123cf594c170575",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
-        "runtimeHash": "sha256:abd53b321e665bdc7511bb8ffad6545c6d96175ecd1e8692aeecb7eca2b4472b",
-        "lodHash": "sha256:8115f64bbdf455d402ec3d8823d0c1137412ea094411167dc7aab8a2a87b5c45",
+        "runtimeHash": "sha256:4dd8141c61285c75adf80d0693b0edec19769688dd3769a5719f95b30514c7b8",
+        "lodHash": "sha256:dd1d792a52596dfd493eae29506117e28899e204f8bd29864e06f547d2f630fa",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 39046,
-        "groundY": -100,
+        "triangles": 39050,
+        "groundY": -96,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.height.png"
         },
         "position": [
-          194,
-          99.0675,
-          336
+          193.5258,
+          99.675,
+          336.479
         ],
         "lookAt": [
-          0,
-          10.0675,
-          0
+          -0.4742,
+          10.675,
+          0.479
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -531,37 +618,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.4742,
+          -0.325,
+          0.479
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:fd1bdd4293142ee7f97b0ffcd01b005eaf0e396457230c41e9c900c419914514",
+      "hash": "sha256:c7678406829fda7e7842c3770746d008736d65635dd3432b4734d6f942106d8b",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
-        "runtimeHash": "sha256:abd53b321e665bdc7511bb8ffad6545c6d96175ecd1e8692aeecb7eca2b4472b",
-        "lodHash": "sha256:8115f64bbdf455d402ec3d8823d0c1137412ea094411167dc7aab8a2a87b5c45",
+        "runtimeHash": "sha256:4dd8141c61285c75adf80d0693b0edec19769688dd3769a5719f95b30514c7b8",
+        "lodHash": "sha256:dd1d792a52596dfd493eae29506117e28899e204f8bd29864e06f547d2f630fa",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 39046,
-        "groundY": -100,
+        "triangles": 39050,
+        "groundY": -96,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.height.png"
         },
         "position": [
-          194,
-          99.0675,
-          336
+          193.5258,
+          99.675,
+          336.479
         ],
         "lookAt": [
-          0,
-          10.0675,
-          0
+          -0.4742,
+          10.675,
+          0.479
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -571,37 +666,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.4742,
+          -0.325,
+          0.479
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:a6b007305fe96da3aa08ffb224f801ba7b689019bf5f55ff22884bcdffd9da59",
+      "hash": "sha256:6244b2e741683f6bfc2a5bbc3882af03ec383d5a86fc4c1beda10adc598678ae",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
-        "runtimeHash": "sha256:abd53b321e665bdc7511bb8ffad6545c6d96175ecd1e8692aeecb7eca2b4472b",
-        "lodHash": "sha256:8115f64bbdf455d402ec3d8823d0c1137412ea094411167dc7aab8a2a87b5c45",
+        "runtimeHash": "sha256:4dd8141c61285c75adf80d0693b0edec19769688dd3769a5719f95b30514c7b8",
+        "lodHash": "sha256:dd1d792a52596dfd493eae29506117e28899e204f8bd29864e06f547d2f630fa",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 4,
-        "triangles": 32806,
-        "groundY": -100,
+        "triangles": 32810,
+        "groundY": -96,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.height.png"
         },
         "position": [
-          194,
-          99.0675,
-          336
+          193.5258,
+          99.675,
+          336.479
         ],
         "lookAt": [
-          0,
-          10.0675,
-          0
+          -0.4742,
+          10.675,
+          0.479
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -611,76 +714,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.4742,
+          -0.325,
+          0.479
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/whole-northern-stepped-concrete-platform-and-plinth.png",
-      "hash": "sha256:ec993ba99552e584ea276a856f9251bd10217fe21124725c96b2f98c6d81bca8",
+      "path": "medium-fi/two-pad-gap-and-generator-mount.png",
+      "hash": "sha256:b7fc9efd23574714ca6f32951b0573c509b127f6fcf6ac7fbddbe8fb418e06b7",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
-        "runtimeHash": "sha256:abd53b321e665bdc7511bb8ffad6545c6d96175ecd1e8692aeecb7eca2b4472b",
-        "lodHash": "sha256:393fcf2751c84920ab96f8da88a8d6bf7495350354946a26d91d03f00ec4c11d",
+        "runtimeHash": "sha256:4dd8141c61285c75adf80d0693b0edec19769688dd3769a5719f95b30514c7b8",
+        "lodHash": "sha256:658fb7c873feffa460dd05f76f9d43a9902900f5d42276ed44ee86868919d854",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 39154,
-        "groundY": -100,
+        "drawCalls": 8,
+        "triangles": 39074,
+        "groundY": -96,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.height.png"
         },
         "position": [
-          15,
-          10,
-          14
-        ],
-        "lookAt": [
-          0,
-          0.2,
-          0
-        ],
-        "graphReads": {
-          "molen.worldgen.material.brick_longformat": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_plain": 1
-        },
-        "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
-        "cameraYaw": 0,
-        "reflections": "sky-pmrem"
-      }
-    },
-    {
-      "path": "medium-fi/opposite-complete-retaining-body-and-deck.png",
-      "hash": "sha256:b88ceeeefb05c442f01ed97931c7d1d123b07732a761d0471e4ef45ec63bee87",
-      "state": {
-        "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
-        "runtimeHash": "sha256:abd53b321e665bdc7511bb8ffad6545c6d96175ecd1e8692aeecb7eca2b4472b",
-        "lodHash": "sha256:393fcf2751c84920ab96f8da88a8d6bf7495350354946a26d91d03f00ec4c11d",
-        "level": "closeup",
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "drawCalls": 9,
-        "triangles": 39154,
-        "groundY": -100,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.height.png"
-        },
-        "position": [
-          -15,
           9,
-          -14
+          6,
+          10
         ],
         "lookAt": [
           0,
-          0.2,
+          0,
           0
         ],
         "graphReads": {
@@ -691,36 +762,92 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.4742,
+          -0.325,
+          0.479
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/whole-northern-platform-skyline.png",
-      "hash": "sha256:f93fb8c8a3a26408d920aee0cd7dd9e93fe995aa3a7c7c1a7d7ec855278645ca",
+      "path": "medium-fi/opposite-pad-edges-and-mount.png",
+      "hash": "sha256:031851fbd3232635c4311d647554591876739c89ff93c7fd76239da7b858d860",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
-        "runtimeHash": "sha256:abd53b321e665bdc7511bb8ffad6545c6d96175ecd1e8692aeecb7eca2b4472b",
-        "lodHash": "sha256:8115f64bbdf455d402ec3d8823d0c1137412ea094411167dc7aab8a2a87b5c45",
+        "runtimeHash": "sha256:4dd8141c61285c75adf80d0693b0edec19769688dd3769a5719f95b30514c7b8",
+        "lodHash": "sha256:658fb7c873feffa460dd05f76f9d43a9902900f5d42276ed44ee86868919d854",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 8,
+        "triangles": 39074,
+        "groundY": -96,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.height.png"
+        },
+        "position": [
+          -8,
+          5,
+          -10
+        ],
+        "lookAt": [
+          0,
+          0,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -0.4742,
+          -0.325,
+          0.479
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/separate-pair-skyline.png",
+      "hash": "sha256:8accf3846eafd29041c3936c878deb47c07dbec99f6de08e389f2d994a4f9aac",
+      "state": {
+        "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
+        "runtimeHash": "sha256:4dd8141c61285c75adf80d0693b0edec19769688dd3769a5719f95b30514c7b8",
+        "lodHash": "sha256:dd1d792a52596dfd493eae29506117e28899e204f8bd29864e06f547d2f630fa",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 39046,
-        "groundY": -100,
+        "triangles": 39050,
+        "groundY": -96,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.height.png"
         },
         "position": [
-          15,
-          10,
-          14
+          9,
+          6,
+          10
         ],
         "lookAt": [
           0,
-          0.2,
+          0,
           0
         ],
         "graphReads": {
@@ -731,36 +858,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.4742,
+          -0.325,
+          0.479
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/whole-northern-platform-district.png",
-      "hash": "sha256:605fee069e73b3b3df4805a56c178f3e6676fb446be0553d05d34a08cdd8a191",
+      "path": "medium-fi/separate-pair-district.png",
+      "hash": "sha256:64542060fafb24fba9483dbd58756a9f2f0c1cad84b941b247208105d86cbd30",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
-        "runtimeHash": "sha256:abd53b321e665bdc7511bb8ffad6545c6d96175ecd1e8692aeecb7eca2b4472b",
-        "lodHash": "sha256:4dd15f1bc0a3d295a195a68ec2277ddec73479736b577c2f212b5bcfb7a84dc5",
+        "runtimeHash": "sha256:4dd8141c61285c75adf80d0693b0edec19769688dd3769a5719f95b30514c7b8",
+        "lodHash": "sha256:def9c1a5c04417e8a4561e7bd0cfefd5a844ad7086557cb2197c186059f6f1cb",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 39094,
-        "groundY": -100,
+        "drawCalls": 8,
+        "triangles": 39058,
+        "groundY": -96,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.height.png"
         },
         "position": [
-          15,
-          10,
-          14
+          9,
+          6,
+          10
         ],
         "lookAt": [
           0,
-          0.2,
+          0,
           0
         ],
         "graphReads": {
@@ -771,36 +906,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.4742,
+          -0.325,
+          0.479
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/whole-northern-platform-street.png",
-      "hash": "sha256:2f6f8434c312d2bb8e25574351f7397fe724fec2646f25d5e89b2287c184d06d",
+      "path": "medium-fi/separate-pair-street.png",
+      "hash": "sha256:6b923a5085f8f08625f2a6a3285cad292d5e15f47dfa2f5b8639cc3e688e8ad5",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
-        "runtimeHash": "sha256:abd53b321e665bdc7511bb8ffad6545c6d96175ecd1e8692aeecb7eca2b4472b",
-        "lodHash": "sha256:393fcf2751c84920ab96f8da88a8d6bf7495350354946a26d91d03f00ec4c11d",
+        "runtimeHash": "sha256:4dd8141c61285c75adf80d0693b0edec19769688dd3769a5719f95b30514c7b8",
+        "lodHash": "sha256:1a1b1f3061832d3e6304b7512031e05d65ec2cb5c628c129c03482a7b0600433",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 39154,
-        "groundY": -100,
+        "drawCalls": 8,
+        "triangles": 39066,
+        "groundY": -96,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.height.png"
         },
         "position": [
-          15,
-          10,
-          14
+          9,
+          6,
+          10
         ],
         "lookAt": [
           0,
-          0.2,
+          0,
           0
         ],
         "graphReads": {
@@ -811,36 +954,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.4742,
+          -0.325,
+          0.479
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/whole-northern-platform-closeup.png",
-      "hash": "sha256:ec993ba99552e584ea276a856f9251bd10217fe21124725c96b2f98c6d81bca8",
+      "path": "medium-fi/separate-pair-closeup.png",
+      "hash": "sha256:b7fc9efd23574714ca6f32951b0573c509b127f6fcf6ac7fbddbe8fb418e06b7",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
-        "runtimeHash": "sha256:abd53b321e665bdc7511bb8ffad6545c6d96175ecd1e8692aeecb7eca2b4472b",
-        "lodHash": "sha256:393fcf2751c84920ab96f8da88a8d6bf7495350354946a26d91d03f00ec4c11d",
+        "runtimeHash": "sha256:4dd8141c61285c75adf80d0693b0edec19769688dd3769a5719f95b30514c7b8",
+        "lodHash": "sha256:658fb7c873feffa460dd05f76f9d43a9902900f5d42276ed44ee86868919d854",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 39154,
-        "groundY": -100,
+        "drawCalls": 8,
+        "triangles": 39074,
+        "groundY": -96,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.height.png"
         },
         "position": [
-          15,
-          10,
-          14
+          9,
+          6,
+          10
         ],
         "lookAt": [
           0,
-          0.2,
+          0,
           0
         ],
         "graphReads": {
@@ -851,37 +1002,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.4742,
+          -0.325,
+          0.479
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:32c0a9224f4032d1e90b6fd5d86cbafba2122f838eb3c057aa45696ef26dab36",
+      "hash": "sha256:b736fce6cd47b03a45a2fcc42673ae466bd92540479c8beab34a1492932f0e87",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
-        "runtimeHash": "sha256:abd53b321e665bdc7511bb8ffad6545c6d96175ecd1e8692aeecb7eca2b4472b",
-        "lodHash": "sha256:8115f64bbdf455d402ec3d8823d0c1137412ea094411167dc7aab8a2a87b5c45",
+        "runtimeHash": "sha256:4dd8141c61285c75adf80d0693b0edec19769688dd3769a5719f95b30514c7b8",
+        "lodHash": "sha256:dd1d792a52596dfd493eae29506117e28899e204f8bd29864e06f547d2f630fa",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 39046,
-        "groundY": -100,
+        "triangles": 39050,
+        "groundY": -96,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.height.png"
         },
         "position": [
-          97,
-          61.0675,
-          168
+          96.5258,
+          61.675,
+          168.479
         ],
         "lookAt": [
-          0,
-          10.0675,
-          0
+          -0.4742,
+          10.675,
+          0.479
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -891,37 +1050,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.4742,
+          -0.325,
+          0.479
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:49c66d0718e97462e1ecdd8cdeb2fdcf6d17a87133a603d316cd6a27b85fba59",
+      "hash": "sha256:e0a27f99bb166cd4ce0bedbf5cd9d8049ff6890170e3ed5e01078bfe76365f1c",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
-        "runtimeHash": "sha256:abd53b321e665bdc7511bb8ffad6545c6d96175ecd1e8692aeecb7eca2b4472b",
-        "lodHash": "sha256:4dd15f1bc0a3d295a195a68ec2277ddec73479736b577c2f212b5bcfb7a84dc5",
+        "runtimeHash": "sha256:4dd8141c61285c75adf80d0693b0edec19769688dd3769a5719f95b30514c7b8",
+        "lodHash": "sha256:def9c1a5c04417e8a4561e7bd0cfefd5a844ad7086557cb2197c186059f6f1cb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 39094,
-        "groundY": -100,
+        "drawCalls": 8,
+        "triangles": 39058,
+        "groundY": -96,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.height.png"
         },
         "position": [
-          97,
-          61.0675,
-          168
+          96.5258,
+          61.675,
+          168.479
         ],
         "lookAt": [
-          0,
-          10.0675,
-          0
+          -0.4742,
+          10.675,
+          0.479
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -931,37 +1098,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.4742,
+          -0.325,
+          0.479
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:f1f5d84017a30ce0d6487fc3579b53b2927b0ef92a62cfe7a108325345a5fd76",
+      "hash": "sha256:7dabf43514261a13314c453347f1ae768f61d9c3900679c3c33241e9a69c47ba",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
-        "runtimeHash": "sha256:abd53b321e665bdc7511bb8ffad6545c6d96175ecd1e8692aeecb7eca2b4472b",
-        "lodHash": "sha256:393fcf2751c84920ab96f8da88a8d6bf7495350354946a26d91d03f00ec4c11d",
+        "runtimeHash": "sha256:4dd8141c61285c75adf80d0693b0edec19769688dd3769a5719f95b30514c7b8",
+        "lodHash": "sha256:1a1b1f3061832d3e6304b7512031e05d65ec2cb5c628c129c03482a7b0600433",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 39154,
-        "groundY": -100,
+        "drawCalls": 8,
+        "triangles": 39066,
+        "groundY": -96,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.height.png"
         },
         "position": [
-          97,
-          61.0675,
-          168
+          96.5258,
+          61.675,
+          168.479
         ],
         "lookAt": [
-          0,
-          10.0675,
-          0
+          -0.4742,
+          10.675,
+          0.479
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -971,37 +1146,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.4742,
+          -0.325,
+          0.479
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:5a7cac730489fbc28aee23557fd38f3e2c98b380bf6b8b7d3a6b31ac0d543a48",
+      "hash": "sha256:cbcb07dcf59a2fbf37cbf1e06e7842e20a73f5891d0a514926a949c62ec489e5",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
-        "runtimeHash": "sha256:abd53b321e665bdc7511bb8ffad6545c6d96175ecd1e8692aeecb7eca2b4472b",
-        "lodHash": "sha256:393fcf2751c84920ab96f8da88a8d6bf7495350354946a26d91d03f00ec4c11d",
+        "runtimeHash": "sha256:4dd8141c61285c75adf80d0693b0edec19769688dd3769a5719f95b30514c7b8",
+        "lodHash": "sha256:658fb7c873feffa460dd05f76f9d43a9902900f5d42276ed44ee86868919d854",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 39154,
-        "groundY": -100,
+        "drawCalls": 8,
+        "triangles": 39074,
+        "groundY": -96,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_northern_concrete_platform/terrain-review.height.png"
         },
         "position": [
-          97,
-          61.0675,
-          168
+          96.5258,
+          61.675,
+          168.479
         ],
         "lookAt": [
-          0,
-          10.0675,
-          0
+          -0.4742,
+          10.675,
+          0.479
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1011,8 +1194,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.4742,
+          -0.325,
+          0.479
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

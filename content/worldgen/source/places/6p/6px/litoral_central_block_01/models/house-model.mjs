@@ -291,7 +291,7 @@ export const houseModel = {
   mediumFiContext: {
     scale: 1,
     groundY: 0,
-    terrain: { descriptor: 'terrain-review.terrain.json', heightmap: 'terrain-review.height.png' },
+    terrain: { descriptor: 'terrain-bare-earth.terrain.json', heightmap: 'terrain-bare-earth.height.png' },
   },
   embeddedCanonicalGraphs: ['stucco', 'membrane', 'metal_painted', 'concrete_plain'],
   qaCameras: [
@@ -322,5 +322,5 @@ export const houseModel = {
   },
   limitations: P.limitations,
   sourceLicense:
-    'Original deterministic exterior geometry under repository license. Original Google Open Buildings v3 footprint and Google numerical relative-height data credited ODbL; original OSM numerical site identity. Every photograph, satellite image, map image, figure, drawing and appearance texture unused. All original corners and estimated numerical relative height retained; facade, roof section, finish, floor census, condition and ground contact explicitly approximate.',
+    'Original deterministic exterior geometry under repository license. Review terrain from OpenGeoHub GEDTM30, CC BY 4.0, resampled to model coordinates and normalized to its own modeled anchor. Original Google Open Buildings v3 footprint and Google numerical relative-height data credited ODbL; original OSM numerical site identity. Every photograph, satellite image, map image, figure, drawing and appearance texture unused. All original corners and estimated numerical relative height retained; facade, roof section, finish, floor census, condition and ground contact explicitly approximate.',
 };

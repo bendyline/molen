@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:96905db8b8c679cf97f91edc31581dd65951528b3d0dada419060c0718c6ccb4",
   "runtimeHash": "sha256:cbdf1757d20a5f2385312da554c00de0f770892fbba4def5487935f7639fd683",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -97,7 +104,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:ccfa2d3988641c7c879029f9c80e31edbdcb909a7a970cb9f7755dfeef123544",
+      "hash": "sha256:cf1708a02eed7408488e33f4e2b6eb5ee7e666dafc2326e67d297795df98a7b8",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_electric_field_station",
         "runtimeHash": "sha256:cbdf1757d20a5f2385312da554c00de0f770892fbba4def5487935f7639fd683",
@@ -133,13 +140,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:584d10490748630077a7b938c24a7ae0264612440d50fd932c33429ba9324c54",
+      "hash": "sha256:1b58b2940747373f1cde3f8740b899ee0724dbf7af933ab8a656577d840cad19",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_electric_field_station",
         "runtimeHash": "sha256:cbdf1757d20a5f2385312da554c00de0f770892fbba4def5487935f7639fd683",
@@ -175,13 +190,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:269637351879f0aae9ba0657197f6e60751fe52a22fc8c3bffb2042825c6e28f",
+      "hash": "sha256:3f785114c02b52c04e48c7acaf6402a4caa2d5ab03d9bc542a03deb4369cdf41",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_electric_field_station",
         "runtimeHash": "sha256:cbdf1757d20a5f2385312da554c00de0f770892fbba4def5487935f7639fd683",
@@ -217,13 +240,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:2256880fea5f76e0e9c8995494c70400f1f3fda8bb69e8acfad94c63623db581",
+      "hash": "sha256:afefa2c484e6032381ab61beb2beed879abbdde109274603f01d12725ca0c053",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_electric_field_station",
         "runtimeHash": "sha256:cbdf1757d20a5f2385312da554c00de0f770892fbba4def5487935f7639fd683",
@@ -259,13 +290,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:4b5ff4983a6a4785299597b838550641be91aff546f76341e9b551c490bb314f",
+      "hash": "sha256:9dad7176b16caa01e9879bb6eb0f430f7a3d0a821b2e4882e7ac66a3fc0a9a85",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_electric_field_station",
         "runtimeHash": "sha256:cbdf1757d20a5f2385312da554c00de0f770892fbba4def5487935f7639fd683",
@@ -301,13 +340,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:8b8f3cfd8703f88617ab5a0c5f33d27aa0d3f56af17aa5cacd0a1d05ea8cfcef",
+      "hash": "sha256:fe59637078d06a070acfdc1e6791f6f7d9eafe7e4dc7f2a5fef14d9baf4cf03b",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_electric_field_station",
         "runtimeHash": "sha256:cbdf1757d20a5f2385312da554c00de0f770892fbba4def5487935f7639fd683",
@@ -343,13 +390,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:a571049be982446414ab1d5d5d7af5e38c3ab0bc17a8329304b7d3812a2c7190",
+      "hash": "sha256:cb5541b1a9c8579b23b60da3684ba52946d606531f34c9070babe219f9d84ef7",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_electric_field_station",
         "runtimeHash": "sha256:cbdf1757d20a5f2385312da554c00de0f770892fbba4def5487935f7639fd683",
@@ -385,13 +440,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:4d8a1bd4e6d3bbfcb13dccd563edd50d189de49b43df1287c7d85a51d43e5722",
+      "hash": "sha256:508d8ef99c012666282983d844509792c2a1ffea19c949e3911b9a478d734989",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_electric_field_station",
         "runtimeHash": "sha256:cbdf1757d20a5f2385312da554c00de0f770892fbba4def5487935f7639fd683",
@@ -427,13 +490,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:5fa171d0e310c1f605797b0676e88de170bac1ff2d096c457132b84bead550ed",
+      "hash": "sha256:32f7250884a0c10eb02991bc558df04369e28950ebeabbe2bd12fe268955591b",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_electric_field_station",
         "runtimeHash": "sha256:cbdf1757d20a5f2385312da554c00de0f770892fbba4def5487935f7639fd683",
@@ -469,13 +540,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:44f55d35e4a02480b0586a7478bc48d0982831582205d98afa35d2cd147101ae",
+      "hash": "sha256:a14fbf04af3257645a4a76a617862cc3ad4f5e407abe5b845d66d4ff9977fb37",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_electric_field_station",
         "runtimeHash": "sha256:cbdf1757d20a5f2385312da554c00de0f770892fbba4def5487935f7639fd683",
@@ -511,13 +590,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:55bfe9f5bea370f820829bd54d72db942108615ebdaa7b81d998bd78a6e4f36b",
+      "hash": "sha256:d93fe32c9737fb72cc6ce04befe0234b5ceffa3bd0a25e367d6bd09e3c745e77",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_electric_field_station",
         "runtimeHash": "sha256:cbdf1757d20a5f2385312da554c00de0f770892fbba4def5487935f7639fd683",
@@ -553,13 +640,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:30805c294c1b49bde444eee6bac741d041040795220d6812187549a8e2dc5af9",
+      "hash": "sha256:e627804cb811f34701b77a912d31cbd2b69fa768fc194527c24c4be0d4a8ea49",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_electric_field_station",
         "runtimeHash": "sha256:cbdf1757d20a5f2385312da554c00de0f770892fbba4def5487935f7639fd683",
@@ -595,13 +690,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:648ee8a40148b56e2904f9aa1b2db49d0455ad265648c098ef3b542396fdfccc",
+      "hash": "sha256:630187dc4fb411093046a6567b1137fd626ce3cce340ec039a57c73233d5d0a7",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_electric_field_station",
         "runtimeHash": "sha256:cbdf1757d20a5f2385312da554c00de0f770892fbba4def5487935f7639fd683",
@@ -637,13 +740,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-instrument-sensor-solar-and-electronics.png",
-      "hash": "sha256:c9f380814d5794f01f3337da0a379fcb659fa7e2cf88a4cb62fb3cef53e6ab4c",
+      "hash": "sha256:779bec2f0d5eae9f8530428e5029051bedabe1946cf6c108a76ffed78ef98cdf",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_electric_field_station",
         "runtimeHash": "sha256:cbdf1757d20a5f2385312da554c00de0f770892fbba4def5487935f7639fd683",
@@ -679,13 +790,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/whole-opposite-tripod-grid-dish-and-anchor-stones.png",
-      "hash": "sha256:37670460094482f3dec1fd167b331e8103b0afe4b63288b6a513d1c0041c869a",
+      "path": "medium-fi/whole-opposite-tripod-solar-rack-and-anchor-stones.png",
+      "hash": "sha256:b874f4bf893d9806eeb34f30e4c188119eb0ace7051dd974a4fb1abb433f5d5e",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_electric_field_station",
         "runtimeHash": "sha256:cbdf1757d20a5f2385312da554c00de0f770892fbba4def5487935f7639fd683",
@@ -721,13 +840,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-electric-field-station-skyline.png",
-      "hash": "sha256:09962839064a9cf75e9d1707985fb69b7e92d2ed53dd8d08cc3987f0828924d1",
+      "hash": "sha256:29b81c87360cffef7ff0d24ee0955b94c4eefd713ca8cb24b8c79699a4f4a636",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_electric_field_station",
         "runtimeHash": "sha256:cbdf1757d20a5f2385312da554c00de0f770892fbba4def5487935f7639fd683",
@@ -763,13 +890,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-electric-field-station-district.png",
-      "hash": "sha256:99fb659632df6c3ac91aa7f1f0050a8b7cda04f7504e289a7705800ad590a6b2",
+      "hash": "sha256:c995c1aa439d69ebdeccc5dea04d28923fdc0a00eeed68a56a25ad99ade85eae",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_electric_field_station",
         "runtimeHash": "sha256:cbdf1757d20a5f2385312da554c00de0f770892fbba4def5487935f7639fd683",
@@ -805,13 +940,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-electric-field-station-street.png",
-      "hash": "sha256:ddb962d6dd57afddebf02e2296f4fc0804bab07ce116efb5b429955d763d098c",
+      "hash": "sha256:5e24aeab0e0ad4f19db28cd3a1a6b72cfd8f379fc9490c78922610ed2fe44a56",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_electric_field_station",
         "runtimeHash": "sha256:cbdf1757d20a5f2385312da554c00de0f770892fbba4def5487935f7639fd683",
@@ -847,13 +990,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-electric-field-station-closeup.png",
-      "hash": "sha256:c9f380814d5794f01f3337da0a379fcb659fa7e2cf88a4cb62fb3cef53e6ab4c",
+      "hash": "sha256:779bec2f0d5eae9f8530428e5029051bedabe1946cf6c108a76ffed78ef98cdf",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_electric_field_station",
         "runtimeHash": "sha256:cbdf1757d20a5f2385312da554c00de0f770892fbba4def5487935f7639fd683",
@@ -889,13 +1040,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:68bbdd005f1a75dde9989b345eadb82d46afd69e0cfce4c74e27b8a8e42219d8",
+      "hash": "sha256:4152bd983cbac72be316c6c550a9b39d92b8618c5fd6635e15fc47a62910cbc1",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_electric_field_station",
         "runtimeHash": "sha256:cbdf1757d20a5f2385312da554c00de0f770892fbba4def5487935f7639fd683",
@@ -931,13 +1090,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:8b8f3cfd8703f88617ab5a0c5f33d27aa0d3f56af17aa5cacd0a1d05ea8cfcef",
+      "hash": "sha256:fe59637078d06a070acfdc1e6791f6f7d9eafe7e4dc7f2a5fef14d9baf4cf03b",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_electric_field_station",
         "runtimeHash": "sha256:cbdf1757d20a5f2385312da554c00de0f770892fbba4def5487935f7639fd683",
@@ -973,13 +1140,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:f7b079bbb87369909bc0bf76c65cd49f810d645541bb174bb802759b26607cfc",
+      "hash": "sha256:11e81c92ac139493b5c6a50593e16c2f25d2360032f26a571278494bc61d04e2",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_electric_field_station",
         "runtimeHash": "sha256:cbdf1757d20a5f2385312da554c00de0f770892fbba4def5487935f7639fd683",
@@ -1015,13 +1190,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:ce9d3a5a3a59fd93247dc303925359dc46b9e6dacf9314e55574a67501107344",
+      "hash": "sha256:ef2ef2fa670ae4f0787b8af94173cc762ffc31ba453f5eb89b05eeba61225074",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_electric_field_station",
         "runtimeHash": "sha256:cbdf1757d20a5f2385312da554c00de0f770892fbba4def5487935f7639fd683",
@@ -1057,6 +1240,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

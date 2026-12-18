@@ -2,14 +2,15 @@
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.golden_gate_raptor_observatory",
   "status": "completed",
-  "reviewedOn": "2026-11-02",
-  "reviewedBy": "Codex",
-  "inputHash": "sha256:8b603f72544edfa51c8e725367f78a978a4ad1b486d044d319667ae47da346ba",
+  "reviewedOn": "2026-12-17",
+  "reviewedBy": "OpenAI Codex",
+  "inputHash": "sha256:32c89a926773a027c09599537aba9a1068d1c045aec9e1ef42f2dea1e5d41a9f",
   "sourceHash": "sha256:20a1fc81d92827fa297154c1777271b9e9dc2c6def979a4de5ad4b9b3ddc998c",
   "runtimeHash": "sha256:6ed2b05db59918e044d8d30e5c803778a8a30c9425a311c72b87117d0c8c4d6e",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:21421393f6a5baed280b960793870725ac0e220ec95b3720fb696fb5a7c2e24b",
+    "inputHash": "sha256:32c89a926773a027c09599537aba9a1068d1c045aec9e1ef42f2dea1e5d41a9f",
+    "captureReportHash": "sha256:1ce20836c3e0e37ba1a814f44de0329c4bdf276ec56902d7c26e6660177370f3",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -19,11 +20,41 @@
       "shots/whole-office-two-levels-gables-and-side-windows.png",
       "shots/whole-office-exterior-stair-and-rear.png"
     ],
-    "notes": "All seven current portable and seven shared views personally inspected. Whole native four-corner office body, two levels, both gables, two complete pitched roof slopes, all48 estimated window panels and estimated external stair/upper landing remain readable. Shared lap siding, wood trim, shingle roof and concrete bindings work; dark glazing contrasts with off-white siding. Opposite view exposes the complete stair. Roof finish/color and opening/access census are estimates; broad monochrome NPS family reference is not a2021photographic match."
+    "inspectedFrameHashes": [
+      {
+        "path": "preview.png",
+        "hash": "sha256:bc47351db95cf1ebbd7297c54a215724c4b1c31b4efb8e4f9f7812dd65f66ed9"
+      },
+      {
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:c4cb69ff13df34132d2a33cab084e45659e47775f960045d89c316700d9bb086"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:ddff0253fd47bac7209e97cd3a0852399d5e090b5a074cd6eb4abfb0a0b3f235"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:22fc837fb8c667bede28d3cb042d8d22d94f070a4123f2a1ed0e2e3a6ffbaef7"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:6b17fdf4ef5177c691224ff429cebb87b17b79dd759e276dead78b25c6193ebf"
+      },
+      {
+        "path": "shots/whole-office-two-levels-gables-and-side-windows.png",
+        "hash": "sha256:bc47351db95cf1ebbd7297c54a215724c4b1c31b4efb8e4f9f7812dd65f66ed9"
+      },
+      {
+        "path": "shots/whole-office-exterior-stair-and-rear.png",
+        "hash": "sha256:b86c574ad0633021a0bb446c019173fcee040773955ea4caa9f7472025fb8c80"
+      }
+    ],
+    "notes": "I inspected seven current preview, turntable and whole-building views. The two window courses, complete rectangular body, open-rail exterior stair and both gable ends are visible. The turntable exposes the below-grade foundation for model review. The opposing lit views show both entrances and the full muted brown pitched roof."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:2345331a2a21c1e55fcb4e0f209e5905cd912271821263d8fdf397ff18f531b1",
+    "captureReportHash": "sha256:7dd8511caa205caf2323a5f8372738944148f5b345015b80535487fec380b735",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -33,11 +64,61 @@
       "shots/shared/whole-office-exterior-stair-and-rear.png",
       "shots/shared/placement.png"
     ],
-    "notes": "All seven current portable and seven shared views personally inspected. Whole native four-corner office body, two levels, both gables, two complete pitched roof slopes, all48 estimated window panels and estimated external stair/upper landing remain readable. Shared lap siding, wood trim, shingle roof and concrete bindings work; dark glazing contrasts with off-white siding. Opposite view exposes the complete stair. Roof finish/color and opening/access census are estimates; broad monochrome NPS family reference is not a2021photographic match. Whole original named office outline retained in geographic overlay."
+    "notes": "Seven current views exercise the undated default placement and four shared surface graphs. The full two-level barracks-form body, dark glazing and muted brown pitched roof are legible. The opposite oblique shows the estimated external stair. The north-up outline agrees with the four body corners; the roof eaves and estimated stair extend beyond the wall footprint. The monochrome NPS context image establishes the broad wood-frame gable-roof family, with exact paint, roof tint and access details estimated.",
+    "inputHash": "sha256:32c89a926773a027c09599537aba9a1068d1c045aec9e1ef42f2dea1e5d41a9f",
+    "materialGraphs": {
+      "matgraph:molen.worldgen.material.siding_lap": {
+        "path": "materials/siding_lap.matgraph.json",
+        "hash": "sha256:cb8526059f554a7d166d227f1986da2b0a209910f6ca0658ef961e617e3b0d4f"
+      },
+      "matgraph:molen.worldgen.material.shingle_asphalt": {
+        "path": "materials/shingle_asphalt.matgraph.json",
+        "hash": "sha256:73760f6a9618101f4fadad8ae88f5f43c8e443354b699aca55509678ca913d86"
+      },
+      "matgraph:molen.worldgen.material.wood_plain": {
+        "path": "materials/wood_plain.matgraph.json",
+        "hash": "sha256:7d14a802ed2d5c801ac15c44549b866fbc5d03f4bd333101d09f13a280c7a3b2"
+      },
+      "matgraph:molen.worldgen.material.concrete_plain": {
+        "path": "materials/concrete_plain.matgraph.json",
+        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
+      }
+    },
+    "inspectedFrameHashes": [
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:757a0ae6def32e5e4160a46b4433119092f3aa8bb2b5fa2bb91262422f5179ba"
+      },
+      {
+        "path": "shots/shared/angle-1.png",
+        "hash": "sha256:efa90146002f6201a9e63a8be55749136baa4d884c50df9c0629495c9afb344d"
+      },
+      {
+        "path": "shots/shared/angle-2.png",
+        "hash": "sha256:5f7e64a97728215c0aa36960e8e077cde99c01955315722594161e71c530b83d"
+      },
+      {
+        "path": "shots/shared/angle-3.png",
+        "hash": "sha256:5d26a29c819374339f0e6ad90b22b017e78e3ca496a4c4778f05bcaf2cfa48db"
+      },
+      {
+        "path": "shots/shared/whole-office-two-levels-gables-and-side-windows.png",
+        "hash": "sha256:db43d78ba0a94c116e561ff813457fb0c855aff9040175e0a9c5c9e9c172d44e"
+      },
+      {
+        "path": "shots/shared/whole-office-exterior-stair-and-rear.png",
+        "hash": "sha256:0cac31517bf6d510179d8ec68518ade9b13cd475d1e81075da171c50f9d85dc8"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:f684550f9985bf636a117329f06e3a1c313198562a75e0433769b477db047728"
+      }
+    ]
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:c27aa05360f558a369fceaa292c05dbaa376bdd383de582e9811405f63da77c0",
+    "inputHash": "sha256:32c89a926773a027c09599537aba9a1068d1c045aec9e1ef42f2dea1e5d41a9f",
+    "captureReportHash": "sha256:7cdff0a1956333faecf28a4ff4051ca0bc50026992a166a54412831d568f7998",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -63,12 +144,106 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "All23 current medium-fi frames personally inspected: high/economy, noon/late, near/far, silhouette, two whole views, all four actual detail levels and transitions. Whole body/gables/roof, windows and stair are retained throughout. Skyline simplifies window framing and rails; district adds surrounds; near levels add mullions/sills, corner/fascia trim, risers and rail uprights. Whole model stays framed including the exterior flight. Own original unmasked256m source field personally inspected. Complete two-storey body, gables/roof, windows and access stair remain visible. Coarse slope covers most lower foundation and meets the wall approximately; no major roof or upper-wall burial observed in the current view. Original frame/field/initial floor/mainsections unchanged, without masks, flattening, cutout, fitted heights or relocation. Precise2021ground bench and vertical tie remain unsurveyed."
+    "inspectedFrameHashes": [
+      {
+        "path": "medium-fi/street-noon-economy.png",
+        "hash": "sha256:1917a60018d0db660c69a44a7da468aa67bda9bdec26753d14a1d3f47e80ec1b"
+      },
+      {
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:b08bc3389203feedb8e876eb4a232037e42a0b0d8a0adfebffc011a04f850bc7"
+      },
+      {
+        "path": "medium-fi/street-late-economy.png",
+        "hash": "sha256:504429b85a3f9cb86351211a55750aa2532effcc2878d3a22241b35fe773de36"
+      },
+      {
+        "path": "medium-fi/street-late-high.png",
+        "hash": "sha256:8e4b716680f4552cdca4afb658e51cdbee69cb4955e1f50420700a054b6ac4cc"
+      },
+      {
+        "path": "medium-fi/block-noon-economy.png",
+        "hash": "sha256:93855d7988d615d1e7c48f9add711802e38c5a5f5059370d7833220b504e6f80"
+      },
+      {
+        "path": "medium-fi/block-noon-high.png",
+        "hash": "sha256:6157504ba43e0f9baa921fa6341d24d6d216349a9bb18de33deb2582b29f5e4d"
+      },
+      {
+        "path": "medium-fi/block-late-economy.png",
+        "hash": "sha256:22fd2b8576a1a7fb94eb6a11cbffecf764a24094cf4826adee97455089d348ac"
+      },
+      {
+        "path": "medium-fi/block-late-high.png",
+        "hash": "sha256:e83a135e82a17a25b61e1f37a8bb0b21fec1a14be5069e8dfe62d0b57cd8422b"
+      },
+      {
+        "path": "medium-fi/skyline-noon-economy.png",
+        "hash": "sha256:72b6358a5568c21e596c8fa48f4b083bc46452e412cb8ef0072baacaa2869f0c"
+      },
+      {
+        "path": "medium-fi/skyline-noon-high.png",
+        "hash": "sha256:524039ac0d99eb79de87f11a3e99cdb3ed72ee3b65ab774c517e53f4a1317112"
+      },
+      {
+        "path": "medium-fi/skyline-late-economy.png",
+        "hash": "sha256:6baa8b514f895b5f0e578a10b21c88d0f8662ef41df042fd4ef4957fa7fe8c4e"
+      },
+      {
+        "path": "medium-fi/skyline-late-high.png",
+        "hash": "sha256:a39044063d161db335f5c0269831386208c483c53e52a0d834dc2dff8ebe58bc"
+      },
+      {
+        "path": "medium-fi/silhouette.png",
+        "hash": "sha256:027be9f0df5979d6ec4be2eb6b5d3bf681c528797a92bf6565b5776892a05bd4"
+      },
+      {
+        "path": "medium-fi/whole-office-two-levels-gables-and-side-windows.png",
+        "hash": "sha256:17474d8e50cd4191cbed7f529b4c047dfe99dd4055a8fb85430cef1ea98489e8"
+      },
+      {
+        "path": "medium-fi/whole-office-exterior-stair-and-rear.png",
+        "hash": "sha256:1fd650bbcf398ac133798d3ba829c46ec1435e359f1b39ce49bf0f7cdbb82877"
+      },
+      {
+        "path": "medium-fi/whole-named-office-skyline.png",
+        "hash": "sha256:1be3ad977f946c4d3b62201a1c924c4283784b877fb81c8ab7bb8f2aa66961c2"
+      },
+      {
+        "path": "medium-fi/whole-named-office-district.png",
+        "hash": "sha256:25357f3106427a33322ef275f9d25de1b924719a9b7be9702e392835edd06c46"
+      },
+      {
+        "path": "medium-fi/whole-named-office-street.png",
+        "hash": "sha256:0e15e33a17457ad63cf91b95fc65c9fa9859a59f4231493adb4ac1453985d253"
+      },
+      {
+        "path": "medium-fi/whole-named-office-closeup.png",
+        "hash": "sha256:17474d8e50cd4191cbed7f529b4c047dfe99dd4055a8fb85430cef1ea98489e8"
+      },
+      {
+        "path": "medium-fi/transition-skyline.png",
+        "hash": "sha256:5659891aecdeef53da0525b8edadf9a77e0579c4f91ba2a3b6df4bef42040141"
+      },
+      {
+        "path": "medium-fi/transition-district.png",
+        "hash": "sha256:6157504ba43e0f9baa921fa6341d24d6d216349a9bb18de33deb2582b29f5e4d"
+      },
+      {
+        "path": "medium-fi/transition-street.png",
+        "hash": "sha256:c5c0722e20c8618db5949f26aa4d1e5d1281929b8cd9d67b5afcf5d3c4ca16ef"
+      },
+      {
+        "path": "medium-fi/transition-closeup.png",
+        "hash": "sha256:3d280e91b6f58e39d5dbc689a5407b36404ef42e3818a7073a48b2d3c3fd6623"
+      }
+    ],
+    "notes": "I inspected all 23 context frames across the two light directions and performance modes, silhouette, two individual oblique views, four whole-model LOD views and four transitions. Skyline and district retain the gabled mass and window rhythm. Street and closeup add window mullions, lap siding and detailed stair rails. The same frozen relief grade and simple concrete base read consistent across the modes. The procedural neighbors provide scale context. Exact color, roof finish and entry details are estimates from the documented barracks family."
   },
-  "captureReportHash": "sha256:21421393f6a5baed280b960793870725ac0e220ec95b3720fb696fb5a7c2e24b",
+  "captureReportHash": "sha256:1ce20836c3e0e37ba1a814f44de0329c4bdf276ec56902d7c26e6660177370f3",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:0d728ac48db7030965dc8d7a149f955109fcd4261471fe11b5ec6bf82b7159f5",
+    "placementHash": "sha256:2546eae8b73816637073183aa3747570170c766a8ad91bca665aefd7b747be15",
     "mapGeometryHash": "sha256:ba30c93643966281ca0be061f42f2de408e661052703d75f73eddf779115b4cb",
     "terrain": {
       "path": "terrain-grid.json",
@@ -91,11 +266,152 @@
       "groundCutoutApplied": false,
       "gradeApproximate": true,
       "verticalRegistrationVerified": false,
-      "observedSourceGrade": "Own original unmasked256m source field personally inspected. Complete two-storey body, gables/roof, windows and access stair remain visible. Coarse slope covers most lower foundation and meets the wall approximately; no major roof or upper-wall burial observed in the current view. Original frame/field/initial floor/mainsections unchanged, without masks, flattening, cutout, fitted heights or relocation. Precise2021ground bench and vertical tie remain unsurveyed."
+      "observedSourceGrade": "Placed review supports the active undated preview of the openly mapped Building 1064 footprint. The independent source terrain remains an approximate visual grade. It meets the concrete base in the current renders and reaches about 0.17 m above the modeled ground floor at the highest sampled corner. The entrances, first row of windows and exterior stair remain visible. The current grade and approximate stair-foot contact have no survey verification.",
+      "currentFrames": [
+        {
+          "name": "street-side-and-stair",
+          "camera": {
+            "position": [
+              29,
+              6.8,
+              26
+            ],
+            "lookAt": [
+              -3,
+              2.7,
+              0
+            ],
+            "fov": 50
+          },
+          "hash": "sha256:89ac2fe4332f7b67fb8ab880b619c68ae89af20f14c91338e0acc8593d4661a0",
+          "triangles": 37856
+        },
+        {
+          "name": "opposite-grade-and-gable",
+          "camera": {
+            "position": [
+              -29,
+              7.4,
+              -24
+            ],
+            "lookAt": [
+              -1,
+              3,
+              0
+            ],
+            "fov": 49
+          },
+          "hash": "sha256:e034e2ef24f723f154676977a6c3533f61057682f745c7dca94e818f703c1388",
+          "triangles": 37856
+        },
+        {
+          "name": "stair-foot-and-bench",
+          "camera": {
+            "position": [
+              -21,
+              4.6,
+              16
+            ],
+            "lookAt": [
+              -11,
+              1.8,
+              1
+            ],
+            "fov": 54
+          },
+          "hash": "sha256:e48be26cc3193d15bca1555f1a45cd4166abfb681096353d9bedc659c04e3983",
+          "triangles": 37856
+        }
+      ],
+      "currentCaptureReportHash": "sha256:9ddda2f553a2aa971ff202f2802ebb15fa1e1a94ac5fb9ce5b2b443761a52e66",
+      "rawTileHashesVerified": true,
+      "localGroundAtBodyCornersMeters": [
+        -0.032,
+        0.622,
+        0.568,
+        -0.182
+      ],
+      "localGroundAtStairFootMeters": 0.317
     },
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Original independently named native way/108404822 Building1064/GGRO, four whole body corners, centroid [-122.53776340000002,37.83258155] and long-edge facing retained. Original programme publications independently identify Building1064; director2021office account corroborates occupied multiple levels. Broad story HawkHill point is not treated as an office footprint. Own256m129x129 field and two raw source tiles preceded floor/mainsections. Nominal10m horizontal/2m height-component/10degree facing allowances are not measured bounds. Own original unmasked256m source field personally inspected. Complete two-storey body, gables/roof, windows and access stair remain visible. Coarse slope covers most lower foundation and meets the wall approximately; no major roof or upper-wall burial observed in the current view. Original frame/field/initial floor/mainsections unchanged, without masks, flattening, cutout, fitted heights or relocation. Precise2021ground bench and vertical tie remain unsurveyed."
+    "notes": "Placed review supports the active undated preview of the openly mapped Building 1064 footprint. The independent source terrain remains an approximate visual grade. It meets the concrete base in the current renders and reaches about 0.17 m above the modeled ground floor at the highest sampled corner. The entrances, first row of windows and exterior stair remain visible. The current grade and approximate stair-foot contact have no survey verification.",
+    "inputHash": "sha256:32c89a926773a027c09599537aba9a1068d1c045aec9e1ef42f2dea1e5d41a9f",
+    "captureReportHash": "sha256:7dd8511caa205caf2323a5f8372738944148f5b345015b80535487fec380b735",
+    "scope": "Active undated geographic preview for the actual Fort Cronkhite program office in Building 1064.",
+    "currentMapCheck": {
+      "reviewedOn": "2026-12-17",
+      "license": "ODbL 1.0",
+      "licenseUrl": "https://www.openstreetmap.org/copyright",
+      "attribution": "© OpenStreetMap contributors",
+      "publicWayHistory": {
+        "url": "https://api.openstreetmap.org/api/0.6/way/108404822/history",
+        "hash": "sha256:ba1bab3fe8f3178bad8319aaebff59646fbbe28ec1c7cb12d3136440b033d84f"
+      },
+      "nodeHistories": [
+        {
+          "url": "https://api.openstreetmap.org/api/0.6/node/1244015365/history",
+          "hash": "sha256:da6a74930e0206e02a0eb0c6ad15a26d2ccf3536e21bcfd1c67aca96371204f0"
+        },
+        {
+          "url": "https://api.openstreetmap.org/api/0.6/node/1244015371/history",
+          "hash": "sha256:14f35ea64a0863de35cb735266ca9cedcb8d78ee940fe82d23c9ed9d37b4e145"
+        },
+        {
+          "url": "https://api.openstreetmap.org/api/0.6/node/1244015387/history",
+          "hash": "sha256:2c9e892f186512eec4e3fbd04238cd2c266e4df39ca1ef3399e53c4aa09226a5"
+        },
+        {
+          "url": "https://api.openstreetmap.org/api/0.6/node/1244015409/history",
+          "hash": "sha256:6cb671523b4c55078432daa18b6ec9b8c5d92c8bff2d4aee7f85356f14181923"
+        }
+      ],
+      "coordinates": [
+        [
+          -122.5379254,
+          37.8325566
+        ],
+        [
+          -122.5379034,
+          37.8326506
+        ],
+        [
+          -122.5376014,
+          37.8326065
+        ],
+        [
+          -122.5376234,
+          37.8325125
+        ],
+        [
+          -122.5379254,
+          37.8325566
+        ]
+      ],
+      "currentWayVersion": 2,
+      "datedWayVersion": 1,
+      "historicalDate": "2021-11-16T23:59:59Z",
+      "archivalAppearanceReference": {
+        "url": "https://www.nps.gov/articles/fortcronkite.htm",
+        "original": "https://www.nps.gov/common/uploads/stories/images/nri/20151109/articles/44D56512-155D-9421-1FD6687671905CCF/44D56512-155D-9421-1FD6687671905CCF.jpg",
+        "license": "Public domain",
+        "credit": "National Park Service",
+        "licensePolicy": "https://www.nps.gov/media/photo/gallery-item.htm?gid=F79A6217-155D-4519-3E9F2D18F4622FEC&id=f79a62ae-155d-4519-3e2d-049e9eafe8f3",
+        "hash": "sha256:82575bb63fb113b982e1443364cbbda19db2c6c2e89d1a479693d8982005ad35",
+        "observed": "Black-and-white view of the Fort Cronkhite barracks and offices with repeating detached pitched-roof buildings. It establishes general architectural family only."
+      },
+      "officeIdentityTextReferences": [
+        "https://www.parksconservancy.org/sites/default/files/PacificRaptor37.pdf#page=35",
+        "https://www.parksconservancy.org/sites/default/files/GGROSeasonSummary2021.pdf#page=3",
+        "https://www.parksconservancy.org/sites/default/files/Pacific_Raptor_44_WEB.pdf#page=52"
+      ]
+    },
+    "priorDatedPlacementEvidence": {
+      "captureReportHash": "sha256:d6b756c6802460b279ffc281ed3d477ead217c6c24432e7a07ed26b23d50f03f",
+      "previousPlacementHash": "sha256:0d728ac48db7030965dc8d7a149f955109fcd4261471fe11b5ec6bf82b7159f5",
+      "viewingDate": "2021-11-16",
+      "evidenceScope": "Earlier capture of the prior historical-only placement. Current registry uses a preview and the same map geometry, orientation and terrain reference."
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -107,20 +423,20 @@
     "policy": "qualla-public-domain-imagery@1",
     "status": "passed",
     "scope": "all-model-reference-imagery",
-    "reviewedOn": "2026-11-02",
-    "inputHash": "sha256:8b603f72544edfa51c8e725367f78a978a4ad1b486d044d319667ae47da346ba",
+    "reviewedOn": "2026-12-17",
+    "inputHash": "sha256:32c89a926773a027c09599537aba9a1068d1c045aec9e1ef42f2dea1e5d41a9f",
     "referenceInputHash": "sha256:5734ffba8ae3e7fcf70fd904c7c50cb162c0f2290985eb354762e822997d36f3",
     "acceptedReferencePaths": [],
     "auxiliaryReferencePaths": [
       "reference-images/fort-cronkhite-NPS-landscape.jpg"
     ],
-    "imageryEvidenceHash": "sha256:b787dc010930a26459c7891953f0487927137d627b814131ca29a386e881d093",
+    "imageryEvidenceHash": "sha256:6b8f14f8fa76fa995267206e3737d924249461f081ace2c4d05e715ce5e789f9",
     "excludedHistoricalImagery": [],
-    "notes": "Published Qualla31families/zero conflicts screened first. One exact33627-byte individually NPS-credited original historical FortCronkhite context photograph, bound to its official page, native photo credit and explicit agency public-domain policy. Original personally inspected; broad family use only. Four negative artist/license/imagehash/rights-pagehash cases rejected. Non-PD programme report imagery/illustrations/logos, all landscape-report figures and other uncertain sources unused. No photographic texture or exact2021appearance claim."
+    "notes": "Published Qualla31families/zero conflicts screened first. One exact33627-byte individually NPS-credited original historical FortCronkhite context photograph, bound to its official page, native photo credit and explicit agency public-domain policy. Original personally inspected; broad family use only. Four negative artist/license/imagehash/rights-pagehash cases rejected. Non-PD programme report imagery/illustrations/logos, all landscape-report figures and other uncertain sources unused. No photographic texture or exact2021appearance claim. The current National Park Service article was independently checked and still credits the exact same public-domain original. Its verified bytes are stored in the ignored per-model source cache."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:2d58180d218bb9a318cfbaff45076812a18dda28c03212c1c4573952304f5e87",
+    "recipeHash": "sha256:72548b8162b944a9cae16fa2e5997b95b72ca5cd038bfdec0e99fd5a0bbcf4aa",
     "levels": [
       {
         "name": "skyline",
@@ -183,14 +499,13 @@
     "sceneValidation": true,
     "simulationTicks": 30,
     "stateHash": "sha256:16d4179599d89a24089a66c8f8726ba8eef828b6abf838c37c486a2fc5edaf58",
-    "sharedCaptureScope": "Complete independently identified GGRO programme office Building1064, approximate2021historical exterior/currentWorldEligiblefalse. Accepted HawkHill structures retain their separate identities and2013dated placements. This building does not claim the entire FortCronkhite cantonment or every outdoor programme field site.",
-    "viewingDate": "2021-11-16",
-    "historicalDatePlacementVerified": true,
+    "sharedCaptureScope": "Undated default-world preview of the separate Building 1064 office. The other Hawk Hill structures are outside this review.",
     "storySyncGroup": "fort-cronkhite-building-1064",
     "storySyncChanged": 1,
     "storyRepeatChanged": 0,
     "storyIntegrityVerified": true,
-    "originalFieldViewsInspected": 1
+    "originalFieldViewsInspected": 3,
+    "currentPlacementFramesInspected": 7
   },
   "limitations": [
     "Complete independently named programme office in FortCronkhite Building1064: whole original native four-corner body, two occupied levels, all roof slopes/gables, closed rear/ends and estimated office/barracks-family windows, doors and exterior access. Actual programme publications establish this building, independently of the HawkHill field-counting location. Adjacent fort buildings and dispersed outdoor field sites remain separate. Original named outline/centroid/edge-derived facing retained. The broad public-domain NPS historical view supplies building-family form only. Individual heights, roof pitch/profile/color, opening/access census and precise2021appearance remain explicit estimates, not a blueprint or photographic match. Nominal10m horizontal/2m height-components/10degree facing allowances are not measured error bounds.",

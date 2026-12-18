@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
-    "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48"
+    "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384"
   },
-  "sourceHash": "sha256:e64d303fd77499d74b773ea378c96f1de5d050278022e232cd7fdbfeefae64f9",
-  "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:af90ca69b182878d35c4c6c653fe28e4c15cff4b0679e59b04834b8d790247b8",
+  "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:2993af27a171d42c51b079a66db96e5c784cff4c18cabe0ec4e1fa1747a9acd9",
-      "bytes": 77684,
-      "gzipBytes": 20021,
-      "triangles": 969,
-      "cpuBytes": 71516,
-      "gpuBytes": 71516,
+      "hash": "sha256:0e725a9a8dc1fbb1c6c6f43246fd1c382d76b838994f2c8d8d0803bee5747bde",
+      "bytes": 79220,
+      "gzipBytes": 20968,
+      "triangles": 978,
+      "cpuBytes": 73048,
+      "gpuBytes": 73048,
       "errorMeters": 0.41,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:a3e9aafae86ad637951ade259cdd7bbb3e413c66f0de1ab21dedfbecd1211ec7",
-      "bytes": 295552,
-      "gzipBytes": 62687,
-      "triangles": 3781,
-      "cpuBytes": 289340,
-      "gpuBytes": 289340,
+      "hash": "sha256:eb0ac9279ee161dc6561337715bc4087c7d54e31196850620e6f3aceefea77eb",
+      "bytes": 311436,
+      "gzipBytes": 69183,
+      "triangles": 3952,
+      "cpuBytes": 305236,
+      "gpuBytes": 305236,
       "errorMeters": 0.2,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:8c723ea5cfb3498f84492e8ee7c535868598bd97c507fde8a1ca4e493203449e",
-      "bytes": 912836,
-      "gzipBytes": 199510,
-      "triangles": 11939,
-      "cpuBytes": 906584,
-      "gpuBytes": 906584,
+      "hash": "sha256:fbabba2f2f8c0f377e6fe63a062e420876ea696748f53081bcf42b4329b9d3e7",
+      "bytes": 896080,
+      "gzipBytes": 197932,
+      "triangles": 11727,
+      "cpuBytes": 889832,
+      "gpuBytes": 889832,
       "errorMeters": 0.09,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:200e46a4d5717cb24fe25f99ff54a58bb5798571ed1465ac9ed96198b3b51099",
-      "bytes": 1192856,
-      "gzipBytes": 261736,
-      "triangles": 15551,
-      "cpuBytes": 1186592,
-      "gpuBytes": 1186592,
+      "hash": "sha256:6ca1bccbcd88ccbcfbbdd96eac2892c4dc05eda3814c6b926606e6d232a45640",
+      "bytes": 1185172,
+      "gzipBytes": 260810,
+      "triangles": 15471,
+      "cpuBytes": 1178912,
+      "gpuBytes": 1178912,
       "errorMeters": 0.027,
       "drawCalls": 5
     }
@@ -97,29 +104,29 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:42250f4b21c9b211634f8c791e04ebded1dbd9ff472caaaaa085a799fc6afaab",
+      "hash": "sha256:80b981b22a5587f872a71139e2e8e4a82bcaabaab633bdae979fd19491e950f7",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
-        "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48",
-        "lodHash": "sha256:200e46a4d5717cb24fe25f99ff54a58bb5798571ed1465ac9ed96198b3b51099",
+        "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+        "lodHash": "sha256:6ca1bccbcd88ccbcfbbdd96eac2892c4dc05eda3814c6b926606e6d232a45640",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 54561,
+        "triangles": 54481,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.height.png"
         },
         "position": [
-          64.17390000000002,
+          65.70170000000002,
           40.655,
           109.02250000000001
         ],
         "lookAt": [
-          -0.6261,
+          0.9017,
           20.405,
           -3.0275
         ],
@@ -134,35 +141,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          0.9017,
+          5.555,
+          -3.0275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:dc44e7c50fc29f79e5fd83b2a8c2bd657baf6cec23e1301ce5747f2a5d6c2099",
+      "hash": "sha256:4a103e690bd7e9f8fcf69c9ec9073831311533b020ac65d6c05e0e0484d06c1f",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
-        "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48",
-        "lodHash": "sha256:200e46a4d5717cb24fe25f99ff54a58bb5798571ed1465ac9ed96198b3b51099",
+        "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+        "lodHash": "sha256:6ca1bccbcd88ccbcfbbdd96eac2892c4dc05eda3814c6b926606e6d232a45640",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54561,
+        "triangles": 54481,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.height.png"
         },
         "position": [
-          64.17390000000002,
+          65.70170000000002,
           40.655,
           109.02250000000001
         ],
         "lookAt": [
-          -0.6261,
+          0.9017,
           20.405,
           -3.0275
         ],
@@ -177,35 +192,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          0.9017,
+          5.555,
+          -3.0275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:e4fc34c7793e1454e828628ccc355925772fabae58edb36c8696853798c80047",
+      "hash": "sha256:130f4bf9727d104fa2414c53415f5ea75a97a140db0cc4886a930f084818de85",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
-        "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48",
-        "lodHash": "sha256:200e46a4d5717cb24fe25f99ff54a58bb5798571ed1465ac9ed96198b3b51099",
+        "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+        "lodHash": "sha256:6ca1bccbcd88ccbcfbbdd96eac2892c4dc05eda3814c6b926606e6d232a45640",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 54561,
+        "triangles": 54481,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.height.png"
         },
         "position": [
-          64.17390000000002,
+          65.70170000000002,
           40.655,
           109.02250000000001
         ],
         "lookAt": [
-          -0.6261,
+          0.9017,
           20.405,
           -3.0275
         ],
@@ -220,35 +243,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          0.9017,
+          5.555,
+          -3.0275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:482034370c9d8db434c5904baeffc35c8ed721b0e4ec094c33314c9fd1ed9ba8",
+      "hash": "sha256:055fe1a07c040af3acf9e5d6df9b8571d98e9cd598d672f9e753f80a1380e539",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
-        "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48",
-        "lodHash": "sha256:200e46a4d5717cb24fe25f99ff54a58bb5798571ed1465ac9ed96198b3b51099",
+        "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+        "lodHash": "sha256:6ca1bccbcd88ccbcfbbdd96eac2892c4dc05eda3814c6b926606e6d232a45640",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54561,
+        "triangles": 54481,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.height.png"
         },
         "position": [
-          64.17390000000002,
+          65.70170000000002,
           40.655,
           109.02250000000001
         ],
         "lookAt": [
-          -0.6261,
+          0.9017,
           20.405,
           -3.0275
         ],
@@ -263,35 +294,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          0.9017,
+          5.555,
+          -3.0275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d521444421aa5f01c58973e8e0f44875fe339696e1dd0e54493bc9ab78e168b9",
+      "hash": "sha256:979aa89bb53e37b15e3be45a69f08b74c1533e4f46c932af4df8ce5589cb7ecd",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
-        "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48",
-        "lodHash": "sha256:a3e9aafae86ad637951ade259cdd7bbb3e413c66f0de1ab21dedfbecd1211ec7",
+        "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+        "lodHash": "sha256:eb0ac9279ee161dc6561337715bc4087c7d54e31196850620e6f3aceefea77eb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42791,
+        "triangles": 42962,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.height.png"
         },
         "position": [
-          130.3239,
+          131.85170000000002,
           89.255,
           223.7725
         ],
         "lookAt": [
-          -0.6261,
+          0.9017,
           20.405,
           -3.0275
         ],
@@ -306,35 +345,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          0.9017,
+          5.555,
+          -3.0275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:ed64f6da6caa8547442281b7d88c2aa1db6dde451272e9ca512b56009cc6bc76",
+      "hash": "sha256:f6a6ce56d653a348e621be5c6781015eadfcf58297fff5d17cad14a8808b2fc2",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
-        "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48",
-        "lodHash": "sha256:a3e9aafae86ad637951ade259cdd7bbb3e413c66f0de1ab21dedfbecd1211ec7",
+        "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+        "lodHash": "sha256:eb0ac9279ee161dc6561337715bc4087c7d54e31196850620e6f3aceefea77eb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42791,
+        "triangles": 42962,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.height.png"
         },
         "position": [
-          130.3239,
+          131.85170000000002,
           89.255,
           223.7725
         ],
         "lookAt": [
-          -0.6261,
+          0.9017,
           20.405,
           -3.0275
         ],
@@ -349,35 +396,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          0.9017,
+          5.555,
+          -3.0275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:6eb88894631580914cbf288767ee2da5b0ad9806bfffa78c9654c1cad370cfac",
+      "hash": "sha256:2c04a20a8f5115325a0059d2a0aa874d0a59f08b00b2727b58bd7b2367e1f4c2",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
-        "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48",
-        "lodHash": "sha256:a3e9aafae86ad637951ade259cdd7bbb3e413c66f0de1ab21dedfbecd1211ec7",
+        "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+        "lodHash": "sha256:eb0ac9279ee161dc6561337715bc4087c7d54e31196850620e6f3aceefea77eb",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42791,
+        "triangles": 42962,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.height.png"
         },
         "position": [
-          130.3239,
+          131.85170000000002,
           89.255,
           223.7725
         ],
         "lookAt": [
-          -0.6261,
+          0.9017,
           20.405,
           -3.0275
         ],
@@ -392,35 +447,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          0.9017,
+          5.555,
+          -3.0275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:4d3adc28580e332119d6d47fb2c74a3cfa9639078f9d86c48869656e8fb716eb",
+      "hash": "sha256:b8de14e9b68ce72211424d1f2c5d7a0584dd8de0f3e3f0b9512f327692446a09",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
-        "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48",
-        "lodHash": "sha256:a3e9aafae86ad637951ade259cdd7bbb3e413c66f0de1ab21dedfbecd1211ec7",
+        "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+        "lodHash": "sha256:eb0ac9279ee161dc6561337715bc4087c7d54e31196850620e6f3aceefea77eb",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42791,
+        "triangles": 42962,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.height.png"
         },
         "position": [
-          130.3239,
+          131.85170000000002,
           89.255,
           223.7725
         ],
         "lookAt": [
-          -0.6261,
+          0.9017,
           20.405,
           -3.0275
         ],
@@ -435,35 +498,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          0.9017,
+          5.555,
+          -3.0275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:0137b75135ce852d4f88face9932ca4f2d840728951d21efea3ff1a0a9c784bb",
+      "hash": "sha256:431a7bf66d8b38d3ac2c87ef864bf997d955fc0574820d1494903210c8c08b5d",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
-        "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48",
-        "lodHash": "sha256:2993af27a171d42c51b079a66db96e5c784cff4c18cabe0ec4e1fa1747a9acd9",
+        "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+        "lodHash": "sha256:0e725a9a8dc1fbb1c6c6f43246fd1c382d76b838994f2c8d8d0803bee5747bde",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39979,
+        "triangles": 39988,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.height.png"
         },
         "position": [
-          261.2739,
+          262.80170000000004,
           140.555,
           450.57250000000005
         ],
         "lookAt": [
-          -0.6261,
+          0.9017,
           20.405,
           -3.0275
         ],
@@ -478,35 +549,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          0.9017,
+          5.555,
+          -3.0275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:4ff47ed651cfce6cd62ba0b744b6617f82328df79e7984708c47b5eabf714b24",
+      "hash": "sha256:90a3e9b2f1c30adf87c27e889178fa1a06c1fcf02ee59c0fcd358a1e2fa1cc71",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
-        "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48",
-        "lodHash": "sha256:2993af27a171d42c51b079a66db96e5c784cff4c18cabe0ec4e1fa1747a9acd9",
+        "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+        "lodHash": "sha256:0e725a9a8dc1fbb1c6c6f43246fd1c382d76b838994f2c8d8d0803bee5747bde",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39979,
+        "triangles": 39988,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.height.png"
         },
         "position": [
-          261.2739,
+          262.80170000000004,
           140.555,
           450.57250000000005
         ],
         "lookAt": [
-          -0.6261,
+          0.9017,
           20.405,
           -3.0275
         ],
@@ -521,35 +600,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          0.9017,
+          5.555,
+          -3.0275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:00ed8d88cdb486c646d81262bd3e5fc6888a12304d09c13f778082c0ae5a823f",
+      "hash": "sha256:c7342693fc45180cc9aaf39f92141305bf52531d8dd54be1b0b43413122f9f35",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
-        "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48",
-        "lodHash": "sha256:2993af27a171d42c51b079a66db96e5c784cff4c18cabe0ec4e1fa1747a9acd9",
+        "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+        "lodHash": "sha256:0e725a9a8dc1fbb1c6c6f43246fd1c382d76b838994f2c8d8d0803bee5747bde",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39979,
+        "triangles": 39988,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.height.png"
         },
         "position": [
-          261.2739,
+          262.80170000000004,
           140.555,
           450.57250000000005
         ],
         "lookAt": [
-          -0.6261,
+          0.9017,
           20.405,
           -3.0275
         ],
@@ -564,35 +651,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          0.9017,
+          5.555,
+          -3.0275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:20b703fecc6ff1be188bd976a436a5bc4615a3d3f341f51662ca23a8653ff572",
+      "hash": "sha256:36a05f4828333f0d5b392cb84e27b2fb4a23b4811740371f80d215f98ffacf15",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
-        "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48",
-        "lodHash": "sha256:2993af27a171d42c51b079a66db96e5c784cff4c18cabe0ec4e1fa1747a9acd9",
+        "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+        "lodHash": "sha256:0e725a9a8dc1fbb1c6c6f43246fd1c382d76b838994f2c8d8d0803bee5747bde",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39979,
+        "triangles": 39988,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.height.png"
         },
         "position": [
-          261.2739,
+          262.80170000000004,
           140.555,
           450.57250000000005
         ],
         "lookAt": [
-          -0.6261,
+          0.9017,
           20.405,
           -3.0275
         ],
@@ -607,35 +702,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          0.9017,
+          5.555,
+          -3.0275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:357fd6e8726b7264b2190cfd6000c379a52cc71e4c379b4c534086ae68dd1313",
+      "hash": "sha256:ead0ed2af5d404e7c8428066da2ca23b10966702afb2ef7bf06ad4f93c7e80a8",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
-        "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48",
-        "lodHash": "sha256:2993af27a171d42c51b079a66db96e5c784cff4c18cabe0ec4e1fa1747a9acd9",
+        "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+        "lodHash": "sha256:0e725a9a8dc1fbb1c6c6f43246fd1c382d76b838994f2c8d8d0803bee5747bde",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33739,
+        "triangles": 33748,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.height.png"
         },
         "position": [
-          261.2739,
+          262.80170000000004,
           140.555,
           450.57250000000005
         ],
         "lookAt": [
-          -0.6261,
+          0.9017,
           20.405,
           -3.0275
         ],
@@ -650,23 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          0.9017,
+          5.555,
+          -3.0275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/avenue-pediment-and-palace.png",
-      "hash": "sha256:10f77ac9e17ed651cc7a85011923e68cbd854c3de9e079815148b23b51edf5c1",
+      "hash": "sha256:c18ce6c75eb6607b908cadfe6df953fedc8ae3f9711055ee167a60109f5e783b",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
-        "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48",
-        "lodHash": "sha256:200e46a4d5717cb24fe25f99ff54a58bb5798571ed1465ac9ed96198b3b51099",
+        "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+        "lodHash": "sha256:6ca1bccbcd88ccbcfbbdd96eac2892c4dc05eda3814c6b926606e6d232a45640",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54561,
+        "triangles": 54481,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.terrain.json",
@@ -693,37 +804,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          0.9017,
+          5.555,
+          -3.0275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/garden-order-and-stairs.png",
-      "hash": "sha256:1a123b1fecde7812f2b9e3a0f18cf7db954c80acd4ebbe6ac595aac3c959ae36",
+      "hash": "sha256:d9e19ebd9fde2f063bc001f82f9c76ebc44d5cb4059cbfb254fb1fae5b3868d0",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
-        "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48",
-        "lodHash": "sha256:200e46a4d5717cb24fe25f99ff54a58bb5798571ed1465ac9ed96198b3b51099",
+        "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+        "lodHash": "sha256:6ca1bccbcd88ccbcfbbdd96eac2892c4dc05eda3814c6b926606e6d232a45640",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54561,
+        "triangles": 54481,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.height.png"
         },
         "position": [
-          15,
-          9.7,
-          -45
+          56,
+          6.4,
+          -5.4
         ],
         "lookAt": [
-          4.5,
-          5.4,
-          -12
+          26,
+          4.9,
+          -2.8
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -736,23 +855,82 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          0.9017,
+          5.555,
+          -3.0275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/open-circular-portico.png",
-      "hash": "sha256:fdac6fd27f989bf9b08847cc53c24fa0806b62793357d1054d8596a5bb2cfa62",
+      "path": "medium-fi/plain-rear-service-flank.png",
+      "hash": "sha256:4fb01b081d3d60795230dc24a3ce8e937bfa9e34949342794fb9c7934ee80f01",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
-        "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48",
-        "lodHash": "sha256:200e46a4d5717cb24fe25f99ff54a58bb5798571ed1465ac9ed96198b3b51099",
+        "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+        "lodHash": "sha256:6ca1bccbcd88ccbcfbbdd96eac2892c4dc05eda3814c6b926606e6d232a45640",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54561,
+        "triangles": 54481,
+        "groundY": -13,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.height.png"
+        },
+        "position": [
+          8,
+          10,
+          -44
+        ],
+        "lookAt": [
+          4.5,
+          5.4,
+          -14
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1.35,
+        "reviewCenter": [
+          0.9017,
+          5.555,
+          -3.0275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/open-circular-portico.png",
+      "hash": "sha256:6a844a913035def455defded110a16bad912b289e0850f83b2d0308e832ade63",
+      "state": {
+        "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
+        "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+        "lodHash": "sha256:6ca1bccbcd88ccbcfbbdd96eac2892c4dc05eda3814c6b926606e6d232a45640",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 54481,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.terrain.json",
@@ -779,23 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          0.9017,
+          5.555,
+          -3.0275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-palace-skyline.png",
-      "hash": "sha256:074f3bb093ed20ee42c189a09da15a80ab5b571316dd5a314e14fd191ddc9ca6",
+      "hash": "sha256:a041cd9166050ceac88b58c23faa9b6d583a554b4404c02c326ffbedad38e322",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
-        "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48",
-        "lodHash": "sha256:2993af27a171d42c51b079a66db96e5c784cff4c18cabe0ec4e1fa1747a9acd9",
+        "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+        "lodHash": "sha256:0e725a9a8dc1fbb1c6c6f43246fd1c382d76b838994f2c8d8d0803bee5747bde",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39979,
+        "triangles": 39988,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.terrain.json",
@@ -822,23 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          0.9017,
+          5.555,
+          -3.0275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-palace-district.png",
-      "hash": "sha256:4d56a24f8d4c544a5be24084b62f04cdf73744fa4052e7e1e10eb74dc42e5470",
+      "hash": "sha256:0d664a9f7d146cdf4bc3400481d4a68c4f7405852750f6bdb5c50cc40569100c",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
-        "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48",
-        "lodHash": "sha256:a3e9aafae86ad637951ade259cdd7bbb3e413c66f0de1ab21dedfbecd1211ec7",
+        "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+        "lodHash": "sha256:eb0ac9279ee161dc6561337715bc4087c7d54e31196850620e6f3aceefea77eb",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42791,
+        "triangles": 42962,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.terrain.json",
@@ -865,23 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          0.9017,
+          5.555,
+          -3.0275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-palace-street.png",
-      "hash": "sha256:e33c3f05b114acb0cb226b95fe79bf6d0285d10ebd8c445a41240ab796651fa0",
+      "hash": "sha256:6feedc2012a67b796a4733de0700ccb23582d1c3264f753ac2298fa9ebab67e5",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
-        "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48",
-        "lodHash": "sha256:8c723ea5cfb3498f84492e8ee7c535868598bd97c507fde8a1ca4e493203449e",
+        "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+        "lodHash": "sha256:fbabba2f2f8c0f377e6fe63a062e420876ea696748f53081bcf42b4329b9d3e7",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 50949,
+        "triangles": 50737,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.terrain.json",
@@ -908,23 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          0.9017,
+          5.555,
+          -3.0275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-palace-closeup.png",
-      "hash": "sha256:a744af3064a838e977a52275cd9f567dc5c22ce03f6555332a26004f7186b66d",
+      "hash": "sha256:fadefd984561c0aebb612fbb85cd9c49d1df333c1e901dae90e7ab7173c52658",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
-        "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48",
-        "lodHash": "sha256:200e46a4d5717cb24fe25f99ff54a58bb5798571ed1465ac9ed96198b3b51099",
+        "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+        "lodHash": "sha256:6ca1bccbcd88ccbcfbbdd96eac2892c4dc05eda3814c6b926606e6d232a45640",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54561,
+        "triangles": 54481,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.terrain.json",
@@ -951,35 +1161,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          0.9017,
+          5.555,
+          -3.0275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:c3d7c5f5e0ff7fda85d93be00fc81c2c066dd14671a5ed6cf53295aeada1a047",
+      "hash": "sha256:cd574916d8c95c2f690f3519e2fe35c5e43f18f7ec6b50a47cbb23af1522142b",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
-        "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48",
-        "lodHash": "sha256:2993af27a171d42c51b079a66db96e5c784cff4c18cabe0ec4e1fa1747a9acd9",
+        "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+        "lodHash": "sha256:0e725a9a8dc1fbb1c6c6f43246fd1c382d76b838994f2c8d8d0803bee5747bde",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39979,
+        "triangles": 39988,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.height.png"
         },
         "position": [
-          130.3239,
+          131.85170000000002,
           89.255,
           223.7725
         ],
         "lookAt": [
-          -0.6261,
+          0.9017,
           20.405,
           -3.0275
         ],
@@ -994,35 +1212,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          0.9017,
+          5.555,
+          -3.0275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:ed64f6da6caa8547442281b7d88c2aa1db6dde451272e9ca512b56009cc6bc76",
+      "hash": "sha256:f6a6ce56d653a348e621be5c6781015eadfcf58297fff5d17cad14a8808b2fc2",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
-        "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48",
-        "lodHash": "sha256:a3e9aafae86ad637951ade259cdd7bbb3e413c66f0de1ab21dedfbecd1211ec7",
+        "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+        "lodHash": "sha256:eb0ac9279ee161dc6561337715bc4087c7d54e31196850620e6f3aceefea77eb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42791,
+        "triangles": 42962,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.height.png"
         },
         "position": [
-          130.3239,
+          131.85170000000002,
           89.255,
           223.7725
         ],
         "lookAt": [
-          -0.6261,
+          0.9017,
           20.405,
           -3.0275
         ],
@@ -1037,35 +1263,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          0.9017,
+          5.555,
+          -3.0275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:8c07482ea515f8db88291dd4ecc1884d51d5537b2ab14d05de673e066e55cbef",
+      "hash": "sha256:8ddec7393bd8e7095123ec6b3c3d1f7977cd5d67276320f3dcfc1ec75299567d",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
-        "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48",
-        "lodHash": "sha256:8c723ea5cfb3498f84492e8ee7c535868598bd97c507fde8a1ca4e493203449e",
+        "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+        "lodHash": "sha256:fbabba2f2f8c0f377e6fe63a062e420876ea696748f53081bcf42b4329b9d3e7",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 50949,
+        "triangles": 50737,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.height.png"
         },
         "position": [
-          130.3239,
+          131.85170000000002,
           89.255,
           223.7725
         ],
         "lookAt": [
-          -0.6261,
+          0.9017,
           20.405,
           -3.0275
         ],
@@ -1080,35 +1314,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          0.9017,
+          5.555,
+          -3.0275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:0e88561096d6eaf6847a4178be1f56868f251b3f036664a4a3247cb775c71d18",
+      "hash": "sha256:291679977da81a4a19592f7dad0250add66b16a1ae3de2abb7a4e6fdbb78407d",
       "state": {
         "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
-        "runtimeHash": "sha256:0772087d9e4a3e26b8d18a4be3a52cfe6bec6c393d6ed12335231e53dc506b48",
-        "lodHash": "sha256:200e46a4d5717cb24fe25f99ff54a58bb5798571ed1465ac9ed96198b3b51099",
+        "runtimeHash": "sha256:7f698d46e1b5eed09dc61bd85ac7ec48c73ff66a6c991149ac817193036aa384",
+        "lodHash": "sha256:6ca1bccbcd88ccbcfbbdd96eac2892c4dc05eda3814c6b926606e6d232a45640",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 54561,
+        "triangles": 54481,
         "groundY": -13,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/terrain-review.height.png"
         },
         "position": [
-          130.3239,
+          131.85170000000002,
           89.255,
           223.7725
         ],
         "lookAt": [
-          -0.6261,
+          0.9017,
           20.405,
           -3.0275
         ],
@@ -1123,8 +1365,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.35,
+        "reviewCenter": [
+          0.9017,
+          5.555,
+          -3.0275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

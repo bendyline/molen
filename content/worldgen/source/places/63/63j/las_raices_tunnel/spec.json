@@ -10,23 +10,23 @@
     "latitude": -38.537180467451854
   },
   "size": [
-    4572.3388671875,
-    17.871612548828125,
-    13.661099910736084
+    4572.3427734375,
+    20.97259521484375,
+    15.999999046325684
   ],
   "actualBounds": {
     "min": [
-      -2285.896728515625,
-      -398.9533386230469,
-      -6.742137908935547
+      -2285.897216796875,
+      -401.90972900390625,
+      -7.904118537902832
     ],
     "max": [
-      2286.442138671875,
-      -381.08172607421875,
-      6.918962001800537
+      2286.445556640625,
+      -380.9371337890625,
+      8.095880508422852
     ]
   },
-  "visualBrief": "Whole original single-bore road tunnel, both open portal headwalls/integral wingwalls and traffic signals, complete continuous underground horseshoe liner and paved deck. Primary ministry numerical facts and complete original numeric alignment; estimated portal architecture and grade. No imagery used.",
+  "visualBrief": "Complete original single-bore road tunnel with both open portal headwalls, retaining wings and traffic signals. The deck joins the two graded aprons through the entire mapped bore. Published section dimensions and map alignment are retained, and the portal finishes follow licensed 2020 daylight photographs.",
   "nativeAxes": {
     "x": "along original whole tunnel from northwest to southeast",
     "y": "up",
@@ -82,6 +82,12 @@
         "localRef": "palette:#ffffff",
         "roughness": 0.75,
         "metallic": 0
+      },
+      "bank": {
+        "slot": "trim",
+        "localRef": "palette:#fefefe",
+        "roughness": 1,
+        "metallic": 0
       }
     },
     "authoredLevels": {
@@ -111,6 +117,12 @@
             "slot": "door",
             "localRef": "palette:#ffffff",
             "roughness": 0.75,
+            "metallic": 0
+          },
+          "bank": {
+            "slot": "trim",
+            "localRef": "palette:#fefefe",
+            "roughness": 1,
             "metallic": 0
           }
         }
@@ -142,6 +154,12 @@
             "localRef": "palette:#ffffff",
             "roughness": 0.75,
             "metallic": 0
+          },
+          "bank": {
+            "slot": "trim",
+            "localRef": "palette:#fefefe",
+            "roughness": 1,
+            "metallic": 0
           }
         }
       },
@@ -172,6 +190,12 @@
             "localRef": "palette:#ffffff",
             "roughness": 0.75,
             "metallic": 0
+          },
+          "bank": {
+            "slot": "trim",
+            "localRef": "palette:#fefefe",
+            "roughness": 1,
+            "metallic": 0
           }
         }
       }
@@ -183,9 +207,17 @@
   ],
   "fidelityTarget": "medium-fi",
   "mediumFiContext": {
-    "scale": 1,
+    "scale": 0.5,
     "groundY": 0,
     "far": 24000,
+    "cameraYaw": -1.5,
+    "focus": {
+      "center": [
+        -2275.896216215525,
+        -390.881730655823,
+        0.09588099506549952
+      ]
+    },
     "terrain": {
       "descriptor": "terrain-review.terrain.json",
       "heightmap": "terrain-review.height.png"
@@ -213,6 +245,47 @@
       "basis": "Midpoint of complete original tunnel endpoints chosen before independent terrain. Provider mountain-surface datum; underground road floor is separately estimated after the field is frozen."
     },
     "replaceFootprint": false,
+    "groundCutout": {
+      "outline": [
+        [
+          -2285.8956187657172,
+          -2.3965171752123724
+        ],
+        [
+          -2243.8956199735458,
+          -2.38644455929602
+        ],
+        [
+          -2243.8968142980048,
+          2.593555297490032
+        ],
+        [
+          -2285.8968130901762,
+          2.5834826815736798
+        ]
+      ],
+      "additionalOutlines": [
+        [
+          [
+            2286.4342739015706,
+            -2.4104006469675405
+          ],
+          [
+            2250.4343216374928,
+            -2.351774849404717
+          ],
+          [
+            2250.442431539489,
+            2.628218547126006
+          ],
+          [
+            2286.442383803567,
+            2.5695927495631827
+          ]
+        ]
+      ],
+      "basis": "Two narrow model-space portal openings over the original mapped bore. Their limits run from the estimated apron toes to the point where the original 64 m Terrarium terrain clears the top of the liner. The terrain grid and the placement transform remain independent of the mask."
+    },
     "featureIds": [
       "roads/35184709025050"
     ],
@@ -242,74 +315,149 @@
     }
   ],
   "limitations": [
-    "Whole existing Las Raíces single-bore4528m road tunnel, complete mapped underground alignment, continuous horseshoe lining and paved deck, both terminal mouths/headwalls and intrinsic wingwalls/traffic signals. Both original numeric endpoints verified against surface approaches. No one-portal proxy, invented ventilation plant, future parallel bore or detached operator/toll building. Portal architecture, liner, exact grade and finish are explicit estimates; all imagery unused. Historical2020 existing-tunnel phase.",
-    "Original seven buffered numeric fragments give13 unique quantized controls and4552.335m route, versus4528m ministry reported length. Original coordinates retained without stretching or a claimed survey. Both terminal controls meet original surface road approaches; original story pin at northwest portal is unchanged.",
-    "Actual original Ministry2020engineering PDFpages7-8 fixes existing tunnel4528m/5.9m total height/4.75m base/4.2m clearance, alternating one-way and end traffic lights; explicitly no ventilation. Older connectivity report page1371010m altitude/4.2m width/5.6m height is context only, not a portal elevation survey. All source photographs/figures/maps/drawings unused.",
-    "Original8192m/16641-height/16-raw-tile field and whole frame fixed before floors/main sections. Datum1432.0946m is mountain-surface provider datum, not road elevation. Portal road floors selected once as original64m-grid bilinear ground+0.04m, northwest1043.213m/southeast1033.591m; linear grade between them explicitly estimated. No surveyed historic grade/datum conversion. Underground alignment is expected to be hidden by mountain terrain. Source field not cut, masked, flattened, refetched or refit; frozen floors/main sections never moved for screenshots.",
-    "Continuous single-bore horseshoe lining has primary clear section4.75m base/5.9m total height, semicircular2.375m crown radius and3.525m spring height explicitly estimated. Liner thickness0.4m, asphalt deck0.22m, drainage kerbs and joint spacing/profile/finish estimated. Full lining and deck connect both original ends at every LOD; no invented machinery/ventilation/second bore.",
-    "Both terminal headwalls are complete open horseshoe rings, estimated8.75m width/7.8m height/2.2m depth, integral8m wingwalls widening2.2m each side, short complete roadway aprons and intrinsic traffic-light poles. Exact portal architecture/stone census/cornice/signage/floor/finish unknown; no protected portal photograph traced. Independent operator huts/toll buildings, separate approaches/bridges, mountain mass and future parallel tunnel excluded.",
-    "Whole physical existing tunnel historical2020phase, currentWorldEligible false. Nominal5m plan and5m height uncertainty for portal architecture/grade, wider DEM/native-registration uncertainty possible. Original coarse terrain can bury or expose mouths/wingwalls and camera views; no ground contact/vertical registration or photographic fidelity claim. All12Qualla families/allotherimagery unused."
+    "The Ministry reports a 4,528 m bore, 5.9 m total height, 4.75 m base width and 4.2 m clearance. The frozen Protomaps alignment measures 4,552.335 m and retains both original endpoint positions. The underground grade is a linear estimate between the original two model floors.",
+    "Portal geometry, wingwalls, grade, edge markings and hill cover are visual estimates. Each short apron slopes from the fixed mouth floor to the original grid sample 10 m outward. Each local terrain opening extends inward only to where the coarse original grid rises above the bore. The model supplies the graded deck and a shaped shoulder over the near-mouth barrel. The original terrain values and far mountainside are preserved.",
+    "The daylight photographs inform the west masonry, darker asphalt and yellow edge markings, the pale east approach and red signal accents. No photographic measurements or imagery assets are part of the model.",
+    "The open Terrarium raster provides approximate terrain context. Terrain at the road cut and portal heights are not surveyed, and the asset is a preview of the 2020 single-bore phase."
   ],
-  "sourceLicense": "Original procedural whole existing single-bore tunnel geometry under repository license. Original numeric Protomaps/OpenStreetMap route data ODbL; primary Ministry written construction facts only. All imagery/figures unused; portal architecture/liner/grade/finish explicitly estimated. No borrowed mesh, protected photo trace, surveyed contact or current replacement claim.",
+  "sourceLicense": "Original procedural geometry. OpenStreetMap contributors, ODbL 1.0, via Protomaps and versioned route and approach ways. SRTM / Tilezen Terrarium elevations. Portal palette observations from two Creative Commons Attribution-Share Alike 4.0 International daylight photos by Aeveraal. Ministry reports used for written construction facts only. See reference-rights/open-review-2026-12-17.txt.",
   "qaLodCameras": [
     {
-      "name": "whole-las-raices-skyline",
+      "name": "northwest-mouth-skyline",
       "position": [
-        0,
-        2406.307462922068,
-        4000
+        -2300.8978942658987,
+        -382.881730655823,
+        7.089885189048638
       ],
       "lookAt": [
-        0,
-        -393.6925370779316,
-        0
+        -2275.896216215525,
+        -386.28173065582297,
+        0.09588099506549952
       ],
       "reviewLod": "skyline"
     },
     {
-      "name": "whole-las-raices-district",
+      "name": "northwest-mouth-district",
       "position": [
-        0,
-        2406.307462922068,
-        4000
+        -2300.8978942658987,
+        -382.881730655823,
+        7.089885189048638
       ],
       "lookAt": [
-        0,
-        -393.6925370779316,
-        0
+        -2275.896216215525,
+        -386.28173065582297,
+        0.09588099506549952
       ],
       "reviewLod": "district"
     },
     {
-      "name": "whole-las-raices-street",
+      "name": "northwest-mouth-street",
       "position": [
-        0,
-        2406.307462922068,
-        4000
+        -2300.8978942658987,
+        -382.881730655823,
+        7.089885189048638
       ],
       "lookAt": [
-        0,
-        -393.6925370779316,
-        0
+        -2275.896216215525,
+        -386.28173065582297,
+        0.09588099506549952
       ],
       "reviewLod": "street"
     },
     {
-      "name": "whole-las-raices-closeup",
+      "name": "northwest-mouth-closeup",
       "position": [
-        0,
-        2406.307462922068,
-        4000
+        -2300.8978942658987,
+        -382.881730655823,
+        7.089885189048638
       ],
       "lookAt": [
-        0,
-        -393.6925370779316,
-        0
+        -2275.896216215525,
+        -386.28173065582297,
+        0.09588099506549952
       ],
       "reviewLod": "closeup"
     }
   ],
   "qaCameras": [
+    {
+      "name": "northwest-portal-approach",
+      "position": [
+        -2300.8978942658987,
+        -382.881730655823,
+        7.089885189048638
+      ],
+      "lookAt": [
+        -2275.896216215525,
+        -386.28173065582297,
+        0.09588099506549952
+      ]
+    },
+    {
+      "name": "northwest-open-bore",
+      "position": [
+        -2291.8962157553997,
+        -385.881730655823,
+        0.09204380804974638
+      ],
+      "lookAt": [
+        -2257.8962167331656,
+        -386.28173065582297,
+        0.1001978304582218
+      ]
+    },
+    {
+      "name": "northwest-slope-and-headwall",
+      "position": [
+        -2333.90268980066,
+        -365.881730655823,
+        27.081970415672227
+      ],
+      "lookAt": [
+        -2275.896216215525,
+        -386.28173065582297,
+        0.09588099506549952
+      ]
+    },
+    {
+      "name": "southeast-portal-approach",
+      "position": [
+        2301.449708423238,
+        -392.5033435000402,
+        7.055159353661717
+      ],
+      "lookAt": [
+        2276.438342112547,
+        -395.9033435000402,
+        0.09588099506527215
+      ]
+    },
+    {
+      "name": "southeast-open-bore",
+      "position": [
+        2292.4383208965814,
+        -395.5033435000402,
+        0.06982508503735066
+      ],
+      "lookAt": [
+        2258.4383659805085,
+        -395.9033435000402,
+        0.12519389384668383
+      ]
+    },
+    {
+      "name": "southeast-slope-and-headwall",
+      "position": [
+        2334.482234552844,
+        -375.5033435000402,
+        27.001392519272194
+      ],
+      "lookAt": [
+        2276.438342112547,
+        -395.9033435000402,
+        0.09588099506527215
+      ]
+    },
     {
       "name": "whole-original-single-bore-both-portals",
       "position": [
@@ -322,55 +470,16 @@
         -393.6925370779316,
         0
       ]
-    },
-    {
-      "name": "complete-northwest-mouth-headwall-wingwalls-signal",
-      "position": [
-        -2300.896216215525,
-        -378.881730655823,
-        14.0958809950655
-      ],
-      "lookAt": [
-        -2275.896216215525,
-        -385.881730655823,
-        0.09588099506549952
-      ]
-    },
-    {
-      "name": "complete-southeast-mouth-headwall-wingwalls-signal",
-      "position": [
-        2301.438342112547,
-        -388.5033435000402,
-        14.095880995065272
-      ],
-      "lookAt": [
-        2276.438342112547,
-        -395.5033435000402,
-        0.09588099506527215
-      ]
-    },
-    {
-      "name": "true-northwest-continuous-tunnel-mouth",
-      "position": [
-        -2291.896216215525,
-        -386.28173065582297,
-        0
-      ],
-      "lookAt": [
-        -2250.896216215525,
-        -386.28173065582297,
-        0
-      ]
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 18876,
-    "vertices": 56628,
-    "materials": 4,
-    "bytes": 2333236,
-    "sha256": "sha256:13fd94b55c717acf868dd0b1489bba6a7684a9267127c90e0a6498556ad413cc"
+    "triangles": 19036,
+    "vertices": 57108,
+    "materials": 5,
+    "bytes": 2352776,
+    "sha256": "sha256:f94b0d163851cb27fd12aad7b1436cfdfd774b090e8e7db3c45e6655b6c25c0f"
   }
 }

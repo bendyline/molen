@@ -107,15 +107,16 @@ function gable(out, yard) {
   section(out, 'siding', contour, face - sign * 0.08, 0.16, c.red, holes);
   for (const x of windows) windowFrame(out, x, 1.46, face + sign * 0.025, 1.1, 1.09);
 
-  // Strips stop at trim and lintels. Their tops follow the break in the roof.
+  // The siding graph carries the rear battens. Retain relief on the main doors' facade.
+  if (!yard) return;
   for (let i = -11; i <= 11; i++) {
     const x = i * 0.42;
     const spans = [];
     const opening = windows.some((center) => Math.abs(x - center) < 0.62);
     if (opening) spans.push([0.15, 1.4]);
     let start = opening ? 2.61 : 0.15;
-    if (yard && Math.abs(x) < 1.78) start = 3.45;
-    if (yard && Math.abs(x) < 1.25) {
+    if (Math.abs(x) < 1.78) start = 3.45;
+    if (Math.abs(x) < 1.25) {
       spans.push([start, 4.13]);
       start = 6.05;
     }
@@ -146,16 +147,6 @@ function barnShell(out) {
   for (const s of [-1, 1]) {
     const x = s * 4.92;
     box(out, 'siding', [x - 0.08, 0.075, back + 0.145], [x + 0.08, 4.06, front - 0.145], c.red);
-    for (let i = 1; i < 19; i++) {
-      const z = back + (i * 8) / 19;
-      box(
-        out,
-        'siding',
-        [s * 5 - 0.025, 0.14, z - 0.028],
-        [s * 5 + 0.025, 4.055, z + 0.028],
-        c.batten,
-      );
-    }
     for (const z of [back + 0.055, front - 0.055])
       box(
         out,
@@ -176,11 +167,6 @@ function barnShell(out) {
       'timber',
       c.trim,
     );
-  for (let i = 0; i < 13; i++) {
-    const z = back - 0.08 + i * 0.67;
-    const fold = gambrel.map(([x, y]) => [x * 0.998, y + 0.035]);
-    roofSheet(out, fold, z, 0.036, 0.055, 'metal', c.fold);
-  }
 }
 
 // A leaf in its hinge frame, including its board face, rails, diagonal and strap hinges.
@@ -373,16 +359,6 @@ function shelter(out) {
     [-4.96, 3.24],
   ];
   roofSheet(out, slope, ridgeZ, 8.15, 0.092, 'metal', c.roof);
-  for (let i = 0; i < 12; i++)
-    roofSheet(
-      out,
-      slope.map(([x, y]) => [x + 0.005, y + 0.025]),
-      back + 0.18 + i * 0.69,
-      0.035,
-      0.043,
-      'metal',
-      c.fold,
-    );
   box(out, 'timber', [-8.51, 2.23, z0 - 0.1], [-8.33, 2.425, z1 + 0.1], c.oak);
   // Three kickboard partitions leave the long west face and the yard end open.
   for (let i = 0; i <= 3; i++) {
@@ -450,19 +426,6 @@ function feedStore(out) {
       0.15,
       'timber',
       c.trim,
-    );
-  for (const z of [face - 2.62, face - 1.91, face - 1.2, face - 0.49])
-    roofSheet(
-      out,
-      [
-        [4.995, 3.51],
-        [8.24, 2.615],
-      ],
-      z,
-      0.033,
-      0.05,
-      'metal',
-      c.fold,
     );
   for (const z of [face - 0.045, face - 2.956])
     box(out, 'timber', [7.92, 0.093, z - 0.08], [8.04, 2.53, z + 0.08], c.trim);

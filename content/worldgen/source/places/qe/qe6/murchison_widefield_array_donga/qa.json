@@ -2,14 +2,14 @@
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.murchison_widefield_array_donga",
   "status": "completed",
-  "reviewedOn": "2026-11-01",
-  "reviewedBy": "Codex",
+  "reviewedOn": "2026-12-17",
+  "reviewedBy": "OpenAI Codex",
   "inputHash": "sha256:51273222a76aa7c2f10e36d40fefd30bdfccb9d31f826b19a95844b002cc4c90",
   "sourceHash": "sha256:9f2b654f9ae897691c6e1bf595f6c2407751a469006bf895909320fd9bc794d9",
   "runtimeHash": "sha256:1bb0e7e4d760a40b4da0f79f6a0d6ee4420758f7308dd02bb9cbc659e786c766",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:7d2567fc0834552716b38fac7d9620f91d44654fd52ec486b47ebca7c4842437",
+    "captureReportHash": "sha256:cc905935fced79b56283efb1150594f1681f8c5d6f9098635319af96bc6b310f",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -19,11 +19,42 @@
       "shots/whole-long-entry-elevation-and-roof.png",
       "shots/rear-service-unit-full-roof-and-windows.png"
     ],
-    "notes": "Personally inspected all seven portable frames. Entire original four-corner building, all walls, full shallow gable roof, base, closed side entry, four closed windows, attached estimated service unit and entry pad are present. Long and short elevations and rear show the complete independent body. Roof seams, cladding joints, window frames and service grille reduce at distance. No missing wall/roof or detached major part. Exact exterior details are stated estimates; no photographic fidelity claim."
+    "notes": "Personally inspected all seven portable frames. Entire original four-corner building, all walls, full shallow gable roof, base, closed side entry, four closed windows, attached estimated service unit and entry pad are present. Long and short elevations and rear show the complete independent body. Roof seams, cladding joints, window frames and service grille reduce at distance. No missing wall/roof or detached major part. Exact exterior details are stated estimates; no photographic fidelity claim.",
+    "inputHash": "sha256:51273222a76aa7c2f10e36d40fefd30bdfccb9d31f826b19a95844b002cc4c90",
+    "inspectedFrameHashes": [
+      {
+        "path": "preview.png",
+        "hash": "sha256:cc20afb6ee28ad09a5a0187418a8934a3b74273693e22395791986af0e404401"
+      },
+      {
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:a75bf8f8cc5fe1de1a3303690b612f80222460cc9260cf28498220e9b36d0894"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:eab2f144d68efad8ddbbe656be1251f66a4aa8e8273009a9541dfa0961e7473a"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:c36da5f71d5c2b9c8eca9f24b7ef58ee82b16919ab51f99c0e420f925684de48"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:fdf9d296b975d837a710a18e945e996560ce666d323f0a4081821e2543fcd181"
+      },
+      {
+        "path": "shots/whole-long-entry-elevation-and-roof.png",
+        "hash": "sha256:4149e4ec2f46c93644508190f01357369f282f5f13cee679bf94d2b974dad2e6"
+      },
+      {
+        "path": "shots/rear-service-unit-full-roof-and-windows.png",
+        "hash": "sha256:9d2c31753dea2c44adb4edb41b1e1d1c5723547d103626324330b94cab6542d5"
+      }
+    ]
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:bfd84b2106257f16fc4485ef0a51693e449ca25bab46f0969688ba9511693a93",
+    "captureReportHash": "sha256:e594a3b08d76ac061c58431eb91a4fd65c692ec377969af4de25e267ffd124ab",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -33,11 +64,58 @@
       "shots/shared/rear-service-unit-full-roof-and-windows.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Personally inspected all seven shared frames, including the complete native four-corner overlay. Metalpaint, concrete and windowpunched graphs bind correctly across six surface slots. Whole front/rear/roof/closed entry/window/service views are complete; shared host renders metal lighter than portable colors. Original footprint lines match the whole building plan; services and entry pad remain intrinsic estimates. Flat host is not proof of source grade."
+    "notes": "Personally inspected all seven shared frames, including the complete native four-corner overlay. Metalpaint, concrete and windowpunched graphs bind correctly across six surface slots. Whole front/rear/roof/closed entry/window/service views are complete; shared host renders metal lighter than portable colors. Original footprint lines match the whole building plan; services and entry pad remain intrinsic estimates. Flat host is not proof of source grade.",
+    "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+    "materialGraphs": {
+      "matgraph:molen.worldgen.material.metal_painted": {
+        "path": "materials/metal_painted.matgraph.json",
+        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+      },
+      "matgraph:molen.worldgen.material.concrete_plain": {
+        "path": "materials/concrete_plain.matgraph.json",
+        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
+      },
+      "matgraph:molen.worldgen.material.window_punched": {
+        "path": "materials/window_punched.matgraph.json",
+        "hash": "sha256:cc34da0c3f201320973e6000d3871295f88255e6ac6c8282bad935061b714fdc"
+      }
+    },
+    "placementHash": "sha256:4d856213503ecacab87af8441b99f5ad1f9389f98417814b7b943c0d336d6cdc",
+    "inputHash": "sha256:51273222a76aa7c2f10e36d40fefd30bdfccb9d31f826b19a95844b002cc4c90",
+    "inspectedFrameHashes": [
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:757f9fa22678ed8b8d711ddb90e423ae6a73784e5066fdfc50fd47a0f8d7832a"
+      },
+      {
+        "path": "shots/shared/angle-1.png",
+        "hash": "sha256:b49a1ebd5f7372e7015f812d07f6075259c9b0f2a87e10af1c1e18c23f998284"
+      },
+      {
+        "path": "shots/shared/angle-2.png",
+        "hash": "sha256:2a030102f783c4d276bbd42a5fba5b08069cef36f93ebe345bca64e53c8a5b5b"
+      },
+      {
+        "path": "shots/shared/angle-3.png",
+        "hash": "sha256:8cf9c22349abda3ccb6647e8bf46c4436028b47cdac10751600875e101210487"
+      },
+      {
+        "path": "shots/shared/whole-long-entry-elevation-and-roof.png",
+        "hash": "sha256:c9689121ab6869393cef248e068ea5b9ecb0d28b30f0a783d22a052e02b3b87d"
+      },
+      {
+        "path": "shots/shared/rear-service-unit-full-roof-and-windows.png",
+        "hash": "sha256:53e55ebdf8d0fb338f51fab59d11933d2052f4097ffa38e7a76291d513b099f8"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:43d4c06c52958a5d3e36013b217e83b87ae58cba86a35b198a100a89d1c5e372"
+      }
+    ]
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:444965553f30507555302d721c9a8b8006e7195a5ef630c740336dde213d15ad",
+    "captureReportHash": "sha256:b5c7af16a7b1eff6a1ba5767873dbd15c9fdef6a1502f506d662138639a5a226",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -63,12 +141,107 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Personally inspected all23 context frames: street/block/skyline noon/late economy/high, silhouette, front/rear detail, four authoredLODs and transitions. Whole body/fullroof/base/entry/windows/service unit retained at162/690/1050/1434 triangles. Fine roof/cladding seams diminish at distance and have some overview pixel aliasing. Synthetic houses are review context only. Original field partially changes base and entry-pad exposure."
+    "notes": "Personally inspected all23 context frames: street/block/skyline noon/late economy/high, silhouette, front/rear detail, four authoredLODs and transitions. Whole body/fullroof/base/entry/windows/service unit retained at162/690/1050/1434 triangles. Fine roof/cladding seams diminish at distance and have some overview pixel aliasing. Synthetic houses are review context only. Original field partially changes base and entry-pad exposure.",
+    "inputHash": "sha256:51273222a76aa7c2f10e36d40fefd30bdfccb9d31f826b19a95844b002cc4c90",
+    "inspectedFrameHashes": [
+      {
+        "path": "medium-fi/street-noon-economy.png",
+        "hash": "sha256:7eaf5684bbb3c25bbe3cfc21a7a6483f27b504fb33629c3ec2fbc46727d356d6"
+      },
+      {
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:ee45d40b98bb1a8961fc4c97d3fbc470b992f9154f014a4d50e153f5c47a5625"
+      },
+      {
+        "path": "medium-fi/street-late-economy.png",
+        "hash": "sha256:3e1631a6aff9f010706e210a137112507c6a67805330547f9148594554a88654"
+      },
+      {
+        "path": "medium-fi/street-late-high.png",
+        "hash": "sha256:4e52ea408bfc777c42aeb41c97863efcb324298dd7ba38cd56904f05b0c0c08c"
+      },
+      {
+        "path": "medium-fi/block-noon-economy.png",
+        "hash": "sha256:ec961f3a88d630dffbce9c3cff55d89bc3b8cd9fb6c64f1598df318e1d82bd69"
+      },
+      {
+        "path": "medium-fi/block-noon-high.png",
+        "hash": "sha256:3df0ac1bb054a6b608b5025cb2831755d5388872779dd4ed7916367cc2384050"
+      },
+      {
+        "path": "medium-fi/block-late-economy.png",
+        "hash": "sha256:8ea49dc1a1bddda2d750e2670beb482a333636a1433905939020a789c5b9d1c9"
+      },
+      {
+        "path": "medium-fi/block-late-high.png",
+        "hash": "sha256:8551d7d98b1734ec21dba694331fdf9f770278714ff94a3fdbdc6d40c1e66042"
+      },
+      {
+        "path": "medium-fi/skyline-noon-economy.png",
+        "hash": "sha256:9baf77a2c3b64234b2f37fa3069ad9da4505debc660fcef2b5b5df7f6268220f"
+      },
+      {
+        "path": "medium-fi/skyline-noon-high.png",
+        "hash": "sha256:401a5eb4d960f1c5944ffa840d1d436163b3efac68751ae0ab862c6f90dad61f"
+      },
+      {
+        "path": "medium-fi/skyline-late-economy.png",
+        "hash": "sha256:1832b047636094124d3e93843ad831918f8f4f1563634d5a5c1e135637b043b8"
+      },
+      {
+        "path": "medium-fi/skyline-late-high.png",
+        "hash": "sha256:06e805f84c4a9f8fc744459166f80214d874d657f7c5ed67aba312c501532004"
+      },
+      {
+        "path": "medium-fi/silhouette.png",
+        "hash": "sha256:c92c08eb1d4f175d3556a7f4987141d6573d610688e866e0d8552efb80c2b67a"
+      },
+      {
+        "path": "medium-fi/whole-long-entry-elevation-and-roof.png",
+        "hash": "sha256:5317ec78aedc68615be607ba6c072c6ff3704db8540b6a6973a0f23c5ef19c00"
+      },
+      {
+        "path": "medium-fi/rear-service-unit-full-roof-and-windows.png",
+        "hash": "sha256:0624336aecf835d197d7cb419c6b7021e5590ff4cc6c910dbf0a3cebc7ab830e"
+      },
+      {
+        "path": "medium-fi/whole-donga-skyline.png",
+        "hash": "sha256:be2a248c8f627c265cd7ef2552ccd19970981d77d4ec2d0622855c15bb4848e4"
+      },
+      {
+        "path": "medium-fi/whole-donga-district.png",
+        "hash": "sha256:488b2d088ae80ba61da435280cd40a2d59c6e8d922158377696aecef7407fa57"
+      },
+      {
+        "path": "medium-fi/whole-donga-street.png",
+        "hash": "sha256:3db6146341efa61a1939a515246d87c5506def550a32c91639f0f7408ff6636d"
+      },
+      {
+        "path": "medium-fi/whole-donga-closeup.png",
+        "hash": "sha256:339cbca203f3dfcbe56aa6d3520dc07eb8ab39a76618e280193b881b87f91ada"
+      },
+      {
+        "path": "medium-fi/transition-skyline.png",
+        "hash": "sha256:bc746f8f65cd6182ee421d2d98db441af0b1840bc88dd390083743809398edbe"
+      },
+      {
+        "path": "medium-fi/transition-district.png",
+        "hash": "sha256:3df0ac1bb054a6b608b5025cb2831755d5388872779dd4ed7916367cc2384050"
+      },
+      {
+        "path": "medium-fi/transition-street.png",
+        "hash": "sha256:eacfc519f43d11c30e3e57072fe6a8cc512358cfe0b3295a58f30d22b250a8c0"
+      },
+      {
+        "path": "medium-fi/transition-closeup.png",
+        "hash": "sha256:71616607f7b325e5cb1bb5057c452a1d21288912e9f0cc488f13d2fe04845f5d"
+      }
+    ]
   },
-  "captureReportHash": "sha256:7d2567fc0834552716b38fac7d9620f91d44654fd52ec486b47ebca7c4842437",
+  "captureReportHash": "sha256:cc905935fced79b56283efb1150594f1681f8c5d6f9098635319af96bc6b310f",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:91645aef324a41efee1b6778fc4c06feec6a76630a5b392ac14996975f92474f",
+    "status": "pending",
+    "placementHash": "sha256:4d856213503ecacab87af8441b99f5ad1f9389f98417814b7b943c0d336d6cdc",
     "mapGeometryHash": "sha256:df60012ae33cdb59219df42b8258495c43bc126a79bab9ef8b6b02f2709ac87b",
     "terrain": {
       "path": "terrain-grid.json",
@@ -90,17 +263,138 @@
       "originalUnmaskedFieldPersonallyInspected": true,
       "groundCutoutApplied": false,
       "gradeApproximate": true,
-      "verticalRegistrationVerified": false
+      "verticalRegistrationVerified": false,
+      "nativeTerrainArchiveHash": "sha256:8c12a22796e8234d807f2e090d824d2ae1a0b1bb50986dc198531485ec131937",
+      "landingProbes": [
+        {
+          "lon": 116.6708913994908,
+          "lat": -26.703305540621137,
+          "height": 378.5596131789514,
+          "landCover": 378.76504722159115,
+          "model": 378.572509765625
+        },
+        {
+          "lon": 116.67089131539004,
+          "lat": -26.703308683887393,
+          "height": 378.58981192489614,
+          "landCover": 378.78221160340087,
+          "model": 378.572509765625
+        },
+        {
+          "lon": 116.6708868756615,
+          "lat": -26.703305444024068,
+          "height": 378.56408626138574,
+          "landCover": 378.76250799154496,
+          "model": 378.572509765625
+        },
+        {
+          "lon": 116.6708867915607,
+          "lat": -26.70330858729032,
+          "height": 378.5936260085376,
+          "landCover": 378.7796723733464,
+          "model": 378.572509765625
+        },
+        {
+          "lon": 116.67088235183222,
+          "lat": -26.703305347426994,
+          "height": 378.56859987092116,
+          "landCover": 378.7599687615384,
+          "model": 378.572509765625
+        },
+        {
+          "lon": 116.67088226773143,
+          "lat": -26.70330849069326,
+          "height": 378.5974806193045,
+          "landCover": 378.77713314336273,
+          "model": 378.572509765625
+        }
+      ]
     },
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Original explicitly namedMWADonga/way629792391 complete four-corner ring, footprint centre116.670887325,-26.70328865 and first short-edge axis retained. Independent building asset/placement; not observatory centroid or main control building. Current numerical footprint approximates2013; exact construction date/historic appearance not asserted. Original256m129x129 field/16641 heights/four rawtiles,datum378.3893m/range377.7116..383.2948m acquired before floors/mainsections/geometry and unchanged. Personally inspected unmasked original field: full building and entry visible; coarse grade partly buries base/pad. Floor.15/base-.4/eaves2.95/ridge3.15 unchanged. No sourcefield/frame/floor/mainsection refit, surveyed contact or vertical-registration claim."
+    "notes": "Four matched native views show the single gabled proxy removed while neighboring MWA buildings, the road and terrain remain in place. All measured pose and grade samples match. The visible land cover intersects the pad by 0.187 to 0.210 m, and the adjacent approach is approximately 0.22 m above the pad. The entrance remains obscured and the finished site elevation is unverified.",
+    "inputHash": "sha256:51273222a76aa7c2f10e36d40fefd30bdfccb9d31f826b19a95844b002cc4c90",
+    "placementId": "murchison-widefield-array-donga",
+    "captureReportHash": "sha256:e594a3b08d76ac061c58431eb91a4fd65c692ec377969af4de25e267ffd124ab",
+    "openMap": {
+      "source": "https://www.openstreetmap.org/way/629792391",
+      "accessedOn": "2026-12-17",
+      "licence": "ODbL 1.0",
+      "wayVersion": 2,
+      "wayHash": "sha256:dd9690b4722b029fd531dc80ab082f33bcb57b00b3c5f8ed7a29a77725b43659",
+      "relatedGeneratedBuilding": 35185001881223,
+      "coverage": 0.9877146598851668,
+      "neighborOverlap": 0
+    },
+    "maskedNativeFrames": [
+      {
+        "name": "donga-door-and-field",
+        "imageBefore": "sha256:fb07f900c0b9d119b3b3328c04cc5570e07659c994cd9d0c3a783fad1ee047ba",
+        "imageAfter": "sha256:11dcd786edb98777fa24bcdbf3fd572e6e18882eb187084276614f8ce16012e0",
+        "counts": [
+          {
+            "buildings": 4,
+            "tiles": 35
+          },
+          {
+            "buildings": 3,
+            "tiles": 35
+          }
+        ]
+      },
+      {
+        "name": "opposite-base-and-service-box",
+        "imageBefore": "sha256:c9fbdd0c582894f9287b63e09cc3edecbb15820e57d8241916a1d9d399953e4d",
+        "imageAfter": "sha256:74484557e064e6b5705af2e805beebe949859dfe95b6c789f08e0a2be81d427e",
+        "counts": [
+          {
+            "buildings": 4,
+            "tiles": 63
+          },
+          {
+            "buildings": 3,
+            "tiles": 63
+          }
+        ]
+      },
+      {
+        "name": "donga-and-adjacent-buildings",
+        "imageBefore": "sha256:ae01ecabeeb4b978526238968ed1d3789c6c44dbe22e21dd4b07f676196edf88",
+        "imageAfter": "sha256:d3771670601e1ec1ced3765664a79efaeecb3d0c579939060c69627e1b71586e",
+        "counts": [
+          {
+            "buildings": 4,
+            "tiles": 67
+          },
+          {
+            "buildings": 3,
+            "tiles": 67
+          }
+        ]
+      },
+      {
+        "name": "standing-at-the-entry",
+        "imageBefore": "sha256:d8c50449c8b2aed00f3d67b05f887f55155044f9575f55252da8b25652706fcd",
+        "imageAfter": "sha256:fb34d916d6ea0fa8e984595f48b338a7c290f85bd93c8174dd8e6fb59e9f37d7",
+        "counts": [
+          {
+            "buildings": 4,
+            "tiles": 68
+          },
+          {
+            "buildings": 3,
+            "tiles": 68
+          }
+        ]
+      }
+    ]
   },
   "fidelityReview": {
     "target": "medium-fi",
     "status": "passed",
-    "scope": "Whole named MWA Donga/way629792391, allfouroriginalcorners/allwalls/fullroof/base/entry/windows/attachedestimatedserviceunit. Independent geographicalasset; not wholeobservatoryproxy.",
-    "notes": "Whole independent named field donga, all original four corners, full walls/roof/base/closed entry/four windows and intrinsic estimated service unit. Primary original numeric provider record establishes name, building type and plan. One-storey height, shallow gable roof, metal finish, cladding joints, openings, small service unit and2013retrospective appearance are original estimates with1mheight/2mcomponent uncertainty. No interior layout, precise construction date or working shielding/services claimed. Parent observatory remains unfinished."
+    "scope": "Whole independently mapped donga shell and estimated exterior at medium fidelity.",
+    "notes": "Whole independent named field donga, all original four corners, full walls/roof/base/closed entry/four windows and intrinsic estimated service unit. Primary original numeric provider record establishes name, building type and plan. One-storey height, shallow gable roof, metal finish, cladding joints, openings, small service unit and2013retrospective appearance are original estimates with1mheight/2mcomponent uncertainty. No interior layout, precise construction date or working shielding/services claimed. Parent observatory remains unfinished.",
+    "inputHash": "sha256:51273222a76aa7c2f10e36d40fefd30bdfccb9d31f826b19a95844b002cc4c90"
   },
   "imageryReview": {
     "policy": "qualla-public-domain-imagery@1",
@@ -119,7 +413,7 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:6a5ebd8056d71040710fa8e17968e5bfc47ba20eacdf4ff6cb35a7f5c19724f6",
+    "recipeHash": "sha256:d2d42b9f8be46ca8773f2874119905b0498c4a340e9c0f3e9067e72c3fc9e39b",
     "levels": [
       {
         "name": "skyline",
@@ -169,7 +463,8 @@
         "errorMeters": 0.001,
         "drawCalls": 6
       }
-    ]
+    ],
+    "khronosValidated": true
   },
   "validation": {
     "completed": true,
@@ -183,7 +478,6 @@
     "simulationTicks": 30,
     "stateHash": "sha256:f953882629d93e2dc8afbc6eabf26c93e9226315d4f9f4b703112cae6a086be7",
     "sharedCaptureScope": "Whole independent original named MWA Donga, all native plan corners/walls/full roof/base/entry/windows/attached estimated service unit. One physical member of unfinished observatory; all imagery unused.",
-    "viewingDate": "2013-12-31",
     "historicalDatePlacementVerified": true,
     "storySyncChanged": 1,
     "storyRepeatChanged": 0,

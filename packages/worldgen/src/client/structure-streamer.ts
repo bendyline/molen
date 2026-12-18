@@ -509,7 +509,7 @@ export class StructureLodStreamer implements StructureModelSource {
       )
         throw new Error(`Invalid landmark LOD manifest: ${ref}`);
       entry.manifest = manifest;
-      await this.request(entry, 0);
+      const initial = await this.request(entry, 0);
       const handle = {
         ref,
         scene: new THREE.Group(),
@@ -518,6 +518,8 @@ export class StructureLodStreamer implements StructureModelSource {
           new THREE.Vector3(...manifest.bounds.aabb.max),
         ),
       };
+      if (initial.model.scene.animations[0]?.name === 'Operating')
+        handle.bounds.union(initial.model.bounds);
       entry.handle = handle;
       return handle;
     })();
@@ -546,6 +548,7 @@ export class StructureLodStreamer implements StructureModelSource {
 
   /** Dispose a level of a placement this streamer made, after the host retires it. */
   private drop(object: THREE.Object3D): void {
+    this.options.operatingClock?.retire(object);
     this.options.retireObject?.(object);
     disposeInstance(object);
   }

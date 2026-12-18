@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-    "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76"
+    "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7"
   },
-  "sourceHash": "sha256:b1d68cefe750fc7d641333daf238fffcc1e4453a2dbbe930e27d0b023170f01c",
-  "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:5c8478a2f40e42b2e85710078eb2a8090ee350092ff47d17325ef898fd75c739",
+  "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:ef937a6b29778eeb1bdaade2c389634022c5ad9dfb90ca2bacd3a45690a67a99",
-      "bytes": 32856,
-      "gzipBytes": 7950,
-      "triangles": 326,
-      "cpuBytes": 27804,
-      "gpuBytes": 27804,
+      "hash": "sha256:0b4e7171f9a7e37368a9df262e019254a39cedd8633959fa9f7f5f4ddf832208",
+      "bytes": 43316,
+      "gzipBytes": 9831,
+      "triangles": 460,
+      "cpuBytes": 38256,
+      "gpuBytes": 38256,
       "errorMeters": 0.78,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:2f32391eca916ce6a7b6b9febce14452e74ae5644d4f1197eadddc0f5ac4b0b2",
-      "bytes": 149320,
-      "gzipBytes": 27828,
-      "triangles": 1830,
-      "cpuBytes": 141984,
-      "gpuBytes": 141984,
+      "hash": "sha256:e01f9cec69d3bac65ce8224823d488549545e0a128f1044fd5c6765af0e51175",
+      "bytes": 161752,
+      "gzipBytes": 30045,
+      "triangles": 1992,
+      "cpuBytes": 154404,
+      "gpuBytes": 154404,
       "errorMeters": 0.3,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:11bdb6ad5ebff5ddbd40ca86af80b7937f5b8f0767b891cbc0d7a40918d0e96f",
-      "bytes": 487400,
-      "gzipBytes": 81650,
-      "triangles": 6370,
-      "cpuBytes": 480012,
-      "gpuBytes": 480012,
+      "hash": "sha256:198084160f9c7b39697041f1ae5c3f0949c0193940e745a6b09a00aefa9aeabb",
+      "bytes": 489852,
+      "gzipBytes": 82240,
+      "triangles": 6400,
+      "cpuBytes": 482460,
+      "gpuBytes": 482460,
       "errorMeters": 0.12,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:f93abb0aaf495f1226d6b3f5587f223f9f1781b832fa0ca87e418e5ec6283f2e",
-      "bytes": 546368,
-      "gzipBytes": 90168,
-      "triangles": 7126,
-      "cpuBytes": 538980,
-      "gpuBytes": 538980,
+      "hash": "sha256:b8b5558e1dea2827bf6f5e6b82e176b65803783ea44cfae73304d40e5f882519",
+      "bytes": 548820,
+      "gzipBytes": 90940,
+      "triangles": 7156,
+      "cpuBytes": 541428,
+      "gpuBytes": 541428,
       "errorMeters": 0.04,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:02fa49c3dbb2fbdb0439b590028fe4d19c17475dd6d414000e75c279515c0222",
+      "hash": "sha256:8a3b1968e36ec7d9913e98c21db3b110c887f3ad229af316d1e81857c0e2cd95",
       "state": {
         "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-        "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76",
-        "lodHash": "sha256:f93abb0aaf495f1226d6b3f5587f223f9f1781b832fa0ca87e418e5ec6283f2e",
+        "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+        "lodHash": "sha256:b8b5558e1dea2827bf6f5e6b82e176b65803783ea44cfae73304d40e5f882519",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 46136,
+        "triangles": 46166,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.terrain.json",
@@ -135,23 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.8,
+        "reviewCenter": [
+          -1.205,
+          4.2461,
+          8.815
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:117852dfa7ab5a7ab78d7532f117ef7e0707e91c259f9f581071f0a9ac96036d",
+      "hash": "sha256:dad4748f438597374cd0722f7453903174144a4ba0ce3ba059e923a8d3ace366",
       "state": {
         "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-        "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76",
-        "lodHash": "sha256:f93abb0aaf495f1226d6b3f5587f223f9f1781b832fa0ca87e418e5ec6283f2e",
+        "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+        "lodHash": "sha256:b8b5558e1dea2827bf6f5e6b82e176b65803783ea44cfae73304d40e5f882519",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46136,
+        "triangles": 46166,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.terrain.json",
@@ -179,23 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.8,
+        "reviewCenter": [
+          -1.205,
+          4.2461,
+          8.815
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:c9d0b879bd43f31e2b57608bf6376ca96be7e0ba1c8c7717623db6d8f27415ea",
+      "hash": "sha256:1421a3e81c1cde9378c31a6c46ed812cbb0792807140377490f29b0d0c875bd4",
       "state": {
         "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-        "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76",
-        "lodHash": "sha256:f93abb0aaf495f1226d6b3f5587f223f9f1781b832fa0ca87e418e5ec6283f2e",
+        "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+        "lodHash": "sha256:b8b5558e1dea2827bf6f5e6b82e176b65803783ea44cfae73304d40e5f882519",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 46136,
+        "triangles": 46166,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.terrain.json",
@@ -223,23 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.8,
+        "reviewCenter": [
+          -1.205,
+          4.2461,
+          8.815
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:2553a93ef1bfafea2c2a5c5462d0b8805289eff706391bbd82475ea355af0750",
+      "hash": "sha256:ea603908ef29bb3a300ac48320d221c45c8c22fa58d907e8f1a518bafb4062a9",
       "state": {
         "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-        "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76",
-        "lodHash": "sha256:f93abb0aaf495f1226d6b3f5587f223f9f1781b832fa0ca87e418e5ec6283f2e",
+        "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+        "lodHash": "sha256:b8b5558e1dea2827bf6f5e6b82e176b65803783ea44cfae73304d40e5f882519",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46136,
+        "triangles": 46166,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.terrain.json",
@@ -267,23 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.8,
+        "reviewCenter": [
+          -1.205,
+          4.2461,
+          8.815
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:e70853bbd9c6e6848c058f99ae9d57d464547ef6359568bb423f091e181e8f02",
+      "hash": "sha256:b12e704184049daceb3df95d9e3a9b7e1af43bf8f4e1c564dae6b7eebed75ef3",
       "state": {
         "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-        "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76",
-        "lodHash": "sha256:2f32391eca916ce6a7b6b9febce14452e74ae5644d4f1197eadddc0f5ac4b0b2",
+        "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+        "lodHash": "sha256:e01f9cec69d3bac65ce8224823d488549545e0a128f1044fd5c6765af0e51175",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40840,
+        "triangles": 41002,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.terrain.json",
@@ -311,23 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.8,
+        "reviewCenter": [
+          -1.205,
+          4.2461,
+          8.815
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:e6af228d5a3bd8f65e63f3ccc083a258197ac8468407819af29e5b852fd3de5b",
+      "hash": "sha256:367f4c13816a10d008c75a8295c5a8feed5f53b5a186bcddd706f2eeb3c71152",
       "state": {
         "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-        "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76",
-        "lodHash": "sha256:2f32391eca916ce6a7b6b9febce14452e74ae5644d4f1197eadddc0f5ac4b0b2",
+        "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+        "lodHash": "sha256:e01f9cec69d3bac65ce8224823d488549545e0a128f1044fd5c6765af0e51175",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40840,
+        "triangles": 41002,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.terrain.json",
@@ -355,23 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.8,
+        "reviewCenter": [
+          -1.205,
+          4.2461,
+          8.815
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:056f52f72075420baf181879e63801be88214c11b89a5db710e20534120adeee",
+      "hash": "sha256:c1995fd49f0caff623e7b204268308b9ee76157536c1fa0bce2762929b074015",
       "state": {
         "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-        "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76",
-        "lodHash": "sha256:2f32391eca916ce6a7b6b9febce14452e74ae5644d4f1197eadddc0f5ac4b0b2",
+        "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+        "lodHash": "sha256:e01f9cec69d3bac65ce8224823d488549545e0a128f1044fd5c6765af0e51175",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40840,
+        "triangles": 41002,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.terrain.json",
@@ -399,23 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.8,
+        "reviewCenter": [
+          -1.205,
+          4.2461,
+          8.815
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:d00db952f143eca5db7ffa409abd7fc64efd46accf3652f6f198bc911cdc9c29",
+      "hash": "sha256:cba480d6bf87bd6d7c069d62f4095f25c4c2ab94bef14af22a4907261e643559",
       "state": {
         "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-        "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76",
-        "lodHash": "sha256:2f32391eca916ce6a7b6b9febce14452e74ae5644d4f1197eadddc0f5ac4b0b2",
+        "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+        "lodHash": "sha256:e01f9cec69d3bac65ce8224823d488549545e0a128f1044fd5c6765af0e51175",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40840,
+        "triangles": 41002,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.terrain.json",
@@ -443,23 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.8,
+        "reviewCenter": [
+          -1.205,
+          4.2461,
+          8.815
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:f1eb9452383ab02ac5c8c00d8a42de0d9e636cbf02eeca0695bf138e0127e9c8",
+      "hash": "sha256:44da11a4236462fb037d7e650a09096306427bec8087ae8d041df10fd8a712cd",
       "state": {
         "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-        "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76",
-        "lodHash": "sha256:ef937a6b29778eeb1bdaade2c389634022c5ad9dfb90ca2bacd3a45690a67a99",
+        "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+        "lodHash": "sha256:0b4e7171f9a7e37368a9df262e019254a39cedd8633959fa9f7f5f4ddf832208",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39336,
+        "triangles": 39470,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.terrain.json",
@@ -487,23 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.8,
+        "reviewCenter": [
+          -1.205,
+          4.2461,
+          8.815
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:12fe74bddd64fac39ac3fec2400b0704a717205da89391733f7b8cc3bdfdf262",
+      "hash": "sha256:12b498ae7076c9752cd27075a2c696cf4e0d789e31c1330826dd7a3d778ad785",
       "state": {
         "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-        "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76",
-        "lodHash": "sha256:ef937a6b29778eeb1bdaade2c389634022c5ad9dfb90ca2bacd3a45690a67a99",
+        "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+        "lodHash": "sha256:0b4e7171f9a7e37368a9df262e019254a39cedd8633959fa9f7f5f4ddf832208",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39336,
+        "triangles": 39470,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.terrain.json",
@@ -531,23 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.8,
+        "reviewCenter": [
+          -1.205,
+          4.2461,
+          8.815
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:61490784af389477295bdb299381e5481277d38782204ecd921cec6d36d864ca",
+      "hash": "sha256:9a4d23b01c34ee144a9fbf2f6c473329a8b48b6f08940f06f6ac8cb35ec1fbfe",
       "state": {
         "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-        "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76",
-        "lodHash": "sha256:ef937a6b29778eeb1bdaade2c389634022c5ad9dfb90ca2bacd3a45690a67a99",
+        "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+        "lodHash": "sha256:0b4e7171f9a7e37368a9df262e019254a39cedd8633959fa9f7f5f4ddf832208",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39336,
+        "triangles": 39470,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.terrain.json",
@@ -575,23 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.8,
+        "reviewCenter": [
+          -1.205,
+          4.2461,
+          8.815
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:cc3c02c46d916567de42997ace12b3dbf39516b248ba20591d51ecc92d7ecc9f",
+      "hash": "sha256:2957f6620c2bf906dfe6de52b20e07ecc1d686c01e231e10585e8cf2f7deaa11",
       "state": {
         "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-        "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76",
-        "lodHash": "sha256:ef937a6b29778eeb1bdaade2c389634022c5ad9dfb90ca2bacd3a45690a67a99",
+        "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+        "lodHash": "sha256:0b4e7171f9a7e37368a9df262e019254a39cedd8633959fa9f7f5f4ddf832208",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39336,
+        "triangles": 39470,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.terrain.json",
@@ -619,23 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.8,
+        "reviewCenter": [
+          -1.205,
+          4.2461,
+          8.815
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:fd4eec178c06099b2534432e4ffd81d2ae81e7470cb13c4a37034a88c94a7cd8",
+      "hash": "sha256:4402063fb372b97606f7bf042b88fb582f42f17fa83b1afbaa075dce11030a3c",
       "state": {
         "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-        "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76",
-        "lodHash": "sha256:ef937a6b29778eeb1bdaade2c389634022c5ad9dfb90ca2bacd3a45690a67a99",
+        "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+        "lodHash": "sha256:0b4e7171f9a7e37368a9df262e019254a39cedd8633959fa9f7f5f4ddf832208",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33096,
+        "triangles": 33230,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.terrain.json",
@@ -663,23 +766,83 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.8,
+        "reviewCenter": [
+          -1.205,
+          4.2461,
+          8.815
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/rosario-stone-portal-and-barred-windows.png",
-      "hash": "sha256:a6443c8a825cb8e1578aed4b2368f2ec495190df62afdf9624843b4eba6cd9dd",
+      "path": "medium-fi/rosario-entrance-and-portal-balcony.png",
+      "hash": "sha256:df6cda4fb58388d6c2559c7dc4778753393599c67741ce531b75919192abae2e",
       "state": {
         "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-        "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76",
-        "lodHash": "sha256:f93abb0aaf495f1226d6b3f5587f223f9f1781b832fa0ca87e418e5ec6283f2e",
+        "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+        "lodHash": "sha256:b8b5558e1dea2827bf6f5e6b82e176b65803783ea44cfae73304d40e5f882519",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46136,
+        "triangles": 46166,
+        "groundY": -10,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.height.png"
+        },
+        "position": [
+          7.4,
+          2.2,
+          45.1
+        ],
+        "lookAt": [
+          8.46,
+          4.85,
+          34.2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 0.8,
+        "reviewCenter": [
+          -1.205,
+          4.2461,
+          8.815
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/rosario-stone-portal-and-barred-windows.png",
+      "hash": "sha256:96e897f46aa17b2dd6de08a4ab1a31e317237e98025ea8d02b2225ada2cb2181",
+      "state": {
+        "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
+        "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+        "lodHash": "sha256:b8b5558e1dea2827bf6f5e6b82e176b65803783ea44cfae73304d40e5f882519",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 46166,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.terrain.json",
@@ -707,23 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.8,
+        "reviewCenter": [
+          -1.205,
+          4.2461,
+          8.815
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/ituzaingo-and-wrapped-timber-balcony.png",
-      "hash": "sha256:ef9a4549aa7297a16039fcfca450edb6de1d449d1fa6a941f57b0ae65ebc44a8",
+      "hash": "sha256:79da32f0cf38999a21c21ea652f3bf23889657b5d3cba9ae09db3e8729eac948",
       "state": {
         "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-        "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76",
-        "lodHash": "sha256:f93abb0aaf495f1226d6b3f5587f223f9f1781b832fa0ca87e418e5ec6283f2e",
+        "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+        "lodHash": "sha256:b8b5558e1dea2827bf6f5e6b82e176b65803783ea44cfae73304d40e5f882519",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46136,
+        "triangles": 46166,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.terrain.json",
@@ -751,23 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.8,
+        "reviewCenter": [
+          -1.205,
+          4.2461,
+          8.815
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/clay-roofs-and-open-patios.png",
-      "hash": "sha256:1b1a02eef2bc535f5fb13236285f1ab254c856b4e64919a77ff59d2c9dd8ef1c",
+      "hash": "sha256:f67770dfb29a1385b178811960864799355eabb557a0d9f38ab0651d9116af3d",
       "state": {
         "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-        "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76",
-        "lodHash": "sha256:f93abb0aaf495f1226d6b3f5587f223f9f1781b832fa0ca87e418e5ec6283f2e",
+        "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+        "lodHash": "sha256:b8b5558e1dea2827bf6f5e6b82e176b65803783ea44cfae73304d40e5f882519",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46136,
+        "triangles": 46166,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.terrain.json",
@@ -795,23 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.8,
+        "reviewCenter": [
+          -1.205,
+          4.2461,
+          8.815
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-sobremonte-museum-skyline.png",
-      "hash": "sha256:90b72a4db88baa2d532de67e2efeaafdf66313129b59fd5fc5b662ac4732f53b",
+      "hash": "sha256:444c07c7d7f2210cc51c2393258547760603ad35fa9d5f391f6310350f192aa4",
       "state": {
         "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-        "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76",
-        "lodHash": "sha256:ef937a6b29778eeb1bdaade2c389634022c5ad9dfb90ca2bacd3a45690a67a99",
+        "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+        "lodHash": "sha256:0b4e7171f9a7e37368a9df262e019254a39cedd8633959fa9f7f5f4ddf832208",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39336,
+        "triangles": 39470,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.terrain.json",
@@ -839,23 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.8,
+        "reviewCenter": [
+          -1.205,
+          4.2461,
+          8.815
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-sobremonte-museum-district.png",
-      "hash": "sha256:e95c8b4f3f625fd26ea8caaaf00b940ad69961e76eb2bcdf8f2bd478991fe7e6",
+      "hash": "sha256:49314e1d8891628e939cf914dcd8f3ad1dc20c50221b5b1d7016809e70907268",
       "state": {
         "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-        "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76",
-        "lodHash": "sha256:2f32391eca916ce6a7b6b9febce14452e74ae5644d4f1197eadddc0f5ac4b0b2",
+        "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+        "lodHash": "sha256:e01f9cec69d3bac65ce8224823d488549545e0a128f1044fd5c6765af0e51175",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40840,
+        "triangles": 41002,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.terrain.json",
@@ -883,23 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.8,
+        "reviewCenter": [
+          -1.205,
+          4.2461,
+          8.815
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-sobremonte-museum-street.png",
-      "hash": "sha256:78bc5857a407337171151aad008e98d6dac23d6d9a4cefe46eebdbaa4ed45601",
+      "hash": "sha256:3a774322f248f7441ef9505cb49c3896b8a407cda979e4626a8ff19244ab7992",
       "state": {
         "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-        "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76",
-        "lodHash": "sha256:11bdb6ad5ebff5ddbd40ca86af80b7937f5b8f0767b891cbc0d7a40918d0e96f",
+        "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+        "lodHash": "sha256:198084160f9c7b39697041f1ae5c3f0949c0193940e745a6b09a00aefa9aeabb",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45380,
+        "triangles": 45410,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.terrain.json",
@@ -927,23 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.8,
+        "reviewCenter": [
+          -1.205,
+          4.2461,
+          8.815
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-sobremonte-museum-closeup.png",
-      "hash": "sha256:a5cc07cb8b99c364fbcd7eb22a06da82b274347e229c7960caff37d34f3983ad",
+      "hash": "sha256:f16d89263931f767bf4df10da88c2027c3886d13ed5691b02e601c61e6a7de95",
       "state": {
         "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-        "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76",
-        "lodHash": "sha256:f93abb0aaf495f1226d6b3f5587f223f9f1781b832fa0ca87e418e5ec6283f2e",
+        "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+        "lodHash": "sha256:b8b5558e1dea2827bf6f5e6b82e176b65803783ea44cfae73304d40e5f882519",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46136,
+        "triangles": 46166,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.terrain.json",
@@ -971,23 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.8,
+        "reviewCenter": [
+          -1.205,
+          4.2461,
+          8.815
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:d5e6c51b498bbc32c48122a2cb4fbd715a68746653d3616f59a4dcdf3c02a4e0",
+      "hash": "sha256:32f8bb1a100b3b9ecab606a86c6733f552788ee264d0b48509037f9032213272",
       "state": {
         "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-        "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76",
-        "lodHash": "sha256:ef937a6b29778eeb1bdaade2c389634022c5ad9dfb90ca2bacd3a45690a67a99",
+        "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+        "lodHash": "sha256:0b4e7171f9a7e37368a9df262e019254a39cedd8633959fa9f7f5f4ddf832208",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39336,
+        "triangles": 39470,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.terrain.json",
@@ -1015,23 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.8,
+        "reviewCenter": [
+          -1.205,
+          4.2461,
+          8.815
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:e6af228d5a3bd8f65e63f3ccc083a258197ac8468407819af29e5b852fd3de5b",
+      "hash": "sha256:367f4c13816a10d008c75a8295c5a8feed5f53b5a186bcddd706f2eeb3c71152",
       "state": {
         "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-        "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76",
-        "lodHash": "sha256:2f32391eca916ce6a7b6b9febce14452e74ae5644d4f1197eadddc0f5ac4b0b2",
+        "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+        "lodHash": "sha256:e01f9cec69d3bac65ce8224823d488549545e0a128f1044fd5c6765af0e51175",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40840,
+        "triangles": 41002,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.terrain.json",
@@ -1059,23 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.8,
+        "reviewCenter": [
+          -1.205,
+          4.2461,
+          8.815
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:a9939cf9767f259e60fae32874c5411b1701e9501f60c428fb75746f36280cd0",
+      "hash": "sha256:c527622eadedb0526f2d2f66ea5b2112986f8504d4b14b595d960ed37c2c8990",
       "state": {
         "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-        "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76",
-        "lodHash": "sha256:11bdb6ad5ebff5ddbd40ca86af80b7937f5b8f0767b891cbc0d7a40918d0e96f",
+        "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+        "lodHash": "sha256:198084160f9c7b39697041f1ae5c3f0949c0193940e745a6b09a00aefa9aeabb",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45380,
+        "triangles": 45410,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.terrain.json",
@@ -1103,23 +1338,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.8,
+        "reviewCenter": [
+          -1.205,
+          4.2461,
+          8.815
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f66eb9bb78f1fe061b4104b5d4febb102466242729678c662ad25c0bd58ff13d",
+      "hash": "sha256:e21c61eecbeb84183a9da5c7ab8d4d28290de7d2e3d2613546095487976d4805",
       "state": {
         "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
-        "runtimeHash": "sha256:a129f96b66cc3f5132e5709b0d78850066766a066d443e4062e2a883afe5aa76",
-        "lodHash": "sha256:f93abb0aaf495f1226d6b3f5587f223f9f1781b832fa0ca87e418e5ec6283f2e",
+        "runtimeHash": "sha256:5bbfa676e46b2f472d1bad5558d17a8bfa78a60da9f2fc2d867b81e1352949e7",
+        "lodHash": "sha256:b8b5558e1dea2827bf6f5e6b82e176b65803783ea44cfae73304d40e5f882519",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46136,
+        "triangles": 46166,
         "groundY": -10,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/terrain-review.terrain.json",
@@ -1147,8 +1390,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.8,
+        "reviewCenter": [
+          -1.205,
+          4.2461,
+          8.815
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

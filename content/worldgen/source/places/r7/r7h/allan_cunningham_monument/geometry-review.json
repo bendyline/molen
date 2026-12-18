@@ -1,170 +1,63 @@
 {
   "status": "passed",
-  "checks": 5,
-  "validationGroups": [
-    "original frame/independent field/floors/main measured dimensions unchanged and heightmap roundtrip",
-    "whole obelisk/base/three plaques/enclosure at all four authored levels and budgets",
-    "actual source/runtime geometry and byte identity",
-    "twenty representative front-face apex/shaft/foundation/plaque/fence probes",
-    "primary numerical/construction description and native identity bound; Qualla-first search current; no imagery adopted"
-  ],
-  "sourceHash": "sha256:bdee6b8aed15e9383c4c86c8295297a7d694b8206fa88161a9e0d61f80d76535",
+  "checkedOn": "2026-12-17",
+  "sourceHash": "sha256:8f05f08a02b901a7d6198f7ece74f35480426f8cb3f131fb3f35e041c0234517",
+  "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
   "originalHeightValues": 16641,
-  "pngRoundTripMaxErrorMeters": 0.000405691719151946,
-  "originalFieldFrameFloorsAndMainSectionsUnchanged": true,
-  "actualGeometryRays": [
-    {
-      "lod": 0,
-      "id": "pointed-obelisk-cap",
-      "distance": 2.083333348616576,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 0,
-      "id": "complete-southern-stone-shaft",
-      "distance": 2.4780597165608684,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 0,
-      "id": "complete-northern-stone-shaft",
-      "distance": 2.478059716560869,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 0,
-      "id": "closed-original-base-underside",
-      "distance": 0.8199999928474426,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 1,
-      "id": "pointed-obelisk-cap",
-      "distance": 2.083333348616576,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 1,
-      "id": "complete-southern-stone-shaft",
-      "distance": 2.469059707198858,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 1,
-      "id": "complete-northern-stone-shaft",
-      "distance": 2.4690597197175235,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 1,
-      "id": "closed-original-base-underside",
-      "distance": 0.8199999928474426,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 2,
-      "id": "pointed-obelisk-cap",
-      "distance": 2.083333348616576,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 2,
-      "id": "complete-southern-stone-shaft",
-      "distance": 2.4780597165608684,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 2,
-      "id": "complete-northern-stone-shaft",
-      "distance": 2.478059716560869,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 2,
-      "id": "closed-original-base-underside",
-      "distance": 0.8199999928474426,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 3,
-      "id": "pointed-obelisk-cap",
-      "distance": 2.083333348616576,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 3,
-      "id": "complete-southern-stone-shaft",
-      "distance": 2.466036778271394,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 3,
-      "id": "complete-northern-stone-shaft",
-      "distance": 2.466586390253321,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 3,
-      "id": "closed-original-base-underside",
-      "distance": 0.8199999928474426,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 3,
-      "id": "southern-lower-marble-plaque",
-      "distance": 1.655500054359436,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 3,
-      "id": "southern-middle-marble-plaque",
-      "distance": 1.8745000362396238,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 3,
-      "id": "sloped-shaft-marble-plaque",
-      "distance": 2.2066119379854934,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 3,
-      "id": "low-enclosure-pointed-post",
-      "distance": 1.0500001911827004,
-      "frontFaceCulling": true
-    }
-  ],
+  "geometryComparison": "All four runtime tiers retain the prior triangle positions and material names of the obelisk, steps and panels to 0.1 mm in serialized model coordinates. Only the enclosure triangles differ.",
   "lods": [
     {
       "level": "skyline",
-      "triangles": 594,
-      "wholeSimpleStructureRetained": true,
-      "actualRuntimeGeometryMatched": true
+      "triangles": 540,
+      "preservedBodyTriangles": 102,
+      "enclosureTriangles": 438,
+      "testedPriorTierHash": "sha256:25bdb107309c77021586f9bfccaca2e92ca8fae04a2e54ad17404e09300f9c4f",
+      "testedCurrentTierHash": "sha256:2ec07f41cf0baeb903065941136f0c39d436af3743e8dde3f30037c75d38f66e",
+      "nativeVertexDistanceMeters": 1.3411918485841285,
+      "surveyedVertexDistanceMeters": 1.3086651327239998
     },
     {
       "level": "district",
-      "triangles": 762,
-      "wholeSimpleStructureRetained": true,
-      "actualRuntimeGeometryMatched": true
+      "triangles": 708,
+      "preservedBodyTriangles": 270,
+      "enclosureTriangles": 438,
+      "testedPriorTierHash": "sha256:bf3b89cf4fed7f0721ffa12d064de4c264c5ab2072e3588ce41ef545de1864e2",
+      "testedCurrentTierHash": "sha256:bc325c1358915a875f03d78194bd06afb242e2988030e7cbac08d496e0dae69c",
+      "nativeVertexDistanceMeters": 1.3411918485841285,
+      "surveyedVertexDistanceMeters": 1.3086651327239998
     },
     {
       "level": "street",
-      "triangles": 1122,
-      "wholeSimpleStructureRetained": true,
-      "actualRuntimeGeometryMatched": true
+      "triangles": 1068,
+      "preservedBodyTriangles": 630,
+      "enclosureTriangles": 438,
+      "testedPriorTierHash": "sha256:401f88cc8e13c01c36bcf4e8fa04023a49f10cfa9d241e7b9d923fcb3cfb8276",
+      "testedCurrentTierHash": "sha256:cca4c646f8090859b4765993e097b1d53e93b28a2c8f4b52eb221cd10a24fcf2",
+      "nativeVertexDistanceMeters": 1.3411918485841285,
+      "surveyedVertexDistanceMeters": 1.3086651327239998
     },
     {
       "level": "closeup",
-      "triangles": 3586,
-      "wholeSimpleStructureRetained": true,
-      "actualRuntimeGeometryMatched": true
+      "triangles": 3532,
+      "preservedBodyTriangles": 3094,
+      "enclosureTriangles": 438,
+      "testedPriorTierHash": "sha256:deb0d7363e00cbdbfdc31f14531fd2b7032c65eaff43187c98d2573655306158",
+      "testedCurrentTierHash": "sha256:0d70fa4a3c3dab49ba375f24d3e4bef457b6cd9d868ffd0b660b7413217e88ab",
+      "nativeVertexDistanceMeters": 1.3411918485841285,
+      "surveyedVertexDistanceMeters": 1.3086651327239998
     }
   ],
-  "factualEvidence": {
-    "status": "passed",
-    "method": "primary-facts-only",
-    "imageryUsed": false,
-    "evidenceHash": "sha256:7782ab6eec2e5aa75170cc098a0205cf019b5a7bd7c6ba7d8843361399632e2f",
-    "notes": "Exact primary dimensions and construction description, full simple physical scope and native identity verified. Fine divisions, stone pattern, plaque sizes and enclosure dimensions remain estimates. No photographic fidelity or image license approval claimed."
-  }
+  "nativeTrail": {
+    "proofHash": "sha256:c1fdce11c0f5154f8879d051937867d5588332646e8de994e81300af4c509252",
+    "pathWidthMeters": 2.4,
+    "enclosureDistanceToNativeCenterMeters": 1.5686840355026195,
+    "enclosureDistanceToSurveyedCenterMeters": 1.536145256069741,
+    "existingBaseDistanceToNativeCenterMeters": 0.837267386518271
+  },
+  "measuredHeightMeters": 5,
+  "measuredBaseMeters": [
+    3,
+    3
+  ],
+  "openEvidenceScope": "Primary written dimensions and construction facts only for the monument. The active model’s fence uses the native path and approximate engine surface. Geographic review remains pending."
 }

@@ -1,10 +1,45 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.attraction_backstop",
-  "reviewedOn": "2026-12-01",
-  "inputHash": "sha256:b1153d041fa0feb5d544f1a567eaf90794089f263b72e3663b02bbc878bd1088",
-  "sourceHash": "sha256:32c39ec24be4f1004d3b255fe7c7cbeb43048b389e50581131df0fa3154d9852",
-  "runtimeHash": "sha256:89f86d2e0439e72b8d65c5002d8aa51902e3b0d93f61476e57defe00aee4c02a",
+  "reviewedOn": "2026-12-17",
+  "inputHash": "sha256:2d93a628c017d6a28d1258db7514a83bbbe8db6fd71ef804d77bf7b0f3bb7df9",
+  "sourceHash": "sha256:3e995fc9c52b5355c3ba7e634a22fc148510147923e57f4900f8c94cd0cc409f",
+  "runtimeHash": "sha256:ece8b6eaf20679b2d9cca05de5176b33c2b88e2c8aa5de7bab4732ce34e80b62",
+  "captureReportHash": "sha256:dba14fcb5618f5e8eef9e5a9a1bb85166f2217def680ade6693d43c73b57c649",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/eye-30m.png",
+      "shots/dugout.png",
+      "shots/aerial-300m.png"
+    ],
+    "notes": "The four turntables show the nine-post screen, two dugouts and paired three-tier stands. The eye-30m view resolves the open diamond pattern above the kick plates. The dugout view shows the timber bench, roof overhang and rail on the concrete apron.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=attraction_backstop --reflections --antialias --fit-shadows"
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/eye-30m.png",
+      "shots/shared/dugout.png",
+      "shots/shared/aerial-300m.png"
+    ],
+    "notes": "The eye-30m view preserves the open screen against the horizon. The dugout view shows the timber bench and pale concrete under the dark green canopy. The opposing gallery angles retain the open rear and ends of both shelters.",
+    "captureReportHash": "sha256:cd79a8ff95c0b2044884bcc4f55eed70d86e1ed58acbdf392cd134f57c8ac643",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=attraction_backstop --reflections --adaptive-clipping",
+    "colorReview": {
+      "status": "passed",
+      "notes": "Green canopy and steel, warm brown kickboards and bench, and pale grey concrete and aluminium remain distinct in the shared eye-30m and dugout views. The green roof and brown base still separate at block distance. The skyline views retain the muted green and brown masses while the wire turns into a faint line."
+    }
+  },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
@@ -29,52 +64,58 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/backstop.md (Qualla) and accepted without corrections. Inspected every medium-fi frame and the model cameras eye-30m and dugout. A curved chain-link backstop on posts behind home plate, sunken dugouts with benches either side and aluminium bleachers along the baselines; the dugout's bench and railing read up close. At block distance it is a low green-and-grey arc; at 300 m almost nothing, as a ball field's furniture should be.",
-    "captureReportHash": "sha256:1d40f28132a101e78fb4595d01f5d1393bba5a24ae7d561f97f7d85a21923d6f",
-    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_backstop,attraction_mini_golf,attraction_splash_pad,attraction_amphitheater,attraction_conservatory,attraction_swimming_pool,attraction_museum,attraction_miniature_railway,attraction_farm_barn"
+    "notes": "The shallow screen arc and low shelter roofs read at street and block scales in both lighting conditions and modes. The matched block views retain the arc and roof mass across detail levels as the screen wires recede. At the skyline the untextured model reads as a low, curved assembly with flanking structures. The street dugout view shows the slab edge, bench and railing without visible gaps at the base.",
+    "captureReportHash": "sha256:7b8067ea8db42c8790f5b2ab161d0e09b16f07bc205c6ad3cc2e50bc3393b830",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_backstop"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Original generic ballpark geometry and palette from the MIT-licensed attraction-backstop-model.mjs recipe. Its 150-degree arc on a 9 m radius and mirrored dugout positions are design dimensions. The new double-sided wire ribbons preserve the diamond pattern at street scale while bringing the district mesh from 4,200 to 3,684 triangles."
   },
   "runtimeLods": [
     {
       "name": "skyline",
       "triangles": 1000,
       "drawCalls": 1,
-      "bytes": 32324,
-      "errorMeters": 0.22230593103675525
+      "bytes": 32468,
+      "errorMeters": 0.22390732902793567
     },
     {
       "name": "district",
-      "triangles": 4200,
+      "triangles": 3684,
       "drawCalls": 5,
-      "bytes": 439868,
-      "errorMeters": 0.06809895855314652
+      "bytes": 342392,
+      "errorMeters": 0
     },
     {
       "name": "street",
-      "triangles": 6644,
+      "triangles": 3684,
       "drawCalls": 5,
-      "bytes": 612352,
+      "bytes": 342392,
       "errorMeters": 0
     },
     {
       "name": "closeup",
-      "triangles": 6644,
+      "triangles": 3684,
       "drawCalls": 5,
-      "bytes": 612352,
+      "bytes": 342392,
       "errorMeters": 0
     }
   ],
   "geometryValidation": {
     "checks": [
-      "generate-attraction-structures.mjs --check: byte-stable regeneration",
-      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
-      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
-      "check-landmark-lods.mjs --ids=attraction_backstop: source, runtime and derivative hashes, bindings and layouts",
-      "check-medium-fi.mjs --ids=attraction_backstop --strict: no level-budget, material, draw-call or palette findings"
+      "generate-attraction-structures.mjs --ids=attraction_backstop --check: identical source GLB and generated definitions",
+      "validateAuthoredMesh: finite attributes, triangle area and winding",
+      "import-structure-models.mjs --ids=attraction_backstop: verified runtime import",
+      "check-landmark-lods.mjs --ids=attraction_backstop: four derivative layouts and shared material bindings",
+      "check-medium-fi.mjs --ids=attraction_backstop --strict: no audit findings",
+      "SHA-256 verified for the source, runtime, each detail level and every inspected image"
     ],
     "errors": []
   },
   "limitations": [
-    "Low and open by design: from the skyline it reads only as a thin line.",
-    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+    "The wire pitch and thickness are stylized for readability. The low structures become small at 300 m.",
+    "Terrain contact was checked on a synthetic flat fixture. The host supplies the field and markings."
   ]
 }

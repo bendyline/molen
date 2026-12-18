@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.los_morados_communications_tower",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.los_morados_communications_tower",
-    "runtimeHash": "sha256:4936a1cb3ccd80ac96919f3972c8ad9d87732f106b526cf2a963618cc25ea04b"
+    "runtimeHash": "sha256:a44edb05c79c3dcec143b831ad67e9b1216bcb149f9c6996c84b6ec16614b310"
   },
-  "sourceHash": "sha256:2084d41e0f30893ebcb7c942da7569d4560cadbb3c1fe016555ead483573704e",
-  "runtimeHash": "sha256:4936a1cb3ccd80ac96919f3972c8ad9d87732f106b526cf2a963618cc25ea04b",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:2f24aaab75d74f911b1dd6ae523a4ab276e750da8b8626e5fe1bcaf3ae4af6e7",
+  "runtimeHash": "sha256:a44edb05c79c3dcec143b831ad67e9b1216bcb149f9c6996c84b6ec16614b310",
+  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:28be6d81e708a068d7f6aee5448bd431eee9bb543f0a33f4a668630ad4663c14",
-      "bytes": 69280,
-      "gzipBytes": 15488,
-      "triangles": 832,
-      "cpuBytes": 64176,
-      "gpuBytes": 64176,
+      "hash": "sha256:6eb00a21e978a7880c0a4c178d00ab71624e8c271417607ff7d426c59c7b6691",
+      "bytes": 81164,
+      "gzipBytes": 17631,
+      "triangles": 964,
+      "cpuBytes": 76056,
+      "gpuBytes": 76056,
       "errorMeters": 0.4,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:b26c383e7a778438ae0c6ef1de68793de88dacab568cfa850c92b9537bcbbcf1",
-      "bytes": 253300,
-      "gzipBytes": 49101,
-      "triangles": 3212,
-      "cpuBytes": 248160,
-      "gpuBytes": 248160,
+      "hash": "sha256:c0ceee06790c42410be467cb39051127c351ed10011271e5639891a0b3d6762f",
+      "bytes": 255172,
+      "gzipBytes": 49527,
+      "triangles": 3236,
+      "cpuBytes": 250032,
+      "gpuBytes": 250032,
       "errorMeters": 0.2,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:26887312dd316517739cc2cf9dc72426eb39b7925b5e9c00a526dcfba2ec4244",
-      "bytes": 419232,
-      "gzipBytes": 73685,
-      "triangles": 5344,
-      "cpuBytes": 414096,
-      "gpuBytes": 414096,
+      "hash": "sha256:fc49a7f6d32dbab4574d3445ac9957626fa300c7d3c251062a27e40915e06190",
+      "bytes": 421104,
+      "gzipBytes": 74129,
+      "triangles": 5368,
+      "cpuBytes": 415968,
+      "gpuBytes": 415968,
       "errorMeters": 0.08,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:99cf9e3a7e36aecb376455cb1aae96262f11988b1e9c9c25f5b42a72c84b4283",
-      "bytes": 439440,
-      "gzipBytes": 77390,
-      "triangles": 5592,
-      "cpuBytes": 434304,
-      "gpuBytes": 434304,
+      "hash": "sha256:179319e8d2a6b0cae8a7493bedf87160f6733e0d8ff65bf1b9c3e09871600d28",
+      "bytes": 441312,
+      "gzipBytes": 77823,
+      "triangles": 5616,
+      "cpuBytes": 436176,
+      "gpuBytes": 436176,
       "errorMeters": 0.001,
       "drawCalls": 4
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:80c93455cec10b480eed5133f3d5a4d2b37b63e9e75983059853217daf4e5abf",
+      "hash": "sha256:9623e0c6279cabd07f519581c71db7e798053065f0b924f5b4577c93d765f245",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_communications_tower",
-        "runtimeHash": "sha256:4936a1cb3ccd80ac96919f3972c8ad9d87732f106b526cf2a963618cc25ea04b",
-        "lodHash": "sha256:99cf9e3a7e36aecb376455cb1aae96262f11988b1e9c9c25f5b42a72c84b4283",
+        "runtimeHash": "sha256:a44edb05c79c3dcec143b831ad67e9b1216bcb149f9c6996c84b6ec16614b310",
+        "lodHash": "sha256:179319e8d2a6b0cae8a7493bedf87160f6733e0d8ff65bf1b9c3e09871600d28",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 44602,
+        "triangles": 44626,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_communications_tower/terrain-review.terrain.json",
@@ -133,23 +140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          20.425,
+          0.525
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:57cb54e109fea6f8ca7e331d1025611680179ff1ad309cd70bae4a394103b57e",
+      "hash": "sha256:22c946a016ab93d471f5308c85fd615ec30c6a5296949efc64963363510bea53",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_communications_tower",
-        "runtimeHash": "sha256:4936a1cb3ccd80ac96919f3972c8ad9d87732f106b526cf2a963618cc25ea04b",
-        "lodHash": "sha256:99cf9e3a7e36aecb376455cb1aae96262f11988b1e9c9c25f5b42a72c84b4283",
+        "runtimeHash": "sha256:a44edb05c79c3dcec143b831ad67e9b1216bcb149f9c6996c84b6ec16614b310",
+        "lodHash": "sha256:179319e8d2a6b0cae8a7493bedf87160f6733e0d8ff65bf1b9c3e09871600d28",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 44602,
+        "triangles": 44626,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_communications_tower/terrain-review.terrain.json",
@@ -175,23 +190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          20.425,
+          0.525
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:7458696952054841705a54bdcd4a5c9848b06edf81c3ee5d2cd7e7904bd6e361",
+      "hash": "sha256:0c858434c100090741a12d9a249bb5bb090fe07d4c4db7e3513e7fa4bf7832a7",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_communications_tower",
-        "runtimeHash": "sha256:4936a1cb3ccd80ac96919f3972c8ad9d87732f106b526cf2a963618cc25ea04b",
-        "lodHash": "sha256:99cf9e3a7e36aecb376455cb1aae96262f11988b1e9c9c25f5b42a72c84b4283",
+        "runtimeHash": "sha256:a44edb05c79c3dcec143b831ad67e9b1216bcb149f9c6996c84b6ec16614b310",
+        "lodHash": "sha256:179319e8d2a6b0cae8a7493bedf87160f6733e0d8ff65bf1b9c3e09871600d28",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 44602,
+        "triangles": 44626,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_communications_tower/terrain-review.terrain.json",
@@ -217,23 +240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          20.425,
+          0.525
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:dea2ded59dc35bca65efcf484aa536f5d8022d3fdd2427c6841d47923ca21709",
+      "hash": "sha256:b771baa92e2b935e2cd7788c9a9fb2a63d1b26e7ae4a32332f830aea964f1251",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_communications_tower",
-        "runtimeHash": "sha256:4936a1cb3ccd80ac96919f3972c8ad9d87732f106b526cf2a963618cc25ea04b",
-        "lodHash": "sha256:99cf9e3a7e36aecb376455cb1aae96262f11988b1e9c9c25f5b42a72c84b4283",
+        "runtimeHash": "sha256:a44edb05c79c3dcec143b831ad67e9b1216bcb149f9c6996c84b6ec16614b310",
+        "lodHash": "sha256:179319e8d2a6b0cae8a7493bedf87160f6733e0d8ff65bf1b9c3e09871600d28",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 44602,
+        "triangles": 44626,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_communications_tower/terrain-review.terrain.json",
@@ -259,23 +290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          20.425,
+          0.525
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:451ba12a570733670a7f39a854e4b86e7a261682f17ce5e3402205d8539bcc9b",
+      "hash": "sha256:be81877e0274281a73c249dbb7fce244f117a677d14fba616434360dd227658d",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_communications_tower",
-        "runtimeHash": "sha256:4936a1cb3ccd80ac96919f3972c8ad9d87732f106b526cf2a963618cc25ea04b",
-        "lodHash": "sha256:b26c383e7a778438ae0c6ef1de68793de88dacab568cfa850c92b9537bcbbcf1",
+        "runtimeHash": "sha256:a44edb05c79c3dcec143b831ad67e9b1216bcb149f9c6996c84b6ec16614b310",
+        "lodHash": "sha256:c0ceee06790c42410be467cb39051127c351ed10011271e5639891a0b3d6762f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 42222,
+        "triangles": 42246,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_communications_tower/terrain-review.terrain.json",
@@ -301,23 +340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          20.425,
+          0.525
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:6d6c6479098c52fb1929adf221147e881724f44eddb6c2b795bb9211775ed22a",
+      "hash": "sha256:3e22a50261e8c583f2c67a83d73db6083657cd09a368436b48cbfba95fdfa53f",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_communications_tower",
-        "runtimeHash": "sha256:4936a1cb3ccd80ac96919f3972c8ad9d87732f106b526cf2a963618cc25ea04b",
-        "lodHash": "sha256:b26c383e7a778438ae0c6ef1de68793de88dacab568cfa850c92b9537bcbbcf1",
+        "runtimeHash": "sha256:a44edb05c79c3dcec143b831ad67e9b1216bcb149f9c6996c84b6ec16614b310",
+        "lodHash": "sha256:c0ceee06790c42410be467cb39051127c351ed10011271e5639891a0b3d6762f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42222,
+        "triangles": 42246,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_communications_tower/terrain-review.terrain.json",
@@ -343,23 +390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          20.425,
+          0.525
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:caaddab978b4e80589210b478c501afde9b88aaf8e4d416ac3267110a099728a",
+      "hash": "sha256:e8e2fdded5e8f6c1d19e9f0c712def6a13de45fcfcd983c3463eafa9d22c96a5",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_communications_tower",
-        "runtimeHash": "sha256:4936a1cb3ccd80ac96919f3972c8ad9d87732f106b526cf2a963618cc25ea04b",
-        "lodHash": "sha256:b26c383e7a778438ae0c6ef1de68793de88dacab568cfa850c92b9537bcbbcf1",
+        "runtimeHash": "sha256:a44edb05c79c3dcec143b831ad67e9b1216bcb149f9c6996c84b6ec16614b310",
+        "lodHash": "sha256:c0ceee06790c42410be467cb39051127c351ed10011271e5639891a0b3d6762f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 42222,
+        "triangles": 42246,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_communications_tower/terrain-review.terrain.json",
@@ -385,23 +440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          20.425,
+          0.525
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:fe561d353c766ecdc4a32edc40b6da4a500a2b37a3fa6b38851907ba44894516",
+      "hash": "sha256:413f970230397932fa7e9d3db7ef50026ca48f5da2c0cef35501d668ddc6b604",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_communications_tower",
-        "runtimeHash": "sha256:4936a1cb3ccd80ac96919f3972c8ad9d87732f106b526cf2a963618cc25ea04b",
-        "lodHash": "sha256:b26c383e7a778438ae0c6ef1de68793de88dacab568cfa850c92b9537bcbbcf1",
+        "runtimeHash": "sha256:a44edb05c79c3dcec143b831ad67e9b1216bcb149f9c6996c84b6ec16614b310",
+        "lodHash": "sha256:c0ceee06790c42410be467cb39051127c351ed10011271e5639891a0b3d6762f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42222,
+        "triangles": 42246,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_communications_tower/terrain-review.terrain.json",
@@ -427,23 +490,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          20.425,
+          0.525
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:a1eff8b79de39497d29c19a55253e28edbb3419fb5d752034cb6e9d61fbff071",
+      "hash": "sha256:55c28896c725ab9a7817beed348f9ea82ce6b245fca29e9504fff54963f621bf",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_communications_tower",
-        "runtimeHash": "sha256:4936a1cb3ccd80ac96919f3972c8ad9d87732f106b526cf2a963618cc25ea04b",
-        "lodHash": "sha256:28be6d81e708a068d7f6aee5448bd431eee9bb543f0a33f4a668630ad4663c14",
+        "runtimeHash": "sha256:a44edb05c79c3dcec143b831ad67e9b1216bcb149f9c6996c84b6ec16614b310",
+        "lodHash": "sha256:6eb00a21e978a7880c0a4c178d00ab71624e8c271417607ff7d426c59c7b6691",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39842,
+        "triangles": 39974,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_communications_tower/terrain-review.terrain.json",
@@ -469,23 +540,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          20.425,
+          0.525
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ba52558a47d84ce38e9e96797184d0e9c84026bf9fc52f1c31b22ccb009e292b",
+      "hash": "sha256:c91ef9ae3e3707747dc92ad204413dea92d97a0fae0f0c9e2256117096711811",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_communications_tower",
-        "runtimeHash": "sha256:4936a1cb3ccd80ac96919f3972c8ad9d87732f106b526cf2a963618cc25ea04b",
-        "lodHash": "sha256:28be6d81e708a068d7f6aee5448bd431eee9bb543f0a33f4a668630ad4663c14",
+        "runtimeHash": "sha256:a44edb05c79c3dcec143b831ad67e9b1216bcb149f9c6996c84b6ec16614b310",
+        "lodHash": "sha256:6eb00a21e978a7880c0a4c178d00ab71624e8c271417607ff7d426c59c7b6691",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39842,
+        "triangles": 39974,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_communications_tower/terrain-review.terrain.json",
@@ -511,23 +590,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          20.425,
+          0.525
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:ea4f5c813fc47f35c5f2cde5f7692912a93550c9afa3fce93b7248fa8a8512a5",
+      "hash": "sha256:2c44a8af34e750638a9037141ee8638ff0b72bff56dc9887fab4458b876f6fa5",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_communications_tower",
-        "runtimeHash": "sha256:4936a1cb3ccd80ac96919f3972c8ad9d87732f106b526cf2a963618cc25ea04b",
-        "lodHash": "sha256:28be6d81e708a068d7f6aee5448bd431eee9bb543f0a33f4a668630ad4663c14",
+        "runtimeHash": "sha256:a44edb05c79c3dcec143b831ad67e9b1216bcb149f9c6996c84b6ec16614b310",
+        "lodHash": "sha256:6eb00a21e978a7880c0a4c178d00ab71624e8c271417607ff7d426c59c7b6691",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39842,
+        "triangles": 39974,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_communications_tower/terrain-review.terrain.json",
@@ -553,23 +640,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          20.425,
+          0.525
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:198ef0d5cac24a3a529a8258cbcac0e7c8b074f43d67d1ade14991530f239c91",
+      "hash": "sha256:d478aa08bc709016cdfbdb07178ecdfab9e6105948114575e5526c3743ffeeb0",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_communications_tower",
-        "runtimeHash": "sha256:4936a1cb3ccd80ac96919f3972c8ad9d87732f106b526cf2a963618cc25ea04b",
-        "lodHash": "sha256:28be6d81e708a068d7f6aee5448bd431eee9bb543f0a33f4a668630ad4663c14",
+        "runtimeHash": "sha256:a44edb05c79c3dcec143b831ad67e9b1216bcb149f9c6996c84b6ec16614b310",
+        "lodHash": "sha256:6eb00a21e978a7880c0a4c178d00ab71624e8c271417607ff7d426c59c7b6691",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39842,
+        "triangles": 39974,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_communications_tower/terrain-review.terrain.json",
@@ -595,23 +690,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          20.425,
+          0.525
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:cbde78f6559d3b85ad1153d5492f546f6529e91cd8bb41ac780ddbee83af1ebe",
+      "hash": "sha256:804beef87df0c3609af598e05406b341d5685a0b897fbcc34630ea8ec96345a3",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_communications_tower",
-        "runtimeHash": "sha256:4936a1cb3ccd80ac96919f3972c8ad9d87732f106b526cf2a963618cc25ea04b",
-        "lodHash": "sha256:28be6d81e708a068d7f6aee5448bd431eee9bb543f0a33f4a668630ad4663c14",
+        "runtimeHash": "sha256:a44edb05c79c3dcec143b831ad67e9b1216bcb149f9c6996c84b6ec16614b310",
+        "lodHash": "sha256:6eb00a21e978a7880c0a4c178d00ab71624e8c271417607ff7d426c59c7b6691",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33602,
+        "triangles": 33734,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_communications_tower/terrain-review.terrain.json",
@@ -637,36 +740,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          20.425,
+          0.525
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/upper-array-and-platforms.png",
-      "hash": "sha256:cbf0d349d320fa3de6f1a2922ac05073758fd41287f8964ba7e2b999cdcbc1ab",
+      "hash": "sha256:2da2458b0ee042a244a6c8820534936aff29f16a9a9526ef9239350e5f4ba3e3",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_communications_tower",
-        "runtimeHash": "sha256:4936a1cb3ccd80ac96919f3972c8ad9d87732f106b526cf2a963618cc25ea04b",
-        "lodHash": "sha256:99cf9e3a7e36aecb376455cb1aae96262f11988b1e9c9c25f5b42a72c84b4283",
+        "runtimeHash": "sha256:a44edb05c79c3dcec143b831ad67e9b1216bcb149f9c6996c84b6ec16614b310",
+        "lodHash": "sha256:179319e8d2a6b0cae8a7493bedf87160f6733e0d8ff65bf1b9c3e09871600d28",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 44566,
+        "triangles": 44590,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_communications_tower/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/63/63w/los_morados_communications_tower/terrain-review.height.png"
         },
         "position": [
-          8,
-          37.3,
-          12
+          10.5,
+          39.5,
+          16
         ],
         "lookAt": [
           0,
-          33.3,
+          35.5,
           0
         ],
         "graphReads": {
@@ -679,23 +790,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          20.425,
+          0.525
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lower-lattice-ladder-and-three-footings.png",
-      "hash": "sha256:a294a2d3f9432724e10e5dab26d314e67dba8b4f920351ddce44832a04ff7cae",
+      "hash": "sha256:feaad39771ab3fefd327628ca189be8d1d53d05199faaa8c81a029921e4b6f16",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_communications_tower",
-        "runtimeHash": "sha256:4936a1cb3ccd80ac96919f3972c8ad9d87732f106b526cf2a963618cc25ea04b",
-        "lodHash": "sha256:99cf9e3a7e36aecb376455cb1aae96262f11988b1e9c9c25f5b42a72c84b4283",
+        "runtimeHash": "sha256:a44edb05c79c3dcec143b831ad67e9b1216bcb149f9c6996c84b6ec16614b310",
+        "lodHash": "sha256:179319e8d2a6b0cae8a7493bedf87160f6733e0d8ff65bf1b9c3e09871600d28",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 44466,
+        "triangles": 44490,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_communications_tower/terrain-review.terrain.json",
@@ -721,23 +840,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          20.425,
+          0.525
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-tower-skyline.png",
-      "hash": "sha256:9bd8b820348d8e1a81f324b668f4b2d68c455d252ccc95baf69eb5c7746cf905",
+      "hash": "sha256:08864d3edc31a33905d2a048bac76ec4efe4b9fbb34b9e0e54dab1ba486a4225",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_communications_tower",
-        "runtimeHash": "sha256:4936a1cb3ccd80ac96919f3972c8ad9d87732f106b526cf2a963618cc25ea04b",
-        "lodHash": "sha256:28be6d81e708a068d7f6aee5448bd431eee9bb543f0a33f4a668630ad4663c14",
+        "runtimeHash": "sha256:a44edb05c79c3dcec143b831ad67e9b1216bcb149f9c6996c84b6ec16614b310",
+        "lodHash": "sha256:6eb00a21e978a7880c0a4c178d00ab71624e8c271417607ff7d426c59c7b6691",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39842,
+        "triangles": 39974,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_communications_tower/terrain-review.terrain.json",
@@ -763,23 +890,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          20.425,
+          0.525
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-tower-district.png",
-      "hash": "sha256:3e3a9b3f3172c49e76795e044e6cbef4bf5fab79398b7ffd43cd8a2cade4db02",
+      "hash": "sha256:76fb5831728a778988a2a1ae56a80c596b6cacfd92b25407e1d5d2b9bd9a8a20",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_communications_tower",
-        "runtimeHash": "sha256:4936a1cb3ccd80ac96919f3972c8ad9d87732f106b526cf2a963618cc25ea04b",
-        "lodHash": "sha256:b26c383e7a778438ae0c6ef1de68793de88dacab568cfa850c92b9537bcbbcf1",
+        "runtimeHash": "sha256:a44edb05c79c3dcec143b831ad67e9b1216bcb149f9c6996c84b6ec16614b310",
+        "lodHash": "sha256:c0ceee06790c42410be467cb39051127c351ed10011271e5639891a0b3d6762f",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42222,
+        "triangles": 42246,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_communications_tower/terrain-review.terrain.json",
@@ -805,23 +940,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          20.425,
+          0.525
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-tower-street.png",
-      "hash": "sha256:ced81c360cd29c189f2a83f0061fa33dbf84b8127eddd7d8168197914632bd1d",
+      "hash": "sha256:3162b525ce611d0699fe373abb528c5002230ccc53c1f82f059201f09dad7a53",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_communications_tower",
-        "runtimeHash": "sha256:4936a1cb3ccd80ac96919f3972c8ad9d87732f106b526cf2a963618cc25ea04b",
-        "lodHash": "sha256:26887312dd316517739cc2cf9dc72426eb39b7925b5e9c00a526dcfba2ec4244",
+        "runtimeHash": "sha256:a44edb05c79c3dcec143b831ad67e9b1216bcb149f9c6996c84b6ec16614b310",
+        "lodHash": "sha256:fc49a7f6d32dbab4574d3445ac9957626fa300c7d3c251062a27e40915e06190",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 44354,
+        "triangles": 44378,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_communications_tower/terrain-review.terrain.json",
@@ -847,23 +990,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          20.425,
+          0.525
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-tower-closeup.png",
-      "hash": "sha256:391c3b08a9aa80b29287f61521c77a6085f3befe261c17d5f04f12565c0a354a",
+      "hash": "sha256:2d7af71fcab2c606ddcdc06ff287c86426dff535983a8ac53d399ab915c8a874",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_communications_tower",
-        "runtimeHash": "sha256:4936a1cb3ccd80ac96919f3972c8ad9d87732f106b526cf2a963618cc25ea04b",
-        "lodHash": "sha256:99cf9e3a7e36aecb376455cb1aae96262f11988b1e9c9c25f5b42a72c84b4283",
+        "runtimeHash": "sha256:a44edb05c79c3dcec143b831ad67e9b1216bcb149f9c6996c84b6ec16614b310",
+        "lodHash": "sha256:179319e8d2a6b0cae8a7493bedf87160f6733e0d8ff65bf1b9c3e09871600d28",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 44602,
+        "triangles": 44626,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_communications_tower/terrain-review.terrain.json",
@@ -889,23 +1040,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          20.425,
+          0.525
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:a50bd17728d02527367a5fd5125eeaa51b8fff56d0d517a7197d9341d22b87a0",
+      "hash": "sha256:4c5c513291ef4b15dcbfb2622419685f7d880023bc23a9d6bb01e3dc9d693243",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_communications_tower",
-        "runtimeHash": "sha256:4936a1cb3ccd80ac96919f3972c8ad9d87732f106b526cf2a963618cc25ea04b",
-        "lodHash": "sha256:28be6d81e708a068d7f6aee5448bd431eee9bb543f0a33f4a668630ad4663c14",
+        "runtimeHash": "sha256:a44edb05c79c3dcec143b831ad67e9b1216bcb149f9c6996c84b6ec16614b310",
+        "lodHash": "sha256:6eb00a21e978a7880c0a4c178d00ab71624e8c271417607ff7d426c59c7b6691",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39842,
+        "triangles": 39974,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_communications_tower/terrain-review.terrain.json",
@@ -931,23 +1090,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          20.425,
+          0.525
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:6d6c6479098c52fb1929adf221147e881724f44eddb6c2b795bb9211775ed22a",
+      "hash": "sha256:3e22a50261e8c583f2c67a83d73db6083657cd09a368436b48cbfba95fdfa53f",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_communications_tower",
-        "runtimeHash": "sha256:4936a1cb3ccd80ac96919f3972c8ad9d87732f106b526cf2a963618cc25ea04b",
-        "lodHash": "sha256:b26c383e7a778438ae0c6ef1de68793de88dacab568cfa850c92b9537bcbbcf1",
+        "runtimeHash": "sha256:a44edb05c79c3dcec143b831ad67e9b1216bcb149f9c6996c84b6ec16614b310",
+        "lodHash": "sha256:c0ceee06790c42410be467cb39051127c351ed10011271e5639891a0b3d6762f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42222,
+        "triangles": 42246,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_communications_tower/terrain-review.terrain.json",
@@ -973,23 +1140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          20.425,
+          0.525
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:e4c3cdc29756931e7ddb18f03e4be527df712011ceb2c13004df5bf768745b38",
+      "hash": "sha256:8680409660ca78264128b5c68862c0a4728c0bdd10401f1cdfd020aba60a016a",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_communications_tower",
-        "runtimeHash": "sha256:4936a1cb3ccd80ac96919f3972c8ad9d87732f106b526cf2a963618cc25ea04b",
-        "lodHash": "sha256:26887312dd316517739cc2cf9dc72426eb39b7925b5e9c00a526dcfba2ec4244",
+        "runtimeHash": "sha256:a44edb05c79c3dcec143b831ad67e9b1216bcb149f9c6996c84b6ec16614b310",
+        "lodHash": "sha256:fc49a7f6d32dbab4574d3445ac9957626fa300c7d3c251062a27e40915e06190",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 44354,
+        "triangles": 44378,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_communications_tower/terrain-review.terrain.json",
@@ -1015,23 +1190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          20.425,
+          0.525
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:4cf13088afdd2cd3f62afe219aca9ed163da136a75bbd95bb451e645e539d92c",
+      "hash": "sha256:62788638d3afc04c6ea49e26943e99d2a3cd9fd25dfc8e997fbd137b02e7b88c",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_communications_tower",
-        "runtimeHash": "sha256:4936a1cb3ccd80ac96919f3972c8ad9d87732f106b526cf2a963618cc25ea04b",
-        "lodHash": "sha256:99cf9e3a7e36aecb376455cb1aae96262f11988b1e9c9c25f5b42a72c84b4283",
+        "runtimeHash": "sha256:a44edb05c79c3dcec143b831ad67e9b1216bcb149f9c6996c84b6ec16614b310",
+        "lodHash": "sha256:179319e8d2a6b0cae8a7493bedf87160f6733e0d8ff65bf1b9c3e09871600d28",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 44602,
+        "triangles": 44626,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_communications_tower/terrain-review.terrain.json",
@@ -1057,8 +1240,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          20.425,
+          0.525
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

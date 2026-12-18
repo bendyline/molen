@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.la_moneda_palace",
-  "inputHash": "sha256:3dfa7d023bd5ea2302279e1451ae30764d57c77afaa656bb78c755c6c3b891a0",
-  "sourceHash": "sha256:cea78a306be4b013fa741997fcc01a87a6b6a7051941a40524faf4dc01fbe917",
-  "runtimeHash": "sha256:ea1af3509031925a629dee3b5c868d78c38797a3ecd126d5d8443ae2fd159059",
+  "inputHash": "sha256:8e79ae25f7329caa8903bcca0b12b515af5c9dc3d06ee660ab7a408ac8ede963",
+  "sourceHash": "sha256:6bddad7c904bd7d356356fd359925d1aa212f38ab2df525f8608dd67c09031b6",
+  "runtimeHash": "sha256:13d9ecc3a7d79905ad4b0a27984647e5220a67657c8fc9f3fe2548d4d43912a0",
   "reviewGroundY": -0.1,
-  "fixtureHash": "sha256:0b7e9bf619455ee90988d3cd937060fae8fce2babe9ac0299152445b8568f406",
+  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
   "footprintEvidenceHash": "sha256:fcf785ef57b10f8780a72a50fe6e1720146b3d863b6940ab488f0ecbe520f295",
   "footprintLabel": "Actual complete outer palace outline and four inner court voids; architectural sections estimated",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
   "placementHash": "sha256:ce76c94695f1e2781ab78bd01a13b03139adf1e23e2c414b09c54d0dd3c0077c",
@@ -18,9 +18,9 @@
       "path": "materials/stucco.matgraph.json",
       "hash": "sha256:d96343590b745615051aa42e86e1117bce5a4b4f7607fa129a99d6b1bece8119"
     },
-    "matgraph:molen.worldgen.material.clay_fired": {
-      "path": "materials/clay_fired.matgraph.json",
-      "hash": "sha256:4192e3e339b114e542fc7c37a103ef8d0954ad6b14dc527300edd0fd3b78aa34"
+    "matgraph:molen.worldgen.material.metal_standing_seam": {
+      "path": "materials/metal_standing_seam.matgraph.json",
+      "hash": "sha256:d6c852efae1a3f20609dcca277110e774af539a79579dbd73533118a9c64f51d"
     },
     "matgraph:molen.worldgen.material.concrete_plain": {
       "path": "materials/concrete_plain.matgraph.json",
@@ -34,7 +34,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:0edbd41122a7f792bb1c68d27f615aa17bfef27e329c58436169bb91196316ca",
+      "hash": "sha256:879671ef295f0d012a290daafb796f289277bfc75a7fc69c5c82588c4c1ff230",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -44,23 +44,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "la-moneda-palace",
         "position": [
-          -128,
+          -128.00000000093132,
           0,
-          -128
+          -127.99978271499276
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 55771,
+        "triangles": 55795,
         "bounds": {
           "min": [
-            -58.681236267089844,
+            -58.681236268021166,
             -0.800000011920929,
-            -62.139137268066406
+            -62.13913360610604
           ],
           "max": [
-            58.68183898925781,
-            15.800000190734863,
-            62.139190673828125
+            58.68183898832649,
+            16.450000762939453,
+            62.13919433578849
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -71,25 +71,25 @@
           ],
           "max": [
             58.68183898925781,
-            15.800000190734863,
+            16.450000762939453,
             62.139190673828125
           ]
         },
         "reviewGroundY": -0.1,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "539558ec-524b-4cdd-9bd5-6981307edbed",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "343a5f2e-702f-4270-9902-58679c214bbf",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8c7f59fa-ef2e-4e07-b2fa-44d8ecfb3f49",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b9bd5067-3f63-4b4a-8063-c2cd0b4a8e23"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "e99f82d4-d52a-4db8-b6e4-38d1c9dae18e",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "f1343a69-514d-4529-8b1f-8a475ed322e6",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b3472461-51d9-4955-92a7-b0c6d6e88858",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1d07a3fe-dda9-44a9-b335-1dba64dc1a20"
         },
         "loads": [
           "molen.worldgen.structure.la_moneda_palace"
         ],
         "selectionBounds": [
-          -70.65523678854272,
-          -33.44396973594344,
+          -70.65523678854274,
+          -33.44396973789532,
           -70.65248081145728,
-          -33.44167004881618
+          -33.44167005076812
         ],
         "terrainSamples": [
           {
@@ -109,17 +109,17 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1
         },
         "draws": 7,
-        "renderedTriangles": 55773
+        "renderedTriangles": 55797
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:8671d9b4d2da9da87ba0a82af0099f32126a327507701329ee73aeddcab5ba78",
+      "hash": "sha256:4c6eee1bcdc31db8291530b31d3b912d8fc521f23cd3ca5ea94fc781beafeaa7",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -129,23 +129,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "la-moneda-palace",
         "position": [
-          -128,
+          -128.00000000093132,
           0,
-          -128
+          -127.99978271499276
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 55771,
+        "triangles": 55795,
         "bounds": {
           "min": [
-            -58.681236267089844,
+            -58.681236268021166,
             -0.800000011920929,
-            -62.139137268066406
+            -62.13913360610604
           ],
           "max": [
-            58.68183898925781,
-            15.800000190734863,
-            62.139190673828125
+            58.68183898832649,
+            16.450000762939453,
+            62.13919433578849
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -156,25 +156,25 @@
           ],
           "max": [
             58.68183898925781,
-            15.800000190734863,
+            16.450000762939453,
             62.139190673828125
           ]
         },
         "reviewGroundY": -0.1,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "539558ec-524b-4cdd-9bd5-6981307edbed",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "343a5f2e-702f-4270-9902-58679c214bbf",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8c7f59fa-ef2e-4e07-b2fa-44d8ecfb3f49",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b9bd5067-3f63-4b4a-8063-c2cd0b4a8e23"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "e99f82d4-d52a-4db8-b6e4-38d1c9dae18e",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "f1343a69-514d-4529-8b1f-8a475ed322e6",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b3472461-51d9-4955-92a7-b0c6d6e88858",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1d07a3fe-dda9-44a9-b335-1dba64dc1a20"
         },
         "loads": [
           "molen.worldgen.structure.la_moneda_palace"
         ],
         "selectionBounds": [
-          -70.65523678854272,
-          -33.44396973594344,
+          -70.65523678854274,
+          -33.44396973789532,
           -70.65248081145728,
-          -33.44167004881618
+          -33.44167005076812
         ],
         "terrainSamples": [
           {
@@ -194,17 +194,17 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1
         },
         "draws": 7,
-        "renderedTriangles": 55773
+        "renderedTriangles": 55797
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:41ee8d81de05969ff49a0cac1366e7309ff2e73205dd397fc2432be6b07717e4",
+      "hash": "sha256:49a4ad75783d1648aee4650fdda5a802d53bad3e8131db5f2a52b0a2a2349fbf",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -214,23 +214,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "la-moneda-palace",
         "position": [
-          -128,
+          -128.00000000093132,
           0,
-          -128
+          -127.99978271499276
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 55771,
+        "triangles": 55795,
         "bounds": {
           "min": [
-            -58.681236267089844,
+            -58.681236268021166,
             -0.800000011920929,
-            -62.139137268066406
+            -62.13913360610604
           ],
           "max": [
-            58.68183898925781,
-            15.800000190734863,
-            62.139190673828125
+            58.68183898832649,
+            16.450000762939453,
+            62.13919433578849
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -241,25 +241,25 @@
           ],
           "max": [
             58.68183898925781,
-            15.800000190734863,
+            16.450000762939453,
             62.139190673828125
           ]
         },
         "reviewGroundY": -0.1,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "539558ec-524b-4cdd-9bd5-6981307edbed",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "343a5f2e-702f-4270-9902-58679c214bbf",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8c7f59fa-ef2e-4e07-b2fa-44d8ecfb3f49",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b9bd5067-3f63-4b4a-8063-c2cd0b4a8e23"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "e99f82d4-d52a-4db8-b6e4-38d1c9dae18e",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "f1343a69-514d-4529-8b1f-8a475ed322e6",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b3472461-51d9-4955-92a7-b0c6d6e88858",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1d07a3fe-dda9-44a9-b335-1dba64dc1a20"
         },
         "loads": [
           "molen.worldgen.structure.la_moneda_palace"
         ],
         "selectionBounds": [
-          -70.65523678854272,
-          -33.44396973594344,
+          -70.65523678854274,
+          -33.44396973789532,
           -70.65248081145728,
-          -33.44167004881618
+          -33.44167005076812
         ],
         "terrainSamples": [
           {
@@ -279,17 +279,17 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1
         },
         "draws": 7,
-        "renderedTriangles": 55773
+        "renderedTriangles": 55797
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:3ec1179741b061872e460eab538cb2090bd2647ff90e876ec9bc9c2beb0d62ec",
+      "hash": "sha256:2c41f603bf911839ad7e187ab1c3efe2b46dd7ce1c1e0dcd21cea8e5dabf3ccc",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -299,23 +299,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "la-moneda-palace",
         "position": [
-          -128,
+          -128.00000000093132,
           0,
-          -128
+          -127.99978271499276
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 55771,
+        "triangles": 55795,
         "bounds": {
           "min": [
-            -58.681236267089844,
+            -58.681236268021166,
             -0.800000011920929,
-            -62.139137268066406
+            -62.13913360610604
           ],
           "max": [
-            58.68183898925781,
-            15.800000190734863,
-            62.139190673828125
+            58.68183898832649,
+            16.450000762939453,
+            62.13919433578849
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -326,25 +326,25 @@
           ],
           "max": [
             58.68183898925781,
-            15.800000190734863,
+            16.450000762939453,
             62.139190673828125
           ]
         },
         "reviewGroundY": -0.1,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "539558ec-524b-4cdd-9bd5-6981307edbed",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "343a5f2e-702f-4270-9902-58679c214bbf",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8c7f59fa-ef2e-4e07-b2fa-44d8ecfb3f49",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b9bd5067-3f63-4b4a-8063-c2cd0b4a8e23"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "e99f82d4-d52a-4db8-b6e4-38d1c9dae18e",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "f1343a69-514d-4529-8b1f-8a475ed322e6",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b3472461-51d9-4955-92a7-b0c6d6e88858",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1d07a3fe-dda9-44a9-b335-1dba64dc1a20"
         },
         "loads": [
           "molen.worldgen.structure.la_moneda_palace"
         ],
         "selectionBounds": [
-          -70.65523678854272,
-          -33.44396973594344,
+          -70.65523678854274,
+          -33.44396973789532,
           -70.65248081145728,
-          -33.44167004881618
+          -33.44167005076812
         ],
         "terrainSamples": [
           {
@@ -364,17 +364,17 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1
         },
         "draws": 7,
-        "renderedTriangles": 55773
+        "renderedTriangles": 55797
       }
     },
     {
       "path": "shots/shared/whole-palace-north-front-pierced-parapets-and-all-four-courts.png",
-      "hash": "sha256:dddbdb01f09869502c1621f6cc15dcef615c3e368a71ca66dac77c064e600c13",
+      "hash": "sha256:fd71c9d1949652e847b0b99b29a931a844908d8c9774b7813d4c9b6810d51bae",
       "camera": {
         "name": "whole-palace-north-front-pierced-parapets-and-all-four-courts",
         "position": [
@@ -393,23 +393,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "la-moneda-palace",
         "position": [
-          -128,
+          -128.00000000093132,
           0,
-          -128
+          -127.99978271499276
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 55771,
+        "triangles": 55795,
         "bounds": {
           "min": [
-            -58.681236267089844,
+            -58.681236268021166,
             -0.800000011920929,
-            -62.139137268066406
+            -62.13913360610604
           ],
           "max": [
-            58.68183898925781,
-            15.800000190734863,
-            62.139190673828125
+            58.68183898832649,
+            16.450000762939453,
+            62.13919433578849
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -420,25 +420,25 @@
           ],
           "max": [
             58.68183898925781,
-            15.800000190734863,
+            16.450000762939453,
             62.139190673828125
           ]
         },
         "reviewGroundY": -0.1,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "539558ec-524b-4cdd-9bd5-6981307edbed",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "343a5f2e-702f-4270-9902-58679c214bbf",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8c7f59fa-ef2e-4e07-b2fa-44d8ecfb3f49",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b9bd5067-3f63-4b4a-8063-c2cd0b4a8e23"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "e99f82d4-d52a-4db8-b6e4-38d1c9dae18e",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "f1343a69-514d-4529-8b1f-8a475ed322e6",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b3472461-51d9-4955-92a7-b0c6d6e88858",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1d07a3fe-dda9-44a9-b335-1dba64dc1a20"
         },
         "loads": [
           "molen.worldgen.structure.la_moneda_palace"
         ],
         "selectionBounds": [
-          -70.65523678854272,
-          -33.44396973594344,
+          -70.65523678854274,
+          -33.44396973789532,
           -70.65248081145728,
-          -33.44167004881618
+          -33.44167005076812
         ],
         "terrainSamples": [
           {
@@ -458,17 +458,17 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1
         },
         "draws": 7,
-        "renderedTriangles": 55773
+        "renderedTriangles": 55797
       }
     },
     {
       "path": "shots/shared/opposite-south-three-storey-front-and-native-side-wings.png",
-      "hash": "sha256:71032e1d8deb2c47b138bdc4d6bcf49b188f88938bb686eb37a3a2dc2e8099b1",
+      "hash": "sha256:7ab470701f056fd0118026dbe8eb7646ad7faeb3ec5591db3f312e4435f01443",
       "camera": {
         "name": "opposite-south-three-storey-front-and-native-side-wings",
         "position": [
@@ -487,23 +487,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "la-moneda-palace",
         "position": [
-          -128,
+          -128.00000000093132,
           0,
-          -128
+          -127.99978271499276
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 55771,
+        "triangles": 55795,
         "bounds": {
           "min": [
-            -58.681236267089844,
+            -58.681236268021166,
             -0.800000011920929,
-            -62.139137268066406
+            -62.13913360610604
           ],
           "max": [
-            58.68183898925781,
-            15.800000190734863,
-            62.139190673828125
+            58.68183898832649,
+            16.450000762939453,
+            62.13919433578849
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -514,25 +514,25 @@
           ],
           "max": [
             58.68183898925781,
-            15.800000190734863,
+            16.450000762939453,
             62.139190673828125
           ]
         },
         "reviewGroundY": -0.1,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "539558ec-524b-4cdd-9bd5-6981307edbed",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "343a5f2e-702f-4270-9902-58679c214bbf",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8c7f59fa-ef2e-4e07-b2fa-44d8ecfb3f49",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b9bd5067-3f63-4b4a-8063-c2cd0b4a8e23"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "e99f82d4-d52a-4db8-b6e4-38d1c9dae18e",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "f1343a69-514d-4529-8b1f-8a475ed322e6",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b3472461-51d9-4955-92a7-b0c6d6e88858",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1d07a3fe-dda9-44a9-b335-1dba64dc1a20"
         },
         "loads": [
           "molen.worldgen.structure.la_moneda_palace"
         ],
         "selectionBounds": [
-          -70.65523678854272,
-          -33.44396973594344,
+          -70.65523678854274,
+          -33.44396973789532,
           -70.65248081145728,
-          -33.44167004881618
+          -33.44167005076812
         ],
         "terrainSamples": [
           {
@@ -552,17 +552,17 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1
         },
         "draws": 7,
-        "renderedTriangles": 55773
+        "renderedTriangles": 55797
       }
     },
     {
       "path": "shots/shared/north-front-tall-two-storey-pilasters-windows-and-open-main-portal.png",
-      "hash": "sha256:f9ca4a22283e5953a2366f0f327fefe1f1d8c1ffe968a7cd4d072d149949b166",
+      "hash": "sha256:3b165c9af70c75a09d402287dc129440baf09252ec571e8568aeb35d3bde67e5",
       "camera": {
         "name": "north-front-tall-two-storey-pilasters-windows-and-open-main-portal",
         "position": [
@@ -581,23 +581,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "la-moneda-palace",
         "position": [
-          -128,
+          -128.00000000093132,
           0,
-          -128
+          -127.99978271499276
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 55771,
+        "triangles": 55795,
         "bounds": {
           "min": [
-            -58.681236267089844,
+            -58.681236268021166,
             -0.800000011920929,
-            -62.139137268066406
+            -62.13913360610604
           ],
           "max": [
-            58.68183898925781,
-            15.800000190734863,
-            62.139190673828125
+            58.68183898832649,
+            16.450000762939453,
+            62.13919433578849
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -608,25 +608,25 @@
           ],
           "max": [
             58.68183898925781,
-            15.800000190734863,
+            16.450000762939453,
             62.139190673828125
           ]
         },
         "reviewGroundY": -0.1,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "539558ec-524b-4cdd-9bd5-6981307edbed",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "343a5f2e-702f-4270-9902-58679c214bbf",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8c7f59fa-ef2e-4e07-b2fa-44d8ecfb3f49",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b9bd5067-3f63-4b4a-8063-c2cd0b4a8e23"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "e99f82d4-d52a-4db8-b6e4-38d1c9dae18e",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "f1343a69-514d-4529-8b1f-8a475ed322e6",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b3472461-51d9-4955-92a7-b0c6d6e88858",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1d07a3fe-dda9-44a9-b335-1dba64dc1a20"
         },
         "loads": [
           "molen.worldgen.structure.la_moneda_palace"
         ],
         "selectionBounds": [
-          -70.65523678854272,
-          -33.44396973594344,
+          -70.65523678854274,
+          -33.44396973789532,
           -70.65248081145728,
-          -33.44167004881618
+          -33.44167005076812
         ],
         "terrainSamples": [
           {
@@ -646,17 +646,17 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1
         },
         "draws": 7,
-        "renderedTriangles": 55773
+        "renderedTriangles": 55797
       }
     },
     {
       "path": "shots/shared/south-front-three-window-storeys-and-covered-exit.png",
-      "hash": "sha256:5e7be3f3bde68ec1ed5161f52b41dcddeea3e4329b440f057bb225a29c794710",
+      "hash": "sha256:be488b47b5be6047420d5b6696a79f33b333ef8ed1095ef10f0fb41372da94cc",
       "camera": {
         "name": "south-front-three-window-storeys-and-covered-exit",
         "position": [
@@ -675,23 +675,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "la-moneda-palace",
         "position": [
-          -128,
+          -128.00000000093132,
           0,
-          -128
+          -127.99978271499276
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 55771,
+        "triangles": 55795,
         "bounds": {
           "min": [
-            -58.681236267089844,
+            -58.681236268021166,
             -0.800000011920929,
-            -62.139137268066406
+            -62.13913360610604
           ],
           "max": [
-            58.68183898925781,
-            15.800000190734863,
-            62.139190673828125
+            58.68183898832649,
+            16.450000762939453,
+            62.13919433578849
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -702,25 +702,25 @@
           ],
           "max": [
             58.68183898925781,
-            15.800000190734863,
+            16.450000762939453,
             62.139190673828125
           ]
         },
         "reviewGroundY": -0.1,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "539558ec-524b-4cdd-9bd5-6981307edbed",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "343a5f2e-702f-4270-9902-58679c214bbf",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8c7f59fa-ef2e-4e07-b2fa-44d8ecfb3f49",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b9bd5067-3f63-4b4a-8063-c2cd0b4a8e23"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "e99f82d4-d52a-4db8-b6e4-38d1c9dae18e",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "f1343a69-514d-4529-8b1f-8a475ed322e6",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b3472461-51d9-4955-92a7-b0c6d6e88858",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1d07a3fe-dda9-44a9-b335-1dba64dc1a20"
         },
         "loads": [
           "molen.worldgen.structure.la_moneda_palace"
         ],
         "selectionBounds": [
-          -70.65523678854272,
-          -33.44396973594344,
+          -70.65523678854274,
+          -33.44396973789532,
           -70.65248081145728,
-          -33.44167004881618
+          -33.44167005076812
         ],
         "terrainSamples": [
           {
@@ -740,17 +740,17 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1
         },
         "draws": 7,
-        "renderedTriangles": 55773
+        "renderedTriangles": 55797
       }
     },
     {
       "path": "shots/shared/whole-large-courtyard-and-both-intrinsic-north-projecting-wing-masses.png",
-      "hash": "sha256:5053cc8157ca6eed1f48a5f0399c70b4a9d3a7ab83b313b381e5704a7031d010",
+      "hash": "sha256:ef0b8ba016a4186052176e121b23a21ab359a229efead9974c07dbc9024ed267",
       "camera": {
         "name": "whole-large-courtyard-and-both-intrinsic-north-projecting-wing-masses",
         "position": [
@@ -769,23 +769,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "la-moneda-palace",
         "position": [
-          -128,
+          -128.00000000093132,
           0,
-          -128
+          -127.99978271499276
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 55771,
+        "triangles": 55795,
         "bounds": {
           "min": [
-            -58.681236267089844,
+            -58.681236268021166,
             -0.800000011920929,
-            -62.139137268066406
+            -62.13913360610604
           ],
           "max": [
-            58.68183898925781,
-            15.800000190734863,
-            62.139190673828125
+            58.68183898832649,
+            16.450000762939453,
+            62.13919433578849
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -796,25 +796,25 @@
           ],
           "max": [
             58.68183898925781,
-            15.800000190734863,
+            16.450000762939453,
             62.139190673828125
           ]
         },
         "reviewGroundY": -0.1,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "539558ec-524b-4cdd-9bd5-6981307edbed",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "343a5f2e-702f-4270-9902-58679c214bbf",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8c7f59fa-ef2e-4e07-b2fa-44d8ecfb3f49",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b9bd5067-3f63-4b4a-8063-c2cd0b4a8e23"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "e99f82d4-d52a-4db8-b6e4-38d1c9dae18e",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "f1343a69-514d-4529-8b1f-8a475ed322e6",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b3472461-51d9-4955-92a7-b0c6d6e88858",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1d07a3fe-dda9-44a9-b335-1dba64dc1a20"
         },
         "loads": [
           "molen.worldgen.structure.la_moneda_palace"
         ],
         "selectionBounds": [
-          -70.65523678854272,
-          -33.44396973594344,
+          -70.65523678854274,
+          -33.44396973789532,
           -70.65248081145728,
-          -33.44167004881618
+          -33.44167005076812
         ],
         "terrainSamples": [
           {
@@ -834,17 +834,17 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1
         },
         "draws": 7,
-        "renderedTriangles": 55773
+        "renderedTriangles": 55797
       }
     },
     {
       "path": "shots/shared/central-court-and-both-smaller-side-courtyard-voids.png",
-      "hash": "sha256:a0624c9b736187d76126bac3ec2686ac0e773ca5b3be64b39801ee582362b4ec",
+      "hash": "sha256:c4a658358943eefff2eee2343fb78d6d74a60de47be8d21ad3e342f48d86ea9f",
       "camera": {
         "name": "central-court-and-both-smaller-side-courtyard-voids",
         "position": [
@@ -863,23 +863,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "la-moneda-palace",
         "position": [
-          -128,
+          -128.00000000093132,
           0,
-          -128
+          -127.99978271499276
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 55771,
+        "triangles": 55795,
         "bounds": {
           "min": [
-            -58.681236267089844,
+            -58.681236268021166,
             -0.800000011920929,
-            -62.139137268066406
+            -62.13913360610604
           ],
           "max": [
-            58.68183898925781,
-            15.800000190734863,
-            62.139190673828125
+            58.68183898832649,
+            16.450000762939453,
+            62.13919433578849
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -890,25 +890,25 @@
           ],
           "max": [
             58.68183898925781,
-            15.800000190734863,
+            16.450000762939453,
             62.139190673828125
           ]
         },
         "reviewGroundY": -0.1,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "539558ec-524b-4cdd-9bd5-6981307edbed",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "343a5f2e-702f-4270-9902-58679c214bbf",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8c7f59fa-ef2e-4e07-b2fa-44d8ecfb3f49",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b9bd5067-3f63-4b4a-8063-c2cd0b4a8e23"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "e99f82d4-d52a-4db8-b6e4-38d1c9dae18e",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "f1343a69-514d-4529-8b1f-8a475ed322e6",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b3472461-51d9-4955-92a7-b0c6d6e88858",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1d07a3fe-dda9-44a9-b335-1dba64dc1a20"
         },
         "loads": [
           "molen.worldgen.structure.la_moneda_palace"
         ],
         "selectionBounds": [
-          -70.65523678854272,
-          -33.44396973594344,
+          -70.65523678854274,
+          -33.44396973789532,
           -70.65248081145728,
-          -33.44167004881618
+          -33.44167005076812
         ],
         "terrainSamples": [
           {
@@ -928,17 +928,17 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1
         },
         "draws": 7,
-        "renderedTriangles": 55773
+        "renderedTriangles": 55797
       }
     },
     {
       "path": "shots/shared/covered-main-axis-passage-under-genuine-vault.png",
-      "hash": "sha256:5ee8030dfe7dc03a44428603753952a1303dac625621fafa07113477d33c9435",
+      "hash": "sha256:27ac9b26860c657f207770de88e4ba6405696d2d2b636597525560cdb4b2a8a4",
       "camera": {
         "name": "covered-main-axis-passage-under-genuine-vault",
         "position": [
@@ -957,23 +957,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "la-moneda-palace",
         "position": [
-          -128,
+          -128.00000000093132,
           0,
-          -128
+          -127.99978271499276
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 55771,
+        "triangles": 55795,
         "bounds": {
           "min": [
-            -58.681236267089844,
+            -58.681236268021166,
             -0.800000011920929,
-            -62.139137268066406
+            -62.13913360610604
           ],
           "max": [
-            58.68183898925781,
-            15.800000190734863,
-            62.139190673828125
+            58.68183898832649,
+            16.450000762939453,
+            62.13919433578849
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -984,25 +984,25 @@
           ],
           "max": [
             58.68183898925781,
-            15.800000190734863,
+            16.450000762939453,
             62.139190673828125
           ]
         },
         "reviewGroundY": -0.1,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "539558ec-524b-4cdd-9bd5-6981307edbed",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "343a5f2e-702f-4270-9902-58679c214bbf",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8c7f59fa-ef2e-4e07-b2fa-44d8ecfb3f49",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b9bd5067-3f63-4b4a-8063-c2cd0b4a8e23"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "e99f82d4-d52a-4db8-b6e4-38d1c9dae18e",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "f1343a69-514d-4529-8b1f-8a475ed322e6",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b3472461-51d9-4955-92a7-b0c6d6e88858",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1d07a3fe-dda9-44a9-b335-1dba64dc1a20"
         },
         "loads": [
           "molen.worldgen.structure.la_moneda_palace"
         ],
         "selectionBounds": [
-          -70.65523678854272,
-          -33.44396973594344,
+          -70.65523678854274,
+          -33.44396973789532,
           -70.65248081145728,
-          -33.44167004881618
+          -33.44167005076812
         ],
         "terrainSamples": [
           {
@@ -1022,17 +1022,17 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1
         },
         "draws": 7,
-        "renderedTriangles": 55773
+        "renderedTriangles": 55797
       }
     },
     {
       "path": "shots/shared/east-native-wall-setbacks-and-pilaster-capital-details.png",
-      "hash": "sha256:7e79aa119f9b50b1da9a1f2cb501f08408c26874f1fd20215581f2398d27cdd2",
+      "hash": "sha256:d848ddfa46133e360282939a004e84096505564d7721a6d666d39c0a109ed1d4",
       "camera": {
         "name": "east-native-wall-setbacks-and-pilaster-capital-details",
         "position": [
@@ -1051,23 +1051,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "la-moneda-palace",
         "position": [
-          -128,
+          -128.00000000093132,
           0,
-          -128
+          -127.99978271499276
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 55771,
+        "triangles": 55795,
         "bounds": {
           "min": [
-            -58.681236267089844,
+            -58.681236268021166,
             -0.800000011920929,
-            -62.139137268066406
+            -62.13913360610604
           ],
           "max": [
-            58.68183898925781,
-            15.800000190734863,
-            62.139190673828125
+            58.68183898832649,
+            16.450000762939453,
+            62.13919433578849
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -1078,25 +1078,25 @@
           ],
           "max": [
             58.68183898925781,
-            15.800000190734863,
+            16.450000762939453,
             62.139190673828125
           ]
         },
         "reviewGroundY": -0.1,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "539558ec-524b-4cdd-9bd5-6981307edbed",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "343a5f2e-702f-4270-9902-58679c214bbf",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8c7f59fa-ef2e-4e07-b2fa-44d8ecfb3f49",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b9bd5067-3f63-4b4a-8063-c2cd0b4a8e23"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "e99f82d4-d52a-4db8-b6e4-38d1c9dae18e",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "f1343a69-514d-4529-8b1f-8a475ed322e6",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b3472461-51d9-4955-92a7-b0c6d6e88858",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1d07a3fe-dda9-44a9-b335-1dba64dc1a20"
         },
         "loads": [
           "molen.worldgen.structure.la_moneda_palace"
         ],
         "selectionBounds": [
-          -70.65523678854272,
-          -33.44396973594344,
+          -70.65523678854274,
+          -33.44396973789532,
           -70.65248081145728,
-          -33.44167004881618
+          -33.44167005076812
         ],
         "terrainSamples": [
           {
@@ -1116,17 +1116,17 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1
         },
         "draws": 7,
-        "renderedTriangles": 55773
+        "renderedTriangles": 55797
       }
     },
     {
       "path": "shots/shared/pierced-roof-balusters-original-vases-and-low-roofs.png",
-      "hash": "sha256:b25d5ccc04ee51b9d9836e2a34667ed4cc8b59f8ba7c572b2a1550a3a412a9bb",
+      "hash": "sha256:f4af2e3547f33ac4cb73043244bb242a4820b15eb109936f98f17be610736120",
       "camera": {
         "name": "pierced-roof-balusters-original-vases-and-low-roofs",
         "position": [
@@ -1145,23 +1145,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "la-moneda-palace",
         "position": [
-          -128,
+          -128.00000000093132,
           0,
-          -128
+          -127.99978271499276
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 55771,
+        "triangles": 55795,
         "bounds": {
           "min": [
-            -58.681236267089844,
+            -58.681236268021166,
             -0.800000011920929,
-            -62.139137268066406
+            -62.13913360610604
           ],
           "max": [
-            58.68183898925781,
-            15.800000190734863,
-            62.139190673828125
+            58.68183898832649,
+            16.450000762939453,
+            62.13919433578849
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -1172,25 +1172,25 @@
           ],
           "max": [
             58.68183898925781,
-            15.800000190734863,
+            16.450000762939453,
             62.139190673828125
           ]
         },
         "reviewGroundY": -0.1,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "539558ec-524b-4cdd-9bd5-6981307edbed",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "343a5f2e-702f-4270-9902-58679c214bbf",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8c7f59fa-ef2e-4e07-b2fa-44d8ecfb3f49",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b9bd5067-3f63-4b4a-8063-c2cd0b4a8e23"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "e99f82d4-d52a-4db8-b6e4-38d1c9dae18e",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "f1343a69-514d-4529-8b1f-8a475ed322e6",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b3472461-51d9-4955-92a7-b0c6d6e88858",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1d07a3fe-dda9-44a9-b335-1dba64dc1a20"
         },
         "loads": [
           "molen.worldgen.structure.la_moneda_palace"
         ],
         "selectionBounds": [
-          -70.65523678854272,
-          -33.44396973594344,
+          -70.65523678854274,
+          -33.44396973789532,
           -70.65248081145728,
-          -33.44167004881618
+          -33.44167005076812
         ],
         "terrainSamples": [
           {
@@ -1210,17 +1210,17 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1
         },
         "draws": 7,
-        "renderedTriangles": 55773
+        "renderedTriangles": 55797
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:ef456cf8dcaa6e6b5f02919ea27197afecf1314c839dab6523b21e38c1a9c119",
+      "hash": "sha256:e2b9256190e0392a311e589f0f22f57801b08a712341a8b346fb653e901b5e5e",
       "camera": {
         "name": "placement",
         "placement": true
@@ -1230,23 +1230,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "la-moneda-palace",
         "position": [
-          -128,
+          -128.00000000093132,
           0,
-          -128
+          -127.99978271499276
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 55771,
+        "triangles": 55795,
         "bounds": {
           "min": [
-            -58.681236267089844,
+            -58.681236268021166,
             -0.800000011920929,
-            -62.139137268066406
+            -62.13913360610604
           ],
           "max": [
-            58.68183898925781,
-            15.800000190734863,
-            62.139190673828125
+            58.68183898832649,
+            16.450000762939453,
+            62.13919433578849
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -1257,25 +1257,25 @@
           ],
           "max": [
             58.68183898925781,
-            15.800000190734863,
+            16.450000762939453,
             62.139190673828125
           ]
         },
         "reviewGroundY": -0.1,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "539558ec-524b-4cdd-9bd5-6981307edbed",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "343a5f2e-702f-4270-9902-58679c214bbf",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8c7f59fa-ef2e-4e07-b2fa-44d8ecfb3f49",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "b9bd5067-3f63-4b4a-8063-c2cd0b4a8e23"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "e99f82d4-d52a-4db8-b6e4-38d1c9dae18e",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "f1343a69-514d-4529-8b1f-8a475ed322e6",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b3472461-51d9-4955-92a7-b0c6d6e88858",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "1d07a3fe-dda9-44a9-b335-1dba64dc1a20"
         },
         "loads": [
           "molen.worldgen.structure.la_moneda_palace"
         ],
         "selectionBounds": [
-          -70.65523678854272,
-          -33.44396973594344,
+          -70.65523678854274,
+          -33.44396973789532,
           -70.65248081145728,
-          -33.44167004881618
+          -33.44167005076812
         ],
         "terrainSamples": [
           {
@@ -1295,12 +1295,12 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.clay_fired": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1
         },
         "draws": 8,
-        "renderedTriangles": 55773
+        "renderedTriangles": 55797
       }
     }
   ],

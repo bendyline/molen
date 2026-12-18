@@ -1,4 +1,4 @@
-/** Whole independent six-telescope building; original numeric outline, written facts only. */
+/** Whole six-telescope building on the native Los Morados footprint. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import fs from 'node:fs';
 import { MeshBufferBuilder } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
@@ -15,9 +15,9 @@ export const surfaces = {
   foundation: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.97, metallic: 0 },
 };
 const colors = {
-  wall: rgb('e0ddcc'),
-  roof: rgb('abb5b1'),
-  trim: rgb('c7ccc4'),
+  wall: rgb('e1dfd4'),
+  roof: rgb('999fa1'),
+  trim: rgb('777f80'),
   foundation: rgb('a8a79a'),
 };
 export const componentEvidence = [];
@@ -125,6 +125,8 @@ export function buildHouse(o, f, lod = 3) {
       if (t <= q.L) break;
       t -= q.L;
     }
+    const shutterClearance = (P.shutterWidth + 0.24) * 0.5 + 0.26;
+    t = Math.max(shutterClearance, Math.min(t, e.L - shutterClearance));
     const c = [e.a[0] + t * e.u[0] + 0.045 * e.n[0], e.a[1] + t * e.u[1] + 0.045 * e.n[1]],
       u = e.u,
       n = e.n;
@@ -138,7 +140,7 @@ export function buildHouse(o, f, lod = 3) {
       P.shutterBottom - 0.12,
       P.shutterTop + 0.12,
       0.08,
-      rgb('8e9993'),
+      rgb('696f6e'),
     );
     for (const s of [-1, 1]) {
       const p = [
@@ -155,8 +157,11 @@ export function buildHouse(o, f, lod = 3) {
         P.shutterBottom,
         P.shutterTop,
         0.04,
-        rgb('d4d9d1'),
+        rgb('a6aca9'),
       );
+      const postOffset = s * (P.shutterWidth * 0.5 + 0.2);
+      const post = [c[0] + postOffset * u[0], c[1] + postOffset * u[1]];
+      wallPatch(o, 'trim', post, u, n, 0.12, P.floor, roofY(post) - 0.04, 0.07);
     }
     if (lod >= 2) {
       for (const s of [-1, 1]) {
@@ -243,7 +248,7 @@ export const houseModel = {
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-002.PROGRESS.md',
   brief:
-    'Whole original named eleven-corner semicircular fluorescence building, allwalls/fullroof/base and six daytime closed telescope bays/rearentry. Native numerical outline and written operator architecture only; roof/height/facade/finish estimated.',
+    'Los Morados fluorescence building on the mapped fan-shaped footprint, with six closed telescope bays, a shallow roof and a rear service wall. A licensed night exterior corroborates the outline and façade divisions.',
   camera,
   lookAt: look,
   portableGroundY: -0.63,
@@ -259,7 +264,7 @@ export const houseModel = {
     'concrete_plain',
   ],
   qaCameras: [
-    { name: 'whole-six-telescope-curved-facade', position: [24, 9, 38], lookAt: [0, 2.7, 5] },
+    { name: 'whole-six-telescope-curved-facade', position: [7, 12, 53], lookAt: [0, 3, 4] },
     { name: 'whole-backwall-roof-service-entry', position: [-34, 20, -38], lookAt: [0, 2.7, 2] },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
@@ -280,7 +285,11 @@ export const houseModel = {
       closeup: { export: 'houseCloseup', errorMeters: 0.001, surfaces },
     },
   },
-  limitations: P.limitations,
+  limitations: [
+    'The 2011 OpenStreetMap plan and original terrain datum remain the source for the approximate 2018 placement. Exterior height, roof pitch, shutter dimensions and rear openings remain estimates.',
+    'Steven Saffi’s 2015 night photo corroborates the low fan-shaped hall, shallow roof, dark eave and prominent bay divisions. Muted gray roof and trim, light walls and darker shutter panels are original daylight palette estimates.',
+    'The closed telescope bays depict the daytime state. The separate tower, detached equipment, and hidden instrument optics do not belong to this building model.',
+  ],
   sourceLicense:
-    'Original procedural geometry under repository license. Original OSM native numerical footprint ODbL attribution retained. Operator written engineering facts only; every photo/figure/plan unused.',
+    'Original procedural geometry under the repository license. OpenStreetMap contributors provide the native numerical footprint under ODbL 1.0. Exterior review references a Steven Saffi photograph (CC BY-SA 2.0). See qa.json for attribution.',
 };

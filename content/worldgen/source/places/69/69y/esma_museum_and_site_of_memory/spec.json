@@ -11,7 +11,7 @@
     "latitude": -34.536634308333326
   },
   "size": [
-    63.72368240356445,
+    63.73188400268555,
     17.62999963760376,
     39.99246406555176
   ],
@@ -22,12 +22,12 @@
       -12.902463912963867
     ],
     "max": [
-      32.144187927246094,
+      32.15238952636719,
       15.229999542236328,
       27.09000015258789
     ]
   },
-  "visualBrief": "The former ESMA Officers’ Quarters in July 2013, with brick-pier porch, tile roofs and open courts.",
+  "visualBrief": "The preserved ESMA Officers’ Quarters with its brick-pier porch, tile roofs, rear courts and the present museum’s removable front and rear glazing.",
   "nativeAxes": {
     "x": "southeast along the avenue elevation",
     "y": "up",
@@ -36,11 +36,18 @@
   "appearance": {
     "standard": "docs-src/guide/medium-fi.md",
     "colorEncoding": "sRGB palette decoded to linear COLOR_0",
-    "materialBudget": 6
+    "materialBudget": 8
   },
   "referencePages": [
     "https://commons.wikimedia.org/wiki/File:Editaton_para_la_memoria_(16).JPG",
-    "https://commons.wikimedia.org/wiki/File:Editaton_para_la_memoria_(17).JPG"
+    "https://commons.wikimedia.org/wiki/File:Editaton_para_la_memoria_(17).JPG",
+    "https://commons.wikimedia.org/wiki/File:Ingreso_Museo_Sitio_de_Memoria_ESMA.jpg",
+    "https://commons.wikimedia.org/wiki/File:Museo_Sitio_de_Memoria_ESMA,_ex_Centro_Clandestino_de_Detenci%C3%B3n,_Tortura_y_Exterminio.jpg",
+    "https://data.buenosaires.gob.ar/dataset/tiles-fotografia-aerea",
+    "https://www.espaciomemoria.ar/descargas/Espacio_Memoria_Libro_10_aniversario.pdf#page=48",
+    "https://whc.unesco.org/document/195099#page=18",
+    "https://www.pagina12.com.ar/diario/elpais/subnotas/273095-72799-2015-05-20.html",
+    "https://www.memoria.fahce.unlp.edu.ar/art_revistas/pr.17538/pr.17538.pdf#page=8"
   ],
   "stories": [
     {
@@ -98,12 +105,32 @@
         "localRef": "palette:#ffffff",
         "roughness": 0.38,
         "metallic": 0
+      },
+      "screenFrame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.78,
+        "metallic": 0.13
+      },
+      "screenGlass": {
+        "slot": "window",
+        "localRef": "palette:#f7fbf7",
+        "alphaMode": "BLEND",
+        "doubleSided": true,
+        "baseColorFactor": [
+          0.92,
+          0.97,
+          0.93,
+          0.25
+        ],
+        "roughness": 0.24,
+        "metallic": 0
       }
     },
     "authoredLevels": {
       "district": {
         "export": "esmaDistrict",
-        "errorMeters": 0.22,
+        "errorMeters": 0.32,
         "surfaces": {
           "plaster": {
             "slot": "wall",
@@ -139,13 +166,33 @@
             "slot": "window",
             "localRef": "palette:#ffffff",
             "roughness": 0.38,
+            "metallic": 0
+          },
+          "screenFrame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78,
+            "metallic": 0.13
+          },
+          "screenGlass": {
+            "slot": "window",
+            "localRef": "palette:#f7fbf7",
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "baseColorFactor": [
+              0.92,
+              0.97,
+              0.93,
+              0.25
+            ],
+            "roughness": 0.24,
             "metallic": 0
           }
         }
       },
       "street": {
         "export": "esmaStreet",
-        "errorMeters": 0.09,
+        "errorMeters": 0.13,
         "surfaces": {
           "plaster": {
             "slot": "wall",
@@ -181,6 +228,26 @@
             "slot": "window",
             "localRef": "palette:#ffffff",
             "roughness": 0.38,
+            "metallic": 0
+          },
+          "screenFrame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78,
+            "metallic": 0.13
+          },
+          "screenGlass": {
+            "slot": "window",
+            "localRef": "palette:#f7fbf7",
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "baseColorFactor": [
+              0.92,
+              0.97,
+              0.93,
+              0.25
+            ],
+            "roughness": 0.24,
             "metallic": 0
           }
         }
@@ -223,6 +290,26 @@
             "slot": "window",
             "localRef": "palette:#ffffff",
             "roughness": 0.38,
+            "metallic": 0
+          },
+          "screenFrame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78,
+            "metallic": 0.13
+          },
+          "screenGlass": {
+            "slot": "window",
+            "localRef": "palette:#f7fbf7",
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "baseColorFactor": [
+              0.92,
+              0.97,
+              0.93,
+              0.25
+            ],
+            "roughness": 0.24,
             "metallic": 0
           }
         }
@@ -374,15 +461,23 @@
         1.44,
         0.6
       ]
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ]
     }
   ],
   "limitations": [
-    "The modern mapped main-building envelope is used for the July 2013 exterior. The entrance porch projection, roof sections, wing heights, bay spacing and southeast assignment of the low rear arm are visual estimates.",
-    "The two 2013 photographs establish the material palette and the distinction between the low arm and the three-storey wings. Main avenue elevation details are reconstructed from the written record.",
-    "The original 128-meter elevation field remains unchanged. Ground contact, the approach steps and the exposure of the textured base are estimates at the original provider resolution.",
-    "The model depicts the exterior before the 2014–2015 exhibit works. Its date range applies to the represented 2013 state."
+    "OpenStreetMap way 219731998 fixes the Officers’ Quarters outline. The 2017 city aerial shows both rear courts and a terracotta pitched covering on all three arms. The roof heights, entry steps and individual bay dimensions remain architectural estimates.",
+    "Celesterrr and Camilo Del Cerro document the contemporary open entrance screen over the preserved brick-and-plaster elevation. The screen’s rear offsets and side returns are shallow generic estimates. The commemorative artwork and the rest of the former naval campus are outside the model’s exterior scope.",
+    "The museum documents a reversible glass-and-steel structure in the south court. The 12 m published height is interpreted above the court surface, and the 5 m by 4 m design and framing simplify the limited open evidence. The original 128 m terrain field supplies approximate source-grade contact."
   ],
-  "sourceLicense": "Original deterministic geometry under the repository license. Named footprint from OpenStreetMap. Two independently matched CC0 photographs by Mauricio V. Genta inform the exterior. Photo pixels are not baked into the model.",
+  "sourceLicense": "Original deterministic geometry under the repository license. Footprint © OpenStreetMap contributors, ODbL 1.0. Preserved exterior sources are two CC0 photographs by Mauricio V. Genta. Front entrance references by Celesterrr and Camilo Del Cerro are CC BY-SA 4.0. The 2017 aerial imagery is © Gobierno de la Ciudad Autónoma de Buenos Aires, CC BY 2.5 Argentina.",
   "qaLodCameras": [
     {
       "name": "whole-officers-quarters-skyline",
@@ -456,7 +551,20 @@
       ]
     },
     {
-      "name": "two-open-rear-courts",
+      "name": "glazed-approach-and-portico",
+      "position": [
+        -16,
+        4.6,
+        48
+      ],
+      "lookAt": [
+        0,
+        4.3,
+        23
+      ]
+    },
+    {
+      "name": "rear-courts-and-glass-volume",
       "position": [
         39,
         38,
@@ -465,6 +573,19 @@
       "lookAt": [
         0,
         6,
+        2
+      ]
+    },
+    {
+      "name": "south-court-reversible-glazing",
+      "position": [
+        30,
+        12,
+        -23
+      ],
+      "lookAt": [
+        13,
+        5.5,
         2
       ]
     },
@@ -486,10 +607,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 4742,
-    "vertices": 14226,
-    "materials": 6,
-    "bytes": 723772,
-    "sha256": "sha256:24471a15d545cdec494045572444fb1a72b1ac0a0e34db13351cd1e3f9b6a06a"
+    "triangles": 6384,
+    "vertices": 19152,
+    "materials": 8,
+    "bytes": 921628,
+    "sha256": "sha256:1b727a7b4160bf5a03fc95d4f0f847a2aba9d824091f95a6b20d55b7c4e36ad1"
   }
 }

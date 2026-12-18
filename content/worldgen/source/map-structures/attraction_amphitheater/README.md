@@ -42,7 +42,7 @@ Original deterministic geometry from `packages/worldgen/scripts/attraction-amphi
 helpers in `attraction-structure-kit.mjs`; no downloaded mesh, photograph or texture. Shared
 material graphs (stone_ashlar, wood_plain, concrete_plain) carry the
 surfaces with metric repeat UVs and vertex tints from the palette in `spec.json`.
-7,322 source triangles, 20,850 vertices, 5 materials, 841,732 bytes. Source SHA-256: `sha256:88c23fa166e0a12eec9837470d5a39bf8127e3603fdbf7a350e4685031a0a2d5`.
+5,136 source triangles, 14,292 vertices, 5 materials, 579,412 bytes. Source SHA-256: `sha256:c60210d35aaa141935d96bad1a4ae0ebb156b7a4f9e6e19c5c10b5b7d61a02e1`.
 
 Regenerate with `node packages/worldgen/scripts/generate-attraction-structures.mjs --ids=attraction_amphitheater`
 (`--check` verifies the committed outputs), then import with

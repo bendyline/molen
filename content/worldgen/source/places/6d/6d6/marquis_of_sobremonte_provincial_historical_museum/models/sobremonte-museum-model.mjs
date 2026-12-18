@@ -34,15 +34,15 @@ const surfaces = {
 };
 const c = Object.fromEntries(
   Object.entries({
-    lime: 'd6d3c8',
+    lime: 'e5e5e2',
     yard: 'cbc5b3',
-    base: 'aaa395',
-    stone: 'b3ad9f',
-    trim: 'c8c4b8',
+    base: 'b5b3ac',
+    stone: 'bfbeb7',
+    trim: 'd5d4d0',
     white: 'd9d5c8',
-    clay: '976b51',
-    eave: '8d614c',
-    tile: 'a37458',
+    clay: '826d5d',
+    eave: '745f51',
+    tile: '92775e',
     timber: '67564a',
     door: '56504a',
     dark: '393b36',
@@ -196,7 +196,7 @@ function closeOpening(out, wall, ring, depth, slot, color, lod) {
 }
 
 function window(out, wall, w, lod) {
-  const { u, width, bottom, top, arch, balcony } = w;
+  const { u, width, bottom, top, arch, balcony, overPortal } = w;
   const ring = arch
     ? archOpening(u, width, bottom, top, 0.24, lod)
     : rectangle(u, width, bottom, top);
@@ -205,6 +205,20 @@ function window(out, wall, w, lod) {
   const { at } = wall,
     left = u - width / 2,
     right = u + width / 2;
+  if (overPortal) {
+    const height = bottom + 0.85;
+    const depth = 0.39;
+    beam(out, 'iron', at(left, height, depth), at(right, height, depth), 0.045, 0.048, c.iron);
+    const bays = lod >= 2 ? 6 : 3;
+    for (let i = 0; i <= bays; i++) {
+      const x = left + (width * i) / bays;
+      beam(out, 'iron', at(x, bottom, depth), at(x, height, depth), 0.032, 0.037, c.iron);
+    }
+    for (const x of [left, right]) {
+      beam(out, 'iron', at(x, height, 0.04), at(x, height, depth), 0.041, 0.052, c.iron);
+    }
+    return;
+  }
   beam(
     out,
     'stone',
@@ -243,7 +257,7 @@ function window(out, wall, w, lod) {
 }
 
 function portal(out, wall, u, floor, lod) {
-  const { width, top } = s.portal;
+  const { width, top, balconyFloor } = s.portal;
   const left = u - width / 2,
     right = u + width / 2;
   const ring = rectangle(u, width, floor, top - 0.39);
@@ -252,7 +266,9 @@ function portal(out, wall, u, floor, lod) {
   const lintel = (y, high, n, tint) =>
     beam(out, 'stone', at(left - n, y, 0.16), at(right + n, y, 0.16), high, 0.59, tint);
   lintel(top - 0.39, 0.48, 0.31, c.stone);
-  lintel(top + 0.13, 0.19, 0.47, c.trim);
+  lintel(top + 0.16, 0.66, 0.28, c.stone);
+  lintel(balconyFloor - 0.21, 0.17, 0.43, c.trim);
+  lintel(balconyFloor - 0.08, 0.16, 0.52, c.trim);
   if (!lod) return ring;
   for (const x of [left - 0.13, right + 0.13]) {
     const [a, , b] = at(x, floor, 0.17),
@@ -320,9 +336,10 @@ function streetFront(out, wall, eave, lod) {
       const bottom = Math.max(0.97, ground([x, s.portal.z]) + 0.42);
       openings.push({ u: position(x), width: 1.19, bottom, top: bottom + 1.72, arch: true });
     }
-    for (const x of [-17.71, -11.02, -4.31, 2.09, s.portal.x, 13.44]) {
+    for (const x of [-17.71, -11.02, -4.31, 2.09, 13.44]) {
       openings.push({ u: position(x), width: 1.19, bottom: 5.12, top: 7.16, balcony: true });
     }
+    openings.push({ u: doorU, width: 1.19, bottom: s.portal.balconyFloor, top: 7.16, overPortal: true });
   }
   const holes = openings.map((w) =>
     w.arch
@@ -386,6 +403,14 @@ function roof(out, [x, u, z, v], eave, rise, lod, principal) {
           [e, a, r, t],
         ];
   for (const points of faces) face(out, 'clay', points, up, c.clay);
+  const fascia = [a, b, d, e];
+  const soffit = fascia.map(([x, y, z]) => [x, y - 0.11, z]);
+  const outward = [[0, 0, -1], [1, 0, 0], [0, 0, 1], [-1, 0, 0]];
+  face(out, 'lime', soffit, [0, -1, 0], c.lime);
+  for (let i = 0; i < fascia.length; i++) {
+    const next = (i + 1) % fascia.length;
+    face(out, 'clay', [fascia[i], fascia[next], soffit[next], soffit[i]], outward[i], c.eave);
+  }
   if (!lod) return;
   beam(out, 'clay', r, t, 0.13, 0.16, c.tile);
   if (lod < 2 || !principal) return;
@@ -561,6 +586,11 @@ export const museumModel = {
     'metal_painted',
   ],
   qaCameras: [
+    {
+      name: 'rosario-entrance-and-portal-balcony',
+      position: [7.4, 2.2, 45.1],
+      lookAt: [8.46, 4.85, 34.2],
+    },
     {
       name: 'rosario-stone-portal-and-barred-windows',
       position: [5.9, 5.8, 64],

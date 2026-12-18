@@ -4,10 +4,10 @@
   "assetId": "molen.worldgen.structure.attraction_skate_park",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.attraction_skate_park",
-    "runtimeHash": "sha256:de6f27098675fbd2d52d837106242a6450818724e12514ab35a4e4fbda98d4be"
+    "runtimeHash": "sha256:f253125123a3ae60a5eb2e75c1da0a838b3d72c43cf9953002768174c9181eca"
   },
-  "sourceHash": "sha256:3aad69c8663c882fa73d12121ce8a7ddb8cbdc91411f61fd892aa424d7741a13",
-  "runtimeHash": "sha256:de6f27098675fbd2d52d837106242a6450818724e12514ab35a4e4fbda98d4be",
+  "sourceHash": "sha256:962ac02c6506f798a082475697d418a1af19f7a33e159a0f40e20a9cea1f8570",
+  "runtimeHash": "sha256:f253125123a3ae60a5eb2e75c1da0a838b3d72c43cf9953002768174c9181eca",
   "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
   "rig": {
     "palette": {
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:b56144d1fb1b8cee7be9aab45523e4ebd3770ed7a224e113a436b8843db71d79",
-      "bytes": 31508,
-      "gzipBytes": 10510,
+      "hash": "sha256:8f5785fadc608e6227de49e8f5d64cacd2bbdaa8455e8908e69bd1adfee278c5",
+      "bytes": 34116,
+      "gzipBytes": 10570,
       "triangles": 1000,
-      "cpuBytes": 30480,
-      "gpuBytes": 30480,
-      "errorMeters": 0.15058223982889837,
+      "cpuBytes": 33088,
+      "gpuBytes": 33088,
+      "errorMeters": 0.15367562776048369,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:3cb796ec83de21be1ef59f256217bcd9d656214df673019fade8fdbdfa9d0d18",
-      "bytes": 259932,
-      "gzipBytes": 51346,
-      "triangles": 3998,
-      "cpuBytes": 254932,
-      "gpuBytes": 254932,
-      "errorMeters": 0.030770390843014882,
+      "hash": "sha256:51679f157dc48e17a4d5faec6a53039dc16b706fc3462c548d7efa98de3fedf4",
+      "bytes": 305320,
+      "gzipBytes": 49904,
+      "triangles": 3548,
+      "cpuBytes": 302712,
+      "gpuBytes": 302712,
+      "errorMeters": 0,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:47106df1e1314d671859608b032eab84b1a8bc4fea2d831473b96193b83756c5",
-      "bytes": 385964,
-      "gzipBytes": 71783,
-      "triangles": 4508,
-      "cpuBytes": 383352,
-      "gpuBytes": 383352,
+      "hash": "sha256:51679f157dc48e17a4d5faec6a53039dc16b706fc3462c548d7efa98de3fedf4",
+      "bytes": 305320,
+      "gzipBytes": 49904,
+      "triangles": 3548,
+      "cpuBytes": 302712,
+      "gpuBytes": 302712,
       "errorMeters": 0,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:47106df1e1314d671859608b032eab84b1a8bc4fea2d831473b96193b83756c5",
-      "bytes": 385964,
-      "gzipBytes": 71783,
-      "triangles": 4508,
-      "cpuBytes": 383352,
-      "gpuBytes": 383352,
+      "hash": "sha256:51679f157dc48e17a4d5faec6a53039dc16b706fc3462c548d7efa98de3fedf4",
+      "bytes": 305320,
+      "gzipBytes": 49904,
+      "triangles": 3548,
+      "cpuBytes": 302712,
+      "gpuBytes": 302712,
       "errorMeters": 0,
       "drawCalls": 4
     }
@@ -88,27 +95,27 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:5710d5c76a545b6c7c50d2c3efffb465df5527c03858ccd50fc551032ee82a7f",
+      "hash": "sha256:2e1628471e0a1fceab1f60bd3ca574b475a7a461c5e609de0a9caf68919e8f09",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_skate_park",
-        "runtimeHash": "sha256:de6f27098675fbd2d52d837106242a6450818724e12514ab35a4e4fbda98d4be",
-        "lodHash": "sha256:47106df1e1314d671859608b032eab84b1a8bc4fea2d831473b96193b83756c5",
+        "runtimeHash": "sha256:f253125123a3ae60a5eb2e75c1da0a838b3d72c43cf9953002768174c9181eca",
+        "lodHash": "sha256:51679f157dc48e17a4d5faec6a53039dc16b706fc3462c548d7efa98de3fedf4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 12164,
+        "triangles": 11204,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          16.799999999999997,
-          9.1,
-          29.049999999999997
+          24,
+          13,
+          41.5
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          5.5,
           0
         ],
         "graphReads": {
@@ -118,12 +125,12 @@
           "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0,
@@ -138,27 +145,27 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:f84738bc003f7143937b40784ef8ebed4e30c8d34e93c454112cd39f4dd14907",
+      "hash": "sha256:76292d1881c416251dbfd62b94d606b277ac4e1eb3da90571a7d195b613db3d8",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_skate_park",
-        "runtimeHash": "sha256:de6f27098675fbd2d52d837106242a6450818724e12514ab35a4e4fbda98d4be",
-        "lodHash": "sha256:47106df1e1314d671859608b032eab84b1a8bc4fea2d831473b96193b83756c5",
+        "runtimeHash": "sha256:f253125123a3ae60a5eb2e75c1da0a838b3d72c43cf9953002768174c9181eca",
+        "lodHash": "sha256:51679f157dc48e17a4d5faec6a53039dc16b706fc3462c548d7efa98de3fedf4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 12164,
+        "triangles": 11204,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          16.799999999999997,
-          9.1,
-          29.049999999999997
+          24,
+          13,
+          41.5
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          5.5,
           0
         ],
         "graphReads": {
@@ -168,12 +175,12 @@
           "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0,
@@ -188,27 +195,27 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:aa196c54168ad3405fb20ae1050bd031a7b8d0235a780f9001010d248dd3b6de",
+      "hash": "sha256:c74f125621e2c9f983fa133bfe9b755fdde0ad6dc13e269789c9e5b2e5a47ae8",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_skate_park",
-        "runtimeHash": "sha256:de6f27098675fbd2d52d837106242a6450818724e12514ab35a4e4fbda98d4be",
-        "lodHash": "sha256:47106df1e1314d671859608b032eab84b1a8bc4fea2d831473b96193b83756c5",
+        "runtimeHash": "sha256:f253125123a3ae60a5eb2e75c1da0a838b3d72c43cf9953002768174c9181eca",
+        "lodHash": "sha256:51679f157dc48e17a4d5faec6a53039dc16b706fc3462c548d7efa98de3fedf4",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 12164,
+        "triangles": 11204,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          16.799999999999997,
-          9.1,
-          29.049999999999997
+          24,
+          13,
+          41.5
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          5.5,
           0
         ],
         "graphReads": {
@@ -218,12 +225,12 @@
           "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0,
@@ -238,27 +245,27 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:f3198e4576d146970b26b2510f77bbe7d1715d175504884f63c864f29797ad69",
+      "hash": "sha256:0dec434f80c199aac6ee4208fc8f8663eae62463917da3256d892164ccf73fac",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_skate_park",
-        "runtimeHash": "sha256:de6f27098675fbd2d52d837106242a6450818724e12514ab35a4e4fbda98d4be",
-        "lodHash": "sha256:47106df1e1314d671859608b032eab84b1a8bc4fea2d831473b96193b83756c5",
+        "runtimeHash": "sha256:f253125123a3ae60a5eb2e75c1da0a838b3d72c43cf9953002768174c9181eca",
+        "lodHash": "sha256:51679f157dc48e17a4d5faec6a53039dc16b706fc3462c548d7efa98de3fedf4",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 12164,
+        "triangles": 11204,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          16.799999999999997,
-          9.1,
-          29.049999999999997
+          24,
+          13,
+          41.5
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          5.5,
           0
         ],
         "graphReads": {
@@ -268,12 +275,12 @@
           "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0,
@@ -288,27 +295,27 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d4a74d4f1c82d7c2425945e06641cc248d0db7ec20bc7c9c830b0d31c03b3116",
+      "hash": "sha256:71029738da77de512f4cf9515de47b75cdd0d744d6e4c69fc477484c2d454e49",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_skate_park",
-        "runtimeHash": "sha256:de6f27098675fbd2d52d837106242a6450818724e12514ab35a4e4fbda98d4be",
-        "lodHash": "sha256:3cb796ec83de21be1ef59f256217bcd9d656214df673019fade8fdbdfa9d0d18",
+        "runtimeHash": "sha256:f253125123a3ae60a5eb2e75c1da0a838b3d72c43cf9953002768174c9181eca",
+        "lodHash": "sha256:51679f157dc48e17a4d5faec6a53039dc16b706fc3462c548d7efa98de3fedf4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 11654,
+        "triangles": 11204,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          33.949999999999996,
-          21.7,
-          58.8
+          48.5,
+          31,
+          84
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          5.5,
           0
         ],
         "graphReads": {
@@ -318,12 +325,12 @@
           "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0,
@@ -338,27 +345,27 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:c1ab71f31fc73de90f5d687582ea7d81065ffea7ba424528fad1ddd55503b559",
+      "hash": "sha256:4c9ed8e2a14b11dbb54904f5ce47033ebe649f24985cb50d49419d10e2bdccfa",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_skate_park",
-        "runtimeHash": "sha256:de6f27098675fbd2d52d837106242a6450818724e12514ab35a4e4fbda98d4be",
-        "lodHash": "sha256:3cb796ec83de21be1ef59f256217bcd9d656214df673019fade8fdbdfa9d0d18",
+        "runtimeHash": "sha256:f253125123a3ae60a5eb2e75c1da0a838b3d72c43cf9953002768174c9181eca",
+        "lodHash": "sha256:51679f157dc48e17a4d5faec6a53039dc16b706fc3462c548d7efa98de3fedf4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 11654,
+        "triangles": 11204,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          33.949999999999996,
-          21.7,
-          58.8
+          48.5,
+          31,
+          84
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          5.5,
           0
         ],
         "graphReads": {
@@ -368,12 +375,12 @@
           "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0,
@@ -388,27 +395,27 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:ddfea21cd45830f3aa0a0d3d38f3c5e0bbec34be05256384be2ac9c9eb4763cf",
+      "hash": "sha256:4c20ecd8ebe445d77f3b0339c7ceee6ba53b7b91b1ac5ed12248be39673dbfba",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_skate_park",
-        "runtimeHash": "sha256:de6f27098675fbd2d52d837106242a6450818724e12514ab35a4e4fbda98d4be",
-        "lodHash": "sha256:3cb796ec83de21be1ef59f256217bcd9d656214df673019fade8fdbdfa9d0d18",
+        "runtimeHash": "sha256:f253125123a3ae60a5eb2e75c1da0a838b3d72c43cf9953002768174c9181eca",
+        "lodHash": "sha256:51679f157dc48e17a4d5faec6a53039dc16b706fc3462c548d7efa98de3fedf4",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 11654,
+        "triangles": 11204,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          33.949999999999996,
-          21.7,
-          58.8
+          48.5,
+          31,
+          84
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          5.5,
           0
         ],
         "graphReads": {
@@ -418,12 +425,12 @@
           "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0,
@@ -438,27 +445,27 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:2904a763f5c1b878705441418bfc5569e00ef5db109c7b67a6eb92cefd3032fc",
+      "hash": "sha256:7b15d111a0083fbb07fea93734fe52535d3a8e9ff747e60697136325d3224bea",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_skate_park",
-        "runtimeHash": "sha256:de6f27098675fbd2d52d837106242a6450818724e12514ab35a4e4fbda98d4be",
-        "lodHash": "sha256:3cb796ec83de21be1ef59f256217bcd9d656214df673019fade8fdbdfa9d0d18",
+        "runtimeHash": "sha256:f253125123a3ae60a5eb2e75c1da0a838b3d72c43cf9953002768174c9181eca",
+        "lodHash": "sha256:51679f157dc48e17a4d5faec6a53039dc16b706fc3462c548d7efa98de3fedf4",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 11654,
+        "triangles": 11204,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          33.949999999999996,
-          21.7,
-          58.8
+          48.5,
+          31,
+          84
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          5.5,
           0
         ],
         "graphReads": {
@@ -468,12 +475,12 @@
           "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0,
@@ -488,11 +495,11 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:9ed959da10fa308e23ee062a690bb95156152a1f2c4dfb7dfb798b5a9b54e66d",
+      "hash": "sha256:ea1af6a357e1a2d6477421e590c3501d1bd3ecd09574512361fb37879d7d6322",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_skate_park",
-        "runtimeHash": "sha256:de6f27098675fbd2d52d837106242a6450818724e12514ab35a4e4fbda98d4be",
-        "lodHash": "sha256:b56144d1fb1b8cee7be9aab45523e4ebd3770ed7a224e113a436b8843db71d79",
+        "runtimeHash": "sha256:f253125123a3ae60a5eb2e75c1da0a838b3d72c43cf9953002768174c9181eca",
+        "lodHash": "sha256:8f5785fadc608e6227de49e8f5d64cacd2bbdaa8455e8908e69bd1adfee278c5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -502,13 +509,13 @@
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          67.89999999999999,
-          35,
-          117.6
+          97,
+          50,
+          168
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          5.5,
           0
         ],
         "graphReads": {
@@ -518,12 +525,12 @@
           "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0,
@@ -538,11 +545,11 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:9ecdb37c41a6866e548c1b04f86ace689d8f9e04ba24b71869036263f4a730a1",
+      "hash": "sha256:b14433df9314e69f1d24e25340b61975587eb837f1a7075313d2ee3f76056b84",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_skate_park",
-        "runtimeHash": "sha256:de6f27098675fbd2d52d837106242a6450818724e12514ab35a4e4fbda98d4be",
-        "lodHash": "sha256:b56144d1fb1b8cee7be9aab45523e4ebd3770ed7a224e113a436b8843db71d79",
+        "runtimeHash": "sha256:f253125123a3ae60a5eb2e75c1da0a838b3d72c43cf9953002768174c9181eca",
+        "lodHash": "sha256:8f5785fadc608e6227de49e8f5d64cacd2bbdaa8455e8908e69bd1adfee278c5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -552,13 +559,13 @@
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          67.89999999999999,
-          35,
-          117.6
+          97,
+          50,
+          168
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          5.5,
           0
         ],
         "graphReads": {
@@ -568,12 +575,12 @@
           "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0,
@@ -588,11 +595,11 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:67fa9827a28b4c6778475b7facaea543e3b34b153b06870cf14493ebd7dcb979",
+      "hash": "sha256:bd9b37ad72d2ebc3a300b570f93b7c1a3a594e9f05d286e9cd8760b241d66d0d",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_skate_park",
-        "runtimeHash": "sha256:de6f27098675fbd2d52d837106242a6450818724e12514ab35a4e4fbda98d4be",
-        "lodHash": "sha256:b56144d1fb1b8cee7be9aab45523e4ebd3770ed7a224e113a436b8843db71d79",
+        "runtimeHash": "sha256:f253125123a3ae60a5eb2e75c1da0a838b3d72c43cf9953002768174c9181eca",
+        "lodHash": "sha256:8f5785fadc608e6227de49e8f5d64cacd2bbdaa8455e8908e69bd1adfee278c5",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -602,13 +609,13 @@
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          67.89999999999999,
-          35,
-          117.6
+          97,
+          50,
+          168
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          5.5,
           0
         ],
         "graphReads": {
@@ -618,12 +625,12 @@
           "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0,
@@ -638,11 +645,11 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:3f9094542c8d07a40a21f2af887e1f39b274392d45eab11313e893c60ad9b61e",
+      "hash": "sha256:0e3efe4c394450bee92dc95761c95b8b4c1bbe6ce2d2e9bb82624a2b03c1db01",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_skate_park",
-        "runtimeHash": "sha256:de6f27098675fbd2d52d837106242a6450818724e12514ab35a4e4fbda98d4be",
-        "lodHash": "sha256:b56144d1fb1b8cee7be9aab45523e4ebd3770ed7a224e113a436b8843db71d79",
+        "runtimeHash": "sha256:f253125123a3ae60a5eb2e75c1da0a838b3d72c43cf9953002768174c9181eca",
+        "lodHash": "sha256:8f5785fadc608e6227de49e8f5d64cacd2bbdaa8455e8908e69bd1adfee278c5",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -652,13 +659,13 @@
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          67.89999999999999,
-          35,
-          117.6
+          97,
+          50,
+          168
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          5.5,
           0
         ],
         "graphReads": {
@@ -668,12 +675,12 @@
           "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0,
@@ -688,11 +695,11 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:a0d017b0e7b293c4ad2b47f2ea92fb4e1e39779553afacc816fe9e2efcb2f6a6",
+      "hash": "sha256:347d57ed76c8d702afe55f270993c7a1fb8c9c9bcf0b117d0c72941c407cde3f",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_skate_park",
-        "runtimeHash": "sha256:de6f27098675fbd2d52d837106242a6450818724e12514ab35a4e4fbda98d4be",
-        "lodHash": "sha256:b56144d1fb1b8cee7be9aab45523e4ebd3770ed7a224e113a436b8843db71d79",
+        "runtimeHash": "sha256:f253125123a3ae60a5eb2e75c1da0a838b3d72c43cf9953002768174c9181eca",
+        "lodHash": "sha256:8f5785fadc608e6227de49e8f5d64cacd2bbdaa8455e8908e69bd1adfee278c5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -702,13 +709,13 @@
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          67.89999999999999,
-          35,
-          117.6
+          97,
+          50,
+          168
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          5.5,
           0
         ],
         "graphReads": {
@@ -718,12 +725,12 @@
           "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0,
@@ -738,23 +745,23 @@
     },
     {
       "path": "medium-fi/eye-30m.png",
-      "hash": "sha256:4de7aecbe28187fa11d41881034e89e9a5cd39a67aeba1101fa482f96e38385f",
+      "hash": "sha256:64b54a1a0d6e920e628b3930044aeeb4608df8ef0201bc7a5bc21b59336aafae",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_skate_park",
-        "runtimeHash": "sha256:de6f27098675fbd2d52d837106242a6450818724e12514ab35a4e4fbda98d4be",
-        "lodHash": "sha256:47106df1e1314d671859608b032eab84b1a8bc4fea2d831473b96193b83756c5",
+        "runtimeHash": "sha256:f253125123a3ae60a5eb2e75c1da0a838b3d72c43cf9953002768174c9181eca",
+        "lodHash": "sha256:51679f157dc48e17a4d5faec6a53039dc16b706fc3462c548d7efa98de3fedf4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 12164,
+        "triangles": 11204,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          -18,
+          0,
           1.7,
-          24
+          30
         ],
         "lookAt": [
           0,
@@ -768,12 +775,12 @@
           "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0,
@@ -788,17 +795,17 @@
     },
     {
       "path": "medium-fi/half-pipe.png",
-      "hash": "sha256:720b787cd654a038c826d09e93f7a5b8951a31bc080771163130f80c5fde69d4",
+      "hash": "sha256:f19e6ff073b1a2661341b7bc1b7ad54d80320b4f0882d6ff355f9f9274bcadd0",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_skate_park",
-        "runtimeHash": "sha256:de6f27098675fbd2d52d837106242a6450818724e12514ab35a4e4fbda98d4be",
-        "lodHash": "sha256:47106df1e1314d671859608b032eab84b1a8bc4fea2d831473b96193b83756c5",
+        "runtimeHash": "sha256:f253125123a3ae60a5eb2e75c1da0a838b3d72c43cf9953002768174c9181eca",
+        "lodHash": "sha256:51679f157dc48e17a4d5faec6a53039dc16b706fc3462c548d7efa98de3fedf4",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 12164,
+        "triangles": 11204,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -818,12 +825,12 @@
           "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0,
@@ -838,11 +845,11 @@
     },
     {
       "path": "medium-fi/aerial-300m.png",
-      "hash": "sha256:17fe35e1cf385c4e70aa162ce82ffdd31f6a38021b7135d86e74a5f5799954c3",
+      "hash": "sha256:98f2e6ed0b8e73eb3a9aa2ea3c7d2bdf940a8c9abfeef4ba1e96feb3d7d7b0a1",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_skate_park",
-        "runtimeHash": "sha256:de6f27098675fbd2d52d837106242a6450818724e12514ab35a4e4fbda98d4be",
-        "lodHash": "sha256:b56144d1fb1b8cee7be9aab45523e4ebd3770ed7a224e113a436b8843db71d79",
+        "runtimeHash": "sha256:f253125123a3ae60a5eb2e75c1da0a838b3d72c43cf9953002768174c9181eca",
+        "lodHash": "sha256:8f5785fadc608e6227de49e8f5d64cacd2bbdaa8455e8908e69bd1adfee278c5",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -868,12 +875,12 @@
           "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0,
@@ -888,11 +895,11 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:d27f4363420c2593049f96414f0702ad07ae1015304313a55bde12879c6bf4f7",
+      "hash": "sha256:91d9838eb8c88d25bfee0a5090c4bd8ed0ad45dd40b96071dee1cf2714700a1e",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_skate_park",
-        "runtimeHash": "sha256:de6f27098675fbd2d52d837106242a6450818724e12514ab35a4e4fbda98d4be",
-        "lodHash": "sha256:b56144d1fb1b8cee7be9aab45523e4ebd3770ed7a224e113a436b8843db71d79",
+        "runtimeHash": "sha256:f253125123a3ae60a5eb2e75c1da0a838b3d72c43cf9953002768174c9181eca",
+        "lodHash": "sha256:8f5785fadc608e6227de49e8f5d64cacd2bbdaa8455e8908e69bd1adfee278c5",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -902,13 +909,13 @@
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          33.949999999999996,
-          21.7,
-          58.8
+          48.5,
+          31,
+          84
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          5.5,
           0
         ],
         "graphReads": {
@@ -918,12 +925,12 @@
           "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0,
@@ -938,27 +945,27 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:c1ab71f31fc73de90f5d687582ea7d81065ffea7ba424528fad1ddd55503b559",
+      "hash": "sha256:4c9ed8e2a14b11dbb54904f5ce47033ebe649f24985cb50d49419d10e2bdccfa",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_skate_park",
-        "runtimeHash": "sha256:de6f27098675fbd2d52d837106242a6450818724e12514ab35a4e4fbda98d4be",
-        "lodHash": "sha256:3cb796ec83de21be1ef59f256217bcd9d656214df673019fade8fdbdfa9d0d18",
+        "runtimeHash": "sha256:f253125123a3ae60a5eb2e75c1da0a838b3d72c43cf9953002768174c9181eca",
+        "lodHash": "sha256:51679f157dc48e17a4d5faec6a53039dc16b706fc3462c548d7efa98de3fedf4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 11654,
+        "triangles": 11204,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          33.949999999999996,
-          21.7,
-          58.8
+          48.5,
+          31,
+          84
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          5.5,
           0
         ],
         "graphReads": {
@@ -968,12 +975,12 @@
           "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0,
@@ -988,27 +995,27 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:fabd863d52d1a8675a407633c12c5665228f8a06cfb96d3abaa2b12f5078a9bc",
+      "hash": "sha256:5dd8872ff035339cfed07425d68e17e26555e0eb9a4165b80e6d7044b2a7d653",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_skate_park",
-        "runtimeHash": "sha256:de6f27098675fbd2d52d837106242a6450818724e12514ab35a4e4fbda98d4be",
-        "lodHash": "sha256:47106df1e1314d671859608b032eab84b1a8bc4fea2d831473b96193b83756c5",
+        "runtimeHash": "sha256:f253125123a3ae60a5eb2e75c1da0a838b3d72c43cf9953002768174c9181eca",
+        "lodHash": "sha256:51679f157dc48e17a4d5faec6a53039dc16b706fc3462c548d7efa98de3fedf4",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 12164,
+        "triangles": 11204,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          33.949999999999996,
-          21.7,
-          58.8
+          48.5,
+          31,
+          84
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          5.5,
           0
         ],
         "graphReads": {
@@ -1018,12 +1025,12 @@
           "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0,
@@ -1038,27 +1045,27 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:b97b3a478f27e9ca724a130d6b77e61fd634f7922e238246baf8d82f8e64e39d",
+      "hash": "sha256:90fc8a06c0d999fc7aca270c17d86c3588951132b9b453eee8017a03c024c635",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_skate_park",
-        "runtimeHash": "sha256:de6f27098675fbd2d52d837106242a6450818724e12514ab35a4e4fbda98d4be",
-        "lodHash": "sha256:47106df1e1314d671859608b032eab84b1a8bc4fea2d831473b96193b83756c5",
+        "runtimeHash": "sha256:f253125123a3ae60a5eb2e75c1da0a838b3d72c43cf9953002768174c9181eca",
+        "lodHash": "sha256:51679f157dc48e17a4d5faec6a53039dc16b706fc3462c548d7efa98de3fedf4",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 12164,
+        "triangles": 11204,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          33.949999999999996,
-          21.7,
-          58.8
+          48.5,
+          31,
+          84
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          5.5,
           0
         ],
         "graphReads": {
@@ -1068,12 +1075,12 @@
           "molen.worldgen.material.shingle_asphalt": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.metal_stainless": 1
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0,

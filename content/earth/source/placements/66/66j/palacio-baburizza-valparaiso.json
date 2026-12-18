@@ -9,12 +9,12 @@
   "heading": 0,
   "orientation": "fixed",
   "datum": "sea-level",
-  "elevation": 53.859,
+  "elevation": 49.5,
   "bounds": [
-    -71.629052638884,
-    -33.04048467585694,
-    -71.62863358671027,
-    -33.04021408051473
+    -71.6290494604282,
+    -33.04048450015629,
+    -71.62863497096255,
+    -33.04020968011691
   ],
   "minLevel": 14,
   "status": "preview",
@@ -77,34 +77,66 @@
         12.504295761844803
       ],
       [
-        -16.70877499173925,
-        -3.5477929428052097
+        -10.43294971060834,
+        5.35241112002102
       ],
       [
-        -5.912679933744549,
-        -12.504331025812286
+        -3.8777972379759458,
+        -0.08580264575841046
       ],
       [
-        -2.023656818754631,
-        -7.816552908525114
+        -5.638080402495193,
+        -1.8737738062143574
       ],
       [
-        3.3388772396572097,
-        -12.265359653702973
+        -11.8084183331172,
+        3.245194335856093
       ],
       [
-        7.1100511693444,
-        -7.719635418757836
+        -16.38515456086724,
+        -1.4035306813293662
       ],
       [
-        11.052046404335883,
-        -10.989950310908448
+        -6.289708301739282,
+        -9.778804185231419
+      ],
+      [
+        -4.529425137220036,
+        -7.990833024775473
+      ],
+      [
+        1.2427929929357706,
+        -12.77951738041018
+      ],
+      [
+        5.819529220685812,
+        -8.130792363224721
+      ],
+      [
+        6.0119364916910065,
+        -8.290415175079211
+      ],
+      [
+        4.744532613237148,
+        -9.577754410607492
+      ],
+      [
+        7.707604586717128,
+        -12.035945713166642
+      ],
+      [
+        8.975008465170987,
+        -10.748606477638361
+      ],
+      [
+        9.667674640789684,
+        -11.323248600314525
       ]
     ],
     "minHeight": 0.82,
     "preservePaving": true,
-    "basis": "Clip ground above the ground-floor cap only inside the building footprint, so the coarse elevation tiles never rise into it. Keep Montealegre, Paseo Yugoslavo, the garden and the funicular."
+    "basis": "Cap the ground inside the estimated structure and porch. Keep the open court, street paving, garden and funicular grade."
   },
   "source": "https://www.openstreetmap.org/way/334756681",
-  "note": "Approximate placement (2026-12-16): the model is laid out on OpenStreetMap's palace outline (way/334756681 v8) by registering the two Montealegre corners of the published restoration plan to the outline's east and south corner nodes; the anchor is the centre of the resulting footprint. The outline also covers the garden. Ground: the earlier offset above the elevation tiles (2.50 m) is kept."
+  "note": "Approximate model fit. The model height is the mean of two lower Montealegre raw DEM samples rounded to 0.1 m. The garden door is set 1.2 m above the modeled bottom of its stair. The uphill sills follow the independent Montealegre west sample, with stepped spacing. The tile resolution smooths local paving and stairs. Vertical registration is approximate."
 }

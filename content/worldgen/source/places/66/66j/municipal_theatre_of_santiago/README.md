@@ -26,4 +26,4 @@ Full physical old theatre exterior retained: central front/auditorium/stage/side
 
 Main heights/roof material and fine ornament are bounded estimates from uncolored original engraving. No proposednewplanheight transfer, current1873state claim, source terrain cutout or artificial broad sitepad.
 
-Build: `node content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 29932 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/66/66j/municipal_theatre_of_santiago/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 30054 triangles; 6 materials; no embedded photographs.

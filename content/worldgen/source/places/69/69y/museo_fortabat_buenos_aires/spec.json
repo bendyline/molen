@@ -6,40 +6,49 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -58.36499,
-    "latitude": -34.59954
+    "longitude": -58.36499774409019,
+    "latitude": -34.59954820536206
   },
-  "visualBrief": "A long glazed vault with exposed ribs and twelve partial aluminum shades sits above terraces on the Dock 4 waterfront. A solid concrete spine forms the street wall.",
+  "visualBrief": "Twelve silver sunshades cover the dock-facing barrel vault. A pale concrete spine shelters a through-passage and a glazed entry bay on the street side.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces west-southwest across Dock 4. The street wall faces Olga Cossettini opposite the water.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +Z faces the quay and Dique 4. Local +X follows the building towards the south-southeast.",
+    "origin": "Reference point of the existing Dock 4 preview."
   },
   "sourceFacts": {
     "architectPublishedGrossSquareMeters": 6920,
     "operableRoofLouvers": 12,
     "museumOpened": 2008
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original geometry derived from the direct ODbL building outline, published counts and commercially reusable photographs.",
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Museo_Fortabat_I.jpg",
+    "https://commons.wikimedia.org/wiki/File:Museo_Fortabat_II.jpg",
+    "https://commons.wikimedia.org/wiki/File:Museo_Fortabat_III.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fortabat_Museum_at_Puerto_Madero.jpg",
     "https://vinoly.com/works/coleccion-de-arte-amalia-lacroze-de-fortabat/",
-    "https://vinoly.com/wp-content/uploads/2016/07/2016_0426_RVA_ColeccionFortabat_FINAL.pdf#page=1",
-    "https://turismo.buenosaires.gob.ar/en/otros-establecimientos/amalia-lacroze-de-fortabat-art-collection",
-    "https://documentosboletinoficial.buenosaires.gob.ar/publico/20130910ax.pdf#page=51",
-    "https://mapcarta.com/es/W53638821",
-    "https://whc.unesco.org/en/list/1681/maps/"
+    "https://www.as-coa.org/articles/coleccion-fortabat-opens-buenos-aires",
+    "https://www.openstreetmap.org/way/53638821",
+    "https://www.openstreetmap.org/relation/2364162",
+    "https://www.openstreetmap.org/way/22100504",
+    "https://www.openstreetmap.org/way/489508972",
+    "https://api.openstreetmap.org/api/0.6/map.json?bbox=-58.3682,-34.60135,-58.3629,-34.5979",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/11071/19744.png",
+    "https://build.protomaps.com/20261208.pmtiles",
+    "https://data.buenosaires.gob.ar/es/dataset/elevacion-terreno",
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -58.36499,
-      -34.59954
+      -58.36499774409019,
+      -34.59954820536206
     ],
-    "heading": -1.27,
+    "heading": -1.477659971151499,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/es/W53638821",
+    "source": "https://www.openstreetmap.org/way/53638821",
     "sourceDocument": "site-reference.json",
-    "note": "The named OpenStreetMap museum way supplies the draft anchor. The municipal Dock 4 east-bank plan and the architect’s description identify the vault’s water side and the opposite service spine. The heading approximately follows the dock edge and awaits a footprint and grade fit."
+    "note": "The retained pose follows direct OSM way 53638821 v19. The existing exact-site mask covers 99.56% of that version and removes only the archived museum extrusion. The upright shell envelope has 95.97% area overlap by intersection over union. The apron maintains about 10.14 m clearance from the mapped water edge. The bounded street landing ties the modeled stairs into the archived approach. The dated archive is an approximate preview of the unchanged placed model. The municipal contours leave threshold elevations unresolved. Landings, water level and nearby quay grade are approximate."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -52,7 +61,7 @@
         "errorMeters": 3,
         "surfaces": {
           "stone": {
-            "graph": "concrete_plain",
+            "graph": "concrete_panel",
             "slot": "wall",
             "roughness": 0.89,
             "metallic": 0
@@ -74,6 +83,21 @@
             "slot": "window",
             "roughness": 0.24,
             "metallic": 0.15
+          },
+          "vaultGlass": {
+            "localRef": "palette:#e8f2ff",
+            "name": "Clear vaulted glazing",
+            "slot": "window",
+            "roughness": 0.28,
+            "metallic": 0.06,
+            "doubleSided": true,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.91,
+              0.95,
+              1,
+              0.58
+            ]
           }
         }
       }
@@ -82,65 +106,79 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The twelve shading panels are shown at one partly retracted position. The vault dimensions, ribs, terraces and breezeway widths are photo-based estimates.",
-    "The model covers the ground and upper exterior. The below-grade galleries, shoreline, docks and moving mechanisms are outside its scope."
+    "Roof and stair proportions are representative. Twelve shades cover most of the dock-facing roof in one fixed daylight position. Regular structural and window spacing stands in for individual fabricated members. The model covers the exterior envelope, terraces and passage.",
+    "The dated archive is an approximate preview of the unchanged placed model. The municipal contours leave threshold elevations unresolved. Landings, water level and nearby quay grade are approximate."
   ],
   "qaCameras": [
     {
-      "name": "across-the-dock",
+      "name": "dock-approach",
       "position": [
-        55,
-        36,
-        91
+        -49,
+        19,
+        79
       ],
       "lookAt": [
         1,
-        6,
+        6.5,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "covered-passage",
+      "position": [
+        -4.5,
+        2.2,
+        -31
+      ],
+      "lookAt": [
+        -3,
+        3.3,
+        -4
+      ],
+      "fov": 56
+    },
+    {
+      "name": "low-vault-from-water",
+      "position": [
+        47,
+        5.7,
+        82
+      ],
+      "lookAt": [
+        1,
+        7.2,
+        5
+      ],
+      "fov": 49
+    },
+    {
+      "name": "asymmetric-vault-ends",
+      "position": [
+        59,
+        33,
+        -33
+      ],
+      "lookAt": [
+        7,
+        6.8,
         0
       ],
       "fov": 55
     },
     {
-      "name": "vault-and-shades",
+      "name": "overlapping-sunshades",
       "position": [
-        37,
-        99,
-        21
-      ],
-      "lookAt": [
-        2,
-        7,
-        -1
-      ],
-      "fov": 58
-    },
-    {
-      "name": "along-the-esplanade",
-      "position": [
-        -63,
-        5,
-        35
-      ],
-      "lookAt": [
-        -4,
-        8,
-        4
-      ],
-      "fov": 67
-    },
-    {
-      "name": "street-spine",
-      "position": [
-        -71,
-        33,
-        -65
+        -20,
+        103,
+        45
       ],
       "lookAt": [
         0,
         7,
         0
       ],
-      "fov": 58
+      "fov": 48
     }
   ],
   "importOptions": {
@@ -148,24 +186,24 @@
   },
   "size": [
     94,
-    16.569999933242798,
-    27.049999237060547
+    16.379428148269653,
+    27.799999237060547
   ],
   "actualBounds": {
     "min": [
       -45.70000076293945,
       -1.4500000476837158,
-      -13.229999542236328
+      -13.979999542236328
     ],
     "max": [
       48.29999923706055,
-      15.119999885559082,
+      14.929428100585938,
       13.819999694824219
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -181,10 +219,20 @@
     }
   ],
   "mesh": {
-    "triangles": 4538,
-    "vertices": 12010,
-    "materials": 4,
-    "bytes": 489660,
-    "sha256": "sha256:50c8238d344a139a35381da4b06ce10055471fcdd41215fc723a9b0a2916e036"
+    "triangles": 5602,
+    "vertices": 14362,
+    "materials": 5,
+    "bytes": 587464,
+    "sha256": "sha256:3295c9e69112f5880f234542ba7c936ace98c8b046228eb76da8df53411572fa"
+  },
+  "mediumFiContext": {
+    "scale": 0.84,
+    "focus": {
+      "center": [
+        0,
+        5,
+        0
+      ]
+    }
   }
 }

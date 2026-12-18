@@ -16,6 +16,7 @@ import {
   verticalFrame,
 } from './attraction-structure-kit.mjs';
 import { beam, beamPath, cross, normalFor, normalize } from './authored-structure-mesh.mjs';
+import { tubePath } from './structure-mesh.mjs';
 
 const palette = {
   water: '#3fa5d1',
@@ -141,6 +142,16 @@ const kids = circle2(36, 16, 4, 24);
 const splash = rect(25, -5, 35, 3);
 const riverOuter = riverLoop(13.5);
 const riverInner = riverLoop(10.5);
+// Terrain cutout rings have no holes. Cut the river in four adjoining spans and keep its island.
+const riverCuts = Array.from({ length: 4 }, (_, i) => {
+  const span = riverOuter.length / 4;
+  const stations = Array.from({ length: span + 1 }, (_, j) => (i * span + j) % riverOuter.length);
+  return [...stations.map((j) => riverOuter[j]), ...stations.reverse().map((j) => riverInner[j])];
+});
+const bridges = [
+  [-29 + 2.3 * Math.cos((12 * Math.PI) / 32) + 12, -13],
+  [-29 + 2.3 * Math.cos((8 * Math.PI) / 32) - 12, 7],
+];
 const basins = [
   { lip: lagoon, surround: inset(lagoon, 6, 5, 1.075, 1.12) },
   { lip: splash, surround: rect(24.15, -5.85, 35.85, 3.85) },
@@ -272,7 +283,7 @@ function beach(out) {
   face(out, 'paving', [...a.soffit, a.back[1], a.back[0]], [-1, 0, 0], c.band);
 }
 
-function bridge(out, cx, cz) {
+function bridge(out, cx, cz, rails = true) {
   const stations = [
     [-5.8, 0.03],
     [-2.9, 1.16],
@@ -284,6 +295,7 @@ function bridge(out, cx, cz) {
   ];
   const profile = [...stations, ...stations.map(([x, y]) => [x, y - 0.22]).reverse()];
   plate(out, 'paving', verticalFrame([cx, 0, cz], [0, 0, -1]), profile, [], 2.5, c.white);
+  if (!rails) return;
   for (const dz of [-1.19, 1.19]) {
     for (const [x, y] of stations)
       box(
@@ -421,16 +433,17 @@ function palm(out, x, z, h, phase, base) {
   }
 }
 
+const islandPalms = [
+  [-32, -18, 6.3, 1],
+  [-26, -15, 5.1, 4],
+  [-29, -6, 7.3, 2],
+  [-24, 4, 5.8, 5],
+  [-32, 11, 6.7, 3],
+  [-28, 17, 5.2, 0.7],
+];
+
 function planting(out) {
-  for (const [x, z, h, p] of [
-    [-32, -18, 6.3, 1],
-    [-26, -15, 5.1, 4],
-    [-29, -6, 7.3, 2],
-    [-24, 4, 5.8, 5],
-    [-32, 11, 6.7, 3],
-    [-28, 17, 5.2, 0.7],
-  ])
-    palm(out, x, z, h, p, 0);
+  for (const [x, z, h, p] of islandPalms) palm(out, x, z, h, p, 0);
   for (const [x, z, h, p] of [
     [-19, 27, 5.2, 1],
     [20, 26, 6.2, 3],
@@ -517,16 +530,18 @@ const flumes = [
     ],
   },
 ];
+function flumePosition(route, t) {
+  const [x, z] = flumePoint(route, t);
+  const clamped = Math.max(0, Math.min(1, t));
+  const drop = 1 - clamped * clamped * (3 - 2 * clamped);
+  return [x, 0.41 + 14.06 * drop, z];
+}
+
 function slide(out, { tint, route }) {
   const length = 23,
     sides = 24,
     cut = length - 2;
-  const position = (t) => {
-    const [x, z] = flumePoint(route, t);
-    const clamped = Math.max(0, Math.min(1, t));
-    const drop = 1 - clamped * clamped * (3 - 2 * clamped);
-    return [x, 0.41 + 14.06 * drop, z];
-  };
+  const position = (t) => flumePosition(route, t);
   const levels = [];
   for (let j = 0; j <= length; j++) {
     const t = j / length,
@@ -592,6 +607,19 @@ function slide(out, { tint, route }) {
   }
 }
 
+function towerRoof(out) {
+  // A gull-wing sunshade leaves the launch mouths and structure visible at a distance.
+  const roof = [
+    [-30.15, 17.57],
+    [-26.4, 16.82],
+    [-22.0, 17.7],
+    [-22.0, 17.49],
+    [-26.4, 16.61],
+    [-30.15, 17.36],
+  ];
+  sweep(out, 'finish', roof, 24.05, 31.95, c.marine);
+}
+
 function tower(out) {
   for (const x of [25.12, 30.88])
     for (const z of [-28.88, -23.12]) {
@@ -643,16 +671,7 @@ function tower(out) {
     box(out, 'finish', [27.98, y + 0.02, -29.05], [28.02, y + 2.02, -29.0], c.white);
   }
   box(out, 'finish', [27.2, 0.02, -32.05], [28.8, 2.12, -31.98], c.marine);
-  // A gull-wing sunshade leaves the launch mouths and structure visible at a distance.
-  const roof = [
-    [-30.15, 17.57],
-    [-26.4, 16.82],
-    [-22.0, 17.7],
-    [-22.0, 17.49],
-    [-26.4, 16.61],
-    [-30.15, 17.36],
-  ];
-  sweep(out, 'finish', roof, 24.05, 31.95, c.marine);
+  towerRoof(out);
   for (const x of [25.12, 30.88])
     beam(out, 'finish', [x, 16.82, -29.6], [x, 16.82, -22.4], 0.13, 0.19, c.white);
   for (const flume of flumes) slide(out, flume);
@@ -792,8 +811,7 @@ function build(out) {
   deck(out);
   pools(out);
   beach(out);
-  bridge(out, -29 + 2.3 * Math.cos((12 * Math.PI) / 32) + 12, -13);
-  bridge(out, -29 + 2.3 * Math.cos((8 * Math.PI) / 32) - 12, 7);
+  for (const [x, z] of bridges) bridge(out, x, z);
   fountain(out, 34.55, 15.6, 2.1, 0.96, c.red);
   fountain(out, 37.55, 16.4, 1.52, 0.77, c.yellow);
   planting(out);
@@ -802,9 +820,52 @@ function build(out) {
   perimeter(out);
 }
 
+export function buildWaterParkSkyline(out) {
+  const site = rect(-48, -36, 48, 36);
+  flat(out, 'paving', site, [lagoon, splash, kids, riverOuter], 0, 1, c.deck);
+  sides(out, 'paving', site, site, -0.3, 0, 1, c.band);
+  flat(out, 'paving', riverInner, [], 0, 1, c.grass);
+  flat(out, 'water', riverOuter, [riverInner], waterY, 1, c.water);
+  flat(out, 'water', lagoon, [], waterY, 1, c.water);
+  flat(out, 'water', splash, [], waterY, 1, c.water);
+  flat(out, 'water', kids, [], waterY, 1, c.shallows);
+  for (const [x, z] of bridges) bridge(out, x, z, false);
+  for (const i of [0, 2, 4]) {
+    const [x, z, h, phase] = islandPalms[i];
+    const crown = [x, h, z];
+    tube(out, 'paving', [x, 0, z], crown, 0.17, c.trunk, 3);
+    for (let blade = 0; blade < 5; blade++) {
+      const a = phase + (blade * tau) / 5;
+      const u = Math.cos(a),
+        v = Math.sin(a);
+      const left = [x + u - v * 0.48, h + 0.42, z + v + u * 0.48];
+      const right = [x + u + v * 0.48, h + 0.42, z + v - u * 0.48];
+      const tip = [x + 2.25 * u, h - 0.32, z + 2.25 * v];
+      face(out, 'paving', [crown, left, right], [0, 1, 0], c.palm);
+      face(out, 'paving', [left, tip, right], [0, 1, 0], c.leaf);
+    }
+  }
+
+  box(out, 'paving', [-15, -0.16, 23], [-3.1, 3.54, 31], c.coral);
+  box(out, 'paving', [3.1, -0.16, 23], [15, 3.54, 31], c.coral);
+  box(out, 'paving', [-15.2, 3.52, 22.8], [15.2, 3.86, 31.2], c.marine);
+  box(out, 'paving', [26.75, -0.05, -32], [29.25, 15.65, -29.09], c.coral);
+  for (const x of [25.12, 30.88])
+    for (const z of [-28.88, -23.12])
+      box(out, 'finish', [x - 0.15, -0.05, z - 0.15], [x + 0.15, 17.05, z + 0.15], c.white);
+  for (const y of [7, 14]) box(out, 'finish', [24.8, y - 0.29, -29.2], [31.2, y, -22.8], c.white);
+  towerRoof(out);
+  for (const { tint, route } of flumes) {
+    const path = Array.from({ length: 13 }, (_, i) => flumePosition(route, i / 12));
+    tubePath(out, 'finish', path, 0.48, tint, 5);
+  }
+}
+
 function outlineText(points) {
   return points.map((p) => '(' + p.map((v) => Number(v.toFixed(3))).join(',') + ')').join(' ');
 }
+
+const skylineSurface = { slot: 'wall', localRef: 'palette:#ffffff', roughness: 0.85, metallic: 0 };
 
 export const waterPark = {
   id: 'attraction_water_park',
@@ -850,7 +911,7 @@ export const waterPark = {
       outlineText(riverOuter) +
       ' and outside ' +
       outlineText(riverInner) +
-      '. Retain island terrain. Splash pool: ' +
+      '. To use model groundCutout rings, divide the river into four adjoining strips, each joining eight segments of the outer and inner outlines. Retain island terrain. Splash pool: ' +
       outlineText(splash) +
       '. Kids pool: ' +
       outlineText(kids) +
@@ -863,6 +924,20 @@ export const waterPark = {
     { name: 'slide-tower', position: [23.3, 1.7, 0.8], lookAt: [27, 8.8, -24] },
     { name: 'aerial-300m', position: [150, 120, 230], lookAt: [0, 2, 0], reviewLod: 'skyline' },
   ],
-  mediumFiContext: { scale: 0.35, neighborStyle: 'molen.worldgen.generic.house' },
+  runtimeLodOverlay: {
+    level: 'skyline',
+    module: 'packages/worldgen/scripts/attraction-water-park-model.mjs',
+    export: 'buildWaterParkSkyline',
+    errorMeters: 5,
+    surfaces: { paving: skylineSurface, finish: skylineSurface, water: skylineSurface },
+    caps: { district: { triangles: 3900, errorMeters: 0.7, prune: true } },
+  },
+  mediumFiContext: {
+    scale: 0.95,
+    neighborStyle: 'molen.worldgen.generic.house',
+    groundY: -0.025,
+    groundOpening: JSON.stringify(lagoon),
+    additionalGroundOpenings: JSON.stringify([splash, kids, ...riverCuts]),
+  },
   build,
 };

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.larco_museum",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.larco_museum",
-    "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2"
+    "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d"
   },
-  "sourceHash": "sha256:160ded0f9769ff5b534d7f1de49b6d01f686e2f57a3dcc739d7d1b2b5fc5c4a3",
-  "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:7c5d11bbcc55c12801089f9e12937b712a5525ba308fcd586723f67fa8da0fb9",
+  "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:87dab817131bbd52a69c7967d219c31ea5600940c3cc3bbf575e9cf2f06d6939",
-      "bytes": 43232,
-      "gzipBytes": 10770,
-      "triangles": 474,
-      "cpuBytes": 35964,
-      "gpuBytes": 35964,
+      "hash": "sha256:36fc1103069350bfa590ab475bd0cb3e747cdfc1f423e35fa0ce47ee07b341db",
+      "bytes": 46528,
+      "gzipBytes": 11412,
+      "triangles": 522,
+      "cpuBytes": 39276,
+      "gpuBytes": 39276,
       "errorMeters": 0.46,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:7b03d5425727251b596f3bdd80d2f2e15f80e53e4bacd93bda1e771124476bcf",
-      "bytes": 146988,
-      "gzipBytes": 34488,
-      "triangles": 1770,
-      "cpuBytes": 139644,
-      "gpuBytes": 139644,
+      "hash": "sha256:5891759ae731523c02bd83fd0d16f3796515874f2743f547823670c6b869ec54",
+      "bytes": 155916,
+      "gzipBytes": 36300,
+      "triangles": 1890,
+      "cpuBytes": 148572,
+      "gpuBytes": 148572,
       "errorMeters": 0.23,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:cb82fabf4f5951f720ebb2127bda94bb1f256ca1364f31d3080d6220c9df8ea4",
-      "bytes": 358892,
-      "gzipBytes": 82822,
-      "triangles": 4262,
-      "cpuBytes": 351516,
-      "gpuBytes": 351516,
+      "hash": "sha256:ae781e3bc83c67d1e487d072f2c0b6f1e1f5a30eedfd4f6961f6297835dc9064",
+      "bytes": 369068,
+      "gzipBytes": 84455,
+      "triangles": 4398,
+      "cpuBytes": 361692,
+      "gpuBytes": 361692,
       "errorMeters": 0.11,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:0267723399d9bb3646c59fea44f2453c3ec8e70ae65f1eda9a931a45e45c3b29",
-      "bytes": 443116,
-      "gzipBytes": 104449,
-      "triangles": 5198,
-      "cpuBytes": 435756,
-      "gpuBytes": 435756,
+      "hash": "sha256:79aed612755c98cb2fcd538a8771bfcac099e128ba8de3e25d09c4d2c3de09f9",
+      "bytes": 453308,
+      "gzipBytes": 106069,
+      "triangles": 5334,
+      "cpuBytes": 445932,
+      "gpuBytes": 445932,
       "errorMeters": 0.051,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:4dc6aa95388b7f2b05b057e68157507431f3a8bf41866cc59052eec328f08954",
+      "hash": "sha256:2eac9927382b6acc4ce9177b5ec12cc34e5e7857169bd4c7f193031f4eadfb51",
       "state": {
         "assetId": "molen.worldgen.structure.larco_museum",
-        "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2",
-        "lodHash": "sha256:0267723399d9bb3646c59fea44f2453c3ec8e70ae65f1eda9a931a45e45c3b29",
+        "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+        "lodHash": "sha256:79aed612755c98cb2fcd538a8771bfcac099e128ba8de3e25d09c4d2c3de09f9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 44208,
+        "triangles": 44344,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.terrain.json",
@@ -144,22 +151,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:d51abb71e97ddd3455614fbb965f0862bf53c0e422702d7278d263e79a87c4df",
+      "hash": "sha256:a65594602d363b60d97678843b8c7d36560992d09383aaf7dacf71cdfe36d949",
       "state": {
         "assetId": "molen.worldgen.structure.larco_museum",
-        "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2",
-        "lodHash": "sha256:0267723399d9bb3646c59fea44f2453c3ec8e70ae65f1eda9a931a45e45c3b29",
+        "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+        "lodHash": "sha256:79aed612755c98cb2fcd538a8771bfcac099e128ba8de3e25d09c4d2c3de09f9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44208,
+        "triangles": 44344,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.terrain.json",
@@ -196,22 +203,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:ed3173c5d20a539f4b761d7f59f2871654164aaeb729facc75995e33b20eeca0",
+      "hash": "sha256:5290ed47bfdbd95319734807506160cff55556bd42781707b2f4bb2dadcc0496",
       "state": {
         "assetId": "molen.worldgen.structure.larco_museum",
-        "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2",
-        "lodHash": "sha256:0267723399d9bb3646c59fea44f2453c3ec8e70ae65f1eda9a931a45e45c3b29",
+        "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+        "lodHash": "sha256:79aed612755c98cb2fcd538a8771bfcac099e128ba8de3e25d09c4d2c3de09f9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 44208,
+        "triangles": 44344,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.terrain.json",
@@ -248,22 +255,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:65a5b157c801bec5e81b59fe151781bbd581a73011b6eb97922a19d29bb657dd",
+      "hash": "sha256:a68f04f5981300c1b9340ddd6fa7cb163987f197ce8f3814bd11481e02de5073",
       "state": {
         "assetId": "molen.worldgen.structure.larco_museum",
-        "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2",
-        "lodHash": "sha256:0267723399d9bb3646c59fea44f2453c3ec8e70ae65f1eda9a931a45e45c3b29",
+        "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+        "lodHash": "sha256:79aed612755c98cb2fcd538a8771bfcac099e128ba8de3e25d09c4d2c3de09f9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44208,
+        "triangles": 44344,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.terrain.json",
@@ -300,22 +307,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:9dfafe4d7d196d8bfbba9d2bc54f8bb7d645c05bc10df1c606c0cc82dc74b9fe",
+      "hash": "sha256:4a36c7ab3d5ff8671d1ed30ef9c6ba1f21abf78765a2fbfcb1be562ba138a5f8",
       "state": {
         "assetId": "molen.worldgen.structure.larco_museum",
-        "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2",
-        "lodHash": "sha256:7b03d5425727251b596f3bdd80d2f2e15f80e53e4bacd93bda1e771124476bcf",
+        "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+        "lodHash": "sha256:5891759ae731523c02bd83fd0d16f3796515874f2743f547823670c6b869ec54",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40780,
+        "triangles": 40900,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.terrain.json",
@@ -352,22 +359,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:60163c750dfd1072d9d2a32b04827dc612208c49068cdfcd049cc3934d38d11a",
+      "hash": "sha256:093c5270158843c6af7b47628e57acf3ccb908b487cd42c85c93bcca597d1d67",
       "state": {
         "assetId": "molen.worldgen.structure.larco_museum",
-        "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2",
-        "lodHash": "sha256:7b03d5425727251b596f3bdd80d2f2e15f80e53e4bacd93bda1e771124476bcf",
+        "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+        "lodHash": "sha256:5891759ae731523c02bd83fd0d16f3796515874f2743f547823670c6b869ec54",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40780,
+        "triangles": 40900,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.terrain.json",
@@ -404,22 +411,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:0e1f704c93b03fd3589cf2fe36ae1e4fead411d8285c6fab94a095b776074a80",
+      "hash": "sha256:146f46977e9bc526cb5b0fa2f36bbd6b747cc006ed377cbb37b5da302b996cc4",
       "state": {
         "assetId": "molen.worldgen.structure.larco_museum",
-        "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2",
-        "lodHash": "sha256:7b03d5425727251b596f3bdd80d2f2e15f80e53e4bacd93bda1e771124476bcf",
+        "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+        "lodHash": "sha256:5891759ae731523c02bd83fd0d16f3796515874f2743f547823670c6b869ec54",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40780,
+        "triangles": 40900,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.terrain.json",
@@ -456,22 +463,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:57ab0766f0402068da020974885a8b8f967ba7798466ff0a4fee31f92439acf4",
+      "hash": "sha256:fdc9fb37f1a1accdb596363b8ae03cc2ae5d9860c525ca2c06587c0e6317cf6e",
       "state": {
         "assetId": "molen.worldgen.structure.larco_museum",
-        "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2",
-        "lodHash": "sha256:7b03d5425727251b596f3bdd80d2f2e15f80e53e4bacd93bda1e771124476bcf",
+        "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+        "lodHash": "sha256:5891759ae731523c02bd83fd0d16f3796515874f2743f547823670c6b869ec54",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40780,
+        "triangles": 40900,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.terrain.json",
@@ -508,22 +515,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:1ea12be94901a5fc3d44df0818af10610f1443198d0be81232872e88a753fa1f",
+      "hash": "sha256:11c153fb947ae4f421c32952bebbee91f8a7349c8f53cbc1fd19675a004b02c7",
       "state": {
         "assetId": "molen.worldgen.structure.larco_museum",
-        "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2",
-        "lodHash": "sha256:87dab817131bbd52a69c7967d219c31ea5600940c3cc3bbf575e9cf2f06d6939",
+        "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+        "lodHash": "sha256:36fc1103069350bfa590ab475bd0cb3e747cdfc1f423e35fa0ce47ee07b341db",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39484,
+        "triangles": 39532,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.terrain.json",
@@ -560,22 +567,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:3ac12326a332cec6e4499059f4d17c7fb17136846d0d05e90887e0930026ea25",
+      "hash": "sha256:6298b004eec5c85981932a8cd10b9f27acdfe0a0d7f8106fcca53dfd63c469a3",
       "state": {
         "assetId": "molen.worldgen.structure.larco_museum",
-        "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2",
-        "lodHash": "sha256:87dab817131bbd52a69c7967d219c31ea5600940c3cc3bbf575e9cf2f06d6939",
+        "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+        "lodHash": "sha256:36fc1103069350bfa590ab475bd0cb3e747cdfc1f423e35fa0ce47ee07b341db",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39484,
+        "triangles": 39532,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.terrain.json",
@@ -612,22 +619,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:443db5769496ed7ab8914dddd8a15a4a27068d3b9ed2f5c1d63df21083492f99",
+      "hash": "sha256:d271994b4740634cafc13cee33eb8923f39f507972692dba5b22e6e3bb6f4f4b",
       "state": {
         "assetId": "molen.worldgen.structure.larco_museum",
-        "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2",
-        "lodHash": "sha256:87dab817131bbd52a69c7967d219c31ea5600940c3cc3bbf575e9cf2f06d6939",
+        "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+        "lodHash": "sha256:36fc1103069350bfa590ab475bd0cb3e747cdfc1f423e35fa0ce47ee07b341db",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39484,
+        "triangles": 39532,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.terrain.json",
@@ -664,22 +671,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:2039f7250311fe3e07dd474fde77bf511ff8e6bdbc1a4b600c6be398ab172164",
+      "hash": "sha256:d523f4fb471cb7589fad2762635777ed40abba0e8c64f2fd785176a34722d121",
       "state": {
         "assetId": "molen.worldgen.structure.larco_museum",
-        "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2",
-        "lodHash": "sha256:87dab817131bbd52a69c7967d219c31ea5600940c3cc3bbf575e9cf2f06d6939",
+        "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+        "lodHash": "sha256:36fc1103069350bfa590ab475bd0cb3e747cdfc1f423e35fa0ce47ee07b341db",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39484,
+        "triangles": 39532,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.terrain.json",
@@ -716,22 +723,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:97f3017b3cd1a630d8f291c445c3df14fd94acade5e5c8517e1ced4bd3ad7cc2",
+      "hash": "sha256:3bd8e7ac947d5d55ad6236c8d1cd231421b378252c4f669217fdb0e2075eb6e4",
       "state": {
         "assetId": "molen.worldgen.structure.larco_museum",
-        "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2",
-        "lodHash": "sha256:87dab817131bbd52a69c7967d219c31ea5600940c3cc3bbf575e9cf2f06d6939",
+        "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+        "lodHash": "sha256:36fc1103069350bfa590ab475bd0cb3e747cdfc1f423e35fa0ce47ee07b341db",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33244,
+        "triangles": 33292,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.terrain.json",
@@ -768,22 +775,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/raised-garden-entry.png",
-      "hash": "sha256:34ac45cf7effcf860122103b1d14c75ce9519b08364e6f3b936c06d4aef482bd",
+      "hash": "sha256:e11222f986ea7f6e9fa7b1fc9303f37176149c3c044b6f733dd352096b0150c4",
       "state": {
         "assetId": "molen.worldgen.structure.larco_museum",
-        "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2",
-        "lodHash": "sha256:0267723399d9bb3646c59fea44f2453c3ec8e70ae65f1eda9a931a45e45c3b29",
+        "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+        "lodHash": "sha256:79aed612755c98cb2fcd538a8771bfcac099e128ba8de3e25d09c4d2c3de09f9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44208,
+        "triangles": 44344,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.terrain.json",
@@ -820,22 +827,74 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/ramp-and-garden-terrace.png",
-      "hash": "sha256:450a6689f055cdd134e5e52106cb5692366c4f530ed240eff3633ff5e62e5a8c",
+      "path": "medium-fi/garden-facade-three-recesses.png",
+      "hash": "sha256:c1c91ad4a4cf21da34b103a66a4655222c39dd181d958ad7a334fca37c0840a7",
       "state": {
         "assetId": "molen.worldgen.structure.larco_museum",
-        "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2",
-        "lodHash": "sha256:0267723399d9bb3646c59fea44f2453c3ec8e70ae65f1eda9a931a45e45c3b29",
+        "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+        "lodHash": "sha256:79aed612755c98cb2fcd538a8771bfcac099e128ba8de3e25d09c4d2c3de09f9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44208,
+        "triangles": 44344,
+        "groundY": -6,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.height.png"
+        },
+        "position": [
+          2,
+          5.7,
+          75
+        ],
+        "lookAt": [
+          0,
+          4.75,
+          19
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -1.9897,
+          4.75,
+          3.3885
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/ramp-and-garden-terrace.png",
+      "hash": "sha256:ca6d7c42025e2ca478596493cbc7ad818d1379e73913dccde10015c2191c4218",
+      "state": {
+        "assetId": "molen.worldgen.structure.larco_museum",
+        "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+        "lodHash": "sha256:79aed612755c98cb2fcd538a8771bfcac099e128ba8de3e25d09c4d2c3de09f9",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 44344,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.terrain.json",
@@ -872,22 +931,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roofline-and-rear-rooms.png",
-      "hash": "sha256:956f7706ba71c4fe4e2ddcb0f0720d0eaf11720dcaeb7ddb726be8b7f9307928",
+      "hash": "sha256:503185e27849b7371944a2187f7460cca66454917cae1d0ee45bbcd1377a6905",
       "state": {
         "assetId": "molen.worldgen.structure.larco_museum",
-        "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2",
-        "lodHash": "sha256:0267723399d9bb3646c59fea44f2453c3ec8e70ae65f1eda9a931a45e45c3b29",
+        "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+        "lodHash": "sha256:79aed612755c98cb2fcd538a8771bfcac099e128ba8de3e25d09c4d2c3de09f9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44208,
+        "triangles": 44344,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.terrain.json",
@@ -924,36 +983,36 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/casona-skyline.png",
-      "hash": "sha256:c6d8f1fe24140fa77a1b03e66f9bc325d7f24b250a8ad68b316876ab803071ec",
+      "hash": "sha256:b4c1f4dfe29907ca0bddedc8c496d5139ed6f452ecca5e0639f162068e41a819",
       "state": {
         "assetId": "molen.worldgen.structure.larco_museum",
-        "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2",
-        "lodHash": "sha256:87dab817131bbd52a69c7967d219c31ea5600940c3cc3bbf575e9cf2f06d6939",
+        "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+        "lodHash": "sha256:36fc1103069350bfa590ab475bd0cb3e747cdfc1f423e35fa0ce47ee07b341db",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39484,
+        "triangles": 39532,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.height.png"
         },
         "position": [
-          35,
-          15,
-          72
+          36,
+          13,
+          56
         ],
         "lookAt": [
-          -2,
-          4.1,
-          8
+          -1.5,
+          3.7,
+          10
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -976,36 +1035,36 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/casona-district.png",
-      "hash": "sha256:eba3a43d8a3e88acebcc2abc452590ad195613bc122eefc24a4327e71e1fb648",
+      "hash": "sha256:0913efe809eaf0d2aab66b52538ec606f83de47ed4c4a3a6fe18ab9f52da4498",
       "state": {
         "assetId": "molen.worldgen.structure.larco_museum",
-        "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2",
-        "lodHash": "sha256:7b03d5425727251b596f3bdd80d2f2e15f80e53e4bacd93bda1e771124476bcf",
+        "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+        "lodHash": "sha256:5891759ae731523c02bd83fd0d16f3796515874f2743f547823670c6b869ec54",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40780,
+        "triangles": 40900,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.height.png"
         },
         "position": [
-          35,
-          15,
-          72
+          36,
+          13,
+          56
         ],
         "lookAt": [
-          -2,
-          4.1,
-          8
+          -1.5,
+          3.7,
+          10
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1028,36 +1087,36 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/casona-street.png",
-      "hash": "sha256:cde8053231a007c7448c9cabcb89ecabf21bbb7b6e23aa9ef641a0bafef503e2",
+      "hash": "sha256:6388e5d44761e68f6e2c2588db9456ecb1d6dcc8e43f910e0d5e349a3696c57b",
       "state": {
         "assetId": "molen.worldgen.structure.larco_museum",
-        "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2",
-        "lodHash": "sha256:cb82fabf4f5951f720ebb2127bda94bb1f256ca1364f31d3080d6220c9df8ea4",
+        "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+        "lodHash": "sha256:ae781e3bc83c67d1e487d072f2c0b6f1e1f5a30eedfd4f6961f6297835dc9064",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43272,
+        "triangles": 43408,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.height.png"
         },
         "position": [
-          35,
-          15,
-          72
+          36,
+          13,
+          56
         ],
         "lookAt": [
-          -2,
-          4.1,
-          8
+          -1.5,
+          3.7,
+          10
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1080,36 +1139,36 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/casona-closeup.png",
-      "hash": "sha256:4ab764674c8714515064ef21c5f58510cc7f638bee2c1a7cf1b33eff64c302ab",
+      "hash": "sha256:746937d683f00e798aa2d643086682b45d3889a4c7606ece823cdf4756e86a39",
       "state": {
         "assetId": "molen.worldgen.structure.larco_museum",
-        "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2",
-        "lodHash": "sha256:0267723399d9bb3646c59fea44f2453c3ec8e70ae65f1eda9a931a45e45c3b29",
+        "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+        "lodHash": "sha256:79aed612755c98cb2fcd538a8771bfcac099e128ba8de3e25d09c4d2c3de09f9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44208,
+        "triangles": 44344,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.height.png"
         },
         "position": [
-          35,
-          15,
-          72
+          36,
+          13,
+          56
         ],
         "lookAt": [
-          -2,
-          4.1,
-          8
+          -1.5,
+          3.7,
+          10
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1132,22 +1191,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:71d6e018b7ee4e6d6b885cb67941746a5b5fcd76f4f76170be33f75b15722cac",
+      "hash": "sha256:b5d9e759e1dcb789954b4551a0613c84d4ebf7f91c3c89f385c3010d99086971",
       "state": {
         "assetId": "molen.worldgen.structure.larco_museum",
-        "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2",
-        "lodHash": "sha256:87dab817131bbd52a69c7967d219c31ea5600940c3cc3bbf575e9cf2f06d6939",
+        "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+        "lodHash": "sha256:36fc1103069350bfa590ab475bd0cb3e747cdfc1f423e35fa0ce47ee07b341db",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39484,
+        "triangles": 39532,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.terrain.json",
@@ -1184,22 +1243,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:60163c750dfd1072d9d2a32b04827dc612208c49068cdfcd049cc3934d38d11a",
+      "hash": "sha256:093c5270158843c6af7b47628e57acf3ccb908b487cd42c85c93bcca597d1d67",
       "state": {
         "assetId": "molen.worldgen.structure.larco_museum",
-        "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2",
-        "lodHash": "sha256:7b03d5425727251b596f3bdd80d2f2e15f80e53e4bacd93bda1e771124476bcf",
+        "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+        "lodHash": "sha256:5891759ae731523c02bd83fd0d16f3796515874f2743f547823670c6b869ec54",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40780,
+        "triangles": 40900,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.terrain.json",
@@ -1236,22 +1295,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:392d0f7dcf5bf5525108e660de9fa069ad47518837246ce879f9dc3aa167f7c8",
+      "hash": "sha256:3a7864e1176e24925b1eb3d6df83c0462d46db162a7120c229c1a923128eed94",
       "state": {
         "assetId": "molen.worldgen.structure.larco_museum",
-        "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2",
-        "lodHash": "sha256:cb82fabf4f5951f720ebb2127bda94bb1f256ca1364f31d3080d6220c9df8ea4",
+        "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+        "lodHash": "sha256:ae781e3bc83c67d1e487d072f2c0b6f1e1f5a30eedfd4f6961f6297835dc9064",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43272,
+        "triangles": 43408,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.terrain.json",
@@ -1288,22 +1347,22 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:7bc3ae92b985c0cb9a7eeb1994ecca853ed430f17e1ef087ca71f11f4267ba40",
+      "hash": "sha256:b2aedc1a65c14c5ff6f46150279c89ec73ba41081c0cb4440bcb8b9c42651e23",
       "state": {
         "assetId": "molen.worldgen.structure.larco_museum",
-        "runtimeHash": "sha256:39ca1b562ee653688f123c178a2b6086b58c0aaa8ec095e4b4b5c4438f13a3b2",
-        "lodHash": "sha256:0267723399d9bb3646c59fea44f2453c3ec8e70ae65f1eda9a931a45e45c3b29",
+        "runtimeHash": "sha256:8dcd7bb79e18d25225afaebe6fabaae486668b30ac3953c19bcd705daddfe78d",
+        "lodHash": "sha256:79aed612755c98cb2fcd538a8771bfcac099e128ba8de3e25d09c4d2c3de09f9",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 44208,
+        "triangles": 44344,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6m/6mc/larco_museum/terrain-review.terrain.json",
@@ -1340,7 +1399,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

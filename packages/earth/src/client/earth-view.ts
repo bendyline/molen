@@ -7530,17 +7530,21 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       view: EarthCameraPose,
       now: number,
       preload: (streamView: TerrainPyramidView) => TerrainPyramidView[],
+      operatingSeconds = weatherSeconds,
     ): void => {
       current.stream.updateTransitions(now);
-      current.worldgen?.updateStructures({
-        position: view.position,
-        direction: view.direction,
-        // Degrees here: in radians every landmark measured some sixty times its size on
-        // screen and asked for its finest level.
-        verticalFov: lensFov,
-        viewportHeight: canvas.height,
-        maxPixelError: objectPixelError(),
-      });
+      current.worldgen?.updateStructures(
+        {
+          position: view.position,
+          direction: view.direction,
+          // Degrees here: in radians every landmark measured some sixty times its size on
+          // screen and asked for its finest level.
+          verticalFov: lensFov,
+          viewportHeight: canvas.height,
+          maxPixelError: objectPixelError(),
+        },
+        operatingSeconds,
+      );
       if (
         now - streamTime >= 100 ||
         viewNeedsImmediateUpdate(
@@ -7874,7 +7878,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       // The replay camera's lens (a zoomed recorded view keeps its own), centred on the canvas.
       setLens(next?.fov ?? VERTICAL_FOV_DEGREES);
       renderer.setLensShift(0, 0);
-      sceneryView(current, pose, now, () => []);
+      sceneryView(current, pose, now, () => [], t);
       current.vehicles?.present(pose.position, now);
       current.aircraft?.present(pose.position, renderer.shadowTexelSize, pose.rotation);
       current.ambient?.render(pose.position, dt);

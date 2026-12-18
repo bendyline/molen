@@ -33,6 +33,8 @@ import {
   createResolvedMaterialSet,
   ModelLibrary,
   NightWindowLighting,
+  OperatingStructureClock,
+  prepareWindStructure,
   routeStructureModels,
   type ScreenSpaceLodPolicy,
   StructureLodStreamer,
@@ -105,7 +107,7 @@ export interface EarthWorldgen extends WorldgenSemanticRenderers {
   readonly environment: RegionalEnvironment | undefined;
   /** Wait for the initial requested surfaces; later visible buildings request textures on demand. */
   prepareMaterials(): Promise<void>;
-  updateStructures(view: StructureStreamingView): void;
+  updateStructures(view: StructureStreamingView, operatingSeconds?: number): void;
   structureStats(): StructureStreamingStats | undefined;
   /**
    * Hold a landmark model at `level` or finer while a viewer stands on it (see
@@ -365,11 +367,24 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
   const sharedRefs = new Set(Object.entries(pack.materials).map(([ref, kind]) => `${kind}:${ref}`));
   const structureLoader = new GLTFLoader();
   const ownedImageScenes = new WeakSet<THREE.Object3D>();
+  const operatingClock = new OperatingStructureClock();
   const libraryOptions: StructureModelLibraryOptions = {
     nightWindows,
+    operatingClock,
     ownsImageBitmaps: (scene) => ownedImageScenes.has(scene),
     resolveSurface: ({ ref, slot }) =>
       sharedRefs.has(ref) ? materials.materialFor(slot, ref) : undefined,
+  };
+  const parseCatalogStructure = async (
+    ref: string,
+    bytes: ArrayBuffer,
+  ): Promise<THREE.Object3D> => {
+    const parsed = await structureLoader.parseAsync(bytes, '');
+    // Embedded images get fresh blob URLs per parse. URI/data-URI images may be borrowed
+    // from Three's host-global cache, even when this GLTFParser is new.
+    if (hasOnlyEmbeddedImages(parsed.parser.json)) ownedImageScenes.add(parsed.scene);
+    prepareWindStructure(ref, parsed.scene, parsed.animations);
+    return parsed.scene;
   };
   // A host's own models, placed by map overrides: any ref the style pack does not carry. They
   // come whole, without the catalog's source-derived detail levels, so each is bounded here.
@@ -408,11 +423,7 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
     options.landmarkStreaming === false
       ? new StructureModelLibrary(async (ref) => {
           if (!isCatalogModel(ref)) return loadHostModel(ref);
-          const parsed = await structureLoader.parseAsync(await options.assets.load(ref), '');
-          // Embedded images get fresh blob URLs per parse. URI/data-URI images may be borrowed
-          // from Three's host-global cache, even when this GLTFParser is new.
-          if (hasOnlyEmbeddedImages(parsed.parser.json)) ownedImageScenes.add(parsed.scene);
-          return parsed.scene;
+          return parseCatalogStructure(ref, await options.assets.load(ref));
         }, libraryOptions)
       : undefined;
   const structureManifests = new Map<string, AssetSidecar>();
@@ -450,13 +461,12 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
               (await sha256(new Uint8Array(bytes))) !== level.hash
             )
               throw new Error(`Runtime landmark hash mismatch: ${ref}/${level.name}`);
-            const parsed = await structureLoader.parseAsync(bytes, '');
-            if (hasOnlyEmbeddedImages(parsed.parser.json)) ownedImageScenes.add(parsed.scene);
-            return parsed.scene;
+            return parseCatalogStructure(ref, bytes);
           },
           {
             ...options.landmarkStreaming,
             nightWindows,
+            operatingClock,
             ...(options.prepareObject ? { prepareObject: options.prepareObject } : {}),
             // A level swapped out leaves the terrain's lists: its tagged pool water, its ground
             // opening (see `retireTerrainObjects`).
@@ -605,7 +615,10 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
     },
     environment,
     prepareMaterials,
-    updateStructures: (view) => streamingStructures?.update(view),
+    updateStructures: (view, operatingSeconds) => {
+      if (operatingSeconds !== undefined) operatingClock.setTime(operatingSeconds);
+      streamingStructures?.update(view);
+    },
     pinStructure: (ref, level) =>
       streamingStructures !== undefined && isCatalogModel(ref)
         ? streamingStructures.pin(ref, level)
@@ -623,6 +636,7 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
       disposed = true;
       pool?.dispose();
       renderers.dispose();
+      operatingClock.dispose();
       landcoverGenerator?.dispose();
       generator?.dispose();
       routedStructures?.dispose();

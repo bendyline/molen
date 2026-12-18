@@ -1,4 +1,4 @@
-/** Fifty-one additional original aircraft models in the entities content pack. */
+/** Additional flyable models beyond the three practice aircraft. */
 export const MOLEN_ADDITIONAL_AIRCRAFT_ENTITY_IDS = [
   'molen.entities.aircraft.uh_1h',
   'molen.entities.aircraft.bell_206b',
@@ -51,5 +51,6 @@ export const MOLEN_ADDITIONAL_AIRCRAFT_ENTITY_IDS = [
   'molen.entities.aircraft.gulfstream_g650er',
   'molen.entities.aircraft.citation_cj4',
   'molen.entities.aircraft.ov_10',
+  'molen.entities.aircraft.santas_sleigh',
 ] as const;
 export type MolenAdditionalAircraftEntityId = (typeof MOLEN_ADDITIONAL_AIRCRAFT_ENTITY_IDS)[number];

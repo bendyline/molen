@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
-    "runtimeHash": "sha256:9f0372c9631d275d63e80fa30f9f971610d20b4419c6cd5ef95b5f62f576cc9f"
+    "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57"
   },
-  "sourceHash": "sha256:5111c2c87ff3b5bcac3e3b279c226b408728d1c8f8a19e299722bfe69672b9f9",
-  "runtimeHash": "sha256:9f0372c9631d275d63e80fa30f9f971610d20b4419c6cd5ef95b5f62f576cc9f",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:1af4805a0cdc1cc4b10c782486ca4b5ec466cc5498179400dbcd8abbc59c4bdf",
+  "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:6b0decaf3f79d1624d9ac6b15136ccecddf4ae481027043af0059d1d770d9420",
-      "bytes": 21712,
-      "gzipBytes": 4222,
-      "triangles": 208,
-      "cpuBytes": 16656,
-      "gpuBytes": 16656,
+      "hash": "sha256:b740bfbf4a72f1c3667d632ae2dc1aa63de56e13a0a76feb70a425993127ee19",
+      "bytes": 26036,
+      "gzipBytes": 5071,
+      "triangles": 268,
+      "cpuBytes": 20976,
+      "gpuBytes": 20976,
       "errorMeters": 0.15,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:4d222db8f182466193b7b53c509ac222957d2eeddb5c7e7635988aae58fa5c6e",
-      "bytes": 29300,
-      "gzipBytes": 6028,
-      "triangles": 308,
-      "cpuBytes": 24240,
-      "gpuBytes": 24240,
+      "hash": "sha256:84507adeecc9490df20839bd281d2391a08e7cc0ebdd250a3987c551493d4ac3",
+      "bytes": 33620,
+      "gzipBytes": 6855,
+      "triangles": 368,
+      "cpuBytes": 28560,
+      "gpuBytes": 28560,
       "errorMeters": 0.08,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:b91bb1012d17ac401c5fbf0120d06b003aaf57551770beb3ca1e0cc49bd5f166",
-      "bytes": 51820,
-      "gzipBytes": 9989,
-      "triangles": 604,
-      "cpuBytes": 46752,
-      "gpuBytes": 46752,
+      "hash": "sha256:fe6f527de7555089dd1a7a14073860d458a41b048f4c16ff7bc5bb5d901a6847",
+      "bytes": 56140,
+      "gzipBytes": 10858,
+      "triangles": 664,
+      "cpuBytes": 51072,
+      "gpuBytes": 51072,
       "errorMeters": 0.03,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:04bf32e5351d1831f1b435930c675b4d1f230835a6ca8b8d65988e5712ec0f2a",
-      "bytes": 53740,
-      "gzipBytes": 10454,
-      "triangles": 636,
-      "cpuBytes": 48672,
-      "gpuBytes": 48672,
+      "hash": "sha256:e67c97a96677d59657f8076a3abe879c77708b30ea17536b276cae1609868b38",
+      "bytes": 58060,
+      "gzipBytes": 11331,
+      "triangles": 696,
+      "cpuBytes": 52992,
+      "gpuBytes": 52992,
       "errorMeters": 0.001,
       "drawCalls": 4
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:61ba8f8c3a329523fa6aba4c645ec43ec2c8cc54d06fc95d4398f14805625558",
+      "hash": "sha256:fc597ab7a3ee034b22c3f9df70b83b6d6914849909b4b7f784f91849f8910660",
       "state": {
         "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
-        "runtimeHash": "sha256:9f0372c9631d275d63e80fa30f9f971610d20b4419c6cd5ef95b5f62f576cc9f",
-        "lodHash": "sha256:04bf32e5351d1831f1b435930c675b4d1f230835a6ca8b8d65988e5712ec0f2a",
+        "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57",
+        "lodHash": "sha256:e67c97a96677d59657f8076a3abe879c77708b30ea17536b276cae1609868b38",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39646,
+        "triangles": 39706,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63y/coihueco_heat_telescope_3/terrain-review.terrain.json",
@@ -134,23 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1113,
+          -0.3338
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:81235dda7118a6e75ada0f3b213b762e0d8c8a61460cdb7d2f9b771b0dd4fd4a",
+      "hash": "sha256:da4835693558157c9662f2770dcecfa45b728db785643efd3c1d1f16452f4f9c",
       "state": {
         "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
-        "runtimeHash": "sha256:9f0372c9631d275d63e80fa30f9f971610d20b4419c6cd5ef95b5f62f576cc9f",
-        "lodHash": "sha256:04bf32e5351d1831f1b435930c675b4d1f230835a6ca8b8d65988e5712ec0f2a",
+        "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57",
+        "lodHash": "sha256:e67c97a96677d59657f8076a3abe879c77708b30ea17536b276cae1609868b38",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39646,
+        "triangles": 39706,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63y/coihueco_heat_telescope_3/terrain-review.terrain.json",
@@ -177,23 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1113,
+          -0.3338
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:19b8d0e9e6e3232c201dd5fe34c86b5c1ecf57301615bf6e352eec8fcdfa7e45",
+      "hash": "sha256:920cab443c8fcbf43868b67fe06267f2228f4c601d4c05d05ca39af84235444d",
       "state": {
         "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
-        "runtimeHash": "sha256:9f0372c9631d275d63e80fa30f9f971610d20b4419c6cd5ef95b5f62f576cc9f",
-        "lodHash": "sha256:04bf32e5351d1831f1b435930c675b4d1f230835a6ca8b8d65988e5712ec0f2a",
+        "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57",
+        "lodHash": "sha256:e67c97a96677d59657f8076a3abe879c77708b30ea17536b276cae1609868b38",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39646,
+        "triangles": 39706,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63y/coihueco_heat_telescope_3/terrain-review.terrain.json",
@@ -220,23 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1113,
+          -0.3338
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:83a494a018e52e583ba7de9cb1b15472633c4342ac9c4441db0966f2bbb5a9ab",
+      "hash": "sha256:3eb62e9161a047b6a35b1885112be567d5a8b3719a63515b0e2d7a3f1c6d0090",
       "state": {
         "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
-        "runtimeHash": "sha256:9f0372c9631d275d63e80fa30f9f971610d20b4419c6cd5ef95b5f62f576cc9f",
-        "lodHash": "sha256:04bf32e5351d1831f1b435930c675b4d1f230835a6ca8b8d65988e5712ec0f2a",
+        "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57",
+        "lodHash": "sha256:e67c97a96677d59657f8076a3abe879c77708b30ea17536b276cae1609868b38",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39646,
+        "triangles": 39706,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63y/coihueco_heat_telescope_3/terrain-review.terrain.json",
@@ -263,23 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1113,
+          -0.3338
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:c045b92333fc386948d039e10fa633c593edb500aed9305295ae5a2be1dae249",
+      "hash": "sha256:f8105005579b51f31fd76746116d6bf81f9785aceac89d02d8ac175ac4b0aa0f",
       "state": {
         "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
-        "runtimeHash": "sha256:9f0372c9631d275d63e80fa30f9f971610d20b4419c6cd5ef95b5f62f576cc9f",
-        "lodHash": "sha256:4d222db8f182466193b7b53c509ac222957d2eeddb5c7e7635988aae58fa5c6e",
+        "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57",
+        "lodHash": "sha256:84507adeecc9490df20839bd281d2391a08e7cc0ebdd250a3987c551493d4ac3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39318,
+        "triangles": 39378,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63y/coihueco_heat_telescope_3/terrain-review.terrain.json",
@@ -306,23 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1113,
+          -0.3338
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:b050c80cc98611c66c0dae43348330a9206f9c2857f90636b2bfb8036f0c923d",
+      "hash": "sha256:1196db1a907b0eb47f2d3185377eb81a24f77a63c00c20455553725050104852",
       "state": {
         "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
-        "runtimeHash": "sha256:9f0372c9631d275d63e80fa30f9f971610d20b4419c6cd5ef95b5f62f576cc9f",
-        "lodHash": "sha256:4d222db8f182466193b7b53c509ac222957d2eeddb5c7e7635988aae58fa5c6e",
+        "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57",
+        "lodHash": "sha256:84507adeecc9490df20839bd281d2391a08e7cc0ebdd250a3987c551493d4ac3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39318,
+        "triangles": 39378,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63y/coihueco_heat_telescope_3/terrain-review.terrain.json",
@@ -349,23 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1113,
+          -0.3338
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:5e67c2d2906892ff125eb2f692b1c0cc681e60e0c61048754050bed1c5bda5af",
+      "hash": "sha256:e392361acdca683699c47ac12695df1c526ebfe166a8b8997009dd89bd81ca4a",
       "state": {
         "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
-        "runtimeHash": "sha256:9f0372c9631d275d63e80fa30f9f971610d20b4419c6cd5ef95b5f62f576cc9f",
-        "lodHash": "sha256:4d222db8f182466193b7b53c509ac222957d2eeddb5c7e7635988aae58fa5c6e",
+        "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57",
+        "lodHash": "sha256:84507adeecc9490df20839bd281d2391a08e7cc0ebdd250a3987c551493d4ac3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39318,
+        "triangles": 39378,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63y/coihueco_heat_telescope_3/terrain-review.terrain.json",
@@ -392,23 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1113,
+          -0.3338
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:d23b5f666d106a75baa3a8337f24e0d61dabed8520aded1b93bad8a3dc83b58f",
+      "hash": "sha256:ae982bc757d15cf2b2a3f0a9ba4d69bd5b87fd7390b44e2dc4ac45b98bba163c",
       "state": {
         "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
-        "runtimeHash": "sha256:9f0372c9631d275d63e80fa30f9f971610d20b4419c6cd5ef95b5f62f576cc9f",
-        "lodHash": "sha256:4d222db8f182466193b7b53c509ac222957d2eeddb5c7e7635988aae58fa5c6e",
+        "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57",
+        "lodHash": "sha256:84507adeecc9490df20839bd281d2391a08e7cc0ebdd250a3987c551493d4ac3",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39318,
+        "triangles": 39378,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63y/coihueco_heat_telescope_3/terrain-review.terrain.json",
@@ -435,23 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1113,
+          -0.3338
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:2493be8e0d5ade83ff389babe44532ce4baea1008b7fc2cdb373a0c46dee9d73",
+      "hash": "sha256:48fb9585cdd18caab3062529ee294c1b97960516342d7857610911a129b2f4df",
       "state": {
         "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
-        "runtimeHash": "sha256:9f0372c9631d275d63e80fa30f9f971610d20b4419c6cd5ef95b5f62f576cc9f",
-        "lodHash": "sha256:6b0decaf3f79d1624d9ac6b15136ccecddf4ae481027043af0059d1d770d9420",
+        "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57",
+        "lodHash": "sha256:b740bfbf4a72f1c3667d632ae2dc1aa63de56e13a0a76feb70a425993127ee19",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39218,
+        "triangles": 39278,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63y/coihueco_heat_telescope_3/terrain-review.terrain.json",
@@ -478,23 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1113,
+          -0.3338
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ca7cbfbc15028bd49530936688a2d4451c3fa478a77ab9a5f04c7762a3f380c8",
+      "hash": "sha256:a7d9819010c1d452c952185716893cfaf9e46d7624eadeae7608478cd6f8e256",
       "state": {
         "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
-        "runtimeHash": "sha256:9f0372c9631d275d63e80fa30f9f971610d20b4419c6cd5ef95b5f62f576cc9f",
-        "lodHash": "sha256:6b0decaf3f79d1624d9ac6b15136ccecddf4ae481027043af0059d1d770d9420",
+        "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57",
+        "lodHash": "sha256:b740bfbf4a72f1c3667d632ae2dc1aa63de56e13a0a76feb70a425993127ee19",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39218,
+        "triangles": 39278,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63y/coihueco_heat_telescope_3/terrain-review.terrain.json",
@@ -521,23 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1113,
+          -0.3338
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:90ddf304104112d294baa945cad07254ac75ac56bdf0555334838c3b443f16ff",
+      "hash": "sha256:e68c31772520e1761310b95b021ff5bec6ed4c661d9e8ff252e8da7fb0aa4178",
       "state": {
         "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
-        "runtimeHash": "sha256:9f0372c9631d275d63e80fa30f9f971610d20b4419c6cd5ef95b5f62f576cc9f",
-        "lodHash": "sha256:6b0decaf3f79d1624d9ac6b15136ccecddf4ae481027043af0059d1d770d9420",
+        "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57",
+        "lodHash": "sha256:b740bfbf4a72f1c3667d632ae2dc1aa63de56e13a0a76feb70a425993127ee19",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39218,
+        "triangles": 39278,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63y/coihueco_heat_telescope_3/terrain-review.terrain.json",
@@ -564,23 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1113,
+          -0.3338
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:130022f9002545494ad66380923acf9fa955eee672069c7da3d5ed536b2584d4",
+      "hash": "sha256:7f8cb08e003f8ee22545a17abc93533a759257badca5ca3ae317f3354ba42cf0",
       "state": {
         "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
-        "runtimeHash": "sha256:9f0372c9631d275d63e80fa30f9f971610d20b4419c6cd5ef95b5f62f576cc9f",
-        "lodHash": "sha256:6b0decaf3f79d1624d9ac6b15136ccecddf4ae481027043af0059d1d770d9420",
+        "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57",
+        "lodHash": "sha256:b740bfbf4a72f1c3667d632ae2dc1aa63de56e13a0a76feb70a425993127ee19",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39218,
+        "triangles": 39278,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63y/coihueco_heat_telescope_3/terrain-review.terrain.json",
@@ -607,23 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1113,
+          -0.3338
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:6e2f64969acd2987710878368574f509d01123f5ced7ba334775a3f9352d2e7c",
+      "hash": "sha256:df6baee0884b11ace99d28974e4e761a60bf36b75bf06e805df68e68b7c53bdd",
       "state": {
         "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
-        "runtimeHash": "sha256:9f0372c9631d275d63e80fa30f9f971610d20b4419c6cd5ef95b5f62f576cc9f",
-        "lodHash": "sha256:6b0decaf3f79d1624d9ac6b15136ccecddf4ae481027043af0059d1d770d9420",
+        "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57",
+        "lodHash": "sha256:b740bfbf4a72f1c3667d632ae2dc1aa63de56e13a0a76feb70a425993127ee19",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 32978,
+        "triangles": 33038,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63y/coihueco_heat_telescope_3/terrain-review.terrain.json",
@@ -650,23 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1113,
+          -0.3338
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-front-shutter-body-and-base.png",
-      "hash": "sha256:3ea8e9a5c360e5399ab1744f71b21840d30436a04a754ab06f81b7ac6dd2e9a6",
+      "hash": "sha256:5e895c44e84ac97031de78b755d67072fe2ec85bf65b3a23670515ce4ccbc059",
       "state": {
         "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
-        "runtimeHash": "sha256:9f0372c9631d275d63e80fa30f9f971610d20b4419c6cd5ef95b5f62f576cc9f",
-        "lodHash": "sha256:04bf32e5351d1831f1b435930c675b4d1f230835a6ca8b8d65988e5712ec0f2a",
+        "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57",
+        "lodHash": "sha256:e67c97a96677d59657f8076a3abe879c77708b30ea17536b276cae1609868b38",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39646,
+        "triangles": 39706,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63y/coihueco_heat_telescope_3/terrain-review.terrain.json",
@@ -693,23 +804,82 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1113,
+          -0.3338
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/whole-rear-entry-roof-and-side-support.png",
-      "hash": "sha256:b0f2bfaa195a695d2a582f33d050e0b25769b7348815ff9cd3dee01f0f48e5fc",
+      "path": "medium-fi/side-pivot-and-foundation-bearings.png",
+      "hash": "sha256:8a562ea5ecf61fd4f9ef81251e3d494fe5b2236a498a9058409e8013410569f1",
       "state": {
         "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
-        "runtimeHash": "sha256:9f0372c9631d275d63e80fa30f9f971610d20b4419c6cd5ef95b5f62f576cc9f",
-        "lodHash": "sha256:04bf32e5351d1831f1b435930c675b4d1f230835a6ca8b8d65988e5712ec0f2a",
+        "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57",
+        "lodHash": "sha256:e67c97a96677d59657f8076a3abe879c77708b30ea17536b276cae1609868b38",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39646,
+        "triangles": 39706,
+        "groundY": -31,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/63/63y/coihueco_heat_telescope_3/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/63/63y/coihueco_heat_telescope_3/terrain-review.height.png"
+        },
+        "position": [
+          13,
+          4,
+          8
+        ],
+        "lookAt": [
+          0,
+          1.25,
+          0.45
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_stainless_beadblasted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1113,
+          -0.3338
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/whole-rear-entry-roof-and-side-support.png",
+      "hash": "sha256:72baea5bda3de26d41a57c1f77d97f6cf0a1092a6bf3f35763b7dd0dc658fd1a",
+      "state": {
+        "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
+        "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57",
+        "lodHash": "sha256:e67c97a96677d59657f8076a3abe879c77708b30ea17536b276cae1609868b38",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 39706,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63y/coihueco_heat_telescope_3/terrain-review.terrain.json",
@@ -736,23 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1113,
+          -0.3338
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-enclosure-skyline.png",
-      "hash": "sha256:a8a67bfde3025587523da75dbeb502c5d622499d888a41d900a217190a28bef2",
+      "hash": "sha256:1527b50b3b91e98822c492c7440cd47f0fd5636a882055e12a9d40daf0798098",
       "state": {
         "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
-        "runtimeHash": "sha256:9f0372c9631d275d63e80fa30f9f971610d20b4419c6cd5ef95b5f62f576cc9f",
-        "lodHash": "sha256:6b0decaf3f79d1624d9ac6b15136ccecddf4ae481027043af0059d1d770d9420",
+        "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57",
+        "lodHash": "sha256:b740bfbf4a72f1c3667d632ae2dc1aa63de56e13a0a76feb70a425993127ee19",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39218,
+        "triangles": 39278,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63y/coihueco_heat_telescope_3/terrain-review.terrain.json",
@@ -779,23 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1113,
+          -0.3338
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-enclosure-district.png",
-      "hash": "sha256:36d69fdabfb318c41dc18974e6c9ad33339751df51bab8a6016265e2d6fec24b",
+      "hash": "sha256:321ebb8d03c3b487760ba7850d7c0f09dcf80e3b95dc560ff7e71445d4337189",
       "state": {
         "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
-        "runtimeHash": "sha256:9f0372c9631d275d63e80fa30f9f971610d20b4419c6cd5ef95b5f62f576cc9f",
-        "lodHash": "sha256:4d222db8f182466193b7b53c509ac222957d2eeddb5c7e7635988aae58fa5c6e",
+        "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57",
+        "lodHash": "sha256:84507adeecc9490df20839bd281d2391a08e7cc0ebdd250a3987c551493d4ac3",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39318,
+        "triangles": 39378,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63y/coihueco_heat_telescope_3/terrain-review.terrain.json",
@@ -822,23 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1113,
+          -0.3338
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-enclosure-street.png",
-      "hash": "sha256:bc96cd71b682a85dead00a909567b24bbf20aa6b9ed4c171f88678981df830a7",
+      "hash": "sha256:5f62e67cfed254f96136c46e1b68d055b7ee413f16368fb8faa8ac4da72bab7d",
       "state": {
         "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
-        "runtimeHash": "sha256:9f0372c9631d275d63e80fa30f9f971610d20b4419c6cd5ef95b5f62f576cc9f",
-        "lodHash": "sha256:b91bb1012d17ac401c5fbf0120d06b003aaf57551770beb3ca1e0cc49bd5f166",
+        "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57",
+        "lodHash": "sha256:fe6f527de7555089dd1a7a14073860d458a41b048f4c16ff7bc5bb5d901a6847",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39614,
+        "triangles": 39674,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63y/coihueco_heat_telescope_3/terrain-review.terrain.json",
@@ -865,23 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1113,
+          -0.3338
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-enclosure-closeup.png",
-      "hash": "sha256:c77ee174087c60e486d4093fe21009d26f6b2eac949c4397186b907e73e7d1bd",
+      "hash": "sha256:af79451482da9c2a65ed28a60577f4259f38b497e54e421aa6ad26ddece20f95",
       "state": {
         "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
-        "runtimeHash": "sha256:9f0372c9631d275d63e80fa30f9f971610d20b4419c6cd5ef95b5f62f576cc9f",
-        "lodHash": "sha256:04bf32e5351d1831f1b435930c675b4d1f230835a6ca8b8d65988e5712ec0f2a",
+        "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57",
+        "lodHash": "sha256:e67c97a96677d59657f8076a3abe879c77708b30ea17536b276cae1609868b38",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39646,
+        "triangles": 39706,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63y/coihueco_heat_telescope_3/terrain-review.terrain.json",
@@ -908,23 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1113,
+          -0.3338
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:a5f5e37f1bb84e08429b6b7c0434799aeab6b098a721e0c78bf4cd9b75920668",
+      "hash": "sha256:bbd1fd7a1e0331442afb72e696d1489c4da62f237e46b8c35ea398bd7a87a156",
       "state": {
         "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
-        "runtimeHash": "sha256:9f0372c9631d275d63e80fa30f9f971610d20b4419c6cd5ef95b5f62f576cc9f",
-        "lodHash": "sha256:6b0decaf3f79d1624d9ac6b15136ccecddf4ae481027043af0059d1d770d9420",
+        "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57",
+        "lodHash": "sha256:b740bfbf4a72f1c3667d632ae2dc1aa63de56e13a0a76feb70a425993127ee19",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39218,
+        "triangles": 39278,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63y/coihueco_heat_telescope_3/terrain-review.terrain.json",
@@ -951,23 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1113,
+          -0.3338
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:b050c80cc98611c66c0dae43348330a9206f9c2857f90636b2bfb8036f0c923d",
+      "hash": "sha256:1196db1a907b0eb47f2d3185377eb81a24f77a63c00c20455553725050104852",
       "state": {
         "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
-        "runtimeHash": "sha256:9f0372c9631d275d63e80fa30f9f971610d20b4419c6cd5ef95b5f62f576cc9f",
-        "lodHash": "sha256:4d222db8f182466193b7b53c509ac222957d2eeddb5c7e7635988aae58fa5c6e",
+        "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57",
+        "lodHash": "sha256:84507adeecc9490df20839bd281d2391a08e7cc0ebdd250a3987c551493d4ac3",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39318,
+        "triangles": 39378,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63y/coihueco_heat_telescope_3/terrain-review.terrain.json",
@@ -994,23 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1113,
+          -0.3338
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:3850210156091566d4f36b7f42d4bffc05eb6fdfd0038a4d4fd4ec8a656043bf",
+      "hash": "sha256:66ac1fc8afde0879c735e33e9cd5461237c45e1849c5ba3e63fbe9dcf847e4f0",
       "state": {
         "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
-        "runtimeHash": "sha256:9f0372c9631d275d63e80fa30f9f971610d20b4419c6cd5ef95b5f62f576cc9f",
-        "lodHash": "sha256:b91bb1012d17ac401c5fbf0120d06b003aaf57551770beb3ca1e0cc49bd5f166",
+        "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57",
+        "lodHash": "sha256:fe6f527de7555089dd1a7a14073860d458a41b048f4c16ff7bc5bb5d901a6847",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39614,
+        "triangles": 39674,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63y/coihueco_heat_telescope_3/terrain-review.terrain.json",
@@ -1037,23 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1113,
+          -0.3338
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:8d0ca45dce86c72935b5f20feb1f775ab1b5ce190ae88ed0008c169a6f735d6f",
+      "hash": "sha256:60d3031c635beb0a4aa6a5941e00d72601b8debb4787286ee95cb75c224ee3f5",
       "state": {
         "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
-        "runtimeHash": "sha256:9f0372c9631d275d63e80fa30f9f971610d20b4419c6cd5ef95b5f62f576cc9f",
-        "lodHash": "sha256:04bf32e5351d1831f1b435930c675b4d1f230835a6ca8b8d65988e5712ec0f2a",
+        "runtimeHash": "sha256:5f718f22acdcf587440d7baab3a41229f5090251581ec615dc2797ae591fbd57",
+        "lodHash": "sha256:e67c97a96677d59657f8076a3abe879c77708b30ea17536b276cae1609868b38",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39646,
+        "triangles": 39706,
         "groundY": -31,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63y/coihueco_heat_telescope_3/terrain-review.terrain.json",
@@ -1080,8 +1314,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1113,
+          -0.3338
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

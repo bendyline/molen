@@ -1,10 +1,45 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.attraction_balloon_base",
-  "reviewedOn": "2026-12-01",
-  "inputHash": "sha256:6b2bb3bf113d70ea76dbdb37296c5bffe60fd9bca709edb14991ea7739931515",
-  "sourceHash": "sha256:c4349ea97a1eeef7a7450a7fca62aee0af461b9c08033ea3b67a9aab254acd18",
-  "runtimeHash": "sha256:def9da5170830b0cc19fe6edf05dc64f12d5e85789c5f574e3caa6c301aa9951",
+  "reviewedOn": "2026-12-17",
+  "inputHash": "sha256:361dd99519ca44506ef8f80a91b283a7763276b4bb432dd3ec053d5854654105",
+  "sourceHash": "sha256:49d23223d8c9b5ecafd20ca2c6203b65be6a29d702cf08e6adf6d993bec509d5",
+  "runtimeHash": "sha256:09a90b23b5a1e112020b06d0ac6f491aca6ec0d5513c09ef77eb21177d1db746",
+  "captureReportHash": "sha256:ea1a1a83c70af3a81bfe4d1bc49e1433d6232e4423117666da7fbe5a117af2a2",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/eye-30m.png",
+      "shots/gate.png",
+      "shots/aerial-300m.png"
+    ],
+    "notes": "The turntables show the complete paved ramp, circular pad, divided perimeter, ticket booth and centered tether. The gate view shows the navy winch seated inside a crisp white guide circle on dark rubber. The front view keeps the cabin clear of the ramp approach.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=attraction_balloon_base --reflections --antialias --fit-shadows"
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/eye-30m.png",
+      "shots/shared/gate.png",
+      "shots/shared/aerial-300m.png"
+    ],
+    "notes": "All four gallery angles show the white fence enclosure and the ramp joining the pad. The glass keeps the cabin light while the navy base and yellow badge remain distinct. The gate view shows the sheave, entry rails and guide without gaps.",
+    "captureReportHash": "sha256:95f8ff38ab16cd9597379f6a60fd8479c5bb3872da0e43889d45729f9a6f7251",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=attraction_balloon_base --reflections --adaptive-clipping",
+    "colorReview": {
+      "status": "passed",
+      "notes": "The shared gate view differentiates grey rubber, white guide paint and railings, yellow rim markings and navy hardware. A separate paint surface prevents white vertex color bleeding in the district level. The authored skyline keeps the same dark rubber and bright rim so the block and skyline colors stay consistent."
+    }
+  },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
@@ -29,52 +64,58 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/balloon-base.md (Qualla) and accepted without corrections. Inspected every medium-fi frame and the model cameras eye-30m and gate. A round landing pad 14 m across and 0.6 m high (the deck molen's tethered-balloon diorama lands its gondola on) with a yellow-and-white ring, a dark rubber centre marked with the gondola's circle, a navy winch drum with its sheave and a tether rising 6 m to a hook block, railings with a gate toward +Z reached by a ramp, mooring bollards, a navy ticket booth and a low white fence round the base.",
-    "captureReportHash": "sha256:cb50112685e0727805d9cd265c3de4ad1d572311558042554709809559c189c5",
-    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_balloon_base,attraction_water_park"
+    "notes": "Street and block captures at noon and late afternoon preserve the ramp contact and dark landing surface in both modes. The flat silhouette shows the low circular pad and cabin. The matched transition views show the dark pad and yellow ring across all tiers. The skyline retains a simplified fence and the center winch while the thin tether becomes faint at 300 m.",
+    "captureReportHash": "sha256:3adebba7838565624a0b039619461bb1a290c27c8ce28b9189f195fc46c4a99f",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_balloon_base"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Original generic park balloon station from the MIT-licensed attraction-balloon-base-model.mjs recipe. The 14 m landing pad, 6 m gondola guide and centered winch are design dimensions. Squared rails and posts and single-surface ticket glazing reduce geometry while the deck, ramp, winch and tether axes retain their authored geometry."
   },
   "runtimeLods": [
     {
       "name": "skyline",
-      "triangles": 940,
+      "triangles": 988,
       "drawCalls": 1,
-      "bytes": 25112,
-      "errorMeters": 0.24174900529882382
+      "bytes": 84476,
+      "errorMeters": 1.2
     },
     {
       "name": "district",
-      "triangles": 4044,
-      "drawCalls": 5,
-      "bytes": 395456,
-      "errorMeters": 0.04792716398363578
+      "triangles": 4000,
+      "drawCalls": 6,
+      "bytes": 376980,
+      "errorMeters": 0.029345678326757246
     },
     {
       "name": "street",
-      "triangles": 5844,
-      "drawCalls": 5,
-      "bytes": 570180,
+      "triangles": 4060,
+      "drawCalls": 6,
+      "bytes": 393112,
       "errorMeters": 0
     },
     {
       "name": "closeup",
-      "triangles": 5844,
-      "drawCalls": 5,
-      "bytes": 570180,
+      "triangles": 4060,
+      "drawCalls": 6,
+      "bytes": 393112,
       "errorMeters": 0
     }
   ],
   "geometryValidation": {
     "checks": [
-      "generate-attraction-structures.mjs --check: byte-stable regeneration",
-      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
-      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
-      "check-landmark-lods.mjs --ids=attraction_balloon_base: source, runtime and derivative hashes, bindings and layouts",
-      "check-medium-fi.mjs --ids=attraction_balloon_base --strict: no level-budget, material, draw-call or palette findings"
+      "generate-attraction-structures.mjs --ids=attraction_balloon_base --check: identical source GLB and generated definitions",
+      "validateAuthoredMesh: finite attributes, triangle area and winding",
+      "import-structure-models.mjs --ids=attraction_balloon_base: verified runtime import",
+      "check-landmark-lods.mjs --ids=attraction_balloon_base: four derivative layouts and shared material bindings",
+      "check-medium-fi.mjs --ids=attraction_balloon_base --strict: no audit findings",
+      "SHA-256 verified for the source, runtime, each detail level and every inspected image"
     ],
     "errors": []
   },
   "limitations": [
-    "The balloon and gondola are molen's tethered-balloon scene, drawn in this model's frame.",
-    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+    "The host supplies the gondola, balloon and moving tether. Contact was checked on synthetic review ground. The reusable asset has no geographic placement.",
+    "The skyline uses simplified rail posts, ticket cabin and winch details while retaining the landing surface and markings."
   ]
 }

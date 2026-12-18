@@ -2,14 +2,16 @@
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
   "status": "completed",
-  "reviewedOn": "2026-10-27",
-  "reviewedBy": "Codex",
-  "inputHash": "sha256:509da5fbaa487c9d8055568e01d718eb7b876b1711b567c5dbb77a2097e1a107",
+  "reviewedOn": "2026-12-17",
+  "reviewedBy": "OpenAI Codex",
+  "inputHash": "sha256:bb63e6fcad9fbaede16f2468632f39bf64c3860ce5e79877e664ad7c39a37107",
   "sourceHash": "sha256:3c92dbfe5b85677797dd4366c07d763b8133ebe6bac2b8dae0fc26b3e7f07726",
   "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:0956d2bf236c9a17eebf09e62eb651a5dd51812508afc31f7f531968a1554d09",
+    "inputHash": "sha256:bb63e6fcad9fbaede16f2468632f39bf64c3860ce5e79877e664ad7c39a37107",
+    "captureReportHash": "sha256:e1c03a48d4cf7b5fcd58d658af49f61363da48d46768e205f8591fed707d64bd",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=basilica_of_our_lady_of_copacabana --force --reflections --antialias --fit-shadows",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -23,11 +25,59 @@
       "shots/inside-real-open-canopy-curved-dome-and-alabaster-crosses.png",
       "shots/historic-gateway-bell-chamber-and-glazed-church-domes.png"
     ],
-    "notes": "Personally inspected all11 final portable frames: full church, rear camarin, two open courts and connected service ranges, three church domes, independent belfry, separate four-arched court canopy, three stone crosses on graduated bases, gateway, boundary walls and four corner chambers. Dedicated straight-on view resolves all three crosses; inside view shows closed curved canopy underside. Main church and roof junctions remain covered. Hidden plan and roof disposition, window census, plaster finish and tile pattern are estimates. Portable ground is diagnostic."
+    "inspectedFrameHashes": [
+      {
+        "path": "preview.png",
+        "hash": "sha256:535ae9ecd2c52cec7fd3dd484369eaa8662045b9c2c351b5044b204153299ded"
+      },
+      {
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:05d0f5923f6d89a53cbeccc3edf510a93f4670d317f8af9fcd0117be0117293d"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:6c245791d2780c961ca882b2ca8ab2afef3585a5317733270ffba5b64e9fe79a"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:d7754415e1f4e1e89eef0f2db7955caa387cc30dce4fbe09b1b847fbdc0065da"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:907abba366848a72837bd7b8efdcda444819afe5a5a25b2e4d64053dcd071473"
+      },
+      {
+        "path": "shots/whole-shrine-church-belfry-separate-canopy-gate-and-courts.png",
+        "hash": "sha256:535ae9ecd2c52cec7fd3dd484369eaa8662045b9c2c351b5044b204153299ded"
+      },
+      {
+        "path": "shots/whole-rear-camarin-two-court-cloisters-and-closed-roofs.png",
+        "hash": "sha256:84aa32a69c45397b7a57a54e2b328123e4891db95dd1317048f256acd78684f0"
+      },
+      {
+        "path": "shots/separate-ninety-foot-court-canopy-and-three-crosses.png",
+        "hash": "sha256:dff25e61c2d0aa6a899a082358660a4d272ab44d5e9a9fc0a70da25c1b988ff9"
+      },
+      {
+        "path": "shots/three-actual-stone-crosses-and-graduated-base.png",
+        "hash": "sha256:188e19546295e28cccfe267947158bb3b8d59fbbe65b108fae804743c11e3d84"
+      },
+      {
+        "path": "shots/inside-real-open-canopy-curved-dome-and-alabaster-crosses.png",
+        "hash": "sha256:fcbcc85e89f5a40801deafa9f27cd72c662bb618e50260b52cce0841dc88810f"
+      },
+      {
+        "path": "shots/historic-gateway-bell-chamber-and-glazed-church-domes.png",
+        "hash": "sha256:4258c7507475edeaaa110de8977173423b3bd4bcc7e62813ee891bb13b6061ba"
+      }
+    ],
+    "notes": "Reviewed all 11 current portable frames. The belfry stands apart from the nave, the stone court canopy has four open arches with a curved soffit and three crosses on a stepped base, and the roof junctions read as closed surfaces. The front wall, gateway and its four corner chambers enclose an open forecourt. The rear massing includes a camarin and two open cloister courts. The distances and hidden historic layouts are approximate."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:aa8018db9ef4cefdf083d1c7f2bc96b3373e0bc953f5605983387bd67d4931ee",
+    "inputHash": "sha256:bb63e6fcad9fbaede16f2468632f39bf64c3860ce5e79877e664ad7c39a37107",
+    "captureReportHash": "sha256:125c84b960a60cf63fb90a699b772f7ac80fd73d1d63ae7d670ff4eba510399c",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=basilica_of_our_lady_of_copacabana --force --viewing-date=1877-07-01 --reflections --adaptive-clipping --target-only --bounded-placement",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -41,11 +91,59 @@
       "shots/shared/historic-gateway-bell-chamber-and-glazed-church-domes.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Personally inspected all11 final shared-world frames dated1877-07-01, including complete front/rear, canopy, three crosses, inside soffits and gateway/belfry. Five canonical plaster/brick/limestone/glazed-tile/painted-metal graphs plus explicit local glass resolve. Bounded target-only historical placement and native church/court overlay pass. Current native church footprint establishes approximate historical site context; canopy and hidden cloister registration remain estimated. No current-state or precise1877 survey claim."
+    "inspectedFrameHashes": [
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:56c38811f7cbd201ffdd7ef674197c317854570d1e422d20075cc39e4f35e7fe"
+      },
+      {
+        "path": "shots/shared/angle-1.png",
+        "hash": "sha256:afb35f9cd101f049b846e9d7930fde95d6afca2e9ee5e7266cdf19f7d7ae2f59"
+      },
+      {
+        "path": "shots/shared/angle-2.png",
+        "hash": "sha256:cff96c6d4ddb28907b8aaccd9ace80674380ef543581e6d01061e66ae9691b33"
+      },
+      {
+        "path": "shots/shared/angle-3.png",
+        "hash": "sha256:820a6830da7fa7ff17dffaff492268b4f072062b4b33898de5427b67a636558a"
+      },
+      {
+        "path": "shots/shared/whole-shrine-church-belfry-separate-canopy-gate-and-courts.png",
+        "hash": "sha256:91cbf24c2070166adc0e7613192f69e35bcb714f821ef11c46efa23e6b4eab1c"
+      },
+      {
+        "path": "shots/shared/whole-rear-camarin-two-court-cloisters-and-closed-roofs.png",
+        "hash": "sha256:4e2e501bfee3516f136ed80c22396c9057ae58479d16ca92ac8acd86f857fc4b"
+      },
+      {
+        "path": "shots/shared/separate-ninety-foot-court-canopy-and-three-crosses.png",
+        "hash": "sha256:9323899ba4f43bfda4db9fb572cd385603362af35e08ef71027829d5e9168d6a"
+      },
+      {
+        "path": "shots/shared/three-actual-stone-crosses-and-graduated-base.png",
+        "hash": "sha256:c909a3b535ef3e50b8956d012340dce896fdc1b97dc8eec62cd47d7e41dfd83b"
+      },
+      {
+        "path": "shots/shared/inside-real-open-canopy-curved-dome-and-alabaster-crosses.png",
+        "hash": "sha256:159607fcd23e9a6fbef60890d876693ee56910f13a33f7b348b7a691636ca5f8"
+      },
+      {
+        "path": "shots/shared/historic-gateway-bell-chamber-and-glazed-church-domes.png",
+        "hash": "sha256:b79c1497775e64c49d1b1777966c14ee0274b70c3b074dad30b9ce4232774ba9"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:9fa98e7dbaf6aed612e2cee7b2625b929e2d0d8a45a7c168a73dd5a0e38fb86b"
+      }
+    ],
+    "notes": "Reviewed all 11 active-runtime frames dated 1877-07-01 and matched the current model bytes, placement and five shared material graphs. The north-up overlay shows the separate present-day church and open forecourt vectors. The dated placement is excluded from default and out-of-era queries. The flat placement view establishes the transform and approximate historic registration."
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:fac0fed03059be01525989ea79818a51242bb93e583bb77cca6315f153b4f9ef",
+    "inputHash": "sha256:bb63e6fcad9fbaede16f2468632f39bf64c3860ce5e79877e664ad7c39a37107",
+    "captureReportHash": "sha256:f5fac545c56538c877de0ad55599a11f735578cb0a3f46a8458887ac2929850d",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=basilica_of_our_lady_of_copacabana",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -75,9 +173,119 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Personally inspected all27 final original-terrain context frames: lighting/scale/silhouette, six architectural views, four forced LODs and same-pose transitions. Whole church, full rear ranges, two open courts, five outer dome silhouettes, belfry, separate open canopy, three crosses and gate persist at990/3589/7841/39201 triangles. Fine casings, cornices, lanterns, cross depth and hidden undersides simplify at distance. Final unmasked original-field image separately inspected. Current DEM conceals portions of low service walls and step bases; historical grade is unknown and recorded as approximate. Original field/frame/floors/main sections preserved without fitting, flattening, cutouts or a broad site pad."
+    "inspectedFrameHashes": [
+      {
+        "path": "medium-fi/street-noon-economy.png",
+        "hash": "sha256:d8a3e3f1a386ac0e082dc35e3730eb166dd44b71569f75662fc1911bf4a033bd"
+      },
+      {
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:47a090172207711a862c63a655e50eb9f8c630d0661fc4eba65841fe99947f72"
+      },
+      {
+        "path": "medium-fi/street-late-economy.png",
+        "hash": "sha256:66048fd37be74e847237e4ca1c760cea63961f66284de0e7c74db9b6ff0084c7"
+      },
+      {
+        "path": "medium-fi/street-late-high.png",
+        "hash": "sha256:ae10d7da9e8901c49385f6b3f6683a802e592b95538f4f432c4822414e3ee5e0"
+      },
+      {
+        "path": "medium-fi/block-noon-economy.png",
+        "hash": "sha256:fc72c2e12caaa580cdb02f2126b1cfeb26db8a67805406f52851ce916a3c7d56"
+      },
+      {
+        "path": "medium-fi/block-noon-high.png",
+        "hash": "sha256:29717a5046282c620a4d6450847601c07fb85b3dcb24b1aec8dccbb84cca1c19"
+      },
+      {
+        "path": "medium-fi/block-late-economy.png",
+        "hash": "sha256:e6b43db7bb9afd97f873d4729068a07a29455505a15a5ed83e9abab609802f7f"
+      },
+      {
+        "path": "medium-fi/block-late-high.png",
+        "hash": "sha256:77d8802cf5222ab84f420330f368ed2d7c5e5fd2265ec6743a394f0cf8601c92"
+      },
+      {
+        "path": "medium-fi/skyline-noon-economy.png",
+        "hash": "sha256:c611fdd570627b3d8f5d67276e17846ab876d6c8a19aee8f30fb9888f736aea8"
+      },
+      {
+        "path": "medium-fi/skyline-noon-high.png",
+        "hash": "sha256:5e8f81580ecd666b6d961b96e7193fdb026772006acf957925d06253068a551d"
+      },
+      {
+        "path": "medium-fi/skyline-late-economy.png",
+        "hash": "sha256:de38ea903a638b37f3f6cfc588d765870e41a7b318c6de3e038c203f209d9bc0"
+      },
+      {
+        "path": "medium-fi/skyline-late-high.png",
+        "hash": "sha256:5fa17e51fd31e7a33cb9c19370f80a8def55055553fa09f4fea9b4bff5a4e290"
+      },
+      {
+        "path": "medium-fi/silhouette.png",
+        "hash": "sha256:d82d424b434dd9bd4a62182e1dcdf5f03aa9117f570a9443e3daaf4d47ee6766"
+      },
+      {
+        "path": "medium-fi/whole-shrine-church-belfry-separate-canopy-gate-and-courts.png",
+        "hash": "sha256:fe059051a83df29c818f0bb4e399e9c468d775d31e6954f4326e7fc4f9b46c4b"
+      },
+      {
+        "path": "medium-fi/whole-rear-camarin-two-court-cloisters-and-closed-roofs.png",
+        "hash": "sha256:7758d3cc1d3d7109d12523cd9364bb79f27d09b3fcee6f345a194515da26e7e1"
+      },
+      {
+        "path": "medium-fi/separate-ninety-foot-court-canopy-and-three-crosses.png",
+        "hash": "sha256:151fd80c858e53d309cd627fc5b2efff8171183d615aa8c84ce5d1498c1841c8"
+      },
+      {
+        "path": "medium-fi/three-actual-stone-crosses-and-graduated-base.png",
+        "hash": "sha256:81efcbe081f29cd098d03687dd786955217abf12e9ddfe08950d536b4030ba2e"
+      },
+      {
+        "path": "medium-fi/inside-real-open-canopy-curved-dome-and-alabaster-crosses.png",
+        "hash": "sha256:2eab3a4c2a3ab84222d2fbbb3973f09c150e03aefb88fe5ef9a06b4132c6a6ff"
+      },
+      {
+        "path": "medium-fi/historic-gateway-bell-chamber-and-glazed-church-domes.png",
+        "hash": "sha256:247dd36c75698e4030fc5865f593e472ca4caf922ebfb2e6eceff5f8b290946f"
+      },
+      {
+        "path": "medium-fi/whole-shrine-skyline.png",
+        "hash": "sha256:1955f0c676af2be8061e150e73f1f13ea1a3ef73af8925b01a0fff9db25b30b7"
+      },
+      {
+        "path": "medium-fi/whole-shrine-district.png",
+        "hash": "sha256:08d5f9453ddee1145b02cb15155508ef6e0aced8dbed45661dab73475e94bc8e"
+      },
+      {
+        "path": "medium-fi/whole-shrine-street.png",
+        "hash": "sha256:f979908f16461d63be56826e5e0ea400cc82b90b0b1898199ab550d381771f12"
+      },
+      {
+        "path": "medium-fi/whole-shrine-closeup.png",
+        "hash": "sha256:fe059051a83df29c818f0bb4e399e9c468d775d31e6954f4326e7fc4f9b46c4b"
+      },
+      {
+        "path": "medium-fi/transition-skyline.png",
+        "hash": "sha256:67f478860e02039420caf132828b17d94060d4e027251d18f63bd1365d59632c"
+      },
+      {
+        "path": "medium-fi/transition-district.png",
+        "hash": "sha256:29717a5046282c620a4d6450847601c07fb85b3dcb24b1aec8dccbb84cca1c19"
+      },
+      {
+        "path": "medium-fi/transition-street.png",
+        "hash": "sha256:4c76c832837256a68ab7f053b9311f9bd3a5eaf14873ae0ddcc20225440adca5"
+      },
+      {
+        "path": "medium-fi/transition-closeup.png",
+        "hash": "sha256:1fb8808d9c0b1f18bfd3f4045bcb476ef86c757352637185c56090b0633cd67a"
+      }
+    ],
+    "notes": "Reviewed all 27 frames on the original source-terrain fixture, including noon, late-afternoon, silhouette and each forced LOD at a matching pose. All four LODs retain the whole shrine structure, distinct belfry and canopy, and the open courts. Fine roof striping resolves at street and close range. The green roof mass and green-yellow dome accent remain at distance. On the unflattened field, some service-wall bases and cross-platform steps are concealed. The existing historical grade remains approximate."
   },
-  "captureReportHash": "sha256:0956d2bf236c9a17eebf09e62eb651a5dd51812508afc31f7f531968a1554d09",
+  "captureReportHash": "sha256:e1c03a48d4cf7b5fcd58d658af49f61363da48d46768e205f8591fed707d64bd",
   "geographicReview": {
     "status": "passed",
     "placementHash": "sha256:cfa4815e3e0f3ce1f46783946116d6f195f1ebf957ad4e3af2c979ee2cc2a04b",
@@ -92,39 +300,51 @@
       "rawTiles": 1,
       "independentSpanMeters": 256,
       "sourceOutputPixelSpacingMeters": 4.588401610938845,
-      "pngRoundTripMaxErrorMeters": 0.0002066080096483347,
+      "pngRoundTripMaxErrorMeters": 0.0002061570156151049,
       "frozenBeforeFloorsAndSections": true,
       "actualUnmaskedFieldInspected": true,
-      "historicalGradeAndRegistrationApproximate": true
+      "historicalGradeAndRegistrationApproximate": true,
+      "rawSourceDigest": "sha256:737fc06ac317b1a698fd8eba3be6956a4e227023e82b29e86b563d1133502800",
+      "fieldSampleCount": 16641,
+      "fieldMaxErrorMeters": 0.0001142078431257687,
+      "decodedMaxErrorMeters": 0.0003116203738429135,
+      "quantizationMaxErrorMeters": 0.0002061570156151049,
+      "contactDatumResidualMeters": -0.000006163138095871545,
+      "modernRelativeRangeMeters": [
+        -9.912608540559631,
+        14.750624648743269
+      ]
     },
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Actual current church way628685969/Q4867361 with18 controls and separate open religious court way71069911 with16 controls establish site context; the court is not extruded as a building. North-up anchor[-69.0856324,-16.166569600000003], north gate approach and original independent256m129-squared field/16641 heights/one rawtile/datum3858.9923m fixed before floors or main sections. Floor+.6/foundation-2, church eave13.8/ridge17.2, all dome/belfry/canopy/gate/service sections remain fixed. Original current terrain cannot certify historical contact. Hidden layout, historic registration and grade are explicit bounded estimates."
+    "notes": "OpenStreetMap church way 628685969 version 5, open walled court way 71069911 version 10, and entrance node 5935705530 version 2 match all corresponding preserved archived vectors. The fixed placement shows the 1877-depicted complex on an approximate historic site, with the documented 18-control modern church outline and 16-control separate open court as plan context. The independent 256 m field was reproduced from its exact Terrarium tile. The reenacted historical location is bounded and date-gated. Historic ground contact, precise thresholds and hidden wing registration remain uncertain.",
+    "inputHash": "sha256:bb63e6fcad9fbaede16f2468632f39bf64c3860ce5e79877e664ad7c39a37107",
+    "captureReportHash": "sha256:125c84b960a60cf63fb90a699b772f7ac80fd73d1d63ae7d670ff4eba510399c"
   },
   "fidelityReview": {
     "target": "medium-fi",
     "status": "passed",
     "scope": "Complete church/shrine complex in the explicit1877publication-depicted historical appearance: whole basilica nave/transept/apse/rear-camarin/chapter and connected cloister/service bodies, closedgreen-yellowtiledroofs/church dome/chapel domes/pinnacles and tall independentbelfry; intrinsic open forecourt with separate90foot stone domed canopy/threecrosses, archedironentrygate/heavyboundarywalls/four cornerchambers. Native current18controlchurch/current16controlwalledreligiouscourt supply approximateoldsite context only, never extrude wholegrounds as a building. Exactoldconnectedcloister/hiddenbody/roof registration/heights estimated; primary90footcanopyheight is available but allfloors/mainsections remainunselected untiloriginalfield. Excludeestate/village/plazahouses/trees/people/market/herds/copiedfigurativeart and laterrestorations; do not mistake stonecourtcanopy forchurchfront.",
-    "notes": "Complete physical1877-depicted shrine complex rather than a frontage: whole nave/transept/apse/rear camarin, domes and independent belfry, connected two-court service ranges and closed roofs, separate open canopy, three plain stone crosses and stepped base, gateway/iron gates/heavy boundary/four brick corner chambers.17705 checks include16641 source-height roundtrips and796 actual front-face mesh rays across four LODs: four real canopy passages, near curved soffits, four far/eight near belfry openings, real gateway passage between iron bars, all three cross shafts and both arms, graduated platforms/entry steps, canopy piers, five outer dome surfaces, two courtyard sky voids,26 roof patches including junctions, panes and chamber doors. Primary90feet=27.432m canopy height above intrinsic base checked from actual vertices. Curved soffit normals and entry placement corrected before final captures with original main parameters unchanged. Source/runtime unique positions, counts and hashes agree; exact regeneration/strict medium-fi/lint/scene30ticks pass. Hidden plan, sections, ornamental details and grade remain estimates; exact survey is not a completion gate."
+    "notes": "Current preview, dated shared surface and medium-fi renders preserve the complete approximate 1877-depicted shrine. An independent master vertex check resolves the detached stone canopy at 27.432 m (90 ft) above its intrinsic base. The three alabaster-colored crosses, four tall arches, iron gateway, independent belfry and domed nave remain distinct. The exact engraving establishes form and relative lightness. Squier’s text establishes the green and yellow glazed tile palette, brick construction and stone canopy. Muted roof tones remain legible in eight matched portable comparisons. Striping, hidden sections and ornamental details are estimated."
   },
   "imageryReview": {
     "policy": "qualla-public-domain-imagery@1",
     "status": "passed",
     "scope": "all-model-reference-imagery",
-    "reviewedOn": "2026-10-27",
-    "inputHash": "sha256:509da5fbaa487c9d8055568e01d718eb7b876b1711b567c5dbb77a2097e1a107",
+    "reviewedOn": "2026-12-17",
+    "inputHash": "sha256:bb63e6fcad9fbaede16f2468632f39bf64c3860ce5e79877e664ad7c39a37107",
     "referenceInputHash": "14a2c1c8ea807a4d003f05e6cf6587331eb5dfd652b17f95bd373767941f8eae",
     "acceptedReferencePaths": [],
     "auxiliaryReferencePaths": [
-      "references/squier-1877-original.pdf"
+      "references/.originals/squier-1877-original.pdf"
     ],
-    "imageryEvidenceHash": "sha256:ba93a4577643f1e44f69fe66565d7d1c185985c8f679f6b2bd7ac9eef2834912",
+    "imageryEvidenceHash": "sha256:04415cd7db3c6bdf22334001ab1e707c8e3f1748b164df8cf8cac1b5ea7f008b",
     "excludedHistoricalImagery": [],
-    "notes": "Public-domain/CC0 only, Qualla-first31 families with one unrelated LakeTiticaca metadata-path conflict unused. Exactly one selected original1877 NewYork Harper book: File:Peru - incidents of travel and exploration in the land of the Incas (IA b24883566).pdf,39804455 bytes,666 pages,nativeSHA1fb8e9fa28a9b776fc7d26b3574080e381d56fa61,localSHA25642521957fc31eb42a01527f4ec442ea2046c6fe079aed3c05691094bc471871f,nativePD-old-100-expired and Wellcome public-domain release. Full original title/copyright/plate/architecture pages inspected. Squier is book author, not assumed engraver. Primary printed321 distinguishes separate90foot stone court canopy over three alabaster crosses from church dome and describes brick church, green/yellow tiles, iron gates, heavy walls, four corner chambers, courts/cloisters/rear camarin. Same-plate derivative is not an additional family;1855 Yale watercolor and unrelated market photo unselected.94 targeted rights/inventory/primary-policy tests passed, including equivalent expired-grant and nonexpired-only negatives. Qualla image/media/body/rights untouched. No questionable references, copied figures, photographic textures or generated bitmaps."
+    "notes": "The exact 666-page 1877 Harper and Brothers original was independently inspected at its title and copyright pages, printed plate 319 and architectural discussion on printed pages 321–322. The open original and native Commons rights record match their exact hashes. The per-bundle ignored cache preserves that verification with stable review inputs. Public-domain status applies to the registered original edition. Squier is the book author. The plate engraver is uncredited."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:03c145cd2c99ca332d449fd8777d112d37aa490ecd16b2f3cdae635f2ea93850",
+    "recipeHash": "sha256:efb2dab076e2f0ae5fe7161d148aca41fb636bb3a9816528a8a16b4e009e4c9f",
     "levels": [
       {
         "name": "skyline",
@@ -183,13 +403,50 @@
     "mediumFiAudit": "passed without findings",
     "currentFramesInspected": 49,
     "activePlacement": "basilica-of-our-lady-of-copacabana",
-    "storyAnnotation": "bounded-sync-follows",
+    "storyAnnotation": "current local Qualla review verified",
     "sceneValidation": true,
     "simulationTicks": 30,
     "stateHash": "sha256:5c7938f74142a061d80bb2b1e22c20aa89261d619538bd939ba35761f6a10631",
     "sharedCaptureScope": "bounded-target-only-historical-placement-1877-07-01; actual church and separate court as approximate historical context; original source field; four forced authored LODs",
     "viewingDate": "1877-07-01",
-    "historicalDatePlacementVerified": true
+    "historicalDatePlacementVerified": true,
+    "neutralColorFramesInspected": 8,
+    "gltfValidation": "pass, Khronos validator and file hashes",
+    "archivedMapComparison": {
+      "fetchedOn": "2026-12-17",
+      "license": "ODbL",
+      "features": [
+        {
+          "type": "way",
+          "id": 628685969,
+          "version": 5,
+          "hash": "sha256:06300e5c5b838813325311354435c501c27ed8d999bd16c53d44070c5a69ec1c",
+          "elementsCompared": 19,
+          "outlineControls": 18
+        },
+        {
+          "type": "way",
+          "id": 71069911,
+          "version": 10,
+          "hash": "sha256:d255019d5a16550a088311f2b2935c8b8695a32538448e41f00e580c90b237fe",
+          "elementsCompared": 17,
+          "outlineControls": 16
+        },
+        {
+          "type": "node",
+          "id": 5935705530,
+          "version": 2,
+          "hash": "sha256:b236ed35ca01f4bc5c782d2a1ab22b0df2c1b8e76837795592b5cf135b0bcbea",
+          "elementsCompared": 1
+        }
+      ]
+    },
+    "primaryCanopyHeightMeters": 27.431999588012694,
+    "excludedFromCurrentWorld": true,
+    "historicalValidDates": [
+      "1877-01-01",
+      "1877-12-31"
+    ]
   },
   "limitations": [
     "Actual whole currentchurchway628685969/Q4867361/18controls as approximatehistoricalsitecontext, not measured1877walls. Separate16control religiouscourtyard/wallway71069911 is OPENsitecontext only, not solidbuildingvolume. Oldcloister/servicewing and independentbelfry/canopy/gate registration will be bounded±15m/±15degrees estimates. Sourceframeheading0/+Xeast/+Zsouth remainsfixed beforeoriginalfield/allfloors/mainsections; primary90footcanopy is distinctfromchurchdome.",
@@ -201,5 +458,57 @@
     "Main church retains full current18control extent as approximatehistoricalcontext, whole nave/transept/apse/rearcamarin/chapels/closedroofs and domes. Oldcloistertwo-court ranges/connectingwings are bounded hiddenplan/roof estimates, not surveyed1877walls.",
     "Primary green/yellowtiles inform roofpalette; stripe/checkerlayout, exposedbrick/plasterfinish and all finerornament are estimates from uncoloredengraving. Figurative saints/angels/surfacemurals and village trees/people/market/animals excluded.",
     "Heavyboundarywalls/irongate/fourcornerbrickchambers intrinsic to shrine forecourt, not solidreligiousestate geometry. No broadcourt floor/sitepad; sourceDEMhistoricgrade approximate and may conceal some lowerarchitecture."
-  ]
+  ],
+  "colorReview": {
+    "status": "passed",
+    "inputHash": "sha256:bb63e6fcad9fbaede16f2468632f39bf64c3860ce5e79877e664ad7c39a37107",
+    "comparisonFrames": 8,
+    "reports": [
+      {
+        "camera": "whole-shrine-church-belfry-separate-canopy-gate-and-courts",
+        "captureReportHash": "sha256:8ebe4e07c1ff5c955d369c028db6486842b26e6c5c60d9df2c8f19b81dae73c0",
+        "frames": [
+          {
+            "file": "01-authored-preview.png",
+            "hash": "sha256:eb40608408be46da45b1fcf531f2e8dc0f45c95fe8547ca6a7b92d8c8962d2fe"
+          },
+          {
+            "file": "02-neutral-tone-mapping.png",
+            "hash": "sha256:eb40608408be46da45b1fcf531f2e8dc0f45c95fe8547ca6a7b92d8c8962d2fe"
+          },
+          {
+            "file": "03-neutral-daylight.png",
+            "hash": "sha256:7016418ed7ef6a519f2f88c5e4970f42ec10ec67ceb18fdfe06ca34a4b3c201d"
+          },
+          {
+            "file": "04-neutral-front-light.png",
+            "hash": "sha256:5dc78bc94ab16b5ccd11d5d2e636b2f74f58c1e43cb82939e31340473b0f3864"
+          }
+        ]
+      },
+      {
+        "camera": "whole-rear-camarin-two-court-cloisters-and-closed-roofs",
+        "captureReportHash": "sha256:bdf38aab9ca8c18941306a830ce1a5dd996d41feb48d8f427ef7b908bdf22011",
+        "frames": [
+          {
+            "file": "01-authored-preview.png",
+            "hash": "sha256:b36bfe3e8480a43915f7d907a6320b4da1b4e4e5f9bdd87826495c2d8af44368"
+          },
+          {
+            "file": "02-neutral-tone-mapping.png",
+            "hash": "sha256:b36bfe3e8480a43915f7d907a6320b4da1b4e4e5f9bdd87826495c2d8af44368"
+          },
+          {
+            "file": "03-neutral-daylight.png",
+            "hash": "sha256:e1b503f3e7808cdad74822d245678b675c4a78d4a16a24f525ab239c621dcff8"
+          },
+          {
+            "file": "04-neutral-front-light.png",
+            "hash": "sha256:e24538c870f5d0be2ba5101fc4614360c23c6ae8b0b148e9488a8c99d6bdc060"
+          }
+        ]
+      }
+    ],
+    "notes": "Compared the same front and rear poses in authored, neutral and front lighting. Light stone/plaster, reddish-brown brick and muted green with warm-yellow glazed tiles remain separable. The engraved plate is monochrome and the historic text establishes color families; the exact hue and stripe pattern are estimates."
+  }
 }

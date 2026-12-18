@@ -1,7 +1,7 @@
 /**
  * 'attraction_sculpture_ribbon' is Loop, a signal-red steel ribbon for TourCo's sculpture
  * garden. The band rises from a single dark foot plate and turns over once around an open,
- * forward-leaning oval. Its rounded edges catch the light where the broad face turns away.
+ * forward-leaning oval. Its bevels catch the light where the broad face turns away.
  */
 import './install-deterministic-math.mjs';
 import { lathe, linear } from './attraction-structure-kit.mjs';
@@ -11,20 +11,14 @@ import { quad } from './structure-mesh.mjs';
 const palette = { ribbon: '#c8262c', plate: '#3b3f44', concrete: '#bdb8ae' };
 const red = linear(palette.ribbon);
 const steel = linear(palette.plate);
-const STATIONS = 64;
+const STATIONS = 44;
 const lean = Math.PI / 12;
 
-// Half the perimeter of a 700 x 50 mm strip, from the right edge to the left.
-// The intermediate points on the broad face follow its changing slope through the twist.
+// Half the perimeter of a 700 x 50 mm strip. Keep one chamfer along each broad face edge.
 const upperProfile = [
   [0.35, 0.015],
-  [0.347, 0.022],
   [0.34, 0.025],
-  [0.17, 0.025],
-  [0, 0.025],
-  [-0.17, 0.025],
   [-0.34, 0.025],
-  [-0.347, 0.022],
   [-0.35, 0.015],
 ];
 const profile = [...upperProfile, ...upperProfile.map(([w, h]) => [-w, -h])];

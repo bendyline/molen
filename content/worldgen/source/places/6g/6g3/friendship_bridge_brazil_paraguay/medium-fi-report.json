@@ -8,39 +8,48 @@
   },
   "sourceHash": "sha256:725055e5865b52eff2f610400c42bbe799a4261fdb3da2eb47645f8930b456e0",
   "runtimeHash": "sha256:6049f1005d50eb18f4e420cd11790597a2be832d53f02998eb25190083c2e549",
-  "fixtureHash": "sha256:10fa6f88913799edc5a4d6d7a36839b9bbc033d413db70980003ffd0559addc5",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:ec98f797a5d8c8c79f5306044baad76e33f89e043563e021f863060e1057eb0e",
-      "bytes": 72868,
-      "gzipBytes": 16599,
+      "hash": "sha256:92037ac1e4e37097247eee8b2906003065eb330f4f9d1a3988edc694b876e5b6",
+      "bytes": 77696,
+      "gzipBytes": 18023,
       "triangles": 820,
       "cpuBytes": 71448,
       "gpuBytes": 71448,
       "errorMeters": 1.6,
-      "drawCalls": 1
+      "drawCalls": 5
     },
     {
       "name": "district",
@@ -86,7 +95,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:8f05a2f6eac3ac5021a733227dcd4eb9336a51d1e70f0591b8609c9ba83bc6f5",
+      "hash": "sha256:67a62ddc186388aae1dbeeef4bc490b8b397cc86bd2c74c039c8cf02078cd9bc",
       "state": {
         "assetId": "molen.worldgen.structure.friendship_bridge_brazil_paraguay",
         "runtimeHash": "sha256:6049f1005d50eb18f4e420cd11790597a2be832d53f02998eb25190083c2e549",
@@ -121,13 +130,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:243935b53c4a5002adb3fcb179191c0e3a3f784b09e17d0ff435346f11b2958f",
+      "hash": "sha256:1b109a71d563ea8e3a7224703da62cf4b039e32c49bc9e037177643e4efdc76f",
       "state": {
         "assetId": "molen.worldgen.structure.friendship_bridge_brazil_paraguay",
         "runtimeHash": "sha256:6049f1005d50eb18f4e420cd11790597a2be832d53f02998eb25190083c2e549",
@@ -162,13 +179,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:cfacc2bcb07fb22049c565911af031ff6f512dfb096fa340c1638c519e12cd44",
+      "hash": "sha256:ca2739a959f22aa9ad910ad78f568a474b7354b34105c0d8e0307817cfdce708",
       "state": {
         "assetId": "molen.worldgen.structure.friendship_bridge_brazil_paraguay",
         "runtimeHash": "sha256:6049f1005d50eb18f4e420cd11790597a2be832d53f02998eb25190083c2e549",
@@ -203,13 +228,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:9ef5a9e25ce88303cd07d952075824dca798ce23b735cf05ed3d8bb1c31a42af",
+      "hash": "sha256:2037ae53a55a659f29d1082e724ef96a0ecac9503efcb2f3b3ee6bb51b1c5908",
       "state": {
         "assetId": "molen.worldgen.structure.friendship_bridge_brazil_paraguay",
         "runtimeHash": "sha256:6049f1005d50eb18f4e420cd11790597a2be832d53f02998eb25190083c2e549",
@@ -244,13 +277,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:75b7beeba0cc89b7d75b9f559f9d1a229da581987369069679affe77c4312209",
+      "hash": "sha256:4c566adb678dd219d3fd21ca288e27f74bd27f47065681005499ec1ee987d92e",
       "state": {
         "assetId": "molen.worldgen.structure.friendship_bridge_brazil_paraguay",
         "runtimeHash": "sha256:6049f1005d50eb18f4e420cd11790597a2be832d53f02998eb25190083c2e549",
@@ -285,13 +326,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:d1f41687ecd8e4e640dfb0d758ae3808d9e235474afe964b3a96584ae14391d3",
+      "hash": "sha256:99e87034c6a2026aee6235449a65df3f2b920f0e824e41a1e9689c9cf4b27f4b",
       "state": {
         "assetId": "molen.worldgen.structure.friendship_bridge_brazil_paraguay",
         "runtimeHash": "sha256:6049f1005d50eb18f4e420cd11790597a2be832d53f02998eb25190083c2e549",
@@ -326,13 +375,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:3c697227b1f9cbd87030f2d86384a706e36446876cb1d6991c0d51ebb7a5e6dd",
+      "hash": "sha256:475b80ebdd23eb9296dac4acc5974b26d7fe1ce74ec74f47309c89ef8a598848",
       "state": {
         "assetId": "molen.worldgen.structure.friendship_bridge_brazil_paraguay",
         "runtimeHash": "sha256:6049f1005d50eb18f4e420cd11790597a2be832d53f02998eb25190083c2e549",
@@ -367,13 +424,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:3ffa2f107fe358b02997a75c9c5d1f2a1d486fafde52d3cfe3c75a11d30c2d1e",
+      "hash": "sha256:cea7bf4c7c79c9c6d7c12ccbf6d8c027f78ce1a658669c05ef8927aaeb7b8a3a",
       "state": {
         "assetId": "molen.worldgen.structure.friendship_bridge_brazil_paraguay",
         "runtimeHash": "sha256:6049f1005d50eb18f4e420cd11790597a2be832d53f02998eb25190083c2e549",
@@ -408,22 +473,30 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:ab605311ca289bacef1a8daa9754d9a7f0b3180c4fb67012aa5456e2670dcd38",
+      "hash": "sha256:4c02ecb47075e4e579ecc367ca0fa141fe9f9b8f4e146066623b82e5caeefc27",
       "state": {
         "assetId": "molen.worldgen.structure.friendship_bridge_brazil_paraguay",
         "runtimeHash": "sha256:6049f1005d50eb18f4e420cd11790597a2be832d53f02998eb25190083c2e549",
-        "lodHash": "sha256:ec98f797a5d8c8c79f5306044baad76e33f89e043563e021f863060e1057eb0e",
+        "lodHash": "sha256:92037ac1e4e37097247eee8b2906003065eb330f4f9d1a3988edc694b876e5b6",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 6,
+        "drawCalls": 10,
         "triangles": 7062,
         "groundY": -75,
         "terrainFixture": null,
@@ -449,22 +522,30 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:35aaa0590b2c75ba50262e48575761061c56a169330bebdf5330579e7afb4087",
+      "hash": "sha256:7f1f5360e9d3cea72443931452ab840962abcf9c32ab7984845ba2c56b308e5b",
       "state": {
         "assetId": "molen.worldgen.structure.friendship_bridge_brazil_paraguay",
         "runtimeHash": "sha256:6049f1005d50eb18f4e420cd11790597a2be832d53f02998eb25190083c2e549",
-        "lodHash": "sha256:ec98f797a5d8c8c79f5306044baad76e33f89e043563e021f863060e1057eb0e",
+        "lodHash": "sha256:92037ac1e4e37097247eee8b2906003065eb330f4f9d1a3988edc694b876e5b6",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 6,
+        "drawCalls": 10,
         "triangles": 7062,
         "groundY": -75,
         "terrainFixture": null,
@@ -490,22 +571,30 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:7a676c62050e027e4988bdc4abbc52197c7e94212cc4e3a18483baa8414e1081",
+      "hash": "sha256:f24771f1a761d679a48e2472eb83254fa11b5c535e62380fc00f8476875910c0",
       "state": {
         "assetId": "molen.worldgen.structure.friendship_bridge_brazil_paraguay",
         "runtimeHash": "sha256:6049f1005d50eb18f4e420cd11790597a2be832d53f02998eb25190083c2e549",
-        "lodHash": "sha256:ec98f797a5d8c8c79f5306044baad76e33f89e043563e021f863060e1057eb0e",
+        "lodHash": "sha256:92037ac1e4e37097247eee8b2906003065eb330f4f9d1a3988edc694b876e5b6",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 6,
+        "drawCalls": 10,
         "triangles": 7062,
         "groundY": -75,
         "terrainFixture": null,
@@ -531,22 +620,30 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:54dee1514446dba7c8716bb124d6e363b17804c4cbcfbc014568c59aad526351",
+      "hash": "sha256:9c60ae5ae9e6c256652cf52bf3d93b726102c29d51d629f9902ad66bf467b921",
       "state": {
         "assetId": "molen.worldgen.structure.friendship_bridge_brazil_paraguay",
         "runtimeHash": "sha256:6049f1005d50eb18f4e420cd11790597a2be832d53f02998eb25190083c2e549",
-        "lodHash": "sha256:ec98f797a5d8c8c79f5306044baad76e33f89e043563e021f863060e1057eb0e",
+        "lodHash": "sha256:92037ac1e4e37097247eee8b2906003065eb330f4f9d1a3988edc694b876e5b6",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 6,
+        "drawCalls": 10,
         "triangles": 7062,
         "groundY": -75,
         "terrainFixture": null,
@@ -572,22 +669,30 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:40d7997e35556723b92395add9b545cc5f21f58610a67b65e2cc696bff1949f3",
+      "hash": "sha256:ae22ac96a16d91872bbc29489d2b04e64e3ec0861fbda5defa4d1073ba51a4bd",
       "state": {
         "assetId": "molen.worldgen.structure.friendship_bridge_brazil_paraguay",
         "runtimeHash": "sha256:6049f1005d50eb18f4e420cd11790597a2be832d53f02998eb25190083c2e549",
-        "lodHash": "sha256:ec98f797a5d8c8c79f5306044baad76e33f89e043563e021f863060e1057eb0e",
+        "lodHash": "sha256:92037ac1e4e37097247eee8b2906003065eb330f4f9d1a3988edc694b876e5b6",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 2,
+        "drawCalls": 6,
         "triangles": 822,
         "groundY": -75,
         "terrainFixture": null,
@@ -613,13 +718,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-both-national-halves-fixed-box-arch-and-covered-walks.png",
-      "hash": "sha256:b152d1515047af437334ed6dd7c049fc565673a58792c7ece386949ec4e00fae",
+      "hash": "sha256:047e0400403cbdf0a314cd4301c38fff080b7bb54480bff7e6f57447a5f0a734",
       "state": {
         "assetId": "molen.worldgen.structure.friendship_bridge_brazil_paraguay",
         "runtimeHash": "sha256:6049f1005d50eb18f4e420cd11790597a2be832d53f02998eb25190083c2e549",
@@ -654,13 +767,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/single-box-arch-circular-spandrel-columns-and-open-channel.png",
-      "hash": "sha256:2acf9639e5297979345334139a455eb7fffc3bdcf8e973fc718616c41df7863b",
+      "hash": "sha256:ca93101f126853618dac921a97a843203f371dbda2b7e72c35450d40cbb3015b",
       "state": {
         "assetId": "molen.worldgen.structure.friendship_bridge_brazil_paraguay",
         "runtimeHash": "sha256:6049f1005d50eb18f4e420cd11790597a2be832d53f02998eb25190083c2e549",
@@ -695,13 +816,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/two-course-concrete-rail-covered-walkway-and-open-screen.png",
-      "hash": "sha256:814bea1dc6ca997948e53bfec003af415a062b35bc4b32acf36eb1ba21586679",
+      "hash": "sha256:7c95ed65b179277eb29b6358aedafd1bf989193ed8244981b04860f2874dad3a",
       "state": {
         "assetId": "molen.worldgen.structure.friendship_bridge_brazil_paraguay",
         "runtimeHash": "sha256:6049f1005d50eb18f4e420cd11790597a2be832d53f02998eb25190083c2e549",
@@ -736,13 +865,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/paraguay-uncovered-north-walk-and-complete-western-approach.png",
-      "hash": "sha256:81de1a8a1e8eafe97b39084c25b5756a506014ee391bf118b835bacb35b16691",
+      "hash": "sha256:59174210c07c5e637ac3a467c524886adb0b1c06f8c70c77f539e9c630b46d4b",
       "state": {
         "assetId": "molen.worldgen.structure.friendship_bridge_brazil_paraguay",
         "runtimeHash": "sha256:6049f1005d50eb18f4e420cd11790597a2be832d53f02998eb25190083c2e549",
@@ -777,22 +914,30 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:7721df85b3d780d182883d17cc1b9d381e4cd1e0602cfd42be430ccc17838b08",
+      "hash": "sha256:8b69851e900d312dc57c32e0ac28cc5ddea17fa61aed7a9cfcf544e2cccd2132",
       "state": {
         "assetId": "molen.worldgen.structure.friendship_bridge_brazil_paraguay",
         "runtimeHash": "sha256:6049f1005d50eb18f4e420cd11790597a2be832d53f02998eb25190083c2e549",
-        "lodHash": "sha256:ec98f797a5d8c8c79f5306044baad76e33f89e043563e021f863060e1057eb0e",
+        "lodHash": "sha256:92037ac1e4e37097247eee8b2906003065eb330f4f9d1a3988edc694b876e5b6",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 6,
+        "drawCalls": 10,
         "triangles": 7062,
         "groundY": -75,
         "terrainFixture": null,
@@ -818,13 +963,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:d1f41687ecd8e4e640dfb0d758ae3808d9e235474afe964b3a96584ae14391d3",
+      "hash": "sha256:99e87034c6a2026aee6235449a65df3f2b920f0e824e41a1e9689c9cf4b27f4b",
       "state": {
         "assetId": "molen.worldgen.structure.friendship_bridge_brazil_paraguay",
         "runtimeHash": "sha256:6049f1005d50eb18f4e420cd11790597a2be832d53f02998eb25190083c2e549",
@@ -859,13 +1012,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c587f07ca8d9774b22b8adbd910ae1a24cdff5657d36505aa2b6cf0492d53777",
+      "hash": "sha256:f13603b18deaea8d3312a647ebab0c5363c6b7eb1c3276d9aab8e800c006fdfe",
       "state": {
         "assetId": "molen.worldgen.structure.friendship_bridge_brazil_paraguay",
         "runtimeHash": "sha256:6049f1005d50eb18f4e420cd11790597a2be832d53f02998eb25190083c2e549",
@@ -900,13 +1061,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:707dacaec6d6f298cdf67158731dae9ae338cf4b2038e684e4dbee678177e348",
+      "hash": "sha256:1062995a1d017ea0bed3f8731455aa350c31499eb982e19a62b84d6fb00ae01a",
       "state": {
         "assetId": "molen.worldgen.structure.friendship_bridge_brazil_paraguay",
         "runtimeHash": "sha256:6049f1005d50eb18f4e420cd11790597a2be832d53f02998eb25190083c2e549",
@@ -941,6 +1110,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.4,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

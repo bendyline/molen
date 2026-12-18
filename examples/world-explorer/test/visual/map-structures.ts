@@ -3,7 +3,12 @@
 import { MaterialResolver } from '@bendyline/molen-client';
 import type { TerrainPyramidTileLayerContext } from '@bendyline/molen-terrain/client';
 import { createEmptyTerrainSemanticTile, Heightfield } from '@bendyline/molen-terrain/kernel';
-import { createResolvedMaterialSet, StructureModelLibrary } from '@bendyline/molen-worldgen/client';
+import {
+  createResolvedMaterialSet,
+  OperatingStructureClock,
+  prepareWindStructure,
+  StructureModelLibrary,
+} from '@bendyline/molen-worldgen/client';
 import { resolveStylePackDocuments } from '@bendyline/molen-worldgen/kernel';
 import { createWorldgenSemanticRenderers } from '@bendyline/molen-worldgen-earth/client';
 import {
@@ -42,6 +47,7 @@ const sharedMaterials = createResolvedMaterialSet(
   { progressive: true },
 );
 const loader = new GLTFLoader();
+const operatingClock = new OperatingStructureClock();
 const models = new StructureModelLibrary(
   async (ref) => {
     loads.push(ref);
@@ -55,7 +61,8 @@ const models = new StructureModelLibrary(
       new URL(manifest.files.main, new URL(`${content}worldgen/${sidecarPath}`, location.href)),
     );
     if (!response.ok) throw new Error(`${ref}: HTTP ${response.status}`);
-    const scene = (await loader.parseAsync(await response.arrayBuffer(), '')).scene;
+    const { scene, animations } = await loader.parseAsync(await response.arrayBuffer(), '');
+    prepareWindStructure(ref, scene, animations);
     const refs = new Set<string>();
     scene.traverse((object) => {
       const mesh = object as THREE.Mesh;
@@ -68,7 +75,7 @@ const models = new StructureModelLibrary(
     await sharedMaterials.prepare([...refs]);
     return scene;
   },
-  { resolveSurface: ({ ref, slot }) => sharedMaterials.materialFor(slot, ref) },
+  { operatingClock, resolveSurface: ({ ref, slot }) => sharedMaterials.materialFor(slot, ref) },
 );
 let generatedBuildings = 0;
 const renderers = createWorldgenSemanticRenderers(pack, {
@@ -217,7 +224,7 @@ function telemetry() {
       triangles = 0;
     object.traverse((child) => {
       const mesh = child as THREE.Mesh;
-      if (!mesh.isMesh) return;
+      if (!mesh.isMesh || mesh.userData.walkCollisionOnly === true) return;
       meshes++;
       triangles += (mesh.geometry.index?.count ?? mesh.geometry.getAttribute('position').count) / 3;
       for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material])

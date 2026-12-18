@@ -157,15 +157,16 @@ for (const model of authoredPlaceModels.filter(
     appearance: {
       standard: 'docs-src/guide/medium-fi.md',
       colorEncoding: 'sRGB palette decoded to linear COLOR_0',
-      materialBudget: 6,
+      materialBudget: model.materialBudget ?? 6,
       ...(model.appearance ?? {}),
     },
     referencePages: [
-      ...new Set(
-        [...refs.references, ...(refs.externalReferences ?? [])]
+      ...new Set([
+        ...[...refs.references, ...(refs.externalReferences ?? [])]
           .map((r) => r.sourceUrl)
           .filter(Boolean),
-      ),
+        ...model.currentReferencePages,
+      ]),
     ],
     stories: refs.stories.map((s) => ({ id: s.id, url: s.url })),
     referenceInputHash: refs.inputHash,
@@ -353,6 +354,7 @@ for (const model of authoredPlaceModels.filter(
           'README.md',
           'map-frame.json',
           'reference-images.json',
+          'current-exterior-evidence.json',
           ...(hasTerrain
             ? ['terrain-grid.json', 'terrain-review.terrain.json', 'terrain-review.height.png']
             : []),

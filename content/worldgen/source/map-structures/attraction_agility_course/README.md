@@ -42,7 +42,7 @@ Original deterministic geometry from `packages/worldgen/scripts/attraction-agili
 helpers in `attraction-structure-kit.mjs`; no downloaded mesh, photograph or texture. Shared
 material graphs (metal_painted) carry the
 surfaces with metric repeat UVs and vertex tints from the palette in `spec.json`.
-6,956 source triangles, 14,200 vertices, 4 materials, 597,284 bytes. Source SHA-256: `sha256:0fb4fe06f9cf2b94bb568b5aec7e66c680050a23b4867a1d3fed85088cb9fd56`.
+6,956 source triangles, 14,200 vertices, 4 materials, 597,284 bytes. Source SHA-256: `sha256:49968cd7d582295af689b87258151742e41d9f95af0d1efc0e56328febb104d9`.
 
 Regenerate with `node packages/worldgen/scripts/generate-attraction-structures.mjs --ids=attraction_agility_course`
 (`--check` verifies the committed outputs), then import with

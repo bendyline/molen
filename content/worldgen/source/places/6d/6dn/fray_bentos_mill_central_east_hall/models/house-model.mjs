@@ -18,17 +18,16 @@ export const surfaces = {
 };
 const colors = {
   wall: rgb('d5d9d8'),
-  roof: rgb('a8b4b6'),
+  roof: rgb('d4d9d7'),
   foundation: rgb('a9aaa4'),
   trim: rgb('7a8d96'),
   door: rgb('9aaeb4'),
   window: rgb('38474b'),
 };
 export const componentEvidence = [];
-export const roofY = (p) => {
-  let i = 0;
-  while (i < P.roofCuts.length && p[P.roofAxis] > P.roofCuts[i] + 1e-7) i++;
-  return P.roofRegions[i].roofTop;
+export const roofY = ([x, z]) => {
+  const { atModelCenter, risePerMeterX, risePerMeterZ } = P.roofPlane;
+  return atModelCenter + x * risePerMeterX + z * risePerMeterZ;
 };
 function face(o, k, p, n) {
   let normal = normalFor(...p);
@@ -52,21 +51,6 @@ function cap(o, k, r, height, up) {
       ),
       [0, up, 0],
     );
-}
-function clip(r, sign) {
-  const out = [];
-  for (let i = 0; i < r.length; i++) {
-    const a = r[i],
-      b = r[(i + 1) % r.length],
-      v = (a[1] - P.roofMidZ) * sign,
-      w = (b[1] - P.roofMidZ) * sign;
-    if (v >= -1e-8) out.push(a);
-    if (v * w < 0) {
-      const t = v / (v - w);
-      out.push([a[0] + t * (b[0] - a[0]), P.roofMidZ]);
-    }
-  }
-  return out;
 }
 function solid(o, k, r, y0, y1) {
   const sg = Math.sign(
@@ -104,39 +88,8 @@ export function buildHouse(o, _frame, lod = 3) {
     );
   solid(o, 'foundation', R, P.foundationBottom, P.floor);
   cap(o, 'wall', R, () => P.floor, -1);
-  for (let i = 0; i < P.roofRegions.length; i++) {
-    const r = P.roofRegions[i],
-      ring = r.polygon,
-      sign = Math.sign(
-        ring.reduce((s, a, j) => {
-          const b = ring[(j + 1) % ring.length];
-          return s + a[0] * b[1] - a[1] * b[0];
-        }, 0),
-      );
-    cap(o, 'roof', ring, () => r.roofTop, 1);
-    cap(o, 'roof', ring, () => r.roofTop - r.thickness, -1);
-    for (let j = 0; j < ring.length; j++) {
-      const a = ring[j],
-        b = ring[(j + 1) % ring.length],
-        cut = P.roofCuts.findIndex(
-          (v) => Math.abs(a[P.roofAxis] - v) < 1e-6 && Math.abs(b[P.roofAxis] - v) < 1e-6,
-        );
-      if (cut < 0) continue;
-      const other = P.roofRegions[cut === i ? i + 1 : i - 1];
-      if (!other || r.roofTop <= other.roofTop) continue;
-      face(
-        o,
-        'wall',
-        [
-          [a[0], other.roofTop - other.thickness, a[1]],
-          [b[0], other.roofTop - other.thickness, b[1]],
-          [b[0], r.roofTop, b[1]],
-          [a[0], r.roofTop, a[1]],
-        ],
-        [(b[1] - a[1]) * sign, 0, -(b[0] - a[0]) * sign],
-      );
-    }
-  }
+  cap(o, 'roof', R, roofY, 1);
+  cap(o, 'roof', R, (point) => roofY(point) - P.roofPanelThickness, -1);
   let louvers = 0,
     entries = 0,
     recesses = 0;
@@ -151,27 +104,17 @@ export function buildHouse(o, _frame, lod = 3) {
         a[1] + ((b[1] - a[1]) * t) / L + n[2] * offset,
       ],
       top = (t) => {
-        const q = at(t, 0);
-        return roofY([q[0], q[2]]) - 0.18;
-      },
-      breaks = P.roofCuts
-        .map((v) => ((v - a[P.roofAxis]) / (b[P.roofAxis] - a[P.roofAxis])) * L)
-        .filter((t) => t > 1e-6 && t < L - 1e-6)
-        .sort((a, b) => a - b);
+        const [x, , z] = at(t, 0);
+        return roofY([x, z]) - P.roofPanelThickness;
+      };
     const patch = (x0, x1, y0, y1) => {
       if (x1 - x0 < 1e-6 || y1 - y0 < 1e-6) return;
-      const cuts = [x0, ...breaks.filter((t) => t > x0 + 1e-5 && t < x1 - 1e-5), x1];
-      for (let j = 1; j < cuts.length; j++) {
-        const u = cuts[j - 1],
-          v = cuts[j],
-          h = top((u + v) / 2);
-        face(
-          o,
-          y0 < P.plinthTop - 0.001 ? 'foundation' : 'wall',
-          [at(u, y0), at(v, y0), at(v, Math.min(y1, h)), at(u, Math.min(y1, h))],
-          n,
-        );
-      }
+      face(
+        o,
+        y0 < P.plinthTop - 0.001 ? 'foundation' : 'wall',
+        [at(x0, y0), at(x1, y0), at(x1, Math.min(y1, top(x1))), at(x0, Math.min(y1, top(x0)))],
+        n,
+      );
     };
     const openings = [];
     if (i === P.entryEdge) {
@@ -183,13 +126,10 @@ export function buildHouse(o, _frame, lod = 3) {
       const count = L > 50 ? Math.max(2, Math.floor(L / 12)) : 2;
       for (let j = 0; j < count; j++) {
         const mid = ((j + 1) * L) / (count + 1);
-        openings.push({
-          x0: mid - 1.9,
-          x1: mid + 1.9,
-          y0: P.louverBottom,
-          y1: P.louverTop,
-          kind: 'window',
-        });
+        const x0 = mid - 1.9;
+        const x1 = mid + 1.9;
+        const y1 = Math.min(P.louverTop, top(x0) - 0.65, top(x1) - 0.65);
+        openings.push({ x0, x1, y0: y1 - (P.louverTop - P.louverBottom), y1, kind: 'window' });
       }
     }
     if (lod < 2) {
@@ -249,28 +189,34 @@ export function buildHouse(o, _frame, lod = 3) {
         }
       }
     }
-    const stations = [0, ...breaks, L];
-    for (let j = 1; j < stations.length; j++) {
-      const u = stations[j - 1],
-        v = stations[j],
-        h = top((u + v) / 2);
-      face(o, 'roof', [at(u, h), at(v, h), at(v, h + 0.18), at(u, h + 0.18)], n);
-      if (lod > 0)
-        beam(o, 'trim', at(u, h - 0.1, 0.1), at(v, h - 0.1, 0.1), 0.15, 0.16, colors.trim);
+    const h0 = top(0);
+    const h1 = top(L);
+    face(
+      o,
+      'roof',
+      [at(0, h0), at(L, h1), at(L, h1 + P.roofPanelThickness), at(0, h0 + P.roofPanelThickness)],
+      n,
+    );
+    if (lod > 0) {
+      beam(o, 'trim', at(0, h0 - 0.1, 0.1), at(L, h1 - 0.1, 0.1), 0.15, 0.16, colors.trim);
     }
     if (lod > 0) {
       const bays = Math.max(1, Math.round(L / 7));
       for (let j = 0; j <= bays; j++) {
         const t = (j * L) / bays;
-        beam(
-          o,
-          'trim',
-          at(t, P.plinthTop, 0.035),
-          at(t, top(t) - 0.1, 0.035),
-          0.09,
-          0.075,
-          colors.trim,
-        );
+        const eave = top(t) - 0.1;
+        const opening = openings.find(({ x0, x1 }) => t > x0 - 0.055 && t < x1 + 0.055);
+        const strips = opening
+          ? [
+              [P.plinthTop, opening.y0 - 0.035],
+              [Math.max(P.plinthTop, opening.y1 + 0.035), eave],
+            ]
+          : [[P.plinthTop, eave]];
+        for (const [bottom, height] of strips) {
+          if (height - bottom > 0.08) {
+            beam(o, 'trim', at(t, bottom, 0.035), at(t, height, 0.035), 0.09, 0.075, colors.trim);
+          }
+        }
       }
       if (L > 50)
         for (const t of [0.35, L - 0.35])
@@ -291,8 +237,8 @@ export function buildHouse(o, _frame, lod = 3) {
     nativeControls: R.length,
     allExteriorWalls: true,
     wholeClosedRoof: true,
-    closedRoofRegions: P.roofRegions.length,
-    roofSteps: P.roofRegions.length - 1,
+    closedRoofRegions: 1,
+    roofSteps: 0,
     foundation: true,
     closedEntries: entries,
     louverCensus: louvers,
@@ -327,12 +273,14 @@ export const houseModel = {
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'active-geographic-preview',
+  geographicNotes:
+    'The exact open 2023 numerical roof polygon establishes the original frame. The 2017 IDE Uruguay orthophoto independently identifies the hall and adjacent western roof. An approximate plane derived from the June 2023 height samples preserves the full footprint. The preserved terrain fixes the preview’s exterior masonry fit, while finished entrance grades remain estimated.',
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-002.PROGRESS.md',
-  brief: P.limitations.join(' '),
+  brief:
+    'A roofed hall at UPM Fray Bentos, with an inclined pale metal roof, light industrial walls and a concrete base.',
   camera,
   lookAt: look,
-  portableGroundY: -1.35,
   mediumFiContext: {
     scale: 1,
     groundY: 0,
@@ -351,6 +299,7 @@ export const houseModel = {
       position: [-camera[0], camera[1] * 0.8, -camera[2]],
       lookAt: look,
     },
+    { name: 'downslope-concrete-contact', position: [43, 2.6, 28], lookAt: [29.5, 0.5, 14.9] },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
     name: 'whole-industrial-hall-' + reviewLod,
@@ -372,5 +321,5 @@ export const houseModel = {
   },
   limitations: P.limitations,
   sourceLicense:
-    'Original deterministic exterior geometry under repository license. Overture / Google Open Buildings full numerical footprint and Google numerical relative heights credited under ODbL. Three already-cleared public-domain U.S. Embassy Montevideo staff photographs inform factory-level material vocabulary only; no photo texture, specific hall correspondence or observed facade/roof census claimed. Exact floor, roof section, openings, trim, condition and ground contact estimated.',
+    'Original procedural exterior under the repository license. The Overture footprint and Google numerical height observations are credited under ODbL. An IDE Uruguay orthophoto under the Uruguay Government Open Data License supports the specific hall roof color and adjacency. Embassy originals provide generic site context. Exact facade, floor, roof joints and finished entrances remain approximate.',
 };

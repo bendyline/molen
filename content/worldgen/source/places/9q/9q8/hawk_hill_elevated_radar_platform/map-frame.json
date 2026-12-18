@@ -3,69 +3,85 @@
   "candidateId": "QS-7f8b4f9c284b",
   "title": "Hawk Hill elevated radar platform",
   "anchor": [
-    -122.499008,
-    37.828423
+    -122.49973189797312,
+    37.827523475229846
   ],
   "heading": 0,
   "coordinateSpace": "model-local-xz",
   "nativeAxes": {
-    "x": "estimated along platform edge",
+    "x": "east in local metric approximation",
     "y": "up",
-    "z": "estimated across whole platform"
+    "z": "south in local metric approximation"
   },
-  "axis": "+X along estimated deck edge; +Y up; +Z across whole deck. Not a surveyed facing.",
-  "source": "Original approximate elevated-platform placement using cleared NPS agency ground/aerial views and native named Hawk Hill summit/footway context. The native peak is not a building point or footprint.25m nominal horizontal allowance, not measured error bound.",
-  "sourceUrl": "https://www.nps.gov/goga/learn/nature/hawk-hill-visitor-improvement-project.htm",
-  "identityStatus": "Official NPS/state project text identifies the surviving elevated Nike SF87C Target Tracking Platform at the summit, seen as a separate steel-supported deck in the original agency aerial. Body coordinate/facing/footprint unmeasured. Native site peak is context only.",
-  "geometryLabel": "Estimated whole8x8m elevated radar deck, not an original mapped outline, whole hill or lower casemate.",
+  "axis": "+X approximately true east; +Z approximately south. Orthophoto deck alignment is baked into the six vertices.",
+  "source": "USDA NAIP 2014 and 2024 and NPS site inventory Drawing 1.7",
+  "sourceUrl": "https://irma.nps.gov/DataStore/FileSource/Get/2251762?filename=GOGA_BBC_Vol2_final.pdf#page=111",
+  "identityStatus": "FA772 raised steel pedestal. Independently distinguished from the low FA788 circular pad and FA792 Battery Commander Station.",
+  "geometryLabel": "Approximate six-edge visible deck outline traced from USDA 2024 imagery and cross-checked with USDA 2014 imagery.",
   "geometry": {
     "polygons": [
       [
         [
-          -4,
-          -4
+          -2.432716775685549,
+          -4.837673387955874
         ],
         [
-          4,
-          -4
+          1.9798739086836576,
+          -4.33148565236479
         ],
         [
-          4,
-          4
+          5.619581498205662,
+          -0.023385571781545877
         ],
         [
-          -4,
-          4
+          3.236613467335701,
+          4.627568359021097
+        ],
+        [
+          -3.438297178596258,
+          4.966920140199363
+        ],
+        [
+          -4.965055283159018,
+          -0.4019438037648797
         ]
       ]
     ]
   },
   "features": [
     {
-      "id": "estimate/hawk-hill-elevated-radar-platform",
-      "role": "whole-platform-explicit-estimated-outline",
+      "id": "way/542389536",
+      "role": "mapped duplicate associated with the traced elevated deck",
       "points": [
         [
-          -4,
-          -4
+          -2.432716775685549,
+          -4.837673387955874
         ],
         [
-          4,
-          -4
+          1.9798739086836576,
+          -4.33148565236479
         ],
         [
-          4,
-          4
+          5.619581498205662,
+          -0.023385571781545877
         ],
         [
-          -4,
-          4
+          3.236613467335701,
+          4.627568359021097
+        ],
+        [
+          -3.438297178596258,
+          4.966920140199363
+        ],
+        [
+          -4.965055283159018,
+          -0.4019438037648797
         ]
       ],
       "properties": {
-        "originalPeakContext": "node/358833288",
         "footprintMeasured": false,
-        "coordinateSurveyed": false
+        "coordinateSurveyed": false,
+        "facetedOrthophotoOutline": true
       }
     }
   ],
@@ -73,25 +89,25 @@
     "name": "Hawk Hill elevated radar platform",
     "parentCollection": "golden_gate_raptor_observatory",
     "featureIds": [
-      "estimate/hawk-hill-elevated-radar-platform"
+      "way/542389536"
     ],
     "contextFeatureIds": [
-      "node/358833288",
-      "way/135624502"
+      "way/65611511",
+      "way/135624501"
     ],
     "nativeSource": {
-      "path": "native-map/placement-estimate.json",
-      "hash": "sha256:efc761a07cbc0c05a00388eb601f3bf0298521206ae1478167251f6bd0dce4d9"
+      "path": "reference-observations.json",
+      "hash": "sha256:12604164377d83c6cb042072bc3c4dd2b0647f65d2b694a75d0085c0a7a100f1"
     }
   },
   "orientationControl": {
     "status": "reviewed-approximation",
-    "reviewedOn": "2026-11-02",
+    "reviewedOn": "2026-12-17",
     "headingRadians": 0,
-    "uncertaintyDegrees": 90,
-    "basis": "Original visual estimate; exact surveyed body-facing unknown. No source field or finished model fitted to a photograph.",
+    "basis": "The relative position of outside deck corners comes from the same projected public ortho trace. Source resolution bounds the apparent rotation and plan. No heading is assigned to the unknown rear access.",
     "referencePages": [
-      "https://www.nps.gov/goga/learn/nature/hawk-hill-visitor-improvement-project.htm"
+      "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery",
+      "https://irma.nps.gov/DataStore/FileSource/Get/2251762?filename=GOGA_BBC_Vol2_final.pdf#page=111"
     ]
   },
   "terrainContact": {
@@ -100,12 +116,12 @@
       0
     ],
     "modelY": 0,
-    "basis": "Approximate geographic body origin chosen before independent source field, floor and main sections. No surveyed vertical tie."
+    "basis": "Open USDA orthophoto deck center, with the local portable field zero at the independent USGS 3DEP interpolated bare ground. Public Earth preview samples its own native ground datum."
   },
   "historicalAppearance": {
     "representedDate": "2013-02-10",
     "validFrom": "2013-01-01",
     "validUntil": "2014-01-01"
   },
-  "notes": "Whole independent elevated steel-supported Nike radar platform at Hawk Hill, including complete deck, four main legs, cross-bracing and central concrete radar footing. The Battery Commander Station, north watch pad, natural hill and lower gun casemates remain separate. No2025new access bridge is assigned to this approximate2013phase. Original summit/footway context fixes the site only. Platform coordinate [-122.499008,37.828423] and heading0 are explicit original approximate geographic estimates from the broad cleared NPS aerial arrangement, not surveyed body placement. All8x8m deck extent, deck/footing/rail/column dimensions, exact bracing, base arrangement, facing, precise2013condition and vertical tie remain original estimates. Nominal25m horizontal/3m height/component/90degree facing allowances are estimates, not measured error bounds. This platform alone does not complete the GGRO observation facility."
+  "notes": "Approximate February 2013 view of the decommissioned FA772 elevated pedestal. The six-edge outline and terrain-relative anchor are based on open data. Existing surrounding stations, pads and routes are separate."
 }

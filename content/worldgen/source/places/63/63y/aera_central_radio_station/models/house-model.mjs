@@ -138,15 +138,20 @@ function buildContainer(o, _f, lod = 3) {
   }
   cap(o, 'wall', P.containerRing, y, -1);
   cap(o, 'roof', P.containerRing, h, 1);
-  // Steel underframe and corner castings retain a whole shipping-container body at every LOD.
+  // The sill ends where the shell starts. End rails fit between the long side rails.
+  const rail = 0.15;
   for (const sz of [-1, 1])
-    box(o, 'steel', 0, sz * (z - 0.075), w, 0.15, P.foundationTop, y + 0.08);
+    box(o, 'steel', 0, sz * (z - rail / 2), w, rail, P.foundationTop, y);
   for (const sx of [-1, 1])
-    box(o, 'steel', sx * (x - 0.075), 0, 0.15, d, P.foundationTop, y + 0.08);
+    box(o, 'steel', sx * (x - rail / 2), 0, rail, d - 2 * rail, P.foundationTop, y);
   for (const sx of [-1, 1])
     for (const sz of [-1, 1]) {
-      for (const yy of [y, h - 0.16])
-        box(o, 'steel', sx * (x - 0.095), sz * (z - 0.095), 0.19, 0.19, yy, yy + 0.16);
+      // Raised casting faces clear the shell and roof planes.
+      for (const [bottom, top] of [
+        [y, y + 0.16],
+        [h - 0.16, h + 0.005],
+      ])
+        box(o, 'steel', sx * (x - 0.09), sz * (z - 0.09), 0.19, 0.19, bottom, top);
       if (lod >= 1) strut(o, 'steel', [sx * x, y, sz * z], [sx * x, h, sz * z], 0.08);
     }
   // Closed personnel door on a long side; location unverified.
@@ -286,9 +291,9 @@ export const houseModel = {
   geographicStatus: 'preview-proposal',
   orientationPolicy: 'approximate-visualization',
   groundContactBasis:
-    'Reviewed nominalY0ground contact at the original measured roof-reference horizontal point, using unchanged original source elevation. Four support piers extend below nominalground; .2m support top/.35m casing bottom are initial explicit estimates. Original1558.385m rooftop altitude is not a ground datum; historic grading and exact vertical registration unverified.',
+    'Four estimated piers extend below nominal grade. Their tops are 0.20 m above the model datum and the shell starts at 0.35 m. The original horizontal anchor comes from a rooftop reference surveyed at 1558.385 m. The terrain fixture provides a separate approximate ground datum.',
   progressLedger: 'qualla-002.PROGRESS.md',
-  brief: P.limitations.join(' '),
+  brief: 'The AERA central radio station is represented by a nominal 40-foot container with a rooftop electric field meter. Four piers carry the container, which has a service door and paired cargo doors.',
   camera,
   lookAt: look,
   portableGroundY: 0,

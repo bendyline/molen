@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 export const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
+const calibration = JSON.parse(fs.readFileSync(new URL('../primary-source/lpda-calibration-dimensions.json', import.meta.url)));
 export const surfaces = {
   metal: { slot: 'trim', graph: 'metal_stainless', roughness: 0.6, metallic: 0.8 },
   paint: { slot: 'wall', graph: 'metal_painted', roughness: 0.85, metallic: 0 },
@@ -118,8 +119,10 @@ function solarPanel(o, lod) {
       [b[2] - a[2], 0, a[0] - b[0]],
     );
   }
-  for (const xx of [x - 0.35, x + 0.35])
+  for (const xx of [x - 0.35, x + 0.35]) {
+    box(o, 'pad', xx - 0.06, z - 0.06, xx + 0.06, z + 0.06, P.foundationBottom, P.floor);
     rod(o, 'metal', [xx, P.floor, z], [xx, P.floor + y - 0.05, z], 0.045);
+  }
   if (lod > 1) {
     for (let i = 1; i < 6; i++) {
       const xx = x - hx + (i * P.solarSize[0]) / 6;
@@ -163,13 +166,15 @@ export function buildHouse(o, _f, lod = 3) {
     for (const plane of [0, 1]) {
       const point = (x, y) => (plane === 0 ? [x, F + y, 0] : [0, F + y, x]);
       for (let i = 0; i < P.lpdaElements; i++) {
-        const len = 4 * Math.pow(0.82, i),
+        const len = P.lpdaLongestMeters * Math.pow(
+          P.lpdaShortestMeters / P.lpdaLongestMeters, i / (P.lpdaElements - 1),
+        ),
           y = 1 + (3.5 * i) / (P.lpdaElements - 1);
         rod(o, 'metal', point(-len / 2, y), point(len / 2, y));
         dipoles++;
       }
       for (const side of [-1, 1])
-        rod(o, 'paint', point(side * 2, 1), point(side * 0.5, 4.5), 0.045);
+        rod(o, 'paint', point(side * P.lpdaLongestMeters / 2, 1), point(side * P.lpdaShortestMeters / 2, P.feedY), 0.045);
     }
     for (const [x, z] of [
       [-1.9, -1.9],
@@ -177,7 +182,7 @@ export function buildHouse(o, _f, lod = 3) {
       [1.9, 1.9],
       [-1.9, 1.9],
     ])
-      rod(o, 'dark', [0, F + 3.1, 0], [x, F + 0.02, z], 0.012);
+      rod(o, 'dark', [0, F + 3.1, 0], [x, P.foundationBottom, z], 0.012);
   } else {
     for (const plane of [0, 1])
       for (const side of [-1, 1]) {
@@ -192,6 +197,7 @@ export function buildHouse(o, _f, lod = 3) {
         triangles++;
       }
   }
+  box(o, 'pad', -1.63, 0.97, -1.07, 1.43, P.foundationBottom, F + 0.08);
   box(o, 'paint', -1.65, 0.95, -1.05, 1.45, F + 0.08, F + 0.8);
   prism(
     o,
@@ -274,7 +280,7 @@ export const houseModel = {
   geographicStatus: 'active-geographic-preview',
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-002.PROGRESS.md',
-  brief: P.limitations.join(' '),
+  brief: 'Two perpendicular nine-element log-periodic antennas with a mast, electronics, solar panel and protective fence. The station belongs to an illustrative AERA layout.',
   camera,
   lookAt: look,
   portableGroundY: 0,
@@ -287,12 +293,12 @@ export const houseModel = {
   qaCameras: [
     {
       name: 'whole-two-polarization-antenna-and-station-hardware',
-      position: [6, 4.8, 6],
+      position: [8, 5.5, 8],
       lookAt: look,
     },
     {
       name: 'opposite-antenna-solar-panel-electronics-and-fence',
-      position: [-7, 5, -8],
+      position: [-8.5, 5.8, -9.2],
       lookAt: look,
     },
   ],
@@ -315,6 +321,9 @@ export const houseModel = {
     },
   },
   limitations: P.limitations,
+  geographicNotes: P.geometryBasis,
+  referencePages: [calibration.url],
+  referenceDocuments: ['primary-source/lpda-calibration-dimensions.json'],
   sourceLicense:
     'Original deterministic radio-station geometry under repository license from written antenna dimensions and hardware census. All photos, figures and plotted layouts unused. Section details, thin-wire visibility profiles, service hardware, absolute yaw and station positions are explicit original estimates. No actual GPS table or experimental-antenna census claimed.',
 };

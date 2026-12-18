@@ -34,7 +34,7 @@ view.overrides.set({
 
 `ground` stands it on the highest of nine ground samples over its footprint; the 0.3 m
 footing below the origin then fills the low side, so ground falling up to about 0.4 m across
-the footprint is covered. Steeper sites need leveled ground or a lower `fit`. Place at metre scale with a 2 m apron on each side. Expose the recessed pond bed down to Y=-0.22 m on both sides of the bridge at X=6.3 m. The host supplies players.
+the footprint is covered. Steeper sites need leveled ground or a lower `fit`. Place at metre scale with a 2 m apron on each side. Both pond surfaces sit below the paving and above level ground, so the standard ground fit keeps them visible. The host supplies players.
 
 ## Source and materials
 
@@ -42,7 +42,7 @@ Original deterministic geometry from `packages/worldgen/scripts/attraction-mini-
 helpers in `attraction-structure-kit.mjs`; no downloaded mesh, photograph or texture. Shared
 material graphs (concrete_plain, stone_drywall, wood_plain) carry the
 surfaces with metric repeat UVs and vertex tints from the palette in `spec.json`.
-9,786 source triangles, 24,572 vertices, 5 materials, 1,005,180 bytes. Source SHA-256: `sha256:e15070d034243ef0e3a7abfd7a659b5fb2e4471554357be6c4a9a55daec4df58`.
+9,786 source triangles, 24,572 vertices, 5 materials, 1,005,180 bytes. Source SHA-256: `sha256:b362582d6cc60726a81f85fa66a6a4605d9fb6c340531c9e0a4fa4560c9f379e`.
 
 Regenerate with `node packages/worldgen/scripts/generate-attraction-structures.mjs --ids=attraction_mini_golf`
 (`--check` verifies the committed outputs), then import with

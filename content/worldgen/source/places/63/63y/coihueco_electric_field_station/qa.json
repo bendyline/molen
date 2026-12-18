@@ -2,14 +2,15 @@
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.coihueco_electric_field_station",
   "status": "completed",
-  "reviewedOn": "2026-11-02",
+  "reviewedOn": "2026-12-17",
   "reviewedBy": "Codex",
-  "inputHash": "sha256:d81d4fefcdb43fa3fdafbf3c79fb43a47cec5fca7cfd927d6366d424770bc367",
-  "sourceHash": "sha256:322debaa1871888d72ed68ba2826a5c4264905b6bd8f70b2d1e98387086825c3",
-  "runtimeHash": "sha256:c61c3d53229a4dbee965d5e97fbcc77f05a4170f6510056641c4ee56b7d7eddb",
+  "inputHash": "sha256:cadd086c28af08ea69b46f18680b93d7f0bb97cfdedc04d15098c14b0018aa60",
+  "sourceHash": "sha256:413e40349b1f763e3bc42d356750f47962aa46f9dd5f2c6c5e7a76932cb13be7",
+  "runtimeHash": "sha256:8c69e65398371dba649716269a389551ac90d1f8657d22f64e4c443c232ac673",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:2ca17351da9bac652d10b2d8efa2c0cd9e4486c36391760a7379d9e56ea77739",
+    "inputHash": "sha256:cadd086c28af08ea69b46f18680b93d7f0bb97cfdedc04d15098c14b0018aa60",
+    "captureReportHash": "sha256:703c29ec1c6824bded060370788fa7e4d5ddb7da054979cc616514ef876e87b9",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -19,11 +20,43 @@
       "shots/whole-instrument-sensor-solar-and-electronics.png",
       "shots/whole-opposite-tripod-grid-dish-and-anchor-stones.png"
     ],
-    "notes": "Personally inspected all7 current portable frames. Whole independently published guanaCO assembly: full-height sensor casing/downward plate, mast, all3tripod legs and bracing, earth nails with simplified small stone anchors, grid dish and feed, complete solar rack/panel, closed electronics box with seams/handles/locks and grounding. Complete uncropped views from front and opposite sides; no open electronics interior or invisible invented room."
+    "inspectedFrameHashes": [
+      {
+        "path": "preview.png",
+        "hash": "sha256:1334333fc11aba7fe31d25fe827ed440d1a32e66af5c6f4116b488308edad94f"
+      },
+      {
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:953a02637a8d516f97b1d47122113f14b491782a9d217e265815b29bd1aaaab3"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:f50b1dfdf6dba9a42417b345a17347425b870c7368f1dd91eedd27a2a18aeb42"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:fd2f23f2275820293a7f1c67ee68c5d161fb54f837665676ba8cd16543062282"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:6cc1279703ff3bcb94d1f3789a39f879f1e1c660a36eacc59eb6784671fed475"
+      },
+      {
+        "path": "shots/whole-instrument-sensor-solar-and-electronics.png",
+        "hash": "sha256:1334333fc11aba7fe31d25fe827ed440d1a32e66af5c6f4116b488308edad94f"
+      },
+      {
+        "path": "shots/whole-opposite-tripod-grid-dish-and-anchor-stones.png",
+        "hash": "sha256:f2147f67aac1e240015516c19ef2094d0bbbed2bf64fba08f4f0ce946251d3a6"
+      }
+    ],
+    "notes": "The lit model and four rotations show the whole station, including the pale vertical instrument, separate angled panel and lid, oval radio grid, ground lead and three small stone supports. The opposite detail confirms the dark front of the panel and tripod supports. The assembly fits both portable detail cameras.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=coihueco_electric_field_station --reflections --antialias --fit-shadows"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:7be65282d740a9e60256eb9433a9cf7b5d3ac88973dc412b010e8208e39eda1e",
+    "inputHash": "sha256:cadd086c28af08ea69b46f18680b93d7f0bb97cfdedc04d15098c14b0018aa60",
+    "captureReportHash": "sha256:862aa78ae3f6360e175f71e530b80498d7c74602943f166ece6909e124d7bff4",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -33,11 +66,63 @@
       "shots/shared/whole-opposite-tripod-grid-dish-and-anchor-stones.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Personally inspected all7 current shared-material frames. Painted casing and dark solar panel, steel mast/grid/frames and stone anchors retain their bindings. Solar cell grid readable from its front, closed back retained. Original5x3m equipment review envelope is explicitly an estimated review outline, not surveyed footprint/site pad or a ground cutout. Shared parent observatory Q794886 identity with independent published serial1625/coordinate; no separate Wikidata item claimed."
+    "inspectedFrameHashes": [
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:30f14c447221a552049e4114e68876576f8cd19e435ccb1600244d1319c5e1c8"
+      },
+      {
+        "path": "shots/shared/angle-1.png",
+        "hash": "sha256:b7ad2461ffabba6f61ecf583b144d4414b66c3ffc3b266543f051cbe979d173e"
+      },
+      {
+        "path": "shots/shared/angle-2.png",
+        "hash": "sha256:edb7749e556784e4907fc6f9cd9f71578eb92e7ab951fcb7fe642b2de021aa60"
+      },
+      {
+        "path": "shots/shared/angle-3.png",
+        "hash": "sha256:ceefbb6b70a4927b9607551007333d13543a2b9ae1acf61492fcfbe89cb48e0d"
+      },
+      {
+        "path": "shots/shared/whole-instrument-sensor-solar-and-electronics.png",
+        "hash": "sha256:d1c00640ea01419642ab86cb23c7b974ace8fdc4cf48d1a36cd7027f63c262b0"
+      },
+      {
+        "path": "shots/shared/whole-opposite-tripod-grid-dish-and-anchor-stones.png",
+        "hash": "sha256:74f6df2973427dc8eac2f0837625917efbf68768a37b0ad76308499b1b9afedd"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:9ad7ca253bd5cd718c9d993d754d977f1399309e660df9e46d4ac64e6938c32b"
+      }
+    ],
+    "notes": "All four daylight material rotations and both detail sides retain the open dish grid, pale sensor and electronics covers, blue solar face, muted stone and thin metal supports. The case meets the rack and the feed struts join the rim. The north-up dated view registers the assembly within the derived equipment-review outline.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=coihueco_electric_field_station --reflections --adaptive-clipping --target-only --viewing-date=2023-11-30",
+    "materialGraphs": {
+      "matgraph:molen.worldgen.material.metal_painted": {
+        "path": "materials/metal_painted.matgraph.json",
+        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+      },
+      "matgraph:molen.worldgen.material.metal_stainless_beadblasted": {
+        "path": "materials/metal_stainless_beadblasted.matgraph.json",
+        "hash": "sha256:49b7f5eb3d09b1b8c460f88ecf491ed3884e60717beee0ab540fe78800054aff"
+      },
+      "matgraph:molen.worldgen.material.stone_limestone_raw": {
+        "path": "materials/stone_limestone_raw.matgraph.json",
+        "hash": "sha256:161db68297258e06dffbf475b4d81f282e67f2ec64a6a7d04d77933205d3215b"
+      }
+    },
+    "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+    "placementHash": "sha256:153fe9a6a5ea03f9c3ac902e82c6db88ec92d98ba2b287293cd143938e53309a",
+    "colorReview": {
+      "status": "passed",
+      "notes": "The shared daylight material shows a pale gray sensor and case, cooler charcoal-blue solar face, muted galvanized brackets and low gray-brown stones. The written equipment materials support this palette as an estimate. No cleared photograph of this precise station verifies its finish."
+    }
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:d97784486f563f9c14781508a791eee9067bd978ba77af92a59a8a102fa35bbf",
+    "inputHash": "sha256:cadd086c28af08ea69b46f18680b93d7f0bb97cfdedc04d15098c14b0018aa60",
+    "captureReportHash": "sha256:8b02b501c07f7967d1624eae86fa2b8369e113a06b4cde0fca925aedecb84769",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -63,45 +148,150 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Personally inspected all23 current context frames, economy/high noon/late, silhouette, both whole-body views, all4authored levels and transitions. Complete sensor/mast/three legs/solar/box remain at312/1900/3228/4732triangles. Skyline represents the grid dish with a simple closed panel; subsequent levels recover the curved grid/feed. Fine joins/handles/solar grid simplify with distance. Synthetic buildings are review context only."
+    "inspectedFrameHashes": [
+      {
+        "path": "medium-fi/street-noon-economy.png",
+        "hash": "sha256:946b2ea8d8e1afc338b1a2e02b0755193bb4c1a1eb1384c2c7dc800efe928e59"
+      },
+      {
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:7cdae3578b956daa41a666dd523d0e96034430dbb499852129470d814103797f"
+      },
+      {
+        "path": "medium-fi/street-late-economy.png",
+        "hash": "sha256:7e71635f95e5ea637253ce510e1fe6f6131e8196dde9c2deac4b8dd898ef921e"
+      },
+      {
+        "path": "medium-fi/street-late-high.png",
+        "hash": "sha256:4fce0b8ac7c4102635e187a1e617f9abaee1491633af1ae865cbb17907a046df"
+      },
+      {
+        "path": "medium-fi/block-noon-economy.png",
+        "hash": "sha256:79e692ddc8873a84f4b673e940245b9f3286f34279e80d840ac1e4736c7e2d9f"
+      },
+      {
+        "path": "medium-fi/block-noon-high.png",
+        "hash": "sha256:ba75000b2e41ffa1bce30ad9ed01761eb87170864cdcabe01d5cc7b11abe6630"
+      },
+      {
+        "path": "medium-fi/block-late-economy.png",
+        "hash": "sha256:9fde2f1892190142ce7d6787f9a809accee16e556627dc74d11476e58af25273"
+      },
+      {
+        "path": "medium-fi/block-late-high.png",
+        "hash": "sha256:ef1905befbb8e86b48ef44230095ea07a08ce92f0983d899562f88ccf0c88eef"
+      },
+      {
+        "path": "medium-fi/skyline-noon-economy.png",
+        "hash": "sha256:25f8ca975db9559236f9277e904e1904c15858abdaa614f21551beb51949f6b4"
+      },
+      {
+        "path": "medium-fi/skyline-noon-high.png",
+        "hash": "sha256:4c6af4960d00a748fc79b52066a7063582bc8ece255bf23e1a435dfdd27e750d"
+      },
+      {
+        "path": "medium-fi/skyline-late-economy.png",
+        "hash": "sha256:ae1060155f6c46bf3d56a1f59ae1fd73fdfab0d9052b3cc6f6ebac5522955a3c"
+      },
+      {
+        "path": "medium-fi/skyline-late-high.png",
+        "hash": "sha256:f81c843b9f08551a4e23f1c5058fc97cb4805ab22ed64392a67e170569315c62"
+      },
+      {
+        "path": "medium-fi/silhouette.png",
+        "hash": "sha256:6df3a325c01ec7420e9c333be0778d785c64eb60313badf8ce0afff0dfb5a115"
+      },
+      {
+        "path": "medium-fi/whole-instrument-sensor-solar-and-electronics.png",
+        "hash": "sha256:a605717296feec6acd1313d34fb48c40eaa9aa7a70411420fd537207204dee2b"
+      },
+      {
+        "path": "medium-fi/whole-opposite-tripod-grid-dish-and-anchor-stones.png",
+        "hash": "sha256:22a749f4bb2995bce6e6cea55f28c465ebcc25139cdecf1b6beb8f7fd8aab36a"
+      },
+      {
+        "path": "medium-fi/whole-electric-field-station-skyline.png",
+        "hash": "sha256:425d66090ca9aeb0499cd4f3fd5c4650a14b82ca445c494b2bb5f4b310532f10"
+      },
+      {
+        "path": "medium-fi/whole-electric-field-station-district.png",
+        "hash": "sha256:950a653774482ce5366a5620659898d4f32799ea7e3f7fd4f8cc38854ae468b5"
+      },
+      {
+        "path": "medium-fi/whole-electric-field-station-street.png",
+        "hash": "sha256:bf1741c04b05746abd82af7e8b57a306d32c12d694b33107caa1f19008b72630"
+      },
+      {
+        "path": "medium-fi/whole-electric-field-station-closeup.png",
+        "hash": "sha256:a605717296feec6acd1313d34fb48c40eaa9aa7a70411420fd537207204dee2b"
+      },
+      {
+        "path": "medium-fi/transition-skyline.png",
+        "hash": "sha256:33999d71df13fe46228709b54c889de84d4e5075ce351fd2e933dfcf06f6f8f7"
+      },
+      {
+        "path": "medium-fi/transition-district.png",
+        "hash": "sha256:ba75000b2e41ffa1bce30ad9ed01761eb87170864cdcabe01d5cc7b11abe6630"
+      },
+      {
+        "path": "medium-fi/transition-street.png",
+        "hash": "sha256:05418071f6c45bacf9033985a8c8007b908407782f96f8f3084a43cc3d38a6ca"
+      },
+      {
+        "path": "medium-fi/transition-closeup.png",
+        "hash": "sha256:5b16579521a10ad00de3a514b1a543517f1a6d22eb79f9e5ba571e73ee31bcf7"
+      }
+    ],
+    "notes": "All 23 medium-fi frames showed a continuous tripod-and-sensor profile, separate panel and box and open oval skyline dish. The street inspection showed the pale covers against the dark blue panel. The smaller block and skyline views preserve the relationship of the main sections across quality modes, daylight times and all four transitions. Far detail naturally softens. The four levels contain 444, 1900, 3228 and 4732 triangles.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=coihueco_electric_field_station"
   },
-  "captureReportHash": "sha256:2ca17351da9bac652d10b2d8efa2c0cd9e4486c36391760a7379d9e56ea77739",
+  "captureReportHash": "sha256:703c29ec1c6824bded060370788fa7e4d5ddb7da054979cc616514ef876e87b9",
   "geographicReview": {
     "status": "passed",
+    "inputHash": "sha256:cadd086c28af08ea69b46f18680b93d7f0bb97cfdedc04d15098c14b0018aa60",
+    "placementId": "coihueco.electric.field.station",
     "placementHash": "sha256:153fe9a6a5ea03f9c3ac902e82c6db88ec92d98ba2b287293cd143938e53309a",
+    "placementStatus": "historical",
     "mapGeometryHash": "sha256:d2ac75c64498fb5c561381e3473aa46957a0a3a5ed1d990ed9a283115bf47f6c",
+    "placementFrame": {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:9ad7ca253bd5cd718c9d993d754d977f1399309e660df9e46d4ac64e6938c32b"
+    },
+    "viewingDate": "2023-11-30",
+    "reportHash": "sha256:131390b4bb4a824c234851a522eeb9f62ff06738de966cdfdf61bc8f569c55df",
     "terrain": {
       "path": "terrain-grid.json",
       "hash": "sha256:889f445ec7f03a6321fb49e4447159fe8fa0b44fd6b5912ff4032aeec2dfa4b6",
       "descriptorHash": "sha256:773022d151ab544ee522b1fcf2368dd947470065625cdca21a452967d87b7355",
       "heightfieldHash": "sha256:09a92b99b257d957c011a1904da035dbd9f7d71b454dbcdbf163df471c906250",
-      "sourceFieldUnchanged": true,
-      "originalFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 64,
-      "rawTiles": 1,
       "datumElevationMeters": 1544.8114,
-      "absoluteHeightRangeMeters": [
-        1544.7833,
-        1547.8316
+      "deliveredTilePixelSpacingMeters": 3.9077728381411765,
+      "rawTiles": 1,
+      "rawTilesVerified": 1,
+      "rawTileSourceHashes": [
+        {
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10053/19801.png",
+          "sha256": "sha256:0299fd292f61be48d5a93f499be440907e3945c1e4941593071b6543af51d0ce"
+        }
       ],
-      "heightmapRoundTripMaxErrorMeters": 0.00003827171326520329,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
       "gradeApproximate": true,
       "verticalRegistrationVerified": false,
-      "observedSourceGrade": "Original field leaves the entire sensor, tripod, anchor stones, dish, solar rack and closed box visible. Grounding rod is intentionally buried and source grade slightly changes the feet/rack exposure. Exact historic grading and vertical registration are unverified; no mask, flattening, cutout, floor or section change."
+      "observedSourceGrade": "The native-heightfield detail retains the tripod supports and the lower cable and panel edges at the local grade. Stone blocks and small dark rack ends are visible above the surface. The amount of exposed support or buried rod remains approximate. The exact archived public-domain raw tile matches its recorded hash."
     },
+    "groundLifecycle": {
+      "applicable": false,
+      "unchanged": true
+    },
+    "rendererUnloadPassed": true,
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Original researcher2025Table4.2 guanaCO/SN1625 coordinate[-69.55023,-35.11638],2m sensor face. Printed geographic point fixes east/south frame; source table datum not separately stated, modeled as WGS84 approximation with10m estimated horizontal uncertainty. Absolute equipment yaw unverified180degrees. Own64m129x129field,one original tile,datum1544.8114m acquired before floor0/sensorface2m/mast2.3m/groundrod-.55m. Entire original unmasked field personally inspected. Original field leaves the entire sensor, tripod, anchor stones, dish, solar rack and closed box visible. Grounding rod is intentionally buried and source grade slightly changes the feet/rack exposure. Exact historic grading and vertical registration are unverified; no mask, flattening, cutout, floor or section change."
+    "notes": "The dated review uses the published rounded station coordinates 69.55023° W, 35.11638° S and the recorded 2023-11-30 viewing date. The same compiled index returns the station for that date and excludes it from the undated and 2024-02-01 queries. The heading is an estimate in the east/south local axes. The 5 by 3 m outline is an equipment-review envelope. The station's underlying footprint and local ground are retained through mount and unload."
   },
   "fidelityReview": {
     "target": "medium-fi",
     "status": "passed",
     "scope": "Whole independent guanaCO electric-field instrument assembly: sensor, tripod and anchoring, solar rack, closed electronics box, grounding and grid dish radio. Existing/new site fence and other observatory equipment remain separate; whole observatory unfinished.",
-    "notes": "Whole independent November2023 ground electric-field station. Researcher written CM106BE tripod without extension/lightning rod/guy wires; confirmed2m sensor face;0.8x0.6x0.410m closed box;100W solar panel; opposite-facing grid dish; original guanaCO earth nails/small cairns in place of concrete foundations. Manufacturer nominal0.152x0.152x0.432m envelope used with explicitly estimated vertical orientation/body shape. All remaining mast/leg/dish/panel/rack/anchor sizes, offsets, finishes and minor details are original schematic estimates. Existing BATATA fence and other detectors separate. No whole-observatory or old CRS/AERAWS proxy."
+    "notes": "Max Büsken's Table 4.2 documents station guanaCO, serial 1625, and a sensor face 2 m above grade. The written equipment description supports the galvanized tripod, monocrystalline panel, closed electronics box, earth nails and small cairns, grounding rod, and oppositely facing grid dish. The modeled oval remains open at skyline level. The attached feed supports and case bearings are checked at every applicable level. Exact bracket sizes, yaw, radio dish proportions and terrain fit are representative estimates."
   },
   "imageryReview": {
     "policy": "qualla-public-domain-imagery@1",
@@ -114,30 +304,30 @@
     "status": "passed",
     "method": "primary-facts-only",
     "imageryUsed": false,
-    "evidenceHash": "sha256:f1f65875fd1bf2def8ae6df393127a36812a77f5d53e99d3863cd3cd65deed59",
+    "evidenceHash": "sha256:bc9271cec199d625521c5f339179078aa6eafdcd83de7b7e146eaa2c8a7c2129",
     "notes": "Whole independent ground instrument assembly at the researcher’s published station point. Two-metre sensor height and electronics-box dimensions retained; other geometry and component positions explicitly estimated. No imagery, fence boundary, older rooftop installation or whole-observatory proxy.",
-    "inputHash": "sha256:d81d4fefcdb43fa3fdafbf3c79fb43a47cec5fca7cfd927d6366d424770bc367"
+    "inputHash": "sha256:cadd086c28af08ea69b46f18680b93d7f0bb97cfdedc04d15098c14b0018aa60"
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:86724fc29c92aa3ef3aea438ee17f369025189f2bee6147762e17437bd8a8f07",
+    "recipeHash": "sha256:a791ae26b8e7492dcb9a22404010b628b05fb569fb67f73483b01e9119c1c6c5",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:951e5e25b53cb879277d55f0ff700dc1905d7c61325c3f70dda5e4ea867abe2f",
-        "bytes": 29860,
-        "gzipBytes": 5956,
-        "triangles": 312,
-        "cpuBytes": 24768,
-        "gpuBytes": 24768,
+        "hash": "sha256:cb39faff706f06891979ff2c2c124371d36dddad961b39809bd53d3a4e39d062",
+        "bytes": 40088,
+        "gzipBytes": 8249,
+        "triangles": 444,
+        "cpuBytes": 34992,
+        "gpuBytes": 34992,
         "errorMeters": 0.15,
         "drawCalls": 4
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:37425809f6aed67bbec60652ead3c4975e35da9286f1c9e695e06ca1b145a58d",
+        "hash": "sha256:34f2e5f096bca78536b83ccbd688705987a487eb29a957148f4e9654757efe66",
         "bytes": 154216,
         "gzipBytes": 32139,
         "triangles": 1900,
@@ -149,9 +339,9 @@
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:69616c171b534834717034ed4b634e4bad78df59df7e5d32e1e398baf0088a08",
+        "hash": "sha256:6bcd7a0234d2e439525d71abeb2216186a6edc0572aa6891302d1e17d3d86468",
         "bytes": 257228,
-        "gzipBytes": 51935,
+        "gzipBytes": 51926,
         "triangles": 3228,
         "cpuBytes": 252072,
         "gpuBytes": 252072,
@@ -161,9 +351,9 @@
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:3b6c05be738d3977387ee18277dd55745ca6177205713d30e766e973e9cbc706",
+        "hash": "sha256:440717733189fce484b0b794a24f4f39ccbfcb95a1c8848da7cfab07d6b007b5",
         "bytes": 374396,
-        "gzipBytes": 76625,
+        "gzipBytes": 76626,
         "triangles": 4732,
         "cpuBytes": 369240,
         "gpuBytes": 369240,
@@ -173,33 +363,95 @@
     ]
   },
   "validation": {
-    "completed": true,
     "exactSourceRegeneration": true,
-    "assetInspectVerified": true,
+    "runtimeImportVerified": true,
     "mediumFiAudit": "passed without findings",
-    "currentFramesInspected": 37,
     "activePlacement": "coihueco.electric.field.station",
-    "storyAnnotation": "linked-and-repeat-verified",
-    "sceneValidation": true,
-    "simulationTicks": 30,
-    "stateHash": "sha256:6e2a473d803c98e92a462f8a5756fd39f3de2ce2abdddd7359cd65365c0b56d5",
-    "sharedCaptureScope": "whole-independent-ground-electric-field-instrument-assembly-2023",
+    "portableReplayStateHash": "sha256:6e2a473d803c98e92a462f8a5756fd39f3de2ce2abdddd7359cd65365c0b56d5",
     "viewingDate": "2023-11-30",
     "historicalDatePlacementVerified": true,
-    "storySyncGroup": "coihueco-electric-field-station",
-    "storySyncChanged": 0,
-    "storyWritesThisAuthoringPass": 1,
-    "storyRepeatChanged": 0,
-    "storyIntegrityVerified": true,
-    "originalFieldViewsInspected": 1,
-    "validationGroups": 3,
-    "actualMeshRays": 16
+    "currentFramesInspected": 37,
+    "geometry": [
+      {
+        "name": "source",
+        "hash": "sha256:413e40349b1f763e3bc42d356750f47962aa46f9dd5f2c6c5e7a76932cb13be7",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 3
+      },
+      {
+        "name": "import",
+        "hash": "sha256:8c69e65398371dba649716269a389551ac90d1f8657d22f64e4c443c232ac673",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 3
+      },
+      {
+        "name": "skyline",
+        "hash": "sha256:cb39faff706f06891979ff2c2c124371d36dddad961b39809bd53d3a4e39d062",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      },
+      {
+        "name": "district",
+        "hash": "sha256:34f2e5f096bca78536b83ccbd688705987a487eb29a957148f4e9654757efe66",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      },
+      {
+        "name": "street",
+        "hash": "sha256:6bcd7a0234d2e439525d71abeb2216186a6edc0572aa6891302d1e17d3d86468",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      },
+      {
+        "name": "closeup",
+        "hash": "sha256:440717733189fce484b0b794a24f4f39ccbfcb95a1c8848da7cfab07d6b007b5",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      }
+    ],
+    "sourceGeometryReviewHash": "sha256:6da30bce4e12569b289ad84ef180357d9b536d965bcfd6e1984fc12e0f3554c1"
   },
   "limitations": [
     "Whole independent guanaCO electric-field instrument assembly: sensor, tripod and anchoring, solar rack, closed electronics box, grounding and grid dish radio. Existing/new site fence and other observatory equipment remain separate; whole observatory unfinished. Original table4.2 rounded point and north/east frame fixed before independent source field or sections. Sensor face2m, box0.8x0.6x0.410m are written measurements; other architectural shape, finish and placements are explicit schematic estimates. Every source image/figure/diagram/plan unused.",
     "Original schematic estimates: .05m mast diameter,2.30m mast top,1.15m tripod leg spread, brackets, vertical orientation of the .152x.152x.432m nominal sensor envelope, .84x.60m radio-grid dish,1.2x.67m solar panel and its slope/offset, joinery, cables, colors and all minor fittings. Sensor face remains2m over the original point datum; no lightning rod or guy wires.",
     "The exact component offsets, yaw, ground registration and graded patch are unverified. Published latitude/longitude rounded to five decimals; datum not separately stated;10m horizontal and180degree orientation uncertainty are nominal estimates.",
     "Whole independent instrument assembly only. Existing BATATA fencing/new15m field-station fences remain separate because exact boundaries are unprovided. Other detectors, CRS, AERAWS, receiving-tower antenna and entire observatory are not represented by this model.",
-    "Represented November2023 installation after documented battery servicing. Every source photograph, figure, diagram, plan and image-derived description unused. Original source field fixed before these floor/section estimates; no grade cutout/flattening/mask/refit."
-  ]
+    "Represented November2023 installation after documented battery servicing. Every source photograph, figure, diagram, plan and image-derived description unused. Original source field fixed before these floor/section estimates; no grade cutout/flattening/mask/refit.",
+    "The finish uses a pale neutral galvanized equipment palette, a charcoal-blue panel, and muted stone based on written materials and generic estimates. No cleared exact-station photograph was available for visual comparison.",
+    "The sensor height and nominal case dimensions are published facts. The local offsets, equipment yaw and historic ground fit are approximate."
+  ],
+  "sourceReview": {
+    "reviewedOn": "2026-12-17",
+    "references": [
+      {
+        "title": "Calibrating the cosmic-ray energy scale of the Pierre Auger Observatory using radio detection of extensive air showers in AERA",
+        "author": "Max Büsken",
+        "date": "2025-03-24",
+        "url": "https://publikationen.bibliothek.kit.edu/1000180290",
+        "allowedUse": "Published written and numerical facts",
+        "usage": "Sections 4.1–4.2.1 and Table 4.2 establish the guanaCO coordinates, equipment and height, including the earth nails and small cairns unique to this instrument assembly."
+      },
+      {
+        "title": "CS110 electric field meter specifications",
+        "author": "Campbell Scientific",
+        "url": "https://www.campbellsci.co.uk/cs110",
+        "allowedUse": "Published numerical facts",
+        "usage": "Provides the nominal sensor body dimensions. The instrument orientation and joinery are schematic estimates."
+      },
+      {
+        "title": "Mapzen Terrarium elevation tile z15 x10053 y19801",
+        "author": "Mapzen and USGS SRTM",
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10053/19801.png",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "allowedUse": "Public domain elevations, USGS SRTM",
+        "usage": "Verified archived raw tile and retained local elevation fixture. The delivered sample spacing oversamples the original terrain source."
+      }
+    ]
+  }
 }

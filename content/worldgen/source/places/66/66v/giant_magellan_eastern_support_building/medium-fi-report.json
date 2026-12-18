@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
-    "runtimeHash": "sha256:5b99ab4b9985ab64ef5da297796824a9dd846b0b3de724a8732a66d5bab230fc"
+    "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5"
   },
-  "sourceHash": "sha256:66ad5d0fecf6c49e46cf0f851f3f35d89100125a6ea5e708aa44ca954d2bc0f1",
-  "runtimeHash": "sha256:5b99ab4b9985ab64ef5da297796824a9dd846b0b3de724a8732a66d5bab230fc",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:3ffb559fbe1c8b9f8b7629bbf169997c13c275805bab2aeceeb755edcc330de6",
+  "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:92405764ba13ce4a13388802fc7db6c1cd26729d6c8723d3685266659a324e99",
-      "bytes": 16772,
-      "gzipBytes": 3635,
-      "triangles": 142,
-      "cpuBytes": 11724,
-      "gpuBytes": 11724,
+      "hash": "sha256:be1b37eb811f68ad7580c5edd0fd076790e61f09f4b702e63038b317a09c7263",
+      "bytes": 16572,
+      "gzipBytes": 3833,
+      "triangles": 144,
+      "cpuBytes": 11520,
+      "gpuBytes": 11520,
       "errorMeters": 1.2,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:a28ea62271427b18cd1e34f8eaa5908b3d2ab8aaf878503d55a1345c0bc6a911",
-      "bytes": 43864,
-      "gzipBytes": 8488,
-      "triangles": 466,
-      "cpuBytes": 38796,
-      "gpuBytes": 38796,
+      "hash": "sha256:a37ee0c7dafbd3c88c457e924b53fbfe95f217f07d8edb42c99bfceab22fe98a",
+      "bytes": 44728,
+      "gzipBytes": 8726,
+      "triangles": 478,
+      "cpuBytes": 39660,
+      "gpuBytes": 39660,
       "errorMeters": 0.45,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e44298f4d158cfeb376f699eb17c252114e98a3336aa93da67400a3573affd46",
-      "bytes": 167368,
-      "gzipBytes": 29944,
-      "triangles": 2158,
-      "cpuBytes": 162276,
-      "gpuBytes": 162276,
+      "hash": "sha256:8244e0421248ea837e650d2b1fadba2fb17b3509680f2f25c878e39f69706519",
+      "bytes": 164776,
+      "gzipBytes": 29633,
+      "triangles": 2122,
+      "cpuBytes": 159684,
+      "gpuBytes": 159684,
       "errorMeters": 0.08,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:067f37bcb0fcc4eef4b19e5ed7061d893d7eda2a92117dfdae4e6f5c25509240",
-      "bytes": 231880,
-      "gzipBytes": 40726,
-      "triangles": 2926,
-      "cpuBytes": 226788,
-      "gpuBytes": 226788,
+      "hash": "sha256:e6e3a83f4abad1670b0c8dfbd6729be6209223fcfb5f2307f629a42cbf1b4b2c",
+      "bytes": 227272,
+      "gzipBytes": 40062,
+      "triangles": 2866,
+      "cpuBytes": 222180,
+      "gpuBytes": 222180,
       "errorMeters": 0.001,
       "drawCalls": 4
     }
@@ -97,30 +104,30 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:3a8db06231a07c6285031bb3e6dbf5c6b7ee83668e8952de34506386aeb64406",
+      "hash": "sha256:f96f57e22da687d1c16c87b02713e392b2e0c24b0c5269e0441b880255104940",
       "state": {
         "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
-        "runtimeHash": "sha256:5b99ab4b9985ab64ef5da297796824a9dd846b0b3de724a8732a66d5bab230fc",
-        "lodHash": "sha256:067f37bcb0fcc4eef4b19e5ed7061d893d7eda2a92117dfdae4e6f5c25509240",
+        "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5",
+        "lodHash": "sha256:e6e3a83f4abad1670b0c8dfbd6729be6209223fcfb5f2307f629a42cbf1b4b2c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 41936,
+        "triangles": 41876,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.height.png"
         },
         "position": [
-          6.2694,
-          6.7896,
-          9.9599
+          20.177060000000004,
+          14.989653333333333,
+          36.13699333333333
         ],
         "lookAt": [
-          0.5094,
-          4.989599999999999,
+          -0.7215,
+          8.458853333333334,
           -0.0001
         ],
         "graphReads": {
@@ -132,37 +139,45 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 0.12,
+        "contextScale": 0.4353866666666667,
+        "reviewCenter": [
+          -0.7215,
+          3.6696,
+          -0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:b818c295047c5c1165c21108c972e89210cb8abe1dd21296e8289f59ce2c2c58",
+      "hash": "sha256:e222189293208f51cab5fcda4493f2f14971d7b41ee745a5e374bd76650ae65c",
       "state": {
         "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
-        "runtimeHash": "sha256:5b99ab4b9985ab64ef5da297796824a9dd846b0b3de724a8732a66d5bab230fc",
-        "lodHash": "sha256:067f37bcb0fcc4eef4b19e5ed7061d893d7eda2a92117dfdae4e6f5c25509240",
+        "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5",
+        "lodHash": "sha256:e6e3a83f4abad1670b0c8dfbd6729be6209223fcfb5f2307f629a42cbf1b4b2c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41936,
+        "triangles": 41876,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.height.png"
         },
         "position": [
-          6.2694,
-          6.7896,
-          9.9599
+          20.177060000000004,
+          14.989653333333333,
+          36.13699333333333
         ],
         "lookAt": [
-          0.5094,
-          4.989599999999999,
+          -0.7215,
+          8.458853333333334,
           -0.0001
         ],
         "graphReads": {
@@ -174,37 +189,45 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 0.12,
+        "contextScale": 0.4353866666666667,
+        "reviewCenter": [
+          -0.7215,
+          3.6696,
+          -0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:3ce04a04e7e6fd57d44c765d7a43695c72671fbebd266397e76f64630c6febc1",
+      "hash": "sha256:1a5696a8e00b50520cacf506dd0902aa792886e650830c960f85f025db41cb75",
       "state": {
         "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
-        "runtimeHash": "sha256:5b99ab4b9985ab64ef5da297796824a9dd846b0b3de724a8732a66d5bab230fc",
-        "lodHash": "sha256:067f37bcb0fcc4eef4b19e5ed7061d893d7eda2a92117dfdae4e6f5c25509240",
+        "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5",
+        "lodHash": "sha256:e6e3a83f4abad1670b0c8dfbd6729be6209223fcfb5f2307f629a42cbf1b4b2c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 41936,
+        "triangles": 41876,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.height.png"
         },
         "position": [
-          6.2694,
-          6.7896,
-          9.9599
+          20.177060000000004,
+          14.989653333333333,
+          36.13699333333333
         ],
         "lookAt": [
-          0.5094,
-          4.989599999999999,
+          -0.7215,
+          8.458853333333334,
           -0.0001
         ],
         "graphReads": {
@@ -216,37 +239,45 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 0.12,
+        "contextScale": 0.4353866666666667,
+        "reviewCenter": [
+          -0.7215,
+          3.6696,
+          -0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:5d6edef72404c40de46b25639380290a60131084d0eb3439ddbffd3f051a1f44",
+      "hash": "sha256:2fea89e547c39c9e9a633958c96361e01a0d941a75f53f5435015128b09f50c7",
       "state": {
         "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
-        "runtimeHash": "sha256:5b99ab4b9985ab64ef5da297796824a9dd846b0b3de724a8732a66d5bab230fc",
-        "lodHash": "sha256:067f37bcb0fcc4eef4b19e5ed7061d893d7eda2a92117dfdae4e6f5c25509240",
+        "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5",
+        "lodHash": "sha256:e6e3a83f4abad1670b0c8dfbd6729be6209223fcfb5f2307f629a42cbf1b4b2c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41936,
+        "triangles": 41876,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.height.png"
         },
         "position": [
-          6.2694,
-          6.7896,
-          9.9599
+          20.177060000000004,
+          14.989653333333333,
+          36.13699333333333
         ],
         "lookAt": [
-          0.5094,
-          4.989599999999999,
+          -0.7215,
+          8.458853333333334,
           -0.0001
         ],
         "graphReads": {
@@ -258,37 +289,45 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 0.12,
+        "contextScale": 0.4353866666666667,
+        "reviewCenter": [
+          -0.7215,
+          3.6696,
+          -0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:df5183dbd55db75322b12c9bdf9c0db4918db07e8f06dcfd660418fbdae9b309",
+      "hash": "sha256:c54ad183571f0dfb597acac63eecd64fc2914cfc26bab6143022bb02a262ca35",
       "state": {
         "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
-        "runtimeHash": "sha256:5b99ab4b9985ab64ef5da297796824a9dd846b0b3de724a8732a66d5bab230fc",
-        "lodHash": "sha256:a28ea62271427b18cd1e34f8eaa5908b3d2ab8aaf878503d55a1345c0bc6a911",
+        "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5",
+        "lodHash": "sha256:a37ee0c7dafbd3c88c457e924b53fbfe95f217f07d8edb42c99bfceab22fe98a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39476,
+        "triangles": 39488,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.height.png"
         },
         "position": [
-          12.149399999999998,
-          11.1096,
-          20.1599
+          41.511006666666674,
+          30.663573333333336,
+          73.14486000000001
         ],
         "lookAt": [
-          0.5094,
-          4.989599999999999,
+          -0.7215,
+          8.458853333333334,
           -0.0001
         ],
         "graphReads": {
@@ -300,37 +339,45 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 0.12,
+        "contextScale": 0.4353866666666667,
+        "reviewCenter": [
+          -0.7215,
+          3.6696,
+          -0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:0adb70446c3b96f720b303621cb3272a6f901dcf869a94d237e4f13dcc3aeec4",
+      "hash": "sha256:a813459ff10e41151cb0747395649a977549265602bbabc0ae40a1ad403b8282",
       "state": {
         "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
-        "runtimeHash": "sha256:5b99ab4b9985ab64ef5da297796824a9dd846b0b3de724a8732a66d5bab230fc",
-        "lodHash": "sha256:a28ea62271427b18cd1e34f8eaa5908b3d2ab8aaf878503d55a1345c0bc6a911",
+        "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5",
+        "lodHash": "sha256:a37ee0c7dafbd3c88c457e924b53fbfe95f217f07d8edb42c99bfceab22fe98a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39476,
+        "triangles": 39488,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.height.png"
         },
         "position": [
-          12.149399999999998,
-          11.1096,
-          20.1599
+          41.511006666666674,
+          30.663573333333336,
+          73.14486000000001
         ],
         "lookAt": [
-          0.5094,
-          4.989599999999999,
+          -0.7215,
+          8.458853333333334,
           -0.0001
         ],
         "graphReads": {
@@ -342,37 +389,45 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 0.12,
+        "contextScale": 0.4353866666666667,
+        "reviewCenter": [
+          -0.7215,
+          3.6696,
+          -0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:61ca65364398ccf7f7cfe8d32cad4dc311be11dcb2496bdf391460d1236e0b71",
+      "hash": "sha256:072157e49b753386d16fb8abe2ff7e7cb9104c41bfcf8b3bd3bee6650dad0db2",
       "state": {
         "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
-        "runtimeHash": "sha256:5b99ab4b9985ab64ef5da297796824a9dd846b0b3de724a8732a66d5bab230fc",
-        "lodHash": "sha256:a28ea62271427b18cd1e34f8eaa5908b3d2ab8aaf878503d55a1345c0bc6a911",
+        "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5",
+        "lodHash": "sha256:a37ee0c7dafbd3c88c457e924b53fbfe95f217f07d8edb42c99bfceab22fe98a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39476,
+        "triangles": 39488,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.height.png"
         },
         "position": [
-          12.149399999999998,
-          11.1096,
-          20.1599
+          41.511006666666674,
+          30.663573333333336,
+          73.14486000000001
         ],
         "lookAt": [
-          0.5094,
-          4.989599999999999,
+          -0.7215,
+          8.458853333333334,
           -0.0001
         ],
         "graphReads": {
@@ -384,37 +439,45 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 0.12,
+        "contextScale": 0.4353866666666667,
+        "reviewCenter": [
+          -0.7215,
+          3.6696,
+          -0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:30a249c5e8f0f730879d0ccc764cb3762df88c0d98ddcf77f5c8b09f79b0bafc",
+      "hash": "sha256:97ec1fc550f4a27f6260828580d5f1d971d66c59a412277baa461e5a80f1b1c4",
       "state": {
         "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
-        "runtimeHash": "sha256:5b99ab4b9985ab64ef5da297796824a9dd846b0b3de724a8732a66d5bab230fc",
-        "lodHash": "sha256:a28ea62271427b18cd1e34f8eaa5908b3d2ab8aaf878503d55a1345c0bc6a911",
+        "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5",
+        "lodHash": "sha256:a37ee0c7dafbd3c88c457e924b53fbfe95f217f07d8edb42c99bfceab22fe98a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39476,
+        "triangles": 39488,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.height.png"
         },
         "position": [
-          12.149399999999998,
-          11.1096,
-          20.1599
+          41.511006666666674,
+          30.663573333333336,
+          73.14486000000001
         ],
         "lookAt": [
-          0.5094,
-          4.989599999999999,
+          -0.7215,
+          8.458853333333334,
           -0.0001
         ],
         "graphReads": {
@@ -426,37 +489,45 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 0.12,
+        "contextScale": 0.4353866666666667,
+        "reviewCenter": [
+          -0.7215,
+          3.6696,
+          -0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:40b0931abec7b2260c06f01de02290a5f75d8a36ead37437a938e8471d41e617",
+      "hash": "sha256:86e092312a310f458dedda1dcddfcf588b9b06f076a0d19c176e024c6da1d50d",
       "state": {
         "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
-        "runtimeHash": "sha256:5b99ab4b9985ab64ef5da297796824a9dd846b0b3de724a8732a66d5bab230fc",
-        "lodHash": "sha256:92405764ba13ce4a13388802fc7db6c1cd26729d6c8723d3685266659a324e99",
+        "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5",
+        "lodHash": "sha256:be1b37eb811f68ad7580c5edd0fd076790e61f09f4b702e63038b317a09c7263",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39152,
+        "triangles": 39154,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.height.png"
         },
         "position": [
-          23.789399999999997,
-          15.669599999999999,
-          40.3199
+          83.74351333333334,
+          47.208266666666674,
+          146.28982000000002
         ],
         "lookAt": [
-          0.5094,
-          4.989599999999999,
+          -0.7215,
+          8.458853333333334,
           -0.0001
         ],
         "graphReads": {
@@ -468,37 +539,45 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 0.12,
+        "contextScale": 0.4353866666666667,
+        "reviewCenter": [
+          -0.7215,
+          3.6696,
+          -0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:8bf4faf4f9b738020a7397aaa4376fa115060d487621f1f97e5fe3a1335c294c",
+      "hash": "sha256:1258cf00b5b93a6491c1c6b5ad2e925354fc5ec9179016ac8942e82a144330a8",
       "state": {
         "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
-        "runtimeHash": "sha256:5b99ab4b9985ab64ef5da297796824a9dd846b0b3de724a8732a66d5bab230fc",
-        "lodHash": "sha256:92405764ba13ce4a13388802fc7db6c1cd26729d6c8723d3685266659a324e99",
+        "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5",
+        "lodHash": "sha256:be1b37eb811f68ad7580c5edd0fd076790e61f09f4b702e63038b317a09c7263",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39152,
+        "triangles": 39154,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.height.png"
         },
         "position": [
-          23.789399999999997,
-          15.669599999999999,
-          40.3199
+          83.74351333333334,
+          47.208266666666674,
+          146.28982000000002
         ],
         "lookAt": [
-          0.5094,
-          4.989599999999999,
+          -0.7215,
+          8.458853333333334,
           -0.0001
         ],
         "graphReads": {
@@ -510,37 +589,45 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 0.12,
+        "contextScale": 0.4353866666666667,
+        "reviewCenter": [
+          -0.7215,
+          3.6696,
+          -0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:83a7020788a16fd2c4c8239e20ee8f0d67c53f017fd48cbd5a23d8457c26c3bf",
+      "hash": "sha256:bbb91c1f4b240151a6217da16fb69c73ec49a716610bd35b07e09dc04abe740e",
       "state": {
         "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
-        "runtimeHash": "sha256:5b99ab4b9985ab64ef5da297796824a9dd846b0b3de724a8732a66d5bab230fc",
-        "lodHash": "sha256:92405764ba13ce4a13388802fc7db6c1cd26729d6c8723d3685266659a324e99",
+        "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5",
+        "lodHash": "sha256:be1b37eb811f68ad7580c5edd0fd076790e61f09f4b702e63038b317a09c7263",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39152,
+        "triangles": 39154,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.height.png"
         },
         "position": [
-          23.789399999999997,
-          15.669599999999999,
-          40.3199
+          83.74351333333334,
+          47.208266666666674,
+          146.28982000000002
         ],
         "lookAt": [
-          0.5094,
-          4.989599999999999,
+          -0.7215,
+          8.458853333333334,
           -0.0001
         ],
         "graphReads": {
@@ -552,37 +639,45 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 0.12,
+        "contextScale": 0.4353866666666667,
+        "reviewCenter": [
+          -0.7215,
+          3.6696,
+          -0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:bcaceda17463ae44e1ca1a051f982844e8813b323469921efe00287450ee74f5",
+      "hash": "sha256:5dbc17abb41b22f48798141be5f383af79dcf44992a4552b77f841e3dcb76e97",
       "state": {
         "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
-        "runtimeHash": "sha256:5b99ab4b9985ab64ef5da297796824a9dd846b0b3de724a8732a66d5bab230fc",
-        "lodHash": "sha256:92405764ba13ce4a13388802fc7db6c1cd26729d6c8723d3685266659a324e99",
+        "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5",
+        "lodHash": "sha256:be1b37eb811f68ad7580c5edd0fd076790e61f09f4b702e63038b317a09c7263",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39152,
+        "triangles": 39154,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.height.png"
         },
         "position": [
-          23.789399999999997,
-          15.669599999999999,
-          40.3199
+          83.74351333333334,
+          47.208266666666674,
+          146.28982000000002
         ],
         "lookAt": [
-          0.5094,
-          4.989599999999999,
+          -0.7215,
+          8.458853333333334,
           -0.0001
         ],
         "graphReads": {
@@ -594,37 +689,45 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 0.12,
+        "contextScale": 0.4353866666666667,
+        "reviewCenter": [
+          -0.7215,
+          3.6696,
+          -0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:410b5d77bf8120060cbc1e29f1075ac080579e90b40e3c5f15438742d2258e46",
+      "hash": "sha256:f0832c9116f2a60102beacba008bcac53c5e53981b1f86e2a8257e5a9689c8d6",
       "state": {
         "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
-        "runtimeHash": "sha256:5b99ab4b9985ab64ef5da297796824a9dd846b0b3de724a8732a66d5bab230fc",
-        "lodHash": "sha256:92405764ba13ce4a13388802fc7db6c1cd26729d6c8723d3685266659a324e99",
+        "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5",
+        "lodHash": "sha256:be1b37eb811f68ad7580c5edd0fd076790e61f09f4b702e63038b317a09c7263",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 32912,
+        "triangles": 32914,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.height.png"
         },
         "position": [
-          23.789399999999997,
-          15.669599999999999,
-          40.3199
+          83.74351333333334,
+          47.208266666666674,
+          146.28982000000002
         ],
         "lookAt": [
-          0.5094,
-          4.989599999999999,
+          -0.7215,
+          8.458853333333334,
           -0.0001
         ],
         "graphReads": {
@@ -636,33 +739,91 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 0.12,
+        "contextScale": 0.4353866666666667,
+        "reviewCenter": [
+          -0.7215,
+          3.6696,
+          -0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/higher-side-entrance-and-grade.png",
+      "hash": "sha256:4100c8a751d5052d69f7912ec62920fb1913af366dc09f7ef7a9015b0cc58822",
+      "state": {
+        "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
+        "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5",
+        "lodHash": "sha256:e6e3a83f4abad1670b0c8dfbd6729be6209223fcfb5f2307f629a42cbf1b4b2c",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 41876,
+        "groundY": -37,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.height.png"
+        },
+        "position": [
+          -17.49487,
+          5.3004,
+          1.10832
+        ],
+        "lookAt": [
+          -11.49313,
+          3.0004,
+          -1.88818
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 0.4353866666666667,
+        "reviewCenter": [
+          -0.7215,
+          3.6696,
+          -0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-native-outline-estimated-modular-exterior.png",
-      "hash": "sha256:a25baf6f12392cb3f36e417de1f1d82aef8c87774d34fecf0cd7be8b89def6df",
+      "hash": "sha256:001782e3d8404eaacc9669c67c4d64f9e41c55e13f1286579018dcde272349c1",
       "state": {
         "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
-        "runtimeHash": "sha256:5b99ab4b9985ab64ef5da297796824a9dd846b0b3de724a8732a66d5bab230fc",
-        "lodHash": "sha256:067f37bcb0fcc4eef4b19e5ed7061d893d7eda2a92117dfdae4e6f5c25509240",
+        "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5",
+        "lodHash": "sha256:e6e3a83f4abad1670b0c8dfbd6729be6209223fcfb5f2307f629a42cbf1b4b2c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41936,
+        "triangles": 41876,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.height.png"
         },
         "position": [
-          19.544314690093742,
-          12.35759078804632,
-          18.39464912008823
+          28.05183990813455,
+          16.956253068068378,
+          26.67224122412793
         ],
         "lookAt": [
           0,
@@ -678,33 +839,41 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 0.12,
+        "contextScale": 0.4353866666666667,
+        "reviewCenter": [
+          -0.7215,
+          3.6696,
+          -0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-opposite-facade-and-original-returns.png",
-      "hash": "sha256:9ee8042eb37f79d1b634252240f01d0cca016a02db207b02e2010f839b6af9dd",
+      "hash": "sha256:9011900984d66d75b61a6e529e5d6e84e21fe013060588ea192bd55f1fa35f96",
       "state": {
         "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
-        "runtimeHash": "sha256:5b99ab4b9985ab64ef5da297796824a9dd846b0b3de724a8732a66d5bab230fc",
-        "lodHash": "sha256:067f37bcb0fcc4eef4b19e5ed7061d893d7eda2a92117dfdae4e6f5c25509240",
+        "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5",
+        "lodHash": "sha256:e6e3a83f4abad1670b0c8dfbd6729be6209223fcfb5f2307f629a42cbf1b4b2c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41936,
+        "triangles": 41876,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.height.png"
         },
         "position": [
-          -20.69398026009926,
-          14.197055700055143,
-          -19.544314690093742
+          -25.752508768123523,
+          15.806587498062862,
+          -25.292642540121317
         ],
         "lookAt": [
           0,
@@ -720,33 +889,41 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 0.12,
+        "contextScale": 0.4353866666666667,
+        "reviewCenter": [
+          -0.7215,
+          3.6696,
+          -0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-support-building-skyline.png",
-      "hash": "sha256:be97cdf78b5e0230dff1f95d77fe74d6164ec41632f6efcbf1bc853a073d72de",
+      "hash": "sha256:1f099d01ac9d0e3c2e2ff8c7f32c592509a1a1fbd7cb74906fc2396db1cc3ddb",
       "state": {
         "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
-        "runtimeHash": "sha256:5b99ab4b9985ab64ef5da297796824a9dd846b0b3de724a8732a66d5bab230fc",
-        "lodHash": "sha256:92405764ba13ce4a13388802fc7db6c1cd26729d6c8723d3685266659a324e99",
+        "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5",
+        "lodHash": "sha256:be1b37eb811f68ad7580c5edd0fd076790e61f09f4b702e63038b317a09c7263",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39152,
+        "triangles": 39154,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.height.png"
         },
         "position": [
-          19.544314690093742,
-          12.35759078804632,
-          18.39464912008823
+          28.05183990813455,
+          16.956253068068378,
+          26.67224122412793
         ],
         "lookAt": [
           0,
@@ -762,33 +939,41 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 0.12,
+        "contextScale": 0.4353866666666667,
+        "reviewCenter": [
+          -0.7215,
+          3.6696,
+          -0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-support-building-district.png",
-      "hash": "sha256:fca77d47970126479780e8f9ea43886a40d5e28457aed3b9f741fd12ecd19d9f",
+      "hash": "sha256:5207ec2ac282cfdde3d8b9aeef0e45c00a6e600ac5b9ced4875a0951c7216586",
       "state": {
         "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
-        "runtimeHash": "sha256:5b99ab4b9985ab64ef5da297796824a9dd846b0b3de724a8732a66d5bab230fc",
-        "lodHash": "sha256:a28ea62271427b18cd1e34f8eaa5908b3d2ab8aaf878503d55a1345c0bc6a911",
+        "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5",
+        "lodHash": "sha256:a37ee0c7dafbd3c88c457e924b53fbfe95f217f07d8edb42c99bfceab22fe98a",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39476,
+        "triangles": 39488,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.height.png"
         },
         "position": [
-          19.544314690093742,
-          12.35759078804632,
-          18.39464912008823
+          28.05183990813455,
+          16.956253068068378,
+          26.67224122412793
         ],
         "lookAt": [
           0,
@@ -804,33 +989,41 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 0.12,
+        "contextScale": 0.4353866666666667,
+        "reviewCenter": [
+          -0.7215,
+          3.6696,
+          -0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-support-building-street.png",
-      "hash": "sha256:5087f78f534cadede6c7e5fb4c78046e57c51699a3dd4639c17e1199d72f7905",
+      "hash": "sha256:458e710135e46527fe92a85b931c4024e4890962f560449d80b5433a508c7aae",
       "state": {
         "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
-        "runtimeHash": "sha256:5b99ab4b9985ab64ef5da297796824a9dd846b0b3de724a8732a66d5bab230fc",
-        "lodHash": "sha256:e44298f4d158cfeb376f699eb17c252114e98a3336aa93da67400a3573affd46",
+        "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5",
+        "lodHash": "sha256:8244e0421248ea837e650d2b1fadba2fb17b3509680f2f25c878e39f69706519",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41168,
+        "triangles": 41132,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.height.png"
         },
         "position": [
-          19.544314690093742,
-          12.35759078804632,
-          18.39464912008823
+          28.05183990813455,
+          16.956253068068378,
+          26.67224122412793
         ],
         "lookAt": [
           0,
@@ -846,33 +1039,41 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 0.12,
+        "contextScale": 0.4353866666666667,
+        "reviewCenter": [
+          -0.7215,
+          3.6696,
+          -0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-support-building-closeup.png",
-      "hash": "sha256:a25baf6f12392cb3f36e417de1f1d82aef8c87774d34fecf0cd7be8b89def6df",
+      "hash": "sha256:001782e3d8404eaacc9669c67c4d64f9e41c55e13f1286579018dcde272349c1",
       "state": {
         "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
-        "runtimeHash": "sha256:5b99ab4b9985ab64ef5da297796824a9dd846b0b3de724a8732a66d5bab230fc",
-        "lodHash": "sha256:067f37bcb0fcc4eef4b19e5ed7061d893d7eda2a92117dfdae4e6f5c25509240",
+        "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5",
+        "lodHash": "sha256:e6e3a83f4abad1670b0c8dfbd6729be6209223fcfb5f2307f629a42cbf1b4b2c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41936,
+        "triangles": 41876,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.height.png"
         },
         "position": [
-          19.544314690093742,
-          12.35759078804632,
-          18.39464912008823
+          28.05183990813455,
+          16.956253068068378,
+          26.67224122412793
         ],
         "lookAt": [
           0,
@@ -888,37 +1089,45 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 0.12,
+        "contextScale": 0.4353866666666667,
+        "reviewCenter": [
+          -0.7215,
+          3.6696,
+          -0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:1c969f474174289881c70ded9014ceadd6d2239a7f8ba1271f1fdba5802fb56b",
+      "hash": "sha256:30289263453c48c4f36c4922731ee5d4de8d32237d1a0d3bb22f0ecefecc401b",
       "state": {
         "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
-        "runtimeHash": "sha256:5b99ab4b9985ab64ef5da297796824a9dd846b0b3de724a8732a66d5bab230fc",
-        "lodHash": "sha256:92405764ba13ce4a13388802fc7db6c1cd26729d6c8723d3685266659a324e99",
+        "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5",
+        "lodHash": "sha256:be1b37eb811f68ad7580c5edd0fd076790e61f09f4b702e63038b317a09c7263",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39152,
+        "triangles": 39154,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.height.png"
         },
         "position": [
-          12.149399999999998,
-          11.1096,
-          20.1599
+          41.511006666666674,
+          30.663573333333336,
+          73.14486000000001
         ],
         "lookAt": [
-          0.5094,
-          4.989599999999999,
+          -0.7215,
+          8.458853333333334,
           -0.0001
         ],
         "graphReads": {
@@ -930,37 +1139,45 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 0.12,
+        "contextScale": 0.4353866666666667,
+        "reviewCenter": [
+          -0.7215,
+          3.6696,
+          -0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:0adb70446c3b96f720b303621cb3272a6f901dcf869a94d237e4f13dcc3aeec4",
+      "hash": "sha256:a813459ff10e41151cb0747395649a977549265602bbabc0ae40a1ad403b8282",
       "state": {
         "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
-        "runtimeHash": "sha256:5b99ab4b9985ab64ef5da297796824a9dd846b0b3de724a8732a66d5bab230fc",
-        "lodHash": "sha256:a28ea62271427b18cd1e34f8eaa5908b3d2ab8aaf878503d55a1345c0bc6a911",
+        "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5",
+        "lodHash": "sha256:a37ee0c7dafbd3c88c457e924b53fbfe95f217f07d8edb42c99bfceab22fe98a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39476,
+        "triangles": 39488,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.height.png"
         },
         "position": [
-          12.149399999999998,
-          11.1096,
-          20.1599
+          41.511006666666674,
+          30.663573333333336,
+          73.14486000000001
         ],
         "lookAt": [
-          0.5094,
-          4.989599999999999,
+          -0.7215,
+          8.458853333333334,
           -0.0001
         ],
         "graphReads": {
@@ -972,37 +1189,45 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 0.12,
+        "contextScale": 0.4353866666666667,
+        "reviewCenter": [
+          -0.7215,
+          3.6696,
+          -0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:29a541530ee8483b961e70495a4cea42b41d6d795d427d7bbf12b5808977af22",
+      "hash": "sha256:625f05630d6f2c0f98a89e699b621d7775f36beb0c1287885764925a3d52ea16",
       "state": {
         "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
-        "runtimeHash": "sha256:5b99ab4b9985ab64ef5da297796824a9dd846b0b3de724a8732a66d5bab230fc",
-        "lodHash": "sha256:e44298f4d158cfeb376f699eb17c252114e98a3336aa93da67400a3573affd46",
+        "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5",
+        "lodHash": "sha256:8244e0421248ea837e650d2b1fadba2fb17b3509680f2f25c878e39f69706519",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41168,
+        "triangles": 41132,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.height.png"
         },
         "position": [
-          12.149399999999998,
-          11.1096,
-          20.1599
+          41.511006666666674,
+          30.663573333333336,
+          73.14486000000001
         ],
         "lookAt": [
-          0.5094,
-          4.989599999999999,
+          -0.7215,
+          8.458853333333334,
           -0.0001
         ],
         "graphReads": {
@@ -1014,37 +1239,45 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 0.12,
+        "contextScale": 0.4353866666666667,
+        "reviewCenter": [
+          -0.7215,
+          3.6696,
+          -0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:11a7f371b86a7182bb2bdf48f4ed52596893c41a3c3793460890e84c46c250d5",
+      "hash": "sha256:bbf6e29640e4447ff98726cd24d2ebb619b88c721c3195880ebacaf4ea36a669",
       "state": {
         "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
-        "runtimeHash": "sha256:5b99ab4b9985ab64ef5da297796824a9dd846b0b3de724a8732a66d5bab230fc",
-        "lodHash": "sha256:067f37bcb0fcc4eef4b19e5ed7061d893d7eda2a92117dfdae4e6f5c25509240",
+        "runtimeHash": "sha256:f9a24f2174b3c0a4b52767501639727fb467cb702b82f2c26525c6fc53dd2df5",
+        "lodHash": "sha256:e6e3a83f4abad1670b0c8dfbd6729be6209223fcfb5f2307f629a42cbf1b4b2c",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41936,
+        "triangles": 41876,
         "groundY": -37,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/66/66v/giant_magellan_eastern_support_building/terrain-review.height.png"
         },
         "position": [
-          12.149399999999998,
-          11.1096,
-          20.1599
+          41.511006666666674,
+          30.663573333333336,
+          73.14486000000001
         ],
         "lookAt": [
-          0.5094,
-          4.989599999999999,
+          -0.7215,
+          8.458853333333334,
           -0.0001
         ],
         "graphReads": {
@@ -1056,7 +1289,15 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 0.12,
+        "contextScale": 0.4353866666666667,
+        "reviewCenter": [
+          -0.7215,
+          3.6696,
+          -0.0001
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

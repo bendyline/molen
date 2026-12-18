@@ -1,10 +1,45 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.attraction_sculpture_spheres",
-  "reviewedOn": "2026-12-01",
-  "inputHash": "sha256:095e0e0d8061c3d15e6667b808fd89347ee092304e853691b5a7cd12abe6a89a",
-  "sourceHash": "sha256:b55265661813d8dcd7bd33dfdb34b48e93428f9157f6ff46a13ff6856bccad80",
-  "runtimeHash": "sha256:0cae03882d12f131bdcbeca9ea3cea3cde10b896c6d4ecb821c2f1b9bf65d3d1",
+  "reviewedOn": "2026-12-17",
+  "inputHash": "sha256:9d505c9a21b7c5c5cf2373c701b0c2c4dd201bfd0b4bc22879c44e5d7412911e",
+  "sourceHash": "sha256:8626b49976f4568c87567e9ef1d07be018d7852d863a95ec3702b0785b1cddc8",
+  "runtimeHash": "sha256:99b4d66f6762d061223c3b229ccdf7912196cf3b740ab0ec1bb50fc2e8b8e782",
+  "captureReportHash": "sha256:e6cd16e524dcd33f214b04905a2a9b3d042c8a74a8c1984473046fa6c2ab212b",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/eye-30m.png",
+      "shots/close.png",
+      "shots/aerial-300m.png"
+    ],
+    "notes": "Turntable views show the slight rightward shift of the middle sphere and the rearward crown offset. The close capture resolves both narrow sphere contacts and the lowest sphere bearing on the granite. The stepped plinth meets the ground in the lit preview.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=attraction_sculpture_spheres --reflections --antialias --fit-shadows"
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/eye-30m.png",
+      "shots/shared/close.png",
+      "shots/shared/aerial-300m.png"
+    ],
+    "notes": "All shared angles show light brushed-steel highlights, dark lower facets and the rough charcoal granite below. The sides and upper plinth step stay present on the orbit. The close view resolves both contacts and the patterned stone texture around the base. The fixture verified clean unload.",
+    "captureReportHash": "sha256:9412327762566567af61e81129d59a050b4720d8e49dec84cf82ade89a0acba8",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=attraction_sculpture_spheres --reflections --adaptive-clipping",
+    "colorReview": {
+      "status": "passed",
+      "notes": "The original material reads as cool silver brushed steel with darker shaded undersides, over a charcoal-grey speckled granite step. Shared angle-0 and close show the broad highlights and clear stone-to-metal contrast. Block and skyline retain the bright stack and dark base through both light settings."
+    }
+  },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
@@ -29,53 +64,58 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/sculpture-spheres.md (Qualla). Its polished steel rendered black in the Earth rig (no reflection map); one Codex correction moved it to the shared metal_stainless_polished graph, which rendered black too, so the material was finished by hand as a local brushed steel (metallic 0.35, roughness 0.35) over a light vertex colour. Inspected every medium-fi frame and the model cameras eye-30m and close: three silver spheres of falling size balanced off-centre on a dark granite plinth, faceted but smooth at street distance.",
-    "captureReportHash": "sha256:8f23a9a390abd172735527e1c30751564453fe46469381edb1d8add176843317",
+    "notes": "Three diminishing rounded forms and their low square plinth remain distinguishable at street and block distance and in the untextured skyline silhouette. Noon and late Economy and High retain the shape and grounding. Forced levels keep the same contacts and stand height with less visible facet detail at distance.",
+    "captureReportHash": "sha256:d929b039bfb1a2a01fc710ae41598dc280b77ae589dc2965c00934708c2a5a24",
     "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_sculpture_spheres"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Original Balance sculpture from the repository MIT-licensed attraction-sculpture-spheres-model.mjs recipe. Ten latitude bands and 20 facets on the largest sphere, with 16 on each smaller sphere, maintain the intended 1.5, 1.05 and 0.7 m diameters and deliberate 20 mm contact offsets at 968 triangles per level. The bundle identifies the actual brushed finish."
   },
   "runtimeLods": [
     {
       "name": "skyline",
-      "triangles": 2192,
+      "triangles": 968,
       "drawCalls": 1,
-      "bytes": 34292,
+      "bytes": 16156,
       "errorMeters": 0.0077821999999999995
     },
     {
       "name": "district",
-      "triangles": 2192,
+      "triangles": 968,
       "drawCalls": 2,
-      "bytes": 191456,
+      "bytes": 87196,
       "errorMeters": 0
     },
     {
       "name": "street",
-      "triangles": 2192,
+      "triangles": 968,
       "drawCalls": 2,
-      "bytes": 191456,
+      "bytes": 87196,
       "errorMeters": 0
     },
     {
       "name": "closeup",
-      "triangles": 2192,
+      "triangles": 968,
       "drawCalls": 2,
-      "bytes": 191456,
+      "bytes": 87196,
       "errorMeters": 0
     }
   ],
   "geometryValidation": {
     "checks": [
-      "generate-attraction-structures.mjs --check: byte-stable regeneration",
-      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
-      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
-      "check-landmark-lods.mjs --ids=attraction_sculpture_spheres: source, runtime and derivative hashes, bindings and layouts",
-      "check-medium-fi.mjs --ids=attraction_sculpture_spheres --strict: no level-budget, material, draw-call or palette findings"
+      "generate-attraction-structures.mjs --ids=attraction_sculpture_spheres --check: identical source GLB and generated definitions",
+      "validateAuthoredMesh: finite attributes, triangle area and winding",
+      "import-structure-models.mjs --ids=attraction_sculpture_spheres: verified runtime import",
+      "check-landmark-lods.mjs --ids=attraction_sculpture_spheres: four derivative layouts and shared material bindings",
+      "check-medium-fi.mjs --ids=attraction_sculpture_spheres --strict: no audit findings",
+      "SHA-256 verified for the source, runtime, each detail level and every inspected image"
     ],
     "errors": []
   },
   "limitations": [
-    "Original abstract work, not a copy of any real sculpture.",
-    "Brushed rather than mirror-polished: molen's Earth view has no reflection map for a mirror finish.",
-    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+    "Visible faceting is part of this medium-fi casting. The steel highlight depends on the host lighting.",
+    "Contact with level ground was checked in the synthetic fixture. The host supplies the lawn and viewing space."
   ]
 }

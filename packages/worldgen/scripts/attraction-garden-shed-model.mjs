@@ -520,7 +520,7 @@ export const gardenShed = {
   limits: 'Static exterior with a closed door, opaque tinted panes and a sealed rain barrel.',
   qaCameras: [
     { name: 'eye-30m', position: [-6, 1.65, 29.4], lookAt: [-0.1, 1.25, 0] },
-    { name: 'potting-bench', position: [-4.95, 1.68, 1.36], lookAt: [-1.83, 0.77, 0] },
+    { name: 'potting-bench', position: [-7.1, 2.65, 2.6], lookAt: [-1.83, 0.74, 0.1] },
     { name: 'aerial-300m', position: [150, 120, 230], lookAt: [0, 1.1, 0], reviewLod: 'skyline' },
   ],
   mediumFiContext: { scale: 0.35, neighborStyle: 'molen.worldgen.generic.house' },

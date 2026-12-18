@@ -201,7 +201,7 @@ function niche(o, lod) {
   const q = f.P(c, A.baseTop, -A.nicheDepth + 0.25);
   statue(o, [q[0], A.baseTop + 0.5, q[2]], 5.8, lod, 'bronze', true);
 }
-function round(o, k, x, z, y, Y, r, R, N) {
+function round(o, k, x, z, y, Y, r, R, N, color = C[k], top = true) {
   const ring = (yy, rr) =>
       Array.from({ length: N }, (_, i) => [
         x + rr * Math.cos((2 * Math.PI * i) / N),
@@ -213,8 +213,10 @@ function round(o, k, x, z, y, Y, r, R, N) {
   for (let i = 0; i < N; i++) {
     const j = (i + 1) % N,
       t = (2 * Math.PI * (i + 0.5)) / N;
-    Q(o, k, [a[i], a[j], b[j], b[i]], [Math.cos(t), 0, Math.sin(t)]);
-    T(o, k, [[x, Y, z], b[i], b[j]], [0, 1, 0]);
+    Q(o, k, [a[i], a[j], b[j], b[i]], [Math.cos(t), 0, Math.sin(t)], color);
+  }
+  if (top) {
+    for (let i = 1; i + 1 < N; i++) T(o, k, [b[0], b[i], b[i + 1]], [0, 1, 0], color);
   }
 }
 function statue(o, q, h, lod, k = 'wall', wings = false) {
@@ -234,7 +236,7 @@ function statue(o, q, h, lod, k = 'wall', wings = false) {
     return;
   }
   round(o, k, x, z, y, y + h * 0.72, h * 0.12, h * 0.09, n);
-  round(o, k, x, z, y + h * 0.74, y + h * 0.93, h * 0.065, h * 0.065, n);
+  round(o, k, x, z, y + h * 0.72 - 0.015, y + h * 0.93, h * 0.065, h * 0.065, n);
   for (const s of [-1, 1]) {
     B(o, k, [x + s * h * 0.065, y, z], [x + s * h * 0.06, y + h * 0.38, z], h * 0.1, h * 0.1);
     B(
@@ -317,21 +319,26 @@ function court(o, lod) {
     );
     stairEvidence.push({ a, b, y, rise, width: high - low });
   }
+  const sides = lod === 0
+    ? [
+        [-49, A.courtUpperU, A.courtHigh, A.courtHigh],
+        [A.courtUpperU, A.courtLowerU, A.courtHigh - rise, A.courtLow - rise],
+        [A.courtLowerU, 66, A.courtLow, A.courtLow],
+      ]
+    : [...ss, ...stairEvidence.map(({ a, b, y }) => [a, b, y])].map(([a, b, y]) => [a, b, y, y]);
   for (const z of [low, high])
-    for (const [a, b, y] of [...ss, ...stairEvidence.map((q) => [q.a, q.b, q.y])]) {
-      if (lod === 0) continue;
+    for (const [a, b, y, Y] of sides)
       Q(
         o,
         'foundation',
         [
           [a, A.foundationBottom, z],
           [b, A.foundationBottom, z],
-          [b, y, z],
+          [b, Y, z],
           [a, y, z],
         ],
         [0, 0, z === low ? -1 : 1],
       );
-    }
   for (const z of [low, high]) {
     for (const [a, b] of [
       [-49, A.courtUpperU],
@@ -343,6 +350,18 @@ function court(o, lod) {
       B(o, 'wall', [a, y + 0.55, z], [b, Y + 0.55, z], 0.8, 1.1);
     }
   }
+  // Close the back of the existing upper terrace within its current perimeter.
+  Q(
+    o,
+    'foundation',
+    [
+      [-49, A.foundationBottom, low],
+      [-49, A.foundationBottom, high],
+      [-49, A.courtHigh, high],
+      [-49, A.courtHigh, low],
+    ],
+    [-1, 0, 0],
+  );
   // Intrinsic ceremonial farolas, with no copied flag images or neighboring property.
   if (lod > 0)
     for (const z of [low, high])
@@ -403,33 +422,35 @@ function colonnade(o, lod) {
     [459011972, A.endNorthTop],
     [459011973, A.endSouthTop],
   ])
-    nativeSolid(o, id, A.propylaeumFloor, Y, lod);
-  for (let row = 0; row < 2; row++)
-    for (let j = 0; j < A.columnCountPerRow; j++) {
-      const v = -7.65 + j * (35.05 / 11),
-        u = row === 0 ? box[0] + 0.45 : box[2] - 0.45,
-        r = rect(u - 0.45, u + 0.45, v - A.columnWidth / 2, v + A.columnWidth / 2);
-      solid(o, 'wall', r, A.propylaeumFloor, A.propylaeumSoffit, { top: lod > 0 });
-      columnEvidence.push({
-        row,
-        index: j,
-        center: [u, v],
-        width: 0.9,
-        depth: A.columnWidth,
-        bottom: A.propylaeumFloor,
-        top: A.propylaeumSoffit,
-      });
+    nativeSolid(o, id, A.foundationBottom, Y, lod);
+  for (const { outline } of frame.colonnadeColumns) {
+    const ring = outline.map((point) => [dot(point, U), dot(point, V)]);
+    solid(o, 'wall', ring, A.propylaeumFloor, A.propylaeumSoffit, { top: lod > 0 });
+    columnEvidence.push({
+      center: center(ring),
+      outline,
+      bottom: A.propylaeumFloor,
+      top: A.propylaeumSoffit,
+    });
+  }
+  for (const { side, addedRings } of frame.propylaeumSideWallExtensions) {
+    const top = side === 'north' ? A.endNorthTop : A.endSouthTop;
+    for (const outline of addedRings) {
+      const ring = outline.map((point) => [dot(point, U), dot(point, V)]);
+      solid(o, 'wall', ring, A.foundationBottom, top);
     }
+  }
   // The votive vessel: original bounded geometric reconstruction, no inscription pixels.
   const x = (box[0] + box[2]) / 2,
     z = 9.8,
     y = A.propylaeumFloor,
     N = [4, 8, 12, 16][lod];
   solid(o, 'wall', rect(x - 2.4, x + 2.4, z - 2.4, z + 2.4), y, y + 0.35);
-  round(o, 'bronze', x, z, y + 0.35, y + 0.65, 1.9, 1.75, N);
-  round(o, 'bronze', x, z, y + 0.65, y + 1.8, 1.5, 1.5, N);
-  round(o, 'bronze', x, z, y + 1.8, y + 2.35, 1.5, 0.65, N);
-  round(o, 'bronze', x, z, y + 2.35, y + 2.6, 0.85, 1.0, N);
+  const vesselColor = rgb('91b6a4');
+  round(o, 'bronze', x, z, y + 0.35, y + 0.65, 1.9, 1.75, N, vesselColor);
+  round(o, 'bronze', x, z, y + 0.65, y + 1.8, 1.5, 1.5, N, vesselColor, false);
+  round(o, 'bronze', x, z, y + 1.8, y + 2.35, 1.5, 0.65, N, vesselColor, false);
+  round(o, 'bronze', x, z, y + 2.35, y + 2.6, 0.65, 1.0, N, vesselColor);
   if (lod > 1)
     for (const a of [0, Math.PI / 2, Math.PI, Math.PI * 1.5]) {
       const X = x + Math.cos(a) * 1.55,
@@ -438,12 +459,13 @@ function colonnade(o, lod) {
     }
 }
 function tower(o, lod) {
-  nativeSolid(o, 318264532, A.foundationBottom, A.baseTop, lod);
+  // The base paving caps the shallow overlap with the lower civic court.
+  nativeSolid(o, 318264532, A.foundationBottom, A.baseTop + 0.02, lod);
   nativeSolid(o, 238911535, A.baseTop, A.proaTop, lod, { skip: [5] });
   niche(o, lod);
   nativeSolid(o, 240021765, A.towerBodyBottom, A.towerBodyTop, lod);
-  nativeSolid(o, 238911534, A.towerBodyTop, A.towerShoulderTop, lod);
-  nativeSolid(o, 239013389, A.crownBase, A.crownTop, lod);
+  nativeSolid(o, 238911534, A.towerBodyTop, A.towerShoulderTop, lod, { bottom: true });
+  nativeSolid(o, 239013389, A.crownBase, A.crownTop, lod, { top: false });
   const r = rings.get(239013389),
     c = center(r);
   for (let i = 0; i < r.length; i++)
@@ -568,9 +590,8 @@ export const nationalFlagMemorialModel = {
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',
   orientationPolicy: 'approximate-visualization',
-  groundContactBasis: p.sectionBasis,
   brief:
-    'Whole NationalFlagMemorial ensemble in native9component plans: pale travertine70mtower/cross-shapedshaft/steppedcrown, layeredproa and genuinely recessed archedniche, rising30step civiccourt/parapets/22farolas, full78controlraisedpropylaeumroof above24freecolumns/twoendpiers and intrinsic votivevessel. Qualla41families first,8distinctexactBelgrano2009ownPD exteriororiginals. Hiddenprofiles/currentcondition/proablockheight/columncensus and sculpturalmasses are originalboundedestimates; notsurvey orphotogrammetry.',
+    'The National Flag Memorial has a pale travertine tower with a cross-shaped shaft and stepped crown, a layered prow with a recessed arched niche, a civic court with 30 steps and 22 lamp standards, and a raised propylaeum roof over an open colonnade and votive vessel. Nine main footprint ways, 24 column plans and two end-wall plans come from OpenStreetMap. Eight 2009 public-domain photographs by Belgrano support the exterior form and palette. Concealed sections and sculptural masses are approximate.',
   camera: toWorld([165, 125, 220]),
   lookAt: toWorld([20, 27, 10]),
   portableGroundY: F - 0.8,
@@ -625,8 +646,8 @@ export const nationalFlagMemorialModel = {
     p.dimensionBasis,
     p.sectionBasis,
     'Eight exact2009Belgrano photographer-ownPD originals after publishedQualla41familysearch. No publication-unbound/PD-art/Flickr/questionableimages or protectedoperatorphoto/drawingpixels used. No imagepixels embedded.',
-    'Actual9nativeparts/183XZcontrols retained, relationextentcontextonly. Civiccourt plan/levels/columncensus/hiddenproabodyheight and niches/doors/medallions/urn are originalboundedreconstruction. Ambiguousnative12mproablocktag notaltered; photo-estimated24m body explicitlydistinguished. No belowgroundcrypt/galleryinteriors orneighborcathedral/council/parks/roads.',
+    'Actual9nativeparts/183XZcontrols retained, relationextentcontextonly. Civiccourt plan/levels/hiddenproabodyheight and niches/doors/medallions/urn are originalboundedreconstruction. Ambiguousnative12mproablocktag notaltered; photo-estimated24m body explicitlydistinguished. No belowgroundcrypt/galleryinteriors orneighborcathedral/council/parks/roads.',
     'Figurative artwork, inscriptions and finehistoricreliefs are simplified originalabstract masses/geometricmedallions, not exactsculpture reproductions. No fountainwater/animatedfire/flagpixels. Distantthinfarolas omitted.',
-    'Originalindependent512m129field/one rawtile/floor/sections fixedbeforegeometry; negativeproviderartifactsretained unchanged andgroundcontactunverified. Geographicpreview/replacementfalse; isolatedflatstage andsyntheticneighbors are reviewfixtures.',
+    'The original 512 m, 129 by 129 field fixes the working vertical datum. Exact foundation and stair contacts remain unverified. The geographic preview leaves native buildings and terrain in place. The isolated flat stage and synthetic neighbors support review of the model.',
   ],
 };

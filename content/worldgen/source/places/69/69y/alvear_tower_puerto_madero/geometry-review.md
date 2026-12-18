@@ -1,20 +1,16 @@
 # Alvear Tower geometry review
 
-Reviewed December 11, 2026 using the completed façade and entrance photographs, the published 235.2 m height, native z15 footprint and World Explorer.
+The model represents the completed residential tower on Azucena Villaflor. The published architectural top is 235.2 m. Two CC BY-SA 4.0 daylight photographs show pale curved slab bands, darker recessed glazing, stepped upper terraces and a shallow pale crown above a continuous dark strip. Adjacent buildings occlude the lobby. The [source and rights record](reference-rights/sources.json) identifies the exact images, contributors and observations.
 
-The draft anchor lay 19.6 m north of the tower’s retained centre. The corrected pose aligns with Azucena Villaflor. Five nested mapped building polygons set its podium, lower wings and upper envelope. A native mask clears those five features and preserves 107 independent structures, all water features and the transportation geometry.
+Five ODbL building rings register the podium, wings and shaft to the existing bounded preview. The [independent site evidence](independent-site-evidence.json) records the pinned Protomaps tile, fit residual and native cutout. The cutout removes exactly the five Alvear building features from that tile, preserves the remaining 320 building features and leaves the road and water data intact.
 
-The completed façade has broad curved white spandrels, pale reflective glass and narrow blue glazed stacks. The distinct terrace plates lead up to an open bow with a raised river end. The curving entrance canopy projects north over the main drive and uses pale metal, warm translucent inserts and a recessed lobby front.
+The canopy starts at the mapped central lobby wall and projects north by the engineer’s published 14.5 m. Three representative irregular openings cover 132.25 m² in plan, compared with the installer’s documented 133 m² of translucent membrane. The precise profile, aperture outlines, glazing divisions, paving pattern and threshold section are original estimates. The licensed 2017 city aerial tile documents the road and podium during construction.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| Skyline | 791 |
-| District | 3,006 |
-| Street | 9,331 |
-| Closeup | 11,136 |
+| Skyline | 675 |
+| District | 2,634 |
+| Street | 8,879 |
+| Closeup | 10,816 |
 
-The local driveway grade follows the gentle relative slope seen in the construction manager’s photos and the independent GEDTM30 ground surface. The visual reference is tied to the retained World Explorer scene. The grade audit checked 594 road samples. The immediate Azucena Villaflor tie changes no more than 0.171 m, and other sampled roads have no measured change. The paving patch covers the original cobbled lane near the canopy and stops inside its documented forecourt.
-
-The [native placement review](native-placement-review.json) records two skyline views, the crown and two ground approaches. The balcony details, tenant fittings, and the adjacent buildings use medium-fi geometry and native surroundings.
-
-Master `sha256:89bb797be672deea086d557208e13db74a0546613cdcd33d5101f23f56682124`.
+The [approach audit](open-approach-audit.json) verifies the localized engine grade against archived Mapzen terrain. The independent GEDTM30 bare-earth profile supplies relative slopes. The modeled sill is within 0.04 m of the fitted centerline at the lobby and 594 nearby road samples retain their original height. The preview datum remains approximate. The [December 11 placement record](native-placement-review.json) is retained as historical context.

@@ -1,11 +1,18 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.map_smock_windmill",
-  "inputHash": "sha256:3184283fb2d945a448770b6b6f6207af560db16c3d3b487d7e495d2fb66f4986",
-  "captureReportHash": "sha256:8d9bd3c6f05eea741aeb4975be2af63dc905badbcc72a56028300edc52604520",
+  "status": "completed",
+  "reviewedBy": "OpenAI Codex",
+  "reviewedOn": "2026-12-17",
+  "inputHash": "sha256:b1419fec6ea47aab8f32e069a0fc75d3176f65f8b8fa93392b6751be06cb45c9",
+  "sourceHash": "sha256:6e17d42cf8b9449fe68d4a4d26872a1ee07baee0ed9687ebbb292c45827b63a6",
+  "runtimeHash": "sha256:96b9d4b346347c8cfe9c86e86fe7715c882474e4b5e123e9fea069eb2c466e4c",
+  "captureReportHash": "sha256:25d11dd909eff9318dabe823a4772e0019fd39030e53dd0248fdf27ed3f04177",
   "visualReview": {
     "status": "passed",
-    "scope": "Static exterior geometry at all eight source captures, plus actual GLB placement and shared-surface rendering in the map integration fixture.",
+    "inputHash": "sha256:b1419fec6ea47aab8f32e069a0fc75d3176f65f8b8fa93392b6751be06cb45c9",
+    "captureReportHash": "sha256:25d11dd909eff9318dabe823a4772e0019fd39030e53dd0248fdf27ed3f04177",
+    "notes": "Opened all nine current portable views. The complete sail lattice, canvas and tilted shaft remain readable through the turntable. The bracketed gallery and its connecting switchback show supported landings and distinct open doors. Both far and bright near views retain the brick plinth and dark octagonal timbers.",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -14,95 +21,430 @@
       "shots/turntable/angle_3.png",
       "shots/near-sails.png",
       "shots/near-gallery.png",
+      "shots/gallery-access.png",
       "shots/far-silhouette.png"
     ],
-    "notes": "Inspected all four sides, sail lattice, gallery/stair connection, masonry base and timber frames. The standalone source views use portable PBR fallback materials; shared brick, lapboards, grain and fabric were inspected in the additional runtime map views."
-  },
-  "geographicReview": {
-    "status": "not-applicable",
-    "notes": "Reusable category model with +Z front and Y=0 base. The synthetic semantic tile confirms mapped position, supplied heading and terrain contact. Real-site identity, height and orientation still depend on map evidence; this model has no unique geographic anchor."
-  },
-  "fidelityReview": {
-    "target": "maximum",
-    "status": "pending",
-    "notes": "Exterior only; no milling machinery, working yaw/sail animation, collision refinement or site-specific mill identity. Repeated architectural materials are intentionally generic; fine lattice and board edges alias at distance. A named mill requires its own model when available. This review does not certify maximum fidelity."
+    "inspectedFrameHashes": [
+      {
+        "path": "preview.png",
+        "hash": "sha256:d36ffbc67b60cc3c1c7fb2fab55c45d47e6a48535b271e8c2a71b567ac5b4452"
+      },
+      {
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:bbdb2d2d2bd5ea8c20815341c4cc371eaba02936a7ffa8b74c94761cf3b6d17b"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:b3f384e1071a14b770ced35e92c5f4a005d06685fc057a5f4175ce2b2a6ec096"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:bc7965834188a64fc2e5b4ed03a4ad899b99ba8e31a8a98b81d8259e005fec18"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:ed5e7b5746b66f6240fa3910b433d6e22c03d0ac1f8c41454cd535caf7bc1497"
+      },
+      {
+        "path": "shots/near-sails.png",
+        "hash": "sha256:295d9a0a28f72b93d452bcbe736591c3f820fd1b8b2c1b19bc8695449d26c085"
+      },
+      {
+        "path": "shots/near-gallery.png",
+        "hash": "sha256:877fecec6c89db87bc0605fcd6fd5c13acc76b4560c3871ecdc867b713f67dd0"
+      },
+      {
+        "path": "shots/gallery-access.png",
+        "hash": "sha256:f7538d9afabb80d69b4eb2b90c6e8e9969ba16afe4f0dec324a2d65756ab435f"
+      },
+      {
+        "path": "shots/far-silhouette.png",
+        "hash": "sha256:4f8cba37b3500c744cb439ae881057406e3f0729e9050378e16fbe3edd06246c"
+      }
+    ]
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "capturePath": "examples/world-explorer/captures/map-structures/capture.json",
-    "captureHash": "sha256:3b98766aaf3cca05eea8ebb19fb98b8626581caf1d0ebee4a6a47960960da259",
-    "materialGraphs": {
-      "molen.worldgen.material.brick": {
-        "path": "content/worldgen/materials/brick.matgraph.json",
-        "hash": "sha256:0d83da52c63819c2636fa92d7942aaf998d11bcda0dc871ba475d82ab852cd1f"
+    "inputHash": "sha256:b1419fec6ea47aab8f32e069a0fc75d3176f65f8b8fa93392b6751be06cb45c9",
+    "captureReportHash": "sha256:7400e04c2904b6ea61d768ee7f940b0a62a2ac1150c9338309c7f9baeff7b4b0",
+    "notes": "Opened eight current views with the world viewer shared graphs. Texture scale distinguishes red-brown brick courses, muted dark weatherboarding, painted pale rail and lattice, lighter wood grain, roof shingles, and cream canvas. The stair landing connects to the gallery rail gap and doorway.",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/near-sails.png",
+      "shots/shared/near-gallery.png",
+      "shots/shared/gallery-access.png",
+      "shots/shared/far-silhouette.png"
+    ],
+    "inspectedFrameHashes": [
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:8dab852a2a03a96835ba232966b9faf72ba647e2dbb698210b87369e76a7bbb1"
       },
-      "molen.worldgen.material.wood_painted_lap": {
-        "path": "content/worldgen/materials/wood_painted_lap.matgraph.json",
-        "hash": "sha256:14d7ec9f93f2bf1f80f8ab440a1142de68b5b1cd033433e38695d7a08a19562b"
+      {
+        "path": "shots/shared/angle-1.png",
+        "hash": "sha256:ee17c2955badbf70875091f1362a706e8131ad6300df440cf2be0270e9c5ffb1"
       },
-      "molen.worldgen.material.fabric_canvas": {
-        "path": "content/worldgen/materials/fabric_canvas.matgraph.json",
-        "hash": "sha256:976bdd6522a098da4129dcd7d33e4c7df97a7e49f2d4329143028ff5af8cfd4a"
+      {
+        "path": "shots/shared/angle-2.png",
+        "hash": "sha256:b21bea55aabdbcd747975d905ebfd035faefb06b249bc365687a674cfc8a5b8a"
       },
-      "molen.worldgen.material.wood_painted_shingle": {
-        "path": "content/worldgen/materials/wood_painted_shingle.matgraph.json",
-        "hash": "sha256:0ffb83c326df4eee1d049736f0ad34642a3afdabb9a152785da5356c433864aa"
+      {
+        "path": "shots/shared/angle-3.png",
+        "hash": "sha256:e16ae6b5c08e2a934ecb3ae48c54542db2fa5c4c270af9f3f998a65c51e8f51f"
       },
-      "molen.worldgen.material.metal_painted": {
-        "path": "content/worldgen/materials/metal_painted.matgraph.json",
-        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+      {
+        "path": "shots/shared/near-sails.png",
+        "hash": "sha256:b62f96b27aa0dae05673677d48f992fdf8259be3cc7565023a43c7ce9e90bdfb"
       },
-      "molen.worldgen.material.wood_plain": {
-        "path": "content/worldgen/materials/wood_plain.matgraph.json",
-        "hash": "sha256:7d14a802ed2d5c801ac15c44549b866fbc5d03f4bd333101d09f13a280c7a3b2"
+      {
+        "path": "shots/shared/near-gallery.png",
+        "hash": "sha256:60790f88dc4495847fed8a891d4a5e64a59d0d6c5acf81a2be8497d4a4ca736a"
       },
-      "molen.worldgen.material.stone_granite": {
-        "path": "content/worldgen/materials/stone_granite.matgraph.json",
-        "hash": "sha256:41dc9bf776d564da27f4e162d2f544616c077349d50ff6f2e69b9d5672f4e3b3"
+      {
+        "path": "shots/shared/gallery-access.png",
+        "hash": "sha256:3852f61fa1df0bebab2d2f8895c0c62534dacd8ca37a4806b20750a797a8cf39"
+      },
+      {
+        "path": "shots/shared/far-silhouette.png",
+        "hash": "sha256:04e65d93e54f7181521bbf4e77ccba3a7605f96abda4e9e1dfb81b59d85eca1a"
       }
-    },
+    ],
+    "colorReview": {
+      "status": "passed",
+      "referenceDocument": "reference-observations.json",
+      "notes": "The CC0 Woodchurch and CC BY-SA Cranbrook references show pale rails and sail elements, white frames and a pronounced material contrast between the tower and base. Kent County Council documents black weatherboarding in the region. The model uses generic blue-green-black painted boards, warm subdued brick and beige timber with light cream canvas. Michael Roots’s CC BY machinery views support dark spoked wheels, warm timber cogs and a timber hopper against stone."
+    }
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inputHash": "sha256:b1419fec6ea47aab8f32e069a0fc75d3176f65f8b8fa93392b6751be06cb45c9",
+    "captureReportHash": "sha256:af52b8ced98ee0fe8635c24740a6dd397ba12d45497321a5bad5a1ab5a78b351",
+    "notes": "Opened all 21 current context views across noon and late afternoon, both rendering modes, and the four fixed-camera level transitions. The pale crossed sails and tapered dark body read at skyline, and the gallery, cap, plinth and revised stair silhouette persist in district and street framing.",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/near-sails.png",
+      "medium-fi/near-gallery.png",
+      "medium-fi/gallery-access.png",
+      "medium-fi/far-silhouette.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "inspectedFrameHashes": [
+      {
+        "path": "medium-fi/street-noon-economy.png",
+        "hash": "sha256:d47c72e11d6d76a1a9fc695ae1b609ea2a65e84cbc1a7143db164f6c0f11c3f1"
+      },
+      {
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:2d5f25b6ba86e92ca4e5ae865ba2b2f6ab2e3890548184487c977924b8ddf990"
+      },
+      {
+        "path": "medium-fi/street-late-economy.png",
+        "hash": "sha256:1e8d4bbf842ee7bbe78d523c6b738dc956112470896b6d3c8137ecf21b732c47"
+      },
+      {
+        "path": "medium-fi/street-late-high.png",
+        "hash": "sha256:488ba2a6b3a79537f29e3f7cec6b6fc5560928a1ca61417d94c25fd3fa67eded"
+      },
+      {
+        "path": "medium-fi/block-noon-economy.png",
+        "hash": "sha256:b3d61421010de5e8fa5934bf25a16039ae47f69c427fedd3542c843a647656fe"
+      },
+      {
+        "path": "medium-fi/block-noon-high.png",
+        "hash": "sha256:6201faf3d122a10935a61fb37f6c4e11f3a0bcfaab9649a5e9328d0479551ed0"
+      },
+      {
+        "path": "medium-fi/block-late-economy.png",
+        "hash": "sha256:64e9b1f0e7ed9c0a3f3115a1850736590729c15dd262162e177026fdc83f8119"
+      },
+      {
+        "path": "medium-fi/block-late-high.png",
+        "hash": "sha256:0a42b05db42751d488109ccd00a46429bf1de1a1831414667e32c73071808be5"
+      },
+      {
+        "path": "medium-fi/skyline-noon-economy.png",
+        "hash": "sha256:3728da738bfc9a9c44678eb8ed423b7c904a3b61b652b2fe299fcdac42f6a3b5"
+      },
+      {
+        "path": "medium-fi/skyline-noon-high.png",
+        "hash": "sha256:e004c844fba7ad9fddfc71f6742ba657e1b449721c53757f0ab3acc23218a4af"
+      },
+      {
+        "path": "medium-fi/skyline-late-economy.png",
+        "hash": "sha256:0d0166efc24a2b34ddfabb2f4e72e59f8b360b4905c3bda09d39a124c2c69467"
+      },
+      {
+        "path": "medium-fi/skyline-late-high.png",
+        "hash": "sha256:f54fad16886ceea7d9b3b93941e6f742ffda238a82c42903552e68c62143a897"
+      },
+      {
+        "path": "medium-fi/silhouette.png",
+        "hash": "sha256:ff744c0f00f42250b68f205bbe88117eca8970b3e283c8d986193a08b2ff9b56"
+      },
+      {
+        "path": "medium-fi/near-sails.png",
+        "hash": "sha256:1d2bca37829a480bbf587b7fcf29e49edf2feba70a40691f323e3ffa27fd7bcb"
+      },
+      {
+        "path": "medium-fi/near-gallery.png",
+        "hash": "sha256:78972adfb94e67282bd23d0764d99bc2e1ec7d6f61741eebe556b283ebae8675"
+      },
+      {
+        "path": "medium-fi/gallery-access.png",
+        "hash": "sha256:f6d9a1cddd3897abca40e04a144c3973a6499e949a7da2d5930067d81ecbeb1c"
+      },
+      {
+        "path": "medium-fi/far-silhouette.png",
+        "hash": "sha256:7fd0f0ee32942709ff61a9d15fa7aa0eb9b1d4241bd0cb8d945526601d24eefd"
+      },
+      {
+        "path": "medium-fi/transition-skyline.png",
+        "hash": "sha256:cad6c79394915b03eb9427cd0cb155cbd9d57c96bc62e0a93201c8b33a133e05"
+      },
+      {
+        "path": "medium-fi/transition-district.png",
+        "hash": "sha256:6201faf3d122a10935a61fb37f6c4e11f3a0bcfaab9649a5e9328d0479551ed0"
+      },
+      {
+        "path": "medium-fi/transition-street.png",
+        "hash": "sha256:25eb4db101d16e3b4cdf16b436a0cdb5360ffa8b993b5b01d06c8f637df4c496"
+      },
+      {
+        "path": "medium-fi/transition-closeup.png",
+        "hash": "sha256:e7eb0753747871b377b5db900e15c6b121927073725d1ed8e7195f03b1f1c786"
+      }
+    ]
+  },
+  "geographicReview": {
+    "status": "not-applicable",
+    "notes": "Reusable category asset. Synthetic map placement verified the map-rule heading, source renderer and ground contact."
+  },
+  "mapIntegration": {
+    "status": "passed",
+    "captureReportHash": "sha256:7c83952663e3d02421bf67b6461fb977a593c2c9e9a60bb41ee9587c016d628f",
     "inspectedFrames": [
       {
         "name": "overview",
-        "path": "examples/world-explorer/captures/map-structures/overview.png",
-        "hash": "sha256:9cd993d53d20ed0ea052247d5a1cabb28065a823982a15c66f71f9bcccbde99c"
+        "hash": "sha256:d6c8c0ffc4349b6f50d4967e9eca9b0e248e4f61be1651ac94109622ca38a6db"
       },
       {
         "name": "windmill",
-        "path": "examples/world-explorer/captures/map-structures/windmill.png",
-        "hash": "sha256:4c8e8f1813218278cacc8903baabfb45364ad9e6800891db59c2c35e0260c956"
+        "hash": "sha256:bea8c018611e278c8eabc022a20a467329ad4544dc845e3d58d506fcfa29c0ce"
       },
       {
         "name": "mill-materials",
-        "path": "examples/world-explorer/captures/map-structures/mill-materials.png",
-        "hash": "sha256:9219d112cb0878db59cb3c7fbd3ba152e5cda01c4d5619e907e4acb5514f24cf"
+        "hash": "sha256:6784187f3d1f24eaf08ee08721d278fd7baf483da9fb4fcb29dfd5a1678cb3c6"
       },
       {
         "name": "mill-gallery",
-        "path": "examples/world-explorer/captures/map-structures/mill-gallery.png",
-        "hash": "sha256:47374dff9777affe32a7a66237424628cb59bb5c4ba548dad35b73301b99d736"
-      },
-      {
-        "name": "turbine",
-        "path": "examples/world-explorer/captures/map-structures/turbine.png",
-        "hash": "sha256:ad18b11f72121da79546d487bbf6f6b0f5d88cbd22f9dd048ccc9b3bc48a6002"
-      },
-      {
-        "name": "turbine-base",
-        "path": "examples/world-explorer/captures/map-structures/turbine-base.png",
-        "hash": "sha256:8ec78ea1f49d9362c08d9ca50b96db4104418d7c7600615844dd2de31f847589"
-      },
-      {
-        "name": "turbine-nacelle",
-        "path": "examples/world-explorer/captures/map-structures/turbine-nacelle.png",
-        "hash": "sha256:b2621da9220409928e051302cd0c5d0817bf2e44579fcf41d038eba6876b026a"
+        "hash": "sha256:8b2f5032ee8e89060b420df8b49117df8bdd25e4c15b87d0c8b03f9849cea282"
       },
       {
         "name": "missing-tags",
-        "path": "examples/world-explorer/captures/map-structures/missing-tags.png",
-        "hash": "sha256:be9e028830382e57e901e9158fe2cbd5a3752dfafc224e44a32ff66fab3d22cc"
+        "hash": "sha256:400d53d0078670a56b9b6990a42f3d4cf3ea97ed755e677687d6694c58ea4dd4"
       }
     ],
-    "notes": "Reviewed brick at 75 mm courses, 200 mm lapboard exposure, timber grain aligned with plank/beam axes, canvas sails, shingle cap and metal fittings. GLB metric-repeat UVs resolve canonical graphs with vertex-color tint; no per-model image copies. The fixture proves one graph read per surface and the same painted-metal texture object across both GLBs. Missing classification tags preserve the ordinary building fallback."
+    "notes": "Saw the overview, mill, brick and weatherboard closeups, and missing-classification control. The current mapped asset stands at terrain datum under its supplied 45-degree heading. Ordinary buildings remain in the missing-classification shot. The five fresh frame hashes match the opened images."
+  },
+  "fidelityReview": {
+    "target": "maximum",
+    "status": "passed",
+    "notes": "Maximum review approved for this original generic gallery smock model. The same forty-second motion survives all runtime levels. Direct engine probes verify independent clocks and phase-preserving detail replacements. The near geometry supports walking through the gallery entry and continuously across all five internal flights. The visual machinery exhibits a turning windshaft and brake wheel, geared upright and great spur, and rotating stone under a supported hopper. Numerically sampled sail clearances and stable fixed collision are recorded. Gear proportions and the manual-winding cycle are representative design values."
+  },
+  "operationReview": {
+    "status": "passed",
+    "closeupHash": "sha256:6e17d42cf8b9449fe68d4a4d26872a1ee07baee0ed9687ebbb292c45827b63a6",
+    "notes": "Opened all eleven source-grade frames. Matching cameras show fixed gallery and walls through a sail turn and changing cap heading, moving quill and brake wheel, open pale tooth and dark spoke groups on the spur drive, rotation of the runner stone grooves under the framed grain hopper, and seated gallery and interior stair framing. The controller climbed both gallery flights, turned on the landing and walked through the open door onto the interior floor at both near detail levels. A continuous walk reached all five upper floors through the alternating stair landings at each near detail level.",
+    "inspectedFrames": [
+      {
+        "path": "render/rest.png",
+        "hash": "sha256:78e1842a83f86b18a5902bc28b93c8197d3d637b0e6727d86aa041272953bf2a"
+      },
+      {
+        "path": "render/turning.png",
+        "hash": "sha256:93263ca5916dafe002248eca8c3c0def99a6205d8dae5feda7c095e5f9bca645"
+      },
+      {
+        "path": "render/yaw.png",
+        "hash": "sha256:02f62e00235a343ce4c98d781f41862bc0f5c4ac153db74b68571efef75733a8"
+      },
+      {
+        "path": "render/gallery.png",
+        "hash": "sha256:9b12a9d9ac900c913b90781c5371a790f413d0f6d99576ddecd87522c69254ae"
+      },
+      {
+        "path": "render/stairs.png",
+        "hash": "sha256:23dc83ad944208fa3679bc87415b582d4d0120371d8512ad1cd94c7c3667d5c4"
+      },
+      {
+        "path": "render/runner-rest.png",
+        "hash": "sha256:0af72a0e8bf02c07f109cbf1f797b3e699601f6feb1561226dc4573bbd01c840"
+      },
+      {
+        "path": "render/runner-turning.png",
+        "hash": "sha256:e5a1d4f40404884e535d4b954a3b1cb4fe784417cb9b55f6081571cfbbd73aa3"
+      },
+      {
+        "path": "render/spur-rest.png",
+        "hash": "sha256:be7b36ad47f0dd03b86dbc5625a07241c76213ebaab968d7f00d31081de27cf3"
+      },
+      {
+        "path": "render/spur-turning.png",
+        "hash": "sha256:60c7cc52caf330f8e1240a864a6e22e63379454f745c76cfb56766028910b357"
+      },
+      {
+        "path": "render/cap-rest.png",
+        "hash": "sha256:79b87b269ac06e8669f13dfb74e2098260cdc29baff7d54de9e25366d2e29100"
+      },
+      {
+        "path": "render/cap-yaw.png",
+        "hash": "sha256:054646b9b56689af762bb1eb7636d61df487da7a28f4075ce2e833a3212d88b9"
+      }
+    ],
+    "collisionProofHash": "sha256:7ab5d5f2c7c64b28858a09843bc5b05cb5272b3f36bacce51b2402af081e7da2",
+    "measured": [
+      {
+        "level": "skyline",
+        "headroom": null,
+        "galleryClearance": 0.6015456313783432,
+        "upperShellClearance": 0.4202651997336364,
+        "treads": 0
+      },
+      {
+        "level": "district",
+        "headroom": null,
+        "galleryClearance": 0.6015456313783432,
+        "upperShellClearance": 0.29116382217588477,
+        "treads": 0
+      },
+      {
+        "level": "street",
+        "headroom": 2.8743331616719563,
+        "galleryClearance": 0.6079592901945947,
+        "upperShellClearance": 0.3578650091076643,
+        "treads": 78
+      },
+      {
+        "level": "closeup",
+        "headroom": 2.8743331616719563,
+        "galleryClearance": 0.6079592901945947,
+        "upperShellClearance": 0.35928610286895424,
+        "treads": 78
+      }
+    ]
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:b0bcce2f00df96cf9c4ccca792d412f98d2168a01dea196e7e87a8d8e77e87c3",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:e47685969494a515677a5fab3080e8d10665218fd87854ff1544540b4eef3607",
+        "bytes": 105048,
+        "gzipBytes": 19318,
+        "triangles": 996,
+        "drawCalls": 7,
+        "cpuBytes": 108876,
+        "gpuBytes": 108876,
+        "errorMeters": 0.85
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:8c49623bc0dc50b78eab8f01b0825e826fbf3789ab1977117d04a2a594ea6ccb",
+        "bytes": 157552,
+        "gzipBytes": 27919,
+        "triangles": 1550,
+        "drawCalls": 8,
+        "cpuBytes": 166544,
+        "gpuBytes": 166544,
+        "errorMeters": 0.55
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:043255e9fb64bc36364842c8a53250c6670868c2149078183e721b4bea4d5325",
+        "bytes": 1457196,
+        "gzipBytes": 244444,
+        "triangles": 15646,
+        "drawCalls": 8,
+        "cpuBytes": 1634144,
+        "gpuBytes": 1634144,
+        "errorMeters": 0.22
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:6e17d42cf8b9449fe68d4a4d26872a1ee07baee0ed9687ebbb292c45827b63a6",
+        "bytes": 2166024,
+        "gzipBytes": 347363,
+        "triangles": 23280,
+        "drawCalls": 8,
+        "cpuBytes": 2434548,
+        "gpuBytes": 2434548,
+        "errorMeters": 0.005
+      }
+    ]
+  },
+  "validation": {
+    "exactSourceRegeneration": true,
+    "gltf": [
+      {
+        "name": "source",
+        "hash": "sha256:6e17d42cf8b9449fe68d4a4d26872a1ee07baee0ed9687ebbb292c45827b63a6",
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "name": "runtime",
+        "hash": "sha256:96b9d4b346347c8cfe9c86e86fe7715c882474e4b5e123e9fea069eb2c466e4c",
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "name": "skyline",
+        "hash": "sha256:e47685969494a515677a5fab3080e8d10665218fd87854ff1544540b4eef3607",
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "name": "district",
+        "hash": "sha256:8c49623bc0dc50b78eab8f01b0825e826fbf3789ab1977117d04a2a594ea6ccb",
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "name": "street",
+        "hash": "sha256:043255e9fb64bc36364842c8a53250c6670868c2149078183e721b4bea4d5325",
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "name": "closeup",
+        "hash": "sha256:6e17d42cf8b9449fe68d4a4d26872a1ee07baee0ed9687ebbb292c45827b63a6",
+        "errors": 0,
+        "warnings": 0
+      }
+    ],
+    "currentFramesInspected": 54
   }
 }
