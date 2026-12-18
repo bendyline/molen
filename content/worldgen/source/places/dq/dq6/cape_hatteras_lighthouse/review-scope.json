@@ -1,0 +1,156 @@
+{
+  "fidelityTarget": "maximum",
+  "brief": "Browser levels authored on a helical grid so the two black spiral stripes keep exact edges at every distance; the derived levels blended black and white across 12% (closeup) to 69% (district) of the shaft.",
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "packages/worldgen/scripts/lighthouse-hatteras-runtime-model.mjs",
+    "export": "buildHatterasSkyline",
+    "errorMeters": 1.5,
+    "surfaces": {
+      "granite": {
+        "graph": "stone_granite",
+        "slot": "trim",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "brick": {
+        "graph": "brick",
+        "slot": "wall",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "plaster": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "metal": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.62,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "lantern-glass-and-dark-recess",
+        "roughness": 0.24,
+        "metallic": 0.14
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildHatterasDistrict",
+        "surfaces": {
+          "granite": {
+            "graph": "stone_granite",
+            "slot": "trim",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "brick": {
+            "graph": "brick",
+            "slot": "wall",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "plaster": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.62,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "lantern-glass-and-dark-recess",
+            "roughness": 0.24,
+            "metallic": 0.14
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "street": {
+        "export": "buildHatterasStreet",
+        "surfaces": {
+          "granite": {
+            "graph": "stone_granite",
+            "slot": "trim",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "brick": {
+            "graph": "brick",
+            "slot": "wall",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "plaster": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.62,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "lantern-glass-and-dark-recess",
+            "roughness": 0.24,
+            "metallic": 0.14
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "buildHatterasCloseup",
+        "surfaces": {
+          "granite": {
+            "graph": "stone_granite",
+            "slot": "trim",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "brick": {
+            "graph": "brick",
+            "slot": "wall",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "plaster": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.62,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "lantern-glass-and-dark-recess",
+            "roughness": 0.24,
+            "metallic": 0.14
+          }
+        },
+        "errorMeters": 0.03
+      }
+    }
+  }
+}

@@ -1,5 +1,5 @@
 /** Small, geometry-free market profiles. Weights are visual priors, not sales statistics. */
-import { getSchema, registerSchema } from '@bendyline/molen-schema';
+import { getSchema, parseIgnoringUnknownKeys, registerSchema } from '@bendyline/molen-schema';
 import { z } from 'zod';
 import { fmix32, unit01 } from './ids';
 
@@ -58,7 +58,7 @@ export function createFleetLibrary(
   const regions = new Map<string, string>();
   let fallback: string | undefined;
   for (const raw of documents) {
-    const doc = fleetCatalogSchema.parse(raw);
+    const doc = parseIgnoringUnknownKeys(fleetCatalogSchema, raw);
     fallback ??= doc.fallback;
     for (const profile of doc.profiles) {
       if (profiles.has(profile.id)) throw new Error(`Duplicate fleet profile: ${profile.id}`);

@@ -1,8 +1,8 @@
 {
   "format": "molen/structure-placement-report@1",
   "assetId": "molen.worldgen.structure.gateway_arch",
-  "inputHash": "sha256:599cf1b59735b9717858673d6a24cfa18a439d9c037322efd9122e97831bb7d2",
-  "placementHash": "sha256:391a15ee14263858d2421664d4441b62ea8f2cd11f91ebeffc615d21046ab40f",
+  "inputHash": "sha256:7069e62bfcdcda60dcdaaf4e85bbddaeca61e0ecaf7fa16f208b6480372d32e6",
+  "placementHash": "sha256:5ea046f925452493cb255dc602b74c6df3b8ed7875221c3f2a54790b4404fa05",
   "entry": {
     "id": "gateway.arch",
     "title": "Gateway Arch",
@@ -20,6 +20,42 @@
       "maxDistance": 80
     },
     "replaceFootprint": false,
+    "buildingCutout": {
+      "outline": [
+        [
+          -100,
+          -11
+        ],
+        [
+          100,
+          -11
+        ],
+        [
+          100,
+          11
+        ],
+        [
+          -100,
+          11
+        ]
+      ],
+      "minimumCoverage": 0.9,
+      "basis": "OSM relation 12813920 maps the arch itself as a 192 m building (building=yes, height=192, building:shape=arch, roof:shape=round) on outer way 951594314, the arch's ground plan from foot to foot (native X -95.4 to 95.5 m, Z -8.1 to 8.5 m). The host extruded that strip into a solid wall around the model (Qualla World Render, 2026-12-17). Only a building covering 90% of this strip is replaced; the plaza, the museum and every other mapped building stay."
+    },
+    "terrainReference": {
+      "anchor": [
+        -90.1849746,
+        38.624611275
+      ],
+      "modelHeight": 0,
+      "basis": "The host ground at the anchor, the midpoint between the feet, is the steel-foot upper plaza datum (model Y 0), as the preview already stood the arch; added with the building cutout, which needs an explicit vertical reference."
+    },
+    "bounds": [
+      -90.18544357504773,
+      38.62371900684261,
+      -90.18450562495228,
+      38.625503543157386
+    ],
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/951594314",

@@ -69,6 +69,37 @@ export interface OpenPackOptions {
   onProgress?(progress: PackProgress): void;
   /** Name used in errors and progress (default: the URL, or "bytes"/"blob"/"reader"). */
   label?: string;
+  /**
+   * What a manifest key this version does not know does to the pack (default `'ignore'`).
+   *
+   * Packs outlive engines: a page or an app still running an older molen meets packs a newer one
+   * built, and a manifest gains fields the way every format does. `'ignore'` leaves such a key
+   * out and tells `onNotice`; the pack opens. `'reject'` fails to open, for a tool checking packs
+   * it builds. Either way a newer manifest format (`molen/pack@2`) fails: that is how a change an
+   * older engine would misread is published.
+   */
+  unknownKeys?: 'ignore' | 'reject';
+  /** Hears what opening left out, such as a manifest key this version does not know. */
+  onNotice?(message: string): void;
+}
+
+/** Check a manifest document as `options.unknownKeys` says; throws naming the pack. */
+function checkManifest(
+  manifestDoc: unknown,
+  label: string,
+  options: Pick<OpenPackOptions, 'unknownKeys' | 'onNotice'>,
+): PackManifest {
+  const parsed = validate('pack', manifestDoc, {
+    unknownKeys: options.unknownKeys ?? 'ignore',
+  });
+  if (!parsed.ok) throw new Error(`${label}: invalid pack manifest\n${parsed.formatted}`);
+  const ignored = (parsed.notices ?? []).filter((notice) => notice.code === 'ignored_unknown_key');
+  if (ignored.length > 0 && options.onNotice !== undefined) {
+    options.onNotice(
+      `${label}: manifest keys this molen does not know were ignored: ${ignored.map((notice) => notice.path).join(', ')}`,
+    );
+  }
+  return parsed.value;
 }
 
 export interface ReadOptions {
@@ -349,6 +380,8 @@ export interface OpenDirectoryPackOptions
     | 'maxCacheBytes'
     | 'onProgress'
     | 'label'
+    | 'unknownKeys'
+    | 'onNotice'
   > {
   /**
    * How to read one file, given its URL and manifest entry (default: `urlRangeReader` over
@@ -530,9 +563,7 @@ export async function openDirectoryPack(
   } catch (error) {
     throw new Error(`${label}: ${PACK_MANIFEST_ENTRY} is not valid JSON`, { cause: error });
   }
-  const parsed = validate('pack', manifestDoc);
-  if (!parsed.ok) throw new Error(`${label}: invalid pack manifest\n${parsed.formatted}`);
-  const manifest = parsed.value;
+  const manifest = checkManifest(manifestDoc, label, options);
   if (options.expect !== undefined && manifest.contentHash !== options.expect.contentHash) {
     throw new Error(
       `${label}: pack "${manifest.id}" has contentHash ${manifest.contentHash}, expected ${options.expect.contentHash}`,
@@ -699,9 +730,7 @@ export async function openPack(input: PackInput, options: OpenPackOptions = {}):
   } catch (error) {
     throw new Error(`${label}: ${PACK_MANIFEST_ENTRY} is not valid JSON`, { cause: error });
   }
-  const parsed = validate('pack', manifestDoc);
-  if (!parsed.ok) throw new Error(`${label}: invalid pack manifest\n${parsed.formatted}`);
-  const manifest = parsed.value;
+  const manifest = checkManifest(manifestDoc, label, options);
   if (options.expect !== undefined && manifest.contentHash !== options.expect.contentHash) {
     throw new Error(
       `${label}: pack "${manifest.id}" has contentHash ${manifest.contentHash}, expected ${options.expect.contentHash}`,

@@ -18,6 +18,13 @@ export interface LoadStylePackOptions {
    * default `read` reads and checks every one.
    */
   assets?: ResolveStylePackOptions['assets'];
+  /**
+   * What a key this version does not know does to a document (default `'ignore'`: a hosted pack
+   * may come from a newer molen; see `ResolveStylePackOptions.unknownKeys`).
+   */
+  unknownKeys?: ResolveStylePackOptions['unknownKeys'];
+  /** Leave out a document that fails instead of throwing, and hear about it here. */
+  onSkip?: ResolveStylePackOptions['onSkip'];
 }
 
 export interface LoadedStylePack {
@@ -51,11 +58,11 @@ export async function loadStylePack(
     return JSON.parse(text);
   };
   const root = await readJson(options.manifest ?? 'stylepack.json');
-  const pack = await resolveStylePackDocuments(
-    root,
-    readJson,
-    options.assets !== undefined ? { assets: options.assets } : {},
-  );
+  const pack = await resolveStylePackDocuments(root, readJson, {
+    ...(options.assets !== undefined ? { assets: options.assets } : {}),
+    unknownKeys: options.unknownKeys ?? 'ignore',
+    ...(options.onSkip !== undefined ? { onSkip: options.onSkip } : {}),
+  });
   return {
     pack,
     baseUrl: base.href,

@@ -89,9 +89,21 @@ async function readAll(
   return results;
 }
 
-function validated<T>(doc: unknown, path: string, kind: string, label: string): T {
-  const parsed = validateByKind(kind as never, doc);
+function validated<T>(
+  doc: unknown,
+  path: string,
+  kind: string,
+  label: string,
+  unknownKeys: 'reject' | 'ignore' = 'reject',
+  ignored?: (message: string) => void,
+): T {
+  const parsed = validateByKind(kind as never, doc, { unknownKeys });
   if (!parsed.ok) throw new Error(`${label} (${path}):\n${parsed.formatted}`);
+  if (ignored !== undefined) {
+    const keys = (parsed.notices ?? []).filter((notice) => notice.code === 'ignored_unknown_key');
+    if (keys.length > 0)
+      ignored(`${label} (${path}): ignored keys ${keys.map((notice) => notice.path).join(', ')}`);
+  }
   return parsed.value as T;
 }
 
@@ -129,6 +141,21 @@ export interface ResolveStylePackOptions {
    * alone.
    */
   hash?: string;
+  /**
+   * What a key this version's schemas do not know does to a document (default `'reject'`, for
+   * authoring and pack tools). A runtime reading a pack a newer molen built passes `'ignore'`:
+   * the key is left out (molen-schema's `unknownKeys`) and the document kept. One new field in
+   * one regional style otherwise failed the whole pack, and with it every generated building.
+   */
+  unknownKeys?: 'reject' | 'ignore';
+  /**
+   * Leave out a style, scatter, material or interior catalog that still fails its checks instead
+   * of throwing, and report each omission here (with ignored keys, when `unknownKeys` is
+   * `'ignore'`). A style that uses a material left out goes with it, and default rules naming a
+   * style or scatter left out are dropped; generation falls back to the default style, as it does
+   * for any style id it does not have. The root document and the default style still throw.
+   */
+  onSkip?: (message: string) => void;
 }
 
 /** Load and validate every document a manifest references; throws on any blocking issue. */
@@ -138,10 +165,15 @@ export async function resolveStylePackDocuments(
   options: ResolveStylePackOptions = {},
 ): Promise<ResolvedStylePack> {
   registerWorldgenSchemas();
-  const parsedRoot = validateByKind('stylepack' as never, rootDoc);
+  const unknownKeys = options.unknownKeys ?? 'reject';
+  const onSkip = options.onSkip;
+  const parsedRoot = validateByKind('stylepack' as never, rootDoc, { unknownKeys });
   if (!parsedRoot.ok) throw new Error(parsedRoot.formatted);
-  const root = parsedRoot.value as StylePackDoc;
+  let root = parsedRoot.value as StylePackDoc;
   const readAssets = (options.assets ?? 'read') === 'read';
+  const rootIgnored = (parsedRoot.notices ?? []).filter(
+    (notice) => notice.code === 'ignored_unknown_key',
+  );
   // Read everything up front, then validate in manifest order, so the result, its hash and the
   // first error reported are the same as reading one document at a time.
   const reads = await readAll(readDoc, [
@@ -157,45 +189,86 @@ export async function resolveStylePackDocuments(
     return result.doc;
   };
   const warnings: string[] = [];
+  const ignored =
+    unknownKeys === 'ignore'
+      ? (message: string): void => {
+          warnings.push(message);
+          onSkip?.(message);
+        }
+      : undefined;
+  if (ignored !== undefined && rootIgnored.length > 0)
+    ignored(
+      `style pack manifest: ignored keys ${rootIgnored.map((notice) => notice.path).join(', ')}`,
+    );
+  /** Run one document's checks; with `onSkip`, a failure is reported and the document left out. */
+  const attempt = <T>(what: string, check: () => T): T | undefined => {
+    if (onSkip === undefined) return check();
+    try {
+      return check();
+    } catch (error) {
+      const message = `${what} left out: ${(error as Error).message}`;
+      warnings.push(message);
+      onSkip(message);
+      return undefined;
+    }
+  };
   const archstyles: Record<string, ArchStyleDoc> = {};
   for (const [id, path] of Object.entries(root.styles)) {
-    archstyles[id] = validated<ArchStyleDoc>(read(path), path, 'archstyle', `style "${id}"`);
+    const doc = attempt(`style "${id}"`, () =>
+      validated<ArchStyleDoc>(read(path), path, 'archstyle', `style "${id}"`, unknownKeys, ignored),
+    );
+    if (doc !== undefined) archstyles[id] = doc;
   }
   const scatters: Record<string, ScatterDoc> = {};
   for (const [id, path] of Object.entries(root.scatter)) {
-    scatters[id] = validated<ScatterDoc>(read(path), path, 'scatter', `scatter "${id}"`);
+    const doc = attempt(`scatter "${id}"`, () =>
+      validated<ScatterDoc>(read(path), path, 'scatter', `scatter "${id}"`, unknownKeys, ignored),
+    );
+    if (doc !== undefined) scatters[id] = doc;
   }
   const materials: Record<string, 'matgraph' | 'pixelgrid'> = {};
   for (const [id, path] of Object.entries(root.materials)) {
-    const doc = read(path);
-    const kind = detectKind(doc);
-    if (kind !== 'matgraph' && kind !== 'pixelgrid') {
-      throw new Error(
-        `material "${id}" (${path}) must be a molen/matgraph@1 or molen/pixelgrid@1 document`,
-      );
-    }
-    if (getSchema(kind) !== undefined) {
-      const parsed = validateByKind(kind as never, doc);
-      if (!parsed.ok) throw new Error(`material "${id}" (${path}):\n${parsed.formatted}`);
-    } else {
-      warnings.push(`material "${id}" was not validated: ${kind} schema is not registered`);
-    }
-    materials[id] = kind;
+    const kind = attempt(`material "${id}"`, () => {
+      const doc = read(path);
+      const kind = detectKind(doc);
+      if (kind !== 'matgraph' && kind !== 'pixelgrid') {
+        throw new Error(
+          `material "${id}" (${path}) must be a molen/matgraph@1 or molen/pixelgrid@1 document`,
+        );
+      }
+      if (getSchema(kind) !== undefined) {
+        validated(doc, path, kind, `material "${id}"`, unknownKeys, ignored);
+      } else {
+        warnings.push(`material "${id}" was not validated: ${kind} schema is not registered`);
+      }
+      return kind;
+    });
+    if (kind !== undefined) materials[id] = kind;
   }
   const assets: Record<string, string> = {};
   for (const [id, path] of Object.entries(root.assets)) {
     if (readAssets) checkAssetSidecar(read(path), id, path);
     assets[id] = path;
   }
+  const interiorsPath = root.interiors;
   const interiors =
-    root.interiors === undefined
+    interiorsPath === undefined
       ? undefined
-      : validated<InteriorCatalogDoc>(
-          read(root.interiors),
-          root.interiors,
-          'interior-catalog',
-          'interior catalog',
+      : attempt('interior catalog', () =>
+          validated<InteriorCatalogDoc>(
+            read(interiorsPath),
+            interiorsPath,
+            'interior-catalog',
+            'interior catalog',
+            unknownKeys,
+            ignored,
+          ),
         );
+  if (onSkip !== undefined)
+    root = withoutMissing(root, archstyles, scatters, materials, (message) => {
+      warnings.push(message);
+      onSkip(message);
+    });
   const pack: ResolvedStylePack = {
     id: root.name,
     version: root.version,
@@ -228,6 +301,69 @@ export async function resolveStylePackDocuments(
     warnings.push(`${notice.path}: ${notice.message}`);
   }
   return pack;
+}
+
+/** Whether an archstyle picks any material from `missing`. */
+function usesMaterial(doc: ArchStyleDoc, missing: ReadonlySet<string>): string | undefined {
+  for (const spec of Object.values(doc.materials)) {
+    for (const choice of spec?.choices ?? []) {
+      const parsed = parseMaterialRef(choice.ref);
+      if (parsed !== undefined && parsed.kind !== 'palette' && missing.has(parsed.ref))
+        return parsed.ref;
+    }
+  }
+  return undefined;
+}
+
+/**
+ * After documents were left out (`onSkip`): drop the styles that use a material left out, and
+ * the default rules, variants and scatter that name what is gone, so the pack still holds
+ * together. `archstyles` is changed in place; the root is copied. The default style is required.
+ */
+function withoutMissing(
+  root: StylePackDoc,
+  archstyles: Record<string, ArchStyleDoc>,
+  scatters: Readonly<Record<string, ScatterDoc>>,
+  materials: Readonly<Record<string, 'matgraph' | 'pixelgrid'>>,
+  report: (message: string) => void,
+): StylePackDoc {
+  const missingMaterials = new Set(Object.keys(root.materials).filter((id) => !materials[id]));
+  if (missingMaterials.size > 0) {
+    for (const [id, doc] of Object.entries(archstyles)) {
+      const material = usesMaterial(doc, missingMaterials);
+      if (material === undefined) continue;
+      delete archstyles[id];
+      report(`style "${id}" left out: it uses material "${material}", which was left out`);
+    }
+  }
+  if (archstyles[root.defaults.style] === undefined) {
+    throw new Error(
+      `style pack "${root.name}": its default style "${root.defaults.style}" was left out`,
+    );
+  }
+  if (
+    Object.keys(archstyles).length === Object.keys(root.styles).length &&
+    Object.keys(scatters).length === Object.keys(root.scatter).length
+  )
+    return root;
+  const rules = root.defaults.rules.flatMap((rule, index) => {
+    if (archstyles[rule.style] === undefined) {
+      report(`default rule ${index} dropped: its style "${rule.style}" was left out`);
+      return [];
+    }
+    if (rule.variants === undefined) return [rule];
+    const variants = rule.variants.filter((variant) => archstyles[variant.style] !== undefined);
+    return [variants.length === rule.variants.length ? rule : { ...rule, variants }];
+  });
+  const scatter =
+    root.defaults.scatter !== undefined && scatters[root.defaults.scatter] === undefined
+      ? undefined
+      : root.defaults.scatter;
+  const { scatter: _scatter, ...defaults } = root.defaults;
+  return {
+    ...root,
+    defaults: { ...defaults, rules, ...(scatter !== undefined ? { scatter } : {}) },
+  };
 }
 
 function modelKnown(pack: ResolvedStylePack, model: string): boolean {

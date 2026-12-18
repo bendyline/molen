@@ -1410,6 +1410,21 @@ and component fields this engine version does not know are kept instead of rejec
 `loadEarthContent` reads types, fonts, the style pack and the catalogs at once, so a large types
 download does not hold up the rest.
 
+**Packs built by a newer molen.** A pack outlives the engine that reads it: a page left open
+across a deploy, an app that bundles this version, or a cached site meets packs a newer molen
+built, and formats grow by adding optional fields. The view reads such packs rather than refusing
+them. A key this version's schemas do not know is ignored, in pack manifests, the style pack
+(styles, scatter, materials), landmark models, catalogs, fonts and atlases alike. A style, scatter
+or material that still fails is left out with the rules that name it, and buildings fall back to
+the default style. A pack that will not open at all (a network error, a newer manifest format) is
+left out while the others open: `openPacksFromIndex` throws only when none of them opens. Each of
+these is reported through `onWarning` (`openPacksFromIndex`'s and `loadEarthContent`'s; default
+`console.warn`). A value this version does not know, such as a new enum member, still fails its
+document, and a change an older engine would misread is published as a new format version, which
+fails as it should. Authoring tools keep rejecting unknown keys, so a typo is still an error where
+it can be fixed: in your own code, molen-schema's `validate(kind, doc, { unknownKeys: 'ignore' })`
+and `parseIgnoringUnknownKeys(schema, doc)` read documents the same lenient way.
+
 **Types are read as they are needed.** `content.types` is a library over a type catalog
 (`molen/type-catalog@1`): every type's id, component names, small components and a summary (its
 name, kind, size, seats, liveries: `earthTypeSummary(types, id)`), with each heavy type's

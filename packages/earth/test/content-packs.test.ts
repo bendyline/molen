@@ -73,6 +73,69 @@ describe('Earth pack transport', () => {
   });
 });
 
+describe('Earth packs that will not open', () => {
+  /** An index of two small packs, one of whose files the host does not have. */
+  async function host(missing: readonly string[]) {
+    const packs = await Promise.all(
+      ['example.good', 'example.gone'].map(async (id) => ({
+        id,
+        built: await createPack([{ path: 'doc.json', bytes: new TextEncoder().encode('{}') }], {
+          id,
+          version: '1.0.0',
+        }),
+      })),
+    );
+    const index = {
+      format: 'molen/pack-index@1',
+      packs: Object.fromEntries(
+        packs.map(({ id, built }) => [
+          id,
+          {
+            file: `${id}.zip`,
+            size: built.bytes.length,
+            version: '1.0.0',
+            contentHash: built.manifest.contentHash,
+          },
+        ]),
+      ),
+    };
+    const fetchImpl = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.endsWith('index.json')) return Response.json(index);
+      const pack = packs.find(({ id }) => url.endsWith(`${id}.zip`));
+      if (pack === undefined || missing.includes(pack.id))
+        return new Response('not found', { status: 404 });
+      return new Response(pack.built.bytes.slice());
+    });
+    return fetchImpl as unknown as typeof fetch;
+  }
+
+  it('leaves one out and opens the rest, saying which', async () => {
+    const warnings: string[] = [];
+    const opened = await openPacksFromIndex(
+      'https://host.test/index.json',
+      ['example.good', 'example.gone'],
+      await host(['example.gone']),
+      { onWarning: (message) => warnings.push(message) },
+    );
+    expect(opened.map((pack) => pack.manifest.id)).toEqual(['example.good']);
+    expect(warnings).toHaveLength(1);
+    expect(warnings[0]).toMatch(/^pack "example\.gone" left out: /);
+    for (const pack of opened) pack.close();
+  });
+
+  it('throws when none of them opens', async () => {
+    await expect(
+      openPacksFromIndex(
+        'https://host.test/index.json',
+        ['example.good', 'example.gone'],
+        await host(['example.good', 'example.gone']),
+        { onWarning: () => {} },
+      ),
+    ).rejects.toThrow(/404/);
+  });
+});
+
 describe('Earth pack byte cache', () => {
   it('opens packs again from cached bytes, revalidating only the index', async () => {
     const model = randomBytes(300_000);

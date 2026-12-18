@@ -268,6 +268,14 @@ Conventions for working in the Molen monorepo. Start at [AGENTS.md](AGENTS.md).
   a write installs a new object, so reference identity is the change signal (rapier relies on
   it). Never mutate a read.
 - Formats are beta: bump the version (`molen/scene@3`) instead of carrying migrations.
+- Content outlives engines: runtime readers of built content (pack manifests, style packs,
+  catalogs, anything a pack carries) ignore keys they do not know (molen-schema's
+  `unknownKeys: 'ignore'`, `parseIgnoringUnknownKeys`), so an older engine reads packs a newer one
+  built. Adding an optional field an older engine may safely skip is therefore not a breaking
+  change; a field an older engine would misread when it skips it (a new compression, a changed
+  unit) needs a format version bump. Authoring and pack tools stay strict. A new runtime reader of
+  pack content reads leniently too, and leaves out one bad item rather than the whole set where it
+  can (docs-src/guide/earth-view.md, "Packs built by a newer molen").
 - Adding a new op? Add it to `src/ops/`, surface it on **both** the CLI and the MCP server, and
   add an entry to `OPS_CATALOG` (`src/ops/describe.ts`) so `molen describe` / `describe_op` see it.
 

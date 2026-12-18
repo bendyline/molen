@@ -223,6 +223,37 @@ describe('unzipped packs', () => {
     expect(asked.peak).toBe(4);
   });
 
+  it('opens a manifest a newer molen wrote, leaving out the keys it does not know', async () => {
+    const out = await temp();
+    const hosted = await hostPacks(await builtPacks(), { outDir: out, zipBelow: 0 });
+    const entry = hosted.index.packs['example.pack'] as { file: string; contentHash: string };
+    const path = join(out, entry.file);
+    const manifest = JSON.parse(await readFile(path, 'utf8')) as Record<string, unknown>;
+    const entries = manifest.entries as Record<string, Record<string, unknown>>;
+    (entries['NOTICE.md'] as Record<string, unknown>).compressedWith = 'none';
+    await writeFile(path, JSON.stringify({ ...manifest, publishedBy: 'molen 9.9.9' }));
+    const notices: string[] = [];
+    const pack = await openDirectoryPack(new URL(entry.file, CDN), {
+      fetch: cdn(out),
+      expect: { contentHash: entry.contentHash },
+      onNotice: (message) => notices.push(message),
+    });
+    expect(pack.manifest).not.toHaveProperty('publishedBy');
+    expect(await pack.readText('NOTICE.md')).toContain('Example content');
+    expect(notices).toHaveLength(1);
+    expect(notices[0]).toMatch(/\/publishedBy/);
+    expect(notices[0]).toMatch(/\/entries\/NOTICE\.md\/compressedWith/);
+    // A tool checking packs it built can still refuse them.
+    await expect(
+      openDirectoryPack(new URL(entry.file, CDN), { fetch: cdn(out), unknownKeys: 'reject' }),
+    ).rejects.toThrow(/unknown key/);
+    // A newer manifest format is a change an older engine would misread: it still fails.
+    await writeFile(path, JSON.stringify({ ...manifest, format: 'molen/pack@2' }));
+    await expect(openDirectoryPack(new URL(entry.file, CDN), { fetch: cdn(out) })).rejects.toThrow(
+      /invalid pack manifest/,
+    );
+  });
+
   it('reports a missing manifest as an HTTP error', async () => {
     const out = await temp();
     await expect(

@@ -15,6 +15,7 @@
  * Layout is per character with pair kerning, no shaping or ligatures, like the atlas.
  * No DOM, canvas or GPU state; plain arithmetic, identical in every runtime.
  */
+import { parseIgnoringUnknownKeys } from '@bendyline/molen-schema';
 import { z } from 'zod';
 
 export interface GlyphOutlinesFaceEntry {
@@ -217,12 +218,12 @@ const faceSchema = z.strictObject({
 
 /** Validate a `molen/glyph-outlines@1` index. */
 export function parseGlyphOutlines(doc: unknown): GlyphOutlinesDoc {
-  return indexSchema.parse(doc) as GlyphOutlinesDoc;
+  return parseIgnoringUnknownKeys(indexSchema, doc) as GlyphOutlinesDoc;
 }
 
 /** Validate a `molen/glyph-outline-face@1` face document. */
 export function parseGlyphOutlineFace(doc: unknown): GlyphOutlineFaceDoc {
-  return faceSchema.parse(doc) as GlyphOutlineFaceDoc;
+  return parseIgnoringUnknownKeys(faceSchema, doc) as GlyphOutlineFaceDoc;
 }
 
 // --- Path data --------------------------------------------------------------------------------

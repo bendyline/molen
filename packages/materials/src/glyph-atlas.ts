@@ -7,6 +7,7 @@
  * icons: drawings in a face of their own, asked for by name. No DOM, canvas, GPU state or system
  * font is involved, and layout is plain arithmetic, identical in every runtime.
  */
+import { parseIgnoringUnknownKeys } from '@bendyline/molen-schema';
 import { z } from 'zod';
 
 /**
@@ -151,7 +152,7 @@ const atlasSchema = z
 
 /** Validate a `molen/glyph-atlas@1` document. */
 export function parseGlyphAtlas(doc: unknown): GlyphAtlasDoc {
-  return atlasSchema.parse(doc) as GlyphAtlasDoc;
+  return parseIgnoringUnknownKeys(atlasSchema, doc) as GlyphAtlasDoc;
 }
 
 /** Where one document page sits in a set's combined texture. */
