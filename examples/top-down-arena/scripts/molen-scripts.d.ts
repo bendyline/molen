@@ -190,6 +190,12 @@ type MolenAircraftData = {
         flyByWire?: boolean;
       };
     };
+    guidedFlight?: {
+      maxSpeed: number;
+      acceleration: number;
+      brakeDeceleration: number;
+      hoverClimb: number;
+    };
     helicopter?: {
       fixedGear?: boolean;
       gearTransitTime?: number;

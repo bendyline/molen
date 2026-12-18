@@ -1,16 +1,7 @@
-# Museo Fortabat (Colección de Arte Amalia Lacroze de Fortabat) geometry review
+# Museo Fortabat geometry review
 
-The revised dockside apron grounds the gallery and keeps the lower glazing visible. The retained shoreline and public paving remain clear.
+The four [licensed photographs](reference-rights/sources.json) show the pale panelled concrete, cooled green-blue glazing, silver shades, dark roof ribs and a breezeway open between the street and the dock. The architect’s text establishes the shade count and the relationship between the breezeway and adjoining uses. The original model uses representative, regularly spaced framing and shallow entry steps. No project drawing or restricted photograph informed the new geometry.
 
-The southern approach and apron grade are approximate exterior fit controls.
+The covered public path remains visually clear in both directions at eye level. The finer concrete panel spacing and double-sided, translucent vault follow the same licensed street outlook. Geometric checks confirmed three clear paths in each direction, the street-facing wall, seven tread and landing heights, the roof return and the outer face of a shade at every authored detail level.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 482 |
-| district | 2208 |
-| street | 4538 |
-| closeup | 4538 |
-
-Source sha256:50c8238d344a139a35381da4b06ce10055471fcdd41215fc723a9b0a2916e036. Runtime sha256:deaca89c1dd9c8a91e8b24d95b71eb183248440c0c0a7d8d9b0aca313de892cf.
-
-[Native geographic placement review](native-placement-review.json)
+The retained pose follows direct OSM way 53638821 v19. The existing exact-site mask covers 99.56% of that version and removes only the archived museum extrusion. The upright shell envelope has 95.97% area overlap by intersection over union. The apron maintains about 10.14 m clearance from the mapped water edge. The bounded street landing ties the modeled stairs into the archived approach. The dated archive is an approximate preview of the unchanged placed model. The municipal contours leave threshold elevations unresolved. Landings, water level and nearby quay grade are approximate. [Geographic controls](site-controls.json) preserve the direct outlines, point samples, provenance and runtime checks.

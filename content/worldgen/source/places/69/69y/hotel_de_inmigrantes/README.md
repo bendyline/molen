@@ -20,12 +20,12 @@ Choose independent original terrain before all numeric floors/roof/main sections
 
 Circa1915 represents the entire completed1911mainhotel physical building, not exact photograph date or current2026museum. Primary decree describes fourfloors and four-sidedmetal roof. All native6outercontrols retained; detached administrative/hospital/customs/embarkation/garden pavilions and property grounds excluded.
 
-Floor/eave/roof/crown/stair heights, hidden roof shape/ridge, rear/end fenestration,27long/5endbay census, frames/pilasters/cornices and grade are bounded reconstruction estimates. Front central clock crown and tall/arched sash window type derive from exact original; no requirement for an independent photo of every rear bay.
+The public-domain Carpenter facade image (Library of Congress 91739070) shows 23 top-row openings, including three central arches and one arch at each end. The model repeats that cadence down the front and sizes the openings from their visible width relative to bay spacing. The far left of the ground floor is partly hidden. Rear and end fenestration, section heights, recess dimensions, the hidden roof ridge and grade remain bounded estimates.
 
 Only monochrome original, so warm offwhiteplaster/lightpainted timber frames/grey metal roof/dark opaque glazing and limestone plinth are declared finish approximations, not calibrated colour or phototextures. Clock face uses simple geometric dial/hands, no signage/art/statue/people/garden model.
 
-Coarse original urban coastal field range-1.5828..22m at9.3903m datum may locally obscure lowerhotel; historical grade/shoreline/registration not surveyed or ground-contact certified. Never flatten/mask/move the field or refit floors/roof after renders.
+The original coarse coastal field can contain built-surface or water artifacts. The narrow footprint-bound foundation extends to -4.95 m for contact with the retained field. The raw perimeter ranges -4.58 to +0.76 m in the unchanged 9.3903 m garden datum. The nearest municipal contour is the single 5 m level. It cannot establish individual historical paving or shoreline grades. The raw terrain, front stairs, model floors and roof remain fixed.
 
 Four authoredLODs retain all four floors/full native footprint/complete hipped roof/parapet/clockcrown, with reduced windows/trim/tessellation at distance. No separate finalization/review of prior accepted models.
 
-Build: `node content/worldgen/source/places/69/69y/hotel_de_inmigrantes/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 10555 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/69/69y/hotel_de_inmigrantes/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 9979 triangles; 7 materials; no embedded photographs.

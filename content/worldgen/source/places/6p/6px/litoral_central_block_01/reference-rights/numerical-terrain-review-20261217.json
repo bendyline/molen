@@ -1,0 +1,167 @@
+{
+  "reviewedOn": "2026-12-17",
+  "numericalSources": {
+    "map": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "terms": "https://www.openstreetmap.org/copyright",
+      "archive": "native-map/original-osm-site.xml",
+      "sha256": "sha256:552d04e94ab444ffc05f5381368361eb416a5db4b8ebdc8e4a5cb493ad549e07",
+      "use": "Archived named perimeter provides site identity. The six independent original numerical roof vertices are contained within it."
+    },
+    "roof": {
+      "attribution": "Google Research Open Buildings v3",
+      "license": "ODbL 1.0 selected from the publisher’s dual ODbL 1.0 or CC BY 4.0 offer",
+      "terms": "https://sites.research.google/gr/open-buildings/#faq",
+      "data": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/903_buildings.csv.gz",
+      "archive": "native-map/original-roof-and-height-record.json",
+      "sha256": "sha256:6e098acde71f68d6eef61d05c757eb492a2e35755f0f15b5a9b4ac6b75986f06",
+      "use": "Exact saved numeric WKT, six original vertices, score 0.7908 against the published regional cutoff of 0.780. This cutoff measures aggregate performance. Horizontal uncertainty is at least 7 m."
+    },
+    "height": {
+      "attribution": "Google Research Open Buildings 2.5D Temporal v1",
+      "license": "ODbL 1.0 selected from the publisher’s dual ODbL 1.0 or CC BY 4.0 offer",
+      "terms": "https://sites.research.google/gr/open-buildings/temporal/#faq",
+      "coverage": "2023 annual estimate, source tile dated 2023-06-30",
+      "audit": {
+        "pointCount": 79,
+        "selected": 52,
+        "median": 3,
+        "candidateStepM": 4,
+        "source": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/902d4_2023_06_30/tile_FRzHb_Wx0jw.tif",
+        "verifiedAgainstNativeNumericRaster": 79,
+        "nativeBandDescriptions": [
+          "building_fractional_count",
+          "building_height",
+          "building_presence"
+        ],
+        "windowSha256": "sha256:8124996943b8ac0212b0b95090055a3c92d57fb0ce867b0ea0a059b259f34fa1"
+      },
+      "use": "Compared all three unpacked numerical bands and georeferenced cell centers for 79 archived positions against the original numeric source. Fifty-two passing inside-roof observations give an approximate median relative height of 3 m. Vertical uncertainty is at least 4 m."
+    },
+    "visualPolicy": "Numerical measurement data and derived local heightfields. No source appearance imagery used. The modeled roof finish, wall colors, façade details and closed-opening cues are generic estimates."
+  },
+  "terrainReview": {
+    "original": {
+      "attribution": "Mapzen elevation from AWS Terrain Tiles, terrain data courtesy of the U.S. Geological Survey and NASA JPL SRTM",
+      "attributionTerms": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "relativePerimeter": {
+        "samples": 751,
+        "minMaxMeters": [
+          -2.01309968982087,
+          3.420126671490605
+        ],
+        "lowerThanFoundation": 151,
+        "higherThanModeledFloor": 460,
+        "higherThanModeledRoof": 33
+      },
+      "relativeInterior": {
+        "samples": 1201,
+        "minMaxMeters": [
+          -1.9357463842559675,
+          3.344579031802912
+        ],
+        "lowerThanFoundation": 120,
+        "higherThanModeledFloor": 773,
+        "higherThanModeledRoof": 4
+      },
+      "source": {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9107/16570.png",
+        "sha256": "sha256:0707423bf56f02562c30ecfb2c0153a52a1a3f731096f410c54e0b0d67be0954",
+        "zoom": 15,
+        "x": 9107,
+        "y": 16570,
+        "path": "terrain-sources/terrarium-15-9107-16570.png"
+      },
+      "resampleMaxErrorMeters": 0.00006210327839717422,
+      "nativeDatumMeters": 9.7902,
+      "retainedDigest": "sha256:9e90763025c45842961fae85ffe3e1610e313de165e96803f7c150b943db2b46",
+      "observation": "The original 16,641-sample field decoded independently from one pinned Terrarium tile. It covers most of the far wall and part of the roof edge in four current same-camera native renders. Large portions of the near foundation are exposed."
+    },
+    "contextualFixture": {
+      "attribution": "Yu-Feng Ho, Tomislav Hengl and OpenGeoHub, GEDTM30 filtered DTM",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "metadata": "https://doi.org/10.5281/zenodo.15645631",
+      "source": "https://s3.opengeohub.org/global/edtm/filtered.dtm_edtm_m_30m_s_20060101_20151231_go_epsg.4326.3855_v20250619.tif",
+      "sourceWindow": [
+        400218,
+        344200,
+        15,
+        15
+      ],
+      "sourceWindowSha256": "sha256:934e9c091bf74f7111d6f7b16ed4a05ed5724128f899843e8af9ff89916676bd",
+      "sourceVerticalDatum": "EGM2008 EPSG:3855",
+      "sourceHorizontalCRS": "EPSG:4326",
+      "nativeNominalSpacingMeters": 30,
+      "fixtureSpacingMeters": 2,
+      "fixtureSpanMeters": 256,
+      "nativeDatumMeters": 7.407393356802641,
+      "relativePerimeter": {
+        "samples": 751,
+        "minMaxMeters": [
+          -0.4261469947089296,
+          0.6642968339088844
+        ],
+        "lowerThanFoundation": 0,
+        "higherThanModeledFloor": 322,
+        "higherThanModeledRoof": 0
+      },
+      "relativeInterior": {
+        "samples": 1201,
+        "minMaxMeters": [
+          -0.40428053865663127,
+          0.6491373772034423
+        ],
+        "lowerThanFoundation": 0,
+        "higherThanModeledFloor": 478,
+        "higherThanModeledRoof": 0
+      },
+      "definition": {
+        "path": "terrain-bare-earth.terrain.json",
+        "sha256": "sha256:4d1144bbf4a5d93e1fa125195ce8f7f6621e3bdfa722e3ffea5b147689219b11"
+      },
+      "heightmap": {
+        "path": "terrain-bare-earth.height.png",
+        "sha256": "sha256:bcc22fb34ec48047c0353bbd3a49080784e72a7d2c77da08d94ef22dc81d970a"
+      },
+      "method": "Bilinearly resampled the independently published filtered DTM in the original model-local frame, subtracting that DTM’s own anchor value before 16-bit quantization. The distinct provider vertical datums have no measured tie. Interpolation adds samples without increasing source spatial accuracy.",
+      "observation": "All four matched context views show the full roof and façades above the modeled surface. The largest sampled perimeter grade is 0.414 m above the model floor. This supports an approximate model review stage only."
+    },
+    "earthTrial": {
+      "method": "Evaluated the shipped Earth reference-ground grading function with a minimal rectangular core around the exterior footprint and several shoulder widths. Rejected based on introduced slopes and effects on other independently mapped bodies.",
+      "results": [
+        {
+          "blend": 5,
+          "maxRawSlope": 0.11760022115437962,
+          "maxBlendedSlope": 0.9160073967646056,
+          "maxDiffMeters": 2.7836697734099474,
+          "otherBodiesTouched": 2
+        },
+        {
+          "blend": 10,
+          "maxRawSlope": 0.12705487144140548,
+          "maxBlendedSlope": 0.5197391908799247,
+          "maxDiffMeters": 2.7836697734099474,
+          "otherBodiesTouched": 2
+        },
+        {
+          "blend": 20,
+          "maxRawSlope": 0.15391791801959442,
+          "maxBlendedSlope": 0.33506872468734983,
+          "maxDiffMeters": 2.869593771982977,
+          "otherBodiesTouched": 5
+        },
+        {
+          "blend": 35,
+          "maxRawSlope": 0.1655462691159304,
+          "maxBlendedSlope": 0.2631520030365575,
+          "maxDiffMeters": 3.0691653922905857,
+          "otherBodiesTouched": 12
+        }
+      ],
+      "coreAlreadyTouchesAnotherMappedBody": true,
+      "applied": false
+    }
+  }
+}

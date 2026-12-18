@@ -35,29 +35,24 @@ function gravelBed(out) {
     color.steel,
     { offset: 0 },
   );
-  let outer = ring(0.05, 2.49, sides, 0);
-  for (let band = 7; band > 0; band--) {
-    const inner = ring(0.05, (2.49 * band) / 8, sides, ((band % 2) * Math.PI) / sides);
-    for (const [i, point] of inner.entries()) {
-      // A few millimeters of relief break the light on the otherwise level gravel.
-      point[1] += 0.008 * (grain(3109 + band * sides + i) - 0.5);
-    }
-    for (let i = 0; i < sides; i++) {
-      const k = (i + 1) % sides;
-      triangle(out, 'bed', [outer[i], outer[k], inner[k]], color.gravel);
-      triangle(out, 'bed', [outer[i], inner[k], inner[i]], color.gravel);
-    }
-    outer = inner;
+  const outer = ring(0.05, 2.49, sides, 0);
+  const inner = ring(0.05, 2.49 / 2, sides, Math.PI / sides);
+  for (const [i, point] of inner.entries()) {
+    // A few millimeters of relief break the light on the otherwise level gravel.
+    point[1] += 0.008 * (grain(3109 + sides + i) - 0.5);
   }
   for (let i = 0; i < sides; i++) {
-    triangle(out, 'bed', [outer[i], outer[(i + 1) % sides], [0, 0.05, 0]], color.gravel);
+    const k = (i + 1) % sides;
+    triangle(out, 'bed', [outer[i], outer[k], inner[k]], color.gravel);
+    triangle(out, 'bed', [outer[i], inner[k], inner[i]], color.gravel);
+    triangle(out, 'bed', [inner[i], inner[k], [0, 0.05, 0]], color.gravel);
   }
 }
 
 // Each stone has two small bearing faces. The shoulders between them are skewed and chipped
 // independently, so the load sits on a short facet and the broad ends can cantilever past it.
 function boulder(out, x, z, bottom, top, width, depth, yaw, stone, seed) {
-  const sides = 10;
+  const sides = 7;
   const tilt = (grain(seed + 1) - 0.5) * 0.36;
   const lean = (grain(seed + 2) - 0.5) * 0.35;
   const bluntEnd = (grain(seed + 9) - 0.5) * 0.48;

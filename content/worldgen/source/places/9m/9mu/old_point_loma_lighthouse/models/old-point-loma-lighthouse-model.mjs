@@ -34,14 +34,14 @@ const c = palette({
   beam: 'e1d8c3',
   stone: 'bcb39c',
   black: '313338',
-  roof: '6c6351',
+  roof: '565350',
   oldWood: 'e6dec8',
   green: '3f514b',
   sash: '34413c',
   blueGlass: '6a7c7b',
   pane: '748787',
-  copper: '619580',
-  lightCopper: '83ae93',
+  copper: 'a3c2b8',
+  lightCopper: 'b1cabf',
   glass: '6c9294',
   lens: 'cfbb83',
   pole: 'c5bda6',
@@ -72,7 +72,7 @@ const gableSouth = edge(frontLeft, rearLeft);
 const gableNorth = edge(rearRight, frontRight);
 const outlineEdges = (p) => pairs(closed(p)).map(([a, b]) => edge(a, b, areaSign(p)));
 
-function sash(out, w, u, y, width, height, level, depth = 0.04) {
+function sash(out, w, u, y, width, height, level, depth = 0.04, sixOverSix = false) {
   const h = width * 0.5;
   panel(
     out,
@@ -100,10 +100,12 @@ function sash(out, w, u, y, width, height, level, depth = 0.04) {
   const bar = level === 3 ? 0.027 : 0.041;
   for (const v of [y, y + height * 0.51, y + height])
     panel(out, 'trim', w, u - h, u + h, v - bar, v + bar, depth + 0.036, c.sash);
-  for (const x of [u - h, u, u + h])
+  const upright = sixOverSix ? [u - h, u - h / 3, u + h / 3, u + h] : [u - h, u, u + h];
+  for (const x of upright)
     panel(out, 'trim', w, x - bar, x + bar, y, y + height, depth + 0.036, c.sash);
   if (level >= 2) {
-    for (const t of [0.167, 0.33, 0.673, 0.843]) {
+    const divisions = sixOverSix ? [0.253, 0.755] : [0.167, 0.33, 0.673, 0.843];
+    for (const t of divisions) {
       const v = y + height * t;
       panel(out, 'trim', w, u - h, u + h, v - 0.016, v + 0.016, depth + 0.044, c.green);
     }
@@ -171,14 +173,13 @@ function lighthouseHome(out, level) {
     block(out, 'masonry', x - 0.31, d.ridge - 0.8, -0.35, 0.62, 1.55, 0.69, c.white);
     block(out, 'trim', x - 0.37, d.ridge + 0.72, -0.418, 0.74, 0.118, 0.827, c.beam);
   }
-  for (const w of [front, rear]) {
-    for (const t of [0.19, 0.81]) {
-      sash(out, w, w.length * t, 2.63, 0.87, 1.56, level);
-    }
-    if (level >= 1) {
+  for (const t of d.frontWindowStations)
+    sash(out, front, front.length * t, d.entryFloor + d.frontWindowSillAboveEntry,
+      d.frontWindowWidth, d.frontWindowHeight, level, 0.04, true);
+  for (const t of [0.19, 0.81]) sash(out, rear, rear.length * t, 2.63, 0.87, 1.56, level);
+  if (level >= 1)
+    for (const w of [front, rear])
       for (const t of [0.18, 0.82]) sash(out, w, w.length * t, 0.15, 0.63, 0.81, level);
-    }
-  }
   for (const w of [gableSouth, gableNorth]) {
     sash(out, w, w.length * 0.51, 3.97, 0.91, 1.55, level);
   }
@@ -217,7 +218,7 @@ function lighthouseHome(out, level) {
     const w = outlineEdges([a, b, c1, d1])[index];
     face(
       out,
-      'wood',
+      'masonry',
       [at(p, ground(p)), at(q, ground(q)), at(q, roofH(q)), at(p, roofH(p))],
       w.normal,
       c.lime,
@@ -240,11 +241,12 @@ function staircase(out, level) {
   const u = front.length * 0.5;
   const count = [5, 7, 9, 9][level];
   const z0 = front.p(u, 0)[2];
-  const step = d.stairRun / count;
+  const step = (d.stairRun - d.stairLandingDepth) / (count - 1);
   const width = 1.51;
   const groundY = Math.min(-0.08, grade([0, z0 + d.stairRun]) - 0.1);
   for (let i = 0; i < count; i++) {
-    const offset = d.stairRun - (i + 1) * step;
+    const landing = i === count - 1;
+    const offset = landing ? 0 : d.stairRun - (i + 1) * step;
     const y = mix(groundY, d.entryFloor, (i + 1) / count);
     block(
       out,
@@ -254,21 +256,27 @@ function staircase(out, level) {
       z0 + offset,
       width,
       y - groundY,
-      step + 0.015,
+      (landing ? d.stairLandingDepth : step) + 0.015,
       c.stone,
     );
   }
   for (const sign of [-1, 1]) {
     const x = sign * (width * 0.5 + 0.035);
     const a = [x, groundY + 0.93, z0 + d.stairRun - 0.12];
-    const b = [x, d.entryFloor + 0.91, z0 + 0.16];
-    beam(out, 'trim', a, b, 0.057, 0.065, c.green);
-    if (level > 0)
+    const b = [x, d.entryFloor + 0.91, z0 + d.stairLandingDepth];
+    const c1 = [x, b[1], z0 + 0.16];
+    if (level === 0) {
+      beam(out, 'trim', a, c1, 0.057, 0.065, c.black);
+    } else {
+      beam(out, 'trim', a, b, 0.057, 0.065, c.black);
+      beam(out, 'trim', b, c1, 0.057, 0.065, c.black);
       for (const i of [0, 0.34, 0.67, 1]) {
         const top = a.map((v, j) => mix(v, b[j], i));
         const bot = [top[0], top[1] - 0.91, top[2]];
-        beam(out, 'trim', bot, top, 0.048, 0.052, c.green);
+        beam(out, 'trim', bot, top, 0.048, 0.052, c.black);
       }
+      beam(out, 'trim', [c1[0], d.entryFloor, c1[2]], c1, 0.048, 0.052, c.black);
+    }
   }
 }
 
@@ -289,6 +297,10 @@ function lanternTower(out, level) {
     ],
     c.white,
   );
+  const { width, sill, height } = d.watchroomFrontSash;
+  const sashPlane = p[1] + d.towerRadius - 0.025;
+  const watchroom = edge([p[0] + width, sashPlane], [p[0] - width, sashPlane]);
+  sash(out, watchroom, watchroom.length / 2, sill, width, height, level, 0.04, true);
   loft(
     out,
     'trim',
@@ -357,7 +369,7 @@ function lanternTower(out, level) {
     out,
     'trim',
     [p[0], d.finialTop - 0.24, p[1]],
-    [p[0], d.finialTop, p[1]],
+    [p[0], d.lightningRodTop, p[1]],
     0.035,
     0.037,
     c.green,
@@ -368,6 +380,12 @@ function lanternTower(out, level) {
   if (level >= 1) {
     for (const a of rail) beam(out, 'trim', [a[0], base + 0.02, a[2]], a, 0.032, 0.034, c.black);
     const lensRadius = 0.42;
+    loft(
+      out,
+      'trim',
+      [round(base + 0.03, 0.31, 8), round(11.35, 0.22, 8), round(11.4, lensRadius, 8)],
+      c.black,
+    );
     loft(
       out,
       'glass',

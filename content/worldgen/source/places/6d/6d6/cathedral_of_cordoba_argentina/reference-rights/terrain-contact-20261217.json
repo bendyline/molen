@@ -1,0 +1,71 @@
+{
+  "reviewedOn": "2026-12-17",
+  "footprint": {
+    "source": "https://www.openstreetmap.org/way/1149552632",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "nativeWayVersion": 5,
+    "exactLocalOutlineControlsVerified": 177,
+    "totalWaysVerified": 16,
+    "notes": "The current whole building and 15 mapped parts reproduce the retained node order and coordinates. The model is a present-day preview."
+  },
+  "standardTerrain": {
+    "dataset": "https://registry.opendata.aws/terrain-tiles/",
+    "attribution": "Mapzen Terrain Tiles. SRTM and GMTED source data courtesy of the USGS.",
+    "licenceTerms": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "source": {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10541/19398.png",
+      "sha256": "sha256:a22e6a80a4bb595a65e413a7e4b54aa226529c50fb54cae52e2ea5d5780c956c",
+      "zoom": 15,
+      "x": 10541,
+      "y": 19398,
+      "path": "terrain-sources/terrarium-15-10541-19398.png"
+    },
+    "checkedOriginalSampleCount": 16641,
+    "maxResamplingErrorMeters": 0.00022310653145041215,
+    "datumMeters": 402.2007,
+    "entranceRelativeMeters": 0.23222876920226554,
+    "sourcePerimeterRangeMeters": [
+      -5.4575030828603985,
+      0.12182652255387438
+    ],
+    "note": "The frozen source field varies across the footprint and has urban surface artifacts. The original rear showed an open gap below several exterior walls in current matched views."
+  },
+  "independentTerrainCheck": {
+    "source": "https://s3.opengeohub.org/global/edtm/filtered.dtm_edtm_m_30m_s_20060101_20151231_go_epsg.4326.3855_v20250619.tif",
+    "sourceWindow": [
+      463254,
+      461660,
+      15,
+      15
+    ],
+    "sourceWindowSha256": "sha256:3e21d9b33273db8585dbe0b3f5e77f13ef707f1a4abf886d50f7b181bbbc7fb2",
+    "publication": "https://doi.org/10.5281/zenodo.15645631",
+    "credit": "OpenGeoHub, filtered GEDTM30",
+    "license": "CC BY 4.0",
+    "verticalDatum": "EGM2008 EPSG:3855",
+    "localReferenceMeters": 397.3941150986182,
+    "perimeterMetersRelativeToReference": [
+      -2.415769164197343,
+      -0.32260846240677665
+    ],
+    "use": "An independent coarse field also descends toward the lower side of the building. Source samples use their own relative reference and do not establish precise facade heights. The runtime does not consume this check."
+  },
+  "modeledContact": {
+    "groundFloorModelMeters": 0.2322,
+    "baseBottomModelMeters": -5.7678,
+    "minimumBurialAlongSampledPerimeterMeters": 0.3102969171396017,
+    "originalWallFootingModelMeters": -0.21780000000000002,
+    "rule": "Extend the existing closed foundation down, within the model’s existing exterior wall and lower attachment footprints, to the next half-meter of local architectural coordinates below the minimum sampled ground after allowing 0.3 m for overlap. The modeled floor, upper footprint, facade and roof coordinates stay fixed.",
+    "limits": "A functional approximation for the saved terrain and preview placement. Exact local geology, crypt depth, lower facade conditions, thresholds and the original foundation construction are unverified."
+  },
+  "belfryOpenings": {
+    "views": [
+      "https://commons.wikimedia.org/wiki/File:2011.10.19.192609_Catedral_C%C3%B3rdoba_Argentina.jpg",
+      "https://commons.wikimedia.org/wiki/File:2011.10.19.191927_Plaza_San_Mart%C3%ADn_Catedral_C%C3%B3rdoba_Argentina.jpg"
+    ],
+    "author": "Hermann Luyken",
+    "license": "CC0 1.0",
+    "observations": "The 19 October 2011 views show a pair of tall arched openings on each belfry front. The nearer tower view shows the layered curved parapet, tall lantern and low balcony. The paired openings use the retained tower walls and original sill and spring lines. Their curvature and width are approximations."
+  }
+}

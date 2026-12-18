@@ -59,6 +59,13 @@ const fixtureBytes = Buffer.concat(
   ),
 );
 const fixtureHash = hashEvidenceText(fixtureBytes);
+// This fixture only adds playback support for the two shipping wind models. Other
+// asset frames retain the same light, camera and placement path.
+const staticWindFixtureHash =
+  'sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc';
+const isOperatingWindAsset = (ref) =>
+  ref === 'molen.worldgen.structure.map_smock_windmill' ||
+  ref === 'molen.worldgen.structure.map_wind_turbine';
 // The previous fixture excluded sea-level entries. Its terrain-only path, lighting and
 // cameras are unchanged, so those existing image-hash-bound reviews remain reproducible.
 const terrainOnlyFixtureHash =
@@ -216,6 +223,11 @@ try {
           frame.state?.terrainSamples?.some((sample) => sample.placementId === placement.id),
         )) &&
       (matchesEvidenceText(fixtureBytes, prior?.fixtureHash) ||
+        (prior?.fixtureHash === staticWindFixtureHash &&
+          !isOperatingWindAsset(spec.assetId) &&
+          prior.frames?.every((frame) =>
+            frame.state?.loads?.every((asset) => !isOperatingWindAsset(asset)),
+          )) ||
         prior?.fixtureHash === anchorCenteredQueryFixtureHash ||
         (prior?.fixtureHash === zeroReviewDatumFixtureHash && reviewGroundY === undefined) ||
         prior?.fixtureHash === osmCaptionFixtureHash ||

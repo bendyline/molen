@@ -175,6 +175,14 @@ export function buildHouse(o, _f, lod = 3) {
     const p = vertex(i, 0);
     box(o, 'foundation', p[0], p[2], 0.78, 0.78, P.foundationBottom, P.foundationTop);
     if (lod >= 2) box(o, 'steel', p[0], p[2], 0.4, 0.4, P.floor, P.floor + 0.07);
+    if (lod === 0) {
+      // The skyline bracing is coarser than the paint bands on the main legs.
+      for (let band = 0; band < 7; band++) {
+        const low = (H * band) / 7;
+        const high = (H * (band + 1)) / 7;
+        strut(o, 'paint', vertex(i, low), vertex(i, high), legWidth, paint((low + high) / 2));
+      }
+    }
     for (let j = 0; j < N; j++) {
       const h = (H * j) / N,
         h2 = (H * (j + 1)) / N,
@@ -182,10 +190,11 @@ export function buildHouse(o, _f, lod = 3) {
         b = vertex(i, h2),
         c = vertex((i + 1) % 3, h),
         d = vertex((i + 1) % 3, h2);
-      strut(o, 'paint', a, b, legWidth, paint((h + h2) / 2));
+      const braceTint = paint(lod === 0 ? h : (h + h2) / 2);
+      if (lod >= 1) strut(o, 'paint', a, b, legWidth, braceTint);
       strut(o, 'paint', a, c, legWidth * 0.65, paint(h));
-      strut(o, 'paint', a, d, legWidth * 0.6, paint((h + h2) / 2));
-      if (lod >= 1) strut(o, 'paint', c, b, legWidth * 0.6, paint((h + h2) / 2));
+      strut(o, 'paint', a, d, legWidth * 0.6, braceTint);
+      if (lod >= 1) strut(o, 'paint', c, b, legWidth * 0.6, braceTint);
     }
     strut(o, 'paint', vertex(i, H), vertex((i + 1) % 3, H), legWidth, red);
   }

@@ -61,7 +61,9 @@ sidecar, types document, project, or gallery scene is stale.
 
 `molen.entities.aircraft.p51d` and `molen.entities.aircraft.oh6` add the Mustang and OH-6
 helicopter, including GLBs, flight components and pilot seats. The pack's asset provider
-serves them like any other model. See [Aircraft](aircraft.md) for world-view controls, physics and integration.
+serves them like any other model. `molen.entities.aircraft.santas_sleigh` adds a flying sleigh
+with nine animated reindeer and a waving Santa. See [Aircraft](aircraft.md) for world-view
+controls, physics and integration.
 
 ## Bendy transit and background traffic
 

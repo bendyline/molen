@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
-    "runtimeHash": "sha256:951282c93410014b507b70f08eec11487aaf4816d75f45ffd6218d5a66ac160b"
+    "runtimeHash": "sha256:a678d92605877340cdafb8567669dc1f9d22f75f260bb54312a605066cfaea0b"
   },
-  "sourceHash": "sha256:3675cb9cb191c9c114d17a2ce861c38e9f254edb2af733dfb158d95051e337e4",
-  "runtimeHash": "sha256:951282c93410014b507b70f08eec11487aaf4816d75f45ffd6218d5a66ac160b",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:0ec6f0e57b0a6a7b4a6676b7c97f5f313c7e8b12b59fecfa29fa3e2cefdb0e0b",
+  "runtimeHash": "sha256:a678d92605877340cdafb8567669dc1f9d22f75f260bb54312a605066cfaea0b",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:2a4f3f52bf6e75fa41d3b4ef3218bec7ddfea6042142f3e3d91ce9d3eb2a6836",
-      "bytes": 55176,
-      "gzipBytes": 17046,
-      "triangles": 608,
-      "cpuBytes": 47928,
-      "gpuBytes": 47928,
+      "hash": "sha256:bf456d48828c55b3baac839ec81483b3c628fe9a9c7a9026f17e79dc1caee2ea",
+      "bytes": 30432,
+      "gzipBytes": 9642,
+      "triangles": 303,
+      "cpuBytes": 23028,
+      "gpuBytes": 23028,
       "errorMeters": 0.3,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:85a1cfc0fde6c8166cecf58ddf097534fc97562e8eaaaf48fc32790a369d6f2c",
-      "bytes": 109012,
-      "gzipBytes": 27776,
-      "triangles": 1302,
-      "cpuBytes": 101700,
-      "gpuBytes": 101700,
-      "errorMeters": 0.12,
+      "hash": "sha256:cd9514b97abe002488e61b9a94a2dde15f727a8ed25938f99a85de7e7dbde238",
+      "bytes": 52848,
+      "gzipBytes": 15313,
+      "triangles": 603,
+      "cpuBytes": 45420,
+      "gpuBytes": 45420,
+      "errorMeters": 0.13,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:9eef63b7abdeb2f65d50f2006d7e74375371e50eea99a7452507c790bbd72513",
-      "bytes": 387648,
-      "gzipBytes": 90830,
-      "triangles": 4862,
-      "cpuBytes": 380316,
-      "gpuBytes": 380316,
-      "errorMeters": 0.04,
+      "hash": "sha256:44845c1c5a2cb9d29bd3961dccabe78d9ad2f98e414e8023ff1bcc169ac2f49b",
+      "bytes": 73660,
+      "gzipBytes": 20771,
+      "triangles": 879,
+      "cpuBytes": 66228,
+      "gpuBytes": 66228,
+      "errorMeters": 0.06,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:cada43fd5b734e349dbc20e5781f2122f669732504af10e95241a8d3c292d1c9",
-      "bytes": 568424,
-      "gzipBytes": 130382,
-      "triangles": 7174,
-      "cpuBytes": 561084,
-      "gpuBytes": 561084,
+      "hash": "sha256:4c834bc88433281dd2d5798b7a6f131854229c04192519c93806f00446ea76f8",
+      "bytes": 97940,
+      "gzipBytes": 28218,
+      "triangles": 1203,
+      "cpuBytes": 90492,
+      "gpuBytes": 90492,
       "errorMeters": 0.02,
       "drawCalls": 6
     }
@@ -84,11 +91,11 @@
   "terrainFixture": {
     "descriptor": {
       "path": "terrain-review.terrain.json",
-      "hash": "sha256:2d98205405a671528667a40fcded931ed926793f72405b85df9ae6c8cd01f761"
+      "hash": "sha256:2ff2978e6b06e81aa1a0732f413ebbd545831f7bbb08c30942175bfb07c1f768"
     },
     "heightmap": {
       "path": "terrain-review.height.png",
-      "hash": "sha256:d50553ceabe8a5dff4647a4d212844256fea9ae556ed09c217d4ea2e9a08faee"
+      "hash": "sha256:39a2ec253bd9dc83d03fab01fa45121d819d7f8c4bcc18f290a904502295d1e7"
     }
   },
   "fixtureEntities": [],
@@ -97,31 +104,31 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:a907019245682fa9e73ac45ea3582c139da7c8098489d765cc0298e41a4eb2c1",
+      "hash": "sha256:aca816b3181ffbfa7a8bdcc19e326c3669e6fdf7b9792fcfd1a4b468e7313d06",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
-        "runtimeHash": "sha256:951282c93410014b507b70f08eec11487aaf4816d75f45ffd6218d5a66ac160b",
-        "lodHash": "sha256:cada43fd5b734e349dbc20e5781f2122f669732504af10e95241a8d3c292d1c9",
+        "runtimeHash": "sha256:a678d92605877340cdafb8567669dc1f9d22f75f260bb54312a605066cfaea0b",
+        "lodHash": "sha256:4c834bc88433281dd2d5798b7a6f131854229c04192519c93806f00446ea76f8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 46184,
-        "groundY": -92,
+        "triangles": 40213,
+        "groundY": -79,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.height.png"
         },
         "position": [
           48,
-          26.1,
-          83.0047
+          26.0237,
+          83.0542
         ],
         "lookAt": [
           0,
-          11.1,
-          0.0047
+          11.0237,
+          0.0542
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -136,43 +143,43 @@
         "contextScale": 1,
         "reviewCenter": [
           0,
-          0.1,
-          0.0047
+          0.0237,
+          0.0542
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:55f04bb23a3d7513458669d93a599dc032308812047cfe1b65270ca744816303",
+      "hash": "sha256:6d908b1c4847b22a4ec48fe58006893fbe8d2a881b6700b753f506390d95cced",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
-        "runtimeHash": "sha256:951282c93410014b507b70f08eec11487aaf4816d75f45ffd6218d5a66ac160b",
-        "lodHash": "sha256:cada43fd5b734e349dbc20e5781f2122f669732504af10e95241a8d3c292d1c9",
+        "runtimeHash": "sha256:a678d92605877340cdafb8567669dc1f9d22f75f260bb54312a605066cfaea0b",
+        "lodHash": "sha256:4c834bc88433281dd2d5798b7a6f131854229c04192519c93806f00446ea76f8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46184,
-        "groundY": -92,
+        "triangles": 40213,
+        "groundY": -79,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.height.png"
         },
         "position": [
           48,
-          26.1,
-          83.0047
+          26.0237,
+          83.0542
         ],
         "lookAt": [
           0,
-          11.1,
-          0.0047
+          11.0237,
+          0.0542
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -187,43 +194,43 @@
         "contextScale": 1,
         "reviewCenter": [
           0,
-          0.1,
-          0.0047
+          0.0237,
+          0.0542
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:64f4f169981cbb9b532e3b9473b06fb41a6d4962dc7d53fad83a11eb89fa24b0",
+      "hash": "sha256:af825c2ae323f72e4c8d9e71147dd4d9e16d08035aa85b4a0ed33516516eaa9f",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
-        "runtimeHash": "sha256:951282c93410014b507b70f08eec11487aaf4816d75f45ffd6218d5a66ac160b",
-        "lodHash": "sha256:cada43fd5b734e349dbc20e5781f2122f669732504af10e95241a8d3c292d1c9",
+        "runtimeHash": "sha256:a678d92605877340cdafb8567669dc1f9d22f75f260bb54312a605066cfaea0b",
+        "lodHash": "sha256:4c834bc88433281dd2d5798b7a6f131854229c04192519c93806f00446ea76f8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 46184,
-        "groundY": -92,
+        "triangles": 40213,
+        "groundY": -79,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.height.png"
         },
         "position": [
           48,
-          26.1,
-          83.0047
+          26.0237,
+          83.0542
         ],
         "lookAt": [
           0,
-          11.1,
-          0.0047
+          11.0237,
+          0.0542
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -238,43 +245,43 @@
         "contextScale": 1,
         "reviewCenter": [
           0,
-          0.1,
-          0.0047
+          0.0237,
+          0.0542
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:92fc0f4fe11a68456c1ab51f16cca97b40c99a05320e72a5740cd35ead157bd2",
+      "hash": "sha256:0ffc80c28ad33ac205db8bcbc17a5b58f1fcb0ac227180974c8adf8ba0c2c562",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
-        "runtimeHash": "sha256:951282c93410014b507b70f08eec11487aaf4816d75f45ffd6218d5a66ac160b",
-        "lodHash": "sha256:cada43fd5b734e349dbc20e5781f2122f669732504af10e95241a8d3c292d1c9",
+        "runtimeHash": "sha256:a678d92605877340cdafb8567669dc1f9d22f75f260bb54312a605066cfaea0b",
+        "lodHash": "sha256:4c834bc88433281dd2d5798b7a6f131854229c04192519c93806f00446ea76f8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46184,
-        "groundY": -92,
+        "triangles": 40213,
+        "groundY": -79,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.height.png"
         },
         "position": [
           48,
-          26.1,
-          83.0047
+          26.0237,
+          83.0542
         ],
         "lookAt": [
           0,
-          11.1,
-          0.0047
+          11.0237,
+          0.0542
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -289,43 +296,43 @@
         "contextScale": 1,
         "reviewCenter": [
           0,
-          0.1,
-          0.0047
+          0.0237,
+          0.0542
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:51fb5a2043ad411bc0717d023627e52cf6043ae2a1d74969d00bbada69866a09",
+      "hash": "sha256:c373a76c3eb9162d3f2a93c71f0d763b593185ca090ccd3f6df9bdd76e6fdd73",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
-        "runtimeHash": "sha256:951282c93410014b507b70f08eec11487aaf4816d75f45ffd6218d5a66ac160b",
-        "lodHash": "sha256:85a1cfc0fde6c8166cecf58ddf097534fc97562e8eaaaf48fc32790a369d6f2c",
+        "runtimeHash": "sha256:a678d92605877340cdafb8567669dc1f9d22f75f260bb54312a605066cfaea0b",
+        "lodHash": "sha256:cd9514b97abe002488e61b9a94a2dde15f727a8ed25938f99a85de7e7dbde238",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40312,
-        "groundY": -92,
+        "triangles": 39613,
+        "groundY": -79,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.height.png"
         },
         "position": [
           97,
-          62.1,
-          168.0047
+          62.0237,
+          168.0542
         ],
         "lookAt": [
           0,
-          11.1,
-          0.0047
+          11.0237,
+          0.0542
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -340,43 +347,43 @@
         "contextScale": 1,
         "reviewCenter": [
           0,
-          0.1,
-          0.0047
+          0.0237,
+          0.0542
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:8bc3e14bc87bce3ab95b4b34fc2a73bd6bd0f27179e4c729955e19a01a5573d4",
+      "hash": "sha256:9dd4f1102cde14fb58c0618971d59e9a1b723b1206e4f15fecec7458bfe19b2b",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
-        "runtimeHash": "sha256:951282c93410014b507b70f08eec11487aaf4816d75f45ffd6218d5a66ac160b",
-        "lodHash": "sha256:85a1cfc0fde6c8166cecf58ddf097534fc97562e8eaaaf48fc32790a369d6f2c",
+        "runtimeHash": "sha256:a678d92605877340cdafb8567669dc1f9d22f75f260bb54312a605066cfaea0b",
+        "lodHash": "sha256:cd9514b97abe002488e61b9a94a2dde15f727a8ed25938f99a85de7e7dbde238",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40312,
-        "groundY": -92,
+        "triangles": 39613,
+        "groundY": -79,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.height.png"
         },
         "position": [
           97,
-          62.1,
-          168.0047
+          62.0237,
+          168.0542
         ],
         "lookAt": [
           0,
-          11.1,
-          0.0047
+          11.0237,
+          0.0542
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -391,43 +398,43 @@
         "contextScale": 1,
         "reviewCenter": [
           0,
-          0.1,
-          0.0047
+          0.0237,
+          0.0542
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:33daadb406c2732ff46fc08f5ee4ded26be6019009cce1b9b2f9f45e927e4cd8",
+      "hash": "sha256:18157eff30017eb33876f1ec49753da4b12d720321d8ef84f8ee59d0e0d78749",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
-        "runtimeHash": "sha256:951282c93410014b507b70f08eec11487aaf4816d75f45ffd6218d5a66ac160b",
-        "lodHash": "sha256:85a1cfc0fde6c8166cecf58ddf097534fc97562e8eaaaf48fc32790a369d6f2c",
+        "runtimeHash": "sha256:a678d92605877340cdafb8567669dc1f9d22f75f260bb54312a605066cfaea0b",
+        "lodHash": "sha256:cd9514b97abe002488e61b9a94a2dde15f727a8ed25938f99a85de7e7dbde238",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40312,
-        "groundY": -92,
+        "triangles": 39613,
+        "groundY": -79,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.height.png"
         },
         "position": [
           97,
-          62.1,
-          168.0047
+          62.0237,
+          168.0542
         ],
         "lookAt": [
           0,
-          11.1,
-          0.0047
+          11.0237,
+          0.0542
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -442,43 +449,43 @@
         "contextScale": 1,
         "reviewCenter": [
           0,
-          0.1,
-          0.0047
+          0.0237,
+          0.0542
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:6aa484279014e196d6e096c52364ad9f33ccac9781ab58ce841c43a9b0004425",
+      "hash": "sha256:04c0098983944d5ea58148ff775370d6020d75d35f8b4a5de593f8f783716d11",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
-        "runtimeHash": "sha256:951282c93410014b507b70f08eec11487aaf4816d75f45ffd6218d5a66ac160b",
-        "lodHash": "sha256:85a1cfc0fde6c8166cecf58ddf097534fc97562e8eaaaf48fc32790a369d6f2c",
+        "runtimeHash": "sha256:a678d92605877340cdafb8567669dc1f9d22f75f260bb54312a605066cfaea0b",
+        "lodHash": "sha256:cd9514b97abe002488e61b9a94a2dde15f727a8ed25938f99a85de7e7dbde238",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40312,
-        "groundY": -92,
+        "triangles": 39613,
+        "groundY": -79,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.height.png"
         },
         "position": [
           97,
-          62.1,
-          168.0047
+          62.0237,
+          168.0542
         ],
         "lookAt": [
           0,
-          11.1,
-          0.0047
+          11.0237,
+          0.0542
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -493,43 +500,43 @@
         "contextScale": 1,
         "reviewCenter": [
           0,
-          0.1,
-          0.0047
+          0.0237,
+          0.0542
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:c6ec14ee25574ef485362b36230ccc5434962c9b8dc22b77fd59b86236f9e3d0",
+      "hash": "sha256:6664a031f70fc9184dcfbb640bad307b79b3677b0a7d79c62cb0f7f1a983a8aa",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
-        "runtimeHash": "sha256:951282c93410014b507b70f08eec11487aaf4816d75f45ffd6218d5a66ac160b",
-        "lodHash": "sha256:2a4f3f52bf6e75fa41d3b4ef3218bec7ddfea6042142f3e3d91ce9d3eb2a6836",
+        "runtimeHash": "sha256:a678d92605877340cdafb8567669dc1f9d22f75f260bb54312a605066cfaea0b",
+        "lodHash": "sha256:bf456d48828c55b3baac839ec81483b3c628fe9a9c7a9026f17e79dc1caee2ea",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39618,
-        "groundY": -92,
+        "triangles": 39313,
+        "groundY": -79,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.height.png"
         },
         "position": [
           194,
-          100.1,
-          336.0047
+          100.0237,
+          336.0542
         ],
         "lookAt": [
           0,
-          11.1,
-          0.0047
+          11.0237,
+          0.0542
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -544,43 +551,43 @@
         "contextScale": 1,
         "reviewCenter": [
           0,
-          0.1,
-          0.0047
+          0.0237,
+          0.0542
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:a86c6d42fa1edfc224a3e4215d3e19a12be55c94ce2bcc760f46f8e5cadbba66",
+      "hash": "sha256:db97206c7ecfd864ac224c884b6aa0e7512197864abad8f91ad041ce53083c83",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
-        "runtimeHash": "sha256:951282c93410014b507b70f08eec11487aaf4816d75f45ffd6218d5a66ac160b",
-        "lodHash": "sha256:2a4f3f52bf6e75fa41d3b4ef3218bec7ddfea6042142f3e3d91ce9d3eb2a6836",
+        "runtimeHash": "sha256:a678d92605877340cdafb8567669dc1f9d22f75f260bb54312a605066cfaea0b",
+        "lodHash": "sha256:bf456d48828c55b3baac839ec81483b3c628fe9a9c7a9026f17e79dc1caee2ea",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39618,
-        "groundY": -92,
+        "triangles": 39313,
+        "groundY": -79,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.height.png"
         },
         "position": [
           194,
-          100.1,
-          336.0047
+          100.0237,
+          336.0542
         ],
         "lookAt": [
           0,
-          11.1,
-          0.0047
+          11.0237,
+          0.0542
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -595,43 +602,43 @@
         "contextScale": 1,
         "reviewCenter": [
           0,
-          0.1,
-          0.0047
+          0.0237,
+          0.0542
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:064dfae34713b3725eb5d6eeb97df6cf1502ff2d78281f9e69c4e961b5fac53d",
+      "hash": "sha256:fb522e3b734952fb0cc68be51b10aa9acb2d38a04e1f91da448b3874f8ab6c71",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
-        "runtimeHash": "sha256:951282c93410014b507b70f08eec11487aaf4816d75f45ffd6218d5a66ac160b",
-        "lodHash": "sha256:2a4f3f52bf6e75fa41d3b4ef3218bec7ddfea6042142f3e3d91ce9d3eb2a6836",
+        "runtimeHash": "sha256:a678d92605877340cdafb8567669dc1f9d22f75f260bb54312a605066cfaea0b",
+        "lodHash": "sha256:bf456d48828c55b3baac839ec81483b3c628fe9a9c7a9026f17e79dc1caee2ea",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39618,
-        "groundY": -92,
+        "triangles": 39313,
+        "groundY": -79,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.height.png"
         },
         "position": [
           194,
-          100.1,
-          336.0047
+          100.0237,
+          336.0542
         ],
         "lookAt": [
           0,
-          11.1,
-          0.0047
+          11.0237,
+          0.0542
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -646,43 +653,43 @@
         "contextScale": 1,
         "reviewCenter": [
           0,
-          0.1,
-          0.0047
+          0.0237,
+          0.0542
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:15ee87fb867ece17366fabecff52322a02c2e9ac52c092142626e38370638be7",
+      "hash": "sha256:02527cb8bdb0107caa041bbdd067337279947657396720f88643a8fa84cebe1a",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
-        "runtimeHash": "sha256:951282c93410014b507b70f08eec11487aaf4816d75f45ffd6218d5a66ac160b",
-        "lodHash": "sha256:2a4f3f52bf6e75fa41d3b4ef3218bec7ddfea6042142f3e3d91ce9d3eb2a6836",
+        "runtimeHash": "sha256:a678d92605877340cdafb8567669dc1f9d22f75f260bb54312a605066cfaea0b",
+        "lodHash": "sha256:bf456d48828c55b3baac839ec81483b3c628fe9a9c7a9026f17e79dc1caee2ea",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39618,
-        "groundY": -92,
+        "triangles": 39313,
+        "groundY": -79,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.height.png"
         },
         "position": [
           194,
-          100.1,
-          336.0047
+          100.0237,
+          336.0542
         ],
         "lookAt": [
           0,
-          11.1,
-          0.0047
+          11.0237,
+          0.0542
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -697,43 +704,43 @@
         "contextScale": 1,
         "reviewCenter": [
           0,
-          0.1,
-          0.0047
+          0.0237,
+          0.0542
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:eb2bb299caa63279895168ac08976b3a0b20e99245fdc1f519f65cb6a8e8a982",
+      "hash": "sha256:fa6719ec7b825d075e29cbde5fde4bc3e01a48293e2a341f891cb11665a8fc85",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
-        "runtimeHash": "sha256:951282c93410014b507b70f08eec11487aaf4816d75f45ffd6218d5a66ac160b",
-        "lodHash": "sha256:2a4f3f52bf6e75fa41d3b4ef3218bec7ddfea6042142f3e3d91ce9d3eb2a6836",
+        "runtimeHash": "sha256:a678d92605877340cdafb8567669dc1f9d22f75f260bb54312a605066cfaea0b",
+        "lodHash": "sha256:bf456d48828c55b3baac839ec81483b3c628fe9a9c7a9026f17e79dc1caee2ea",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33378,
-        "groundY": -92,
+        "triangles": 33073,
+        "groundY": -79,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.height.png"
         },
         "position": [
           194,
-          100.1,
-          336.0047
+          100.0237,
+          336.0542
         ],
         "lookAt": [
           0,
-          11.1,
-          0.0047
+          11.0237,
+          0.0542
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -748,42 +755,42 @@
         "contextScale": 1,
         "reviewCenter": [
           0,
-          0.1,
-          0.0047
+          0.0237,
+          0.0542
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/whole-station-screened-panorama-and-camouflage-cap.png",
-      "hash": "sha256:8a21b9212a0a5a0890348d14e425d3cadf74508816549a44b743f1bbbeef8028",
+      "path": "medium-fi/curved-exposed-wall-screen-and-crown.png",
+      "hash": "sha256:34d7f33ff66f9d7b00fb833b365bbae80840556a6916ef28915d9b0144fd58af",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
-        "runtimeHash": "sha256:951282c93410014b507b70f08eec11487aaf4816d75f45ffd6218d5a66ac160b",
-        "lodHash": "sha256:cada43fd5b734e349dbc20e5781f2122f669732504af10e95241a8d3c292d1c9",
+        "runtimeHash": "sha256:a678d92605877340cdafb8567669dc1f9d22f75f260bb54312a605066cfaea0b",
+        "lodHash": "sha256:4c834bc88433281dd2d5798b7a6f131854229c04192519c93806f00446ea76f8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46184,
-        "groundY": -92,
+        "triangles": 40213,
+        "groundY": -79,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.height.png"
         },
         "position": [
-          19,
           10,
-          19
+          5,
+          11
         ],
         "lookAt": [
           0,
-          1.3,
+          1.42,
           0
         ],
         "graphReads": {
@@ -799,42 +806,42 @@
         "contextScale": 1,
         "reviewCenter": [
           0,
-          0.1,
-          0.0047
+          0.0237,
+          0.0542
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/opposite-closed-rear-and-complete-stone-roof.png",
-      "hash": "sha256:e0eab22b46f7b1edc4538d6382780d9d34c12ee5be8bd4e14ca9617bd1f3f1e2",
+      "path": "medium-fi/opposite-crown-and-rear-envelope.png",
+      "hash": "sha256:31720184aedf24204c15bd1bb4752e919d5086ae6a049045669a12418801dde8",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
-        "runtimeHash": "sha256:951282c93410014b507b70f08eec11487aaf4816d75f45ffd6218d5a66ac160b",
-        "lodHash": "sha256:cada43fd5b734e349dbc20e5781f2122f669732504af10e95241a8d3c292d1c9",
+        "runtimeHash": "sha256:a678d92605877340cdafb8567669dc1f9d22f75f260bb54312a605066cfaea0b",
+        "lodHash": "sha256:4c834bc88433281dd2d5798b7a6f131854229c04192519c93806f00446ea76f8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46184,
-        "groundY": -92,
+        "triangles": 40213,
+        "groundY": -79,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.height.png"
         },
         "position": [
-          -19,
-          10,
-          -19
+          -10,
+          6,
+          -10
         ],
         "lookAt": [
           0,
-          1.3,
+          1.42,
           0
         ],
         "graphReads": {
@@ -850,42 +857,42 @@
         "contextScale": 1,
         "reviewCenter": [
           0,
-          0.1,
-          0.0047
+          0.0237,
+          0.0542
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/whole-low-station-skyline.png",
-      "hash": "sha256:aa412efe958c98647ee548731ce38cded4bde8d1735a62e870c75ff3673b31cf",
+      "path": "medium-fi/whole-station-skyline.png",
+      "hash": "sha256:e6b5749b6784b64c9b6d0ffcf88c0c44c056dcb712f8a7d074bda603e75a4b92",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
-        "runtimeHash": "sha256:951282c93410014b507b70f08eec11487aaf4816d75f45ffd6218d5a66ac160b",
-        "lodHash": "sha256:2a4f3f52bf6e75fa41d3b4ef3218bec7ddfea6042142f3e3d91ce9d3eb2a6836",
+        "runtimeHash": "sha256:a678d92605877340cdafb8567669dc1f9d22f75f260bb54312a605066cfaea0b",
+        "lodHash": "sha256:bf456d48828c55b3baac839ec81483b3c628fe9a9c7a9026f17e79dc1caee2ea",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39618,
-        "groundY": -92,
+        "triangles": 39313,
+        "groundY": -79,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.height.png"
         },
         "position": [
-          19,
           10,
-          19
+          5,
+          11
         ],
         "lookAt": [
           0,
-          1.3,
+          1.42,
           0
         ],
         "graphReads": {
@@ -901,42 +908,42 @@
         "contextScale": 1,
         "reviewCenter": [
           0,
-          0.1,
-          0.0047
+          0.0237,
+          0.0542
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/whole-low-station-district.png",
-      "hash": "sha256:eb8dbc48ae0415f79f8556dc9942d6928bafbf902d933022031d82964e41a442",
+      "path": "medium-fi/whole-station-district.png",
+      "hash": "sha256:237fdf57279c20474f3432ee6fed6f08e0c4db9eb7859db824d522aabc3fec82",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
-        "runtimeHash": "sha256:951282c93410014b507b70f08eec11487aaf4816d75f45ffd6218d5a66ac160b",
-        "lodHash": "sha256:85a1cfc0fde6c8166cecf58ddf097534fc97562e8eaaaf48fc32790a369d6f2c",
+        "runtimeHash": "sha256:a678d92605877340cdafb8567669dc1f9d22f75f260bb54312a605066cfaea0b",
+        "lodHash": "sha256:cd9514b97abe002488e61b9a94a2dde15f727a8ed25938f99a85de7e7dbde238",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40312,
-        "groundY": -92,
+        "triangles": 39613,
+        "groundY": -79,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.height.png"
         },
         "position": [
-          19,
           10,
-          19
+          5,
+          11
         ],
         "lookAt": [
           0,
-          1.3,
+          1.42,
           0
         ],
         "graphReads": {
@@ -952,42 +959,42 @@
         "contextScale": 1,
         "reviewCenter": [
           0,
-          0.1,
-          0.0047
+          0.0237,
+          0.0542
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/whole-low-station-street.png",
-      "hash": "sha256:878c3f2a3079cd04af3e3e630b3f4c3608a3339735583c7f19de99c0295bf9e4",
+      "path": "medium-fi/whole-station-street.png",
+      "hash": "sha256:d2e75fd60d1d8673c8acf12086824feb5bb3b69b83085ea92cac00f6df55ed51",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
-        "runtimeHash": "sha256:951282c93410014b507b70f08eec11487aaf4816d75f45ffd6218d5a66ac160b",
-        "lodHash": "sha256:9eef63b7abdeb2f65d50f2006d7e74375371e50eea99a7452507c790bbd72513",
+        "runtimeHash": "sha256:a678d92605877340cdafb8567669dc1f9d22f75f260bb54312a605066cfaea0b",
+        "lodHash": "sha256:44845c1c5a2cb9d29bd3961dccabe78d9ad2f98e414e8023ff1bcc169ac2f49b",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43872,
-        "groundY": -92,
+        "triangles": 39889,
+        "groundY": -79,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.height.png"
         },
         "position": [
-          19,
           10,
-          19
+          5,
+          11
         ],
         "lookAt": [
           0,
-          1.3,
+          1.42,
           0
         ],
         "graphReads": {
@@ -1003,42 +1010,42 @@
         "contextScale": 1,
         "reviewCenter": [
           0,
-          0.1,
-          0.0047
+          0.0237,
+          0.0542
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/whole-low-station-closeup.png",
-      "hash": "sha256:8a21b9212a0a5a0890348d14e425d3cadf74508816549a44b743f1bbbeef8028",
+      "path": "medium-fi/whole-station-closeup.png",
+      "hash": "sha256:34d7f33ff66f9d7b00fb833b365bbae80840556a6916ef28915d9b0144fd58af",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
-        "runtimeHash": "sha256:951282c93410014b507b70f08eec11487aaf4816d75f45ffd6218d5a66ac160b",
-        "lodHash": "sha256:cada43fd5b734e349dbc20e5781f2122f669732504af10e95241a8d3c292d1c9",
+        "runtimeHash": "sha256:a678d92605877340cdafb8567669dc1f9d22f75f260bb54312a605066cfaea0b",
+        "lodHash": "sha256:4c834bc88433281dd2d5798b7a6f131854229c04192519c93806f00446ea76f8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46184,
-        "groundY": -92,
+        "triangles": 40213,
+        "groundY": -79,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.height.png"
         },
         "position": [
-          19,
           10,
-          19
+          5,
+          11
         ],
         "lookAt": [
           0,
-          1.3,
+          1.42,
           0
         ],
         "graphReads": {
@@ -1054,43 +1061,43 @@
         "contextScale": 1,
         "reviewCenter": [
           0,
-          0.1,
-          0.0047
+          0.0237,
+          0.0542
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:772214509d615af9cd1800124e8f8b76ad378c8f4e98291c948b288a1ed6ff25",
+      "hash": "sha256:59d7e4fb30dc05798b5fb459d3c29072efb8cabd74bbd2e4db6b345f596b40b9",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
-        "runtimeHash": "sha256:951282c93410014b507b70f08eec11487aaf4816d75f45ffd6218d5a66ac160b",
-        "lodHash": "sha256:2a4f3f52bf6e75fa41d3b4ef3218bec7ddfea6042142f3e3d91ce9d3eb2a6836",
+        "runtimeHash": "sha256:a678d92605877340cdafb8567669dc1f9d22f75f260bb54312a605066cfaea0b",
+        "lodHash": "sha256:bf456d48828c55b3baac839ec81483b3c628fe9a9c7a9026f17e79dc1caee2ea",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39618,
-        "groundY": -92,
+        "triangles": 39313,
+        "groundY": -79,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.height.png"
         },
         "position": [
           97,
-          62.1,
-          168.0047
+          62.0237,
+          168.0542
         ],
         "lookAt": [
           0,
-          11.1,
-          0.0047
+          11.0237,
+          0.0542
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1105,43 +1112,43 @@
         "contextScale": 1,
         "reviewCenter": [
           0,
-          0.1,
-          0.0047
+          0.0237,
+          0.0542
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:8bc3e14bc87bce3ab95b4b34fc2a73bd6bd0f27179e4c729955e19a01a5573d4",
+      "hash": "sha256:9dd4f1102cde14fb58c0618971d59e9a1b723b1206e4f15fecec7458bfe19b2b",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
-        "runtimeHash": "sha256:951282c93410014b507b70f08eec11487aaf4816d75f45ffd6218d5a66ac160b",
-        "lodHash": "sha256:85a1cfc0fde6c8166cecf58ddf097534fc97562e8eaaaf48fc32790a369d6f2c",
+        "runtimeHash": "sha256:a678d92605877340cdafb8567669dc1f9d22f75f260bb54312a605066cfaea0b",
+        "lodHash": "sha256:cd9514b97abe002488e61b9a94a2dde15f727a8ed25938f99a85de7e7dbde238",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40312,
-        "groundY": -92,
+        "triangles": 39613,
+        "groundY": -79,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.height.png"
         },
         "position": [
           97,
-          62.1,
-          168.0047
+          62.0237,
+          168.0542
         ],
         "lookAt": [
           0,
-          11.1,
-          0.0047
+          11.0237,
+          0.0542
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1156,43 +1163,43 @@
         "contextScale": 1,
         "reviewCenter": [
           0,
-          0.1,
-          0.0047
+          0.0237,
+          0.0542
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:fbf681d02369965dba39660235da0ed4fba6513ef05e69e29848d70fc8655caa",
+      "hash": "sha256:83d86e24d4af73156de8330fa5fc235c472eccba6be3313bdf396a6f939a69f2",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
-        "runtimeHash": "sha256:951282c93410014b507b70f08eec11487aaf4816d75f45ffd6218d5a66ac160b",
-        "lodHash": "sha256:9eef63b7abdeb2f65d50f2006d7e74375371e50eea99a7452507c790bbd72513",
+        "runtimeHash": "sha256:a678d92605877340cdafb8567669dc1f9d22f75f260bb54312a605066cfaea0b",
+        "lodHash": "sha256:44845c1c5a2cb9d29bd3961dccabe78d9ad2f98e414e8023ff1bcc169ac2f49b",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43872,
-        "groundY": -92,
+        "triangles": 39889,
+        "groundY": -79,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.height.png"
         },
         "position": [
           97,
-          62.1,
-          168.0047
+          62.0237,
+          168.0542
         ],
         "lookAt": [
           0,
-          11.1,
-          0.0047
+          11.0237,
+          0.0542
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1207,43 +1214,43 @@
         "contextScale": 1,
         "reviewCenter": [
           0,
-          0.1,
-          0.0047
+          0.0237,
+          0.0542
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:bc7e3b02eb3993b3cbbe2b30ce2066b9a33bd1940f06e63aa8a9361e07b88a5b",
+      "hash": "sha256:5a8e3484146fe5a1f586f83a91a20fd8a55d75a0246ace7e85d585f64bb99e3f",
       "state": {
         "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
-        "runtimeHash": "sha256:951282c93410014b507b70f08eec11487aaf4816d75f45ffd6218d5a66ac160b",
-        "lodHash": "sha256:cada43fd5b734e349dbc20e5781f2122f669732504af10e95241a8d3c292d1c9",
+        "runtimeHash": "sha256:a678d92605877340cdafb8567669dc1f9d22f75f260bb54312a605066cfaea0b",
+        "lodHash": "sha256:4c834bc88433281dd2d5798b7a6f131854229c04192519c93806f00446ea76f8",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 46184,
-        "groundY": -92,
+        "triangles": 40213,
+        "groundY": -79,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/9q/9q8/hawk_hill_battery_commander_station/terrain-review.height.png"
         },
         "position": [
           97,
-          62.1,
-          168.0047
+          62.0237,
+          168.0542
         ],
         "lookAt": [
           0,
-          11.1,
-          0.0047
+          11.0237,
+          0.0542
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1258,14 +1265,14 @@
         "contextScale": 1,
         "reviewCenter": [
           0,
-          0.1,
-          0.0047
+          0.0237,
+          0.0542
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

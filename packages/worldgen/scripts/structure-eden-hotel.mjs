@@ -12,9 +12,10 @@ const dir = new URL('../../../content/worldgen/source/places/6d/6d6/eden_hotel/'
   C = {
     wall: rgb('d4c7af'),
     trim: rgb('e4ddc9'),
-    roof: rgb('ae5d37'),
-    base: rgb('777b70'),
-    glass: rgb('607671'),
+    roof: rgb('a9674d'),
+    galleryRoof: rgb('c49776'),
+    base: rgb('96958b'),
+    glass: rgb('636e70'),
     door: rgb('53493a'),
   },
   surfaces = {
@@ -94,12 +95,13 @@ function panel(o, s, f, P, depth = 0, col = C[s]) {
 }
 function flat(o, s, P, y, col = C[s], down = false) {
   P = ring(P);
-  const ids = earcut(P.flat());
+  const ids = earcut(P.flat()),
+    points = P.map(([x, z]) => [x, typeof y === 'function' ? y(x, z) : y, z]);
   for (let k = 0; k < ids.length; k += 3)
     T(
       o,
       s,
-      ids.slice(k, k + 3).map((i) => [P[i][0], y, P[i][1]]),
+      ids.slice(k, k + 3).map((i) => points[i]),
       [0, down ? -1 : 1, 0],
       col,
     );
@@ -142,15 +144,25 @@ function circle(u, y, r, N) {
   ]);
 }
 function wall(o, f, bottom, top, windows, d, s = 'wall') {
-  const R = [
-      [0, bottom],
-      [f.w, bottom],
-      [f.w, top],
-      [0, top],
-    ],
+  const topPath = Array.isArray(top)
+      ? top
+      : [
+          [0, top],
+          [f.w, top],
+        ],
+    topAt = (u) => {
+      const i = Math.max(
+        1,
+        topPath.findIndex(([x]) => x >= u),
+      );
+      const [left, right] = [topPath[i - 1], topPath[i]];
+      return left[1] + ((right[1] - left[1]) * (u - left[0])) / (right[0] - left[0]);
+    },
+    R = [[0, bottom], [f.w, bottom], ...topPath.toReversed()],
     W = windows.filter((w) =>
       w.poly.every(
-        (v) => v[0] > 0.05 && v[0] < f.w - 0.05 && v[1] > bottom + 0.02 && v[1] < top - 0.02,
+        (v) =>
+          v[0] > 0.05 && v[0] < f.w - 0.05 && v[1] > bottom + 0.02 && v[1] < topAt(v[0]) - 0.02,
       ),
     );
   if (d < 2) panel(o, s, f, R);
@@ -539,23 +551,50 @@ function principal(o, d) {
 }
 function galleryAndStage(o, d) {
   const P = ring(p.features.find((f) => f.id === 'way/604420827').outline),
-    floor = A.northernGalleryFloorY;
+    walls = faces(P),
+    openFaces = walls.filter((f) => {
+      const mid = [(f.a[0] + f.b[0]) / 2, (f.a[1] + f.b[1]) / 2];
+      return f.w > 20 && mid[0] > 25 && mid[1] > -5 && mid[1] < 16;
+    }),
+    courtFace = openFaces.find((f) => f.n[2] > 0.9);
+  if (!courtFace) throw new Error('Edén Hotel gallery has no courtyard-facing roof eave.');
+  const floor = A.northernGalleryFloorY,
+    slope = Math.tan((A.northernGalleryLeanRoofPitchEstimate * Math.PI) / 180),
+    setback = ([x, z]) =>
+      (courtFace.a[0] - x) * courtFace.n[0] + (courtFace.a[1] - z) * courtFace.n[2],
+    roofY = (x, z) => A.northernGalleryEavesEstimate + slope * Math.max(0, setback([x, z])),
+    ceilingY = (x, z) => roofY(x, z) - 0.08;
+  function roofBreak(a, b) {
+    const from = setback(a),
+      to = setback(b);
+    return (from > 1e-6 && to < -1e-6) || (from < -1e-6 && to > 1e-6)
+      ? from / (from - to)
+      : undefined;
+  }
+  function roofLine(f) {
+    const split = roofBreak(f.a, f.b);
+    return split === undefined ? [0, f.w] : [0, f.w * split, f.w];
+  }
+  const heightAt = (f, u) => ceilingY(f.a[0] + u * f.u[0], f.a[1] + u * f.u[1]);
+  const wallTop = (f) => roofLine(f).map((u) => [u, heightAt(f, u)]);
   flat(o, 'base', P, floor);
-  for (const f of faces(P)) {
-    const mid = [(f.a[0] + f.b[0]) / 2, (f.a[1] + f.b[1]) / 2],
-      open = f.w > 20 && mid[0] > 25 && mid[1] > -5 && mid[1] < 16;
-    if (open) {
+  for (const f of walls) {
+    if (openFaces.includes(f)) {
       const count = d === 0 ? 3 : Math.max(3, Math.round(f.w / 3.4));
       for (let k = 0; k <= count; k++) {
         const q = point(f, (k * f.w) / count, floor);
-        box(o, 'trim', q[0], floor, q[2], 0.3, 3.8, 0.3);
+        box(o, 'trim', q[0], floor, q[2], 0.3, ceilingY(q[0], q[2]) - floor, 0.3);
       }
-      const inset = { ...f, a: [f.a[0] - f.n[0] * 2.7, f.a[1] - f.n[2] * 2.7] };
+      const inset = {
+        ...f,
+        a: [f.a[0] - f.n[0] * 2.7, f.a[1] - f.n[2] * 2.7],
+        b: [f.b[0] - f.n[0] * 2.7, f.b[1] - f.n[2] * 2.7],
+      };
       wall(
         o,
         inset,
         floor,
-        3.9,
+        wallTop(inset),
         regular(inset, [0.3], d).map((w) => ({
           ...w,
           poly: rect(w.u, 0.25, w.w, 2.65),
@@ -565,12 +604,42 @@ function galleryAndStage(o, d) {
         })),
         d,
       );
-    } else wall(o, f, floor, 3.9, regular(f, [1.0], d), d);
-    if (d > 0) fbox(o, 'trim', f, f.w / 2, 3.8, f.w, 0.16, 0.12);
+    } else wall(o, f, floor, wallTop(f), regular(f, [1.0], d), d);
+    if (d > 0) {
+      const roofEdge = roofLine(f),
+        open = openFaces.includes(f);
+      for (let i = 1; i < roofEdge.length; i++) {
+        const left = roofEdge[i - 1],
+          right = roofEdge[i],
+          y0 = heightAt(f, left),
+          y1 = heightAt(f, right);
+        Q(
+          o,
+          open ? 'roof' : 'trim',
+          [
+            point(f, left, y0),
+            point(f, right, y1),
+            point(f, right, y1 + 0.08),
+            point(f, left, y0 + 0.08),
+          ],
+          f.n,
+          open ? C.galleryRoof : C.trim,
+        );
+      }
+    }
   }
-  flat(o, 'roof', P, 4.2);
-  flat(o, 'trim', P, 4.12, C.trim, true);
-  if (d > 1) for (const f of faces(P)) fbox(o, 'roof', f, f.w / 2, 4.08, f.w + 0.15, 0.12, 0.25);
+  // Split the two planes at the turning edge so triangulation does not cross the change in pitch.
+  for (const side of [-1, 1]) {
+    const roof = P.flatMap((a, i) => {
+      const b = P[(i + 1) % P.length],
+        t = roofBreak(a, b),
+        points = setback(a) * side >= -1e-6 ? [a] : [];
+      if (t !== undefined) points.push(a.map((value, axis) => value + (b[axis] - value) * t));
+      return points;
+    });
+    flat(o, 'roof', roof, roofY, C.galleryRoof);
+    if (d > 0) flat(o, 'trim', roof, ceilingY, C.trim, true);
+  }
   const S = A.courtyardAndStagePlan.stage,
     [x, z] = S.center;
   box(o, 'base', x, A.plinthBottomY, z, S.width, S.floorY - A.plinthBottomY, S.depth);
@@ -673,8 +742,8 @@ export const edenHotelModel = {
   build,
   surfaces,
   brief: p.authoringDirection,
-  camera: [-90, 49, -105],
-  lookAt: [12, 7, 3],
+  camera: [-63, 31, -76],
+  lookAt: [11, 7, 2],
   portableGroundY: -0.16,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
@@ -738,7 +807,8 @@ export const edenHotelModel = {
     p.geometryBasis,
     p.baseDecision,
     'Complete actual main10-corner gross hotel envelope and adjacent8-corner northern L-gallery, paired faceted towers/tile hips/oculi, two genuinely open two-level front verandas/square columns/balusters, glazed central winter garden/upper bays/curved pediment and bounded original rosette, raised main12-riser stair/terrace/stone plinth, room wings/estimated rear roofs and observed open courtyard/small curved outdoor stage/6-riser stair/pierced balustrades. Detached southern unknown building/whole park/estate/hills/trees/furniture/lion statues/people/text/interiors excluded.',
-    'Two exact cleared2816x2112 ClaudioElias2009 own/PD-self Qualla originals individually inspected/native byte matched; no attribution-only hero or other dubious imagery, new external photo fetch, borrowed mesh or generated bitmap. Front/northern court appearance is2009-supported surviving museum, not a survey of every later restoration detail.',
+    'Two exact 2816×2112 public-domain Qualla originals by Claudio Elias were opened and matched to their published native bytes. They show the surviving museum in 2009. Later restoration details remain outside this comparison.',
+    A.northernGalleryRoofBasis,
     'Whole native gross main/gallery boundaries retained; upper room/roof divisions/hidden interior patio sections/tower dimensions/entry/stair census/stage coordinates/fine window census/ornamental relief are original bounded photographic estimates. Source map does not separately delineate roof parts/interior courts; only the actually observed external north courtyard is asserted open. No fake entire courtyard pad or roof over the observed outdoor stage.',
     'Six actual canonical slots: pale stucco wall/trim, fired-clay roof, rough stone foundation/stairs, opaque local glass and dark doors. Three shared graphs and2 local accents. Near levels restore actual recessed oculi/windows, sash/grid mullions, open veranda/annex columns, moldings, roof courses and open balusters; no transparent interiors or active illumination.',
     'Independent16641value200m source field/two raw tiles/PNG frozen before geometry and unchanged. Flat/isolated appearance accepted with source-field limitation evidence; coarse local grades disagree with common building/platform levels, so exact foundation/threshold/courtyard contact remains unverified and replacementfalse. No fitting/flattening/reacquisition or surrounding ground pad.',

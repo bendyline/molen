@@ -1,49 +1,103 @@
-"""Read-only verification of the retained original Terrarium PNGs and all derived samples. Python3 stdlib only."""
+"""Build or verify the Hayashi review terrain from the original open Taiwan MOI DEM."""
+from argparse import ArgumentParser
+from hashlib import file_digest, sha256
+from io import BytesIO
+import json
 from pathlib import Path
-import json, hashlib, math, struct, zlib
-root=Path(__file__).resolve().parents[1]
-g=json.loads((root/'terrain-grid.json').read_text())
-f=json.loads((root/'map-frame.json').read_text())
-def png8(p):
-    b=p.read_bytes(); assert b[:8]==b'\x89PNG\r\n\x1a\n'
-    pos=8; compressed=b''
-    while pos<len(b):
-        n=struct.unpack('>I',b[pos:pos+4])[0]; typ=b[pos+4:pos+8]; data=b[pos+8:pos+8+n]; pos+=n+12
-        if typ==b'IHDR': w,h,depth,col,comp,fil,inter=struct.unpack('>IIBBBBB',data)
-        if typ==b'IDAT': compressed+=data
-    assert depth==8 and col in (2,6) and inter==0
-    channels=3 if col==2 else 4; stride=w*channels; raw=zlib.decompress(compressed); rows=[]; old=bytearray(stride)
-    for j in range(h):
-        off=j*(stride+1); flag=raw[off]; row=bytearray(raw[off+1:off+1+stride])
-        for i in range(stride):
-            a=row[i-channels] if i>=channels else 0; b=old[i]; c=old[i-channels] if i>=channels else 0
-            if flag==1: v=a
-            elif flag==2: v=b
-            elif flag==3: v=(a+b)//2
-            elif flag==4:
-                p=a+b-c; pa=abs(p-a); pb=abs(p-b); pc=abs(p-c); v=a if pa<=pb and pa<=pc else b if pb<=pc else c
-            else: assert flag==0; v=0
-            row[i]=(row[i]+v)&255
-        rows.append(row); old=row
-    return w,h,channels,rows
-tiles={}
-for source in g['sources']:
-    p=root/source['path']; assert 'sha256:'+hashlib.sha256(p.read_bytes()).hexdigest()==source['sha256']
-    tiles[(source['x'],source['y'])]=png8(p)
-lon,lat=f['anchor']; R=6378137; rad=math.pi/180; factor=math.cos(lat*rad); circ=2*math.pi*R; cx=lon*rad*R*factor; cz=-R*math.asinh(math.tan(lat*rad))*factor; c=math.cos(f['heading']); ss=math.sin(f['heading']); zoom=g['sources'][0]['zoom']; n=256*2**zoom
-assert all(source['zoom']==zoom for source in g['sources'])
-def raw(i,j):
-    w,h,ch,rows=tiles[(i//256,j//256)]; q=rows[j%256]; off=(i%256)*ch
-    assert w==256 and h==256 and (ch==3 or q[off+3]!=0)
-    return q[off]*256+q[off+1]+q[off+2]/256-32768
 
-def sample(x,z):
-    wx=cx+c*x+ss*z; wz=cz-ss*x+c*z; px=(wx/factor/circ+.5)*n-.5; pz=(wz/factor/circ+.5)*n-.5; ix=math.floor(px); iz=math.floor(pz); a=px-ix; b=pz-iz
-    return (raw(ix,iz)*(1-a)+raw(ix+1,iz)*a)*(1-b)+(raw(ix,iz+1)*(1-a)+raw(ix+1,iz+1)*a)*b
-maximum=0
-for j,row in enumerate(g['heightsMeters']):
-    for i,expected in enumerate(row):
-        actual=sample(g['origin'][0]+i*g['stepMeters'],g['origin'][1]+j*g['stepMeters']); error=abs(actual-expected); maximum=max(maximum,error); assert error<=.000051
-assert 'sha256:'+hashlib.sha256((root/'terrain-review.height.png').read_bytes()).hexdigest()==g['reviewHeightfieldHash']
-datum=sample(*f['terrainContact']['local'])-f['terrainContact']['modelY']; assert abs(datum-g['modelDatumElevationMeters'])<=.000051
-print(json.dumps({'originalFilesVerified':len(g['sources']),'gridValuesVerified':sum(map(len,g['heightsMeters'])),'maximumRoundingErrorMeters':maximum,'nativeDatumErrorMeters':abs(datum-g['modelDatumElevationMeters']),'groundUnchanged':True},indent=2))
+import numpy as np
+from PIL import Image
+import rasterio
+from rasterio.warp import transform
+from rasterio.windows import Window
+
+SOURCE_HASH = "f05912e2233b40497c1b9d7f469893f668823f72005a949e9634ce69303d0e3f"
+
+
+def json_bytes(value):
+    return (json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode()
+
+
+def sample(raster, frame, x, z):
+    lon, lat = np.radians(frame["anchor"])
+    c, s = np.cos(frame["heading"]), np.sin(frame["heading"])
+    scale = 6378137 * np.cos(lat)
+    world_z = -scale * np.arcsinh(np.tan(lat)) - s * x + c * z
+    lons = np.degrees(lon + (c * x + s * z) / scale)
+    lats = np.degrees(np.arctan(np.sinh(-world_z / scale)))
+    east, north = transform("EPSG:4326", raster.crs, lons.ravel(), lats.ravel())
+    u, v = ~raster.transform * (np.asarray(east), np.asarray(north))
+    u, v = u - .5, v - .5
+    cols, rows = np.floor(u).astype(int), np.floor(v).astype(int)
+    left, top = cols.min(), rows.min()
+    width, height = cols.max() - left + 2, rows.max() - top + 2
+    values = raster.read(1, window=Window(left, top, width, height), masked=True)
+    col, row, a, b = cols - left, rows - top, u - cols, v - rows
+    near = values[row, col] * (1 - a) + values[row, col + 1] * a
+    far = values[row + 1, col] * (1 - a) + values[row + 1, col + 1] * a
+    out = near * (1 - b) + far * b
+    assert not np.any(out.mask) and np.all(np.isfinite(out.data))
+    return np.asarray(out).reshape(x.shape)
+
+
+def main():
+    args = ArgumentParser(description=__doc__)
+    args.add_argument("dem", type=Path)
+    args.add_argument("--bundle", type=Path, default=Path(__file__).resolve().parents[1])
+    args.add_argument("--out", type=Path, help="Write a candidate instead of verifying the bundle.")
+    opts = args.parse_args()
+    with opts.dem.open("rb") as source:
+        assert file_digest(source, "sha256").hexdigest() == SOURCE_HASH
+    frame = json.loads((opts.bundle / "map-frame.json").read_bytes())
+    descriptor = json.loads((opts.bundle / "terrain-review.terrain.json").read_bytes())
+    descriptor["name"] = "Hayashi Department Store: open Taiwan MOI 20 m review terrain"
+    assert descriptor["origin"] == [-128, -128] and descriptor["tileResolution"] == 257
+    grid_x, grid_z = np.meshgrid(np.arange(-128, 129), np.arange(-128, 129))
+    ring = np.asarray(frame["geometry"]["outline"])
+    perimeter = np.concatenate([np.linspace(start, end, 41) for start, end in zip(ring, ring[1:])])
+    contact = frame["terrainContact"]
+    with rasterio.open(opts.dem) as raster:
+        assert raster.res == (20, 20)
+        absolute = sample(raster, frame, grid_x, grid_z)
+        x, z = contact["local"]
+        datum = float(sample(raster, frame, np.array([x]), np.array([z]))[0]) - contact["modelY"]
+        approach = sample(raster, frame, *perimeter.T) - datum
+    q = np.round(absolute, 4)
+    relative = q - round(datum, 4)
+    low, high = descriptor["height"]["min"], descriptor["height"]["max"]
+    assert low < relative.min() < relative.max() < high
+    pixels = np.rint((relative - low) * (65535 / (high - low))).astype(np.uint16)
+    image = BytesIO()
+    Image.fromarray(pixels).save(image, format="PNG")
+    png = image.getvalue()
+    height_hash = "sha256:" + sha256(png).hexdigest()
+    proof = {
+        "format": "molen/structure-relief-grid@1", "candidateId": "QS-b063c7421594",
+        "anchor": frame["anchor"], "heading": frame["heading"], "origin": descriptor["origin"],
+        "stepMeters": 1, "size": [257, 257], "modelDatumElevationMeters": round(datum, 4),
+        "contact": contact, "verticalDatum": "Taiwan Vertical Datum 2001 (TWVD2001)",
+        "sourcePixelGroundSpacing": 20,
+        "sources": [{"url": "https://data.gov.tw/dataset/178729", "license": "Open Government Data License 1.0 Taiwan",
+                     "licenseUrl": "https://data.gov.tw/license", "sha256": "sha256:" + SOURCE_HASH,
+                     "file": "DEMg_tawiwan_20m_20260228_g14_update.tif"}],
+        "method": "Bilinear interpolation of original MOI bare-earth cell centers in the delivered projected CRS. The 1 m review grid preserves the 20 m source resolution and leaves native Earth terrain untouched.",
+        "reviewHeightfieldHash": height_hash, "heightsMeters": q.tolist(),
+    }
+    if opts.out:
+        opts.out.mkdir(parents=True, exist_ok=True)
+        (opts.out / "terrain-grid.json").write_bytes(json_bytes(proof))
+        (opts.out / "terrain-review.terrain.json").write_bytes(json_bytes(descriptor))
+        (opts.out / "terrain-review.height.png").write_bytes(png)
+    else:
+        current = json.loads((opts.bundle / "terrain-grid.json").read_bytes())
+        actual = (opts.bundle / "terrain-review.height.png").read_bytes()
+        proof["reviewHeightfieldHash"] = "sha256:" + sha256(actual).hexdigest()
+        assert current == proof
+        assert np.array_equal(np.array(Image.open(BytesIO(actual))), pixels)
+        assert json.loads((opts.bundle / "terrain-review.terrain.json").read_bytes()) == descriptor
+    print(json.dumps({"datumM": round(datum, 6), "perimeterRelativeRangeM": [float(approach.min()), float(approach.max())],
+                      "relativeRangeM": [float(relative.min()), float(relative.max())], "heightHash": height_hash}))
+
+
+if __name__ == "__main__":
+    main()

@@ -2,14 +2,15 @@
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.coihueco_heat_telescope_2",
   "status": "completed",
-  "reviewedOn": "2026-11-01",
+  "reviewedOn": "2026-12-17",
   "reviewedBy": "Codex",
-  "inputHash": "sha256:43d994cea6c24208f667de26544c6c52f515763bfa317a74a7819e2e1703995e",
-  "sourceHash": "sha256:0a73a2144fc040d0a56afb4863670ecf39ae1b9003e88549fb2d9b227cec3ffc",
-  "runtimeHash": "sha256:2da532504a0c550e5084d4626e0938669e4f1aa139e845facaa5b525145c2e9e",
+  "inputHash": "sha256:eef897284493ff0dd53ed157534c51bc4126981d89c24bb116c86219da6a53c1",
+  "sourceHash": "sha256:b8c8f110c8b11669c40a5e67da3930574efd613cd62635bad23921255ab349c0",
+  "runtimeHash": "sha256:74d8f44492e1fc9f373f909a9b94108f06b1947b4723a55cc52a523608305bee",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:bfec0f479f0d23b57dd6b57c4a3b50961e0c3cb902538d9913394012abdda096",
+    "inputHash": "sha256:eef897284493ff0dd53ed157534c51bc4126981d89c24bb116c86219da6a53c1",
+    "captureReportHash": "sha256:0220d300dd9bd45f75bf1adfe6a6037eefa697ca3712298106be829f8acbeab1",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -17,27 +18,125 @@
       "shots/turntable/angle_2.png",
       "shots/turntable/angle_3.png",
       "shots/whole-front-shutter-body-and-base.png",
+      "shots/side-pivot-and-foundation-bearings.png",
       "shots/whole-rear-entry-roof-and-side-support.png"
     ],
-    "notes": "Personally inspected all7 current portable frames. Whole native four-corner outline and level parked steel telescope housing/full roof/closed optical shutter, concrete foundation/heavy steel baseplate, estimated side pivot/hydraulic supports and rear service entry/steps retained. Whole turntables/front/back details show complete body/roof; source bounds contain all mechanical supports. Exact height/roof/mechanical dimensions/finish are explicit estimates."
+    "inspectedFrameHashes": [
+      {
+        "path": "preview.png",
+        "hash": "sha256:48495d6f948f85cc73a346bdd042a7fc74d7529986774607f297084b04ae29ba"
+      },
+      {
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:4b62eb056a868fbdb13442eb6239eb05e169dae53f74ac109942908ac3cf6d45"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:180b689ff53fa42bf5a4323d5aff991d44f04fe8dfd04b2f158d2f9eff8d053e"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:b321bec79626c2b4adfc527a80ea02a3b24460a1bdd3934a2c686769113e9660"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:f95386a92fc875886f8bf8abb8977a315732742b26d7ac90af288f6e3ad0eefe"
+      },
+      {
+        "path": "shots/whole-front-shutter-body-and-base.png",
+        "hash": "sha256:58307479f7c9fdd823a0e2777aad49a035c2dfaa84403663ad4704cf282217e9"
+      },
+      {
+        "path": "shots/side-pivot-and-foundation-bearings.png",
+        "hash": "sha256:d4bf2b9396690d05eaeb3be85159fcceb74b6216459c811e10d6f36b14bfe4f0"
+      },
+      {
+        "path": "shots/whole-rear-entry-roof-and-side-support.png",
+        "hash": "sha256:c0ee98f9716ff9bcb1f93e3ad1bcaafad4328a0d9a930d6485c1216aab172c72"
+      }
+    ],
+    "notes": "The eight current portable views show the complete parked shell, closed shutter, both continuous side support runs and four rear treads. The targeted side view resolves the steel plate against the concrete and the rear view shows the stair against the original rear doorway.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=coihueco_heat_telescope_2 --reflections --antialias --fit-shadows"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:9d9e51465293becf34d7436bbaf25fbb96915b5dd84fc5264bd7b64763cecf53",
+    "inputHash": "sha256:eef897284493ff0dd53ed157534c51bc4126981d89c24bb116c86219da6a53c1",
+    "captureReportHash": "sha256:fdc359eda83d6b7608bcf7045fc20182906debaf92457ad9ab4ced9f8381ecaa",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
       "shots/shared/angle-2.png",
       "shots/shared/angle-3.png",
       "shots/shared/whole-front-shutter-body-and-base.png",
+      "shots/shared/side-pivot-and-foundation-bearings.png",
       "shots/shared/whole-rear-entry-roof-and-side-support.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Personally inspected all7 current shared frames including north-up original footprint overlay. Whole four-corner building/roof/base/closed entries match original native axis and outline. Painted steel/corrugated roof/brushed support metal/concrete bindings work; casing/trim and front paired optical shutter/side pivot and ram readable. Flat host not surveyed ground proof."
+    "inspectedFrameHashes": [
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:631b6e9cb5c7072d4b9b8eec1736b0d4249403a82625262bd14deef4d902b0e0"
+      },
+      {
+        "path": "shots/shared/angle-1.png",
+        "hash": "sha256:8e5f8fcbb1a81a70a95fe4a8b379f1b10d82c61516f5fab07460b91b5ae5acca"
+      },
+      {
+        "path": "shots/shared/angle-2.png",
+        "hash": "sha256:ef2de90eef86cfa05989f5e38af27080fe2baf06168be9bf8b082a8b342f90e4"
+      },
+      {
+        "path": "shots/shared/angle-3.png",
+        "hash": "sha256:d2db1399514bd2068632e59bb362d22f99adbc3bec0d52edceb1c4f468cf8985"
+      },
+      {
+        "path": "shots/shared/whole-front-shutter-body-and-base.png",
+        "hash": "sha256:d2480de92dd73605d4a576d5d61c4a17dc7f1df0decab0001827cbcece76d35d"
+      },
+      {
+        "path": "shots/shared/side-pivot-and-foundation-bearings.png",
+        "hash": "sha256:326d1cb1530a2892bbf11659b8b715bf2dce175771a61076f1dad8e3528b1e2d"
+      },
+      {
+        "path": "shots/shared/whole-rear-entry-roof-and-side-support.png",
+        "hash": "sha256:f842090b52c2832daf58197aef201ab17f47f6013fe671984a6b8f60b626d17f"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:1064b12b0fbcc9c7cfb99113e5202d90f73d003c33b199df75f2670e86fb8f4d"
+      }
+    ],
+    "notes": "All eight current placed daylight views show the original roof proportions and rotated geographic outline. The two near sides show the dark steel band directly over the concrete, steel bearing and actuator hardware, and the fitted four-tread rear stair. The north-up view aligns the roof with the source four-corner outline.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=coihueco_heat_telescope_2 --reflections --adaptive-clipping --target-only --bounded-placement",
+    "materialGraphs": {
+      "matgraph:molen.worldgen.material.metal_painted": {
+        "path": "materials/metal_painted.matgraph.json",
+        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+      },
+      "matgraph:molen.worldgen.material.metal_corrugated": {
+        "path": "materials/metal_corrugated.matgraph.json",
+        "hash": "sha256:f2d0648da95df58305679176365fd55b9656f3666312eea610394737e1c5001f"
+      },
+      "matgraph:molen.worldgen.material.metal_stainless_beadblasted": {
+        "path": "materials/metal_stainless_beadblasted.matgraph.json",
+        "hash": "sha256:49b7f5eb3d09b1b8c460f88ecf491ed3884e60717beee0ab540fe78800054aff"
+      },
+      "matgraph:molen.worldgen.material.concrete_plain": {
+        "path": "materials/concrete_plain.matgraph.json",
+        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
+      }
+    },
+    "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+    "placementHash": "sha256:9994f3254c7908596b807c7279bb4c800341b9ad35ded00ea541c4c9a7e798cf",
+    "colorReview": {
+      "status": "passed",
+      "notes": "The side daylight views show pale gray-white cladding and shutters, a light cool-gray roof, a dark charcoal-green steel base band and muted warm-gray concrete. These values fit the broad finish family in the licensed 2012 and 2025 images. Exact HEAT 2 period colors remain estimates."
+    }
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:5cdedecd3725603b3affb833af1a87b0b437f68dc1aa25fe0307edf59c7f5e72",
+    "inputHash": "sha256:eef897284493ff0dd53ed157534c51bc4126981d89c24bb116c86219da6a53c1",
+    "captureReportHash": "sha256:4fa37f22003b258091704b4ec70f91426f7f9aa79e17db5ee7d579a04b8d4d8a",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -53,6 +152,7 @@
       "medium-fi/skyline-late-high.png",
       "medium-fi/silhouette.png",
       "medium-fi/whole-front-shutter-body-and-base.png",
+      "medium-fi/side-pivot-and-foundation-bearings.png",
       "medium-fi/whole-rear-entry-roof-and-side-support.png",
       "medium-fi/whole-enclosure-skyline.png",
       "medium-fi/whole-enclosure-district.png",
@@ -63,134 +163,278 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Personally inspected all23 current medium-fi frames: noon/late economy/high street/block/skyline, silhouette, front/back details, four authored LODs and transitions. Whole enclosure/roof/base/closed entries and stowed telescope shutter/hydraulic supports retained at208/308/652/684triangles. Panel joints/shutter seams/handles and ram curvature simplify with distance. Small scientific enclosure appropriately tiny at skyline; synthetic neighboring houses are capture context only."
+    "inspectedFrameHashes": [
+      {
+        "path": "medium-fi/street-noon-economy.png",
+        "hash": "sha256:264d47cabd08be601ddbe7f06e312e436d2c5eb24d6f884394f50f7597150786"
+      },
+      {
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:5f7596440a719ed360bc031f8fba505fa65e70f44da379122f180d9d57baa8c6"
+      },
+      {
+        "path": "medium-fi/street-late-economy.png",
+        "hash": "sha256:a484f9140e963717b37386073df51a19ff3bd5edb418a24ea072072839b0e7f3"
+      },
+      {
+        "path": "medium-fi/street-late-high.png",
+        "hash": "sha256:cfde6bfad1b424594ea0de22afd147000ff92f0b42676b10de0c1e058cc4c752"
+      },
+      {
+        "path": "medium-fi/block-noon-economy.png",
+        "hash": "sha256:56952dea981466697307c1522adee21af1493b30a5a44b0eb3ae782bfab5a6ad"
+      },
+      {
+        "path": "medium-fi/block-noon-high.png",
+        "hash": "sha256:c716424802e05f2cb680d076491b29b466f2f18c8e66f7783eee24628045e2ba"
+      },
+      {
+        "path": "medium-fi/block-late-economy.png",
+        "hash": "sha256:a7fc6adea45c1e521b76f59656c990134cf3e65f97f0b4ae92321d940bee07c0"
+      },
+      {
+        "path": "medium-fi/block-late-high.png",
+        "hash": "sha256:676b6712cefd9d2f2d712414fafdab15632de42ee51ee3e55008383a1ca96a92"
+      },
+      {
+        "path": "medium-fi/skyline-noon-economy.png",
+        "hash": "sha256:6163983d078e8b4635bcaa92b64f0605a510e9cb83497899c6e08e513e9253d5"
+      },
+      {
+        "path": "medium-fi/skyline-noon-high.png",
+        "hash": "sha256:e9a06acc2dba704fbaae97f44f7bb9c97cf91695313f07b75c5888cb6ca0f917"
+      },
+      {
+        "path": "medium-fi/skyline-late-economy.png",
+        "hash": "sha256:0425373ec1aa72dfaf0e1a1e49e180e020e406184709fe6c20ca39de19821b22"
+      },
+      {
+        "path": "medium-fi/skyline-late-high.png",
+        "hash": "sha256:047924ba931089682a762551e495d5c19a51e7e6a5d1e6647bfd6cc417c4156b"
+      },
+      {
+        "path": "medium-fi/silhouette.png",
+        "hash": "sha256:ac9353458631df6930c4eddde872857b31c64385785deda158b20b3a6d6645b5"
+      },
+      {
+        "path": "medium-fi/whole-front-shutter-body-and-base.png",
+        "hash": "sha256:150a821bcecc35e2f8307d3219a83e6e87df5030148e6792bc9f44072646bad1"
+      },
+      {
+        "path": "medium-fi/side-pivot-and-foundation-bearings.png",
+        "hash": "sha256:86e02673d764e65ccc1ddc5655b5ab98f31e48ef71c0bd326fea82c936b49945"
+      },
+      {
+        "path": "medium-fi/whole-rear-entry-roof-and-side-support.png",
+        "hash": "sha256:00949dfeb5b2ebab441b52cd7436053642b2d31270dcff5717d2bb1dd713eda8"
+      },
+      {
+        "path": "medium-fi/whole-enclosure-skyline.png",
+        "hash": "sha256:0961668d7e84da9d5a3cdf8baaf978a19b30f6eba7ae561e06b0af0ce1ead99f"
+      },
+      {
+        "path": "medium-fi/whole-enclosure-district.png",
+        "hash": "sha256:7c77de2b54dab86bddc35c54237883c79ef6884320527bd1f76d49de8a0b0ec7"
+      },
+      {
+        "path": "medium-fi/whole-enclosure-street.png",
+        "hash": "sha256:0fb76e19a9c5e1559353658c76cf79bbe2f5364c77c01c0a85f1407626dab754"
+      },
+      {
+        "path": "medium-fi/whole-enclosure-closeup.png",
+        "hash": "sha256:a55268bf0c41225065b459904215025077ede3a580996b7183d1f6e269866cf9"
+      },
+      {
+        "path": "medium-fi/transition-skyline.png",
+        "hash": "sha256:6141bf0845211c54292dcbdee410f32e7acd0e397bee0964735301aa0593ee38"
+      },
+      {
+        "path": "medium-fi/transition-district.png",
+        "hash": "sha256:c716424802e05f2cb680d076491b29b466f2f18c8e66f7783eee24628045e2ba"
+      },
+      {
+        "path": "medium-fi/transition-street.png",
+        "hash": "sha256:3b6d0abeb113f01cbdda62427cac39d1618dbede50e1b00b5c2e9b428464ff95"
+      },
+      {
+        "path": "medium-fi/transition-closeup.png",
+        "hash": "sha256:055c3f92c7d202d34ea2e2be944e2d95923b52be3c22047a8ff157f2a4348c22"
+      }
+    ],
+    "notes": "All 24 distance, silhouette, detail and transition frames were inspected. The shutter grooves and rod profile soften with distance while the pale low shell and dark lower band stay distinct. At street and closeup the attached side hardware and rear steps remain readable. The sharp untextured skyline silhouette keeps the same parked pose.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=coihueco_heat_telescope_2"
   },
-  "captureReportHash": "sha256:bfec0f479f0d23b57dd6b57c4a3b50961e0c3cb902538d9913394012abdda096",
+  "captureReportHash": "sha256:0220d300dd9bd45f75bf1adfe6a6037eefa697ca3712298106be829f8acbeab1",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:b1cc7420ab90bf7c0a61915b69a2bb6adc57efb90d26ccabec1b480e05db06c2",
+    "inputHash": "sha256:eef897284493ff0dd53ed157534c51bc4126981d89c24bb116c86219da6a53c1",
+    "placementId": "coihueco-heat-telescope-2",
+    "placementHash": "sha256:9994f3254c7908596b807c7279bb4c800341b9ad35ded00ea541c4c9a7e798cf",
+    "placementStatus": "preview",
     "mapGeometryHash": "sha256:8164c2589f90e3c8150f7a7fcf0ba35f9a95a0b984bac2a300e90ff5a075920f",
+    "placementFrame": {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:1064b12b0fbcc9c7cfb99113e5202d90f73d003c33b199df75f2670e86fb8f4d"
+    },
+    "boundedTransformMaxErrorMeters": 0.0000017093350788144335,
     "terrain": {
       "path": "terrain-grid.json",
       "hash": "sha256:8f9719f1685560c043b4689d89818d306289db21d737fef3261b69a463fd77ac",
       "descriptorHash": "sha256:8b8f7b41e20ce54594aa7e13811a25fd040f03d135989ec6917a1617576d4467",
       "heightfieldHash": "sha256:f1abad282c81342e292e4f412b216f698902211f3891fc8c25bc356a74a658bc",
-      "sourceFieldUnchanged": true,
-      "originalFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 2,
       "datumElevationMeters": 1683.3989,
-      "absoluteHeightRangeMeters": [
-        1651.6729,
-        1690
+      "deliveredTilePixelSpacingMeters": 3.9079133764662894,
+      "rawTiles": 2,
+      "rawTilesVerified": 2,
+      "rawTileSourceHashes": [
+        {
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10048/19801.png",
+          "sha256": "sha256:48098752f840acb3e2fcf087509e6e29734d00b57728d194fa1007582106f7f3"
+        },
+        {
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10049/19801.png",
+          "sha256": "sha256:d2d5e9b0ad6bf60727c7a9c288476f7266424ab19c0108222df7446d6559adbe"
+        }
       ],
-      "heightmapRoundTripMaxErrorMeters": 0.0003139737127639819,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
       "gradeApproximate": true,
       "verticalRegistrationVerified": false,
-      "observedSourceGrade": "Original grade meets/locally changes lower foundation exposure; full casing/roof/shutter/support remain visible."
+      "observedSourceGrade": "Both archived public-domain source tiles match the recorded hashes. The draft treads and bottoms were checked against 1,764 reconstructed samples per unchanged terrain footprint. The 0.13 m stair support base is below the lowest sampled source grade. The actual historic threshold and terrain remain approximate."
     },
+    "groundLifecycle": {
+      "applicable": false,
+      "unchanged": true
+    },
+    "rendererUnloadPassed": true,
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Original way213400126/four native corners/anchor and signed body axis unchanged. Independent256m129x129field/16641heights/2rawtiles/datum1683.3989m fixed before floor/sections/geometry. Personally inspected original unmasked field. Original grade meets/locally changes lower foundation exposure; full casing/roof/shutter/support remain visible. No field/frame/floor/section cut/mask/flatten/refetch/reframe/refit. Native2013 footprint approximates2018phase; orientation/optical facing and vertical registration remain unsurveyed estimates."
+    "notes": "The undated bounded preview uses named OpenStreetMap way 213400126, its original four corners and exact expected transform. The terrain contact stays at the center of the mapped enclosure. The stair, fixture profile and brackets fit the original overall bounds. The underlying ground remains through mounting and unload."
   },
   "fidelityReview": {
     "target": "medium-fi",
     "status": "passed",
     "scope": "whole-independent-HEAT-tiltable-telescope-way213400126-2018",
-    "notes": "Whole independent Coihueco HEAT 2 telescope enclosure including level parked steel telescope housing/full roof/closed optical shutter, concrete foundation/heavy steel baseplate, estimated side pivot/hydraulic supports and rear service entry/steps. Operator text supports three tiltable steel telescope housings/concrete foundation/heavy baseplate/hydraulic mechanism and adjacent service container. Telescope parked level0degree daytime pose, closed shutters; observing29degree tilt not animated/claimed present. Exact height/roof/pivot/ram/facade/finish/facing estimated with1.5m height/component uncertainty. Unnamed service container association descriptive, exact interior function unverified. No wholeHEAT/observatory proxy."
+    "notes": "The complete HEAT 2 shell follows the named native four-corner outline and the level enclosure is parked with its optical shutters closed. The corrected dark steel plate sits directly on concrete and carries the casing. Both schematic pivot brackets and hydraulic links meet their intended steel and concrete bearings. Four rear treads preserve the established approach length and use equal 0.154 m rises above the approximate native slope. Exact actuator, trim and door hardware remain estimates."
   },
   "imageryReview": {
-    "policy": "qualla-public-domain-imagery@1",
-    "status": "not-used",
-    "imageryUsed": false,
-    "scope": "no-reference-imagery-used",
-    "notes": "Qualla first27families/0conflicts; all photographs/figures/diagrams/plans unused. Questionable PD-self tank image skipped without source questions or metadata repairs. Native original OSM numeric four-corner footprint and operator2015written construction facts only; ODbL attribution retained."
+    "status": "compared-open-reference",
+    "imageryUsed": true,
+    "geometryAuthoredFromImagery": false,
+    "notes": "The licensed 2012 and 2025 HEAT daylight views provide a broad family comparison for the pale shell, closed aperture and darker platform on concrete. The operator written description establishes the level parked pose. The tilted photographs do not independently resolve the exact hardware or earlier finish of this specific unit."
   },
   "primaryFactsReview": {
     "status": "passed",
     "method": "primary-facts-only",
     "imageryUsed": false,
-    "evidenceHash": "sha256:65396e685b142b4b135458cb65643b03798547c48d24593622626f03243b5392",
+    "evidenceHash": "sha256:b29581e5a04aca931c1dbfef79f782979325a0a4d58925db24f06244fb078476",
     "notes": "Whole independently located native four-corner enclosure. Telescope level parked pose and hydraulic/heavy-base/steel-housing construction from operator text; adjacent unnamed service function descriptive. Height/mechanics/finish/facing/grade estimates explicit; all imagery unused, parent still unfinished.",
-    "inputHash": "sha256:43d994cea6c24208f667de26544c6c52f515763bfa317a74a7819e2e1703995e"
+    "inputHash": "sha256:eef897284493ff0dd53ed157534c51bc4126981d89c24bb116c86219da6a53c1"
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:3af9311284553c905c4af444ff197174233da6a2e85be0815cd7a7e48a95b889",
+    "recipeHash": "sha256:d54a63665399d3d05be1c26d9943b4f5448d56d752aeada81362af51e0092f1c",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:580991c3fc0bce9ab6aa945319c78d2045af84078238fd2bfd42fa4ad49db146",
-        "bytes": 21796,
-        "gzipBytes": 4389,
-        "triangles": 208,
-        "cpuBytes": 16728,
-        "gpuBytes": 16728,
+        "hash": "sha256:93bdda1e92a8ef2eb02f83a9c69decdae51833518aeea5cd70f934bb1e1f7d3d",
+        "bytes": 26116,
+        "gzipBytes": 5244,
+        "triangles": 268,
+        "cpuBytes": 21048,
+        "gpuBytes": 21048,
         "errorMeters": 0.15,
         "drawCalls": 4
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:c838117e8bc02302afca791dd2c5afac1f4e2475c930fa6191f40f1c5419e238",
-        "bytes": 29384,
-        "gzipBytes": 6402,
-        "triangles": 308,
-        "cpuBytes": 24312,
-        "gpuBytes": 24312,
+        "hash": "sha256:50f7ac44887489d514d1e04be5ed2ff60e2df828bfc9e30425e574cb3e7f6a76",
+        "bytes": 33704,
+        "gzipBytes": 7257,
+        "triangles": 368,
+        "cpuBytes": 28632,
+        "gpuBytes": 28632,
         "errorMeters": 0.08,
         "drawCalls": 4
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:72eb193f0569e41260e3618a61c19ef07ba6fdba1187f908b1790fb1112493a3",
-        "bytes": 55644,
-        "gzipBytes": 11117,
-        "triangles": 652,
-        "cpuBytes": 50568,
-        "gpuBytes": 50568,
+        "hash": "sha256:84288fa9ae8315bc8460c502d55629a6888f8cafdcc4af11906fd7d2167dbca8",
+        "bytes": 59964,
+        "gzipBytes": 11927,
+        "triangles": 712,
+        "cpuBytes": 54888,
+        "gpuBytes": 54888,
         "errorMeters": 0.03,
         "drawCalls": 4
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:37691d5cdaa078defbb4968d60e987a22351eaa9b5c71670cb531a715c8f0caf",
-        "bytes": 57564,
-        "gzipBytes": 11554,
-        "triangles": 684,
-        "cpuBytes": 52488,
-        "gpuBytes": 52488,
+        "hash": "sha256:3dc17cca6e750bf112763d9a31739d7f4e171ba0456e083c89199924efe254f9",
+        "bytes": 61884,
+        "gzipBytes": 12375,
+        "triangles": 744,
+        "cpuBytes": 56808,
+        "gpuBytes": 56808,
         "errorMeters": 0.001,
         "drawCalls": 4
       }
     ]
   },
   "validation": {
-    "completed": true,
     "exactSourceRegeneration": true,
-    "assetInspectVerified": true,
+    "runtimeImportVerified": true,
     "mediumFiAudit": "passed without findings",
-    "currentFramesInspected": 37,
     "activePlacement": "coihueco-heat-telescope-2",
-    "storyAnnotation": "linked-and-repeat-verified",
-    "sceneValidation": true,
-    "simulationTicks": 30,
-    "stateHash": "sha256:79c02345c1052265406ed48cb2fd0f6ec7fe7f58fa0a05b5cafe499420d18cb2",
-    "sharedCaptureScope": "Whole independent Coihueco HEAT 2 telescope enclosure with complete original footprint/body/roof/base/closed entry/level parked telescope shutter and estimated hydraulic/pivot support. Parent Pierre Auger Observatory still unfinished.",
-    "viewingDate": "2018-08-31",
-    "historicalDatePlacementVerified": true,
-    "storySyncGroup": "auger-four-heat",
-    "storySyncChanged": 1,
-    "storyRepeatChanged": 0,
-    "storyIntegrityVerified": true,
-    "originalFieldViewsInspected": 1
+    "portableReplayStateHash": "sha256:79c02345c1052265406ed48cb2fd0f6ec7fe7f58fa0a05b5cafe499420d18cb2",
+    "currentFramesInspected": 40,
+    "geometry": [
+      {
+        "name": "source",
+        "hash": "sha256:b8c8f110c8b11669c40a5e67da3930574efd613cd62635bad23921255ab349c0",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 4
+      },
+      {
+        "name": "import",
+        "hash": "sha256:74d8f44492e1fc9f373f909a9b94108f06b1947b4723a55cc52a523608305bee",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 4
+      },
+      {
+        "name": "skyline",
+        "hash": "sha256:93bdda1e92a8ef2eb02f83a9c69decdae51833518aeea5cd70f934bb1e1f7d3d",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      },
+      {
+        "name": "district",
+        "hash": "sha256:50f7ac44887489d514d1e04be5ed2ff60e2df828bfc9e30425e574cb3e7f6a76",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      },
+      {
+        "name": "street",
+        "hash": "sha256:84288fa9ae8315bc8460c502d55629a6888f8cafdcc4af11906fd7d2167dbca8",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      },
+      {
+        "name": "closeup",
+        "hash": "sha256:3dc17cca6e750bf112763d9a31739d7f4e171ba0456e083c89199924efe254f9",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      }
+    ],
+    "sourceGeometryReviewHash": "sha256:dc6f8734d497b73db5587b3c698caa4d0fd9f07f60fd036bdf804da491f8929a"
   },
   "limitations": [
     "Whole independent Coihueco HEAT 2 telescope enclosure/all4originalcorners/full roof/all walls/base. Level stowed steel telescope housing, heavy baseplate/concrete foundation, estimated pivot and hydraulic support, closed optical shutter and rear service door. Heights/mechanical detail/facade/finish are estimates; all imagery unused. No compositeHEAT/wholeobservatory proxy.",
@@ -198,6 +442,51 @@
     "Independent256m129x129original field16641heights/2rawtiles/datum1683.3989m/range1651.6729..1690m fixed before floor/sections/geometry. Floor.2m/foundation-.6m and original sections chosen once after field; no cut/mask/flatten/refetch/reframe/refit. Host vertical registration remains approximate; no surveyed contact claimed.",
     "Concrete foundation to.55m/heavy steel baseplate to.95m/casing bottom.95m/roof4.65..4.75m; illustrative side pivot cylinders/hydraulic supports, closed front optical shutters and rear service entry included. No live tilting animation, internal optics/electronics/RFI/pointing accuracy claim. Hardware geometry dimensions/positions are estimates.",
     "Qualla first27families/0conflicts; every photo/figure/diagram/plan unused. Questionable PD-self tank photograph skipped without questions or metadata repairs. ODbL original native numerical outlines and primary written facts only, no imagery approval claimed.",
-    "Four detail levels retain whole enclosure/roof/base/closed entry and telescope shutter/hydraulic support where applicable. Panel joints/vents/hinges/ram curvature/handles simplify with distance. Independent asset and placement, no compositeHEAT or wholeobservatory proxy; parent still unfinished."
-  ]
+    "Four detail levels retain whole enclosure/roof/base/closed entry and telescope shutter/hydraulic support where applicable. Panel joints/vents/hinges/ram curvature/handles simplify with distance. Independent asset and placement, no compositeHEAT or wholeobservatory proxy; parent still unfinished.",
+    "The enclosure depicts a horizontal parked pose. Exact finish, original rear stair construction, and hydraulic fixtures are schematic estimates.",
+    "The rear stair is fitted to the retained approximate terrain. Its historical threshold and exact tread-to-ground fit are unsurveyed."
+  ],
+  "sourceReview": {
+    "reviewedOn": "2026-12-17",
+    "references": [
+      {
+        "title": "HEAT 2, OpenStreetMap way 213400126",
+        "author": "OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/way/213400126",
+        "licenseUrl": "https://www.openstreetmap.org/copyright",
+        "allowedUse": "ODbL numerical geographic data",
+        "usage": "Verifies the complete four-corner numerical outline and independently named 2013 enclosure."
+      },
+      {
+        "title": "The Pierre Auger Cosmic Ray Observatory",
+        "author": "Pierre Auger Collaboration",
+        "url": "https://arxiv.org/abs/1502.01323",
+        "allowedUse": "Published written and numerical facts",
+        "usage": "Describes the anchored concrete-filled steel plate, attached steel enclosure and hydraulically tilted instruments parked horizontally. Figures, plans and photographs were excluded."
+      },
+      {
+        "title": "Vista HEAT Coihueco, 2025",
+        "author": "Beatriz.V1.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Vista-HEAT-Cohihueco.2025.jpg",
+        "date": "2025-05-30",
+        "allowedUse": "CC BY-SA 4.0",
+        "usage": "Open visual family comparison for the three pale HEAT shells and contrasting lower supports in the compound."
+      },
+      {
+        "title": "HEAT close daylight exterior, 16 April 2012",
+        "author": "Robycol03",
+        "url": "https://commons.wikimedia.org/wiki/File:Roberta_colallillo_05_auger_heat.jpg",
+        "date": "2012-04-16",
+        "allowedUse": "CC BY-SA 4.0",
+        "usage": "Open comparison for the pale shutter, dark platform and concrete at one unidentified tilted HEAT housing."
+      },
+      {
+        "title": "Mapzen Terrarium elevation tiles z15 x10048–10049 y19801",
+        "author": "Mapzen and USGS SRTM",
+        "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "allowedUse": "Public-domain elevations, USGS SRTM",
+        "usage": "Both exact archived raw tiles verify against the retained local grid. The delivered pixel spacing oversamples the elevation source."
+      }
+    ]
+  }
 }

@@ -2,14 +2,15 @@
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.coihueco_communications_tower",
   "status": "completed",
-  "reviewedOn": "2026-11-01",
+  "reviewedOn": "2026-12-17",
   "reviewedBy": "Codex",
-  "inputHash": "sha256:52352f71758709ec623cc7c25d6b3637ec522f66bdd3e79cea28b83d812dd02a",
-  "sourceHash": "sha256:2319da095d813aae9186cf364ae44fc6a178661a6a560e78889908809a8fcdaf",
-  "runtimeHash": "sha256:70aaef68cbfdb12831478cb7cfe4d15c0c00058944daecffbb5affe4c743f162",
+  "inputHash": "sha256:af91b6395c0cdfbe4b65829ed7c3b949191742418461a18aaf16fc6f419601ba",
+  "sourceHash": "sha256:3daac4fee8fab67effd5a8ad8c60da53705cd4bf3bed5acb238c3ded3a31c69d",
+  "runtimeHash": "sha256:6f32dda0525acb4ec9ecd8af3cc66bc753afab7a4ea29953cfa69a93488ef981",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:b687cb0ce00072100a9720ea173ad78f6e8b4cd38bf939b73d0678e7b60210b3",
+    "inputHash": "sha256:af91b6395c0cdfbe4b65829ed7c3b949191742418461a18aaf16fc6f419601ba",
+    "captureReportHash": "sha256:1dcd57493ccd9372aa50447028905a80718cc233ec01d4617687475c9f7dbadc",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -19,11 +20,43 @@
       "shots/upper-array-and-platforms.png",
       "shots/lower-lattice-ladder-and-three-footings.png"
     ],
-    "notes": "Personally inspected all7 current portable frames, including four complete turntables plus upper-array and lower-footing details. Whole three-legged lattice, complete full-height mast, original 11antennas/ladder/platforms/three concrete footings retained. Red-white framing and neutral antennas readable. Detail cameras crop portions intentionally; complete turntables establish full model. Exact lattice/brackets/paint/platform profiles remain estimates."
+    "inspectedFrameHashes": [
+      {
+        "path": "preview.png",
+        "hash": "sha256:4c4e15a6c732b1837bc8dc58cc41c05c326cd57b8cd7499cb910f0285559d057"
+      },
+      {
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:af4312c4e551fa0492a615074a69925285ca647b084a0ae1903c942aeb47910a"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:0bd779b78f8988ce29b2324a38c965d071b59e0d749d80a992c68d30e25d78f7"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:945b50b1741a1034b6bea4f3c1a4a9f2f9544bd50f8fbc8f546008393a4e0d12"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:1350b4d74a601d81e9433aa16dbf33ca502891fb1c6c9205fcf5e80252084e63"
+      },
+      {
+        "path": "shots/upper-array-and-platforms.png",
+        "hash": "sha256:1d44268c43bf574c966a8a54507be83fedaea5c601cc11e1f290f8160e775fb7"
+      },
+      {
+        "path": "shots/lower-lattice-ladder-and-three-footings.png",
+        "hash": "sha256:702a7056464dd801f53e64ee89695b0c8857659e4a8f58238555c479f97b3cc9"
+      }
+    ],
+    "notes": "The preview and all four turntable angles show the complete triangular steel lattice and the narrow clear gaps between antenna housings. The upper detail shows both pale panel banks, the antenna mounts, dishes and platform edges. The lower detail shows the lattice, caged ladder and concrete pads under the sunlit and shaded legs.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=coihueco_communications_tower --reflections --antialias --fit-shadows"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:63fbad41fdcb05da14cbbd8a292b4691aba3970a262d2fa3620319d991561f47",
+    "inputHash": "sha256:af91b6395c0cdfbe4b65829ed7c3b949191742418461a18aaf16fc6f419601ba",
+    "captureReportHash": "sha256:9203712728ef33017a90e706b3e854b17d3fa68723eb2f78f3c42e575218a1cc",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -33,11 +66,63 @@
       "shots/shared/lower-lattice-ladder-and-three-footings.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Personally inspected all7 current shared-material frames including north-up original tower point/derived equipment review envelope. Whole tower/antenna array/lattice/footings match original point and north-east axes. Painted steel, gray antennas, brushed supports and concrete bindings work. Derived8m review square is not surveyed footing outline. Upper/lower details crop the opposite end as expected; shared whole turntables show complete asset."
+    "inspectedFrameHashes": [
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:4be4c07ab4494001c6ae58dd9905e0e414ef5abec43ee877655d3d2b43127484"
+      },
+      {
+        "path": "shots/shared/angle-1.png",
+        "hash": "sha256:14e40d65adfd99ce3e64b62ab2734e9f77fc7e133fbd8c77f4dfb06b8b856c7b"
+      },
+      {
+        "path": "shots/shared/angle-2.png",
+        "hash": "sha256:5bfb5c9e00d959b7e97e13b8eec396626b3142464b361c7bcc44bc9336fe41b2"
+      },
+      {
+        "path": "shots/shared/angle-3.png",
+        "hash": "sha256:e752665225b4924c762209c9b345bc0d9b63744d492f9929fc78f321616e03cb"
+      },
+      {
+        "path": "shots/shared/upper-array-and-platforms.png",
+        "hash": "sha256:58e812c5080a5c25397510b3f81e7c6f7189a7ccbae39b9ee6a757da7cde33ba"
+      },
+      {
+        "path": "shots/shared/lower-lattice-ladder-and-three-footings.png",
+        "hash": "sha256:cbcd0b0a9cedc82ae876e37f78a040a9d40e1e71ab4637dfd2f45a3ea2e1b053"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:f535ce86329a7894467d9af0609ab749a14930e6f6cd66840902e8063c8bad1a"
+      }
+    ],
+    "notes": "All four material turntable angles retain the open lattice and visibly separate the warm painted steel, pale antenna panels, darker support brackets and gray concrete. The upper detail shows both dish orientations and the close junctions. The lower detail shows the ladder and attached footings. The north-up frame locates the tower within the derived 8 m equipment envelope.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=coihueco_communications_tower --reflections --adaptive-clipping --target-only --bounded-placement",
+    "materialGraphs": {
+      "matgraph:molen.worldgen.material.metal_painted": {
+        "path": "materials/metal_painted.matgraph.json",
+        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+      },
+      "matgraph:molen.worldgen.material.metal_stainless_beadblasted": {
+        "path": "materials/metal_stainless_beadblasted.matgraph.json",
+        "hash": "sha256:49b7f5eb3d09b1b8c460f88ecf491ed3884e60717beee0ab540fe78800054aff"
+      },
+      "matgraph:molen.worldgen.material.concrete_plain": {
+        "path": "materials/concrete_plain.matgraph.json",
+        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
+      }
+    },
+    "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+    "placementHash": "sha256:6efabcc47c78880f9c4d4983090d0941ad35eec2d6b55d030fcfbf186fa58433",
+    "colorReview": {
+      "status": "passed",
+      "notes": "The brighter shared-material side shows muted red and warm off-white lattice bays. Shaded framing is cooler, while the panel housings stay pale gray and the stainless supports darker. The written specification establishes red and white; the 2025 CC BY-SA site view supports the pale housings. Exact historical paint hues and band intervals are approximate."
+    }
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:e831745a2a618b37c6f29269eab8574e0c2afbba003c72635e8c766676bfd410",
+    "inputHash": "sha256:af91b6395c0cdfbe4b65829ed7c3b949191742418461a18aaf16fc6f419601ba",
+    "captureReportHash": "sha256:859195f772b8d915f2e1de0199081376efd24f8bc0563b8ed43ba8886dcf73d2",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -63,135 +148,270 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Personally inspected all23 current medium-fi frames across noon/late economy/high street/block/skyline, silhouette, details, four authored LODs and transitions. Whole full-height three-leg support structure and every original antenna retained at660/2216/3396/3556triangles. Skyline simplifies crossbraces, ladder rungs/cages/brackets and dish curvature; closeup retains these. Very thin lattice naturally fades in skyline; synthetic houses are capture context only. Some detail views and Coihueco authored LOD framing crop the very top; complete turntables and mesh checks establish full top/antennas."
+    "inspectedFrameHashes": [
+      {
+        "path": "medium-fi/street-noon-economy.png",
+        "hash": "sha256:903ecf2695a79c0cab172dd540a81816227b6366757cd0ad53ed23c904f99f8c"
+      },
+      {
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:94e10409023b9c225fcc839f64a8d6e9fc20cddae28e335fbf6bd407b0ed589e"
+      },
+      {
+        "path": "medium-fi/street-late-economy.png",
+        "hash": "sha256:20abb7f6c6e86f34e84ee09d69fac1d82108d97d5fc1bf01f4749f22a8ae7696"
+      },
+      {
+        "path": "medium-fi/street-late-high.png",
+        "hash": "sha256:fc50c25e3d6216de9ce4c889083fee1ccda121aa44cf5b9c38d9ea0d5a45e17f"
+      },
+      {
+        "path": "medium-fi/block-noon-economy.png",
+        "hash": "sha256:b9001273f6e1a7dae325659d77c8602dea8df68cec80c5250e27c947ca8b870e"
+      },
+      {
+        "path": "medium-fi/block-noon-high.png",
+        "hash": "sha256:647ff96ae7f7d4489654865be8a80297e087a47d1460697b0e322eb9307c330e"
+      },
+      {
+        "path": "medium-fi/block-late-economy.png",
+        "hash": "sha256:e712db97da55708fc9ebee3cd8c4dba5e85a58033f1a26be0f48d76630280b09"
+      },
+      {
+        "path": "medium-fi/block-late-high.png",
+        "hash": "sha256:2dc6879b4c14bbb5b050243972a44c1bd99f5862e763a1aa3f016ce80e224200"
+      },
+      {
+        "path": "medium-fi/skyline-noon-economy.png",
+        "hash": "sha256:e5aaaa118b7358b5532dbd360cb3b1fe1dbd5bf241594b07830533a2eb4e8dee"
+      },
+      {
+        "path": "medium-fi/skyline-noon-high.png",
+        "hash": "sha256:dcb4783250fb0eba19e11e68c3ea5936dc7c7611376a4f998679e68a7fdc653c"
+      },
+      {
+        "path": "medium-fi/skyline-late-economy.png",
+        "hash": "sha256:926a0769cb1d5abdadde1a641e4564e503a1e8cd68b8b348f701640221d0346f"
+      },
+      {
+        "path": "medium-fi/skyline-late-high.png",
+        "hash": "sha256:cc2ccc983ca94e61bfecfdd40341dc8597b44ebbe9ca05fff5bbb052edbe60f6"
+      },
+      {
+        "path": "medium-fi/silhouette.png",
+        "hash": "sha256:943a99271883e9e16c7f0815d3d9e958ff8f456b011ed4abea3f4d156884dd49"
+      },
+      {
+        "path": "medium-fi/upper-array-and-platforms.png",
+        "hash": "sha256:d44ed94e3006d89849a5ca65718b91e609ae47493e6cc8ad27629b84c9f7e202"
+      },
+      {
+        "path": "medium-fi/lower-lattice-ladder-and-three-footings.png",
+        "hash": "sha256:71d1767910828fbc73a8f39f46f36f27e57ad54191c435516c5f13ecdcc285ec"
+      },
+      {
+        "path": "medium-fi/whole-tower-skyline.png",
+        "hash": "sha256:0d3f7c477e898508a02c8db310c93d3658bb6f4a73b4c721ca55b0703b44a5e2"
+      },
+      {
+        "path": "medium-fi/whole-tower-district.png",
+        "hash": "sha256:1bd0ec5ba6be47d6bc09ea842a27acba3689d9b0115685611d9cb0c6df6b8297"
+      },
+      {
+        "path": "medium-fi/whole-tower-street.png",
+        "hash": "sha256:c978cfbacfa762f7e942c72972e4b4b31fb904e0a028f10cf6d7bbf013d3d158"
+      },
+      {
+        "path": "medium-fi/whole-tower-closeup.png",
+        "hash": "sha256:669567334a32f81153ec2df546016438a7e1237fb05c0183743a1a4c62f07458"
+      },
+      {
+        "path": "medium-fi/transition-skyline.png",
+        "hash": "sha256:f785f44b85614b222c310c0b26e93cd6cb17de3f58231eda9cb69b246bceb380"
+      },
+      {
+        "path": "medium-fi/transition-district.png",
+        "hash": "sha256:647ff96ae7f7d4489654865be8a80297e087a47d1460697b0e322eb9307c330e"
+      },
+      {
+        "path": "medium-fi/transition-street.png",
+        "hash": "sha256:d66c4864cc09a9cd98245ad559a92b65152831806fb7e8afe699919a9da9a951"
+      },
+      {
+        "path": "medium-fi/transition-closeup.png",
+        "hash": "sha256:41d320f4f165f14c1c3d093d1a862928badc7f79f90ad2faf1cb48dc54c02c8b"
+      }
+    ],
+    "notes": "All 23 current frames were inspected. The street and block noon and late-afternoon comparisons keep the open steel silhouette, warm paint bands and pale panel banks visible, with naturally reduced contrast at skyline distance. The corrected four whole-model cameras include the mast tip and footings. All four transitions retain the tower height and major antenna forms. Geometry and draw counts are 964, 2196, 3760 and 3920 triangles at four draws for every level.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=coihueco_communications_tower"
   },
-  "captureReportHash": "sha256:b687cb0ce00072100a9720ea173ad78f6e8b4cd38bf939b73d0678e7b60210b3",
+  "captureReportHash": "sha256:1dcd57493ccd9372aa50447028905a80718cc233ec01d4617687475c9f7dbadc",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:622c41333dd1a71ba09dcc618000b80e54bb39a014ee4b45d5dd745971b66148",
+    "inputHash": "sha256:af91b6395c0cdfbe4b65829ed7c3b949191742418461a18aaf16fc6f419601ba",
+    "placementId": "coihueco-communications-tower",
+    "placementHash": "sha256:6efabcc47c78880f9c4d4983090d0941ad35eec2d6b55d030fcfbf186fa58433",
+    "placementStatus": "preview",
     "mapGeometryHash": "sha256:eebc4574bc5d8d251ca3f655b1e57fb7dd68f9167f42b1d8d1c90b8472c3f3bb",
+    "placementFrame": {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:f535ce86329a7894467d9af0609ab749a14930e6f6cd66840902e8063c8bad1a"
+    },
+    "boundedTransformMaxErrorMeters": 0.00000286102294921875,
     "terrain": {
       "path": "terrain-grid.json",
       "hash": "sha256:e86316bc6453c15f13e3e93ddcc1d656ae6916a3efe72ce7d458f37b8b84a0f1",
       "descriptorHash": "sha256:988b1f20dcca3298ce8fe40330441a90ecf2c049390b397f92750a345c49f295",
       "heightfieldHash": "sha256:dfd514af64aed1c39e7ee67d1b64ed8bd6b29cb2143c54d20d61ad35f7ddc151",
-      "sourceFieldUnchanged": true,
-      "originalFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 1,
       "datumElevationMeters": 1689.3473,
-      "absoluteHeightRangeMeters": [
-        1671.5874,
-        1697.6834
+      "deliveredTilePixelSpacingMeters": 3.90786793763993,
+      "rawTiles": 1,
+      "rawTilesVerified": 1,
+      "rawTileSourceHashes": [
+        {
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10048/19801.png",
+          "sha256": "sha256:48098752f840acb3e2fcf087509e6e29734d00b57728d194fa1007582106f7f3"
+        }
       ],
-      "heightmapRoundTripMaxErrorMeters": 0.00021442642218971741,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "originalFieldCaptureScope": "lower-lattice-and-three-footings-camera",
-      "groundCutoutApplied": false,
       "gradeApproximate": true,
       "verticalRegistrationVerified": false,
-      "observedSourceGrade": "Original source grade meets or partly obscures the lower footing edges with variable exposure among the three supports. Lower lattice/footings remain visible; exact grade contact unsurveyed."
+      "observedSourceGrade": "The retained lower-terrain view shows low concrete pads abutting the pale local grade, with variable side exposure around the legs. Native terrain sampling and registration are approximate. The SHA-256 of the archived public-domain z15 raw input matches the recorded terrain-grid source."
     },
+    "groundLifecycle": {
+      "applicable": false,
+      "unchanged": true
+    },
+    "rendererUnloadPassed": true,
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Original operator2005 WGS84UTM19South point 445337,6114106 fixes independent anchor and north-east body frame. Independent256m129x129field/16641heights/1rawtiles/datum1689.3473m fixed before floor.3m/footings-.6..+.3m/body sections. Personally inspected original unmasked field at three footings/lower lattice. Original source grade meets or partly obscures the lower footing edges with variable exposure among the three supports. Lower lattice/footings remain visible; exact grade contact unsurveyed. No field/frame/floor/mainsection cut/mask/flatten/refetch/reframe/refit. Document absolute site altitudes not used to fit DEM. Source grade/vertical registration approximate."
+    "notes": "The bounded undated preview uses the July 2005 recorded site location UTM 19H 445337 m east and 6114106 m north. The specification gives an earlier design point about 13 m west. The existing placement and fixed heading use the later inventory location. The exact source bounds are preserved and the base ground mesh is retained through mounting and unload. The 8 m equipment envelope is an approximate review control."
   },
   "fidelityReview": {
     "target": "medium-fi",
     "status": "passed",
     "scope": "whole-independent-coihueco-communications-tower-original2005inventory-approximate2018",
-    "notes": "Whole independent Coihueco communications tower, all-height triangular open lattice/three legs/three concrete footings/protected safety ladder/cable route/platforms and complete original equipment inventory. Actual2005antenna centre heights/true bearings/dish diameters retained; original written tower specifications support steel three-sided self-support structures/platforms/ladders/red-white scheme at the later FD towers. Exact member widths/taper/platform forms/brackets/paint stripe intervals/mounting offsets estimated. Panel2.575x.267x.132m manufacturer dimensions are a stated variant approximation. Published 20m tower height retained. 2015paper confirms five-tower network;2005equipment carryover into2018 not independently surveyed. No hidden electronics/ancillary shelter census claimed; whole observatory remains unfinished."
+    "notes": "The 20 m triangular tower uses the written 27° east-of-north face orientation and keeps all eleven July 2005 antennas at their modeled locations, heights, and bearings. Four full 1.2 by 0.5 m east-face decks connect to both legs at their published elevations. The west-side ladder, near-level protection cage and all mounting points connect to the lattice. The engineering taper, structural details, and later equipment arrangement remain estimates."
   },
   "imageryReview": {
-    "policy": "qualla-public-domain-imagery@1",
-    "status": "not-used",
-    "imageryUsed": false,
-    "scope": "no-reference-imagery-used",
-    "notes": "Qualla first27families/0conflicts already screened; all source photographs/figures/diagrams/plans unused, questionable image skipped. Only original engineering numerical records and written specification/manufacturer facts adopted. Original public engineering text recovered over publicHTTP after expired HTTPS certificate; originalPDF/text hashes retained, no imagery input."
+    "status": "compared-open-reference",
+    "imageryUsed": true,
+    "geometryAuthoredFromImagery": false,
+    "notes": "The 2025 open site view was used as a daylight comparison for the tower's narrow form and pale antenna housings. The specification and numerical inventory govern geometry and placement. The 2025 view cannot establish the historical array configuration, exact paint intervals or surveyed ground contact."
   },
   "primaryFactsReview": {
     "status": "passed",
     "method": "primary-facts-only",
     "imageryUsed": false,
-    "evidenceHash": "sha256:a5a887642ad2c241a1927058a786a96fa8f2ce8843ebfb36270a95c62f018681",
+    "evidenceHash": "sha256:ecb1320054eb509d30725da0ee0525fb3913e7bd7bdef45fd1c9d241a0ed6acb",
     "notes": "Whole independently named tower and original equipment inventory. Engineering numerical positions/heights/true bearings/dish diameters bound. Lattice widths/brackets/platform shapes/phase carryover explicit estimates; all imagery unused.",
-    "inputHash": "sha256:52352f71758709ec623cc7c25d6b3637ec522f66bdd3e79cea28b83d812dd02a"
+    "inputHash": "sha256:af91b6395c0cdfbe4b65829ed7c3b949191742418461a18aaf16fc6f419601ba"
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:b4ca3130784a7b931af2385b626e07efda034913fddd22d8d25764380211e427",
+    "recipeHash": "sha256:8c2b6b1225c7832fc38c59c004f25d0f8a5eeac0717fda8d7d0ab54f6c34a94b",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:cca5b0efed2164661cfa3a89975243de16330d1d32ecbe63c8ec1636dbe32988",
-        "bytes": 57592,
-        "gzipBytes": 12696,
-        "triangles": 660,
-        "cpuBytes": 52488,
-        "gpuBytes": 52488,
+        "hash": "sha256:fa152c739236674128e0681be7b8158c0eaf28d0c6a77abb50663e96cc2ec0bb",
+        "bytes": 81452,
+        "gzipBytes": 18222,
+        "triangles": 964,
+        "cpuBytes": 76344,
+        "gpuBytes": 76344,
         "errorMeters": 0.4,
         "drawCalls": 4
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:e7fbb3c97a32e5ffbe2ca4d6b90f22d736473aba91db77d5681213f95c52d8e0",
-        "bytes": 179996,
-        "gzipBytes": 36649,
-        "triangles": 2216,
-        "cpuBytes": 174864,
-        "gpuBytes": 174864,
+        "hash": "sha256:6dd3bdcda0151cf9ecea068838e7c860c3d7472c0bf5bdab1321a91704ca0243",
+        "bytes": 178148,
+        "gzipBytes": 38043,
+        "triangles": 2196,
+        "cpuBytes": 173016,
+        "gpuBytes": 173016,
         "errorMeters": 0.2,
         "drawCalls": 4
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:23f471e040b6ff9c6670776203967aebcd5cce3d64b1cf03f87b2a5cfad1dfb5",
-        "bytes": 272760,
-        "gzipBytes": 54903,
-        "triangles": 3396,
-        "cpuBytes": 267624,
-        "gpuBytes": 267624,
+        "hash": "sha256:feaa5449449cef3f1cf203137c07a3b8526143e6dbf0494e6483583e72711e37",
+        "bytes": 300428,
+        "gzipBytes": 61411,
+        "triangles": 3760,
+        "cpuBytes": 295296,
+        "gpuBytes": 295296,
         "errorMeters": 0.08,
         "drawCalls": 4
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:e56a7d001540d0952f8b90b13b54d072b31caa24bf8391062882c38e15bab4b5",
-        "bytes": 286392,
-        "gzipBytes": 57457,
-        "triangles": 3556,
-        "cpuBytes": 281256,
-        "gpuBytes": 281256,
+        "hash": "sha256:c55c72c68fc695ff48ba03057dc9eca4c15189d418572f377a928721ffde597c",
+        "bytes": 311040,
+        "gzipBytes": 63596,
+        "triangles": 3920,
+        "cpuBytes": 305904,
+        "gpuBytes": 305904,
         "errorMeters": 0.001,
         "drawCalls": 4
       }
     ]
   },
   "validation": {
-    "completed": true,
     "exactSourceRegeneration": true,
-    "assetInspectVerified": true,
+    "runtimeImportVerified": true,
     "mediumFiAudit": "passed without findings",
-    "currentFramesInspected": 37,
     "activePlacement": "coihueco-communications-tower",
-    "storyAnnotation": "linked-and-repeat-verified",
-    "sceneValidation": true,
-    "simulationTicks": 30,
-    "stateHash": "sha256:fcb6aba05b34d5f7e1c5ecdc47221a0dd766b786e043cd162b037b66b6c19bc1",
-    "sharedCaptureScope": "Whole independent Coihueco communications tower including complete mast/lattice/three footings/ladder/platforms/all 11original antennas. Other observatory buildings and ancillary communications shelters remain separate; parent unfinished.",
-    "viewingDate": "2018-08-31",
-    "historicalDatePlacementVerified": true,
-    "storySyncGroup": "auger-five-towers",
-    "storySyncChanged": 1,
-    "storyRepeatChanged": 0,
-    "storyIntegrityVerified": true,
-    "originalFieldViewsInspected": 1
+    "portableReplayStateHash": "sha256:fcb6aba05b34d5f7e1c5ecdc47221a0dd766b786e043cd162b037b66b6c19bc1",
+    "currentFramesInspected": 37,
+    "geometry": [
+      {
+        "name": "source",
+        "hash": "sha256:3daac4fee8fab67effd5a8ad8c60da53705cd4bf3bed5acb238c3ded3a31c69d",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 3
+      },
+      {
+        "name": "import",
+        "hash": "sha256:6f32dda0525acb4ec9ecd8af3cc66bc753afab7a4ea29953cfa69a93488ef981",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 3
+      },
+      {
+        "name": "skyline",
+        "hash": "sha256:fa152c739236674128e0681be7b8158c0eaf28d0c6a77abb50663e96cc2ec0bb",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      },
+      {
+        "name": "district",
+        "hash": "sha256:6dd3bdcda0151cf9ecea068838e7c860c3d7472c0bf5bdab1321a91704ca0243",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      },
+      {
+        "name": "street",
+        "hash": "sha256:feaa5449449cef3f1cf203137c07a3b8526143e6dbf0494e6483583e72711e37",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      },
+      {
+        "name": "closeup",
+        "hash": "sha256:c55c72c68fc695ff48ba03057dc9eca4c15189d418572f377a928721ffde597c",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      }
+    ],
+    "sourceGeometryReviewHash": "sha256:a149c8a934b559a6e58385ebebe90b6e6494f64596d0d8b12a270470b608c0f9"
   },
   "limitations": [
     "Whole independent communications tower with three support legs/all-height lattice/antenna set/ladder/platforms/concrete footings. Five-tower network confirmed in2015 operator paper; antenna layout from2005 technical inventory approximates2018 phase, unchanged hardware not independently established. Exact base width/taper/member sizes/platform shape/brackets/ground contact estimated. All photographs/figures/diagrams/plans unused. Ancillary communications shelter is a separate physical structure, not silently claimed included; whole observatory unfinished.",
@@ -199,6 +419,45 @@
     "Published tower height retained; exact footing tops/base width/taper/crossmember spacing/platform shape/lattice yaw and bracket offsets estimated, uncertainty1.5m for unestablished components.",
     "Triangular three-leg self-support steel structure and protected safety/cable ladder/platforms follow written tower specifications; exact member dimensions and taper are estimates. Red-white striping follows written Coihueco/LosMorados/LomaAmarilla instructions; applied to LosLeones/campus as explicit finish estimate. No hidden foundation steel/interior telecommunications gear or dynamic lights claimed.",
     "Independent256m129x129field/16641heights/1rawtiles/datum1689.3473m frozen before floor.3m/footing-.6..+.3m/main sections. No field/frame/floor/main-section cut/mask/flatten/refetch/reframe/refit; grade/contact unsurveyed.",
-    "All Qualla imagery first screened27families/0conflicts; every photograph/figure/diagram/plan unused, questionable source skipped. Original written engineering facts and numerical table coordinates only. Separate ancillary shelter/cablebridge footprints remain a separate task; this asset is whole tower, not whole observatory."
-  ]
+    "All Qualla imagery first screened27families/0conflicts; every photograph/figure/diagram/plan unused, questionable source skipped. Original written engineering facts and numerical table coordinates only. Separate ancillary shelter/cablebridge footprints remain a separate task; this asset is whole tower, not whole observatory.",
+    "The July 2005 equipment inventory approximates the modeled later phase. The historical antenna hardware and mounting offsets remain approximate.",
+    "The work decks meet the operator's written minimum rectangle. Tower taper, rails and individual member profiles are representative estimates.",
+    "The independent terrain fixture is retained for local visual review. Its grade and footing exposure remain approximate."
+  ],
+  "sourceReview": {
+    "reviewedOn": "2026-12-17",
+    "references": [
+      {
+        "title": "Auger South Communications Tower Antenna Data",
+        "author": "Pierre Auger Observatory Communications Task",
+        "url": "https://hea.cwru.edu/internal/auger/Auger_South_Comms_Systems_Operations_Manual/Communications%20Towers/Auger%20South%20-%20Communications%20Tower%20Antenna%20Data.pdf",
+        "date": "2005-07",
+        "allowedUse": "Published written and numerical facts",
+        "usage": "Established the actual tower inventory and UTM 19H coordinate, including exact equipment types, heights, true bearings and dish diameters."
+      },
+      {
+        "title": "Auger Coihueco Tower Specification",
+        "author": "Pierre Auger Observatory Communications Task",
+        "url": "https://hea.cwru.edu/internal/auger/Auger_South_Comms_Systems_Operations_Manual/Communications%20Towers/Auger%20Coihueco%20Tower%20Specification.pdf#page=14",
+        "allowedUse": "Published written and numerical facts",
+        "usage": "Sections 1 and 9–11 establish the 20 m three-sided lattice, face parallel to 27° east of north, four minimum 1.2 by 0.5 m work decks inside the east face, caged safety ladder and regulated red-white paint. The specification locates the proposed tower about 13 m west of the later inventory point."
+      },
+      {
+        "title": "DF-Coihueco.2025.jpg",
+        "author": "Beatriz.V1.0",
+        "url": "https://commons.wikimedia.org/wiki/File:DF-Coihueco.2025.jpg",
+        "date": "2025-05-30",
+        "allowedUse": "CC BY-SA 4.0",
+        "usage": "Later daylight context showing the narrow tower and pale antenna housings. Used as a visual comparison only. Exact stripe color, steel joints, grade and the hardware arrangement in earlier years are unresolved."
+      },
+      {
+        "title": "Mapzen Terrarium elevation tile z15 x10048 y19801",
+        "author": "Mapzen and USGS SRTM",
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10048/19801.png",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "allowedUse": "Public domain elevations, USGS SRTM",
+        "usage": "Exact SHA-256 verified for the archived input tile. Supplied the retained 256 m native terrain fixture. The delivered pixel spacing oversamples the source survey."
+      }
+    ]
+  }
 }

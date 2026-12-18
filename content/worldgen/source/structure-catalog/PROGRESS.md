@@ -127,7 +127,7 @@ for exact blockers, identity issues and all 1,000 candidates.
 | ponte_alle_grazie | [Ponte alle Grazie](../places/sr/srb/ponte_alle_grazie/README.md) | 101180 | Passed | Passed | Passed | Passed | Yes |
 | jordan_river_crossing | [Jordan River Crossing](../places/sv/svc/jordan_river_crossing/README.md) | 16708 | Passed | Passed | Passed | Passed | Yes |
 | mumbai_trans_harbour_link | [Mumbai Trans Harbour Link](collections.json) (24/24 members complete) | 514678 | Passed | Passed | Passed | Passed | Yes |
-| sheikh_jaber_al_ahmad_al_sabah_causeway | [Sheikh Jaber al-Ahmad al-Sabah Causeway](collections.json) (0/50 members complete) | 741176 | Pending | Pending | Pending | Pending | Pending |
+| sheikh_jaber_al_ahmad_al_sabah_causeway | [Sheikh Jaber al-Ahmad al-Sabah Causeway](collections.json) (13/50 members complete) | 741176 | Pending | Pending | Pending | Pending | Pending |
 | podilskyi_bridge | [Podilskyi Bridge](../places/u8/u8v/podilskyi_bridge/README.md) | 40300 | Passed | Passed | Passed | Passed | Yes |
 | general_belgrano_bridge | [General Belgrano Bridge](../places/6e/6en/general_belgrano_bridge/README.md) | 27726 | Passed | Passed | Passed | Passed | Yes |
 | pont_vieux_of_beziers | [Pont Vieux of Béziers](../places/sp/spd/pont_vieux_of_beziers/README.md) | 17646 | Passed | Passed | Passed | Passed | Yes |

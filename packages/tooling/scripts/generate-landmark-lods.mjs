@@ -3,12 +3,23 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { traceVerifiedAssetOutputs } from '../../../scripts/verified-asset-outputs.mjs';
+import { mapStructures } from '../../worldgen/scripts/map-structure-models.mjs';
 import { writeIndex } from '../../worldgen/scripts/structure-model-files.mjs';
 import { currentLandmarkLods } from './current-landmark-lods.mjs';
+import { buildOperatingLods, operatingLodRecipeHash } from './operating-runtime-lods.mjs';
 import {
   buildModelLandmarkLods as buildLandmarkLods,
   landmarkLodRecipeHash,
 } from './source-runtime-lods.mjs';
+
+const operatingModels = new Map(
+  mapStructures.map((model) => [`molen.worldgen.structure.${model.id}`, model]),
+);
+
+function recipeHash(id) {
+  const operating = operatingModels.get(id);
+  return operating ? operatingLodRecipeHash(operating) : landmarkLodRecipeHash(id);
+}
 
 /**
  * Name each level in `files.variants`, in level order, ahead of any other variant. The builders
@@ -26,10 +37,13 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const one = process.argv.find((arg) => arg.startsWith('--one='))?.slice(6);
 if (one) {
   const sidecarPath = resolve(root, one);
-  const record = await buildLandmarkLods(sidecarPath, {
-    force: process.argv.includes('--force'),
-  });
-  const sidecar = JSON.parse(await readFile(sidecarPath, 'utf8'));
+  const before = JSON.parse(await readFile(sidecarPath, 'utf8'));
+  const operating = operatingModels.get(before.id);
+  const record = operating
+    ? await buildOperatingLods(sidecarPath, before, operating)
+    : await buildLandmarkLods(sidecarPath, { force: process.argv.includes('--force') });
+  const sidecar = operating ? before : JSON.parse(await readFile(sidecarPath, 'utf8'));
+  sidecar.runtimeLods = record;
   writeVariants(sidecar, record.levels);
   await writeIndex(sidecarPath, `${JSON.stringify(sidecar, null, 2)}\n`);
   console.log(JSON.stringify(record));
@@ -81,11 +95,7 @@ if (one) {
         try {
           current =
             !process.argv.includes('--force') &&
-            (await currentLandmarkLods(
-              sidecarPath,
-              await landmarkLodRecipeHash(id),
-              previous.get(id),
-            ));
+            (await currentLandmarkLods(sidecarPath, await recipeHash(id), previous.get(id)));
           if (current) {
             const sidecar = JSON.parse(await readFile(sidecarPath, 'utf8'));
             sidecar.runtimeLods = current;

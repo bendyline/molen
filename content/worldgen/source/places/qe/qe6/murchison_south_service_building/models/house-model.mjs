@@ -112,7 +112,7 @@ export function buildHouse(o, _f, lod = 3) {
   box(o, 'door', -1.25, zmax + 0.035, 0.98, 0.08, P.floor, P.floor + 2.15);
   for (const x of [-1.8, -0.7]) box(o, 'trim', x, zmax + 0.055, 0.09, 0.1, P.floor, P.floor + 2.23);
   box(o, 'trim', -1.25, zmax + 0.055, 1.2, 0.1, P.floor + 2.15, P.floor + 2.25);
-  box(o, 'foundation', -1.25, zmax + 0.42, 1.5, 0.84, -0.03, P.floor);
+  box(o, 'foundation', -1.25, zmax + 0.42, 1.5, 0.84, P.apronBottom, P.floor);
   box(o, 'trim', 1.3, zmax + 0.03, 1.45, 0.08, 1.0, 2.25);
   box(o, 'door', 1.3, zmax + 0.075, 1.3, 0.06, 1.1, 2.15);
   for (const side of [-1, 1]) {

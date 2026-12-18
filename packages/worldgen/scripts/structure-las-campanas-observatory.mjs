@@ -11,6 +11,11 @@ const dir = new URL(
   ),
   p = JSON.parse(fs.readFileSync(new URL('plan-controls.json', dir))),
   A = p.parameters.architecturalSections,
+  contact = JSON.parse(fs.readFileSync(new URL('terrain-contact-review.json', dir))),
+  terrain = JSON.parse(fs.readFileSync(new URL('terrain-grid.json', dir))),
+  centers = contact.centers,
+  bottomY = (id, floor, depth = A.foundationDepth) =>
+    contact.updatedFoundations[id]?.bottomY ?? floor - depth,
   levels = p.parameters.perBuildingLevels,
   feature = (id) => p.features.find((f) => f.id === id),
   ring = (P) =>
@@ -121,8 +126,11 @@ function side(o, s, f, x0, x1, y0, y1, offset = 0, col = C[s]) {
   ];
   Q(o, s, [pt(x0, y0), pt(x1, y0), pt(x1, y1), pt(x0, y1)], f.n, col);
 }
-function prism(o, s, P, y0, y1, col = C[s], bottom = false) {
+function verticalWalls(o, s, P, y0, y1, col = C[s]) {
   for (const f of faces(P)) side(o, s, f, 0, f.w, y0, y1, 0, col);
+}
+function prism(o, s, P, y0, y1, col = C[s], bottom = false) {
+  verticalWalls(o, s, P, y0, y1, col);
   flat(o, s, P, y1, col);
   if (bottom) flat(o, s, P, y0, col, true);
 }
@@ -156,7 +164,35 @@ function opening(o, f, box, d, s = 'glass') {
     side(o, 'trim', f, x0, x1, (y0 + y1) / 2 - 0.035, (y0 + y1) / 2 + 0.035, -0.11);
   }
 }
-function facade(o, P, bottom, top, d, { brown = false, stories = 1, windows = true } = {}) {
+function gradeAt(x, z) {
+  const column = (x - terrain.origin[0]) / terrain.stepMeters,
+    row = (z - terrain.origin[1]) / terrain.stepMeters,
+    i = Math.floor(column),
+    j = Math.floor(row),
+    u = column - i,
+    v = row - j,
+    north = terrain.heightsMeters[j],
+    south = terrain.heightsMeters[j + 1],
+    [nw, ne, sw, se] = [north[i], north[i + 1], south[i], south[i + 1]].map((h) =>
+      Math.fround(h - terrain.modelDatumElevationMeters),
+    ),
+    splitNwSe = Math.abs(nw - se) + 0.01 < Math.abs(ne - sw);
+  if (splitNwSe)
+    return u >= v ? nw * (1 - u) + ne * (u - v) + se * v : nw * (1 - v) + sw * (v - u) + se * u;
+  if (u + v <= 1) return nw * (1 - u - v) + ne * u + sw * v;
+  return se * (u + v - 1) + ne * (1 - v) + sw * (1 - u);
+}
+function facadeGrade(f, offset) {
+  return gradeAt(f.a[0] + offset * f.u[0], f.a[1] + offset * f.u[1]);
+}
+function facade(
+  o,
+  P,
+  bottom,
+  top,
+  d,
+  { brown = false, stories = 1, windows = true, groundAware = false } = {},
+) {
   for (const f of faces(P)) {
     const holes = [],
       col = brown ? C.brown : C.wall;
@@ -167,7 +203,13 @@ function facade(o, P, bottom, top, d, { brown = false, stories = 1, windows = tr
           const x = ((i + 0.5) * f.w) / n,
             w = Math.min(1.3, (f.w / n) * 0.48),
             y = bottom + 1.05 + row * 2.8;
-          if (y + 1.25 < top - 0.2) holes.push([x - w / 2, x + w / 2, y, y + 1.25]);
+          const sillAboveGround =
+            !groundAware ||
+            [-0.5, -0.25, 0, 0.25, 0.5].every(
+              (sample) => y >= facadeGrade(f, x + sample * w) + 0.18,
+            );
+          if (sillAboveGround && y + 1.25 < top - 0.2)
+            holes.push([x - w / 2, x + w / 2, y, y + 1.25]);
         }
     }
     if (d < 2 || !holes.length) side(o, 'wall', f, 0, f.w, bottom, top, 0, col);
@@ -327,19 +369,31 @@ function standard(o, id, d) {
     brown = A.brownServiceBars.includes(+id.slice(4)),
     narrow = A.minorRollOff.includes(+id.slice(4)),
     large = id === 'way/136126238' || id === 'way/136126239',
-    h = large ? A.largeServiceEaves : brown ? 4.2 : A.serviceEaves;
-  if (d > 0) prism(o, 'foundation', P, floor - A.foundationDepth, floor);
-  facade(o, P, d === 0 ? floor - A.foundationDepth : floor, floor + h, d, {
+    base = bottomY(id, floor),
+    h =
+      id === contact.serviceBarRoof.way
+        ? contact.serviceBarRoof.adjustedEavesY - floor
+        : large
+          ? A.largeServiceEaves
+          : brown
+            ? 4.2
+            : A.serviceEaves;
+  if (d > 0) prism(o, 'foundation', P, base, floor);
+  facade(o, P, d === 0 ? base : floor, floor + h, d, {
     brown,
     stories: large ? 2 : 1,
     windows: !narrow,
+    groundAware: true,
   });
   if (d > 0 && (narrow || brown)) gable(o, P, floor + h, narrow ? 1.2 : A.roofRise, d);
   else flat(o, 'roof', P, floor + h);
   if (d > 1) {
     const f = faces(P).toSorted((a, b) => b.w - a.w)[0];
-    if (f.w > 3) {
-      const x = f.w * 0.44;
+    const x = f.w * 0.44;
+    if (
+      f.w > 3 &&
+      [x, x + 1.05].every((offset) => Math.abs(facadeGrade(f, offset) - floor) <= 0.5)
+    ) {
       side(o, 'door', f, x, x + 1.05, floor, floor + 2.2, 0.03);
       side(o, 'trim', f, x - 0.08, x + 1.13, floor + 2.2, floor + 2.32, 0.045);
     }
@@ -347,23 +401,44 @@ function standard(o, id, d) {
 }
 function older(o, S, d) {
   const P = small(plan(S.id), d),
-    c = feature(S.node).outline[0],
-    floor = levels[S.id].floorY;
-  if (S === A.duPont) {
-    prism(o, 'wall', P, floor - A.foundationDepth, floor + S.annexTop);
+    namedCenter =
+      S === A.swope
+        ? centers.swope
+        : S === A.duPont
+          ? centers.duPont
+          : S === A.warsaw
+            ? centers.warsaw
+            : undefined,
+    c = namedCenter?.localXZ ?? feature(S.node).outline[0],
+    floor = levels[S.id].floorY,
+    base = bottomY(S.id, floor),
+    isDuPont = S === A.duPont,
+    isWarsaw = S === A.warsaw;
+  if (isDuPont) {
+    verticalWalls(o, 'wall', P, d === 0 ? base : floor, floor + S.annexTop);
     flat(o, 'roof', P, floor + S.annexTop);
   }
   const n = [8, 12, 24, 32][d],
     R = circle(c, S.radius, n);
-  if (d > 0) prism(o, 'foundation', R, floor - A.foundationDepth, floor);
-  const bodyP = S === A.duPont ? R : P;
-  facade(o, bodyP, d === 0 ? floor - A.foundationDepth : floor, floor + S.drumTop, d, {
-    windows: false,
-  });
+  if (d > 0 && !isWarsaw) verticalWalls(o, 'foundation', P, base, floor);
+  const bodyP = isDuPont ? R : P;
+  facade(
+    o,
+    bodyP,
+    isDuPont ? floor + S.annexTop : isWarsaw || d === 0 ? base : floor,
+    floor + S.drumTop,
+    d,
+    {
+      windows: false,
+    },
+  );
   flat(o, 'roof', bodyP, floor + S.drumTop);
   dome(o, c, S.radius, floor + S.drumTop, S.domeRise, d);
-  if (d > 0) {
-    const f = faces(R)[1];
+  if (d > 0 && isWarsaw) {
+    for (const f of faces(P))
+      side(o, 'door', f, f.w * 0.04, f.w * 0.96, floor + 0.1, floor + 0.54, 0.015);
+  } else if (d > 0 && !isDuPont) {
+    const f = faces(bodyP)[1];
     side(
       o,
       'door',
@@ -379,19 +454,19 @@ function older(o, S, d) {
 function magellan(o, d) {
   const S = A.magellan,
     P = small(plan(S.id), d),
-    base = levels[S.id].floorY;
+    base = levels[S.id].floorY,
+    bottom = bottomY(S.id, base, S.foundationDepth);
   // Actual complete combined footprint is the low connection and foundation envelope.
-  if (d > 0) prism(o, 'foundation', P, base - S.foundationDepth, base + 0.45);
-  facade(o, P, d === 0 ? base - S.foundationDepth : base + 0.45, base + S.connectorTop, d, {
+  if (d > 0) prism(o, 'foundation', P, bottom, base + 0.45);
+  facade(o, P, d === 0 ? bottom : base + 0.45, base + S.connectorTop, d, {
     windows: d > 0,
   });
   flat(o, 'roof', P, base + S.connectorTop);
-  for (const [node, floor] of [
-    [S.clayNode, S.clayFloorY],
-    [S.baadeNode, S.baadeFloorY],
+  for (const [c, floor] of [
+    [centers.magellanNorthWest.localXZ, S.clayFloorY],
+    [centers.magellanSouthEast.localXZ, S.baadeFloorY],
   ]) {
-    const c = feature(node).outline[0],
-      n = 8,
+    const n = 8,
       R = circle(c, S.radius, n, Math.PI / 8),
       shoulder = circle(c, S.radius * 0.97, n, Math.PI / 8),
       top = circle(c, S.topRadius, n, Math.PI / 8);
@@ -439,7 +514,7 @@ function pagoda(o, d) {
     floor = levels[S.id].floorY,
     c = P.reduce((a, v) => [a[0] + v[0] / P.length, a[1] + v[1] / P.length], [0, 0]),
     R = P.map((v) => v.map((q, k) => c[k] + (q - c[k]) * 1.15));
-  facade(o, P, floor - A.foundationDepth, floor + S.eaves, d, { windows: d > 0 });
+  facade(o, P, bottomY(S.id, floor), floor + S.eaves, d, { windows: d > 0 });
   flat(o, 'trim', R, floor + S.eaves);
   for (let i = 0; i < P.length; i++) {
     const j = (i + 1) % P.length;
@@ -484,23 +559,24 @@ export const lasCampanasObservatoryModel = {
   progressLedger: 'qualla-002.PROGRESS.md',
   build,
   surfaces,
-  brief: p.authoringDirection,
-  camera: [1650, 720, 1720],
+  brief:
+    'Operating Las Campanas Observatory across the mapped telescope, service and accommodation ridges. The 38 native building perimeters and separately derived enclosure centers anchor an approximate medium-fi representation of the undated working campus.',
+  camera: [1120, 630, 1320],
   lookAt: [0, -60, 0],
-  mediumFiContext: { scale: 4, groundY: -130 },
+  mediumFiContext: { scale: 0.93, groundY: -130, focus: { center: [485, 3, 0] } },
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',
-  groundContactBasis: p.sectionBasis,
+  groundContactBasis: contact.supportDepthRule,
   qaCameras: [
     {
       name: 'whole-operating-observatory-ridges-and-all38-native-buildings',
-      position: [1650, 720, 1720],
+      position: [1120, 630, 1320],
       lookAt: [0, -60, 0],
     },
     {
       name: 'opposite-whole-ridge-group-and-older-telescope-line',
-      position: [-1700, 580, -1520],
+      position: [-1240, 690, -1150],
       lookAt: [0, -60, 0],
     },
     {
@@ -509,7 +585,7 @@ export const lasCampanasObservatoryModel = {
       lookAt: [485, 12, 0],
     },
     {
-      name: 'opposite-magellan-clay-baade-distinct-native-centers',
+      name: 'opposite-magellan-clay-baade-perimeter-derived-centers',
       position: [400, 38, 85],
       lookAt: [485, 12, 0],
     },
@@ -525,13 +601,28 @@ export const lasCampanasObservatoryModel = {
     },
     {
       name: 'warsaw-ogle-dome-chat-and-smaller-instrument-ridge',
-      position: [-450, -103, -448],
-      lookAt: [-409, -113, -479],
+      position: [-485, -82, -411],
+      lookAt: [-396, -111, -469],
+    },
+    {
+      name: 'warsaw-outer-wall-and-low-grille-belt',
+      position: [-428, -112, -468],
+      lookAt: [-411, -114, -480],
     },
     {
       name: 'lower-magellan-brown-service-bar-and-native-wing',
       position: [550, -18, 225],
       lookAt: [511, -30, 189],
+    },
+    {
+      name: 'upslope-service-wing-and-lower-grade-supports',
+      position: [459, 0, 124],
+      lookAt: [505, -28, 190],
+    },
+    {
+      name: 'central-saddles-terraced-building-feet',
+      position: [46, -73, 48],
+      lookAt: [87, -96, -19],
     },
     {
       name: 'southern-accommodation-l-wings-and-main-service-building',
@@ -552,9 +643,9 @@ export const lasCampanasObservatoryModel = {
     },
   },
   limitations: [
-    'Whole38-building operating observatory group retains actual native footprints and positions, both individually mapped Magellan enclosures/low connector, Swope/duPont/Warsaw domes, Pagoda, CHAT/TMMT and named minor roll-off instruments, service and accommodation wings. Separate futureGMT construction/three support ways excluded; no whole mountain/campus floor, roads, landscape, snow, people, optics/interiors/text.',
-    'One exact2288x1712 cleared Qualla GeneralEpitaph2008 own/PD-self original first, individually inspected/nativeSHA1matched. Primary institution text confirms principal operating instruments; no protected galleries/PDF pixels, attribution-only or uncertain imagery, generated bitmap/borrowed mesh or policy changes. Photo does not survey later small-instrument roofs/hidden faces or current fixtures.',
-    'Original bounded medium-fi sections: twin faceted enclosure heights/radii/closed shutter seams/vent panels, older dome proportions/native duPont annex, low service bar/brown accommodation roofs, smaller instrument enclosures, window/door census and hidden faces. Actual footprint/position controls retained; per-building floor estimates rounded from previously frozen independent coarse source field do not certify separately surveyed terrace/threshold/contact.',
-    'Original2500m independent16641-value field/twelve raw tiles/PNG frozen before geometry and per-building levels, unchanged. Rugged site includes many separate floors; per-building source-center estimates/footing depths do not establish exact source or host contact, especially two steep lower service footprints. No field flattening/fitting/reacquisition; geographic preview approximate/replacementfalse.',
+    'The undated operating observatory includes 38 native building perimeters across the telescope, service and accommodation ridges. Rounded parts of the ODbL perimeters supply the enclosure centers. The twin Magellan centers and the complete low connector remain distinct. The future Giant Magellan Telescope construction, roads, landscaping, snow, people and telescope interiors fall outside this model.',
+    'The 2008 public-domain ridge photograph supports the large-scale silhouettes and pale painted exterior palette. An open-licensed 2025 Warsaw photograph supports the continuous cladding and dark low grille. The source-rights record documents the time differences and the limits of the supplementary Magellan comparison.',
+    'Per-building floors, roof and dome sections, shutter widths, vent and window counts, smaller instrument details and hidden faces are original medium-fi estimates. Generic openings clear approximate review grade under the rule in terrain-contact-review.json.',
+    'Footprint-local footings reach the independent reviewed terrain. The original model datum, native terrain field, numeric ground grid and the separately sampled placement reference remain intact. Actual host levels, terrace edges, thresholds and construction foundation depths remain approximate.',
   ],
 };

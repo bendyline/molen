@@ -42,7 +42,7 @@ Original deterministic geometry from `packages/worldgen/scripts/attraction-farm-
 helpers in `attraction-structure-kit.mjs`; no downloaded mesh, photograph or texture. Shared
 material graphs (concrete_plain, wood_board_batten, wood_plain, metal_standing_seam) carry the
 surfaces with metric repeat UVs and vertex tints from the palette in `spec.json`.
-5,488 source triangles, 12,064 vertices, 5 materials, 503,468 bytes. Source SHA-256: `sha256:02b42edff5d2ee482a850742ce9c39e53449bd18774fd2ba88f41364efeec052`.
+4,012 source triangles, 8,840 vertices, 5 materials, 369,688 bytes. Source SHA-256: `sha256:2f90aa8b8b73b182bf2555d14c6492639db3b414aa29d6b4eb96056f4ff0c358`.
 
 Regenerate with `node packages/worldgen/scripts/generate-attraction-structures.mjs --ids=attraction_farm_barn`
 (`--check` verifies the committed outputs), then import with

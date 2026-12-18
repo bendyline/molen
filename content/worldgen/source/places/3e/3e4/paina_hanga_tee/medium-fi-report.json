@@ -4,10 +4,10 @@
   "assetId": "molen.worldgen.structure.paina_hanga_tee",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.paina_hanga_tee",
-    "runtimeHash": "sha256:b9145f5d16a1c0927314ee5de9ce9efeccc4772f3eda80cfffd611aedbbcaceb"
+    "runtimeHash": "sha256:3fce4726720ac7e79c90e58e245a36457fb6e68a4eb61ad2610a1216f0a70189"
   },
-  "sourceHash": "sha256:d1082c96f7af3ac552a50ba1e0d04020583c3c8830eaea667dcd26937400fb5d",
-  "runtimeHash": "sha256:b9145f5d16a1c0927314ee5de9ce9efeccc4772f3eda80cfffd611aedbbcaceb",
+  "sourceHash": "sha256:e9a24f3eab61e321b443241df6e20946e749a7aa21d0ab569a82a5ef405666f1",
+  "runtimeHash": "sha256:3fce4726720ac7e79c90e58e245a36457fb6e68a4eb61ad2610a1216f0a70189",
   "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
   "rig": {
     "palette": {
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:6c13a9a338f2317d3ef684368ece5f2092c0e14d3c6bcb3313d8e1da3dd0bde6",
-      "bytes": 81348,
-      "gzipBytes": 37562,
-      "triangles": 700,
-      "cpuBytes": 79800,
-      "gpuBytes": 79800,
+      "hash": "sha256:2fd9c64d65bd84848cd48892919f6950f9e1c6b48755449e6aa1ea3e9fd7c133",
+      "bytes": 79072,
+      "gzipBytes": 36321,
+      "triangles": 680,
+      "cpuBytes": 77520,
+      "gpuBytes": 77520,
       "errorMeters": 0.31,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:46e163006580108b9211c3fab90201a8f0957aa0510062131f24fc8a874cc250",
-      "bytes": 112704,
-      "gzipBytes": 51154,
-      "triangles": 975,
-      "cpuBytes": 111152,
-      "gpuBytes": 111152,
+      "hash": "sha256:e4cf963b258d58826d73e77eb41be7d9d3267c650c874d2f4113aad41d45f1e0",
+      "bytes": 98456,
+      "gzipBytes": 44944,
+      "triangles": 850,
+      "cpuBytes": 96900,
+      "gpuBytes": 96900,
       "errorMeters": 0.12,
       "drawCalls": 1
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:7b148c379adb9a7284ab41e22390a06ee13b9c1fbb3da2504a965e8f681ffa9b",
-      "bytes": 219412,
-      "gzipBytes": 97886,
-      "triangles": 1911,
-      "cpuBytes": 217856,
-      "gpuBytes": 217856,
+      "hash": "sha256:b106ea9d0ea5cb303414468ac2f2fd40a0066c02fc7003434121f7e80d2ce1d2",
+      "bytes": 191480,
+      "gzipBytes": 85814,
+      "triangles": 1666,
+      "cpuBytes": 189924,
+      "gpuBytes": 189924,
       "errorMeters": 0.041,
       "drawCalls": 1
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:9b01e6f95682b393ce45b8ccdca57aa35b47731c62d3ee085975fc2bfb9839eb",
-      "bytes": 281656,
-      "gzipBytes": 125538,
-      "triangles": 2457,
-      "cpuBytes": 280100,
-      "gpuBytes": 280100,
+      "hash": "sha256:d9865bc3b7c99d4192bf556b5eecdd155af514dac27c29cd6a3e6ae3daa88ef5",
+      "bytes": 245744,
+      "gzipBytes": 109135,
+      "triangles": 2142,
+      "cpuBytes": 244188,
+      "gpuBytes": 244188,
       "errorMeters": 0.013,
       "drawCalls": 1
     }
@@ -88,12 +95,12 @@
     },
     "heightmap": {
       "path": "terrain-review.height.png",
-      "hash": "sha256:f4b339a27d8da216bc9f52da6a54a08c8430178ed9be9846a94ac8db2e4ff97e"
+      "hash": "sha256:5cdb7617b368f3aae59e2d26e148f2b18b329f3f22835a4098f6051b730898d1"
     }
   },
   "waterFixture": {
     "path": "native-water.json",
-    "hash": "sha256:5902194b38777d8159708a5f5b6a3542f9692d98d3d84beb02a2704be1339171"
+    "hash": "sha256:6b4e9da2a9658327310019b06b3533fc2a81f1e2e156fedc3f73d8c834b6ecc0"
   },
   "focus": {
     "center": [
@@ -108,30 +115,30 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:c42ef9511e3d4f4392774610acd1cae377ccb66c9bda982a6fa2d64e13b66a7a",
+      "hash": "sha256:3a49bd54c2d4b237ca7262f6ae9651c2fbf64adcf87fcb05437aade4fced162a",
       "state": {
         "assetId": "molen.worldgen.structure.paina_hanga_tee",
-        "runtimeHash": "sha256:b9145f5d16a1c0927314ee5de9ce9efeccc4772f3eda80cfffd611aedbbcaceb",
-        "lodHash": "sha256:9b01e6f95682b393ce45b8ccdca57aa35b47731c62d3ee085975fc2bfb9839eb",
+        "runtimeHash": "sha256:3fce4726720ac7e79c90e58e245a36457fb6e68a4eb61ad2610a1216f0a70189",
+        "lodHash": "sha256:d9865bc3b7c99d4192bf556b5eecdd155af514dac27c29cd6a3e6ae3daa88ef5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 28743,
+        "triangles": 28438,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.height.png"
         },
         "position": [
-          48,
-          26.12,
-          83
+          24,
+          13.12,
+          41.5
         ],
         "lookAt": [
           0,
-          11.12,
+          5.62,
           0
         ],
         "graphReads": {
@@ -141,7 +148,7 @@
           "molen.worldgen.material.stone_basalt_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0.12,
@@ -153,11 +160,11 @@
           "path": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/native-water.json",
           "layers": 1,
           "elevations": [
-            -5.619
+            -4.087
           ],
           "polygons": 1,
           "holes": 0,
-          "triangles": 44
+          "triangles": 54
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -165,30 +172,30 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:fabf7adadaaabd87d9b887b1f09c7c2ddc83cc41bed44b89ea87b09889627a90",
+      "hash": "sha256:d8b58d90cde3eef7abde453577714ab729c3398e77f851443db5b92a857286b3",
       "state": {
         "assetId": "molen.worldgen.structure.paina_hanga_tee",
-        "runtimeHash": "sha256:b9145f5d16a1c0927314ee5de9ce9efeccc4772f3eda80cfffd611aedbbcaceb",
-        "lodHash": "sha256:9b01e6f95682b393ce45b8ccdca57aa35b47731c62d3ee085975fc2bfb9839eb",
+        "runtimeHash": "sha256:3fce4726720ac7e79c90e58e245a36457fb6e68a4eb61ad2610a1216f0a70189",
+        "lodHash": "sha256:d9865bc3b7c99d4192bf556b5eecdd155af514dac27c29cd6a3e6ae3daa88ef5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 28743,
+        "triangles": 28438,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.height.png"
         },
         "position": [
-          48,
-          26.12,
-          83
+          24,
+          13.12,
+          41.5
         ],
         "lookAt": [
           0,
-          11.12,
+          5.62,
           0
         ],
         "graphReads": {
@@ -198,7 +205,7 @@
           "molen.worldgen.material.stone_basalt_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0.12,
@@ -210,11 +217,11 @@
           "path": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/native-water.json",
           "layers": 1,
           "elevations": [
-            -5.619
+            -4.087
           ],
           "polygons": 1,
           "holes": 0,
-          "triangles": 44
+          "triangles": 54
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -222,30 +229,30 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:b4dfddd835c34709a03fa36107b69ebae9f89ba457f26729841b008615f0a5f9",
+      "hash": "sha256:d7e75fbd1ee3003dfedde007128963388ea22c6830470eadfe280b53fdd9f30f",
       "state": {
         "assetId": "molen.worldgen.structure.paina_hanga_tee",
-        "runtimeHash": "sha256:b9145f5d16a1c0927314ee5de9ce9efeccc4772f3eda80cfffd611aedbbcaceb",
-        "lodHash": "sha256:9b01e6f95682b393ce45b8ccdca57aa35b47731c62d3ee085975fc2bfb9839eb",
+        "runtimeHash": "sha256:3fce4726720ac7e79c90e58e245a36457fb6e68a4eb61ad2610a1216f0a70189",
+        "lodHash": "sha256:d9865bc3b7c99d4192bf556b5eecdd155af514dac27c29cd6a3e6ae3daa88ef5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 28743,
+        "triangles": 28438,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.height.png"
         },
         "position": [
-          48,
-          26.12,
-          83
+          24,
+          13.12,
+          41.5
         ],
         "lookAt": [
           0,
-          11.12,
+          5.62,
           0
         ],
         "graphReads": {
@@ -255,7 +262,7 @@
           "molen.worldgen.material.stone_basalt_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0.12,
@@ -267,11 +274,11 @@
           "path": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/native-water.json",
           "layers": 1,
           "elevations": [
-            -5.619
+            -4.087
           ],
           "polygons": 1,
           "holes": 0,
-          "triangles": 44
+          "triangles": 54
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -279,30 +286,30 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:d428846899463a2bc28e50af3fc617bd823aaf07dde6b598160a125971518626",
+      "hash": "sha256:e1e9f9379a987a56f836178d8a63018a87f98b1396aefa2c801601e9f92ed75f",
       "state": {
         "assetId": "molen.worldgen.structure.paina_hanga_tee",
-        "runtimeHash": "sha256:b9145f5d16a1c0927314ee5de9ce9efeccc4772f3eda80cfffd611aedbbcaceb",
-        "lodHash": "sha256:9b01e6f95682b393ce45b8ccdca57aa35b47731c62d3ee085975fc2bfb9839eb",
+        "runtimeHash": "sha256:3fce4726720ac7e79c90e58e245a36457fb6e68a4eb61ad2610a1216f0a70189",
+        "lodHash": "sha256:d9865bc3b7c99d4192bf556b5eecdd155af514dac27c29cd6a3e6ae3daa88ef5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 28743,
+        "triangles": 28438,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.height.png"
         },
         "position": [
-          48,
-          26.12,
-          83
+          24,
+          13.12,
+          41.5
         ],
         "lookAt": [
           0,
-          11.12,
+          5.62,
           0
         ],
         "graphReads": {
@@ -312,7 +319,7 @@
           "molen.worldgen.material.stone_basalt_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0.12,
@@ -324,11 +331,11 @@
           "path": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/native-water.json",
           "layers": 1,
           "elevations": [
-            -5.619
+            -4.087
           ],
           "polygons": 1,
           "holes": 0,
-          "triangles": 44
+          "triangles": 54
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -336,30 +343,30 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:14602ca1a59914038c53a7f85229e4e7cb6a29c12512116f091368af04e6ff8a",
+      "hash": "sha256:20c1237cc63e94969ff5c9c446e24bd9bf678f0bf2c60874b668b9b505685239",
       "state": {
         "assetId": "molen.worldgen.structure.paina_hanga_tee",
-        "runtimeHash": "sha256:b9145f5d16a1c0927314ee5de9ce9efeccc4772f3eda80cfffd611aedbbcaceb",
-        "lodHash": "sha256:46e163006580108b9211c3fab90201a8f0957aa0510062131f24fc8a874cc250",
+        "runtimeHash": "sha256:3fce4726720ac7e79c90e58e245a36457fb6e68a4eb61ad2610a1216f0a70189",
+        "lodHash": "sha256:e4cf963b258d58826d73e77eb41be7d9d3267c650c874d2f4113aad41d45f1e0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 27261,
+        "triangles": 27146,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.height.png"
         },
         "position": [
-          97,
-          62.12,
-          168
+          48.5,
+          31.12,
+          84
         ],
         "lookAt": [
           0,
-          11.12,
+          5.62,
           0
         ],
         "graphReads": {
@@ -369,7 +376,7 @@
           "molen.worldgen.material.stone_basalt_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0.12,
@@ -381,11 +388,11 @@
           "path": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/native-water.json",
           "layers": 1,
           "elevations": [
-            -5.619
+            -4.087
           ],
           "polygons": 1,
           "holes": 0,
-          "triangles": 44
+          "triangles": 54
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -393,30 +400,30 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:91838b2ccca12e94dbcf9d39f56674a6513bf75601e2f42a3073dfb255fa3995",
+      "hash": "sha256:64146fa71566796bf5407c9de20ae624b8f69b2e0339bed0a6c5b43a049281f8",
       "state": {
         "assetId": "molen.worldgen.structure.paina_hanga_tee",
-        "runtimeHash": "sha256:b9145f5d16a1c0927314ee5de9ce9efeccc4772f3eda80cfffd611aedbbcaceb",
-        "lodHash": "sha256:46e163006580108b9211c3fab90201a8f0957aa0510062131f24fc8a874cc250",
+        "runtimeHash": "sha256:3fce4726720ac7e79c90e58e245a36457fb6e68a4eb61ad2610a1216f0a70189",
+        "lodHash": "sha256:e4cf963b258d58826d73e77eb41be7d9d3267c650c874d2f4113aad41d45f1e0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 27261,
+        "triangles": 27146,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.height.png"
         },
         "position": [
-          97,
-          62.12,
-          168
+          48.5,
+          31.12,
+          84
         ],
         "lookAt": [
           0,
-          11.12,
+          5.62,
           0
         ],
         "graphReads": {
@@ -426,7 +433,7 @@
           "molen.worldgen.material.stone_basalt_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0.12,
@@ -438,11 +445,11 @@
           "path": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/native-water.json",
           "layers": 1,
           "elevations": [
-            -5.619
+            -4.087
           ],
           "polygons": 1,
           "holes": 0,
-          "triangles": 44
+          "triangles": 54
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -450,30 +457,30 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:3ee0bce3181d04fb2803443c0aaff91463d62e384ba76a2879df49c099952331",
+      "hash": "sha256:beea5b9ef60f4d49d6ef4c9628ca09c161bcef2ef3be1599d45e5347183754db",
       "state": {
         "assetId": "molen.worldgen.structure.paina_hanga_tee",
-        "runtimeHash": "sha256:b9145f5d16a1c0927314ee5de9ce9efeccc4772f3eda80cfffd611aedbbcaceb",
-        "lodHash": "sha256:46e163006580108b9211c3fab90201a8f0957aa0510062131f24fc8a874cc250",
+        "runtimeHash": "sha256:3fce4726720ac7e79c90e58e245a36457fb6e68a4eb61ad2610a1216f0a70189",
+        "lodHash": "sha256:e4cf963b258d58826d73e77eb41be7d9d3267c650c874d2f4113aad41d45f1e0",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 27261,
+        "triangles": 27146,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.height.png"
         },
         "position": [
-          97,
-          62.12,
-          168
+          48.5,
+          31.12,
+          84
         ],
         "lookAt": [
           0,
-          11.12,
+          5.62,
           0
         ],
         "graphReads": {
@@ -483,7 +490,7 @@
           "molen.worldgen.material.stone_basalt_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0.12,
@@ -495,11 +502,11 @@
           "path": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/native-water.json",
           "layers": 1,
           "elevations": [
-            -5.619
+            -4.087
           ],
           "polygons": 1,
           "holes": 0,
-          "triangles": 44
+          "triangles": 54
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -507,30 +514,30 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:bc1689f8945fd8565e9b640d6f2593acef05b4b81ec0aeb66bc5d5f16420821c",
+      "hash": "sha256:e789997abb75140daa5aa34593e21cb16057b6418cc95f9bae0fda027e90a722",
       "state": {
         "assetId": "molen.worldgen.structure.paina_hanga_tee",
-        "runtimeHash": "sha256:b9145f5d16a1c0927314ee5de9ce9efeccc4772f3eda80cfffd611aedbbcaceb",
-        "lodHash": "sha256:46e163006580108b9211c3fab90201a8f0957aa0510062131f24fc8a874cc250",
+        "runtimeHash": "sha256:3fce4726720ac7e79c90e58e245a36457fb6e68a4eb61ad2610a1216f0a70189",
+        "lodHash": "sha256:e4cf963b258d58826d73e77eb41be7d9d3267c650c874d2f4113aad41d45f1e0",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 27261,
+        "triangles": 27146,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.height.png"
         },
         "position": [
-          97,
-          62.12,
-          168
+          48.5,
+          31.12,
+          84
         ],
         "lookAt": [
           0,
-          11.12,
+          5.62,
           0
         ],
         "graphReads": {
@@ -540,7 +547,7 @@
           "molen.worldgen.material.stone_basalt_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0.12,
@@ -552,11 +559,11 @@
           "path": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/native-water.json",
           "layers": 1,
           "elevations": [
-            -5.619
+            -4.087
           ],
           "polygons": 1,
           "holes": 0,
-          "triangles": 44
+          "triangles": 54
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -564,30 +571,30 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:493d905015e9785b5886c07733b7ff267119cc09e4d202dc2c628f9db348b411",
+      "hash": "sha256:b2be7606d550e9fe863828bba2888a749d3d7b08a343dbc04b235e513ebfaae2",
       "state": {
         "assetId": "molen.worldgen.structure.paina_hanga_tee",
-        "runtimeHash": "sha256:b9145f5d16a1c0927314ee5de9ce9efeccc4772f3eda80cfffd611aedbbcaceb",
-        "lodHash": "sha256:6c13a9a338f2317d3ef684368ece5f2092c0e14d3c6bcb3313d8e1da3dd0bde6",
+        "runtimeHash": "sha256:3fce4726720ac7e79c90e58e245a36457fb6e68a4eb61ad2610a1216f0a70189",
+        "lodHash": "sha256:2fd9c64d65bd84848cd48892919f6950f9e1c6b48755449e6aa1ea3e9fd7c133",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 26986,
+        "triangles": 26976,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.height.png"
         },
         "position": [
-          194,
-          100.12,
-          336
+          97,
+          50.12,
+          168
         ],
         "lookAt": [
           0,
-          11.12,
+          5.62,
           0
         ],
         "graphReads": {
@@ -597,7 +604,7 @@
           "molen.worldgen.material.stone_basalt_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0.12,
@@ -609,11 +616,11 @@
           "path": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/native-water.json",
           "layers": 1,
           "elevations": [
-            -5.619
+            -4.087
           ],
           "polygons": 1,
           "holes": 0,
-          "triangles": 44
+          "triangles": 54
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -621,30 +628,30 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:dada0c2caa73bb58d5434654e83222702d06497e38dfb362f4782085a40191bf",
+      "hash": "sha256:e81800c6ae7e2e879f0b40588c2d9a1032519f9a921fba91b571af610cf46ae8",
       "state": {
         "assetId": "molen.worldgen.structure.paina_hanga_tee",
-        "runtimeHash": "sha256:b9145f5d16a1c0927314ee5de9ce9efeccc4772f3eda80cfffd611aedbbcaceb",
-        "lodHash": "sha256:6c13a9a338f2317d3ef684368ece5f2092c0e14d3c6bcb3313d8e1da3dd0bde6",
+        "runtimeHash": "sha256:3fce4726720ac7e79c90e58e245a36457fb6e68a4eb61ad2610a1216f0a70189",
+        "lodHash": "sha256:2fd9c64d65bd84848cd48892919f6950f9e1c6b48755449e6aa1ea3e9fd7c133",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 26986,
+        "triangles": 26976,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.height.png"
         },
         "position": [
-          194,
-          100.12,
-          336
+          97,
+          50.12,
+          168
         ],
         "lookAt": [
           0,
-          11.12,
+          5.62,
           0
         ],
         "graphReads": {
@@ -654,7 +661,7 @@
           "molen.worldgen.material.stone_basalt_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0.12,
@@ -666,11 +673,11 @@
           "path": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/native-water.json",
           "layers": 1,
           "elevations": [
-            -5.619
+            -4.087
           ],
           "polygons": 1,
           "holes": 0,
-          "triangles": 44
+          "triangles": 54
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -678,30 +685,30 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:a3c2bb048d4b1475c0546cb66727bb8be579ebfeb8eda667449d739390ec96ff",
+      "hash": "sha256:0ce7b43c6080a3ca706c350346a5780df8bc35aff95c09480e19af965c0fea11",
       "state": {
         "assetId": "molen.worldgen.structure.paina_hanga_tee",
-        "runtimeHash": "sha256:b9145f5d16a1c0927314ee5de9ce9efeccc4772f3eda80cfffd611aedbbcaceb",
-        "lodHash": "sha256:6c13a9a338f2317d3ef684368ece5f2092c0e14d3c6bcb3313d8e1da3dd0bde6",
+        "runtimeHash": "sha256:3fce4726720ac7e79c90e58e245a36457fb6e68a4eb61ad2610a1216f0a70189",
+        "lodHash": "sha256:2fd9c64d65bd84848cd48892919f6950f9e1c6b48755449e6aa1ea3e9fd7c133",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 26986,
+        "triangles": 26976,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.height.png"
         },
         "position": [
-          194,
-          100.12,
-          336
+          97,
+          50.12,
+          168
         ],
         "lookAt": [
           0,
-          11.12,
+          5.62,
           0
         ],
         "graphReads": {
@@ -711,7 +718,7 @@
           "molen.worldgen.material.stone_basalt_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0.12,
@@ -723,11 +730,11 @@
           "path": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/native-water.json",
           "layers": 1,
           "elevations": [
-            -5.619
+            -4.087
           ],
           "polygons": 1,
           "holes": 0,
-          "triangles": 44
+          "triangles": 54
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -735,30 +742,30 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:5e4795578af76259a3ea430eb857a16f50001af6bf6f26acda80af8420a64aea",
+      "hash": "sha256:ed18c5aa7602aa20b99351bb5c1dd63467fc43525fb3c5deb99e99bfcae48399",
       "state": {
         "assetId": "molen.worldgen.structure.paina_hanga_tee",
-        "runtimeHash": "sha256:b9145f5d16a1c0927314ee5de9ce9efeccc4772f3eda80cfffd611aedbbcaceb",
-        "lodHash": "sha256:6c13a9a338f2317d3ef684368ece5f2092c0e14d3c6bcb3313d8e1da3dd0bde6",
+        "runtimeHash": "sha256:3fce4726720ac7e79c90e58e245a36457fb6e68a4eb61ad2610a1216f0a70189",
+        "lodHash": "sha256:2fd9c64d65bd84848cd48892919f6950f9e1c6b48755449e6aa1ea3e9fd7c133",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 26986,
+        "triangles": 26976,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.height.png"
         },
         "position": [
-          194,
-          100.12,
-          336
+          97,
+          50.12,
+          168
         ],
         "lookAt": [
           0,
-          11.12,
+          5.62,
           0
         ],
         "graphReads": {
@@ -768,7 +775,7 @@
           "molen.worldgen.material.stone_basalt_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0.12,
@@ -780,11 +787,11 @@
           "path": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/native-water.json",
           "layers": 1,
           "elevations": [
-            -5.619
+            -4.087
           ],
           "polygons": 1,
           "holes": 0,
-          "triangles": 44
+          "triangles": 54
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -792,30 +799,30 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d0e9ce0a97bc3acd894f414e727872a59238ded08d95e6b6bedbf03a180a7b2a",
+      "hash": "sha256:20ae1af541d8d3bb9b5ec7cb299e461c05cb3b1ebfe5e9885543a5e505b166ef",
       "state": {
         "assetId": "molen.worldgen.structure.paina_hanga_tee",
-        "runtimeHash": "sha256:b9145f5d16a1c0927314ee5de9ce9efeccc4772f3eda80cfffd611aedbbcaceb",
-        "lodHash": "sha256:6c13a9a338f2317d3ef684368ece5f2092c0e14d3c6bcb3313d8e1da3dd0bde6",
+        "runtimeHash": "sha256:3fce4726720ac7e79c90e58e245a36457fb6e68a4eb61ad2610a1216f0a70189",
+        "lodHash": "sha256:2fd9c64d65bd84848cd48892919f6950f9e1c6b48755449e6aa1ea3e9fd7c133",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 4,
-        "triangles": 20746,
+        "triangles": 20736,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.height.png"
         },
         "position": [
-          194,
-          100.12,
-          336
+          97,
+          50.12,
+          168
         ],
         "lookAt": [
           0,
-          11.12,
+          5.62,
           0
         ],
         "graphReads": {
@@ -825,7 +832,7 @@
           "molen.worldgen.material.stone_basalt_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0.12,
@@ -837,11 +844,11 @@
           "path": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/native-water.json",
           "layers": 1,
           "elevations": [
-            -5.619
+            -4.087
           ],
           "polygons": 1,
           "holes": 0,
-          "triangles": 44
+          "triangles": 54
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -849,31 +856,31 @@
     },
     {
       "path": "medium-fi/stone-circle.png",
-      "hash": "sha256:1afee579cc174e71641cca33407ce878d5ead04982ab3b1618218048b13cf64c",
+      "hash": "sha256:b667a8fee27307d388fcf740fca922f7a58f0566417c11384a1cdc456653a853",
       "state": {
         "assetId": "molen.worldgen.structure.paina_hanga_tee",
-        "runtimeHash": "sha256:b9145f5d16a1c0927314ee5de9ce9efeccc4772f3eda80cfffd611aedbbcaceb",
-        "lodHash": "sha256:9b01e6f95682b393ce45b8ccdca57aa35b47731c62d3ee085975fc2bfb9839eb",
+        "runtimeHash": "sha256:3fce4726720ac7e79c90e58e245a36457fb6e68a4eb61ad2610a1216f0a70189",
+        "lodHash": "sha256:d9865bc3b7c99d4192bf556b5eecdd155af514dac27c29cd6a3e6ae3daa88ef5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 28743,
+        "triangles": 28438,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.height.png"
         },
         "position": [
-          2.12,
-          5.2,
-          -14
+          1.6,
+          7.6,
+          -12
         ],
         "lookAt": [
           0,
-          0.11,
-          0.16
+          0.1,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -882,7 +889,7 @@
           "molen.worldgen.material.stone_basalt_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0.12,
@@ -894,11 +901,11 @@
           "path": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/native-water.json",
           "layers": 1,
           "elevations": [
-            -5.619
+            -4.087
           ],
           "polygons": 1,
           "holes": 0,
-          "triangles": 44
+          "triangles": 54
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -906,31 +913,31 @@
     },
     {
       "path": "medium-fi/low-stone-rim.png",
-      "hash": "sha256:a0825a8e24dbafe28aa0eaf27beeb0c621e8485f21e7f7cd9f8bd50d13bc17c6",
+      "hash": "sha256:59af9915ca320261d1ebd9bddeeb2ab8f6efe66c79cf0d4db59f87ac83525761",
       "state": {
         "assetId": "molen.worldgen.structure.paina_hanga_tee",
-        "runtimeHash": "sha256:b9145f5d16a1c0927314ee5de9ce9efeccc4772f3eda80cfffd611aedbbcaceb",
-        "lodHash": "sha256:9b01e6f95682b393ce45b8ccdca57aa35b47731c62d3ee085975fc2bfb9839eb",
+        "runtimeHash": "sha256:3fce4726720ac7e79c90e58e245a36457fb6e68a4eb61ad2610a1216f0a70189",
+        "lodHash": "sha256:d9865bc3b7c99d4192bf556b5eecdd155af514dac27c29cd6a3e6ae3daa88ef5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 28743,
+        "triangles": 28438,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.height.png"
         },
         "position": [
-          2.7,
-          1.51,
-          -7.86
+          -2.4,
+          0.95,
+          -6.5
         ],
         "lookAt": [
-          0,
-          0.18,
-          -3.43
+          0.5,
+          0.2,
+          -4.4
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -939,7 +946,7 @@
           "molen.worldgen.material.stone_basalt_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0.12,
@@ -951,68 +958,11 @@
           "path": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/native-water.json",
           "layers": 1,
           "elevations": [
-            -5.619
+            -4.087
           ],
           "polygons": 1,
           "holes": 0,
-          "triangles": 44
-        },
-        "cameraYaw": 0,
-        "reflections": "none"
-      }
-    },
-    {
-      "path": "medium-fi/interior-stones.png",
-      "hash": "sha256:3e416db917e499bed08bdbfbd3cce5ba562522280661f89b3e7c29e2da41f533",
-      "state": {
-        "assetId": "molen.worldgen.structure.paina_hanga_tee",
-        "runtimeHash": "sha256:b9145f5d16a1c0927314ee5de9ce9efeccc4772f3eda80cfffd611aedbbcaceb",
-        "lodHash": "sha256:9b01e6f95682b393ce45b8ccdca57aa35b47731c62d3ee085975fc2bfb9839eb",
-        "level": "closeup",
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "drawCalls": 8,
-        "triangles": 28743,
-        "groundY": -5,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.height.png"
-        },
-        "position": [
-          -6.97,
-          2.4,
-          -0.56
-        ],
-        "lookAt": [
-          -1.96,
-          0.26,
-          1.1
-        ],
-        "graphReads": {
-          "molen.worldgen.material.brick_longformat": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.stone_basalt_raw": 1
-        },
-        "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
-        "reviewCenter": [
-          0,
-          0.12,
-          0
-        ],
-        "cameraFar": 3000,
-        "cameraNear": 0.1,
-        "waterFixture": {
-          "path": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/native-water.json",
-          "layers": 1,
-          "elevations": [
-            -5.619
-          ],
-          "polygons": 1,
-          "holes": 0,
-          "triangles": 44
+          "triangles": 54
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1020,30 +970,30 @@
     },
     {
       "path": "medium-fi/overhead-and-ground-fit.png",
-      "hash": "sha256:a97494fa27101e882a2928e6eee04b27acb46af24565c70bc0a18f336e4d950d",
+      "hash": "sha256:daacdf4e63ccd91bdab0630fb9b37e0ea15f6a3fef9a105e959307af84a44084",
       "state": {
         "assetId": "molen.worldgen.structure.paina_hanga_tee",
-        "runtimeHash": "sha256:b9145f5d16a1c0927314ee5de9ce9efeccc4772f3eda80cfffd611aedbbcaceb",
-        "lodHash": "sha256:9b01e6f95682b393ce45b8ccdca57aa35b47731c62d3ee085975fc2bfb9839eb",
+        "runtimeHash": "sha256:3fce4726720ac7e79c90e58e245a36457fb6e68a4eb61ad2610a1216f0a70189",
+        "lodHash": "sha256:d9865bc3b7c99d4192bf556b5eecdd155af514dac27c29cd6a3e6ae3daa88ef5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 28743,
+        "triangles": 28438,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.height.png"
         },
         "position": [
-          1.8,
-          14,
-          4.4
+          0.4,
+          17.5,
+          3.2
         ],
         "lookAt": [
           0,
-          0.06,
+          0.1,
           0
         ],
         "graphReads": {
@@ -1053,7 +1003,7 @@
           "molen.worldgen.material.stone_basalt_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0.12,
@@ -1065,11 +1015,11 @@
           "path": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/native-water.json",
           "layers": 1,
           "elevations": [
-            -5.619
+            -4.087
           ],
           "polygons": 1,
           "holes": 0,
-          "triangles": 44
+          "triangles": 54
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1077,30 +1027,30 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:1a3f4134df07b9b62257b0fc7ba37309cfcee01423c5f0a4fa3410069238a84f",
+      "hash": "sha256:8027a82d4be50ee942adcace0be3259ac0f5af13447ae772b24a11164fde3ced",
       "state": {
         "assetId": "molen.worldgen.structure.paina_hanga_tee",
-        "runtimeHash": "sha256:b9145f5d16a1c0927314ee5de9ce9efeccc4772f3eda80cfffd611aedbbcaceb",
-        "lodHash": "sha256:6c13a9a338f2317d3ef684368ece5f2092c0e14d3c6bcb3313d8e1da3dd0bde6",
+        "runtimeHash": "sha256:3fce4726720ac7e79c90e58e245a36457fb6e68a4eb61ad2610a1216f0a70189",
+        "lodHash": "sha256:2fd9c64d65bd84848cd48892919f6950f9e1c6b48755449e6aa1ea3e9fd7c133",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 26986,
+        "triangles": 26976,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.height.png"
         },
         "position": [
-          97,
-          62.12,
-          168
+          48.5,
+          31.12,
+          84
         ],
         "lookAt": [
           0,
-          11.12,
+          5.62,
           0
         ],
         "graphReads": {
@@ -1110,7 +1060,7 @@
           "molen.worldgen.material.stone_basalt_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0.12,
@@ -1122,11 +1072,11 @@
           "path": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/native-water.json",
           "layers": 1,
           "elevations": [
-            -5.619
+            -4.087
           ],
           "polygons": 1,
           "holes": 0,
-          "triangles": 44
+          "triangles": 54
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1134,30 +1084,30 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:91838b2ccca12e94dbcf9d39f56674a6513bf75601e2f42a3073dfb255fa3995",
+      "hash": "sha256:64146fa71566796bf5407c9de20ae624b8f69b2e0339bed0a6c5b43a049281f8",
       "state": {
         "assetId": "molen.worldgen.structure.paina_hanga_tee",
-        "runtimeHash": "sha256:b9145f5d16a1c0927314ee5de9ce9efeccc4772f3eda80cfffd611aedbbcaceb",
-        "lodHash": "sha256:46e163006580108b9211c3fab90201a8f0957aa0510062131f24fc8a874cc250",
+        "runtimeHash": "sha256:3fce4726720ac7e79c90e58e245a36457fb6e68a4eb61ad2610a1216f0a70189",
+        "lodHash": "sha256:e4cf963b258d58826d73e77eb41be7d9d3267c650c874d2f4113aad41d45f1e0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 27261,
+        "triangles": 27146,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.height.png"
         },
         "position": [
-          97,
-          62.12,
-          168
+          48.5,
+          31.12,
+          84
         ],
         "lookAt": [
           0,
-          11.12,
+          5.62,
           0
         ],
         "graphReads": {
@@ -1167,7 +1117,7 @@
           "molen.worldgen.material.stone_basalt_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0.12,
@@ -1179,11 +1129,11 @@
           "path": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/native-water.json",
           "layers": 1,
           "elevations": [
-            -5.619
+            -4.087
           ],
           "polygons": 1,
           "holes": 0,
-          "triangles": 44
+          "triangles": 54
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1191,30 +1141,30 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:ffb4b9601358a112ae70b4626514dc4bbb3a9688c12838b532493cba990dcd61",
+      "hash": "sha256:e160433b48a1d7cf9b04800115a16183811f5569935ab6b291c21d2daa4a722f",
       "state": {
         "assetId": "molen.worldgen.structure.paina_hanga_tee",
-        "runtimeHash": "sha256:b9145f5d16a1c0927314ee5de9ce9efeccc4772f3eda80cfffd611aedbbcaceb",
-        "lodHash": "sha256:7b148c379adb9a7284ab41e22390a06ee13b9c1fbb3da2504a965e8f681ffa9b",
+        "runtimeHash": "sha256:3fce4726720ac7e79c90e58e245a36457fb6e68a4eb61ad2610a1216f0a70189",
+        "lodHash": "sha256:b106ea9d0ea5cb303414468ac2f2fd40a0066c02fc7003434121f7e80d2ce1d2",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 28197,
+        "triangles": 27962,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.height.png"
         },
         "position": [
-          97,
-          62.12,
-          168
+          48.5,
+          31.12,
+          84
         ],
         "lookAt": [
           0,
-          11.12,
+          5.62,
           0
         ],
         "graphReads": {
@@ -1224,7 +1174,7 @@
           "molen.worldgen.material.stone_basalt_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0.12,
@@ -1236,11 +1186,11 @@
           "path": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/native-water.json",
           "layers": 1,
           "elevations": [
-            -5.619
+            -4.087
           ],
           "polygons": 1,
           "holes": 0,
-          "triangles": 44
+          "triangles": 54
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1248,30 +1198,30 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:cf7a1c909618ccac199b97c08e257243f6fb1556685cbeae8f70ba26facf731a",
+      "hash": "sha256:4563bc78e36b441f136274e75a4cb00dc1a76ba4222b61325399f9af98a9d374",
       "state": {
         "assetId": "molen.worldgen.structure.paina_hanga_tee",
-        "runtimeHash": "sha256:b9145f5d16a1c0927314ee5de9ce9efeccc4772f3eda80cfffd611aedbbcaceb",
-        "lodHash": "sha256:9b01e6f95682b393ce45b8ccdca57aa35b47731c62d3ee085975fc2bfb9839eb",
+        "runtimeHash": "sha256:3fce4726720ac7e79c90e58e245a36457fb6e68a4eb61ad2610a1216f0a70189",
+        "lodHash": "sha256:d9865bc3b7c99d4192bf556b5eecdd155af514dac27c29cd6a3e6ae3daa88ef5",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 28743,
+        "triangles": 28438,
         "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/terrain-review.height.png"
         },
         "position": [
-          97,
-          62.12,
-          168
+          48.5,
+          31.12,
+          84
         ],
         "lookAt": [
           0,
-          11.12,
+          5.62,
           0
         ],
         "graphReads": {
@@ -1281,7 +1231,7 @@
           "molen.worldgen.material.stone_basalt_raw": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "contextScale": 0.5,
         "reviewCenter": [
           0,
           0.12,
@@ -1293,11 +1243,11 @@
           "path": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/native-water.json",
           "layers": 1,
           "elevations": [
-            -5.619
+            -4.087
           ],
           "polygons": 1,
           "holes": 0,
-          "triangles": 44
+          "triangles": 54
         },
         "cameraYaw": 0,
         "reflections": "none"

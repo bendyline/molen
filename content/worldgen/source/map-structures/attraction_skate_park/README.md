@@ -42,7 +42,7 @@ Original deterministic geometry from `packages/worldgen/scripts/attraction-skate
 helpers in `attraction-structure-kit.mjs`; no downloaded mesh, photograph or texture. Shared
 material graphs (concrete_plain, metal_stainless, stone_granite) carry the
 surfaces with metric repeat UVs and vertex tints from the palette in `spec.json`.
-4,508 source triangles, 9,146 vertices, 4 materials, 386,148 bytes. Source SHA-256: `sha256:3aad69c8663c882fa73d12121ce8a7ddb8cbdc91411f61fd892aa424d7741a13`.
+3,548 source triangles, 7,226 vertices, 4 materials, 305,504 bytes. Source SHA-256: `sha256:962ac02c6506f798a082475697d418a1af19f7a33e159a0f40e20a9cea1f8570`.
 
 Regenerate with `node packages/worldgen/scripts/generate-attraction-structures.mjs --ids=attraction_skate_park`
 (`--check` verifies the committed outputs), then import with

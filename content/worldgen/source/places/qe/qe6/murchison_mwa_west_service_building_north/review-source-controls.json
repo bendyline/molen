@@ -1,0 +1,172 @@
+{
+  "format": "molen/structure-source-review@1",
+  "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_north",
+  "reviewedOn": "2026-12-17",
+  "imageryUsed": false,
+  "geometrySource": {
+    "id": 629792387,
+    "version": 1,
+    "oldestKnownMapEdit": "2018-10-02T06:53:48Z",
+    "openLicense": "http://opendatacommons.org/licenses/odbl/1-0/",
+    "exactNumericGeometry": true,
+    "coordinateSource": "OpenStreetMap contributors"
+  },
+  "originalTerrain": {
+    "sources": [
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27003/18907.png",
+        "sha256": "sha256:783207c95f0e4a9509090c000758b65d2273619eaf1c0413974430d0f8e44d5b",
+        "zoom": 15,
+        "x": 27003,
+        "y": 18907,
+        "path": "terrain-sources/terrarium-15-27003-18907.png"
+      }
+    ],
+    "samples": 16641,
+    "maxErrorM": 0.00004999386533199868,
+    "datumM": 380.88407622758314,
+    "publishedDatumM": 380.8841,
+    "cornerHeightsRelativeM": [
+      [
+        -5.809213447179225,
+        5.188788107401716,
+        -0.4698091091231049
+      ],
+      [
+        5.801042070133349,
+        5.188788107401715,
+        -0.4584838373195339
+      ],
+      [
+        5.809591249007295,
+        -5.18383013961621,
+        0.15148682384221956
+      ],
+      [
+        -5.801414575300902,
+        -5.193746472731469,
+        0.1363496799577888
+      ]
+    ],
+    "heightfieldHash": "sha256:ae78f7031155559d39dc834b95e259495a88c708813ce9d04fc110f33c79893b",
+    "primarySource": {
+      "key": "building",
+      "url": "https://www.openstreetmap.org/way/629792387",
+      "path": "reference-rights/primary-building.txt",
+      "sha256": "sha256:4a39e6d093b7196722d6dc5a968af42ecc0be6e485430fb2b3312c8609f5d822",
+      "use": "factual-text-only",
+      "retrievedOn": "2026-11-01"
+    },
+    "provider": {
+      "sourceFile": "srtm/S27E116.tif",
+      "tileVersion": "Y6FScIXklvbeVyvKzxnXBukY2xRiAxh1",
+      "nominalSourceResolutionMeters": 90,
+      "footprintDigest": "sha256:21c30d5280a4e1d2d00063df6d723eccbc70ebd01758bb7824f9cddbe9bf5d4e",
+      "license": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md#srtm",
+      "attribution": "Mapzen; SRTM terrain data courtesy of the U.S. Geological Survey",
+      "providerReceiptHash": "sha256:40ac69f74ccaa48d8e58416f8397ab174f0780184eceff2bad60a23140fe128e"
+    },
+    "originalFieldAndFrameRetained": true,
+    "geographicScope": "Approximate fit to the review terrain. The encoded meter spacing oversamples the 90 m nominal source. Published data do not establish a surveyed entry or actual appearance in 2013."
+  },
+  "trial": {
+    "foundationBottom": -0.55,
+    "apron": {
+      "bottom": -0.45,
+      "toe": -0.205,
+      "middle": -0.03,
+      "edges": [
+        0,
+        0.3,
+        0.53,
+        0.76
+      ]
+    },
+    "unchangedThreshold": 0.15,
+    "nativeSamples": [
+      {
+        "zoom": 14,
+        "center": 380.9692993526827,
+        "cellMeters": 8.535586187069342,
+        "pad": [
+          -0.32036171796431745,
+          -0.24650188719999733
+        ],
+        "footprint": [
+          -0.4028857405324402,
+          0.25716862242239813
+        ]
+      },
+      {
+        "zoom": 15,
+        "center": 380.98620460236134,
+        "cellMeters": 4.267793093534671,
+        "pad": [
+          -0.3786380303611736,
+          -0.2967790249632003
+        ],
+        "footprint": [
+          -0.46915510223772117,
+          0.2584298181475333
+        ]
+      }
+    ],
+    "envelopeProofHash": "sha256:54a18e6d760d5153d50a611629974931dfa3f3dafc868b0389e9fd5fd1822fb3",
+    "nativeReceiptHash": "sha256:c1846db4288632d20e5ef610671b8040a448edd26eba1050e0d6172da1e12355",
+    "testedSourceHash": "sha256:84b06c6a78098be73182ac6c9004c8c76f04d717b853224d000d1349053b5881",
+    "matchedRenderPairs": [
+      {
+        "name": "north-entry-and-pad",
+        "unmasked": 7,
+        "masked": 6,
+        "beforeImage": "sha256:1ebeec3ae9b048d9f6b73d31c264df1786ff8d6a2a4d9ce7edf2562e0a00a8c3",
+        "afterImage": "sha256:b966b0e502aa499faeef43797ece6493f354401cf8dbc78cbd8788b48839bcf2"
+      },
+      {
+        "name": "corner-foundation-and-neighbor",
+        "unmasked": 8,
+        "masked": 7,
+        "beforeImage": "sha256:e1e9c6ff77fc2643afd30649416d405dcefefcf7ee5de70af26c91daf8734e96",
+        "afterImage": "sha256:7c8a180d8fb62a4ef1f3933297aeef483ca7402716ce01b36438d53e9184b829"
+      },
+      {
+        "name": "opposite-elevation-and-base",
+        "unmasked": 8,
+        "masked": 7,
+        "beforeImage": "sha256:4e4ec0eeb51d0b7474537dff24fbfeefc7352ac28c939683a1436cdb16b0332d",
+        "afterImage": "sha256:1a56d8e0d2b0f388d2b786417c8bc8681e0ac17b8b1e2b957d50b3cb492b9e10"
+      },
+      {
+        "name": "whole-building-and-MWA-context",
+        "unmasked": 8,
+        "masked": 7,
+        "beforeImage": "sha256:b9fdb558ca69aebc6f8559affc58324df678987f1aa6c88294a896cb4e4f290f",
+        "afterImage": "sha256:f950da5aa05680e1e0cf850ea1b30e4a7e82c65c0ed6f11a2a171fd02279cbb0"
+      }
+    ],
+    "originalSourcePlacementHash": "sha256:6a30679cf1703ba1912500d1249f8d8fb479a4f929c92d0ddab37a198e249328",
+    "reviewedMaskedPlacementHash": "sha256:7dc8530192a44598b80c9913008e51b633e9035b79a1c407321d63ac9ae315e8",
+    "openedSupportViews": [
+      [
+        "corner-foundation-and-neighbor",
+        "sha256:38dcc7d398e66dbb516c3959382c9b65a7c27d4e8e1f42cfab00ba642f8a99a1"
+      ],
+      [
+        "opposite-elevation-and-base",
+        "sha256:5092535c72c84417d8fd1b863438cd64b9838302781031bd3931b0d09a597da7"
+      ],
+      [
+        "whole-building-and-MWA-context",
+        "sha256:99fb2ce486c69f757075c04caf7e514997568d85bff19d1f9be63adca99d6d5b"
+      ],
+      [
+        "entry-unobstructed",
+        "sha256:b6d53af04b7c944aee7e5c4532857c94a77e7dc91c77623e88194061b2d38d44"
+      ]
+    ],
+    "openedEntryPair": {
+      "before": "sha256:294434ce9eda84f986cd5378155bb4bc8f99191e87ffe874d84cc9186f3c7d08",
+      "after": "sha256:b6d53af04b7c944aee7e5c4532857c94a77e7dc91c77623e88194061b2d38d44"
+    }
+  }
+}

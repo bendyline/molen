@@ -1,182 +1,363 @@
 {
   "status": "passed",
-  "checks": 5,
-  "validationGroups": [
-    "whole-original-original-corner-roof-own-field-frame-floor-main-sections-frozen",
-    "whole-closed-hall-roof-allwalls-base-two-entries-louver-recesses-four-LODs",
-    "actual-source-runtime-positions-hashes",
-    "twenty-bounded-frontface-roof-foundation-and-three-exterior-wall-rays",
-    "full-original-roof-numerical-height-controls-with-four-negative-mutations"
-  ],
-  "sourceHash": "sha256:0b1a85acda56df781e18e22f6c37ceaa269b10b59a6d05596dff6f3e08a0f3dd",
-  "originalHeightValues": 16641,
-  "pngRoundTripMaxErrorMeters": 0.00012251434326415733,
-  "originalFieldFrameFloorsAndMainSectionsUnchanged": true,
-  "actualGeometryRays": [
-    {
-      "lod": 0,
-      "id": "whole-roof-interior",
-      "distance": 35.75000000000001,
-      "frontFaceCulling": true
+  "scope": "Exact numerical footprint, physically closed inclined roof and foundation, independent unmodified terrain and review-source licensing.",
+  "sourceHash": "sha256:b991169fbeb1d9e329a161263f7b549480e7ef7ef972482e5e48da3f9d0bc12f",
+  "map": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-10-21.0/theme=buildings/type=building/part-00067-1181d434-c3af-5678-9485-b9d3425e9dc0-c000.zstd.parquet",
+  "gersId": "f9cb1df5-6f55-4ae2-b966-b546f40aea34",
+  "sourceWkbLocalProjectionResidualMeters": 0,
+  "floorAndTerrain": {
+    "rawTiles": [
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/11080/19581.png",
+        "sha256": "sha256:07c92c21214c87172b1c52ca2a0cb326501d87b2b0c4f63de33ab11df2950286",
+        "zoom": 15,
+        "x": 11080,
+        "y": 19581,
+        "path": "terrain-sources/terrarium-15-11080-19581.png"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/11081/19581.png",
+        "sha256": "sha256:24de7b474a7a09cd738fef918401c81584ad81376df40648704420898757f782",
+        "zoom": 15,
+        "x": 11081,
+        "y": 19581,
+        "path": "terrain-sources/terrarium-15-11081-19581.png"
+      }
+    ],
+    "placementModelDatum": 21.415,
+    "rawAnchorMeters": 21.415003355325883,
+    "originalGridSamples": 16641,
+    "maxFrozenGridErrorMeters": 0.00019113209365073658,
+    "maxTerrainPNGErrorMeters": 0.0001223926146352028,
+    "originalRimSamples": 452,
+    "rimLocalGradeRange": [-1.6344004245318189, 1.2446821401035422],
+    "lowestRimPoint": [-30.414341063809353, -14.752633621730585],
+    "floor": 0.25,
+    "foundationBottom": -1.8,
+    "inheritedFoundationBottom": -1.2,
+    "inheritedSouthDoorGradesAtWall": {
+      "edge": 0,
+      "service": {
+        "distanceFromWallMeters": 0,
+        "minimumLocalY": -1.1391846773541694,
+        "maximumLocalY": -0.5928637926841844
+      },
+      "personnel": {
+        "distanceFromWallMeters": 0,
+        "minimumLocalY": -1.3326359653644353,
+        "maximumLocalY": -1.320275985379297
+      }
     },
-    {
-      "lod": 0,
-      "id": "whole-foundation-underside",
-      "distance": 8.799999952316284,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 0,
-      "id": "original-exterior-wall-0",
-      "distance": 5.000000360475031,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 0,
-      "id": "original-exterior-wall-1",
-      "distance": 5.000000095189577,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 0,
-      "id": "original-exterior-wall-2",
-      "distance": 5.000000094578068,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 1,
-      "id": "whole-roof-interior",
-      "distance": 35.75000000000001,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 1,
-      "id": "whole-foundation-underside",
-      "distance": 8.799999952316284,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 1,
-      "id": "original-exterior-wall-0",
-      "distance": 5.000000360475031,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 1,
-      "id": "original-exterior-wall-1",
-      "distance": 5.000000095189577,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 1,
-      "id": "original-exterior-wall-2",
-      "distance": 5.000000094578068,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 2,
-      "id": "whole-roof-interior",
-      "distance": 35.75000000000001,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 2,
-      "id": "whole-foundation-underside",
-      "distance": 8.799999952316284,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 2,
-      "id": "original-exterior-wall-0",
-      "distance": 5.000000360475031,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 2,
-      "id": "original-exterior-wall-1",
-      "distance": 4.999999882454565,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 2,
-      "id": "original-exterior-wall-2",
-      "distance": 5.000000093703139,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 3,
-      "id": "whole-roof-interior",
-      "distance": 35.75000000000001,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 3,
-      "id": "whole-foundation-underside",
-      "distance": 8.799999952316284,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 3,
-      "id": "original-exterior-wall-0",
-      "distance": 5.000000360475031,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 3,
-      "id": "original-exterior-wall-1",
-      "distance": 4.999999882454565,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 3,
-      "id": "original-exterior-wall-2",
-      "distance": 5.000000093703139,
-      "frontFaceCulling": true
-    }
-  ],
-  "lods": [
-    {
-      "level": "skyline",
-      "triangles": 106,
-      "wholeNativeBlockRoofBaseAndClosedEntryRetained": true,
-      "originalCornersRetained": 4,
-      "actualRuntimeGeometryMatched": true,
-      "physicalRecesses": 0
-    },
-    {
-      "level": "district",
-      "triangles": 610,
-      "wholeNativeBlockRoofBaseAndClosedEntryRetained": true,
-      "originalCornersRetained": 4,
-      "actualRuntimeGeometryMatched": true,
-      "physicalRecesses": 0
-    },
-    {
-      "level": "street",
-      "triangles": 2218,
-      "wholeNativeBlockRoofBaseAndClosedEntryRetained": true,
-      "originalCornersRetained": 4,
-      "actualRuntimeGeometryMatched": true,
-      "physicalRecesses": 14
-    },
-    {
-      "level": "closeup",
-      "triangles": 2650,
-      "wholeNativeBlockRoofBaseAndClosedEntryRetained": true,
-      "originalCornersRetained": 4,
-      "actualRuntimeGeometryMatched": true,
-      "physicalRecesses": 14
-    }
-  ],
-  "numericalEvidence": {
-    "status": "passed",
-    "originalRecordHash": "sha256:5a8bb7ee1587db7dfd776a0030086956667fec2a429d0bddc44bb56133dcdc4f",
-    "gersId": "f9cb1df5-6f55-4ae2-b966-b546f40aea34",
-    "originalCorners": 4,
-    "heightMedian": 16,
-    "selectedHeightObservations": 102,
-    "factory": "way/119015899",
-    "appearance": "Previously cleared three federal originals supply factory context only; hall-specific facade and roof section estimated."
+    "foundationBurialMarginMeters": 0.16559957546818116,
+    "yardDoorApproaches": [
+      {
+        "name": "service",
+        "along": 0.6,
+        "y": 1.18,
+        "atWall": {
+          "distanceFromWallMeters": 0,
+          "minimumLocalY": 0.9602924884902322,
+          "maximumLocalY": 1.044006708813832
+        },
+        "twoMetersOut": {
+          "distanceFromWallMeters": 2,
+          "minimumLocalY": 1.0802795739518487,
+          "maximumLocalY": 1.1639937942754486
+        },
+        "checkedOffsets": 5
+      },
+      {
+        "name": "personnel",
+        "along": 0.7,
+        "y": 1.06,
+        "atWall": {
+          "distanceFromWallMeters": 0,
+          "minimumLocalY": 0.8857208908675247,
+          "maximumLocalY": 0.9066494460357362
+        },
+        "twoMetersOut": {
+          "distanceFromWallMeters": 2,
+          "minimumLocalY": 1.0057079763291412,
+          "maximumLocalY": 1.0266365313809374
+        },
+        "checkedOffsets": 5
+      }
+    ]
   },
-  "negativeProvenanceCases": 4
+  "roofFit": {
+    "sourceODbL": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/95a54_2023_06_30/tile_EsiPDABwYnU.tif",
+    "sourceYear": 2023,
+    "sampleCount": 102,
+    "confidenceThreshold": 0.7,
+    "lowConfidenceOrZeroExcluded": 11,
+    "sourceUtm": "WGS84 / UTM 21S (EPSG:32721)",
+    "method": "The retained numerical samples are transformed with an independently computed UTM Jacobian at the signed WGS84 center. Ordinary least squares fits relative roof heights against local X and Z. The unchanged modeled floor level of +0.25 m is added to the fitted center height.",
+    "historicalMedianHeightMeters": 16,
+    "rmseMeters": {
+      "singlePlane": 1.2940013901241916,
+      "inheritedThreeBands": 1.5569263334670453,
+      "singleFlatMean": 2.7570642550402424
+    },
+    "roofPlane": {
+      "atModelCenter": 16.543458287392376,
+      "risePerMeterX": 0.14627429690658067,
+      "risePerMeterZ": -0.019859676495674362
+    },
+    "lidThicknessMeters": 0.18,
+    "baseFloorMeters": 0.25,
+    "roofCornerHeightsMeters": [
+      20.699591379649075, 21.274351788231563, 12.387604463593496, 11.812285518189741
+    ],
+    "minRoofCornerMeters": 11.812285518189741,
+    "maxRoofCornerMeters": 21.274351788231563,
+    "pitchDegrees": 8.397149402186491,
+    "uncertainty": "The residual compares representations of the same source observations. The numerical provider does not survey this roof. Local height uncertainty remains at least four metres and horizontal uncertainty at least five metres."
+  },
+  "orthophoto": {
+    "document": "reference-rights/ide-uy-orthophoto.json",
+    "sheet": "IMGCN_2019_P19C5_Remesa_04",
+    "license": "Licencia de DAG de Uruguay",
+    "metadata": "https://visualizador.ide.uy/geonetwork/srv/spa/catalog.search#/metadata/61ae16d8-25f7-d340-9910-77dfd64d256b"
+  },
+  "lodSurfaceChecks": [
+    {
+      "name": "skyline",
+      "triangles": 70,
+      "roofAndUndersideProbesPerSurface": 7,
+      "wallProbes": 4,
+      "closedDoorProbes": 2,
+      "largestRoofProbeResidualMeters": 5.634529607334571e-7,
+      "minimumGeographicMarginMeters": 0.22804513922885794
+    },
+    {
+      "name": "district",
+      "triangles": 562,
+      "roofAndUndersideProbesPerSurface": 7,
+      "wallProbes": 4,
+      "closedDoorProbes": 2,
+      "largestRoofProbeResidualMeters": 5.634529607334571e-7,
+      "minimumGeographicMarginMeters": 0.059683131567105335
+    },
+    {
+      "name": "street",
+      "triangles": 2166,
+      "roofAndUndersideProbesPerSurface": 7,
+      "wallProbes": 4,
+      "closedDoorProbes": 2,
+      "largestRoofProbeResidualMeters": 5.634529607334571e-7,
+      "minimumGeographicMarginMeters": 0.059683131567105335
+    },
+    {
+      "name": "closeup",
+      "triangles": 2598,
+      "roofAndUndersideProbesPerSurface": 7,
+      "wallProbes": 4,
+      "closedDoorProbes": 2,
+      "largestRoofProbeResidualMeters": 5.634529607334571e-7,
+      "minimumGeographicMarginMeters": 0.059683131567105335
+    }
+  ],
+  "limitations": "Roof and foundation checks validate the authored geometry against the independently acquired open elevation and plan observations. Approximate roof heights, closed-entry dimensions and unmeasured facade details are visual estimates.",
+  "publicSourceVerification": {
+    "numericalFootprint": {
+      "source": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-10-21.0/theme=buildings/type=building/part-00067-1181d434-c3af-5678-9485-b9d3425e9dc0-c000.zstd.parquet",
+      "license": "ODbL 1.0",
+      "release": "2026-10-21.0",
+      "archiveEtag": "\"2e90b0e85fa0507570f298c7607d4675-8\"",
+      "archiveBytes": 534238748,
+      "sourceNativeRecordHash": "sha256:5a8bb7ee1587db7dfd776a0030086956667fec2a429d0bddc44bb56133dcdc4f",
+      "gersId": "f9cb1df5-6f55-4ae2-b966-b546f40aea34",
+      "nativeWkbHash": "sha256:9e1f185b27536b3ccf9322a30746d1cdb4424dba45f23e791423ea6504eba512",
+      "rowGroupIndex": 199,
+      "rowInGroup": 24383,
+      "rowsInGroup": 25045,
+      "candidateGroups": [199],
+      "sourceGeometryMatchesByteForByte": true,
+      "sourceBoundingBoxMatchesExactly": true,
+      "upstreamDataset": "Google Open Buildings",
+      "upstreamRecordId": "48R3VPPR+VFFX",
+      "transfers": [
+        {
+          "range": [534173212, 534238747],
+          "sha256": "sha256:49a93c054cd4e55b45632375f4ca3a3a9d47a32a9d43c5dba5a318a1e2747415"
+        },
+        {
+          "range": [532913784, 534238739],
+          "sha256": "sha256:9cd7d16b8fe9187f2eaf511e983c34b2059c85eaec4835210723012373106dd1"
+        },
+        {
+          "range": [410569488, 411113290],
+          "sha256": "sha256:3de55052f0e01c4bbc0ef16fa49f48dbfcf45fcb88109c09c1e9e7fbbab6abcf"
+        },
+        {
+          "range": [411335869, 412835314],
+          "sha256": "sha256:7170b9a48fcda8cc917319e205f0f2eebceb821e8dabda5ed26541f2c9af8b43"
+        },
+        {
+          "range": [412836128, 412906574],
+          "sha256": "sha256:349e6e929bd594ad34260e4027d1ed4a85242396dbf06aa48509c6b0ef24f747"
+        },
+        {
+          "range": [412906689, 412977181],
+          "sha256": "sha256:75a6fab5692bd75d1604f8dbe29757488343fa32625d9220e83f75d9e3a93dbe"
+        },
+        {
+          "range": [412977296, 413039545],
+          "sha256": "sha256:e58a2be61d7bdc141c38d05ef2601c1b324e9db7c33eea877e3e9e4b2bcc85bb"
+        },
+        {
+          "range": [413039660, 413101971],
+          "sha256": "sha256:3930d895e2e382eee536fb0c1a73dce39fd1d0308d0e1af4bd684c5911f03101"
+        },
+        {
+          "range": [412835805, 412836033],
+          "sha256": "sha256:dcda37e5cc06b713b50c8e0a6d63c47c4ac0589552db077cf686f2602bd8699a"
+        },
+        {
+          "range": [411116610, 411116693],
+          "sha256": "sha256:bd5bc22e66ff5073749da30a4d955d52dfe9d585988989805625e8a719eacc03"
+        },
+        {
+          "range": [411116790, 411117235],
+          "sha256": "sha256:999b0756ddc720fd9e6265c288453af492b7ef498009957fd31acd9366108821"
+        },
+        {
+          "range": [411117365, 411117901],
+          "sha256": "sha256:389e63c8539dc444ed59455b1e03eaec0b5c358b60d03c0f7f7c397275201e8a"
+        },
+        {
+          "range": [411118015, 411279965],
+          "sha256": "sha256:4638ef4505432ded990d8eefd3c3408d513324f25f2ea177bd90fdfbbb4c8414"
+        },
+        {
+          "range": [411280090, 411281403],
+          "sha256": "sha256:6a3e0c19702bab8e0f3cf36a3d646f4b0fad4d6913f981de366e51dcd8ca132d"
+        },
+        {
+          "range": [411281551, 411330707],
+          "sha256": "sha256:c7439b7ce6f5b8bcca24bc93456f8875e44161d0698f06d1c075da91043c05e5"
+        },
+        {
+          "range": [411330845, 411330918],
+          "sha256": "sha256:f2860790a572890c3967947a1156aea24ac3dc6b47b43556c94c6d31fd5389a9"
+        },
+        {
+          "range": [411331024, 411331419],
+          "sha256": "sha256:fb57a1c2702549bd8ae6772fb89d4467eeed5ce6b92adb63ba8089aff691d8eb"
+        },
+        {
+          "range": [411331525, 411331942],
+          "sha256": "sha256:4cf30767ca39667ce53130ce5ee5f1a1b9a26f9d29c512a994efac7dd467178d"
+        },
+        {
+          "range": [411332059, 411332504],
+          "sha256": "sha256:1b5191b9c665e2c9a97f742bd4aeebabd4e4601c6dcd969a912f9de3cd621e28"
+        },
+        {
+          "range": [411333143, 411333204],
+          "sha256": "sha256:7f25f6f3e048a92a56770895f556e5ef6e307c2f65730626bb5e066eaf5e97c6"
+        },
+        {
+          "range": [412835674, 412835735],
+          "sha256": "sha256:7f25f6f3e048a92a56770895f556e5ef6e307c2f65730626bb5e066eaf5e97c6"
+        }
+      ],
+      "verificationReportHash": "sha256:59b0d6fc1aa8a7d6cc393b11b7ac720d6fa72721d35efebba7491ddd902502fb",
+      "attribution": "Overture Maps Foundation, Google Open Buildings",
+      "attributionDocumentation": "https://docs.overturemaps.org/attribution/#buildings",
+      "upstreamLicense": "CC BY 4.0"
+    },
+    "numericalRoofSamples": {
+      "source": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/95a54_2023_06_30/tile_EsiPDABwYnU.tif",
+      "license": "ODbL 1.0",
+      "sourceGeneration": "1730366917703804",
+      "sourceEtag": "\"16deb8fe85927f81a745a6e8942c7515\"",
+      "sourceNativeRecordHash": "sha256:5a8bb7ee1587db7dfd776a0030086956667fec2a429d0bddc44bb56133dcdc4f",
+      "tiffHeaderByteRange": [0, 65535],
+      "tiffHeaderHash": "sha256:cae65483ef457cd3fc4104324dd080936d2c93b64821b28d514cd7a747255ba6",
+      "targetPixelBlocks": [
+        {
+          "band": 0,
+          "tile": [42, 23],
+          "httpByteRange": [54720612, 54790788],
+          "compressedBlockHash": "sha256:2650f77d60e02a6107304c442d4d72f6e5493f21dc2ac9324750c71abdbab6f3"
+        },
+        {
+          "band": 0,
+          "tile": [42, 24],
+          "httpByteRange": [55765028, 55840103],
+          "compressedBlockHash": "sha256:06daf00c26aef4f83b3fe9ba5182f833bbb8efe57545b568c7f173488ae927ad"
+        },
+        {
+          "band": 1,
+          "tile": [42, 23],
+          "httpByteRange": [77736776, 77773153],
+          "compressedBlockHash": "sha256:39e7448a84e4a9cb39a8a373f9fdd781021a40a1476e69036289e757f18f9257"
+        },
+        {
+          "band": 1,
+          "tile": [42, 24],
+          "httpByteRange": [78171729, 78262309],
+          "compressedBlockHash": "sha256:e3cdde63b234c4ecaa69591d0514bdf0eeb9fc7caa4836da688a3601b334fdb2"
+        },
+        {
+          "band": 2,
+          "tile": [42, 23],
+          "httpByteRange": [87759988, 87885445],
+          "compressedBlockHash": "sha256:2ad1c8ff6846668976a2df351bd865ca5e926efddea6ed5ae12edf1ab2217461"
+        },
+        {
+          "band": 2,
+          "tile": [42, 24],
+          "httpByteRange": [89450218, 89609512],
+          "compressedBlockHash": "sha256:978262066cf6dbdabad028aa3d9f505cda7406ddb257e7793ff6761ab1a86237"
+        }
+      ],
+      "utm": "WGS 84 / UTM 21S",
+      "gridStepMeters": 0.5,
+      "pixelsVerified": 113,
+      "allThreeSourceBandsExact": true,
+      "decoder": "TIFF little-endian 32-bit floating-point PlanarConfiguration 2, Deflate compression, reversed floating-point predictor 3.",
+      "verificationReportHash": "sha256:e26f147393aa98601d2c98c5e7fdf9718598296ffee5c197940d559f151ee2c1",
+      "attribution": "Google Open Buildings 2.5D Temporal Dataset, derived from Copernicus Sentinel-2 data processed by the European Space Agency",
+      "licenseDocumentation": "https://sites.research.google/gr/open-buildings/temporal/"
+    },
+    "numericalTerrain": {
+      "attribution": "Mapzen Terrain Tiles, Tilezen and source contributors",
+      "catalog": "https://registry.opendata.aws/terrain-tiles/",
+      "attributionAndLicenses": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "frozenGridHash": "sha256:4a944821cfded8b5b4694820bd365cd08fb275e5767db29068fde414d63907f0",
+      "publishedTilesMatchArchivedBytes": true,
+      "tiles": [
+        {
+          "providerUrl": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/11080/19581.png",
+          "observedUrl": "https://elevation-tiles-prod.s3.us-east-1.amazonaws.com/terrarium/15/11080/19581.png",
+          "byteLength": 35652,
+          "sourceEtag": "\"da5826af35dddc2cc6a43854ae5dde95\"",
+          "pngHash": "sha256:07c92c21214c87172b1c52ca2a0cb326501d87b2b0c4f63de33ab11df2950286"
+        },
+        {
+          "providerUrl": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/11081/19581.png",
+          "observedUrl": "https://elevation-tiles-prod.s3.us-east-1.amazonaws.com/terrarium/15/11081/19581.png",
+          "byteLength": 41079,
+          "sourceEtag": "\"9fcae6eb4d28aa65fefffbfa73d91d57\"",
+          "pngHash": "sha256:24de7b474a7a09cd738fef918401c81584ad81376df40648704420898757f782"
+        }
+      ],
+      "verificationReportHash": "sha256:4d7fb606b39ef03125f9bf44879a65aecc0f5f9da6d4d191f1264cca5d3de23f"
+    }
+  },
+  "adjacentMappedRoof": {
+    "westGersId": "f9cb1df5-6f55-4ae2-b966-b546f40aea34",
+    "eastGersId": "eb8e1216-ac91-4fdc-a5e8-2911f4f6734c",
+    "sharedAreaSquareMeters": 13.97051477755636,
+    "fractionOfWest": 0.007795642928655374,
+    "maximumDepthFromWestHallEastWallMeters": 0.36383130376067485,
+    "observation": "Three views of the pair on the retained open terrain show side-by-side pale bays and a darker seam. The western door cues face the outside yard.",
+    "comparisonSourceHashes": [
+      "sha256:b991169fbeb1d9e329a161263f7b549480e7ef7ef972482e5e48da3f9d0bc12f",
+      "sha256:d85bb76a1f89a791ba9165bfa3ddbeb6db8f476e3d4cd1f0a5f980b6c9f95bef"
+    ],
+    "inspectedReportHash": "sha256:9ebd668e8f3c42e6ecff99b38432997a9fa2f3a0dd670a965efa95e66239cffd"
+  }
 }

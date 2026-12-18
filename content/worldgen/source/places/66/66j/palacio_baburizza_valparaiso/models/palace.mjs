@@ -5,7 +5,6 @@ import {
   facade,
   fbox,
   fan,
-  gableRoof,
   lathe,
   opening,
   quad4,
@@ -27,10 +26,10 @@ export const surfaces = {
 
 const tone = Object.fromEntries(
   Object.entries({
-    stucco: 'ece8db',
+    stucco: 'f0eee4',
     shade: 'd4d1bf',
     base: '788b9a',
-    copper: '699084',
+    copper: '75978a',
     seam: '487365',
     ink: '344338',
     windows: '4d6a69',
@@ -43,67 +42,74 @@ const tone = Object.fromEntries(
   }).map(([k, v]) => [k, rgb(v)]),
 );
 
-// Plan (2026-12-16). The wing arrangement follows the published first-floor plan of the museum's
-// restoration (Mario Pérez de Arce Arquitectos, "PLPRIMERA 1:200", ArchDaily 764404), read in
-// drawn metres: s runs along the Montealegre facade from the east corner to the south corner, n
-// from that facade into the site. The plan is registered to OpenStreetMap by putting its two
-// Montealegre corners on the corner nodes of the palace outline (way/334756681: east corner node
-// 5343949010, south corner node 6475513754); that fixes position, direction and one uniform
-// scale. Spanish Wikipedia's description agrees: Baburizza's house and the second house behind
-// it form one continuous street front, joined by an interior patio and a glazed bridge.
-const R = 6378137,
-  K = Math.PI / 180;
+// Street coordinates derive from OSM way 334756681 v8. Along-street s increases from the
+// east corner to the south corner of Montealegre. The n axis points inward toward the garden.
+const radians = Math.PI / 180;
+const metersPerDegree = 6378137 * radians;
 const local = ([lon, lat]) => [
-  (lon - site.anchor[0]) * K * R * Math.cos(site.anchor[1] * K),
-  -(lat - site.anchor[1]) * K * R,
+  (lon - site.anchor[0]) * metersPerDegree * Math.cos(site.anchor[1] * radians),
+  (site.anchor[1] - lat) * metersPerDegree,
 ];
-const eastCorner = local(fit.nativePolygon[2]),
-  southCorner = local(fit.nativePolygon[1]);
-const FRONT = 28.3; // drawn metres between the two Montealegre corners
-const span = southCorner.map((v, i) => v - eastCorner[i]);
-const scale = Math.hypot(...span) / FRONT;
-const alongS = span.map((v) => v / Math.hypot(...span)),
-  inward = [-alongS[1], alongS[0]];
-const neg = (v) => v.map((x) => -x);
+const eastCorner = local(fit.nativePolygon[2]);
+const southCorner = local(fit.nativePolygon[1]);
+const southReturn = local(fit.nativePolygon[0]);
+const paseoCorner = local(fit.nativePolygon[3]);
+const span = southCorner.map((value, axis) => value - eastCorner[axis]);
+const streetLength = Math.hypot(...span);
+const alongS = span.map((value) => value / streetLength);
+const crossStreet = [-alongS[1], alongS[0]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1];
+const neg = (vector) => vector.map((value) => -value);
+const paseoRun = paseoCorner.map((value, axis) => value - eastCorner[axis]);
+const paseoSkew = dot(paseoRun, alongS) / dot(paseoRun, crossStreet);
+const inward = crossStreet.map((value, axis) => value + paseoSkew * alongS[axis]);
 export const P = (s, n) => [
-  eastCorner[0] + (alongS[0] * s + inward[0] * n) * scale,
-  eastCorner[1] + (alongS[1] * s + inward[1] * n) * scale,
+  eastCorner[0] + alongS[0] * s + inward[0] * n,
+  eastCorner[1] + alongS[1] * s + inward[1] * n,
 ];
 const planOf = ([x, z]) => {
-  const dx = x - eastCorner[0],
-    dz = z - eastCorner[1];
-  return [(dx * alongS[0] + dz * alongS[1]) / scale, (dx * inward[0] + dz * inward[1]) / scale];
+  const delta = [x - eastCorner[0], z - eastCorner[1]];
+  const depth = dot(delta, crossStreet);
+  return [dot(delta, alongS) - paseoSkew * depth, depth];
 };
 
-// Masses read from the plan, [s0, s1, n0, n1] in drawn metres.
-const JUNCTION = 18.3;
+// VF4Q, RFR2 and VC7W are the independent 2024 Open Buildings roof detections. Retain the
+// measured street corners. Round the projected roof breaks to an architectural module and
+// allow for roof overhang and visible lean in the raised roof detection. See the evidence note.
+const junction = 17.6;
+const streetDepth = Math.round(planOf(southReturn)[1] * 2) / 2;
+const hallStart = 5;
+const salonStart = 12.5;
+const hallDepth = 16.5;
+const gardenDepth = 19;
+const courtWidth = 2.5;
 const plan = {
-  mansion: [0, JUNCTION, 0, 9.6], // street range of Baburizza's house
-  second: [JUNCTION, FRONT, 0, 10.3], // street range of the second house
-  hall: [5.55, 13.1, 9.6, 16], // tall gabled range toward the garden
-  salon: [13.1, 18.7, 9.6, 22.5], // low salon wing with a roof terrace
-  rear: [18.7, FRONT, 14.5, 22.6], // garden range of the second house
-  bridge: [22, 25, 10.3, 14.5], // glazed bridge over the open interior patio
+  mansion: [0, junction, 0, streetDepth],
+  second: [junction, streetLength, 0, streetDepth],
+  hall: [hallStart, salonStart, streetDepth, hallDepth],
+  salon: [salonStart, junction, streetDepth, gardenDepth],
+  rear: [junction, streetLength - 0.5, streetDepth + courtWidth, gardenDepth],
+  bridge: [junction + 2.7, junction + 5.5, streetDepth, streetDepth + courtWidth],
+  porch: [0.9, hallStart - 0.25, streetDepth, streetDepth + 1.8],
 };
 const ring = ([s0, s1, n0, n1]) => [P(s0, n0), P(s1, n0), P(s1, n1), P(s0, n1)];
-const len = (a, b) => (b - a) * scale;
+const len = (a, b) => b - a;
 
-// Ground under the whole building is capped so the coarse elevation tiles never rise into it.
+const [, , , porchEnd] = plan.porch;
+// Follow the building bases. The open court below the bridge and the gardens remain host terrain.
 export const groundOutline = [
-  [0, 0],
-  [FRONT, 0],
-  [FRONT, 22.6],
-  [13.1, 22.6],
-  [13.1, 16],
-  [5.55, 16],
-  [5.55, 9.6],
-  [0, 9.6],
+  [0, 0], [streetLength, 0], [streetLength, streetDepth], [junction, streetDepth],
+  [junction, streetDepth + courtWidth], [streetLength - 0.5, streetDepth + courtWidth],
+  [streetLength - 0.5, gardenDepth], [salonStart, gardenDepth],
+  [salonStart, hallDepth], [hallStart, hallDepth], [hallStart, streetDepth],
+  [plan.porch[1], streetDepth], [plan.porch[1], porchEnd], [plan.porch[0], porchEnd],
+  [plan.porch[0], streetDepth], [0, streetDepth],
 ].map(([s, n]) => P(s, n));
 export const groundCap = 0.82;
 
 // Facade frames (u in metres). Montealegre: u from the south corner toward the east corner.
-const front = facade(P(FRONT, 0), neg(alongS));
-const frontU = (s) => (FRONT - s) * scale;
+const front = facade(P(streetLength, 0), neg(alongS));
+const frontU = (s) => streetLength - s;
 // Paseo Yugoslavo end of the mansion: u from the east corner toward the garden.
 const paseo = facade(P(0, 0), inward);
 // Garden (north-west) faces at plan line n, u from s0; north-east faces at plan line s, u from n0.
@@ -124,10 +130,10 @@ const facing = (points, hint) => {
   return n[0] * hint[0] + n[1] * hint[1] + n[2] * hint[2] >= 0 ? points : points.toReversed();
 };
 
-function rangeBody(out, box, eave) {
+function rangeBody(out, box, eave, baseTop = 1.24) {
   const shell = withFootprintCaps(out);
-  extrude(shell, 'base', ring(box), -9.66, 1.24, tone.base);
-  extrude(shell, 'wall', ring(box), 1.24, eave, tone.stucco);
+  extrude(shell, 'base', ring(box), -9.66, baseTop, tone.base);
+  extrude(shell, 'wall', ring(box), baseTop, eave, tone.stucco);
 }
 
 function curvedEaves(out, F, u0, u1, depth, yAt, lod) {
@@ -170,7 +176,7 @@ function curvedEaves(out, F, u0, u1, depth, yAt, lod) {
 }
 
 // Generic mansard over a range whose ridge runs along s: steep lower slope from the eave to a
-// break 1.35 m inside the wall line, then a low upper slope to the photographed 14.03 m ridge.
+// break 1.35 m inside the wall line, then a low upper slope to the estimated 14.03 m ridge.
 function mansard(out, [s0, s1, n0, n1], eave, lod) {
   const depth = len(n0, n1);
   const profile = [
@@ -181,7 +187,7 @@ function mansard(out, [s0, s1, n0, n1], eave, lod) {
     [depth + 0.35, eave - 0.25],
   ];
   const at = (s, d, y) => {
-    const [x, z] = P(s, n0 + d / scale);
+    const [x, z] = P(s, n0 + d);
     return [x, y, z];
   };
   for (let i = 0; i + 1 < profile.length; i++) {
@@ -226,28 +232,54 @@ function mansard(out, [s0, s1, n0, n1], eave, lod) {
   }
 }
 
-function roofRun(out, a, b, width, eave, ridge, lod) {
-  gableRoof(out, 'copper', a, b, width, eave, ridge, tone.copper, {
-    overhang: 0.39,
-    endSlot: 'wall',
-    endColor: tone.stucco,
-  });
+function roofRun(out, a, b, width, eave, ridge, lod, across) {
+  const run = b.map((value, axis) => value - a[axis]);
+  const length = Math.hypot(...run);
+  const direction = run.map((value) => value / length);
+  const transverse = across ?? [-direction[1], direction[0]];
+  const point = (u, y, d) => [
+    a[0] + direction[0] * u + transverse[0] * d,
+    y,
+    a[1] + direction[1] * u + transverse[1] * d,
+  ];
+  const overhang = 0.39;
+  const halfWidth = width / 2;
+  const h = halfWidth + overhang;
+  const down = ((ridge - eave) * overhang) / halfWidth;
+  const left = -overhang, right = length + overhang;
+  for (const side of [-1, 1]) {
+    const edge = side * h;
+    quad4(out, 'copper', ...facing([
+      point(left, eave - down, edge), point(right, eave - down, edge),
+      point(right, ridge, 0), point(left, ridge, 0),
+    ], [0, 1, 0]), tone.copper);
+    quad4(out, 'copper', ...facing([
+      point(left, eave - down - 0.02, edge), point(right, eave - down - 0.02, edge),
+      point(right, eave - 0.02, side * halfWidth), point(left, eave - 0.02, side * halfWidth),
+    ], [0, -1, 0]), tone.copper);
+  }
+  for (const [u, side] of [[0, -1], [length, 1]]) {
+    fan(out, 'wall', facing([
+      point(u, eave - 0.035, -halfWidth), point(u, ridge, 0), point(u, eave - 0.035, halfWidth),
+    ], [direction[0] * side, 0, direction[1] * side]), tone.stucco);
+    if (lod === 0) continue;
+    for (const edge of [-h, h]) {
+      const overhangEnd = u + side * overhang;
+      quad4(out, 'copper', ...facing([
+        point(u, eave - down - 0.02, edge), point(overhangEnd, eave - down - 0.02, edge),
+        point(overhangEnd, ridge - 0.02, 0), point(u, ridge - 0.02, 0),
+      ], [0, -1, 0]), tone.copper);
+    }
+  }
   if (lod === 0) return;
-  const F = facade(
-    a,
-    b.map((v, i) => v - a[i]),
-  );
-  const length = Math.hypot(...b.map((v, i) => v - a[i]));
-  const h = width / 2 + 0.39,
-    down = ((ridge - eave) * 0.39) / (width * 0.5);
   const start = -0.401,
     end = length + 0.401;
   for (const side of [-1, 1]) {
     const z = h * side;
     const e = eave - down - 0.075;
-    beamPath(out, 'oak', [F.P(start, e, z), F.P(end, e, z)], 0.168, 0.164, tone.ink);
+    beamPath(out, 'oak', [point(start, e, z), point(end, e, z)], 0.168, 0.164, tone.ink);
     for (const u of [start, end])
-      beamPath(out, 'oak', [F.P(u, ridge + 0.04, 0), F.P(u, e, z)], 0.207, 0.19, tone.wood);
+      beamPath(out, 'oak', [point(u, ridge + 0.04, 0), point(u, e, z)], 0.207, 0.19, tone.wood);
     if (lod > 1) {
       const steps = Math.max(4, Math.round(length / (lod === 2 ? 1.1 : 0.5)));
       for (let i = 1; i < steps; i++) {
@@ -255,7 +287,7 @@ function roofRun(out, a, b, width, eave, ridge, lod) {
         beamPath(
           out,
           'copper',
-          [F.P(u, ridge + 0.062, 0), F.P(u, e + 0.112, z)],
+          [point(u, ridge + 0.062, 0), point(u, e + 0.112, z)],
           0.039,
           0.034,
           tone.seam,
@@ -390,7 +422,7 @@ function turret(out, center, base, neck, cap, height, lod, main, facingAngle) {
 // Montealegre elevation, east to west as the Commons photographs show it: corner oriel, chimney,
 // mansard range with a dormer, gabled pavilion with the two balconies, tower; the second house
 // continues the same front. Positions along the front follow those photographs' proportions.
-const towerU = frontU(JUNCTION) + 1.9;
+const towerU = frontU(junction) + 1.9;
 const pavilion = [towerU + 1.85, towerU + 1.85 + 6];
 const pavilionU = (pavilion[0] + pavilion[1]) / 2;
 const chimneyU = frontU(0) - 2.9;
@@ -444,8 +476,10 @@ function mansionStreetRange(out, lod) {
     out,
     forePavilion,
     [
-      { u: 0, y: 1.55, w: 3.51, h: 3.55 },
-      { u: 0, y: 5.91, w: 4.6, h: 2.73 },
+      ...[-1.47, 1.47].flatMap((u) => [
+        { u, y: 2.37, w: 1.65, h: 2.73 },
+        { u, y: 5.9, w: 1.72, h: 2.73 },
+      ]),
       { u: -1.53, y: 10.2, w: 0.64, h: 1.67 },
       { u: 0, y: 10.22, w: 0.83, h: 3.31 },
       { u: 1.53, y: 10.2, w: 0.64, h: 1.86 },
@@ -486,7 +520,7 @@ function mansionStreetRange(out, lod) {
     windows(out, facade(xz(point(f, dormerU, 0, -1.0)), f.along), [{ u: 0, y: 11.71, w: 2.36, h: 1.24 }], lod);
   }
   // Paseo Yugoslavo end: tall round-headed window between checker panels, three sash above.
-  const endWidth = len(0, 9.6);
+  const endWidth = streetDepth;
   checker(out, paseo, 1.9, endWidth / 2 - 1.85, 1.39, 4.28, lod);
   checker(out, paseo, endWidth / 2 + 1.85, endWidth - 0.4, 1.39, 4.28, lod);
   windows(
@@ -533,18 +567,20 @@ function mansionStreetRange(out, lod) {
 function secondHouse(out, lod) {
   const [s0, s1, n0, n1] = plan.second;
   rangeBody(out, plan.second, 8.93);
-  roofRun(out, P(s0, (n0 + n1) / 2), P(s1, (n0 + n1) / 2), len(n0, n1), 8.93, 12.77, lod);
-  const width = frontU(JUNCTION);
-  checker(out, front, 0.4, width - 0.4, 1.48, 4.04, lod);
-  windows(
-    out,
-    front,
-    bays(0, width, [
-      { y: 1.48, w: 1.52, h: 3.07, round: true },
-      { y: 5.4, w: 1.6, h: 2.3 },
-    ]),
-    lod,
-  );
+  roofRun(out, P(s0, (n0 + n1) / 2), P(s1, (n0 + n1) / 2), len(n0, n1), 8.93, 12.77, lod, inward);
+  const width = frontU(junction);
+  // Keep both uphill arch heads above the sampled street grade. The small sill
+  // steps reflect the DEM trend while the shared eave stays level.
+  const uphillGrade = site.terrainSource.streetUphillGradeRelativeToModel;
+  const uphillOpenings = [];
+  for (const fraction of [0.27, 0.72]) {
+    const u = width * fraction;
+    const sill = Math.min(5.65, uphillGrade + (0.5 - fraction) * 1.7 + 0.1);
+    checker(out, front, u - 1.6, u + 1.6, sill, sill + 1.1, lod);
+    uphillOpenings.push({ u, y: sill, w: 1.57, h: 1.72, round: true });
+    uphillOpenings.push({ u, y: 7.4, w: 1.45, h: 1.2 });
+  }
+  windows(out, front, uphillOpenings, lod);
   const end = southwest(s1, n1);
   windows(out, end, bays(0, len(n0, n1), [{ y: 5.4, w: 1.4, h: 2.2 }], 4), lod);
   turret(
@@ -564,9 +600,9 @@ function gardenRanges(out, lod) {
   // Tall gabled range: ridge runs toward the garden, gable end over the garden.
   {
     const [s0, s1, n0, n1] = plan.hall;
-    rangeBody(out, plan.hall, 11.62);
+    rangeBody(out, plan.hall, 11.62, -1.8);
     const mid = (s0 + s1) / 2;
-    roofRun(out, P(mid, n0), P(mid, n1), len(s0, s1), 11.62, 15.7, lod);
+    roofRun(out, P(mid, n0), P(mid, n1), len(s0, s1), 11.62, 15.7, lod, alongS);
     const g = garden(s0, n1),
       width = len(s0, s1);
     windows(
@@ -574,19 +610,23 @@ function gardenRanges(out, lod) {
       g,
       bays(0, width, [
         { y: 8.42, w: 1.35, h: 2.3 },
-        { y: 5.18, w: 1.08, h: 2.04 },
-      ], width / 4),
+      ], width / 4).concat([
+        { u: width * 0.24, y: 5.18, w: 1.08, h: 2.04 },
+        { u: width * 0.76, y: 5.18, w: 1.08, h: 2.04 },
+      ]),
       lod,
     );
     windows(
       out,
       northeast(s0, n0),
-      bays(len(n0, 11.4), len(n0, n1), [
-        { y: 8.42, w: 1.2, h: 2.2 },
-        { y: 5.18, w: 1.08, h: 2.04 },
-      ]),
+      [
+        { u: 2.4, y: 5.95, w: 2.12, h: 3.65, round: true },
+        { u: 4.95, y: 6.13, w: 1.11, h: 2.48 },
+      ],
       lod,
     );
+    curvedEaves(out, northeast(s0, n0), 0.75, 4.03, 0.66,
+      (u) => 9.86 + 0.34 * Math.sin(Math.PI * (u - 0.75) / 3.28), lod);
     if (lod > 0) {
       for (let i = 0; i <= 4; i++) {
         const u = Math.min(Math.max((width * i) / 4, 0.07), width - 0.07);
@@ -598,11 +638,11 @@ function gardenRanges(out, lod) {
   // Low salon wing with a roof terrace and a long run of gallery sash toward the garden.
   {
     const [s0, s1, n0, n1] = plan.salon;
-    rangeBody(out, plan.salon, 7.84);
+    rangeBody(out, plan.salon, 7.84, -1.8);
     const ne = northeast(s0, n0),
       nw = garden(s0, n1);
     const runs = [
-      [ne, len(n0, 16) + 0.3, len(n0, n1)],
+      [ne, len(n0, hallDepth) + 0.3, len(n0, n1)],
       [nw, 0, len(s0, s1)],
     ];
     for (const [F, u0, u1] of runs) {
@@ -629,8 +669,8 @@ function gardenRanges(out, lod) {
   // Garden range of the second house.
   {
     const [s0, s1, n0, n1] = plan.rear;
-    rangeBody(out, plan.rear, 8.93);
-    roofRun(out, P(s0, (n0 + n1) / 2), P(s1, (n0 + n1) / 2), len(n0, n1), 8.93, 12.77, lod);
+    rangeBody(out, plan.rear, 8.93, -1.8);
+    roofRun(out, P(s0, (n0 + n1) / 2), P(s1, (n0 + n1) / 2), len(n0, n1), 8.93, 12.77, lod, inward);
     windows(
       out,
       garden(s0, n1),
@@ -644,16 +684,19 @@ function gardenRanges(out, lod) {
   // Glazed bridge on the upper floor across the open interior patio.
   const shell = withFootprintCaps(out);
   extrude(shell, 'dark', ring(plan.bridge), 4.9, 8.0, tone.windows);
-  extrude(shell, 'copper', ring([22 - 0.2, 25 + 0.2, 10.3, 14.5]), 8.0, 8.18, tone.copper);
+  const [s0, s1, n0, n1] = plan.bridge;
+  extrude(shell, 'copper', ring([s0 - 0.2, s1 + 0.2, n0, n1]), 8.0, 8.18, tone.copper);
 }
 
 // Entrance from the garden: steps up to a porch with two columns under the curved canopy.
 function entrance(out, lod) {
-  const s0 = 1.4,
-    s1 = 5.3;
-  const F = garden(s0, 11.4),
-    width = len(s0, s1);
-  extrude(withFootprintCaps(out), 'base', ring([s0, s1, 9.6, 11.4]), -1.0, 1.24, tone.base);
+  const [s0, s1, , depth] = plan.porch;
+  const porchFloor = site.terrainSource.porchFloorRelativeToModel;
+  const shift = porchFloor - 1.24;
+  const lowFacade = (frame) => ({ ...frame, P: (u, y, offset) => frame.P(u, y + shift, offset) });
+  const F = lowFacade(garden(s0, depth));
+  const width = len(s0, s1);
+  extrude(withFootprintCaps(out), 'base', ring(plan.porch), porchFloor - 2.24, porchFloor, tone.base);
   for (const u of [0.55, width - 0.55]) {
     lathe(
       out,
@@ -665,11 +708,20 @@ function entrance(out, lod) {
         [3.9, 0.21, 0.21],
         [4.05, 0.3, 0.3],
         [4.25, 0.3, 0.3],
-      ],
+      ].map(([y, rx, rz]) => [y + shift, rx, rz]),
       [6, 10, 14, 16][lod],
       tone.shade,
     );
   }
+  const door = lowFacade(garden(s0, streetDepth));
+  const bay = lowFacade(garden(s0, depth - 0.22));
+  fbox(out, 'wall', bay, 0.22, width - 0.22, 4.6, 7.46, -1.5, 0, tone.stucco);
+  fbox(out, 'copper', bay, 0.03, width - 0.03, 7.45, 7.68, -1.6, 0.22, tone.copper);
+  windows(out, bay, [{ u: width / 2, y: 5, w: width * 0.66, h: 1.92 }], lod);
+  for (const offset of [-0.38, width + 0.38]) {
+    checker(out, door, offset - 0.34, offset + 0.34, 1.31, 3.7, lod);
+  }
+  windows(out, door, [{ u: width / 2, y: 1.24, w: 1.7, h: 2.76, round: true }], lod);
   fbox(out, 'wall', F, 0, width, 4.25, 4.6, -1.7, 0.08, tone.stucco);
   fbox(out, 'copper', F, -0.1, width + 0.1, 4.6, 4.72, -1.9, 0.1, tone.copper);
   curvedEaves(out, F, 0, width, 1.2, (u) => 4.85 + 0.55 * Math.sin((Math.PI * u) / width), lod);

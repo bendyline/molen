@@ -88,6 +88,40 @@ const context = {
   }),
 } as TerrainPyramidTileLayerContext;
 
+it('uses the fixed footprint for an operating wind model and preserves its bounded rest pose', () => {
+  const frame = new THREE.Group();
+  const model = new THREE.Group();
+  frame.add(model);
+  const skin = new THREE.SkinnedMesh(new THREE.BoxGeometry(8, 2, 2));
+  skin.name = 'rotor';
+  skin.position.set(5, 4, 5);
+  skin.userData.molenOperatingSkin = true;
+  skin.userData.walkIgnore = true;
+  const foundation = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2));
+  foundation.name = 'foundation';
+  foundation.layers.disableAll();
+  foundation.userData.walkCollisionOnly = true;
+  skin.add(foundation);
+  model.add(skin);
+  const footprint = structureFootprint(model, frame, [0, 0]);
+  assert(footprint);
+  const tile = { origin: [0, 0] as const, tileSize: 10 };
+  const lot = (left: number) => ({
+    outer: [
+      [left, 0.49],
+      [left + 0.02, 0.49],
+      [left + 0.02, 0.51],
+      [left, 0.51],
+    ] as [number, number][],
+  });
+  expect(footprintCovers(footprint, lot(0.49), tile)).toBe(true);
+  expect(footprintCovers(footprint, lot(0.79), tile)).toBe(false);
+  const clipped = clipStructureObject(model, 8);
+  expect(clipped.getObjectByName('rotor')?.userData.walkIgnore).toBe(true);
+  expect(clipped.getObjectByName('foundation')?.userData.walkCollisionOnly).toBe(true);
+  expect(clipped.getObjectByName('foundation')?.layers.mask).toBe(0);
+});
+
 it.each([
   { class: 'major_road' },
   { class: 'path', subclass: 'steps' },

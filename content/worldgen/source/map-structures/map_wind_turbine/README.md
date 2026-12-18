@@ -2,22 +2,24 @@
 
 ![Lit Molen preview](preview.png)
 
-Tapered steel tower, rounded nacelle with cooling louvers and service fittings, spinner, shaft, bolted roots and three twisted lofted airfoil blades.
+Tapered steel tower, yawing nacelle, original cambered blade stations and an articulated representative three-stage drivetrain inside the shell.
 
-## Identity and scale
+The NREL 5 MW reference fixes the 90 m hub, nominal 126 m rotor, 87.6 m tower, 5-degree shaft tilt and 2.5-degree precone. The station planform comes from the open OpenFAST numerical reference.
 
-This is a reusable **wind_turbine category** model, not a named landmark. Macro dimensions follow the public NREL 5 MW reference turbine: 126 m rotor, 90 m hub, 3 m hub diameter, 61.5 m blades, 6 m tower base, 3.87 m tower top, 5 degree shaft tilt and 2.5 degree precone. Nacelle shell and minor fittings are original visual design. Front/rotor axis is +Z, up is +Y and ground base is Y=0. Native declared envelope: 126 × 153 × 24 m. Actual static AABB: -54.571, 0.000, -7.700 to 54.535, 152.462, 7.498.
+Six turns at 12.1 rpm close the approximately 29.75-second demonstration loop. The nacelle yaws through a small illustrative range and the gearbox produces a 97:1 high-speed shaft step-up.
 
-## Source and materials
+The model sources are in `packages/worldgen/scripts/map-wind-turbine-operating.mjs`. The `Operating` clip ships at all four detail levels. The closeup master has 24,400 triangles, 4 material groups and SHA-256 `sha256:d8375efc487cabe01390b9607ea1ddb4bac9726c4856769f842021d41a393917`.
 
-Original deterministic geometry from `packages/worldgen/scripts/map-structure-models.mjs`; no downloaded mesh, trademark or photographic texture. Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Standalone GLB keeps portable PBR fallback materials. Textures are resolved from the shared library and are not duplicated per model. References: [source](https://www.nrel.gov/docs/fy09osti/38060.pdf), [source](https://www.nrel.gov/docs/fy10osti/45891.pdf). Reference documents inform the model and are not redistributed.
+## References
 
-19,344 source triangles, 38,928 vertices, 3 material groups, 1,636,016 bytes. Source SHA-256: `sha256:180d669e177cc032b301b356e3149d22f9480b1565a0c77da79010fc1a7da1d1`.
+See [reference observations](reference-observations.json) for the sources, licenses and the model decisions each supports.
 
-Regenerate with `node packages/worldgen/scripts/generate-map-structures.mjs`; verify reproducibility with `--check`. Import through `import-structure-models.mjs` or the normal `molen asset import` workflow with `--no-optimize`. Runtime asset: `molen.worldgen.structure.map_wind_turbine`. The generator refuses to overwrite a GLB whose hash differs from its source manifest.
+## Rebuild
 
-## Remaining limitations
+`node packages/worldgen/scripts/generate-map-structures.mjs --ids=map_wind_turbine` rebuilds the source. Run the same command with `--check` to prove reproducibility, then import and build the same ID through the normal structure commands.
 
-The blade exterior uses an approximate symmetric airfoil section and reference planform, not the full aerodynamic airfoil data. Static rotor pose; no operating animation, drivetrain internals or structural/collision certification. Declared size is swept envelope; the source AABB is smaller for this three-blade pose.
+## Scope
 
-The source scene and near/far camera fixtures support visual review. A valid GLB is not evidence of visual acceptance; see the capture report for inspected views.
+The blade section coordinates use an original cambered fit to published numerical dimensions and scalar thicknesses. The nacelle and internal equipment are representative engineering geometry.
+
+Walking collision uses the fixed tower, foundation and service steps. The rotor clearance checks sample the articulated digital geometry. The operating clip represents rigid motion without aerodynamic loads or a live wind controller.

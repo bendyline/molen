@@ -118,8 +118,10 @@ function solarPanel(o, lod) {
       [b[2] - a[2], 0, a[0] - b[0]],
     );
   }
-  for (const xx of [x - 0.35, x + 0.35])
+  for (const xx of [x - 0.35, x + 0.35]) {
+    box(o, 'pad', xx - 0.06, z - 0.06, xx + 0.06, z + 0.06, P.foundationBottom, P.floor);
     rod(o, 'metal', [xx, P.floor, z], [xx, P.floor + y - 0.05, z], 0.045);
+  }
   if (lod > 1) {
     for (let i = 1; i < 6; i++) {
       const xx = x - hx + (i * P.solarSize[0]) / 6;
@@ -192,6 +194,7 @@ export function buildHouse(o, _f, lod = 3) {
         triangles++;
       }
   }
+  box(o, 'pad', -1.63, 0.97, -1.07, 1.43, P.foundationBottom, F + 0.08);
   box(o, 'paint', -1.65, 0.95, -1.05, 1.45, F + 0.08, F + 0.8);
   prism(
     o,
@@ -274,7 +277,7 @@ export const houseModel = {
   geographicStatus: 'active-geographic-preview',
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-002.PROGRESS.md',
-  brief: P.limitations.join(' '),
+  brief: 'A butterfly antenna station on the illustrative AERA layout. Orthogonal wire dipoles, a small service box, solar panel and a protective fence distinguish the installation.',
   camera,
   lookAt: look,
   portableGroundY: 0,
@@ -315,6 +318,7 @@ export const houseModel = {
     },
   },
   limitations: P.limitations,
+  geographicNotes: P.geometryBasis,
   sourceLicense:
     'Original deterministic radio-station geometry under repository license from written antenna dimensions and hardware census. All photos, figures and plotted layouts unused. Section details, thin-wire visibility profiles, service hardware, absolute yaw and station positions are explicit original estimates. No actual GPS table or experimental-antenna census claimed.',
 };

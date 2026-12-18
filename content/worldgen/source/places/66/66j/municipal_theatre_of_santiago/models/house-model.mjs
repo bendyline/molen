@@ -11,6 +11,7 @@ import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-
 
 const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   W = P.workingFrame,
+  frontGableDepth = 0.75,
   ref = 'palette:#ffffff';
 export const surfaces = {
   wall: { slot: 'wall', graph: 'plaster_lime', roughness: 0.96, metallic: 0 },
@@ -228,11 +229,19 @@ function archWindow(o, center, normal, bottom, width, height, lod, id) {
     }
   }
 }
-function gabledBlock(o, b, lod, id, bottom = P.baseFloorY) {
+function gabledBlock(o, b, lod, id, bottom = P.baseFloorY, roofFront = b.v0) {
   box(o, 'wall', [b.u0, bottom, b.v0], [b.u1, b.eave, b.v1]);
   const mid = (b.u0 + b.u1) / 2;
+  if (roofFront > b.v0) {
+    face(
+      o,
+      'roof',
+      [[b.u0, b.eave, b.v0], [b.u1, b.eave, b.v0], [b.u1, b.eave, roofFront], [b.u0, b.eave, roofFront]],
+      [0, 1, 0],
+    );
+  }
   for (const [v, n] of [
-    [b.v0, [0, 0, -1]],
+    [roofFront, [0, 0, -1]],
     [b.v1, [0, 0, 1]],
   ])
     face(
@@ -245,10 +254,42 @@ function gabledBlock(o, b, lod, id, bottom = P.baseFloorY) {
       ],
       n,
     );
-  roof(o, [b.u0, b.v0], [b.u0, b.v1], [mid, b.v0], [mid, b.v1], b.eave, b.ridge, lod, `${id}-west`);
-  roof(o, [b.u1, b.v1], [b.u1, b.v0], [mid, b.v1], [mid, b.v0], b.eave, b.ridge, lod, `${id}-east`);
+  roof(o, [b.u0, roofFront], [b.u0, b.v1], [mid, roofFront], [mid, b.v1], b.eave, b.ridge, lod, `${id}-west`);
+  roof(o, [b.u1, b.v1], [b.u1, roofFront], [mid, b.v1], [mid, roofFront], b.eave, b.ridge, lod, `${id}-east`);
   if (lod >= 1)
-    beam(o, 'roof', [mid, b.ridge + 0.025, b.v0], [mid, b.ridge + 0.025, b.v1], 0.13, 0.1, C.roof);
+    beam(o, 'roof', [mid, b.ridge + 0.025, roofFront], [mid, b.ridge + 0.025, b.v1], 0.13, 0.1, C.roof);
+}
+function auditoriumDormers(o) {
+  // The museum identifies dormers on the original roof. Count and spacing are estimates.
+  const roof = P.main,
+    outer = roof.u1 * 0.72,
+    inner = outer - 2.15,
+    floor = roof.ridge + (roof.eave - roof.ridge) * outer / roof.u1 - 0.08,
+    spring = floor + 1.03,
+    rise = 0.48,
+    ridge = spring + rise,
+    half = 0.72,
+    slopeLength = Math.hypot(half, rise);
+  for (const side of [-1, 1]) {
+    for (const z of [25, 36]) {
+      const front = side * outer,
+        back = side * inner,
+        arch = (x) => [[x, spring, z - half], [x, ridge, z], [x, spring, z + half]],
+        a = arch(front),
+        b = arch(back);
+      box(
+        o,
+        'wall',
+        [Math.min(front, back), floor, z - half],
+        [Math.max(front, back), spring, z + half],
+      );
+      face(o, 'wall', a, [side, 0, 0]);
+      face(o, 'wall', b, [-side, 0, 0]);
+      face(o, 'roof', [a[0], a[1], b[1], b[0]], [0, half / slopeLength, -rise / slopeLength]);
+      face(o, 'roof', [a[1], a[2], b[2], b[1]], [0, half / slopeLength, rise / slopeLength]);
+      archWindow(o, [front, z], [side, 0, 0], floor + 0.27, 0.7, 0.58, 0, `estimated-roof-dormer-${side}-${z}`);
+    }
+  }
 }
 function foundation(o, b) {
   box(o, 'trim', [b.u0, P.foundationBottomY, b.v0], [b.u1, P.baseFloorY, b.v1]);
@@ -407,7 +448,14 @@ export function buildHouse(out, _frame, lod = 3) {
     foundation(o, b);
   // Ground vestibule envelope behind the open portico; upper philharmonic envelope is complete.
   box(o, 'wall', [F.u0, P.baseFloorY, A.depth], [F.u1, A.upperFloor, F.v1]);
-  gabledBlock(o, F, lod, 'whole-front-philharmonic-roof', A.upperFloor);
+  gabledBlock(
+    o,
+    F,
+    lod,
+    'whole-front-philharmonic-roof',
+    A.upperFloor,
+    frontGableDepth + P.pediment.depth + 0.03,
+  );
   box(o, 'trim', [F.u0, P.baseFloorY - 0.18, 0], [F.u1, P.baseFloorY, A.depth]);
   for (const u of [-15, 15])
     box(o, 'wall', [u < 0 ? u : u - 0.45, P.baseFloorY, 0], [u < 0 ? u + 0.45 : u, F.eave, F.v1]);
@@ -446,14 +494,20 @@ export function buildHouse(out, _frame, lod = 3) {
   box(o, 'trim', [-15, F.eave - 0.22, -0.25], [15, F.eave + 0.06, 0.35]);
   box(o, 'wall', [-15, P.frontParapet.base, -0.05], [15, P.frontParapet.top, 0.55]);
   box(o, 'trim', [-15, P.frontParapet.top - 0.12, -0.2], [15, P.frontParapet.top + 0.05, 0.68]);
-  const G = P.pediment;
+  if (lod >= 1) {
+    for (const u of A.pilasterStations)
+      box(o, 'trim', [u - 0.21, P.frontParapet.top, -0.08], [u + 0.21, P.frontParapet.top + 0.25, 0.51]);
+  }
+  const G = P.pediment,
+    front = frontGableDepth,
+    rear = front + G.depth;
   face(
     o,
     'wall',
     [
-      [-G.halfWidth, G.base, -0.22],
-      [G.halfWidth, G.base, -0.22],
-      [0, G.top, -0.22],
+      [-G.halfWidth, G.base, front],
+      [G.halfWidth, G.base, front],
+      [0, G.top, front],
     ],
     [0, 0, -1],
   );
@@ -461,9 +515,9 @@ export function buildHouse(out, _frame, lod = 3) {
     o,
     'wall',
     [
-      [G.halfWidth, G.base, G.depth],
-      [-G.halfWidth, G.base, G.depth],
-      [0, G.top, G.depth],
+      [G.halfWidth, G.base, rear],
+      [-G.halfWidth, G.base, rear],
+      [0, G.top, rear],
     ],
     [0, 0, 1],
   );
@@ -472,15 +526,15 @@ export function buildHouse(out, _frame, lod = 3) {
       o,
       'roof',
       [
-        [sign * G.halfWidth, G.base, -0.22],
-        [0, G.top, -0.22],
-        [0, G.top, G.depth],
-        [sign * G.halfWidth, G.base, G.depth],
+        [sign * G.halfWidth, G.base, front],
+        [0, G.top, front],
+        [0, G.top, rear],
+        [sign * G.halfWidth, G.base, rear],
       ],
       [0, 1, 0],
     );
     if (lod >= 1)
-      beam(o, 'trim', [sign * G.halfWidth, G.base, -0.31], [0, G.top, -0.31], 0.23, 0.23, C.trim);
+      beam(o, 'trim', [sign * G.halfWidth, G.base, front], [0, G.top, front], 0.23, 0.23, C.trim);
   }
   for (const [b, id] of [
     [P.main, 'whole-original-auditorium'],
@@ -490,6 +544,7 @@ export function buildHouse(out, _frame, lod = 3) {
     ...P.rearConnections.map((b, i) => [b, `estimated-rear-service-return-${i}`]),
   ])
     gabledBlock(o, b, lod, id);
+  if (lod >= 1) auditoriumDormers(o);
   for (const c of P.courts)
     box(o, 'trim', [c.u0, P.baseFloorY - 0.15, c.v0], [c.u1, P.baseFloorY, c.v1]);
   if (lod >= 1) {

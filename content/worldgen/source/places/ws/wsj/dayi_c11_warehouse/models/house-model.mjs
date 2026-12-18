@@ -1,4 +1,4 @@
-/** Whole native industrial envelope; every elevation is an explicit local-family estimate. */
+/** Independent historic Dayi C11 warehouse and its approximate ship-shaped end bay. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import fs from 'node:fs';
 import { MeshBufferBuilder } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
@@ -30,11 +30,12 @@ const ring = P.nativeRing,
       return s + a[0] * b[1] - a[1] * b[0];
     }, 0),
   ),
-  xmin = Math.min(...ring.map((p) => p[0])),
-  xmax = Math.max(...ring.map((p) => p[0])),
-  mid = (xmin + xmax) / 2,
-  half = (xmax - xmin) / 2;
-const roof = (p) => P.eave + (P.ridge - P.eave) * (1 - Math.abs(p[0] - mid) / half);
+  xmin = Math.min(...ring.map(([x]) => x)),
+  xmax = Math.max(...ring.map(([x]) => x));
+// A shallow fall follows the local width. The exact historic roof section is unmeasured.
+const roof = ([x]) => P.eave + (P.roofDrainageRise * (x - xmin)) / (xmax - xmin);
+const annexEdges = new Set([3, 4, 5, 6]);
+const lightCladding = rgb('c2c0b3');
 const edges = ring.map((a, i) => {
   const b = ring[(i + 1) % ring.length],
     L = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -100,21 +101,6 @@ function prism(o, k, r, y0, y1) {
   cap(o, k, r, y1, 1);
 }
 const strut = (o, k, a, b, w = 0.08, tint) => beam(o, k, a, b, w, w, tint ?? colors[k]);
-function split(r, side) {
-  const out = [];
-  for (let i = 0; i < r.length; i++) {
-    const a = r[i],
-      b = r[(i + 1) % r.length],
-      aa = (a[0] - mid) * side >= 0,
-      bb = (b[0] - mid) * side >= 0;
-    if (aa) out.push(a);
-    if (aa !== bb) {
-      const t = (mid - a[0]) / (b[0] - a[0]);
-      out.push([mid, a[1] + t * (b[1] - a[1])]);
-    }
-  }
-  return out;
-}
 // Offset each original edge and intersect neighboring offset lines. Bounded miters
 // preserve the clipped corner and narrow rear wing without a rectangular roof proxy.
 const roofRing = edges.map((e, i) => {
@@ -170,38 +156,52 @@ function panel(o, e, d, w, y0, y1, lod, window) {
 export function buildHouse(o, _frame, lod = 3) {
   componentEvidence.length = 0;
   prism(o, 'foundation', ring, P.foundationBottom, P.floor);
-  const body = [];
-  for (let i = 0; i < ring.length; i++) {
-    const a = ring[i],
-      b = ring[(i + 1) % ring.length];
-    body.push(a);
-    if ((a[0] - mid) * (b[0] - mid) < 0) {
-      const t = (mid - a[0]) / (b[0] - a[0]);
-      body.push([mid, a[1] + t * (b[1] - a[1])]);
-    }
-  }
-  for (let i = 0; i < body.length; i++) {
-    const a = body[i],
-      b = body[(i + 1) % body.length];
+  for (const [index, { a, b, n }] of edges.entries()) {
+    const annex = annexEdges.has(index);
+    const faceSlot = annex ? 'steel' : 'wall';
     face(
       o,
-      'wall',
+      faceSlot,
       [
         [a[0], P.floor, a[1]],
         [b[0], P.floor, b[1]],
         [b[0], roof(b), b[1]],
         [a[0], roof(a), a[1]],
       ],
-      [(b[1] - a[1]) * sg, 0, (a[0] - b[0]) * sg],
+      [n[0], 0, n[1]],
+      annex ? lightCladding : colors.wall,
     );
   }
   cap(o, 'wall', ring, P.floor, -1);
-  for (const side of [-1, 1]) cap(o, 'roof', split(roofRing, side), (p) => roof(p) + 0.12, 1);
+  for (const [index, a] of roofRing.entries()) {
+    const b = roofRing[(index + 1) % roofRing.length];
+    const { n } = edges[index];
+    const annex = annexEdges.has(index);
+    const slot = annex ? 'steel' : 'roof';
+    const tint = annex ? lightCladding : colors.roof;
+    const aY = roof(a),
+      bY = roof(b);
+    face(
+      o,
+      slot,
+      [
+        [a[0], aY - 0.08, a[1]],
+        [b[0], bY - 0.08, b[1]],
+        [b[0], bY + 0.13, b[1]],
+        [a[0], aY + 0.13, a[1]],
+      ],
+      [n[0], 0, n[1]],
+      tint,
+    );
+  }
+  cap(o, 'roof', roofRing, (point) => roof(point) + 0.13, 1);
+  cap(o, 'roof', roofRing, (point) => roof(point) - 0.08, -1);
   let windows = 0,
     rollers = 0,
     pilasters = 0;
   const facadeEdges = [];
   for (const [eindex, e] of edges.entries()) {
+    if (annexEdges.has(eindex)) continue;
     const longitudinal = Math.abs(e.t[1]) > 0.9,
       bays = longitudinal ? Math.max(1, Math.round(e.L / 4.7)) : 1,
       side = { nativeEdge: eindex, bays, windows: 0, rollers: 0 };
@@ -238,8 +238,7 @@ export function buildHouse(o, _frame, lod = 3) {
     if (lod >= 2) {
       const a = roofRing[eindex],
         b = roofRing[(eindex + 1) % roofRing.length];
-      if ((a[0] - mid) * (b[0] - mid) >= 0)
-        strut(o, 'steel', [a[0], roof(a) + 0.12, a[1]], [b[0], roof(b) + 0.12, b[1]], 0.12);
+      strut(o, 'steel', [a[0], roof(a) + 0.12, a[1]], [b[0], roof(b) + 0.12, b[1]], 0.12);
       if (longitudinal)
         for (const d of [0.4, e.L - 0.4])
           strut(
@@ -252,61 +251,16 @@ export function buildHouse(o, _frame, lod = 3) {
     }
     facadeEdges.push(side);
   }
-  // Two closed entries belong to actual wide native end edges, not a rectangular cap.
-  const gables = edges
-    .filter((e) => Math.abs(e.t[0]) > 0.9 && e.L > 3.4)
-    .sort((a, b) => a.a[1] + a.b[1] - (b.a[1] + b.b[1]));
-  for (const [i, e] of [gables[0], gables.at(-1)].entries()) {
-    if (!e) throw Error('Missing native end edge');
-    panel(o, e, e.L / 2, i ? 2.7 : 4.7, P.floor + 0.02, P.floor + (i ? 3.05 : 4), lod, false);
-  }
-  // Ridge and higher-detail roof seams follow the actual offset outline.
-  const zs = roofRing.map((p) => p[1]),
-    z0 = Math.min(...zs),
-    z1 = Math.max(...zs);
-  function intervals(z) {
-    const xs = [];
-    for (let i = 0; i < roofRing.length; i++) {
-      const a = roofRing[i],
-        b = roofRing[(i + 1) % roofRing.length];
-      if ((a[1] <= z && b[1] > z) || (b[1] <= z && a[1] > z)) {
-        const t = (z - a[1]) / (b[1] - a[1]);
-        xs.push(a[0] + t * (b[0] - a[0]));
-      }
-    }
-    xs.sort((a, b) => a - b);
-    return Array.from({ length: xs.length / 2 }, (_, i) => [xs[i * 2], xs[i * 2 + 1]]);
-  }
-  if (lod >= 1) {
-    const ends = [];
-    for (let i = 0; i < roofRing.length; i++) {
-      const a = roofRing[i],
-        b = roofRing[(i + 1) % roofRing.length];
-      if ((a[0] - mid) * (b[0] - mid) <= 0 && a[0] !== b[0])
-        ends.push(a[1] + ((mid - a[0]) / (b[0] - a[0])) * (b[1] - a[1]));
-    }
-    ends.sort((a, b) => a - b);
-    for (let i = 0; i + 1 < ends.length; i += 2)
-      strut(o, 'steel', [mid, P.ridge + 0.15, ends[i]], [mid, P.ridge + 0.15, ends[i + 1]], 0.14);
-  }
-  if (lod === 3) {
-    const seams = Math.ceil((z1 - z0) / 0.7);
-    for (let i = 1; i < seams; i++) {
-      const z = z0 + ((z1 - z0) * i) / seams;
-      for (const [a, b] of intervals(z)) {
-        const points = [a, ...(a < mid && b > mid ? [mid] : []), b];
-        for (let j = 0; j + 1 < points.length; j++) {
-          const a = [points[j], z],
-            b = [points[j + 1], z];
-          strut(
-            o,
-            'roof',
-            [a[0], roof(a) + 0.15, z],
-            [b[0], roof(b) + 0.15, z],
-            0.026,
-            rgb('525a5c'),
-          );
-        }
+  const service = edges[0];
+  panel(o, service, service.L / 2, 4.7, P.floor + 0.02, P.floor + 4, lod, false);
+  const entry = edges[4];
+  panel(o, entry, entry.L / 2, 2.4, P.floor + 0.025, P.floor + 3.1, lod, false);
+  if (lod >= 2) {
+    for (const index of annexEdges) {
+      const e = edges[index];
+      for (const distance of [0.2, e.L - 0.2]) {
+        const p = along(e, distance, P.floor + 0.1, 0.025);
+        strut(o, 'steel', p, [p[0], roof([p[0], p[2]]) - 0.16, p[2]], 0.06, rgb('aaa89c'));
       }
     }
   }
@@ -315,8 +269,8 @@ export function buildHouse(o, _frame, lod = 3) {
     nativeCorners: ring.length,
     wholeBody: true,
     allWalls: true,
-    fullGabledRoof: true,
-    fullGableEnds: true,
+    fullFlatRoof: true,
+    taperedCladAnnex: true,
     foundation: true,
     nativeIrregularOutlineRetained: true,
     allRoofAndFacadeCornersFollowNativeEdges: true,
@@ -324,9 +278,9 @@ export function buildHouse(o, _frame, lod = 3) {
     estimatedTotalWindowPanels: windows,
     estimatedTotalRollerDoors: rollers,
     facadeEdges,
-    closedGableServiceEntries: 2,
-    broadGableEntry: true,
-    allElevationsEstimated: true,
+    closedMainServiceEntry: true,
+    approximateClosedAnnexEntry: true,
+    allFacadeDetailsAndElevationsEstimated: true,
     notWholePier2Proxy: true,
   });
 }
@@ -370,6 +324,7 @@ export const houseModel = {
   qaCameras: [
     { name: 'whole-native-front-longwall-and-roof', position: [-54, 26, 49], lookAt: look },
     { name: 'whole-native-opposite-and-rear-extension', position: [52, 28, -54], lookAt: look },
+    { name: 'tapered-waterfront-annex', position: [24, 10, 43], lookAt: [-1.2, 3.0, 18.6] },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
     name: 'whole-native-warehouse-' + reviewLod,
@@ -391,5 +346,5 @@ export const houseModel = {
   },
   limitations: P.limitations,
   sourceLicense:
-    'Original deterministic geometry/repository license. All numerical native OSM outer controls retained with ODbL attribution. Exact53500205916/137596559@N07/2015-11-29CC0original supplies general neighboring C5construction family only. All own elevations, roof pitch, sections and opening census explicitly estimated. Protected graphics, art, people and photo textures unused.',
+    'Original Molen geometry. OpenStreetMap contributors supply the independent numerical footprint under ODbL. Architectural text facts establish the Dayi warehouse roof family and the tenant’s ship-inspired exterior. Generic height, finish, storefront opening and roof details are estimated. No art, signs or photo pixels are incorporated.',
 };

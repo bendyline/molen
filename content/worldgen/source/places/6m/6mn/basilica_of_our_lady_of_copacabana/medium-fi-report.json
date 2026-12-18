@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:3c92dbfe5b85677797dd4366c07d763b8133ebe6bac2b8dae0fc26b3e7f07726",
   "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
-  "fixtureHash": "sha256:7f6f28b6ee9789493aba2adb8000cb511b3e6e56fece1ff5db9e9b81ac411093",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -97,7 +104,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:a14996ec1fa4dcdc385ad986238b030b9b04fd053ab6ac71b29ecf85e1446e00",
+      "hash": "sha256:d8a3e3f1a386ac0e082dc35e3730eb166dd44b71569f75662fc1911bf4a033bd",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -134,13 +141,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:6e84c7b373fec413792bcd6d41574a225556e4dcdbf5e943e5e0ca71f84bbce1",
+      "hash": "sha256:47a090172207711a862c63a655e50eb9f8c630d0661fc4eba65841fe99947f72",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -177,13 +192,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:fbd2052cca550f66779f6f9030f6bbdd6544f5879dcbe1ec10defd89f2383be7",
+      "hash": "sha256:66048fd37be74e847237e4ca1c760cea63961f66284de0e7c74db9b6ff0084c7",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -220,13 +243,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:d6ea52975dfed8ecb09ff256d3f6bdb2210dbeca0b6fa9fb536f197a8652e57f",
+      "hash": "sha256:ae10d7da9e8901c49385f6b3f6683a802e592b95538f4f432c4822414e3ee5e0",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -263,13 +294,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:3d0963ab1ca02529b7b2c53450d18208353fbadb2c93a544d6e0846f8cea89f1",
+      "hash": "sha256:fc72c2e12caaa580cdb02f2126b1cfeb26db8a67805406f52851ce916a3c7d56",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -306,13 +345,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:97336a74d123dd26f898888119196dc46a3f62cba37afd89782515240504540b",
+      "hash": "sha256:29717a5046282c620a4d6450847601c07fb85b3dcb24b1aec8dccbb84cca1c19",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -349,13 +396,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:4c58c8a07711b073887faa711dfed6a31eeae183544499af67aa817f74440c1d",
+      "hash": "sha256:e6b43db7bb9afd97f873d4729068a07a29455505a15a5ed83e9abab609802f7f",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -392,13 +447,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:b2d9f9d4963e13b0162f283ac914b36426d7a756a1d9b42e101edda33affa674",
+      "hash": "sha256:77d8802cf5222ab84f420330f368ed2d7c5e5fd2265ec6743a394f0cf8601c92",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -435,13 +498,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:2626f13e850b726b711a0c587902965a920eb72ce5500f0f8a375fd12c7c5746",
+      "hash": "sha256:c611fdd570627b3d8f5d67276e17846ab876d6c8a19aee8f30fb9888f736aea8",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -478,13 +549,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:e3f2add7d52ee31c677c172521f75fe403e5e17392074cc5328d4ec2c8789d6a",
+      "hash": "sha256:5e8f81580ecd666b6d961b96e7193fdb026772006acf957925d06253068a551d",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -521,13 +600,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:e10f882fb87404af9663cd147525178e6edf7e88808f794edf5518207615db92",
+      "hash": "sha256:de38ea903a638b37f3f6cfc588d765870e41a7b318c6de3e038c203f209d9bc0",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -564,13 +651,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:32dfdecf1a852f80c152bd65cdfdf50379c835e76aa1b12fd43a4fb2bbf277fd",
+      "hash": "sha256:5fa17e51fd31e7a33cb9c19370f80a8def55055553fa09f4fea9b4bff5a4e290",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -607,13 +702,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d7e14866d997a8b275fb5f841ca68f9fee065bd35439acc09f81e742ea22a17d",
+      "hash": "sha256:d82d424b434dd9bd4a62182e1dcdf5f03aa9117f570a9443e3daaf4d47ee6766",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -650,13 +753,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-shrine-church-belfry-separate-canopy-gate-and-courts.png",
-      "hash": "sha256:890d7a948d338d1389707af50c9320ba2463f539a276362923b647fbb7ec0cbf",
+      "hash": "sha256:fe059051a83df29c818f0bb4e399e9c468d775d31e6954f4326e7fc4f9b46c4b",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -693,13 +804,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-rear-camarin-two-court-cloisters-and-closed-roofs.png",
-      "hash": "sha256:df79b1050f61e6b255c16889bbda6040e1b5f1ca86c63691e48d23790323da19",
+      "hash": "sha256:7758d3cc1d3d7109d12523cd9364bb79f27d09b3fcee6f345a194515da26e7e1",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -736,13 +855,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/separate-ninety-foot-court-canopy-and-three-crosses.png",
-      "hash": "sha256:30ca711cf307927d295ea8a99bc0f39e30eebc53c3f58579394bb99cfdb9e5f2",
+      "hash": "sha256:151fd80c858e53d309cd627fc5b2efff8171183d615aa8c84ce5d1498c1841c8",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -779,13 +906,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/three-actual-stone-crosses-and-graduated-base.png",
-      "hash": "sha256:d8851f0234b7f3801dae4a591576bbab2fb87d0e370bb716fc27fafe5bba9285",
+      "hash": "sha256:81efcbe081f29cd098d03687dd786955217abf12e9ddfe08950d536b4030ba2e",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -822,13 +957,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/inside-real-open-canopy-curved-dome-and-alabaster-crosses.png",
-      "hash": "sha256:4e742476e0d1e47cfda21047a4f15cb650dd2903c6555ff0265818309a31ac0f",
+      "hash": "sha256:2eab3a4c2a3ab84222d2fbbb3973f09c150e03aefb88fe5ef9a06b4132c6a6ff",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -865,13 +1008,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/historic-gateway-bell-chamber-and-glazed-church-domes.png",
-      "hash": "sha256:d0cb9da4ed0aacf78358f18629d0e852d74a90d25727c80d4b92cd81fc80ae8d",
+      "hash": "sha256:247dd36c75698e4030fc5865f593e472ca4caf922ebfb2e6eceff5f8b290946f",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -908,13 +1059,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-shrine-skyline.png",
-      "hash": "sha256:6c075c930a408310183d138565fdb361d3ce16ddd26369fe6878875423588fcc",
+      "hash": "sha256:1955f0c676af2be8061e150e73f1f13ea1a3ef73af8925b01a0fff9db25b30b7",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -951,13 +1110,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-shrine-district.png",
-      "hash": "sha256:d0f3190c4566c48f1b9c6d7ddea27e5e40e5d6697da0f64b17d42b7a1f47dc3c",
+      "hash": "sha256:08d5f9453ddee1145b02cb15155508ef6e0aced8dbed45661dab73475e94bc8e",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -994,13 +1161,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-shrine-street.png",
-      "hash": "sha256:f444b29016a0c9c6d2acc74774a682ef60bb5d0fefe480803a3fcf070dd0ec53",
+      "hash": "sha256:f979908f16461d63be56826e5e0ea400cc82b90b0b1898199ab550d381771f12",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -1037,13 +1212,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-shrine-closeup.png",
-      "hash": "sha256:890d7a948d338d1389707af50c9320ba2463f539a276362923b647fbb7ec0cbf",
+      "hash": "sha256:fe059051a83df29c818f0bb4e399e9c468d775d31e6954f4326e7fc4f9b46c4b",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -1080,13 +1263,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:f234bd6e4972e6f70ef410650e89b80472ef5d7e04889d6efc3aab22c7359e0a",
+      "hash": "sha256:67f478860e02039420caf132828b17d94060d4e027251d18f63bd1365d59632c",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -1123,13 +1314,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:97336a74d123dd26f898888119196dc46a3f62cba37afd89782515240504540b",
+      "hash": "sha256:29717a5046282c620a4d6450847601c07fb85b3dcb24b1aec8dccbb84cca1c19",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -1166,13 +1365,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:85c0b0eae6965b11afc055fd5606878505edf5ebe67e65854033770b49216f5c",
+      "hash": "sha256:4c76c832837256a68ab7f053b9311f9bd3a5eaf14873ae0ddcc20225440adca5",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -1209,13 +1416,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:306a2a3081fcb8911ff34c2162ef4fe9fb188a25c086afe2c4f11a36c158673e",
+      "hash": "sha256:1fb8808d9c0b1f18bfd3f4045bcb476ef86c757352637185c56090b0633cd67a",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_copacabana",
         "runtimeHash": "sha256:d944c4234da4e93ef2fc7fad255fe813d20648f0fe23ecd422db92000bbeaa77",
@@ -1252,8 +1467,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -10.8456,
+          16.3,
+          3.075
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

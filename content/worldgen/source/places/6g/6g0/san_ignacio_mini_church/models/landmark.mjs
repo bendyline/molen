@@ -42,6 +42,54 @@ const rect = (u0, u1, v0, v1) => [
   [u1, v1],
   [u0, v1],
 ];
+const { origin: floorOrigin, spacing: floorSpacing, values: floorSamples } = floorGround;
+
+function floorElevation(u, v) {
+  const x = (u - floorOrigin[0]) / floorSpacing;
+  const z = (v - floorOrigin[1]) / floorSpacing;
+  const i = Math.floor(x);
+  const j = Math.floor(z);
+  return (
+    lerp(
+      lerp(floorSamples[j][i], floorSamples[j][i + 1], x - i),
+      lerp(floorSamples[j + 1][i], floorSamples[j + 1][i + 1], x - i),
+      z - j,
+    ) +
+    0.079 +
+    interiorPavingAllowance(v)
+  );
+}
+
+// The native rendered terrain rises slightly above the source elevation surface in parts of
+// the nave. Taper the minimum additional thickness between the portal thresholds.
+const pavingAllowances = [
+  [-35, 0],
+  [-34.24, 0],
+  [-32.6, 0.058],
+  [-31, 0.076],
+  [-28, 0.121],
+  [-24, 0.078],
+  [-20, 0.121],
+  [-16, 0.081],
+  [-13, 0.029],
+  [-5.5, 0.021],
+  [-4.6, 0],
+  [-1.4, 0],
+  [4.5, 0.014],
+  [10, 0.016],
+  [13, 0.031],
+  [16, 0.037],
+  [19, 0],
+  [27, 0],
+];
+
+function interiorPavingAllowance(v) {
+  if (v < pavingAllowances[0][0] || v >= pavingAllowances.at(-1)[0]) return 0;
+  const upper = pavingAllowances.findIndex(([start]) => start > v);
+  const [a, lo] = pavingAllowances[upper - 1];
+  const [b, hi] = pavingAllowances[upper];
+  return lerp(lo, hi, (v - a) / (b - a));
+}
 
 function panel(out, slot, f, r, d, c) {
   fan(
@@ -106,7 +154,7 @@ function stones(out, f, span, base, top, d, seed, level) {
           out,
           'cut',
           ...(side > 0 ? r : r.toReversed()),
-          mix(noise > 0.9 ? green : mortar, noise > 0.75 ? dust : red, 0.31 + noise * 0.53),
+          mix(noise > 0.91 ? green : mortar, noise > 0.82 ? pale : red, 0.25 + noise * 0.34),
         );
       }
     }
@@ -202,9 +250,58 @@ function brokenPiers(out, level) {
       frontV = west[1] + 0.08 * rng(i);
     const wall = F([b, frontV], [a, frontV]);
     const extent = i === 1 || i === 2 ? 1.49 : 0.98;
-    segment(out, wall, 0, w * 0.53, y, y, h - 0.42, h, extent, mix(red, rusty, 0.21), true, false);
-    segment(out, wall, w * 0.53, w, y, y, h, h - 0.58, extent, mix(red, shade, 0.24), false, true);
-    const crown = [0.03, w * 0.2, w * 0.71, w * 0.94];
+    const tall = i === 1 || i === 2;
+    const bodyRim = tall ? h - 1.95 : h - 0.46;
+    segment(out, wall, 0, w, y, y, bodyRim, bodyRim, extent, mix(red, rusty, 0.21), true, true);
+    if (tall) {
+      // Two stepped breaks replace the rectangular upper silhouette of the paired remnants.
+      const ledges =
+        i === 1
+          ? [
+              [0.045, 0.96, 1.36, 1.0],
+              [0.145, 0.89, 0.82, 0.43],
+              [0.32, 0.77, 0.24, 0.47],
+            ]
+          : [
+              [0.05, 0.94, 1.06, 1.37],
+              [0.11, 0.83, 0.57, 0.83],
+              [0.2, 0.73, 0.12, 0.35],
+            ];
+      let bottom = bodyRim;
+      for (const [a0, b0, h0, h1] of ledges) {
+        segment(
+          out,
+          wall,
+          w * a0,
+          w * b0,
+          bottom - 0.19,
+          bottom - 0.19,
+          h - h0,
+          h - h1,
+          extent * 0.94,
+          mix(red, shade, 0.31 + h0 * 0.08),
+          true,
+          true,
+        );
+        bottom = h - Math.max(h0, h1) + 0.035;
+      }
+    } else {
+      segment(
+        out,
+        wall,
+        0.09,
+        w - 0.14,
+        bodyRim - 0.1,
+        bodyRim - 0.1,
+        h - 0.17,
+        h - 0.36,
+        extent,
+        mix(red, shade, 0.24),
+        true,
+        true,
+      );
+    }
+    const crown = tall ? [w * 0.39, w * 0.61] : [0.03, w * 0.2, w * 0.71, w * 0.94];
     for (const [j, c] of crown.entries()) {
       if (!level && j % 2 === 1) continue;
       const rise = 0.13 + 0.47 * rng(i * 9 + j);
@@ -235,7 +332,37 @@ function brokenPiers(out, level) {
     );
     if (level > 0) {
       const m = w * (i % 2 ? 0.7 : 0.37);
-      column(out, wall, m, y + 0.36, Math.min(4.2, h - y - 1.14), extent * 0.53, level, 0.98);
+      const columnHeight = Math.min(tall ? 4.26 : 3.27, h - y - 1.14);
+      const members = tall ? [w * 0.33, w * 0.7] : [m];
+      for (const center of members) {
+        column(out, wall, center, y + 0.36, columnHeight, extent * 0.55, level, tall ? 0.82 : 0.91);
+        if (tall && level > 1) {
+          fbox(
+            out,
+            'carved',
+            wall,
+            center - 0.38,
+            center + 0.38,
+            y + 0.33,
+            y + 0.63,
+            extent * 0.42,
+            extent * 0.86,
+            rusty,
+          );
+          fbox(
+            out,
+            'carved',
+            wall,
+            center - 0.41,
+            center + 0.41,
+            y + columnHeight + 0.26,
+            y + columnHeight + 0.37,
+            extent * 0.45,
+            extent * 0.85,
+            mix(pale, rusty, 0.34),
+          );
+        }
+      }
       fbox(
         out,
         'carved',
@@ -260,7 +387,16 @@ function brokenPiers(out, level) {
         extent * 0.77,
         rusty,
       );
-      stones(out, wall, w, y + 0.71, h - 0.41, extent * 0.5, i * 7 + 5, level);
+      stones(
+        out,
+        wall,
+        w,
+        y + 0.71,
+        tall ? bodyRim - 0.1 : h - 0.41,
+        extent * 0.5,
+        i * 7 + 5,
+        level,
+      );
     }
     // The two tall reconstructed fragments retain their broad ledged courses and scarred edges.
     if (level > 0 && (i === 1 || i === 2)) {
@@ -283,12 +419,14 @@ function brokenPiers(out, level) {
           { bottom: true },
         );
       }
-      const part = level === 1 ? 3 : 9;
+      const part = level === 1 ? 3 : 7;
       for (let j = 0; j < part; j++) {
         const q = rng(i * 17 + j);
-        const y0 = h - 2.7 + (2.23 * j) / part,
+        const y0 = h - 2.68 + (1.89 * j) / part,
           w0 = 0.18 + q * 0.2;
-        const side = j % 2 === 0 ? 0.02 : w - w0 - 0.017;
+        const upper = y0 > bodyRim + 0.26;
+        const edgeInset = upper ? (y0 < h - 1.2 ? 0.3 : 0.51) : 0.09;
+        const side = j % 2 === 0 ? edgeInset : w - w0 - edgeInset;
         fbox(
           out,
           'rough',
@@ -398,17 +536,60 @@ function scroll(out, f, center, y, d, r, side, color) {
 function eastPortal(out, f, level) {
   const x = f.length * 0.5,
     ground = -1.37,
-    clearTop = 2.47,
-    top = 4.48,
-    d = 0.53;
+    threshold = -0.43,
+    clearTop = threshold + 3.8,
+    plaqueBase = threshold + 4.33,
+    top = threshold + 6.32,
+    d = 0.53,
+    back = d - 1.87;
   const half = forms.eastPortal.width * 0.5;
-  fbox(out, 'rough', f, 0, x - half, ground, top, -d, d, rusty);
-  fbox(out, 'rough', f, x + half, f.length, ground, top, -d, d, mix(red, shade, 0.23));
-  fbox(out, 'rough', f, x - half, x + half, clearTop, top, -d, d, rusty, { bottom: true });
+  fbox(out, 'rough', f, 0, x - half, ground, top, back, d, rusty);
+  fbox(out, 'rough', f, x + half, f.length, ground, top, back, d, mix(red, shade, 0.23));
+  fbox(out, 'rough', f, x - half, x + half, clearTop, top, back, d, rusty, { bottom: true });
+  const beam = mix(shade, red, 0.28);
+  fbox(
+    out,
+    'cut',
+    f,
+    x - half - 0.08,
+    x + half + 0.08,
+    clearTop,
+    clearTop + 0.21,
+    back - 0.025,
+    d + 0.125,
+    beam,
+    { bottom: true },
+  );
   for (const sign of [-1, 1]) {
-    const m = x + sign * (half + 0.35);
-    fbox(out, 'cut', f, m - 0.39, m + 0.39, ground + 0.22, -0.48, d - 0.06, d + 0.39, sillColor());
-    if (level > 0) column(out, f, m, -0.56, 2.84, d + 0.17, level, 0.85);
+    const m = x + sign * (half + 0.54);
+    fbox(
+      out,
+      'cut',
+      f,
+      m - 0.42,
+      m + 0.42,
+      ground + 0.41,
+      threshold + 0.39,
+      d - 0.05,
+      d + 0.43,
+      sillColor(),
+    );
+    if (level > 0) {
+      column(out, f, m - 0.2, threshold + 0.35, 3.13, d + 0.21, level, 0.63);
+      column(out, f, m + 0.2, threshold + 0.35, 3.13, d + 0.21, level, 0.63);
+      fbox(
+        out,
+        'carved',
+        f,
+        m - 0.47,
+        m + 0.47,
+        clearTop - 0.44,
+        clearTop - 0.3,
+        d - 0.012,
+        d + 0.45,
+        mix(shade, dust, 0.36),
+      );
+    }
   }
   fbox(
     out,
@@ -416,8 +597,8 @@ function eastPortal(out, f, level) {
     f,
     x - half - 0.63,
     x + half + 0.63,
-    clearTop,
-    clearTop + 0.2,
+    clearTop + 0.25,
+    clearTop + 0.46,
     d - 0.045,
     d + 0.28,
     dust,
@@ -429,25 +610,25 @@ function eastPortal(out, f, level) {
     f,
     x - half - 0.75,
     x + half + 0.75,
-    clearTop + 0.19,
-    clearTop + 0.3,
+    clearTop + 0.43,
+    clearTop + 0.54,
     d - 0.03,
     d + 0.34,
     pale,
   );
   const shell = [
-    [-1.85, 2.78],
-    [-1.39, 2.91],
-    [-1.12, 3.24],
-    [-0.72, 3.41],
-    [-0.45, 3.58],
-    [0, 3.67],
-    [0.5, 3.58],
-    [0.79, 3.43],
-    [1.15, 3.31],
-    [1.44, 2.97],
-    [1.81, 2.78],
-  ].map(([u, y]) => [x + u, y]);
+    [-1.7, 0.3],
+    [-1.44, 0.53],
+    [-1.23, 0.96],
+    [-0.83, 1.23],
+    [-0.53, 1.4],
+    [0, 1.53],
+    [0.49, 1.38],
+    [0.86, 1.25],
+    [1.17, 1.01],
+    [1.44, 0.56],
+    [1.7, 0.3],
+  ].map(([u, y]) => [x + u, plaqueBase + y]);
 
   // The carved frontispiece is in relief on the masonry over the open rectangular portal.
   for (let i = 1; i < shell.length; i++) {
@@ -458,43 +639,81 @@ function eastPortal(out, f, level) {
       'carved',
       f,
       [
-        [a, 2.77],
-        [b, 2.77],
+        [a, plaqueBase],
+        [b, plaqueBase],
         [b, z],
         [a, y],
       ],
-      d + 0.057,
-      mix(shade, rusty, 0.43 + 0.23 * rng(i)),
+      d + 0.108,
+      mix(shade, rusty, 0.32 + 0.25 * rng(i)),
     );
   }
   if (level > 1) {
-    const crest = [
-      [x - 0.31, 3.11],
-      [x, 2.96],
-      [x + 0.31, 3.11],
-      [x + 0.29, 3.42],
-      [x, 3.52],
-      [x - 0.29, 3.42],
-    ];
-    panel(out, 'carved', f, crest, d + 0.084, mix(pale, shade, 0.34));
+    const medal = (radius, height) =>
+      Array.from({ length: 16 }, (_, i) => {
+        const angle = (i * Math.PI) / 8;
+        return [x + radius * Math.cos(angle), plaqueBase + 1.11 + height * Math.sin(angle)];
+      });
+    panel(out, 'carved', f, medal(0.21, 0.27), d + 0.151, mix(pale, shade, 0.52));
+    panel(out, 'carved', f, medal(0.155, 0.21), d + 0.159, mix(shade, rusty, 0.22));
     for (const sign of [-1, 1]) {
-      scroll(out, f, x + sign * 0.67, 3.12, d + 0.083, 0.44, sign, pale);
-      if (level > 2) scroll(out, f, x + sign * 1.19, 2.95, d + 0.083, 0.3, sign, dust);
+      scroll(
+        out,
+        f,
+        x + sign * 0.66,
+        plaqueBase + 0.55,
+        d + 0.141,
+        0.49,
+        sign,
+        mix(pale, shade, 0.47),
+      );
+      if (level > 2)
+        scroll(
+          out,
+          f,
+          x + sign * 1.16,
+          plaqueBase + 0.31,
+          d + 0.142,
+          0.29,
+          sign,
+          mix(dust, shade, 0.37),
+        );
+      const contours = shell.filter(([position]) => sign * (position - x) >= 0);
+      for (let i = 1; i < contours.length; i++) {
+        const [[a, b], [c, e]] = contours.slice(i - 1, i + 1);
+        panel(
+          out,
+          'carved',
+          f,
+          [
+            [a, b - 0.085],
+            [c, e - 0.085],
+            [c, e - 0.02],
+            [a, b - 0.02],
+          ],
+          d + 0.146,
+          shade,
+        );
+      }
     }
   }
-  // The low worn steps are separate from the wall's map mask.
-  for (let i = 0; i < 3; i++) {
-    const over = 1.28 - i * 0.24;
+  // The two exposed outer treads and sill use coarse grade estimates from the open terrain.
+  // Each tread is solid through grade and mates with the nave paving through the deep jambs.
+  for (const [halfWidth, rise, extent] of [
+    [2.13, -0.67, 2.59],
+    [1.97, -0.55, 1.91],
+    [1.157, threshold, 1.28],
+  ]) {
     fbox(
       out,
       'cut',
       f,
-      x - over,
-      x + over,
-      -1.42 + i * 0.14,
-      -1.25 + i * 0.14,
-      d - 0.08,
-      d + 1.02 - i * 0.2,
+      x - halfWidth,
+      x + halfWidth,
+      -0.97,
+      rise,
+      back - 0.035,
+      extent,
       mix(dust, mortar, 0.47),
     );
   }
@@ -511,7 +730,7 @@ function sides(out, level) {
     out,
     [forms.east[0], portalA],
     [-1.76, -1.28],
-    [5.14, 5.09, 4.28, 4.96, 5.11, 4.58, 4.48],
+    [5.14, 5.09, 4.78, 5.08, 5.43, 5.66, 5.89],
     level,
     41,
   );
@@ -520,7 +739,7 @@ function sides(out, level) {
     out,
     [portalB, forms.east[1]],
     [-1.38, -2.19],
-    [4.48, 4.43, 4.19, 4.83, 4.73, 5.22, 4.58],
+    [5.89, 5.64, 5.38, 5.19, 4.86, 5.22, 4.58],
     level,
     53,
   );
@@ -598,22 +817,95 @@ function sacristy(out, level) {
         rusty,
       );
     }
-    const n = level === 1 ? 4 : 8;
-    for (let i = 0; i < n; i++) {
-      const x = m + (0.13 + (i / n) * 4.22) - 2.17,
-        h = (1 - Math.abs(x - m) / 2.18) * 0.58;
-      fbox(
+    const profile = [
+      [m - 2.22, 2.19, m - 0.53, 2.98],
+      [m + 0.54, 2.96, m + 2.19, 2.18],
+    ];
+    for (const [u0, y0, u1, y1] of profile) {
+      panel(
         out,
         'carved',
         f,
-        x,
-        x + 4.19 / n,
-        2.18 + h,
-        2.27 + h,
-        d + 0.01,
-        d + 0.141,
-        mix(red, dust, 0.37),
+        [
+          [u0, y0 - 0.12],
+          [u1, y1 - 0.12],
+          [u1, y1],
+          [u0, y0],
+        ],
+        d + 0.18,
+        rusty,
       );
+      panel(
+        out,
+        'carved',
+        f,
+        [
+          [u0, y0],
+          [u1, y1],
+          [u1, y1 + 0.055],
+          [u0, y0 + 0.055],
+        ],
+        d + 0.203,
+        pale,
+      );
+    }
+    if (level > 1) {
+      for (const sign of [-1, 1]) {
+        const x = m + sign * 1.3;
+        column(out, f, x, -0.69, 1.38, d + 0.189, level, 0.63);
+        fbox(out, 'carved', f, x - 0.4, x + 0.4, -0.81, -0.51, d + 0.11, d + 0.39, rusty);
+        for (const [lo, hi, extension] of [
+          [0.91, 1.13, 0.29],
+          [1.18, 1.35, 0.32],
+          [1.46, 1.59, 0.35],
+        ]) {
+          fbox(
+            out,
+            'carved',
+            f,
+            x - 0.43,
+            x + 0.43,
+            lo,
+            hi,
+            d + 0.095,
+            d + extension,
+            mix(red, dust, 0.41),
+          );
+        }
+        scroll(out, f, m + sign * 0.96, 2.07, d + 0.126, 0.31, -sign, mix(pale, rusty, 0.33));
+      }
+    }
+    fbox(
+      out,
+      'paving',
+      f,
+      m - 0.947,
+      m + 0.947,
+      -0.98,
+      -0.64,
+      -d - 0.13,
+      d + 0.21,
+      mix(rusty, dust, 0.55),
+    );
+    const startV = 26.94;
+    const left = -2.38;
+    const right = -0.39;
+    quad4(
+      out,
+      'paving',
+      P(left, floorElevation(left, startV) + 0.006, startV),
+      f.P(m + 0.947, -0.64, d + 0.207),
+      f.P(m - 0.947, -0.64, d + 0.207),
+      P(right, floorElevation(right, startV) + 0.006, startV),
+      mix(rusty, dust, 0.54),
+    );
+    const runs = [
+      [b, uv(b, a, (m - half - 0.24) / f.length)],
+      [uv(b, a, (m + half + 0.24) / f.length), a],
+    ];
+    for (const [i, [start, end]] of runs.entries()) {
+      const flank = F(start, end);
+      stones(out, flank, flank.length, -1.29, 3.64, d, 19 + i * 11, level);
     }
   }
 }
@@ -621,42 +913,41 @@ function sacristy(out, level) {
 function stoneFloor(out, level) {
   if (level === 0) return;
   // Keep the paving just above the reviewed terrain over the full interior.
-  const { origin, spacing, values } = floorGround;
-  const grade = (u, v) => {
-    const x = (u - origin[0]) / spacing,
-      z = (v - origin[1]) / spacing;
-    const i = Math.floor(x),
-      j = Math.floor(z);
-    return lerp(
-      lerp(values[j][i], values[j][i + 1], x - i),
-      lerp(values[j + 1][i], values[j + 1][i + 1], x - i),
-      z - j,
-    );
-  };
   const rows = [-35, -30, -20, -10, 0, 10, 20, 27];
   const width = level === 1 ? 11 : level === 2 ? 16 : 22;
   for (let j = 1; j < rows.length; j++) {
     const a = rows[j - 1],
       b = rows[j];
     const run = Math.ceil((b - a) / (level === 1 ? 2 : level === 2 ? 1.16 : 0.76));
-    const p = (i, k) => {
+    const p = (i, k, inset = 0) => {
       const u = lerp(-10.96, 10.98, i / width),
         v = lerp(a, b, k / run);
-      return P(u, grade(u, v) + 0.1, v);
+      return P(u, floorElevation(u, v) - inset, v);
     };
     for (let k = 0; k < run; k++)
       for (let i = 0; i < width; i++) {
-        const f = (k % 2) * 0.34;
-        const l = i === 0 ? 0 : i + f + 0.005,
-          r = i === width - 1 ? width : i + 1 + f - 0.005;
-        const C = p(l, k + 0.005),
-          D = p(r, k + 0.005),
-          E = p(r, k + 0.995),
-          G = p(l, k + 0.995);
+        const shifted = (junc, row, gap) => {
+          if (junc === 0 || junc === width) return junc;
+          const shift = (row % 2) * 0.26 + (rng((k + j * 37) * 71 + junc * 17 + row) - 0.5) * 0.29;
+          return junc + shift + gap;
+        };
+        const C = p(shifted(i, k, 0.004), k + 0.003),
+          D = p(shifted(i + 1, k, -0.004), k + 0.003),
+          E = p(shifted(i + 1, k + 1, -0.004), k + 0.997),
+          G = p(shifted(i, k + 1, 0.004), k + 0.997);
         const q = rng(j * 14 + k * 11 + i * 3);
-        const color = mix(q > 0.93 ? rusty : mortar, dust, 0.37 + 0.48 * q);
+        const uMid = lerp(-10.96, 10.98, (i + 0.5) / width);
+        const lane = uMid > -6.1 && uMid < -3.9;
+        const sand = lane ? mix(dust, pale, 0.24) : mix(dust, rusty, 0.4);
+        const color = mix(q > 0.87 ? rusty : mortar, sand, 0.39 + 0.42 * q);
         tri(out, 'paving', C, E, D, color);
         tri(out, 'paving', C, G, E, color);
+        const backLeft = p(shifted(i, k, 0), k, 0.011);
+        const backRight = p(shifted(i + 1, k, 0), k, 0.011);
+        const farLeft = p(shifted(i, k + 1, 0), k + 1, 0.011);
+        const farRight = p(shifted(i + 1, k + 1, 0), k + 1, 0.011);
+        tri(out, 'paving', backLeft, farRight, backRight, mortar);
+        tri(out, 'paving', backLeft, farLeft, farRight, mortar);
       }
   }
 }

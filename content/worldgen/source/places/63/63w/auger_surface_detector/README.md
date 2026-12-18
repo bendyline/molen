@@ -20,4 +20,4 @@ One equipment asset with independent geographic instances, no composite array GL
 
 Four detail levels retain full shell/hatches/electronics cover/two panels/mast/battery box; curvature, solar cell grooves, aerial rods/lugs simplify at distance. Illustrative assembly orientation estimated, no functional detector/RFI behavior or internal water/PMT electronics simulation.
 
-Build: `node content/worldgen/source/places/63/63w/auger_surface_detector/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 2304 triangles; 3 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/63/63w/auger_surface_detector/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 2432 triangles; 3 materials; no embedded photographs.

@@ -93,21 +93,6 @@ function prism(o, k, r, y0, y1, tint) {
 const box = (o, k, x, z, w, d, y0, y1, tint) =>
     prism(o, k, rect(x - w / 2, x + w / 2, z - d / 2, z + d / 2), y0, y1, tint),
   strut = (o, k, a, b, w = 0.08, tint) => beam(o, k, a, b, w, w, tint ?? colors[k]);
-function split(r, keep) {
-  const out = [];
-  for (let i = 0; i < r.length; i++) {
-    const a = r[i],
-      b = r[(i + 1) % r.length],
-      aa = keep(a[0]),
-      bb = keep(b[0]);
-    if (aa) out.push(a);
-    if (aa !== bb) {
-      const t = -a[0] / (b[0] - a[0]);
-      out.push([0, a[1] + t * (b[1] - a[1])]);
-    }
-  }
-  return out;
-}
 function sidePanel(o, x, n, z, w, y0, y1, tint) {
   face(
     o,
@@ -142,6 +127,90 @@ function panelFrame(o, x, z, w, y0, y1, lod, window) {
       strut(o, 'steel', [x + 0.025, y, z - w / 2], [x + 0.025, y, z + w / 2], 0.035, rgb('818b86'));
     }
 }
+function courtyardFront(o, x0, x1, z0, z1, lod) {
+  const width = x1 - x0;
+  const at = z1 + 0.035;
+  const clay = rgb('855746');
+  const steel = rgb('45403a');
+  const glass = rgb('313b3d');
+  const render = rgb('9e9281');
+  const front = (slot, u0, u1, y0, y1, d, tint) => {
+    const a = x0 + width * u0,
+      b = x0 + width * u1,
+      z = at + d;
+    face(
+      o,
+      slot,
+      [
+        [a, y0, z],
+        [b, y0, z],
+        [b, y1, z],
+        [a, y1, z],
+      ],
+      [0, 0, 1],
+      tint,
+    );
+  };
+  front('wall', 0.001, 0.999, P.floor, P.eave - 0.14, 0, render);
+  for (const [a, b] of [
+    [0.22, 0.35],
+    [0.66, 0.77],
+  ]) {
+    front('brick', a - 0.012, b + 0.012, P.floor + 0.09, P.eave - 0.84, 0.015, clay);
+    front('steel', a, b, P.floor + 0.18, P.eave - 0.99, 0.03, glass);
+    if (lod >= 1)
+      for (const u of [a, b]) {
+        const x = x0 + width * u;
+        strut(
+          o,
+          'steel',
+          [x, P.floor + 0.12, at + 0.055],
+          [x, P.eave - 0.9, at + 0.055],
+          0.07,
+          steel,
+        );
+      }
+  }
+  front('steel', 0.434, 0.602, P.floor + 0.02, P.floor + 2.52, 0.035, rgb('59605c'));
+  if (lod >= 1) {
+    const left = x0 + width * 0.43,
+      right = x0 + width * 0.61;
+    beam(
+      o,
+      'foundation',
+      [left, P.floor + 2.81, at + 0.15],
+      [right, P.floor + 2.81, at + 0.15],
+      0.26,
+      0.18,
+      rgb('a19685'),
+    );
+    for (const ratio of [0.017, 0.39, 0.623, 0.973]) {
+      const x = x0 + width * ratio;
+      beam(o, 'foundation', [x, P.floor + 0.012, at], [x, P.eave, at], 0.245, 0.16, render);
+    }
+  }
+  if (lod >= 2) {
+    front('brick', 0.035, 0.13, P.eave - 1.37, P.eave - 0.94, 0.022, clay);
+    front('brick', 0.49, 0.58, P.eave - 0.51, P.eave - 0.32, 0.022, clay);
+  }
+  function rail(a, b, count) {
+    const y = P.eave + 0.13;
+    const point = (t, h) => [a[0] + (b[0] - a[0]) * t, y + h, a[1] + (b[1] - a[1]) * t];
+    strut(o, 'steel', point(0, 1.03), point(1, 1.03), 0.12, steel);
+    for (let i = 0; i <= count; i++) {
+      strut(o, 'steel', point(i / count, 0), point(i / count, 1.03), 0.085, steel);
+    }
+    if (lod >= 1) {
+      for (const h of lod === 3 ? [0.2, 0.39, 0.59, 0.79] : [0.43, 0.73]) {
+        strut(o, 'steel', point(0, h), point(1, h), 0.024, steel);
+      }
+    }
+  }
+  const corner = [x0 + 0.16, z1 - 0.15];
+  rail([x1 - 0.16, z1 - 0.15], corner, 7);
+  rail(corner, [x0 + 0.16, z0 + 0.21], 14);
+}
+
 export function buildHouse(o, _frame, lod = 3) {
   componentEvidence.length = 0;
   const r = P.nativeRing,
@@ -149,28 +218,17 @@ export function buildHouse(o, _frame, lod = 3) {
     x1 = Math.max(...r.map((p) => p[0])),
     z0 = Math.min(...r.map((p) => p[1])),
     z1 = Math.max(...r.map((p) => p[1])),
-    half = (x1 - x0) / 2,
-    roof = (p) => P.eave + (P.ridge - P.eave) * (1 - Math.abs(p[0]) / half),
-    body = [];
+    roof = () => P.eave;
   prism(o, 'foundation', r, P.foundationBottom, P.floor);
-  for (let i = 0; i < r.length; i++) {
-    const a = r[i],
-      b = r[(i + 1) % r.length];
-    body.push(a);
-    if (a[0] * b[0] < 0) {
-      const t = -a[0] / (b[0] - a[0]);
-      body.push([0, a[1] + t * (b[1] - a[1])]);
-    }
-  }
   const sign = Math.sign(
     r.reduce((s, a, i) => {
       const b = r[(i + 1) % r.length];
       return s + a[0] * b[1] - a[1] * b[0];
     }, 0),
   );
-  for (let i = 0; i < body.length; i++) {
-    const a = body[i],
-      b = body[(i + 1) % body.length];
+  for (let i = 0; i < r.length; i++) {
+    const a = r[i],
+      b = r[(i + 1) % r.length];
     face(
       o,
       'wall',
@@ -184,10 +242,10 @@ export function buildHouse(o, _frame, lod = 3) {
     );
   }
   cap(o, 'wall', r, P.floor, -1);
-  const over = P.roofOverhang,
-    roofRing = rect(x0 - over, x1 + over, z0 - over, z1 + over);
-  for (const keep of [(x) => x <= 0, (x) => x >= 0])
-    cap(o, 'roof', split(roofRing, keep), (p) => roof(p) + 0.12, 1);
+  const over = P.roofOverhang;
+  const roofRing = rect(x0 - over, x1 + over, z0 - over, z1 + over);
+  prism(o, 'roof', roofRing, P.eave - 0.06, P.eave + 0.13);
+  courtyardFront(o, x0, x1, z0, z1, lod);
   let windows = 0,
     rollers = 0,
     pilasters = 0;
@@ -208,6 +266,29 @@ export function buildHouse(o, _frame, lod = 3) {
         w = isDoor ? 2.45 : 2.1,
         y0 = isDoor ? P.floor + 0.03 : 1.05,
         y1 = isDoor ? 3.5 : 3.45;
+      if (side < 0 && i >= P.longwallBays - 2) {
+        const entrance = i === P.longwallBays - 1;
+        const width = entrance ? 2.15 : 1.96;
+        const bottom = P.floor + (entrance ? 0.04 : 0.28);
+        const top = P.eave - 0.77;
+        sidePanel(o, at, n, z, width, bottom, top, rgb('30373a'));
+        if (entrance) {
+          sidePanel(
+            o,
+            at + n * 0.024,
+            n,
+            z,
+            width - 0.11,
+            bottom + 0.03,
+            bottom + 2.45,
+            rgb('9e9686'),
+          );
+        } else {
+          windows++;
+        }
+        if (lod >= 1) panelFrame(o, at + n * 0.045, z, width, bottom, top, lod, false);
+        continue;
+      }
       sidePanel(o, at, n, z, w, y0, y1, isDoor ? rgb('838c86') : rgb('294959'));
       if (side < 0) {
         if (isDoor) rollers++;
@@ -229,7 +310,7 @@ export function buildHouse(o, _frame, lod = 3) {
       }
     }
   }
-  for (const z of [z0 - 0.07, z1 + 0.07]) {
+  for (const z of [z0 - 0.07]) {
     const n = z > 0 ? 1 : -1,
       front = z < 0,
       hw = front ? 2.35 : 1.35,
@@ -258,25 +339,7 @@ export function buildHouse(o, _frame, lod = 3) {
         const y = P.floor + ((top - P.floor) * i) / 14;
         strut(o, 'steel', [-hw, y, z + n * 0.08], [hw, y, z + n * 0.08], 0.035);
       }
-    for (const side of [-1, 1])
-      strut(
-        o,
-        'steel',
-        [0, P.ridge + 0.12, z + n * over],
-        [side * (half + over), roof([side * (half + over), z]) + 0.12, z + n * over],
-        lod ? 0.16 : 0.12,
-        rgb('383f41'),
-      );
   }
-  if (lod >= 1)
-    strut(
-      o,
-      'steel',
-      [0, P.ridge + 0.15, z0 - over],
-      [0, P.ridge + 0.15, z1 + over],
-      0.14,
-      rgb('586165'),
-    );
   if (lod >= 2)
     for (const x of [x0 - over, x1 + over]) {
       strut(
@@ -289,33 +352,21 @@ export function buildHouse(o, _frame, lod = 3) {
       for (const z of [z0 + 0.4, z1 - 0.4])
         strut(o, 'steel', [x, roof([x, z]) + 0.08, z], [x, P.floor + 0.05, z], 0.075);
     }
-  if (lod === 3)
-    for (let i = 0; i <= 60; i++) {
-      const z = z0 - over + ((z1 - z0 + 2 * over) * i) / 60;
-      for (const side of [-1, 1])
-        strut(
-          o,
-          'roof',
-          [0, P.ridge + 0.15, z],
-          [side * (half + over), roof([side * (half + over), z]) + 0.15, z],
-          0.026,
-          rgb('525a5c'),
-        );
-    }
   componentEvidence.push({
     lod,
     nativeCorners: P.nativeRing.length,
     wholeBody: true,
     allWalls: true,
-    fullGabledRoof: true,
-    fullGableEnds: true,
+    completeFlatRoof: true,
+    southAndWestRooftopRail: true,
     foundation: true,
     longwallPilasters: pilasters,
     estimatedSideWindowPanels: windows,
     estimatedSideRollerDoors: rollers,
     allC6ElevationsEstimated: true,
-    closedGableServiceEntries: 2,
-    broadNorthernEntry: true,
+    closedNorthernServiceEntry: true,
+    southCourtyardEntrance: true,
+    westernTallBays: 2,
     notWholePier2Proxy: true,
   });
 }
@@ -358,6 +409,7 @@ export const houseModel = {
   ],
   qaCameras: [
     { name: 'whole-c6-south-side-front-and-roof', position: [-45, 23, 38], lookAt: look },
+    { name: 'c6-south-roof-deck-and-entrance', position: [-17, 7, 38], lookAt: [0, 3.6, 17] },
     { name: 'whole-estimated-opposite-side-and-rear', position: [42, 26, -43], lookAt: look },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
@@ -380,5 +432,5 @@ export const houseModel = {
   },
   limitations: P.limitations,
   sourceLicense:
-    'Original deterministic geometry/repository license; original OSM numerical southern C6 footprint ODbLattribution retained. Exactphotographer53500205916/137596559@N07/2015-11-29CC0original for general neighboring C5 warehouse family only; every C6elevation/section/census estimated; no protectedimagepixels/signs/art/people/phototextures.',
+    'Original Molen geometry. Footprint from OpenStreetMap contributors under ODbL. Exterior observations draw on SSR2000’s 2013 CC BY-SA 3.0 and Ralff Nestor Nacor’s 2025 CC BY-SA 4.0 photographs. Fine detail and elevations are estimates. The rooftop sculpture and commercial signs are excluded.',
 };

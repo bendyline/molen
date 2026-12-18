@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -88,7 +95,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:472c4a20d3e7bf8cb2fddfcc1d4ed91e6d753a5b5a1f0bc38a82c96de240e3c2",
+      "hash": "sha256:4022b4d9a066c1d022ccbd59dd7096be456d1f6a63e97f6aad6d789e233cee74",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_sculpture_figure",
         "runtimeHash": "sha256:a5d8ed465372eada64d6f7fde6d61f2806212efdcc367fd3f3f8c114823e7243",
@@ -136,7 +143,7 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:c2522bb3743672d89c7b6ad2ad8a8100fc7a7447e9f0200fc110674873579f48",
+      "hash": "sha256:fa368aaf6ac6f4d260d4f1fcbefd1eefe0842e752e9df73dd9d0578c3d4e0a75",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_sculpture_figure",
         "runtimeHash": "sha256:a5d8ed465372eada64d6f7fde6d61f2806212efdcc367fd3f3f8c114823e7243",
@@ -184,7 +191,7 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:0f6f44d6662814b57d7aced31fa59f403705e84bb567e053096f1953aca1ec6d",
+      "hash": "sha256:f0a59b9625b8e4368d84830646e561e73647a7d8e08e974ad412562408daef7b",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_sculpture_figure",
         "runtimeHash": "sha256:a5d8ed465372eada64d6f7fde6d61f2806212efdcc367fd3f3f8c114823e7243",
@@ -232,7 +239,7 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:36b773490e9c71e03e323810ad109e98b62cdb39dc772a4cf9e57b1731a9fbe8",
+      "hash": "sha256:68f5d0e58ee9f65d6531ed9f8aae606bafc195d2c899d1e6051b6084cbb0b777",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_sculpture_figure",
         "runtimeHash": "sha256:a5d8ed465372eada64d6f7fde6d61f2806212efdcc367fd3f3f8c114823e7243",
@@ -280,7 +287,7 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:be6fb3591ed7e0aae801377464b28c158ffe3a7facd8a4ab41a2bc3fdd6dd68a",
+      "hash": "sha256:e6d9153d2e8959466048331f639e224daa290789405f5b4130dac0e744a7475e",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_sculpture_figure",
         "runtimeHash": "sha256:a5d8ed465372eada64d6f7fde6d61f2806212efdcc367fd3f3f8c114823e7243",
@@ -328,7 +335,7 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:fc2fceda5664f6064eefc487cb76f226a77d3da4946ff62c9f11b2540d80150a",
+      "hash": "sha256:e03852fc96f79bfb62237c405551e162766a7a55e1656c005567cc791a206803",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_sculpture_figure",
         "runtimeHash": "sha256:a5d8ed465372eada64d6f7fde6d61f2806212efdcc367fd3f3f8c114823e7243",
@@ -376,7 +383,7 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:1e351883b074748abec641e7bc53a3958a2e2d0114068014bc26d9daca2a1d18",
+      "hash": "sha256:0cbe63a99292d55ee38d5e5e0c75f4c33917b2da6ae868b3b3cee73503887392",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_sculpture_figure",
         "runtimeHash": "sha256:a5d8ed465372eada64d6f7fde6d61f2806212efdcc367fd3f3f8c114823e7243",
@@ -424,7 +431,7 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:bf7176d776241e4b9b656912275ac13afec3c8f4609f0afc5a6d028bd82f28dd",
+      "hash": "sha256:1f2ce57e43a4528f0c91536dbdbc0a734e6b8c7fb08b8be320cc857e51534141",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_sculpture_figure",
         "runtimeHash": "sha256:a5d8ed465372eada64d6f7fde6d61f2806212efdcc367fd3f3f8c114823e7243",
@@ -472,7 +479,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:26732e162e70e45c70eb7e36f009e4e258e042b1fb524c600e0c1ae3f61daf1c",
+      "hash": "sha256:90a3efa411a615edd12ea03c6c773fc6eafad5a3ceb8811be7efc2b072ae9f10",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_sculpture_figure",
         "runtimeHash": "sha256:a5d8ed465372eada64d6f7fde6d61f2806212efdcc367fd3f3f8c114823e7243",
@@ -520,7 +527,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:f91bc4691bd828ad9366cb86ddaafdcbf1bd85b38c001ca5eef319fd56cae768",
+      "hash": "sha256:eaf8f7b51cc0a7940d6f75af2e7fbbf1850195cacc5173d7cdc348527b7fe657",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_sculpture_figure",
         "runtimeHash": "sha256:a5d8ed465372eada64d6f7fde6d61f2806212efdcc367fd3f3f8c114823e7243",
@@ -568,7 +575,7 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:181e5d92ac84a6aad4fb099eae4079527c33d77866dde92193073a42546dfb61",
+      "hash": "sha256:4f0fa294800f5a7b0e398fa9ff77d2a5cc8d4082973965f04d3c948920d16be1",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_sculpture_figure",
         "runtimeHash": "sha256:a5d8ed465372eada64d6f7fde6d61f2806212efdcc367fd3f3f8c114823e7243",
@@ -616,7 +623,7 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:0f32e262b848124531f3e7137b28c0354d6bdf2e9f7b9a42a2cdcb577e51d577",
+      "hash": "sha256:6720d4cdcb55acc45ea85fea5d2d8650e93914204b89df0ee8f3192e28086333",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_sculpture_figure",
         "runtimeHash": "sha256:a5d8ed465372eada64d6f7fde6d61f2806212efdcc367fd3f3f8c114823e7243",
@@ -664,7 +671,7 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:8f245ec71c6d7895893fec4c5e859f6e957d6d6360c563b2d64bbacef84df68c",
+      "hash": "sha256:6e11d3bedb15be0828a37e6d84df42ebe9dc76c47d1e5d4fdf3751b03ca45e09",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_sculpture_figure",
         "runtimeHash": "sha256:a5d8ed465372eada64d6f7fde6d61f2806212efdcc367fd3f3f8c114823e7243",
@@ -712,7 +719,7 @@
     },
     {
       "path": "medium-fi/eye-30m.png",
-      "hash": "sha256:068c367e2b07f6ceeb99b99868f7e8d0f4f268a1691ab68132499d634401a153",
+      "hash": "sha256:99d5828ce79ad12d0a6e34a32d5862cbb5af71bc1a83f258102f26fc6af22162",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_sculpture_figure",
         "runtimeHash": "sha256:a5d8ed465372eada64d6f7fde6d61f2806212efdcc367fd3f3f8c114823e7243",
@@ -760,7 +767,7 @@
     },
     {
       "path": "medium-fi/seated.png",
-      "hash": "sha256:8086dad9d280939ebf7893d753518a4f1e158b0127e98bf3b7fd51fcf014ebd5",
+      "hash": "sha256:e222ba9a333bb4aa151923459d3682ef3b4d963f2e180589f188d5c4b795db98",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_sculpture_figure",
         "runtimeHash": "sha256:a5d8ed465372eada64d6f7fde6d61f2806212efdcc367fd3f3f8c114823e7243",
@@ -808,7 +815,7 @@
     },
     {
       "path": "medium-fi/aerial-300m.png",
-      "hash": "sha256:078f9d74a73122627739943decc653786f7733faeb46f9b9018c5cdae96c2a56",
+      "hash": "sha256:fd2e7ac0b30b70351ec12e82b5da6a536af751bcdb01eb32397a54062fe4e287",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_sculpture_figure",
         "runtimeHash": "sha256:a5d8ed465372eada64d6f7fde6d61f2806212efdcc367fd3f3f8c114823e7243",
@@ -856,7 +863,7 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:b94bd51cb0f77a8faa4b4664b09ddb21d8a76ce21e5bb79c1e87c8637986b984",
+      "hash": "sha256:45a27cdd10c3b15cb2143324909a8a005ad7219dc4d162961e559ebac54abac3",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_sculpture_figure",
         "runtimeHash": "sha256:a5d8ed465372eada64d6f7fde6d61f2806212efdcc367fd3f3f8c114823e7243",
@@ -904,7 +911,7 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:fc2fceda5664f6064eefc487cb76f226a77d3da4946ff62c9f11b2540d80150a",
+      "hash": "sha256:e03852fc96f79bfb62237c405551e162766a7a55e1656c005567cc791a206803",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_sculpture_figure",
         "runtimeHash": "sha256:a5d8ed465372eada64d6f7fde6d61f2806212efdcc367fd3f3f8c114823e7243",
@@ -952,7 +959,7 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:358b2b070cf200f49235dfae2206625e380c472459e4d34a882a9f4b781e9f3d",
+      "hash": "sha256:e95e0a67990ecebbd473227aef8ac46504f5c57fecb49298b0295063e57376d5",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_sculpture_figure",
         "runtimeHash": "sha256:a5d8ed465372eada64d6f7fde6d61f2806212efdcc367fd3f3f8c114823e7243",
@@ -1000,7 +1007,7 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:bdbd3412d5d1a3d2358d1927c36c2491a982bbc353f3c6d6b1b5c52c29226802",
+      "hash": "sha256:16df6b04765b1046e72b961545d0cbafc3a5031fbe3ef7522e829a544baae749",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_sculpture_figure",
         "runtimeHash": "sha256:a5d8ed465372eada64d6f7fde6d61f2806212efdcc367fd3f3f8c114823e7243",

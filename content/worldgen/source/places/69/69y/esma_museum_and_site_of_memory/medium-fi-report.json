@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
-    "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5"
+    "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8"
   },
-  "sourceHash": "sha256:24471a15d545cdec494045572444fb1a72b1ac0a0e34db13351cd1e3f9b6a06a",
-  "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:1b727a7b4160bf5a03fc95d4f0f847a2aba9d824091f95a6b20d55b7c4e36ad1",
+  "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,50 +42,50 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:dc7834b357530cc7a7e69779bc5439d34583333ce60360505b9fabc170bcd509",
-      "bytes": 58392,
-      "gzipBytes": 11124,
-      "triangles": 670,
-      "cpuBytes": 51072,
-      "gpuBytes": 51072,
+      "hash": "sha256:d42d3bb2124a74a8708725739da106d52f7a62186a8718657074f893aff9e796",
+      "bytes": 83668,
+      "gzipBytes": 15331,
+      "triangles": 968,
+      "cpuBytes": 74028,
+      "gpuBytes": 74028,
       "errorMeters": 0.48,
-      "drawCalls": 6
+      "drawCalls": 8
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:981eff60c953591e5075f84650669d68be8d0ab6523a61ecf4aaacf2b6d77f0d",
-      "bytes": 107076,
-      "gzipBytes": 19805,
-      "triangles": 1294,
-      "cpuBytes": 99744,
-      "gpuBytes": 99744,
-      "errorMeters": 0.22,
-      "drawCalls": 6
+      "hash": "sha256:38635a1cb90c3eda993f4021ce07ccde58a3f81bf55ebf3e18775201990d504f",
+      "bytes": 166260,
+      "gzipBytes": 29727,
+      "triangles": 2064,
+      "cpuBytes": 156564,
+      "gpuBytes": 156564,
+      "errorMeters": 0.32,
+      "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:7858d5202d9c150ac035fec9f286d2e08d5dcba5315850511a64cc45af6e5116",
-      "bytes": 271236,
-      "gzipBytes": 50454,
-      "triangles": 3398,
-      "cpuBytes": 263856,
-      "gpuBytes": 263856,
-      "errorMeters": 0.09,
-      "drawCalls": 6
+      "hash": "sha256:e3c0baa64b3349bcd2f225f46564fe69793a3b0098628208636ebcb65bbf46e0",
+      "bytes": 393524,
+      "gzipBytes": 68622,
+      "triangles": 5076,
+      "cpuBytes": 383796,
+      "gpuBytes": 383796,
+      "errorMeters": 0.13,
+      "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:cc2a12341b73c1a85530d61700ffa4266087902fa1554f451d14f53fec1cac33",
-      "bytes": 376068,
-      "gzipBytes": 72042,
-      "triangles": 4742,
-      "cpuBytes": 368688,
-      "gpuBytes": 368688,
+      "hash": "sha256:46d2241b2f6032bd608b46806792085a1ecba6bff0e4dce5865ac1ce96f62350",
+      "bytes": 495556,
+      "gzipBytes": 89830,
+      "triangles": 6384,
+      "cpuBytes": 485820,
+      "gpuBytes": 485820,
       "errorMeters": 0.032,
-      "drawCalls": 6
+      "drawCalls": 8
     }
   ],
   "terrainFixture": {
@@ -97,29 +104,29 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:e01d373b61fdd97237b1a7681d5943a5b4f0bceee085c39b35b178bb00cffb33",
+      "hash": "sha256:24076f96d5ba3bf9b24f9f1ffe3ea91df2c79a8d148c3487400c850bfa828fc5",
       "state": {
         "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
-        "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5",
-        "lodHash": "sha256:cc2a12341b73c1a85530d61700ffa4266087902fa1554f451d14f53fec1cac33",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:46d2241b2f6032bd608b46806792085a1ecba6bff0e4dce5865ac1ce96f62350",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 43752,
+        "drawCalls": 15,
+        "triangles": 45458,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.height.png"
         },
         "position": [
-          41.0823,
+          41.0864,
           28.514999999999997,
           77.6438
         ],
         "lookAt": [
-          0.2823,
+          0.2864,
           15.765,
           7.0938
         ],
@@ -130,40 +137,49 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:6b9cb8f59963fd1f15c886440d52fcea68a57a6537d518380f12a21ae170465c",
+      "hash": "sha256:a13d4a7a3eee8ed7ec7ac8a73648f36ceacdf447800895c3b2da2a0e2e55f5ec",
       "state": {
         "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
-        "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5",
-        "lodHash": "sha256:cc2a12341b73c1a85530d61700ffa4266087902fa1554f451d14f53fec1cac33",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:46d2241b2f6032bd608b46806792085a1ecba6bff0e4dce5865ac1ce96f62350",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 43752,
+        "drawCalls": 15,
+        "triangles": 45458,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.height.png"
         },
         "position": [
-          41.0823,
+          41.0864,
           28.514999999999997,
           77.6438
         ],
         "lookAt": [
-          0.2823,
+          0.2864,
           15.765,
           7.0938
         ],
@@ -174,40 +190,49 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:033299a0c9617800a297f0275de952fcf4c71935a36725a0881a7559a61941df",
+      "hash": "sha256:19bebcca192429c278b6855537dbb942c39ebfdd3f871f0754742ecf496c3d02",
       "state": {
         "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
-        "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5",
-        "lodHash": "sha256:cc2a12341b73c1a85530d61700ffa4266087902fa1554f451d14f53fec1cac33",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:46d2241b2f6032bd608b46806792085a1ecba6bff0e4dce5865ac1ce96f62350",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 43752,
+        "drawCalls": 15,
+        "triangles": 45458,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.height.png"
         },
         "position": [
-          41.0823,
+          41.0864,
           28.514999999999997,
           77.6438
         ],
         "lookAt": [
-          0.2823,
+          0.2864,
           15.765,
           7.0938
         ],
@@ -218,40 +243,49 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:4e04332f237c2512210eb3d034cfd208743f85fbc00c4a919b9947a9566db6a3",
+      "hash": "sha256:1d7a45a7865e86208324421ba75a655b88d6eaf6a9901a855bbd4c783cdb54a4",
       "state": {
         "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
-        "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5",
-        "lodHash": "sha256:cc2a12341b73c1a85530d61700ffa4266087902fa1554f451d14f53fec1cac33",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:46d2241b2f6032bd608b46806792085a1ecba6bff0e4dce5865ac1ce96f62350",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 43752,
+        "drawCalls": 15,
+        "triangles": 45458,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.height.png"
         },
         "position": [
-          41.0823,
+          41.0864,
           28.514999999999997,
           77.6438
         ],
         "lookAt": [
-          0.2823,
+          0.2864,
           15.765,
           7.0938
         ],
@@ -262,40 +296,49 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:4ce8b7d2bffecc7d3014cd60372680b41f04e0c03458389aa15bd7764098f6ce",
+      "hash": "sha256:b5952f0ce204f5f1fc4a64ae51ea0600d30953da3f16d43396bf87c908a30480",
       "state": {
         "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
-        "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5",
-        "lodHash": "sha256:981eff60c953591e5075f84650669d68be8d0ab6523a61ecf4aaacf2b6d77f0d",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:38635a1cb90c3eda993f4021ce07ccde58a3f81bf55ebf3e18775201990d504f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 40304,
+        "drawCalls": 15,
+        "triangles": 41118,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.height.png"
         },
         "position": [
-          82.73230000000001,
+          82.7364,
           59.114999999999995,
           149.89379999999997
         ],
         "lookAt": [
-          0.2823,
+          0.2864,
           15.765,
           7.0938
         ],
@@ -306,40 +349,49 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:058d332c1cb37ecda43e98a9d24c41cb128d44db7e015d821053823c8b722f61",
+      "hash": "sha256:854e23aa2e57118e9502a42ff925ee8c3312187307df21dc1efb751df2982fd1",
       "state": {
         "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
-        "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5",
-        "lodHash": "sha256:981eff60c953591e5075f84650669d68be8d0ab6523a61ecf4aaacf2b6d77f0d",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:38635a1cb90c3eda993f4021ce07ccde58a3f81bf55ebf3e18775201990d504f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 40304,
+        "drawCalls": 15,
+        "triangles": 41118,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.height.png"
         },
         "position": [
-          82.73230000000001,
+          82.7364,
           59.114999999999995,
           149.89379999999997
         ],
         "lookAt": [
-          0.2823,
+          0.2864,
           15.765,
           7.0938
         ],
@@ -350,40 +402,49 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:8d82a3083eedac0df7f24ec98363fe4286b516e0f507162643273d62920f25d2",
+      "hash": "sha256:c84f99217ab3c0e05cb9ae607dd8895aef2d4dd6a830f447741182096e9c7e80",
       "state": {
         "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
-        "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5",
-        "lodHash": "sha256:981eff60c953591e5075f84650669d68be8d0ab6523a61ecf4aaacf2b6d77f0d",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:38635a1cb90c3eda993f4021ce07ccde58a3f81bf55ebf3e18775201990d504f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 40304,
+        "drawCalls": 15,
+        "triangles": 41118,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.height.png"
         },
         "position": [
-          82.73230000000001,
+          82.7364,
           59.114999999999995,
           149.89379999999997
         ],
         "lookAt": [
-          0.2823,
+          0.2864,
           15.765,
           7.0938
         ],
@@ -394,40 +455,49 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:5e392383689f3a5b948f3b1be4dd23afe98b60b6e222b732bd0075398c2b3f82",
+      "hash": "sha256:0e9ca19ae35adf1d38ac25319bdea8ee70e97ea61c4e466502a12e5153af621d",
       "state": {
         "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
-        "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5",
-        "lodHash": "sha256:981eff60c953591e5075f84650669d68be8d0ab6523a61ecf4aaacf2b6d77f0d",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:38635a1cb90c3eda993f4021ce07ccde58a3f81bf55ebf3e18775201990d504f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 40304,
+        "drawCalls": 15,
+        "triangles": 41118,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.height.png"
         },
         "position": [
-          82.73230000000001,
+          82.7364,
           59.114999999999995,
           149.89379999999997
         ],
         "lookAt": [
-          0.2823,
+          0.2864,
           15.765,
           7.0938
         ],
@@ -438,40 +508,49 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:f7ffd72133f3ffccaa67117b9c1ba2e096d15934e1d8346c0cca5fd8e28d2ced",
+      "hash": "sha256:7b606c878e14ccd18264eee814d4fa6929dd9e80ff0b05cfcf1c57ab0e868b1a",
       "state": {
         "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
-        "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5",
-        "lodHash": "sha256:dc7834b357530cc7a7e69779bc5439d34583333ce60360505b9fabc170bcd509",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:d42d3bb2124a74a8708725739da106d52f7a62186a8718657074f893aff9e796",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 39680,
+        "drawCalls": 15,
+        "triangles": 39998,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.height.png"
         },
         "position": [
-          165.1823,
+          165.1864,
           91.415,
           292.69379999999995
         ],
         "lookAt": [
-          0.2823,
+          0.2864,
           15.765,
           7.0938
         ],
@@ -482,40 +561,49 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:97fbdc5f99cc1894afbe13eb632c5101f09d18baf8d3bfcca06edacfe1e391b1",
+      "hash": "sha256:f9367426d40d30cb858eae6ff8db177bb73dc406d3f5e804f72d17c70a766a14",
       "state": {
         "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
-        "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5",
-        "lodHash": "sha256:dc7834b357530cc7a7e69779bc5439d34583333ce60360505b9fabc170bcd509",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:d42d3bb2124a74a8708725739da106d52f7a62186a8718657074f893aff9e796",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 39680,
+        "drawCalls": 15,
+        "triangles": 39998,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.height.png"
         },
         "position": [
-          165.1823,
+          165.1864,
           91.415,
           292.69379999999995
         ],
         "lookAt": [
-          0.2823,
+          0.2864,
           15.765,
           7.0938
         ],
@@ -526,40 +614,49 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:f5dcaf0fb7020022018f7c7a587fea8d14f55106e26f36c23d01d3e20254b431",
+      "hash": "sha256:ace2e9e17e0d04d0f01a9d4c026b5fc520435196bbc398ea2d1b8d72ee8a552f",
       "state": {
         "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
-        "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5",
-        "lodHash": "sha256:dc7834b357530cc7a7e69779bc5439d34583333ce60360505b9fabc170bcd509",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:d42d3bb2124a74a8708725739da106d52f7a62186a8718657074f893aff9e796",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 39680,
+        "drawCalls": 15,
+        "triangles": 39998,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.height.png"
         },
         "position": [
-          165.1823,
+          165.1864,
           91.415,
           292.69379999999995
         ],
         "lookAt": [
-          0.2823,
+          0.2864,
           15.765,
           7.0938
         ],
@@ -570,40 +667,49 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:f13238d45d86db94149f482c3e0da24de5fccc168fcd8092508716000294e549",
+      "hash": "sha256:95befcde6b61a5ba7582173bb1377a6d351a3efe24e0d4d9e7c8303d732f486f",
       "state": {
         "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
-        "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5",
-        "lodHash": "sha256:dc7834b357530cc7a7e69779bc5439d34583333ce60360505b9fabc170bcd509",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:d42d3bb2124a74a8708725739da106d52f7a62186a8718657074f893aff9e796",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 39680,
+        "drawCalls": 15,
+        "triangles": 39998,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.height.png"
         },
         "position": [
-          165.1823,
+          165.1864,
           91.415,
           292.69379999999995
         ],
         "lookAt": [
-          0.2823,
+          0.2864,
           15.765,
           7.0938
         ],
@@ -614,40 +720,49 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:488b8f16451f5b15f79460b30c5df747c41ff9759ba2e65f3340faa12261e498",
+      "hash": "sha256:ba042432b2dc9c6a872de4a1cd5fb9d543a7969760d30c8cbefd6ab95b8daa32",
       "state": {
         "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
-        "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5",
-        "lodHash": "sha256:dc7834b357530cc7a7e69779bc5439d34583333ce60360505b9fabc170bcd509",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:d42d3bb2124a74a8708725739da106d52f7a62186a8718657074f893aff9e796",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 8,
-        "triangles": 33440,
+        "drawCalls": 10,
+        "triangles": 33738,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.height.png"
         },
         "position": [
-          165.1823,
+          165.1864,
           91.415,
           292.69379999999995
         ],
         "lookAt": [
-          0.2823,
+          0.2864,
           15.765,
           7.0938
         ],
@@ -658,28 +773,37 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/avenue-and-brick-entrance.png",
-      "hash": "sha256:77ae9cc9d47aa68605a4e235f16f50e7ebe71268c8e7606d74c6b3646e7130fd",
+      "hash": "sha256:fb6436dff491b03b19a5775af963879e0a1dcd7ce7385bc5577055d22bcac190",
       "state": {
         "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
-        "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5",
-        "lodHash": "sha256:cc2a12341b73c1a85530d61700ffa4266087902fa1554f451d14f53fec1cac33",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:46d2241b2f6032bd608b46806792085a1ecba6bff0e4dce5865ac1ce96f62350",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 43752,
+        "drawCalls": 15,
+        "triangles": 45458,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
@@ -702,28 +826,90 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/two-open-rear-courts.png",
-      "hash": "sha256:17ac8a1983194ed06a5b412d98a4c8607ff248d0ad43c1b563bb53375750f58e",
+      "path": "medium-fi/glazed-approach-and-portico.png",
+      "hash": "sha256:d4a0bcf09cca403b89df6d2b0fc99f793d42644fb3fbb524c383c5d15e22e882",
       "state": {
         "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
-        "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5",
-        "lodHash": "sha256:cc2a12341b73c1a85530d61700ffa4266087902fa1554f451d14f53fec1cac33",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:46d2241b2f6032bd608b46806792085a1ecba6bff0e4dce5865ac1ce96f62350",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 43752,
+        "drawCalls": 15,
+        "triangles": 45458,
+        "groundY": -6,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.height.png"
+        },
+        "position": [
+          -16,
+          4.6,
+          48
+        ],
+        "lookAt": [
+          0,
+          4.3,
+          23
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/rear-courts-and-glass-volume.png",
+      "hash": "sha256:1982c84dcd9edfcecb65a2fc4368f003c2cfecd0cf73723c9f5f525e03ff3abe",
+      "state": {
+        "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:46d2241b2f6032bd608b46806792085a1ecba6bff0e4dce5865ac1ce96f62350",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 15,
+        "triangles": 45458,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
@@ -746,28 +932,90 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/low-wing-and-courtyard-windows.png",
-      "hash": "sha256:9fab70bb1a497014de26413460af5bb1bcdacae73839fe7ee2cbaad1c20834ba",
+      "path": "medium-fi/south-court-reversible-glazing.png",
+      "hash": "sha256:9167822ea15d4cbb5f0ea3d3a8c6b90f5325b5ad315de3889e21f7c062d7b128",
       "state": {
         "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
-        "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5",
-        "lodHash": "sha256:cc2a12341b73c1a85530d61700ffa4266087902fa1554f451d14f53fec1cac33",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:46d2241b2f6032bd608b46806792085a1ecba6bff0e4dce5865ac1ce96f62350",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 43752,
+        "drawCalls": 15,
+        "triangles": 45458,
+        "groundY": -6,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.height.png"
+        },
+        "position": [
+          30,
+          12,
+          -23
+        ],
+        "lookAt": [
+          13,
+          5.5,
+          2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/low-wing-and-courtyard-windows.png",
+      "hash": "sha256:82c6f8712d1b3afd082138d8cf0d7352b797049cc6958acfb9afe01385cab074",
+      "state": {
+        "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:46d2241b2f6032bd608b46806792085a1ecba6bff0e4dce5865ac1ce96f62350",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 15,
+        "triangles": 45458,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
@@ -790,28 +1038,37 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-officers-quarters-skyline.png",
-      "hash": "sha256:a59ab849338b248f0b0ef85639b92124497e305764e40d56ab1ed1a6cdad21f0",
+      "hash": "sha256:8f1f40109ab877be93769edbb40bb33569560029f603db944c257022c76a274d",
       "state": {
         "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
-        "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5",
-        "lodHash": "sha256:dc7834b357530cc7a7e69779bc5439d34583333ce60360505b9fabc170bcd509",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:d42d3bb2124a74a8708725739da106d52f7a62186a8718657074f893aff9e796",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 39680,
+        "drawCalls": 15,
+        "triangles": 39998,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
@@ -834,28 +1091,37 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-officers-quarters-district.png",
-      "hash": "sha256:59ab8ec386ff3bca80d99a4d6e56835be457165f5f03d65da8f5232e471ef7f5",
+      "hash": "sha256:ce52f7c0a661a56745b69608daac2d7dbc50430f91d6dd1e8403a2c7b8d0d321",
       "state": {
         "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
-        "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5",
-        "lodHash": "sha256:981eff60c953591e5075f84650669d68be8d0ab6523a61ecf4aaacf2b6d77f0d",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:38635a1cb90c3eda993f4021ce07ccde58a3f81bf55ebf3e18775201990d504f",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 40304,
+        "drawCalls": 15,
+        "triangles": 41118,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
@@ -878,28 +1144,37 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-officers-quarters-street.png",
-      "hash": "sha256:992f4252bee658abc4da301551051f83b8ef182fe94b8daadf423f3b511a059b",
+      "hash": "sha256:44ccea07aa28757fa4751c0444c8937d1e350e88e8fd314c16f5f7d20a363dce",
       "state": {
         "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
-        "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5",
-        "lodHash": "sha256:7858d5202d9c150ac035fec9f286d2e08d5dcba5315850511a64cc45af6e5116",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:e3c0baa64b3349bcd2f225f46564fe69793a3b0098628208636ebcb65bbf46e0",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 42408,
+        "drawCalls": 15,
+        "triangles": 44150,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
@@ -922,28 +1197,37 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-officers-quarters-closeup.png",
-      "hash": "sha256:51c50c3bb7e62538863d16f76537ad5fcf6c2c1f6e52da3fbed6f0532500f28f",
+      "hash": "sha256:347c190ea807d26ff69085cdaecd9e2c48871716de381b5f1b41316155d48d61",
       "state": {
         "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
-        "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5",
-        "lodHash": "sha256:cc2a12341b73c1a85530d61700ffa4266087902fa1554f451d14f53fec1cac33",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:46d2241b2f6032bd608b46806792085a1ecba6bff0e4dce5865ac1ce96f62350",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 43752,
+        "drawCalls": 15,
+        "triangles": 45458,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
@@ -966,40 +1250,49 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:f12dff4a8f21d93646883f4351c4928644774f218abdd540f475425b191707c5",
+      "hash": "sha256:eab64d55995bd41c19bdbac139a8aa4275506e2e47c1b15e448967efe5d8e904",
       "state": {
         "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
-        "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5",
-        "lodHash": "sha256:dc7834b357530cc7a7e69779bc5439d34583333ce60360505b9fabc170bcd509",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:d42d3bb2124a74a8708725739da106d52f7a62186a8718657074f893aff9e796",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 39680,
+        "drawCalls": 15,
+        "triangles": 39998,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.height.png"
         },
         "position": [
-          82.73230000000001,
+          82.7364,
           59.114999999999995,
           149.89379999999997
         ],
         "lookAt": [
-          0.2823,
+          0.2864,
           15.765,
           7.0938
         ],
@@ -1010,40 +1303,49 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:058d332c1cb37ecda43e98a9d24c41cb128d44db7e015d821053823c8b722f61",
+      "hash": "sha256:854e23aa2e57118e9502a42ff925ee8c3312187307df21dc1efb751df2982fd1",
       "state": {
         "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
-        "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5",
-        "lodHash": "sha256:981eff60c953591e5075f84650669d68be8d0ab6523a61ecf4aaacf2b6d77f0d",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:38635a1cb90c3eda993f4021ce07ccde58a3f81bf55ebf3e18775201990d504f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 40304,
+        "drawCalls": 15,
+        "triangles": 41118,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.height.png"
         },
         "position": [
-          82.73230000000001,
+          82.7364,
           59.114999999999995,
           149.89379999999997
         ],
         "lookAt": [
-          0.2823,
+          0.2864,
           15.765,
           7.0938
         ],
@@ -1054,40 +1356,49 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:0206289ddbca08b8a2640eb309dc57065048bf6b39efc613c9d385c82b83f68d",
+      "hash": "sha256:f782b61aa59517c49be2f8b116f7db7edb818787c987a98678e94cb1caa8edff",
       "state": {
         "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
-        "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5",
-        "lodHash": "sha256:7858d5202d9c150ac035fec9f286d2e08d5dcba5315850511a64cc45af6e5116",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:e3c0baa64b3349bcd2f225f46564fe69793a3b0098628208636ebcb65bbf46e0",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 42408,
+        "drawCalls": 15,
+        "triangles": 44150,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.height.png"
         },
         "position": [
-          82.73230000000001,
+          82.7364,
           59.114999999999995,
           149.89379999999997
         ],
         "lookAt": [
-          0.2823,
+          0.2864,
           15.765,
           7.0938
         ],
@@ -1098,40 +1409,49 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:563d266659dd7a832faac88c7c6fd69413fb26be8f3f5f25a3c474a62433e4d8",
+      "hash": "sha256:8c8ba871cd9c93098f451c2780c47f9e60891d33a343d82a04a34650b64a3241",
       "state": {
         "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
-        "runtimeHash": "sha256:816a65caec2d0869aff81319b1b618cbc81196349a925d6cc9b398a12f2054a5",
-        "lodHash": "sha256:cc2a12341b73c1a85530d61700ffa4266087902fa1554f451d14f53fec1cac33",
+        "runtimeHash": "sha256:1ffd08b000a0684ff2f44271b40f1f20a8344ec6d5a1fbf53239378a13ce9fe8",
+        "lodHash": "sha256:46d2241b2f6032bd608b46806792085a1ecba6bff0e4dce5865ac1ce96f62350",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 43752,
+        "drawCalls": 15,
+        "triangles": 45458,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/terrain-review.height.png"
         },
         "position": [
-          82.73230000000001,
+          82.7364,
           59.114999999999995,
           149.89379999999997
         ],
         "lookAt": [
-          0.2823,
+          0.2864,
           15.765,
           7.0938
         ],
@@ -1142,13 +1462,22 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick_flemish": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.85,
+        "reviewCenter": [
+          0.2864,
+          6.415,
+          7.0938
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

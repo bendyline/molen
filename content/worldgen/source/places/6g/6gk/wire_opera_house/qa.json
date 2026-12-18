@@ -1,15 +1,18 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.wire_opera_house",
-  "status": "completed",
-  "reviewedOn": "2026-10-20",
-  "reviewedBy": "Codex",
-  "inputHash": "sha256:b962115c601849651b7da4b321ea1c1142c27523bafd1aa9e76fb42703a4a226",
-  "sourceHash": "sha256:b7f872143b1a97e6ed1602b29e85463e5aaf72cacd3901df2f8119d669a2ff6e",
-  "runtimeHash": "sha256:d0be5e2258154d3758f14f4b0e8e5fe3ae3dcb219ac9adfcf8a53e855a894014",
+  "status": "pending",
+  "reviewedOn": "2026-12-17",
+  "reviewedBy": "OpenAI Codex",
+  "inputHash": "sha256:e5c71b7e592b3d26e712b55bcb74c39dcaf269ff11b421fd358476868182cec1",
+  "sourceHash": "sha256:768f3aa8d347f9cb63b87cc6bca27feffb6d432f675acded8f29b3cdd90aea51",
+  "runtimeHash": "sha256:d77b964fbf7e0ff241feb90afb18315a59765efd2a94656f0a1dbd770bf4ed7b",
+  "captureReportHash": "sha256:b877e60c698a7811ac1a3f47683b08adbdce9668ac2782f03f5ecf4aac554bef",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:23be785122009f3b4e4769a6154471aa2788bd3bd5aa9cce0f02ef22365d1b0d",
+    "inputHash": "sha256:e5c71b7e592b3d26e712b55bcb74c39dcaf269ff11b421fd358476868182cec1",
+    "captureReportHash": "sha256:b877e60c698a7811ac1a3f47683b08adbdce9668ac2782f03f5ecf4aac554bef",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=wire_opera_house --reflections --antialias --fit-shadows",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -21,11 +24,51 @@
       "shots/attached-north-stage-and-radial-shallow-roof.png",
       "shots/entry-bridge-circle-lattice-and-grating.png"
     ],
-    "notes": "All9finalcurrentportableframesactuallyinspected afterroofundersidecorrection. Roundthreelevelsteeltheatre/openarcades/columnbundles, shallowradialroof, attachednorthstage andlongintrinsicbridge/circles/lattice legible. Loweropenwalkways/centraldarkcoreshell/rearfacade/footingsbounded; firstone-sidedroofrenderrejected,notapprovalinput."
+    "inspectedFrameHashes": [
+      {
+        "path": "preview.png",
+        "hash": "sha256:6db1fcea7464b59e316af3a2388113d1d766f3167e664aec04987e74de28a694"
+      },
+      {
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:b5b34db73c5238392376556956c3f9a464f03a8179e38c88317c37f71072cf82"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:3bb3cbb872b4f4bce4b118be6f893d5f17006297c197b1ac2f9881fc47b194db"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:d6412aad3a22004605e0916abc5b22a70d8e9a1340e47e4818812e71e35b84b3"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:7e93040d60c70835161e98010255667570d5ab0bd4d3ca3baa1b90ea12ec1763"
+      },
+      {
+        "path": "shots/round-steel-theatre-and-native-entrance-bridge.png",
+        "hash": "sha256:14fc39afecf24e7b165e8ed44ee59faf3742902e97eef3a92829b66742b939cc"
+      },
+      {
+        "path": "shots/open-three-level-arcade-and-branching-tube-columns.png",
+        "hash": "sha256:bfae258375e2e91378cdf6f64b8097aec8ea4b03765ed889f6222a2c784430d0"
+      },
+      {
+        "path": "shots/attached-north-stage-and-radial-shallow-roof.png",
+        "hash": "sha256:d73d426ef64557662e51159ed9b7215f56f9d2c4ebc41e75a26885fe3a08d8c9"
+      },
+      {
+        "path": "shots/entry-bridge-circle-lattice-and-grating.png",
+        "hash": "sha256:b7bbc0142eaab00c34080b0ec79279962c77959634500a487983d99c974e458b"
+      }
+    ],
+    "notes": "Opened the preview, all turntable angles and all four detail views. The shallow central dome sits above the broader ring canopy. The three open arcade levels frame the recessed auditorium, with the attached stage at the rear and the open entrance bridge showing its circular lower lattice and braces."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:525f9806fd4784d0a6da3339cbbd21fce3cd0036d902b72446c0292650af6d6a",
+    "inputHash": "sha256:e5c71b7e592b3d26e712b55bcb74c39dcaf269ff11b421fd358476868182cec1",
+    "captureReportHash": "sha256:97014795408ba41b4da368a9a95fc535a5f53afa02c4d2529e6a87bccf797020",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=wire_opera_house --reflections --adaptive-clipping --target-only --bounded-placement",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -37,11 +80,89 @@
       "shots/shared/entry-bridge-circle-lattice-and-grating.png",
       "shots/shared/placement.png"
     ],
-    "notes": "All9finalcurrentsharedmaterialframesactuallyinspected includingoriginalnative18vertexwholebuildingandbridgecentrelineoverlayatactualanchor/heading. Steel/stainless/concrete sharedgraphs bindcorrectly; localneutralpolycarbonateaverage/darkcore retained. Flatneutralgroundisnotquarry/lake/livehostterrainproof."
+    "inspectedFrameHashes": [
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:18a022e4d88168037cdcff21dcb29515d62b1f75df93bafdfad674fecee65038"
+      },
+      {
+        "path": "shots/shared/angle-1.png",
+        "hash": "sha256:f216903ca454099ec49b29add690b04b121bbdb8f00dd7a9a5a8f143b66a60f2"
+      },
+      {
+        "path": "shots/shared/angle-2.png",
+        "hash": "sha256:84b08a3d8d5a04861e3fbd1c71b7d6aefd5a70a8ad6e608346f4bf2dc3bf4556"
+      },
+      {
+        "path": "shots/shared/angle-3.png",
+        "hash": "sha256:06f2ee4569925b26396e52769f0835dff23ec8903051981fbac37c80609fb9b6"
+      },
+      {
+        "path": "shots/shared/round-steel-theatre-and-native-entrance-bridge.png",
+        "hash": "sha256:42cdd7d3fc9735d06de0da494449eaf13415292478ee65aab4377dc8e739937a"
+      },
+      {
+        "path": "shots/shared/open-three-level-arcade-and-branching-tube-columns.png",
+        "hash": "sha256:88c323cce7df414b813085fb6bec67178744ec9a8972c344a6e7eb25aeda325e"
+      },
+      {
+        "path": "shots/shared/attached-north-stage-and-radial-shallow-roof.png",
+        "hash": "sha256:21f874ee5dd13de23dee26eef601d8402c82df680b666c3bfb832466c8ec33e5"
+      },
+      {
+        "path": "shots/shared/entry-bridge-circle-lattice-and-grating.png",
+        "hash": "sha256:d67915fe1d24c83ab89abb12a94c11f6580d8acd1acb62ab462ccbff349e00e6"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:6fe6ff45f01e5fdb19e7770ed9b8c5257abcc7c0fec5ee66e1a494aa93011c19"
+      }
+    ],
+    "notes": "Opened the orbital views, all four architectural details and the top-down placement frame. Painted steel, concrete and the grating surface resolved in the shared viewer. The separate radial roof, pale structural frame and green walkway rails remain legible. Model eviction and ground restoration passed.",
+    "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+    "materialGraphs": {
+      "matgraph:molen.worldgen.material.metal_painted": {
+        "path": "materials/metal_painted.matgraph.json",
+        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+      },
+      "matgraph:molen.worldgen.material.metal_stainless_beadblasted": {
+        "path": "materials/metal_stainless_beadblasted.matgraph.json",
+        "hash": "sha256:49b7f5eb3d09b1b8c460f88ecf491ed3884e60717beee0ab540fe78800054aff"
+      },
+      "matgraph:molen.worldgen.material.concrete_plain": {
+        "path": "materials/concrete_plain.matgraph.json",
+        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
+      }
+    },
+    "colorReview": {
+      "status": "passed",
+      "comparisonHash": "sha256:eda21d3d7ce1f39456edaa6681e8b6c461411922b3877aac2e4c8834072d0516",
+      "inspectedFrames": [
+        {
+          "file": "01-authored-preview.png",
+          "hash": "sha256:f7142e1ca35e248cdfa9956af633f40d29d47f5cf7be889249c16f0a419fbc42"
+        },
+        {
+          "file": "02-neutral-tone-mapping.png",
+          "hash": "sha256:f7142e1ca35e248cdfa9956af633f40d29d47f5cf7be889249c16f0a419fbc42"
+        },
+        {
+          "file": "03-neutral-daylight.png",
+          "hash": "sha256:6467a0257ec7640d6b9806ffb95de336eebf8ee07952fea0c0bce6798fdb7bec"
+        },
+        {
+          "file": "04-neutral-front-light.png",
+          "hash": "sha256:c936d8eed78d47cfb498f45af2038930533d27ef6b67e4b3e691b5ad841e8ca6"
+        }
+      ],
+      "notes": "Compared the same composition in the authored, neutral tone, neutral daylight and neutral front-light views with the exact public-domain originals. The pale gray steel and neutral light roof sit above a dark recessed auditorium. The green walkway rail remains a distinct accent. The bridge and glazing use subdued medium-fidelity material estimates. The 1997 and 2006 photographs establish the historical palette."
+    }
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:61f6866ab6da24c9211c0c7dd12df4c67e9993f7c0affe96fc7fadcc123dff79",
+    "inputHash": "sha256:e5c71b7e592b3d26e712b55bcb74c39dcaf269ff11b421fd358476868182cec1",
+    "captureReportHash": "sha256:d80d0bb6f5e906da6f02d806233466915db7969c067e46b2cddd08f11402e6af",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=wire_opera_house",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -65,43 +186,207 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "All21finalcurrentcontextframesactuallyinspected, coveringnoon/late/economy/high/silhouette/4LODs/transitions and4detailviews. Wholeroundtheater/attachedstage/bridge silhouettepersists; arcs/columns/rail/gratingdensity coarsensatdistance. All932/3810/13916/52544trianglebudgets andstrictauditpass. Syntheticneighborhousesaretestfixtures."
+    "inspectedFrameHashes": [
+      {
+        "path": "medium-fi/street-noon-economy.png",
+        "hash": "sha256:b3d7de2b8e87405e600f8cc43b33c55e652b6ca01e4ec97dfd04b60f670f8c29"
+      },
+      {
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:69e0a107e9ca32de27a3382adeefbbe95e35cfd6e5afdc4067eee71d8afb335c"
+      },
+      {
+        "path": "medium-fi/street-late-economy.png",
+        "hash": "sha256:4453fdecdcdfb37769a17c68365c58682d92933e36fd0dabb612c9bbcf3a3f8c"
+      },
+      {
+        "path": "medium-fi/street-late-high.png",
+        "hash": "sha256:2df5dc6be529733093ff2c2528a6c1752ebd9c6fba82085a713e04295bb23ce9"
+      },
+      {
+        "path": "medium-fi/block-noon-economy.png",
+        "hash": "sha256:9745baab2f0ff4d1e16c838ab8588560af20be491ee9ce2f78215eada64f8f72"
+      },
+      {
+        "path": "medium-fi/block-noon-high.png",
+        "hash": "sha256:dbbfc07951d37bf0bb06e93be676a9e558865e985655349057d92738d2a97ef2"
+      },
+      {
+        "path": "medium-fi/block-late-economy.png",
+        "hash": "sha256:8710628075ff020a5729a001bf0d9b6e593ec63ff359a1ca0080bf5d5d069aba"
+      },
+      {
+        "path": "medium-fi/block-late-high.png",
+        "hash": "sha256:97af21782689477dc93e873d20c944aa3ae17d39dd8b997082b58427101ee1b3"
+      },
+      {
+        "path": "medium-fi/skyline-noon-economy.png",
+        "hash": "sha256:a0abff33d7e43bb82d8ff7497623691d20f31367e922d77ad1af1c225e2d601b"
+      },
+      {
+        "path": "medium-fi/skyline-noon-high.png",
+        "hash": "sha256:cfe6e0b35993730285487a3c538dcaecd4cf4c6aa06e3f155579ad324c465a1b"
+      },
+      {
+        "path": "medium-fi/skyline-late-economy.png",
+        "hash": "sha256:033c1be84e661f88617638b6d8c318b7e211f939d964f0e4c3daee6671037ba8"
+      },
+      {
+        "path": "medium-fi/skyline-late-high.png",
+        "hash": "sha256:8ff9ec84b2c7bf8d95e0dfbab9c2ba1743392566b7da5572fdb040f8748d13a5"
+      },
+      {
+        "path": "medium-fi/silhouette.png",
+        "hash": "sha256:d4cb4dd1f05e76f4d0e840290f3294b72faf219318c2e9962f6537bc1272e470"
+      },
+      {
+        "path": "medium-fi/round-steel-theatre-and-native-entrance-bridge.png",
+        "hash": "sha256:8ea3b4840d8610126ad61e08155e8403247d8f0e0006c958fba16ff16c805e69"
+      },
+      {
+        "path": "medium-fi/open-three-level-arcade-and-branching-tube-columns.png",
+        "hash": "sha256:395af9763a892caf337895b064d21e27338673339f7626a7d12fcc1f166f4916"
+      },
+      {
+        "path": "medium-fi/attached-north-stage-and-radial-shallow-roof.png",
+        "hash": "sha256:dfdcf484ea95bc74dc2dd3347cae90b97f192e404158325904ad479019c5e252"
+      },
+      {
+        "path": "medium-fi/entry-bridge-circle-lattice-and-grating.png",
+        "hash": "sha256:f1ed2b0cd68fbd3aa2216dd6dcb933c8fd2d202e211394dc0b4a8a120be98c5a"
+      },
+      {
+        "path": "medium-fi/transition-skyline.png",
+        "hash": "sha256:82fba42c31947648405dfd0728269b12886004a135823101924364e9ca147e24"
+      },
+      {
+        "path": "medium-fi/transition-district.png",
+        "hash": "sha256:dbbfc07951d37bf0bb06e93be676a9e558865e985655349057d92738d2a97ef2"
+      },
+      {
+        "path": "medium-fi/transition-street.png",
+        "hash": "sha256:95881e441434543354bf42d5da243c4ae52439a98076a11b13403af9dd1e06f2"
+      },
+      {
+        "path": "medium-fi/transition-closeup.png",
+        "hash": "sha256:bfada4f3b3872bc12c63dee9b053b3cbdc3431b4143fdec190223265251cb6bd"
+      }
+    ],
+    "notes": "Opened the street, block and skyline views at noon and late afternoon in economy and high modes, the silhouette, all four architectural details and the fixed-distance transition views of all four detail levels. The broad canopy, shallow dome, attached rear stage and bridge stay readable at a distance. Nearer levels resolve the tube bundles and the bridge’s circles, cross braces and guardrail loops."
   },
-  "captureReportHash": "sha256:23be785122009f3b4e4769a6154471aa2788bd3bd5aa9cce0f02ef22365d1b0d",
   "geographicReview": {
-    "status": "passed",
+    "status": "pending",
+    "placementId": "wire-opera-house",
     "placementHash": "sha256:971ba48191afda54d89dabf0ecdc93b53d2c458e58397ee3b7d94f51ff958528",
     "mapGeometryHash": "sha256:cfb0db399d6c112a35e8b4e3537989695ff2c8b76cbfdf67e3433b9924953cb7",
+    "approximateGeographicPreview": true,
+    "groundContactVerified": false,
+    "nativePreview": [
+      {
+        "name": "lake-and-bridge",
+        "imageHash": "sha256:e0eae190640da3891f4ebb4a7d4445f3826a9803492d719f624f1092b2ffbe08",
+        "terrain": "Wire Opera House archive review",
+        "localAreaReady": true
+      },
+      {
+        "name": "outer-landing-and-entry",
+        "imageHash": "sha256:7cce339e31d1fc5322323f18d4e2e2ae3ec455971dc34aa3496f2059576ff28a",
+        "terrain": "Wire Opera House archive review",
+        "localAreaReady": true
+      },
+      {
+        "name": "roof-and-north-stage",
+        "imageHash": "sha256:b6886f3afb9b8c0a1d4714dee05c41f4c44b69d75c53075f79f6c70cd169a442",
+        "terrain": "Wire Opera House archive review",
+        "localAreaReady": true
+      }
+    ],
+    "nativeTrial": {
+      "placementHash": "sha256:3303c2adb640b6f3b28f2dc0b9fb2e74c54fa2452a42d7c14698bad58f1a4603",
+      "pairs": [
+        {
+          "name": "lake-and-bridge",
+          "earlier": "sha256:e0eae190640da3891f4ebb4a7d4445f3826a9803492d719f624f1092b2ffbe08",
+          "current": "sha256:2f5d57df31da2d5a2bb1af6db2b9effa59e93f97d2a91f7930a03e10d517e989",
+          "sampledRendererPositions": 65,
+          "renderGradeShift": 0,
+          "earlierModelElevationMeters": 946.8631970955743,
+          "trialModelElevationMeters": 945.7452506318812
+        },
+        {
+          "name": "outer-landing-and-entry",
+          "earlier": "sha256:7cce339e31d1fc5322323f18d4e2e2ae3ec455971dc34aa3496f2059576ff28a",
+          "current": "sha256:527b83c194ab02ee6a61b79cfafe8640727306ee47aee8db39f9bd8f020b3ce8",
+          "sampledRendererPositions": 0,
+          "renderGradeShift": null,
+          "earlierModelElevationMeters": 946.8631970955743,
+          "trialModelElevationMeters": 945.7452506318812
+        }
+      ],
+      "targetBuilding": {
+        "id": 35184403293200,
+        "maskRatio": 0.9977144432155061
+      },
+      "targetBridge": 35184522387760
+    },
     "terrain": {
       "path": "terrain-grid.json",
       "hash": "sha256:6c506a4c554b86b60055ecfd3dfbe68ac1cd66c8852785f3a16339280fdc3221",
       "descriptorHash": "sha256:61ed92980b6690458b9ab270bf1b2f5eb20b7da0383f8540fb50cc28385d032c",
       "heightfieldHash": "sha256:0d43e41553bbd33454a8cb6083b628a49d494e09976d67bdcd31bc63fa5fa0d4",
-      "status": "independent-source-field-preserved-host-contact-approximate",
+      "status": "source-field-preserved-host-contact-unresolved",
       "gridFrozenBeforeGeometry": true,
       "samples": 10201,
       "originalTiles": 2,
       "relativeRangeMeters": [
         -3.0919,
         26.4634
-      ]
+      ],
+      "openStreetMapWays": [
+        {
+          "type": "way",
+          "id": 31204368,
+          "version": 8
+        },
+        {
+          "type": "way",
+          "id": 150298906,
+          "version": 2
+        },
+        {
+          "type": "way",
+          "id": 150298928,
+          "version": 3
+        }
+      ],
+      "comparativeProfiles": {
+        "terrarium": [
+          -2.6152,
+          -2.325,
+          -1.6867
+        ],
+        "filteredGedtm30": [
+          1.1092,
+          1.7764,
+          2.6493
+        ],
+        "filteredSource": "https://portal.opentopography.org/datasetMetadata?otCollectionID=OT.082025.4326.1"
+      }
     },
-    "groundContactVerified": false,
-    "approximateGeographicPreview": true,
-    "notes": "OriginalQ2719464way31204368all18vertices/nativeattachednorthstage plusbridge150298928andconnector150298906; 16roundbodyverticesleast-squarescirclefitresidualunder0.018m,anchor[-49.27615436865,-25.38456707587]/heading0east-south. Nativebridgeend/centreline preserved withshortownjointtogallery. Sharedtopdownoverlayinspected. Independent200m101x101/10201field/2rawTerrariumtilesfrozenbeforegeometryatouterbridgepoint[2.480978985897436,64.10074215192282]. No flattenedquarry/lake/groundsmesh. Actualwaterbed/hiddenfootings/livehostterraincontactunverified; previewonly/replaceFootprintfalse."
+    "notes": "The current shared-view overlay confirms the mapped theatre, attached north stage and the entrance approach in plan. The native OSM theatre way 31204368 v8, bridge way 150298928 v3 and connector 150298906 v2 match the stored geometry. In the settled December 17 Protomaps and Terrarium placement view, a generic theatre extrusion obscures the arcade and a second bridge deck overlaps the authored lattice. The scoped trial mask and bridge ID clear those overlaps, but the lake-side supports remain obscured and the authored bridge stops short of the landward path. An independent footpath is grouped with the connector feature. Terrarium reproduced the 10,201 existing terrain samples. At matched south-arcade stations it places grade 1.69–2.62 m below the landing, while CC BY 4.0 filtered GEDTM30 places it 1.11–2.65 m above its corresponding datum. The waterline, footing clearance and approach continuity remain unresolved. The current placement stays an approximate preview pending a supported contact correction."
   },
   "fidelityReview": {
     "target": "medium-fi",
     "status": "passed",
     "scope": "Whole Wire Opera House exterior, circular three-level tubular steel auditorium/annular open walkways, shallow translucent polycarbonate radial roof, intrinsic north attached stage/service projection and south narrow steel-grated entry bridge with native bridge and connector centreline. Rebuild branching column bundles, repeated open arches, rail circles and lattice as medium-fi geometry. Exclude quarry/lake/waterfall/trees/park paths/parcel orground slab, detachedPedreiraPauloLeminski/musicstage/gates/artworks/statues, people/vehicles/banners/signage/interiorperformance/seating/exhibits.",
-    "notes": "Wholeauditoriumexteriorwithopenouterthreelevelarcades/branchingcolumnbundles/doublearches/greenrails, shallowradialroofandunderside, nativeattachednorthstage andwhole45msteelbridge/connectorwithcircles/lowarches/deckpattern. Roofpolycarbonateusesneutralopaqueaverageshadingforexterior; opticaltransmission/interiorseatingnotreconstructed. Photographicheight/24baycount/section/stageconcealedsurfaces/footingsbounded. No inventedflytowerorwholepark slab. Thequarry/lake/waterfall/trees/publicpaths/otherbuildings/performanceart/interiors/temporarysigns/peopleexcluded."
+    "notes": "The public-domain Adelano Lázaro 2006 photographs show the low central dome above the canopy, the dark recess behind the steel arcade, and the lower bridge circles with visible bracing and smaller guardrail loops. Brafer’s published 24 m diameter controls the principal dome. Its shallow section uses a parabolic approximation between the measured diameter and the existing estimated elevations. Marcus Bezerra’s public-domain 1997 photo shows the tube bundles and repeated open arches below the canopy. The rear stage follows the named OSM footprint. Its concealed volume, the footings, the 4.2 m bridge width, and the skin’s optical behaviour use simplified medium-fidelity geometry and materials."
   },
   "imageryReview": {
     "policy": "qualla-public-domain-imagery@1",
     "status": "passed",
     "scope": "all-model-reference-imagery",
-    "reviewedOn": "2026-10-20",
-    "inputHash": "sha256:b962115c601849651b7da4b321ea1c1142c27523bafd1aa9e76fb42703a4a226",
+    "reviewedOn": "2026-12-17",
+    "inputHash": "sha256:e5c71b7e592b3d26e712b55bcb74c39dcaf269ff11b421fd358476868182cec1",
     "referenceInputHash": "268ce88c69f1e348f1d6d0abb67d1fe95e0efcce5ced3006d62dc77fb5befdac",
     "acceptedReferencePaths": [
       "_m/6/g/k/z/wire-opera-house-wp/curitiba-opera-arame2.jpg",
@@ -112,57 +397,57 @@
     "auxiliaryReferencePaths": [],
     "imageryEvidenceHash": "sha256:fa6dcd17f221bd5cf11cdb621a25ffb5e26282e8ac1facc6e7f79b35e4956dc6",
     "excludedHistoricalImagery": [],
-    "notes": "Quallafirstpublishedinventory/0conflicts. FourexactnativeSHA1matchedpublishedownPDselforiginals individuallyinspected:3AdelanoLazaro2006front/bridgeexteriorsand1MarcusBezerra1997outerwalkwaydetail. ExistingQuallapublishedPDselfpolicy passes; pinnednativeownsource/explicitgrant/namedartistrecords. No ambiguous/attributionarchitectureimagesused; no bitmap/copiedpixels/generatedimages."
+    "notes": "Reopened all four exact published originals by Adelano Lázaro (2006) and Marcus Bezerra (1997). All SHA-256 and native SHA-1 hashes match the pinned original records, and the photographers’ worldwide public-domain releases were rechecked. The local evidence mirror verified the published Qualla article, original metadata and exact restored bytes."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:f890de53e91bd321fbf485d01fa0be1bacd3ab4eab794776fb58a91888d0e0ba",
+    "recipeHash": "sha256:54fcfd772ccfca1b5322c269508982e202ffef5a93fd8e37cfc3f286d9765159",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:fe5b9a2eefbc13799b045227e93bbbbc96fe1eb66e81b97cf4a9165d91be608d",
-        "bytes": 74116,
-        "gzipBytes": 17609,
-        "triangles": 932,
-        "cpuBytes": 72696,
-        "gpuBytes": 72696,
+        "hash": "sha256:653b2161b6a712a0314f5c09141d20f663dd89112002368d1baa7affae90314f",
+        "bytes": 82568,
+        "gzipBytes": 17265,
+        "triangles": 996,
+        "cpuBytes": 77688,
+        "gpuBytes": 77688,
         "errorMeters": 1.5,
-        "drawCalls": 1
+        "drawCalls": 4
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:dd7110c0203ab8ca1925182b5a4db83d69e01ea9c470bc39fb1ea6a0b0473571",
-        "bytes": 311372,
-        "gzipBytes": 73717,
-        "triangles": 3810,
-        "cpuBytes": 306468,
-        "gpuBytes": 306468,
+        "hash": "sha256:2134424538465446dea06ee586f3e5be04435bc064c95808ebdd127263a544e4",
+        "bytes": 325844,
+        "gzipBytes": 77898,
+        "triangles": 3978,
+        "cpuBytes": 320940,
+        "gpuBytes": 320940,
         "errorMeters": 0.65,
         "drawCalls": 4
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:45e830ec404f88064e9d76b0baacad88bd89d8521876726ed26ede447ed2e240",
-        "bytes": 1147096,
-        "gzipBytes": 255961,
-        "triangles": 13916,
-        "cpuBytes": 1140960,
-        "gpuBytes": 1140960,
+        "hash": "sha256:684924be56a9419f25f8d0aa57a8fa7ad27cce453d2625c757a387ab3e7227a6",
+        "bytes": 1298524,
+        "gzipBytes": 297073,
+        "triangles": 15668,
+        "cpuBytes": 1292376,
+        "gpuBytes": 1292376,
         "errorMeters": 0.22,
         "drawCalls": 5
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:1793f688979b49c5c3b9eab1e70478b5c6d59deabd8f509dc1ad0945ffee834b",
-        "bytes": 6308232,
-        "gzipBytes": 1302341,
-        "triangles": 52544,
-        "cpuBytes": 6305280,
-        "gpuBytes": 6305280,
+        "hash": "sha256:d7ea229a3d6dbbfa7c343bd4916d0e52c8dee3ecbd36d4417d613486579a0649",
+        "bytes": 6987912,
+        "gzipBytes": 1455440,
+        "triangles": 58208,
+        "cpuBytes": 6984960,
+        "gpuBytes": 6984960,
         "errorMeters": 0,
         "drawCalls": 5
       }
@@ -174,12 +459,35 @@
     "assetInspectVerified": true,
     "mediumFiAudit": "passed without findings",
     "currentFramesInspected": 39,
-    "activePlacement": "wire-opera-house",
-    "storyAnnotation": "linked-and-zero-change-repeat-verified",
     "sceneValidation": true,
     "simulationTicks": 30,
     "stateHash": "sha256:cf6e1edda165b3c448c0b9094533419ec4cbf7b8952bbc4c81affcf8b17529fd",
-    "sharedCaptureScope": "geographic-flat-terrain; actualnativeanchor/heading/wholebuilding/bridgeoverlay, notcertifiedquarry-water-hostrelief"
+    "files": [
+      {
+        "name": "source",
+        "hash": "sha256:768f3aa8d347f9cb63b87cc6bca27feffb6d432f675acded8f29b3cdd90aea51"
+      },
+      {
+        "name": "import",
+        "hash": "sha256:d77b964fbf7e0ff241feb90afb18315a59765efd2a94656f0a1dbd770bf4ed7b"
+      },
+      {
+        "name": "skyline",
+        "hash": "sha256:653b2161b6a712a0314f5c09141d20f663dd89112002368d1baa7affae90314f"
+      },
+      {
+        "name": "district",
+        "hash": "sha256:2134424538465446dea06ee586f3e5be04435bc064c95808ebdd127263a544e4"
+      },
+      {
+        "name": "street",
+        "hash": "sha256:684924be56a9419f25f8d0aa57a8fa7ad27cce453d2625c757a387ab3e7227a6"
+      },
+      {
+        "name": "closeup",
+        "hash": "sha256:d7ea229a3d6dbbfa7c343bd4916d0e52c8dee3ecbd36d4417d613486579a0649"
+      }
+    ]
   },
   "limitations": [
     "ExactoriginalnamedQ2719464way31204368all18vertices including northattachedstage; full bridgeway150298928andconnector150298906originalnodes. Mainroundbody16pointleast-squarescirclecenteranchor,maximumresidual0.018m, heading0east/southpreservesnativepositions. Photo-basedroundbody18.4632347473mradius interpolatescoarsepolygon, northwingfollowsnativefourcorners. Nativeplanhasnoheighttags:3levels/bundledcolumns/arches/shallowpolycarbonateroof/railpatterns estimatedfrom4clearedviews; stagebacksection/hiddencore/foundationsunverified. Nativebridgecentreline length45.3m retained, width4.2mestimated. Noallparcelorquarryextrusion.",

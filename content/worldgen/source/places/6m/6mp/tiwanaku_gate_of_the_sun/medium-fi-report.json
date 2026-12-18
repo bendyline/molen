@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:60903e4a4825e35463031d46ab703360a01dedb520260e8610d2a49e38a779e9",
   "runtimeHash": "sha256:8f5963bf13b5e4940ecc363fa079cc2c4ac328d9748af3babc6b1d35f53a9bec",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -88,7 +95,7 @@
     },
     "heightmap": {
       "path": "terrain-review.height.png",
-      "hash": "sha256:8c6468566ea4b4741f4698ff0c9baf7480030e79ab5a8e74f125e3c18d1dbe3a"
+      "hash": "sha256:19d966d77e1a1f3b34dc3d5dfb0b16576f1c6867eb8f24b3c88b7081c49226bc"
     }
   },
   "focus": {
@@ -104,7 +111,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:dbc14ef594d8ca4c32f887516c8b3aec78d4541765d8e3df073b797eb55e0ce1",
+      "hash": "sha256:2f44c9a5e12b16ee7fdefd356b8e798a43bfc7d144d18cedfb77208c81b4da8a",
       "state": {
         "assetId": "molen.worldgen.structure.tiwanaku_gate_of_the_sun",
         "runtimeHash": "sha256:8f5963bf13b5e4940ecc363fa079cc2c4ac328d9748af3babc6b1d35f53a9bec",
@@ -153,7 +160,7 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:17d68f23a193bf6ce71aa538e2300d0606d1690bf7d60887f49d4789314d7a66",
+      "hash": "sha256:ed004da81a31e34c7981ffb82de6d60f5e8a946faed3574e17650c99da81c22e",
       "state": {
         "assetId": "molen.worldgen.structure.tiwanaku_gate_of_the_sun",
         "runtimeHash": "sha256:8f5963bf13b5e4940ecc363fa079cc2c4ac328d9748af3babc6b1d35f53a9bec",
@@ -202,7 +209,7 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:e8375372749c678b6065b82bb67a282268258a19ea2af17b50ac03607cb35ac3",
+      "hash": "sha256:6f3e563d655503d1d1b8552de70506df3fcbdaffdd2606be3b5411414eba929d",
       "state": {
         "assetId": "molen.worldgen.structure.tiwanaku_gate_of_the_sun",
         "runtimeHash": "sha256:8f5963bf13b5e4940ecc363fa079cc2c4ac328d9748af3babc6b1d35f53a9bec",
@@ -251,7 +258,7 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:1adbe361d5908f7d857ca92b4af5c6742da6dc7df0c901030f4d24cfb1eb63d1",
+      "hash": "sha256:7773be0c22e94888b26dd597e10c41d5c0236881e5d073eaaee38e5ce46aab92",
       "state": {
         "assetId": "molen.worldgen.structure.tiwanaku_gate_of_the_sun",
         "runtimeHash": "sha256:8f5963bf13b5e4940ecc363fa079cc2c4ac328d9748af3babc6b1d35f53a9bec",
@@ -300,7 +307,7 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:1b944721e94953357529e16bd550fb2fb099a77c8211f71849c0bc4e7a1a8b64",
+      "hash": "sha256:578d03d438656ccc486d3d56b4e600299016e266dafd4a6fceab69ef1e40b528",
       "state": {
         "assetId": "molen.worldgen.structure.tiwanaku_gate_of_the_sun",
         "runtimeHash": "sha256:8f5963bf13b5e4940ecc363fa079cc2c4ac328d9748af3babc6b1d35f53a9bec",
@@ -349,7 +356,7 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:aff56bfa3e47ce851d4f5b07b75ea6b151a4c139f2387575c3e0092a160ec8ac",
+      "hash": "sha256:fbb4d1703a6acb38752907918fc200f8a5910bf00b485517c60b02ac40916532",
       "state": {
         "assetId": "molen.worldgen.structure.tiwanaku_gate_of_the_sun",
         "runtimeHash": "sha256:8f5963bf13b5e4940ecc363fa079cc2c4ac328d9748af3babc6b1d35f53a9bec",
@@ -398,7 +405,7 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:f386f2c4638b1d936df87ec99fcdc7e21d754c11cb9a399dc6fb92310b253f01",
+      "hash": "sha256:63454ff3fd725ed273ebc09c45a6fa5195ec41f123341bdc484e7cc89197b96e",
       "state": {
         "assetId": "molen.worldgen.structure.tiwanaku_gate_of_the_sun",
         "runtimeHash": "sha256:8f5963bf13b5e4940ecc363fa079cc2c4ac328d9748af3babc6b1d35f53a9bec",
@@ -447,7 +454,7 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:d58841f542ea17d73ad611c16a81171509b7eb43e116ad6b05c2d3e8a6f2155a",
+      "hash": "sha256:c724b35aad06126e6f255490fb80d6e2cc049feff501d66a64972d99f217851e",
       "state": {
         "assetId": "molen.worldgen.structure.tiwanaku_gate_of_the_sun",
         "runtimeHash": "sha256:8f5963bf13b5e4940ecc363fa079cc2c4ac328d9748af3babc6b1d35f53a9bec",
@@ -496,7 +503,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:32b8c03d63b58a5788faf4bcb2edc7e5164ca6352d1c158bfa1f99feef910eba",
+      "hash": "sha256:e9e1b15ff21a14f95030790aa546ec68429848a7f2fe981fecd2681defd70840",
       "state": {
         "assetId": "molen.worldgen.structure.tiwanaku_gate_of_the_sun",
         "runtimeHash": "sha256:8f5963bf13b5e4940ecc363fa079cc2c4ac328d9748af3babc6b1d35f53a9bec",
@@ -545,7 +552,7 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:9d154d30bd5082e9cb6c8b85f264dafb54b0372c8aed027ca2dbe380ea66d451",
+      "hash": "sha256:651d41ab1de19f40ccf03359a615a322fb894fbc3c543e13e837675147e236e0",
       "state": {
         "assetId": "molen.worldgen.structure.tiwanaku_gate_of_the_sun",
         "runtimeHash": "sha256:8f5963bf13b5e4940ecc363fa079cc2c4ac328d9748af3babc6b1d35f53a9bec",
@@ -594,7 +601,7 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:d8d95caaa91d217ca47e6d9d2ba3d8541f0d1d2945a4c6b6d1eb9d0086c47b64",
+      "hash": "sha256:59fb826336ad58862f68a080cadc3e0e08fa9b761a40752f8f9fbbb959382791",
       "state": {
         "assetId": "molen.worldgen.structure.tiwanaku_gate_of_the_sun",
         "runtimeHash": "sha256:8f5963bf13b5e4940ecc363fa079cc2c4ac328d9748af3babc6b1d35f53a9bec",
@@ -643,7 +650,7 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:edecba6c0f0f882092acaf8009831b3d6f54a8e62221fc184c7c1ed19bc632f0",
+      "hash": "sha256:90ce561fca3d9c86710f61f31420415d05b0a1b4060d6d3dfc3f5acbbd0abaf6",
       "state": {
         "assetId": "molen.worldgen.structure.tiwanaku_gate_of_the_sun",
         "runtimeHash": "sha256:8f5963bf13b5e4940ecc363fa079cc2c4ac328d9748af3babc6b1d35f53a9bec",
@@ -692,7 +699,7 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:f44012b20a6baaf3089b4dbd2c9a8634ed746ff2dfc4ffda6bc491abd43b36ae",
+      "hash": "sha256:201bb415c91286015c51c60be44a5b99a5cd769eae0de43b1f0b4dbc6f9833fd",
       "state": {
         "assetId": "molen.worldgen.structure.tiwanaku_gate_of_the_sun",
         "runtimeHash": "sha256:8f5963bf13b5e4940ecc363fa079cc2c4ac328d9748af3babc6b1d35f53a9bec",
@@ -741,7 +748,7 @@
     },
     {
       "path": "medium-fi/east-carved-frieze-and-open-gate.png",
-      "hash": "sha256:575be9d22c09447c1005fc51c1e71184b7ba154571ebe0a2ad6765bfdd1e1675",
+      "hash": "sha256:5cd680e37b9622a10fa531766ecf3850cff403e9483b797b450e7c1d26407ff3",
       "state": {
         "assetId": "molen.worldgen.structure.tiwanaku_gate_of_the_sun",
         "runtimeHash": "sha256:8f5963bf13b5e4940ecc363fa079cc2c4ac328d9748af3babc6b1d35f53a9bec",
@@ -790,7 +797,7 @@
     },
     {
       "path": "medium-fi/west-niches-and-stepped-lintel.png",
-      "hash": "sha256:dd3966a5f6e37c2f601fc05f0b84f4026cb759abff429770f4921cf24aaadb66",
+      "hash": "sha256:c993075f8b4ddea9dd2b0608676d51ecde67086aeb9a9fefa4cabf04022bbef4",
       "state": {
         "assetId": "molen.worldgen.structure.tiwanaku_gate_of_the_sun",
         "runtimeHash": "sha256:8f5963bf13b5e4940ecc363fa079cc2c4ac328d9748af3babc6b1d35f53a9bec",
@@ -839,7 +846,7 @@
     },
     {
       "path": "medium-fi/staff-god-and-three-registers.png",
-      "hash": "sha256:0ccb8a297da56f156719b7b98fd3a8a90df91179e3fc17f2ff02ae7c40922c85",
+      "hash": "sha256:6b810f15eca13dffac75e582b658b7f24f3fea958ca8dff26b3d7d05083ae755",
       "state": {
         "assetId": "molen.worldgen.structure.tiwanaku_gate_of_the_sun",
         "runtimeHash": "sha256:8f5963bf13b5e4940ecc363fa079cc2c4ac328d9748af3babc6b1d35f53a9bec",
@@ -888,7 +895,7 @@
     },
     {
       "path": "medium-fi/carved-aperture-and-fault.png",
-      "hash": "sha256:e51cb3e106daf0e880ec7a071b8f29bee08294fbc609c4986e86bad9c83c8a3c",
+      "hash": "sha256:686138b49087e25d027c719bb0679994b4eb2529e3f00e89807c02b8947a3576",
       "state": {
         "assetId": "molen.worldgen.structure.tiwanaku_gate_of_the_sun",
         "runtimeHash": "sha256:8f5963bf13b5e4940ecc363fa079cc2c4ac328d9748af3babc6b1d35f53a9bec",
@@ -937,7 +944,7 @@
     },
     {
       "path": "medium-fi/north-weathered-edge-and-pavement.png",
-      "hash": "sha256:7f0e183b9d97d1bd1e2489f47778471abec2d893676ca545a07a2133bb91197b",
+      "hash": "sha256:d7e110b595751e538fb8be6d0f0734c9a5444ddeba34ac1186cca8d7b15735f0",
       "state": {
         "assetId": "molen.worldgen.structure.tiwanaku_gate_of_the_sun",
         "runtimeHash": "sha256:8f5963bf13b5e4940ecc363fa079cc2c4ac328d9748af3babc6b1d35f53a9bec",
@@ -986,7 +993,7 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:053c43c6051f6f1ae396ba240412ca5704a89ea4765263842b9d1bf8d8f1b117",
+      "hash": "sha256:a42d2debecc9c4078e796c338b3257c66dbfbeb4a4bb277c553f7534f9862eed",
       "state": {
         "assetId": "molen.worldgen.structure.tiwanaku_gate_of_the_sun",
         "runtimeHash": "sha256:8f5963bf13b5e4940ecc363fa079cc2c4ac328d9748af3babc6b1d35f53a9bec",
@@ -1035,7 +1042,7 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:aff56bfa3e47ce851d4f5b07b75ea6b151a4c139f2387575c3e0092a160ec8ac",
+      "hash": "sha256:fbb4d1703a6acb38752907918fc200f8a5910bf00b485517c60b02ac40916532",
       "state": {
         "assetId": "molen.worldgen.structure.tiwanaku_gate_of_the_sun",
         "runtimeHash": "sha256:8f5963bf13b5e4940ecc363fa079cc2c4ac328d9748af3babc6b1d35f53a9bec",
@@ -1084,7 +1091,7 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:632d556a4c1d00e5fef621a27a00e9297f46daadb83fc680e7763cba800f8c42",
+      "hash": "sha256:c5ffd013c416aa95fb888bf249aee21a7aa8c3abdc0dcc264bc9dcb4460ecbfd",
       "state": {
         "assetId": "molen.worldgen.structure.tiwanaku_gate_of_the_sun",
         "runtimeHash": "sha256:8f5963bf13b5e4940ecc363fa079cc2c4ac328d9748af3babc6b1d35f53a9bec",
@@ -1133,7 +1140,7 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:ef08101f863886026426992f1fe83405af90194cb741ae912ff06197321e173f",
+      "hash": "sha256:592dca4e5a910528e522106a0863461aebaae4f9cab00d5749b4f9a74b90d77e",
       "state": {
         "assetId": "molen.worldgen.structure.tiwanaku_gate_of_the_sun",
         "runtimeHash": "sha256:8f5963bf13b5e4940ecc363fa079cc2c4ac328d9748af3babc6b1d35f53a9bec",

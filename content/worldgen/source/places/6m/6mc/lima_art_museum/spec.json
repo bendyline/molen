@@ -27,7 +27,7 @@
       51.0260009765625
     ]
   },
-  "visualBrief": "The oyster-white neorenaissance Exhibition Palace in Lima, with round-headed twin windows, strong cornices, two projecting porticos and an iron-columned central court.",
+  "visualBrief": "The oyster-white neorenaissance Exhibition Palace in Lima, with round-headed twin windows, strong cornices, two projecting porticos and a covered, iron-columned central court.",
   "nativeAxes": {
     "x": "west along the north frontage",
     "y": "up",
@@ -94,6 +94,11 @@
         "graph": "metal_painted",
         "roughness": 0.78,
         "metallic": 0.15
+      },
+      "courtCover": {
+        "slot": "roof",
+        "localRef": "palette:#fdfdfd",
+        "roughness": 0.95
       }
     },
     "authoredLevels": {
@@ -132,6 +137,11 @@
             "graph": "metal_painted",
             "roughness": 0.78,
             "metallic": 0.15
+          },
+          "courtCover": {
+            "slot": "roof",
+            "localRef": "palette:#fdfdfd",
+            "roughness": 0.95
           }
         }
       },
@@ -170,6 +180,11 @@
             "graph": "metal_painted",
             "roughness": 0.78,
             "metallic": 0.15
+          },
+          "courtCover": {
+            "slot": "roof",
+            "localRef": "palette:#fdfdfd",
+            "roughness": 0.95
           }
         }
       },
@@ -208,6 +223,11 @@
             "graph": "metal_painted",
             "roughness": 0.78,
             "metallic": 0.15
+          },
+          "courtCover": {
+            "slot": "roof",
+            "localRef": "palette:#fdfdfd",
+            "roughness": 0.95
           }
         }
       }
@@ -321,7 +341,7 @@
         ]
       ],
       "minimumCoverage": 0.85,
-      "basis": "Mapped standing Palacio de la Exposición perimeter."
+      "basis": "Mapped standing Palacio de la Exposición perimeter, including its separately mapped courtyard cover."
     },
     "featureIds": [
       "way/40301549"
@@ -381,6 +401,7 @@
   "limitations": [
     "Facade and roof heights, side bay spacing, relief sculpture and colors are interpretations. The terrace and plinth adapt to mapped grade.",
     "Central courtyard width comes from a Universidad de San Martín de Porres measured study. Selected interior galleries, site parking, neighboring buildings and park monuments are outside the modeled exterior.",
+    "The measured study and the museum restoration report describe a tensioned roof over the central court. Its pale low canopy is a generic form drawn to the measured court width. Its height, profile, and finish are estimates.",
     "Current museum restoration report controls the standing building. The archival photograph predates that work."
   ],
   "sourceLicense": "Original geometry informed by the public-domain U.S. Bureau of Public Roads archive photograph and the museum’s published restoration descriptions. OpenStreetMap geometry ODbL 1.0.",
@@ -388,56 +409,56 @@
     {
       "name": "palace-skyline",
       "position": [
-        110,
-        63,
-        140
+        84,
+        49,
+        109
       ],
       "lookAt": [
         0,
         7,
-        5
+        3
       ],
       "reviewLod": "skyline"
     },
     {
       "name": "palace-district",
       "position": [
-        110,
-        63,
-        140
+        84,
+        49,
+        109
       ],
       "lookAt": [
         0,
         7,
-        5
+        3
       ],
       "reviewLod": "district"
     },
     {
       "name": "palace-street",
       "position": [
-        110,
-        63,
-        140
+        84,
+        49,
+        109
       ],
       "lookAt": [
         0,
         7,
-        5
+        3
       ],
       "reviewLod": "street"
     },
     {
       "name": "palace-closeup",
       "position": [
-        110,
-        63,
-        140
+        84,
+        49,
+        109
       ],
       "lookAt": [
         0,
         7,
-        5
+        3
       ],
       "reviewLod": "closeup"
     }
@@ -446,14 +467,14 @@
     {
       "name": "paseo-colon-and-northeast-corner",
       "position": [
-        110,
-        63,
-        140
+        84,
+        49,
+        109
       ],
       "lookAt": [
         0,
         7,
-        5
+        3
       ]
     },
     {
@@ -491,8 +512,21 @@
       ],
       "lookAt": [
         0,
-        5,
+        12,
         0
+      ]
+    },
+    {
+      "name": "central-court-cover-and-galleries",
+      "position": [
+        -8,
+        4,
+        -8
+      ],
+      "lookAt": [
+        7,
+        12,
+        7
       ]
     }
   ],
@@ -500,10 +534,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 52279,
-    "vertices": 156837,
-    "materials": 6,
-    "bytes": 6505848,
-    "sha256": "sha256:6e91727131fc7ffbde0b77ffe1ead1737e5c5925b5017f61077813b95bde2c5e"
+    "triangles": 52287,
+    "vertices": 156861,
+    "materials": 7,
+    "bytes": 6507148,
+    "sha256": "sha256:7e5660e67017e341635e689d121879a59193f93129e8a2fc2e7752b4b15c68a0"
   }
 }

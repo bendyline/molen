@@ -25,12 +25,14 @@ const C = {
     steel: rgb('e4e5dc'),
     edge: rgb('f1f0e5'),
     concrete: rgb('d2d1c1'),
-    deck: rgb('9b9b8b'),
+    deck: rgb('a49a8f'),
+    railing: rgb('b6b9b8'),
+    soffit: rgb('b8b5aa'),
     wire: rgb('687773'),
-    collar: rgb('626c61'),
+    collar: rgb('90534d'),
     joint: rgb('6e756c'),
   },
-  planks = ['999b8b', 'a2a395', 'a7a698', 'a1a192', '939987'].map(rgb);
+  planks = ['a59a90', 'a89e94', 'a19a91', 'a29a90', 'a69e95'].map(rgb);
 export const surfaces = {
   steel: { slot: 'trim', graph: 'metal_painted', roughness: 0.66, metallic: 0.12 },
   concrete: { slot: 'wall', graph: 'concrete_plain', roughness: 0.94, metallic: 0 },
@@ -231,7 +233,7 @@ function deck(o, lod) {
           [a, ya - da, va + side * (half - 0.5)],
         ],
         [0, -1, 0],
-        C.steel,
+        C.soffit,
       );
       Q(
         o,
@@ -618,7 +620,7 @@ function rails(o, lod) {
         [s, y + A.railHeight, v + sign * 0.16],
         lod === 0 ? 0.1 : 0.055,
         lod === 0 ? 0.1 : 0.055,
-        C.steel,
+        C.railing,
       );
     }
     for (const h of heights)
@@ -634,7 +636,7 @@ function rails(o, lod) {
           [b, deckY(b) + 0.14 + h, w],
           h === A.railHeight ? 0.065 : 0.035,
           h === A.railHeight ? 0.065 : 0.035,
-          C.steel,
+          C.railing,
         );
       }
     railEvidence.push({ sign, posts: count + 1, heights, openInfill: true });
@@ -684,9 +686,9 @@ export const puenteDeLaMujerModel = {
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',
   orientationPolicy: 'approximate-visualization',
-  groundContactBasis: p.sectionBasis,
+  groundContactBasis: 'The fixed provider-relative reference and original model floor are documented in plan-controls.json. Native Earth measurements and their limits are recorded in native-site-review.json.',
   brief:
-    'Whole closed-position Puente de la Mujer: full native170.8816m bridge/endapproach open route and intrinsic remote receiving-supportpoint, curved inclined white39m blade-pylon/flared sweptroot, original102m rotatingcore decomposition/cablefan, slightly cambered graydeck, closed tapered underside/ribs/flanges, true open lean-out rails, flared mainturntable/two photo-estimated sidepiers/native remote receivingpier/endbearings. Exact4routecontrols+remote point retained; no invented native deck/pylon/pier polygons or adjacent mappedbridgearea substitution. Two cleared published2011HermannLuyken own/self-CC0 opposite-side originals only. Pylonprofile/width/corepivot inference/cable-rail census/currentdeckfinish/hiddenmechanics/footings/precisebank-water-contact are original estimates; static medium-fi exterior/preview/replacementfalse, no operationalmotion certification.',
+    'The closed-position Puente de la Mujer includes the 170.88 m mapped pedestrian route, fixed end approaches and separate receiving support. This current exterior represents the inclined blade pylon, cable fan, open railwork, low cambered deck and restrained post-restoration finish.',
   camera: [160, F + 62, 150],
   lookAt: [0, F + 13, -16],
   portableGroundY: F + A.pierBase - 0.2,
@@ -733,10 +735,8 @@ export const puenteDeLaMujerModel = {
     },
   },
   limitations: [
-    p.geometryBasis,
-    p.nativePlanInterpretation,
-    p.sectionBasis,
-    'Two exact clearedpublished2011HermannLuyken own/self-CC0 opposite-side Qualla originals individually inspected/nativeSHA1matched; unchanged imagery inventory passed. Third ship-porthole image clearCC0 but occluded/redundant, unselected. No supplemental/questionable source/rightsrepair/reclassification/guardchanges/sourcepixels. Designer102mcore/39mpylon/90degrotation factual support only; no protected plans/photos copied. Original static closed bridge shell; no animated/operational rotation/certified load or surveyed reconstruction.',
-    'Original independent400m129x12916641sample/one rawtile field/nativefullcomponentbboxanchor/heading0/SW8.1625mproviderdatum frozen before floor/sections/geometry. Once-only westshore floor1.4482m retained; raw east source2.258m/delta-7.3527m is not a surveyed structuralgrade. Before geometry/render, photo-estimated-.35m structural east rise/1.2mcamber chosen; no fieldfit/flatten/reacquire/reframe/late raising. Native support point is for open-position receivingpier, not mainpylon. Width/piersections/footings/pylon/core subdivisions/precisewaterline-bed-bank-contact/currentfinish remain bounded estimates; geographicpreview/replacementfalse. Flat lowground/contextneighbors are reviewfixtures only.',
+    'The OSM centerlines and receiving point fix the plan. The pivot location, supports, cable count, hidden sections and dimensions use published figures and original estimates. The model depicts the closed pedestrian position.',
+    'The original pre-geometry frozen field and floor remain documented in plan-controls.json. The current vertical Earth preview uses the independent terrain and water observations recorded in native-site-review.json. The local sample comparisons provide approximate display placement and leave actual modern quay grade, water stage and pier foundations unresolved.',
+    'The dated 2011 CC0 originals establish the enduring shell. The 2024 CC0 photos inform the muted gray-brown post-restoration deck, silver handrail and red bands on the span supports. See reference-observations.json for full attribution and source scope.',
   ],
 };

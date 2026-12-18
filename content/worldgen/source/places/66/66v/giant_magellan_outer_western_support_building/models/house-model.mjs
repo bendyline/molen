@@ -128,8 +128,38 @@ function edgePanel(o, k, a, b, t, n, width, depth, y0, y1, offset) {
     ]);
   prism(o, k, r, y0, y1);
 }
+function buildEntranceApproach(o, a, b, n) {
+  const { along, landingDepth, tread, width, risers, rise, bottom } = P.entryApproach;
+  const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const tx = (b[0] - a[0]) / length;
+  const tz = (b[1] - a[1]) / length;
+  const x = a[0] + (b[0] - a[0]) * along;
+  const z = a[1] + (b[1] - a[1]) * along;
+  const at = (side, depth, height) => [
+    x + tx * side * width / 2 + n[0] * depth,
+    height,
+    z + tz * side * width / 2 + n[1] * depth,
+  ];
+  const rear = -0.015;
+  const toe = landingDepth + (risers - 1) * tread;
+  const outward = [n[0], 0, n[1]];
+  face(o, 'foundation', [at(-1, rear, bottom), at(1, rear, bottom), at(1, toe, bottom), at(-1, toe, bottom)], [0, -1, 0]);
+  face(o, 'foundation', [at(-1, rear, bottom), at(1, rear, bottom), at(1, rear, P.floor), at(-1, rear, P.floor)], [-n[0], 0, -n[1]]);
+  for (let stage = 0; stage < risers; stage++) {
+    const start = stage === 0 ? rear : landingDepth + (stage - 1) * tread;
+    const end = landingDepth + stage * tread;
+    const top = P.floor - stage * rise;
+    const next = stage === risers - 1 ? bottom : top - rise;
+    face(o, 'foundation', [at(-1, start, top), at(1, start, top), at(1, end, top), at(-1, end, top)], [0, 1, 0]);
+    face(o, 'foundation', [at(-1, end, next), at(1, end, next), at(1, end, top), at(-1, end, top)], outward);
+    for (const side of [-1, 1]) {
+      face(o, 'foundation', [at(side, start, bottom), at(side, end, bottom), at(side, end, top), at(side, start, top)], [side * tx, 0, side * tz]);
+    }
+  }
+}
 export function buildHouse(o, _f, lod = 3) {
   componentEvidence.length = 0;
+  const doorWidth = Math.min(1.6, P.entryApproach.width - 0.18);
   const r = P.nativeRing,
     zmin = Math.min(...r.map((p) => p[1])),
     zmax = Math.max(...r.map((p) => p[1])),
@@ -172,31 +202,22 @@ export function buildHouse(o, _f, lod = 3) {
       if (p.length > 2 && Math.hypot(...p[0].map((v, j) => v - p.at(-1)[j])) < 1e-8) p.pop();
       if (p.length >= 3) face(o, 'wall', p, [n[0], 0, n[1]]);
     }
-    if (lod === 0) {
-      for (let f = 0; f < P.storeys; f++)
-        edgePanel(
-          o,
-          'glass',
-          a,
-          b,
-          0.5,
-          n,
-          L * 0.86,
-          0.025,
-          P.floor + f * floorStep + 0.9,
-          P.floor + f * floorStep + 1.9,
-          0.025,
-        );
-      continue;
-    }
     const count = Math.max(1, Math.floor(L / P.windowSpacing));
     for (let f = 0; f < P.storeys; f++)
       for (let j = 0; j < count; j++) {
         const t = (j + 0.5) / count;
-        if (f === 0 && i === P.entryEdge && Math.abs(t - 0.5) * L < 1.8) continue;
+        if (f === 0 && i === P.entryEdge &&
+          Math.abs(t - P.entryApproach.along) * L < (doorWidth + P.windowWidth) / 2 + 0.28) continue;
         const y = P.floor + f * floorStep + 0.85,
           w = P.windowWidth,
           h = P.windowHeight;
+        if (lod === 0) {
+          const left = t - w / (2 * L);
+          const right = t + w / (2 * L);
+          const pane = (u, height) => [a[0] + dx * u + n[0] * 0.035, height, a[1] + dz * u + n[1] * 0.035];
+          face(o, 'glass', [pane(left, y), pane(right, y), pane(right, y + h), pane(left, y + h)], [n[0], 0, n[1]]);
+          continue;
+        }
         edgePanel(o, 'glass', a, b, t, n, w, 0.025, y, y + h, 0.035);
         if (lod >= 2) {
           edgePanel(o, 'trim', a, b, t, n, w + 0.14, 0.12, y - 0.07, y, 0.075);
@@ -239,14 +260,15 @@ export function buildHouse(o, _f, lod = 3) {
     dz = b[1] - a[1],
     L = Math.hypot(dx, dz),
     n = [(dz / L) * sg, (-dx / L) * sg];
-  edgePanel(o, 'glass', a, b, 0.5, n, 1.6, 0.035, P.floor + 0.02, P.floor + 2.15, 0.045);
+  const { along } = P.entryApproach;
+  buildEntranceApproach(o, a, b, n);
+  edgePanel(o, 'glass', a, b, along, n, doorWidth, 0.035, P.floor + 0.02, P.floor + 2.15, 0.045);
   if (lod >= 1) {
-    edgePanel(o, 'trim', a, b, 0.5, n, 1.85, 0.07, P.floor + 2.15, P.floor + 2.25, 0.07);
-    edgePanel(o, 'roof', a, b, 0.5, n, 2.15, 1.15, P.floor + 2.35, P.floor + 2.42, 0.58);
-    edgePanel(o, 'foundation', a, b, 0.5, n, 2.2, 0.95, P.floor - 0.2, P.floor, 0.5);
+    edgePanel(o, 'trim', a, b, along, n, doorWidth + 0.25, 0.07, P.floor + 2.15, P.floor + 2.25, 0.07);
+    edgePanel(o, 'roof', a, b, along, n, doorWidth + 0.55, 1.15, P.floor + 2.35, P.floor + 2.42, 0.58);
   }
   if (lod >= 2)
-    edgePanel(o, 'trim', a, b, 0.5, n, 0.04, 0.075, P.floor + 0.02, P.floor + 2.15, 0.08);
+    edgePanel(o, 'trim', a, b, along, n, 0.04, 0.075, P.floor + 0.02, P.floor + 2.15, 0.08);
   componentEvidence.push({
     lod,
     wholeOriginalSourceRing: true,
@@ -271,8 +293,8 @@ const root = 'content/worldgen/source/places/' + P.cell + '/' + P.model,
     Math.max(...P.nativeRing.map((p) => p[1])) - Math.min(...P.nativeRing.map((p) => p[1])),
     (P.roofTop - P.floor) * 1.8,
   ),
-  camera = [span * 0.85, P.floor + span * 0.42, span * 0.8],
-  look = [0, P.floor + (P.roofTop - P.floor) * 0.45, 0];
+  camera = [span * 1.18, P.floor + span * 0.54, span * 1.12],
+  look = [0, (P.roofTop + P.foundationBottom) / 2, 0];
 export const houseModel = {
   id: P.model,
   wikidataId: 'Q652252',
@@ -290,21 +312,26 @@ export const houseModel = {
     'Own source field fixed before initial corner-based nominal floor and retaining-base sections. Coarse hill grade is not a surveyed historic terrace; exact registration is approximate. Source frame/field remain unchanged.',
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-002.PROGRESS.md',
-  brief: P.limitations.join(' '),
+  brief: 'An independently mapped building in the Giant Magellan Telescope personnel support area. The modular exterior and higher-side concrete approach are schematic.',
   camera,
   lookAt: look,
   portableGroundY: P.floor - 0.18,
   mediumFiContext: {
-    scale: 0.12,
+    scale: Math.max(0.18, span / 75, (P.roofTop - P.foundationBottom) / 30),
     groundY: 0,
     terrain: { descriptor: 'terrain-review.terrain.json', heightmap: 'terrain-review.height.png' },
   },
   embeddedCanonicalGraphs: ['metal_painted', 'metal_corrugated', 'concrete_plain'],
   qaCameras: [
+    {
+      name: 'higher-side-entrance-and-grade',
+      position: [-7.60821,3.7012,2.89677],
+      lookAt: [-2.70143,1.5512,0.51065],
+    },
     { name: 'whole-native-outline-estimated-modular-exterior', position: camera, lookAt: look },
     {
       name: 'whole-opposite-facade-and-original-returns',
-      position: [-span * 0.9, P.floor + span * 0.5, -span * 0.85],
+      position: [-span * 1.17, P.floor + span * 0.58, -span * 1.05],
       lookAt: look,
     },
   ],

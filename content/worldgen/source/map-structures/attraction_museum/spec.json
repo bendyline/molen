@@ -131,6 +131,45 @@
     "optimize": false
   },
   "importReason": "Preserve the shared-surface UVs, vertex tints and slender ironwork; the registered runtime LOD job derives the detail levels.",
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "packages/worldgen/scripts/attraction-museum-model.mjs",
+    "export": "buildMuseumSkyline",
+    "errorMeters": 2.5,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "metal": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "collection": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "cloth": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85,
+        "metallic": 0
+      }
+    },
+    "caps": {
+      "district": {
+        "triangles": 3950,
+        "errorMeters": 0.45,
+        "prune": true
+      }
+    }
+  },
   "qaCameras": [
     {
       "name": "eye-30m",
@@ -174,7 +213,7 @@
     }
   ],
   "mediumFiContext": {
-    "scale": 0.35,
+    "scale": 0.65,
     "neighborStyle": "molen.worldgen.generic.house"
   },
   "mesh": {

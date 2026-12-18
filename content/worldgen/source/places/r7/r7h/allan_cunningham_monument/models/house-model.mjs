@@ -60,14 +60,15 @@ function rail(o, a, b) {
     l = Math.hypot(dx, dz),
     t = P.enclosure.railWidth / 2,
     n = [(-dz / l) * t, (dx / l) * t],
-    y = P.enclosure.railHeight,
+    y0 = a[2] + P.enclosure.railHeight,
+    y1 = b[2] + P.enclosure.railHeight,
     r = [
-      [a[0] + n[0], y - t, a[1] + n[1]],
-      [b[0] + n[0], y - t, b[1] + n[1]],
-      [b[0] - n[0], y - t, b[1] - n[1]],
-      [a[0] - n[0], y - t, a[1] - n[1]],
+      [a[0] + n[0], y0 - t, a[1] + n[1]],
+      [b[0] + n[0], y1 - t, b[1] + n[1]],
+      [b[0] - n[0], y1 - t, b[1] - n[1]],
+      [a[0] - n[0], y0 - t, a[1] - n[1]],
     ],
-    s = r.map((p) => [p[0], y + t, p[2]]);
+    s = r.map(([x,y,z]) => [x, y + 2 * t, z]);
   face(o, 'rail', r, [0, -1, 0]);
   face(o, 'rail', s, [0, 1, 0]);
   for (let i = 0; i < 4; i++) face(o, 'rail', [r[i], r[(i + 1) % 4], s[(i + 1) % 4], s[i]]);
@@ -182,50 +183,20 @@ export function buildHouse(o, _f, lod = 3) {
       face(o, 'marble', [front[i], back[i], back[(i + 1) % 4], front[(i + 1) % 4]]);
   }
   componentEvidence.push('three-southern-marble-plaques');
-  const E = P.enclosure,
-    c = [
-      [-E.halfWidth, E.halfDepth],
-      [E.halfWidth, E.halfDepth],
-      [E.halfWidth, -E.halfDepth],
-      [-E.halfWidth, -E.halfDepth],
-    ],
-    posts = [];
-  for (let side = 0; side < 4; side++)
-    for (let j = 0; j < 3; j++) {
-      const a = c[side],
-        b = c[(side + 1) % 4],
-        t = j / 3,
-        x = a[0] + (b[0] - a[0]) * t,
-        z = a[1] + (b[1] - a[1]) * t;
-      posts.push([x, z]);
-      frustum(o, 'concrete', x, z, -0.1, 0.13, E.postWidth * 1.6, E.postWidth * 1.6);
-      frustum(
-        o,
-        'concrete',
-        x,
-        z,
-        0.13,
-        E.postHeight - 0.15,
-        E.postWidth,
-        E.postWidth,
-        E.postWidth * 0.76,
-        E.postWidth * 0.76,
-      );
-      frustum(
-        o,
-        'concrete',
-        x,
-        z,
-        E.postHeight - 0.15,
-        E.postHeight,
-        E.postWidth * 0.76,
-        E.postWidth * 0.76,
-        0,
-        0,
-      );
+  const E = P.enclosure;
+  for (const run of E.runs) {
+    for (const [index, post] of run.entries()) {
+      const [x, z, ground] = post;
+      const socketWidth = E.postWidth * 1.6;
+      const capWidth = E.postWidth * 0.76;
+      frustum(o, 'concrete', x, z, ground - 0.3, ground + 0.13, socketWidth, socketWidth);
+      frustum(o, 'concrete', x, z, ground + 0.13, ground + E.postHeight - 0.15,
+        E.postWidth, E.postWidth, capWidth, capWidth);
+      frustum(o, 'concrete', x, z, ground + E.postHeight - 0.15, ground + E.postHeight,
+        capWidth, capWidth, 0, 0);
+      if (index > 0) rail(o, run[index - 1], post);
     }
-  for (let i = 0; i < posts.length; i++)
-    if (i !== 1) rail(o, posts[i], posts[(i + 1) % posts.length]);
+  }
   componentEvidence.push('whole-low-enclosure-and-southern-access-gap');
 }
 export const houseSkyline = (o, f) => buildHouse(o, f, 0),

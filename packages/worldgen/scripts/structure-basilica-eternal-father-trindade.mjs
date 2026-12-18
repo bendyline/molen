@@ -25,6 +25,7 @@ const dir = new URL(
     metal: rgb('34464a'),
     glass: rgb('6d7774'),
     deck: rgb('d4bb99'),
+    rampWearingCourse: rgb('595953'),
   },
   surfaces = {
     wall: { slot: 'wall', graph: 'stucco', roughness: 0.95, metallic: 0 },
@@ -180,7 +181,26 @@ const F = p.parameters.floorY,
         1 - ((z - A.naveCenterZ) / A.naveHalfWidth) * ((z - A.naveCenterZ) / A.naveHalfWidth),
       ),
   ramp = p.features.find((f) => f.id === 'way/486368471').outline.map(local),
-  rampY = (x) => F - (F - A.rampToe) * Math.max(0, Math.min(1, (-80 - x) / 77)),
+  // Carry both mapped traces through the common upper landing, then tie each toe to its own grade.
+  rampStation = ramp.reduce(
+    (stations, point, i) => {
+      if (i > 0) stations.push(stations[i - 1] + Math.hypot(...sub(point, ramp[i - 1])));
+      return stations;
+    },
+    [0],
+  ),
+  { lowerWestBranchY, lowerSouthBranchY, upperLandingStartControl, upperLandingEndControl } =
+    A.rampLandings,
+  rampY = (i) => {
+    if (i >= upperLandingStartControl && i <= upperLandingEndControl) return F;
+    const fromNorth = i < upperLandingStartControl;
+    const outer = fromNorth ? lowerWestBranchY : lowerSouthBranchY;
+    const last = rampStation.at(-1);
+    const t = fromNorth
+      ? rampStation[i] / rampStation[upperLandingStartControl]
+      : (last - rampStation[i]) / (last - rampStation[upperLandingEndControl]);
+    return outer + (F - outer) * t;
+  },
   frontAxis = (() => {
     const a = outer[7],
       b = outer[5],
@@ -479,14 +499,14 @@ function pathSections(P, w, Y) {
     };
   });
 }
-function deck(o, P, w, Y, d, rail = true) {
+function deck(o, P, w, Y, d, rail = true, top = C.deck) {
   const R = pathSections(P, w, Y),
     h = A.rampSlab,
     below = (q) => [q[0], q[1] - h, q[2]];
   for (let i = 0; i < R.length - 1; i++) {
     const a = R[i],
       b = R[i + 1];
-    Q(o, 'deck', [a.left, b.left, b.right, a.right], [0, 1, 0]);
+    Q(o, 'deck', [a.left, b.left, b.right, a.right], [0, 1, 0], top);
     Q(o, 'deck', [below(a.left), below(a.right), below(b.right), below(b.left)], [0, -1, 0]);
     for (const side of ['left', 'right']) {
       const q = a[side],
@@ -494,7 +514,7 @@ function deck(o, P, w, Y, d, rail = true) {
         sg = side === 'left' ? 1 : -1;
       Q(o, 'wall', [q, below(q), below(r), r], [sg * a.n[0], 0, sg * a.n[1]]);
       if (d > 0) {
-        const v = (q) => [q[0], q[1] - 0.1, q[2]];
+        const v = (q) => [q[0], q[1] - A.rampFascia, q[2]];
         Q(o, 'trim', [q, r, v(r), v(q)], [sg * a.n[0], 0, sg * a.n[1]]);
       }
       if (rail && d > 0)
@@ -653,7 +673,15 @@ function stairs(o, P, width, highAtEnd, d) {
   return top;
 }
 function access(o, d) {
-  const R = deck(o, ramp, A.rampWidth, (q) => rampY(q[0]), d);
+  const R = deck(
+    o,
+    ramp,
+    A.rampWidth,
+    (_point, index) => rampY(index),
+    d,
+    true,
+    C.rampWearingCourse,
+  );
   let distance = 0,
     next = [40, 26, 16, 13][d];
   for (let i = 0; i < R.length - 1; i++) {
@@ -665,7 +693,7 @@ function access(o, d) {
         p = a.p.map((v, k) => v + (b.p[k] - v) * t),
         v = sub(b.p, a.p),
         n = [v[1] / L, -v[0] / L];
-      flaredPier(o, { p, n, y: rampY(p[0]) }, d);
+      flaredPier(o, { p, n, y: a.y + (b.y - a.y) * t }, d);
       next += [40, 26, 16, 13][d];
     }
     distance += L;
@@ -758,6 +786,6 @@ export const eternalFatherTrindadeModel = {
     'Whole named surviving1974/1994 basilica/Q10368270 uses actual13-corner cruciform bodyway131382347 plus complete26-control branching elevated west ramp486368471, short entry bridge998582092 and all four bounded mapped stair centerlines with original short side landing links. Nave shallow barrel/vertical upper window-pier bays/transept roofs/gilded central dome-drum/cross and concrete approach with real undersides/open flared pier supports/rails; no facade-only or plain cross box.',
     'Exact3216x2280 AdelanoLazaro2010 Own/PD-self published Qualla exterior individually inspected/nativeSHA1matched. Unrelated duplicate attribution-only path/interiors/ambiguous creator exterior/uncertain unknown-author historical photographs excluded without pixels/metadata repair. Abstract muted glazing only, no copied religious pictorial artwork. No supplemental imagery/borrowed mesh/generated bitmap/photo texture/policy-verifier changes.',
     'All dimensions/roof/rear facade sections/dome placement-opening census/access widths/independent grades/piers/rail census/short side landing links are original bounded medium-fi estimates from one west-approach photo and current whole native outline/centerlines; current hidden finishes/private interior/structural survey/as-built stair thresholds unverified. Native arch shallow roof/gilded dome/cross and full entrance system retained at all four detail levels.',
-    'Original400m/129x129/16641-value independent field/one raw tile/PNG frozen before geometry/floor/architectural sections unchanged. Main floor+6.2/outer ramp+.18 independent; urban field artifacts/grade disagree with foundations/thresholds/pier footings. Isolated/shared-flat appearance with separate unchanged source-field evidence; exact source/host contact unresolved/replacementfalse. No source flattening/fitting/reacquisition/full-plaza pad, separate old sanctuary/new temple/kiosks/city/trees/people/cars/text/interior sacred sculptures.',
+    'Original400m/129x129/16641-value independent field/one raw tile/PNG frozen before geometry/floor/architectural sections unchanged. The modeled west and south ramp toes use approximate relative elevations of −0.40 m and −3.51 m, interpolated along the 26 mapped controls to the 6.2 m upper landing. The independent terrain cannot verify all side-stair thresholds and footings. Isolated/shared-flat appearance with separate unchanged source-field evidence; exact source/host contact unresolved/replacementfalse. No source flattening/fitting/reacquisition/full-plaza pad, separate old sanctuary/new temple/kiosks/city/trees/people/cars/text/interior sacred sculptures.',
   ],
 };

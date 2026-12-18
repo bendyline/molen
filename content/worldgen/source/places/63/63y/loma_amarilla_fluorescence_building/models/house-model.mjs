@@ -116,7 +116,9 @@ export function buildHouse(o, f, lod = 3) {
       return { a, b, L, u, n };
     }),
     total = edges.reduce((s, e) => s + e.L, 0),
-    bays = [];
+    bays = [],
+    frameWidth = P.shutterWidth + 0.24,
+    cornerClearance = frameWidth / 2 + 0.15;
   for (let i = 0; i < 6; i++) {
     let t = ((i + 0.5) * total) / 6,
       e;
@@ -125,6 +127,9 @@ export function buildHouse(o, f, lod = 3) {
       if (t <= q.L) break;
       t -= q.L;
     }
+    // The shutter positions are estimates. Keep each frame on one wall face.
+    if (e.L < 2 * cornerClearance) throw new Error('Telescope shutter needs a wider wall face');
+    t = Math.max(cornerClearance, Math.min(t, e.L - cornerClearance));
     const c = [e.a[0] + t * e.u[0] + 0.045 * e.n[0], e.a[1] + t * e.u[1] + 0.045 * e.n[1]],
       u = e.u,
       n = e.n;
@@ -134,7 +139,7 @@ export function buildHouse(o, f, lod = 3) {
       c,
       u,
       n,
-      P.shutterWidth + 0.24,
+      frameWidth,
       P.shutterBottom - 0.12,
       P.shutterTop + 0.12,
       0.08,

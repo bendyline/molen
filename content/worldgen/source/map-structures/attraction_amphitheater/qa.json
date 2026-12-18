@@ -1,10 +1,45 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.attraction_amphitheater",
-  "reviewedOn": "2026-12-01",
-  "inputHash": "sha256:29e05eb8c4a7559372df39808cec1acff86aecb87b162b8e44b012fb1386ef2c",
-  "sourceHash": "sha256:88c23fa166e0a12eec9837470d5a39bf8127e3603fdbf7a350e4685031a0a2d5",
-  "runtimeHash": "sha256:a3cf55f216e372a7710c98fc186eb4b9fbd21dfb135dd130ef2a0dfc5388bbc9",
+  "reviewedOn": "2026-12-17",
+  "inputHash": "sha256:01ec4bdc4e6c822ab2338bcce80e944a864dfc23edd4c609beb507de8d80d16d",
+  "sourceHash": "sha256:c60210d35aaa141935d96bad1a4ae0ebb156b7a4f9e6e19c5c10b5b7d61a02e1",
+  "runtimeHash": "sha256:5c013e1f00bbbdf0a604fe19c1bc10c44017379b4adf3203a393c01766851778",
+  "captureReportHash": "sha256:6bd7c3f384a2c88181c86fb80cf4cf9a5613cb2f362b950ed4d40b14d1a0d56b",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/eye-30m.png",
+      "shots/from-the-seats.png",
+      "shots/aerial-300m.png"
+    ],
+    "notes": "The preview and four turntable angles retain the half-circle seating fan, central approach and two upper-concourse ramps. The front and from-the-seats views show the seven shell flutes, seven lamps and timber platform. The flatter stone riser faces and consolidated stage base preserve the terrace steps and approach geometry.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=attraction_amphitheater --reflections --antialias --fit-shadows"
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/eye-30m.png",
+      "shots/shared/from-the-seats.png",
+      "shots/shared/aerial-300m.png"
+    ],
+    "notes": "The angle views and from-the-seats closeup show pale concrete over a warm timber deck. The darker soffit bands, painted truss and individual amber fixture lenses remain legible. Pale stone textures distinguish paving and risers from the lawn. The renderer reports clean unload.",
+    "captureReportHash": "sha256:044b77ee0c2f8daeacbb51f0089ec977bff31d118c1ff2fb9d849815745f2af1",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=attraction_amphitheater --reflections --adaptive-clipping",
+    "colorReview": {
+      "status": "passed",
+      "notes": "The shared angle and from-the-seats views show a pale concrete exterior shading toward grey under the shell, warm timber, pale stone and green seating. The late light shows the white concrete rim against the dark truss. At block and skyline distance the green fan and warm stage still contrast with the shell and paving."
+    }
+  },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
@@ -29,52 +64,58 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/amphitheater.md (Qualla) and accepted without corrections. Inspected every medium-fi frame and the model cameras eye-30m and from-the-seats. Seven fluted white shells arch over a timber stage and a lighting truss; a paved orchestra opens onto seven lawn terraces with stone risers, three stone aisles and a paved central way in over the planted bank. The stage deck (1.1 m) is where molen's stage-show diorama plays. At block distance the white shell and the green fan read clearly.",
-    "captureReportHash": "sha256:a227ad53d5d5fa82f8dfc1f133865ac968b86b45019ad4cdfb1a8717a8ca0e4b",
-    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_backstop,attraction_mini_golf,attraction_splash_pad,attraction_amphitheater,attraction_conservatory,attraction_swimming_pool,attraction_museum,attraction_miniature_railway,attraction_farm_barn"
+    "notes": "Increased fixture spacing so nearby houses clear the shell and seating footprint. At street and block distance the shell, oval lawn and warm deck read in Economy and High at noon and late afternoon. The untextured skyline still reads as a bandshell and bowl. Four forced levels preserve the shell and approach at the same camera, with simplified individual risers and lamps in the skyline view. District is down from 4,145 to 3,995 triangles.",
+    "captureReportHash": "sha256:f3628ef2eb7eaf3b846cbbc0d299df879c41a6fce99c208a1d976085f26a42f6",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_amphitheater"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Original generic park amphitheater under the repository MIT license. Dimensions and palette are original design choices. The 14 by 8 m timber platform, fluted shell, three aisle openings and seven tiers remain visible after simplifying the panels, stone risers and base. The host supplies stage activity."
   },
   "runtimeLods": [
     {
       "name": "skyline",
-      "triangles": 999,
+      "triangles": 998,
       "drawCalls": 1,
-      "bytes": 35292,
-      "errorMeters": 0.4628117147870964
+      "bytes": 33636,
+      "errorMeters": 0.4631623093076652
     },
     {
       "name": "district",
-      "triangles": 4145,
+      "triangles": 3995,
       "drawCalls": 5,
-      "bytes": 420776,
-      "errorMeters": 0.07779640490283832
+      "bytes": 395396,
+      "errorMeters": 0.06528434688320026
     },
     {
       "name": "street",
-      "triangles": 7322,
+      "triangles": 5136,
       "drawCalls": 5,
-      "bytes": 841476,
+      "bytes": 579156,
       "errorMeters": 0
     },
     {
       "name": "closeup",
-      "triangles": 7322,
+      "triangles": 5136,
       "drawCalls": 5,
-      "bytes": 841476,
+      "bytes": 579156,
       "errorMeters": 0
     }
   ],
   "geometryValidation": {
     "checks": [
-      "generate-attraction-structures.mjs --check: byte-stable regeneration",
-      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
-      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
-      "check-landmark-lods.mjs --ids=attraction_amphitheater: source, runtime and derivative hashes, bindings and layouts",
-      "check-medium-fi.mjs --ids=attraction_amphitheater --strict: no level-budget, material, draw-call or palette findings"
+      "generate-attraction-structures.mjs --ids=attraction_amphitheater --check: identical source GLB and generated definitions",
+      "validateAuthoredMesh: finite attributes, triangle area and winding",
+      "import-structure-models.mjs --ids=attraction_amphitheater: verified runtime import",
+      "check-landmark-lods.mjs --ids=attraction_amphitheater: four derivative layouts and shared material bindings",
+      "check-medium-fi.mjs --ids=attraction_amphitheater --strict: no audit findings",
+      "SHA-256 verified for the source, runtime, each detail level and every inspected image"
     ],
     "errors": []
   },
   "limitations": [
-    "Performers and audience are the host's (molen's stage-show scene stands in the model's frame).",
-    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+    "The model is intended for a graded site. Context and contact evidence come from a synthetic level plot.",
+    "The upper rear view shows broader facets on the simplified shell. Lamp details resolve in the close view."
   ]
 }

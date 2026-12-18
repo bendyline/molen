@@ -8,25 +8,34 @@
   },
   "sourceHash": "sha256:1468d4f321aaef2a2d3d259cd35b5123dfeeccc7028ae49bd98c850681afd0b9",
   "runtimeHash": "sha256:c5c9e9ac76e651091ec3f29a755c7533c80b0d1f5d348e58328d930f19a50819",
-  "fixtureHash": "sha256:68c857128f67ab8b4f019adb0867e1117b2074ccf7bbaecd51114341fce107a9",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
@@ -95,7 +104,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:b5b838c994e925ba42ef9994239ccc16dfb96d1469ae3602e584cd658a702509",
+      "hash": "sha256:0ceb7e3502b613b2581e455759afe2ea91d2d8c3d6ec8bf70b976204845c3d08",
       "state": {
         "assetId": "molen.worldgen.structure.cape_charles_lighthouse",
         "runtimeHash": "sha256:c5c9e9ac76e651091ec3f29a755c7533c80b0d1f5d348e58328d930f19a50819",
@@ -130,13 +139,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0,
+          29.1084,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:4904eeb95a5465297363084193e096a8c5de0444cec87ac2c0bdc50bf63ae1bc",
+      "hash": "sha256:a853f79915443b06613416ea1c28db4b90aa4fa9d8f53b97e1fa96ccea18cb6b",
       "state": {
         "assetId": "molen.worldgen.structure.cape_charles_lighthouse",
         "runtimeHash": "sha256:c5c9e9ac76e651091ec3f29a755c7533c80b0d1f5d348e58328d930f19a50819",
@@ -171,13 +188,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0,
+          29.1084,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:e98e9939a4bd742aafe358a02769b589f0649f4e6483c6813668e8479876efae",
+      "hash": "sha256:0b18900ef597453bb8de840d2ba66c6e334ff8dc9d78901bf16ccd41c4b0b1a6",
       "state": {
         "assetId": "molen.worldgen.structure.cape_charles_lighthouse",
         "runtimeHash": "sha256:c5c9e9ac76e651091ec3f29a755c7533c80b0d1f5d348e58328d930f19a50819",
@@ -212,13 +237,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0,
+          29.1084,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:459c0d8b3fcdc6b2d8d7a9425ebe8a71d3297f30fb6d79c703f77845a4e4791e",
+      "hash": "sha256:c0572231ec17970d60b83ae2a23af6fa01df8303de2aa7b60254eefd548b9010",
       "state": {
         "assetId": "molen.worldgen.structure.cape_charles_lighthouse",
         "runtimeHash": "sha256:c5c9e9ac76e651091ec3f29a755c7533c80b0d1f5d348e58328d930f19a50819",
@@ -253,13 +286,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0,
+          29.1084,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:caea2a6b8791d2344fe655747236ff38c2de80f3118ee73bfc9dca0760e01466",
+      "hash": "sha256:368057af9bf49604ca7fbebca34034a1312cef46195e770464debaf613bedbd0",
       "state": {
         "assetId": "molen.worldgen.structure.cape_charles_lighthouse",
         "runtimeHash": "sha256:c5c9e9ac76e651091ec3f29a755c7533c80b0d1f5d348e58328d930f19a50819",
@@ -294,13 +335,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0,
+          29.1084,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:42c9d26e06f1676c7016681981cde8de1d1a062035c9918c528d72c9b7b4f86e",
+      "hash": "sha256:3bd2392ed48eed8e3217e218e0cb23709a1045fe7692c05bfd9bce3b5f4d1659",
       "state": {
         "assetId": "molen.worldgen.structure.cape_charles_lighthouse",
         "runtimeHash": "sha256:c5c9e9ac76e651091ec3f29a755c7533c80b0d1f5d348e58328d930f19a50819",
@@ -335,13 +384,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0,
+          29.1084,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:c9dd00cee7f9c98e7cfcfab70c9108d2c7a5f97fde5233167abb39a855b721e1",
+      "hash": "sha256:e83666f8f02e6566a9b4830b1f9cde5550bbdd2d15f54b7f8ad4a1c76e76df7c",
       "state": {
         "assetId": "molen.worldgen.structure.cape_charles_lighthouse",
         "runtimeHash": "sha256:c5c9e9ac76e651091ec3f29a755c7533c80b0d1f5d348e58328d930f19a50819",
@@ -376,13 +433,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0,
+          29.1084,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:b1d952910c33c7fb4bcd58425a5f652e312ad1d7f1530af48402cabf94c9f4ba",
+      "hash": "sha256:c37634de75de51ee937dd7daa9c8dfa3cdea4d62747cf5dab7cf9a587b6119f8",
       "state": {
         "assetId": "molen.worldgen.structure.cape_charles_lighthouse",
         "runtimeHash": "sha256:c5c9e9ac76e651091ec3f29a755c7533c80b0d1f5d348e58328d930f19a50819",
@@ -417,13 +482,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0,
+          29.1084,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:fd197d132786a9dcc251ac46dffc734b84a47cf401e15d4b6d98e9de34516ec7",
+      "hash": "sha256:7da32c6400004e2245b3f1e61e30a7233f4e47863418ccf5225f653fb00d1a8a",
       "state": {
         "assetId": "molen.worldgen.structure.cape_charles_lighthouse",
         "runtimeHash": "sha256:c5c9e9ac76e651091ec3f29a755c7533c80b0d1f5d348e58328d930f19a50819",
@@ -458,13 +531,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0,
+          29.1084,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:d89b419784ddfc5e643b1d28967e3cca7a7356a658832f09d61ea2cd4a375b8f",
+      "hash": "sha256:3400eacbbdf49769562c7f074f49344630baf80420fff46878b78290bdf8d0bd",
       "state": {
         "assetId": "molen.worldgen.structure.cape_charles_lighthouse",
         "runtimeHash": "sha256:c5c9e9ac76e651091ec3f29a755c7533c80b0d1f5d348e58328d930f19a50819",
@@ -499,13 +580,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0,
+          29.1084,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:48004fbb5f20d4ee3ff4c795a4959108ec1f5c1984ee30244fad423e50256171",
+      "hash": "sha256:a7e3a6441c1d64181b84097a5992d3141f09ed7eb60e114fb7e5e5f39472a207",
       "state": {
         "assetId": "molen.worldgen.structure.cape_charles_lighthouse",
         "runtimeHash": "sha256:c5c9e9ac76e651091ec3f29a755c7533c80b0d1f5d348e58328d930f19a50819",
@@ -540,13 +629,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0,
+          29.1084,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c88ae6b799e93524ec8f8bcc91b33afa34df13ec6810868d560b64f61b937fad",
+      "hash": "sha256:69d8ed324d9a1b15eb7e405dccd28c64bccdc8c3fc0e11e21edb05d5f543cc48",
       "state": {
         "assetId": "molen.worldgen.structure.cape_charles_lighthouse",
         "runtimeHash": "sha256:c5c9e9ac76e651091ec3f29a755c7533c80b0d1f5d348e58328d930f19a50819",
@@ -581,13 +678,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0,
+          29.1084,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:1f7774b82cd40cf351fc71380033791d2d7c0315361c39b5eebf4a48d5002aeb",
+      "hash": "sha256:da0053f0d2de9d136a6ba4770c3270471bad6e8080857dbdf47cb95a97d895f9",
       "state": {
         "assetId": "molen.worldgen.structure.cape_charles_lighthouse",
         "runtimeHash": "sha256:c5c9e9ac76e651091ec3f29a755c7533c80b0d1f5d348e58328d930f19a50819",
@@ -622,13 +727,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0,
+          29.1084,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-eightleg-sevenseries-tower-and-ninefoot-central-cylinder.png",
-      "hash": "sha256:f7c48905a924f77f7b6da57e7aac287888ae810ca5b3dadd7b6b92991b05e899",
+      "hash": "sha256:0a76764d0bab0adfd667afe6a5cfb7c7322f27a18456bfde180020c319396c46",
       "state": {
         "assetId": "molen.worldgen.structure.cape_charles_lighthouse",
         "runtimeHash": "sha256:c5c9e9ac76e651091ec3f29a755c7533c80b0d1f5d348e58328d930f19a50819",
@@ -663,13 +776,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0,
+          29.1084,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/nine-footings-open-lower-crossbraces-entry-landing-and-steps.png",
-      "hash": "sha256:edfd18a10a348e17361c275ada3de91da3187504ae502b51b4b0328bf6a44975",
+      "hash": "sha256:4360976afef53709f3344cf62ab6418b7014a25aae36b4acb561937af0fead99",
       "state": {
         "assetId": "molen.worldgen.structure.cape_charles_lighthouse",
         "runtimeHash": "sha256:c5c9e9ac76e651091ec3f29a755c7533c80b0d1f5d348e58328d930f19a50819",
@@ -704,13 +825,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0,
+          29.1084,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tapering-castiron-columns-sockets-tension-rods-and-cylinder-bands.png",
-      "hash": "sha256:fccb6ec44fd06a0ae5a2b48c9792d2b84fa7797895973fd1651cad894c70a4d1",
+      "hash": "sha256:00e4e483ef40210481aa9bdadc5da625f8f0902d0faca99dc19233ef0a917068",
       "state": {
         "assetId": "molen.worldgen.structure.cape_charles_lighthouse",
         "runtimeHash": "sha256:c5c9e9ac76e651091ec3f29a755c7533c80b0d1f5d348e58328d930f19a50819",
@@ -745,13 +874,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0,
+          29.1084,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/black-watchrooms-open-galleries-sixteen-sided-lantern-and-finial.png",
-      "hash": "sha256:3ec159853b9f0ac3c1127ad98f2c9c3b5bb7f97d296192b21d47b52b6dcea8cf",
+      "hash": "sha256:56c780d33895d87b309cd086306f03ed50ef148ec12b804d5a2b34d34aa59aee",
       "state": {
         "assetId": "molen.worldgen.structure.cape_charles_lighthouse",
         "runtimeHash": "sha256:c5c9e9ac76e651091ec3f29a755c7533c80b0d1f5d348e58328d930f19a50819",
@@ -786,13 +923,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0,
+          29.1084,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:f9eddeb04bbbaeb43d769b61d602dce5393e344ceb2c3d637066da6114ed2c10",
+      "hash": "sha256:ac66d525d396d6d6f3ef17bfb88d686baf4f618d010ea2b964178d365d84135f",
       "state": {
         "assetId": "molen.worldgen.structure.cape_charles_lighthouse",
         "runtimeHash": "sha256:c5c9e9ac76e651091ec3f29a755c7533c80b0d1f5d348e58328d930f19a50819",
@@ -827,13 +972,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0,
+          29.1084,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:42c9d26e06f1676c7016681981cde8de1d1a062035c9918c528d72c9b7b4f86e",
+      "hash": "sha256:3bd2392ed48eed8e3217e218e0cb23709a1045fe7692c05bfd9bce3b5f4d1659",
       "state": {
         "assetId": "molen.worldgen.structure.cape_charles_lighthouse",
         "runtimeHash": "sha256:c5c9e9ac76e651091ec3f29a755c7533c80b0d1f5d348e58328d930f19a50819",
@@ -868,13 +1021,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0,
+          29.1084,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:a9104635890c94dfd828e17b2eb795349244ffc3de1ecb3d401cb3493a86412f",
+      "hash": "sha256:11b985163bb02bdc0bee82ac9fac79c81c447330ddacc68300802fbc32c86529",
       "state": {
         "assetId": "molen.worldgen.structure.cape_charles_lighthouse",
         "runtimeHash": "sha256:c5c9e9ac76e651091ec3f29a755c7533c80b0d1f5d348e58328d930f19a50819",
@@ -909,13 +1070,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0,
+          29.1084,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:81da8961d8f61dc18c23e6f5d0d6ec64e020398b57f94f303237659ac38c435b",
+      "hash": "sha256:0c37e1c33a7999be364dee1ba9ea7612b6d027e97fc447e59dba1813b103e17a",
       "state": {
         "assetId": "molen.worldgen.structure.cape_charles_lighthouse",
         "runtimeHash": "sha256:c5c9e9ac76e651091ec3f29a755c7533c80b0d1f5d348e58328d930f19a50819",
@@ -950,6 +1119,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          0,
+          29.1084,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

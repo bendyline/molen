@@ -218,17 +218,14 @@ export function buildHouse(o, _f, lod = 3) {
     for (let i = 0; i < 3; i++)
       box(o, 'foundation', doorX, z0 - 0.3 - i * 0.24, 1.25, 0.26, 0.05, 0.85 - i * 0.27);
   if (lod >= 2) {
-    for (let i = 1; i < Math.ceil(d / 0.8); i++) {
-      const z = z0 + (i * d) / Math.ceil(d / 0.8);
-      for (const s of [-1, 1])
-        strut(
-          o,
-          'steel',
-          [(s * w) / 2, P.casingBottom + 0.04, z],
-          [(s * w) / 2, roof([(s * w) / 2, z]) - 0.08, z],
-          0.018,
-          rgb('a9b6ac'),
-        );
+    for (let edge = 0; edge < r.length; edge++) {
+      const a = r[edge];
+      const b = r[(edge + 1) % r.length];
+      const sections = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.5);
+      for (let i = 1; i < sections; i++) {
+        const p = a.map((value, axis) => value + ((b[axis] - value) * i) / sections);
+        strut(o, 'steel', [p[0], P.casingBottom + 0.05, p[1]], [p[0], roof(p) - 0.075, p[1]], 0.028, rgb('aab7b0'));
+      }
     }
     strut(
       o,
@@ -276,7 +273,7 @@ export const houseModel = {
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-002.PROGRESS.md',
   brief:
-    'Whole independent native HEAT enclosure or service container. Level parked telescope/closed shutters, complete steel housing/roof/base, estimated hydraulic/pivot support or closed service entry/ventilation. Written construction facts and numerical original footprint; every image unused.',
+    'Independent HEAT service container with a pale ribbed steel enclosure, a complete roof and base, a closed rear door and ventilation fittings. The numerical footprint follows the mapped building and the exact service fittings are estimates.',
   camera,
   lookAt: look,
   portableGroundY: -0.63,
@@ -292,11 +289,11 @@ export const houseModel = {
     'concrete_plain',
   ],
   qaCameras: [
-    { name: 'whole-front-shutter-body-and-base', position: [10, 4.5, 13], lookAt: [0, 2.0, 0.4] },
+    { name: 'whole-ribbed-enclosure-and-base', position: [10, 4.5, 13], lookAt: [0, 1.4, 0.4] },
     {
-      name: 'whole-rear-entry-roof-and-side-support',
+      name: 'whole-service-entry-roof-and-vent',
       position: [-10, 5, -13],
-      lookAt: [0, 2.0, -0.5],
+      lookAt: [0, 1.4, -0.5],
     },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({

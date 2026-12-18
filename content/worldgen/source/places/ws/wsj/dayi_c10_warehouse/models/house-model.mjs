@@ -1,4 +1,4 @@
-/** Whole native Dayi C10 warehouse; local C5family exterior, all Dayi C10elevations estimated. */
+/** Dayi C10 warehouse on its mapped footprint, with an approximate flat roof and venue exterior. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import fs from 'node:fs';
 import { MeshBufferBuilder } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
@@ -93,21 +93,6 @@ function prism(o, k, r, y0, y1, tint) {
 const box = (o, k, x, z, w, d, y0, y1, tint) =>
     prism(o, k, rect(x - w / 2, x + w / 2, z - d / 2, z + d / 2), y0, y1, tint),
   strut = (o, k, a, b, w = 0.08, tint) => beam(o, k, a, b, w, w, tint ?? colors[k]);
-function split(r, keep) {
-  const out = [];
-  for (let i = 0; i < r.length; i++) {
-    const a = r[i],
-      b = r[(i + 1) % r.length],
-      aa = keep(a[0]),
-      bb = keep(b[0]);
-    if (aa) out.push(a);
-    if (aa !== bb) {
-      const t = -a[0] / (b[0] - a[0]);
-      out.push([0, a[1] + t * (b[1] - a[1])]);
-    }
-  }
-  return out;
-}
 function sidePanel(o, x, n, z, w, y0, y1, tint) {
   face(
     o,
@@ -142,6 +127,126 @@ function panelFrame(o, x, z, w, y0, y1, lod, window) {
       strut(o, 'steel', [x + 0.025, y, z - w / 2], [x + 0.025, y, z + w / 2], 0.035, rgb('818b86'));
     }
 }
+function venueFront(o, z, half, lod) {
+  const height = P.eave - P.floor;
+  const x = (fraction) => half * fraction;
+  const front = (material, left, right, bottom, top, offset, tint) => {
+    face(
+      o,
+      material,
+      [
+        [x(left), bottom, z + offset],
+        [x(right), bottom, z + offset],
+        [x(right), top, z + offset],
+        [x(left), top, z + offset],
+      ],
+      [0, 0, 1],
+      tint,
+    );
+  };
+  front('wall', -0.98, 0.98, P.floor + 0.03, P.eave - 0.19, 0.025, rgb('8e8878'));
+  for (const position of [-0.98, -0.44, 0.1, 0.5, 0.96]) {
+    box(
+      o,
+      'foundation',
+      x(position),
+      z + 0.02,
+      0.32,
+      lod === 0 ? 0.22 : 0.38,
+      P.floor,
+      P.eave,
+      rgb('b5b0a0'),
+    );
+  }
+  box(
+    o,
+    'foundation',
+    0,
+    z + 0.01,
+    half * 2 + 0.12,
+    0.55,
+    P.eave - 0.23,
+    P.eave + 0.16,
+    rgb('c1bbab'),
+  );
+  for (const [left, right, bottom, top] of [
+    [-0.37, -0.09, 0.12, 0.84],
+    [0.07, 0.4, 0.02, 0.53],
+    [0.57, 0.78, 0.12, 0.8],
+  ]) {
+    const low = P.floor + bottom * height;
+    const high = P.floor + top * height;
+    front('steel', left - 0.024, right + 0.024, low - 0.07, high + 0.11, 0.067, rgb('634b41'));
+    front('steel', left, right, low, high, 0.085, rgb('354044'));
+    if (lod >= 2 && bottom > 0.02) {
+      for (let i = 1; i < 12; i++) {
+        const slat = low + ((high - low) * i) / 12;
+        front('steel', left, right, slat, slat + 0.027, 0.098, rgb('554a40'));
+      }
+    }
+  }
+  box(
+    o,
+    'foundation',
+    x(0.235),
+    z + 0.15,
+    half * 0.5,
+    0.67,
+    P.floor + height * 0.54,
+    P.floor + height * 0.62,
+    rgb('aaa798'),
+  );
+  if (lod >= 2) {
+    const chippedPanels = [
+      {
+        tint: '986d5d',
+        outline: [
+          [-0.91, 0.12],
+          [-0.57, 0.04],
+          [-0.55, 0.26],
+          [-0.7, 0.43],
+        ],
+      },
+      {
+        tint: '9a6f60',
+        outline: [
+          [-0.89, 0.38],
+          [-0.75, 0.36],
+          [-0.64, 0.56],
+          [-0.88, 0.53],
+        ],
+      },
+      {
+        tint: '956a5a',
+        outline: [
+          [-0.47, 0.12],
+          [-0.41, 0.07],
+          [-0.41, 0.3],
+          [-0.45, 0.34],
+        ],
+      },
+      {
+        tint: '987365',
+        outline: [
+          [0.84, 0.05],
+          [0.93, 0.05],
+          [0.93, 0.16],
+          [0.87, 0.21],
+        ],
+      },
+    ];
+    for (const { tint, outline } of chippedPanels) {
+      face(
+        o,
+        'brick',
+        outline.map(([v, h]) => [x(v), P.floor + height * h, z + 0.045]),
+        [0, 0, 1],
+        rgb(tint),
+      );
+    }
+  }
+}
+
 function buildCanonical(o, _frame, lod = 3) {
   componentEvidence.length = 0;
   const r = canonicalRing,
@@ -150,7 +255,7 @@ function buildCanonical(o, _frame, lod = 3) {
     z0 = Math.min(...r.map((p) => p[1])),
     z1 = Math.max(...r.map((p) => p[1])),
     half = (x1 - x0) / 2,
-    roof = (p) => P.eave + (P.ridge - P.eave) * (1 - Math.abs(p[0]) / half),
+    roof = ([x]) => P.eave + (P.venueFront.drainageRise * (x - x0)) / (x1 - x0),
     body = [];
   prism(o, 'foundation', r, P.foundationBottom, P.floor);
   for (let i = 0; i < r.length; i++) {
@@ -184,10 +289,10 @@ function buildCanonical(o, _frame, lod = 3) {
     );
   }
   cap(o, 'wall', r, P.floor, -1);
-  const over = P.roofOverhang,
-    roofRing = rect(x0 - over, x1 + over, z0 - over, z1 + over);
-  for (const keep of [(x) => x <= 0, (x) => x >= 0])
-    cap(o, 'roof', split(roofRing, keep), (p) => roof(p) + 0.12, 1);
+  const over = P.roofOverhang;
+  const roofRing = rect(x0 - over, x1 + over, z0 - over, z1);
+  prism(o, 'roof', roofRing, P.eave - 0.09, (point) => roof(point) + 0.12);
+  venueFront(o, z1, half, lod);
   let windows = 0,
     rollers = 0,
     pilasters = 0;
@@ -229,7 +334,7 @@ function buildCanonical(o, _frame, lod = 3) {
       }
     }
   }
-  for (const z of [z0 - 0.07, z1 + 0.07]) {
+  for (const z of [z0 - 0.07]) {
     const n = z > 0 ? 1 : -1,
       front = z < 0,
       hw = front ? 2.35 : 1.35,
@@ -258,63 +363,28 @@ function buildCanonical(o, _frame, lod = 3) {
         const y = P.floor + ((top - P.floor) * i) / 14;
         strut(o, 'steel', [-hw, y, z + n * 0.08], [hw, y, z + n * 0.08], 0.035);
       }
-    for (const side of [-1, 1])
-      strut(
-        o,
-        'steel',
-        [0, P.ridge + 0.12, z + n * over],
-        [side * (half + over), roof([side * (half + over), z]) + 0.12, z + n * over],
-        lod ? 0.16 : 0.12,
-        rgb('383f41'),
-      );
   }
-  if (lod >= 1)
-    strut(
-      o,
-      'steel',
-      [0, P.ridge + 0.15, z0 - over],
-      [0, P.ridge + 0.15, z1 + over],
-      0.14,
-      rgb('586165'),
-    );
-  if (lod >= 2)
+  if (lod >= 2) {
     for (const x of [x0 - over, x1 + over]) {
-      strut(
-        o,
-        'steel',
-        [x, roof([x, z0]) + 0.12, z0 - over],
-        [x, roof([x, z1]) + 0.12, z1 + over],
-        0.15,
-      );
+      strut(o, 'steel', [x, roof([x, z0]) + 0.12, z0 - over], [x, roof([x, z1]) + 0.12, z1], 0.13);
       for (const z of [z0 + 0.4, z1 - 0.4])
         strut(o, 'steel', [x, roof([x, z]) + 0.08, z], [x, P.floor + 0.05, z], 0.075);
     }
-  if (lod === 3)
-    for (let i = 0; i <= 60; i++) {
-      const z = z0 - over + ((z1 - z0 + 2 * over) * i) / 60;
-      for (const side of [-1, 1])
-        strut(
-          o,
-          'roof',
-          [0, P.ridge + 0.15, z],
-          [side * (half + over), roof([side * (half + over), z]) + 0.15, z],
-          0.026,
-          rgb('525a5c'),
-        );
-    }
+  }
   componentEvidence.push({
     lod,
     nativeCorners: P.nativeRing.length,
     wholeBody: true,
     allWalls: true,
-    fullGabledRoof: true,
-    fullGableEnds: true,
+    completeFlatRoof: true,
+    venueParapetFront: true,
     foundation: true,
     longwallPilasters: pilasters,
     estimatedSideWindowPanels: windows,
     estimatedSideRollerDoors: rollers,
     allElevationsEstimated: true,
-    closedGableServiceEntries: 2,
+    closedRearServiceEntry: true,
+    closedVenueEntry: true,
     broadNorthernEntry: true,
     notWholePier2Proxy: true,
   });
@@ -402,6 +472,11 @@ export const houseModel = {
   qaCameras: [
     { name: 'whole-dayi-c10-side-front-and-roof', position: [-85, 32, 72], lookAt: look },
     { name: 'whole-estimated-opposite-side-and-rear', position: [80, 35, -78], lookAt: look },
+    {
+      name: 'venue-front-concrete-cornice-and-entrance',
+      position: [-10, 4, 65],
+      lookAt: [1, 3, 42],
+    },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
     name: 'whole-dayi-c10-warehouse-' + reviewLod,
@@ -423,5 +498,5 @@ export const houseModel = {
   },
   limitations: P.limitations,
   sourceLicense:
-    'Original deterministic geometry/repository license; original OSM numerical northern Dayi C10 footprint ODbLattribution retained. Exactphotographer53500205916/137596559@N07/2015-11-29CC0original for general neighboring C5 warehouse family only; every Dayi C10elevation/section/census estimated; no protectedimagepixels/signs/art/people/phototextures.',
+    'Original Molen geometry. OpenStreetMap contributors supply the numerical footprint under ODbL. The original 2015 CC0 C5 image gives adjacent construction context. ABOVE THE SKY’s CC BY-SA 4.0 photograph records the 2020 venue exterior. The flat roof uses a published text fact. No photo pixels are incorporated.',
 };

@@ -32,6 +32,7 @@ const {
   floorHeightApproximate: floor,
   roofHeightApproximate: top,
   portalCenterLocal: [doorX, front],
+  visibleGardenOpenings,
 } = plan.dimensions;
 const surfaces = {
   plaster: { slot: 'wall', graph: 'plaster_lime', roughness: 0.95, metallic: 0 },
@@ -43,10 +44,10 @@ const surfaces = {
 };
 const tint = Object.fromEntries(
   Object.entries({
-    plaster: 'e7dfce',
-    base: 'd0c7b4',
-    light: 'eee7d7',
-    shade: 'c5bca9',
+    plaster: 'e5e3de',
+    base: 'd1cec6',
+    light: 'eeece6',
+    shade: 'c8c5bd',
     roof: '969287',
     timber: '594a3d',
     warmWood: '6a5443',
@@ -57,6 +58,7 @@ const tint = Object.fromEntries(
     paving: 'ae8e76',
     iron: '4a4942',
     brass: 'b7a281',
+    sign: '776d5c',
     leaf: '536344',
     leafLight: '6a7952',
     burgundy: '9d485e',
@@ -100,6 +102,11 @@ function slab(out, slot, lo, hi, color) {
 function shell(out, lod) {
   const sill = floor;
   const doorway = [doorX - 1.35, doorX + 1.35];
+  const windows = visibleGardenOpenings.map(({centerX, width, bottom, top}) => ({
+    left: centerX - width / 2, right: centerX + width / 2, bottom, top,
+  }));
+  const facadeOpenings = [...windows, {left: doorway[0], right: doorway[1], bottom: sill, top: 5.45}]
+    .sort((a,b) => a.left - b.left);
   const wallHeight = 6.8;
   slab(out, 'plaster', -0.82, sill, tint.base);
   slab(out, 'cement', wallHeight - 0.06, wallHeight + 0.04, tint.roof);
@@ -111,12 +118,17 @@ function shell(out, lod) {
     if (isFront) {
       const lo = Math.min(p[0], q[0]),
         hi = Math.max(p[0], q[0]);
-      const split = lo < doorX && hi > doorX;
-      if (split) {
-        frontPlane(out, 'plaster', lo, doorway[0], sill, wallHeight, front, tint.plaster);
-        frontPlane(out, 'plaster', doorway[1], hi, sill, wallHeight, front, tint.plaster);
-        frontPlane(out, 'plaster', ...doorway, 5.45, wallHeight, front, tint.plaster);
-      } else frontPlane(out, 'plaster', lo, hi, sill, wallHeight, front, tint.plaster);
+      let cursor = lo;
+      for (const {left, right, bottom, top} of facadeOpenings) {
+        const openingLeft = Math.max(left, lo);
+        const openingRight = Math.min(right, hi);
+        if (openingLeft >= openingRight) continue;
+        frontPlane(out, 'plaster', cursor, openingLeft, sill, wallHeight, front, tint.plaster);
+        if (bottom > sill) frontPlane(out, 'plaster', openingLeft, openingRight, sill, bottom, front, tint.plaster);
+        frontPlane(out, 'plaster', openingLeft, openingRight, top, wallHeight, front, tint.plaster);
+        cursor = openingRight;
+      }
+      frontPlane(out, 'plaster', cursor, hi, sill, wallHeight, front, tint.plaster);
     } else
       face(
         out,
@@ -146,6 +158,18 @@ function shell(out, lod) {
           beam(out, 'plaster', [x, floor + 0.04, z], [x, floor + 3.91, z], 0.12, 0.18, tint.base);
         }
       }
+    }
+  }
+  for (const {left, right, bottom, top} of windows) {
+    const back = front - 0.22;
+    frontPlane(out, 'accent', left, right, bottom, top, back, tint.timber);
+    face(out, 'plaster', [[left, bottom, front], [left, bottom, back], [left, top, back], [left, top, front]], tint.shade);
+    face(out, 'plaster', [[right, bottom, back], [right, bottom, front], [right, top, front], [right, top, back]], tint.shade);
+    face(out, 'plaster', [[left, bottom, front], [right, bottom, front], [right, bottom, back], [left, bottom, back]], tint.light);
+    face(out, 'plaster', [[left, top, back], [right, top, back], [right, top, front], [left, top, front]], tint.shade);
+    if (lod > 0) {
+      box(out, 'plaster', [left - 0.15, bottom - 0.08, front - 0.02], [right + 0.15, bottom + 0.04, front + 0.16], tint.light);
+      box(out, 'plaster', [left - 0.16, top - 0.04, front - 0.02], [right + 0.16, top + 0.13, front + 0.16], tint.light);
     }
   }
   const x = doorX,
@@ -295,6 +319,14 @@ function shell(out, lod) {
         [xLamp + 0.05, 5.12, z + 0.445],
         tint.brass,
       );
+    }
+  }
+  if (lod > 1) {
+    for (const [line, width] of [0.51, 0.62, 0.43, 0.72].entries()) {
+      const baseX = x + 4.28;
+      const y = 5.38 - line * 0.145;
+      frontPlane(out, 'accent', baseX, baseX + width * 0.44, y, y + 0.081, z + 0.016, tint.sign);
+      frontPlane(out, 'accent', baseX + width * 0.54, baseX + width, y, y + 0.081, z + 0.016, tint.sign);
     }
   }
   const pole = z - 0.41;
@@ -450,8 +482,8 @@ export const larcoDistrict = (out) => build(out, 1);
 export const larcoStreet = (out) => build(out, 2);
 export const larcoCloseup = (out) => build(out, 3);
 const recipe = 'larco-museum-model.mjs';
-const camera = [35, 15, 72],
-  lookAt = [-2, 4.1, 8];
+const camera = [36, 13, 56],
+  lookAt = [-1.5, 3.7, 10];
 export const larcoModel = {
   id: plan.model,
   key: plan.model,
@@ -488,6 +520,7 @@ export const larcoModel = {
   },
   qaCameras: [
     { name: 'raised-garden-entry', position: [0, 5.8, 35], lookAt: [doorX, 5.22, front] },
+    { name: 'garden-facade-three-recesses', position: [2, 5.7, 75], lookAt: [0, 4.75, 19] },
     { name: 'ramp-and-garden-terrace', position: [-25, 5.9, 46], lookAt: [2, 3.3, 20] },
     { name: 'roofline-and-rear-rooms', position: [37, 24, -46], lookAt: [0, 4, 2] },
   ],
@@ -513,5 +546,5 @@ export const larcoModel = {
   },
   limitations: plan.limitations,
   sourceLicense:
-    'Original model geometry under the repository license. Cherimoya.lima’s native courtyard photograph is CC0. OpenStreetMap footprint and approach are ODbL 1.0.',
+    'Original model geometry under the repository license. Cherimoya.lima’s native courtyard photographs are CC0. OpenStreetMap footprint and approach are ODbL 1.0.',
 };

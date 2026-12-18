@@ -14,4 +14,4 @@ Native quantized footprint supplies location, not a survey. Coastal host terrain
 
 Original geometry; public-domain Coast Guard references remain in Qualla and are not used as textures.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=biloxi_lighthouse`. Add `--check` to verify exact regeneration. 6324 triangles; 4 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=biloxi_lighthouse`. Add `--check` to verify exact regeneration. 6312 triangles; 4 materials; no embedded photographs.

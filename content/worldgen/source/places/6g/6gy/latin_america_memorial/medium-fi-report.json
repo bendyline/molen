@@ -8,25 +8,34 @@
   },
   "sourceHash": "sha256:a72f2487d96aa4a446b1792a78644ba10fa1b1e6ff039ad7ae4a1862e63ec4e9",
   "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
-  "fixtureHash": "sha256:68c857128f67ab8b4f019adb0867e1117b2074ccf7bbaecd51114341fce107a9",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
@@ -86,7 +95,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:ccdb7899000979dbbdb3bd1fd8911fb0d8128ab2a76a4f89a74bf935eae8b23d",
+      "hash": "sha256:e7561d6f7765dd1181636d223efaf58de5574a43775567c0a91b3a85df0c504e",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -118,13 +127,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:2d761fad92019b5df534537b1dccd605572dc4b2dd27f24062ba9efb223a58d7",
+      "hash": "sha256:f5a6f49a545ea78ce6b500f3e792a0c1efa6544ff5ff99addaa93c10c5dd8f1f",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -156,13 +173,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:1003ba29776dc948d340967134388cf0f36dfa57028fbc29b0adc45fc6a1f2af",
+      "hash": "sha256:ae6a2769a94cdf83d63be74e667196a90d40879380a1b8363db4b8aa59b3d7ba",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -194,13 +219,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:1ba75d772261ee3188eff37f4ea25211a8f0a74eab30534b922757cc08712937",
+      "hash": "sha256:e56a7b9e9111ce585cd5a397a0e50b54c6167caf71779cb93c1e0789e842b11d",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -232,13 +265,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:81139fce9eda4992d7c07095ae4af7c716305a7260f0ee51c8c167f6cbca9079",
+      "hash": "sha256:dcc852d0e9379cc9bd51160e02b623bf18790a5c2eaa94163d2369df15c58d18",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -270,13 +311,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:f48d410646d19900067fb29df18e0d57f7f266f95c760d87dd1c1d41a7e14cf7",
+      "hash": "sha256:04e92cb39b1a2fb161837404a0a05c0e0c70723cc108b2486a10714d2e92545e",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -308,13 +357,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:23c51a8f454350a4628f6710a77750a771e7a58f2033e7367fc2d6b2ba31ef04",
+      "hash": "sha256:0d042037d0bdff98c5134212953e4e909f9b66ad08014b54f029403574743f28",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -346,13 +403,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:6070d232d2e7de95826c139f5f5581f360b681605d257a588a56e39c45f616cd",
+      "hash": "sha256:5f4fd41e1673a27ac17937e636b907d717d20e71dc17bf63a61e933d81725a80",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -384,13 +449,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:f19401ee1ef765cf1ea3ed4c76c1b2ca352cee3795b0dce65c474d6f0c4230b5",
+      "hash": "sha256:13fbe22a8530a60733517ac48e6635bd7b1b77299b07cad9ddac222bdc4d37f7",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -422,13 +495,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:a7c007dccdfa53c37eeb717fb704bace48080fbbf38798d340fec077cdaea1e0",
+      "hash": "sha256:ccc9578211c4f253a2d58d89261cf235fbb5168188cd5d7fbda4c27f6118747c",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -460,13 +541,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:fb067263e4ef12f896935c9f1e8d5c9f330d1f5f84f817b9e2d594b5825c37d1",
+      "hash": "sha256:5ba386791ab473c0a3b517bf2ec6c5ff3727eb12d51718912134d4e68ef57f79",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -498,13 +587,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:27a2300abf8bebab2aa3c1d982f0bdb02d2e51381f25b43fb55e5933b0b056ac",
+      "hash": "sha256:2e34e5ac17ca3938ad7c006317a6d69c097fb2fc7c0ae95c03bb1d3918674203",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -536,13 +633,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:bc6b6a3e393f573ef0f0124f9b095322ea62da0f1d94648db328bb639ab1af08",
+      "hash": "sha256:7ceb30958f7f389f39aa10820e3133b57fd48ee2b7b033f4dc2b7cc05863fc08",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -574,13 +679,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-eight-principal-buildings-reception-service-bridge-and-artworks.png",
-      "hash": "sha256:b68e225437043bdbfcf65dc765cb6e44a583bdf1acb650dc3d1bc1fedcf84281",
+      "hash": "sha256:9f9767542e8cc3f1e6348d8d77b07615d09799a660924000f99a3624e528c40a",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -612,13 +725,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/opposite-whole-compound-and-both-mapped-parcels.png",
-      "hash": "sha256:fa831bedfdec62cbd47003bc4c0ce8fe6b5769f3eae9d77d6cce8628cd52f577",
+      "hash": "sha256:9546af3f4dc9a1d5954e306460d21bedbea2501f85fc05c46b239703fa2e47e1",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -650,13 +771,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/civic-salao-single-sided-vault-beam-pylons-and-hand.png",
-      "hash": "sha256:e33becc07b460e3f858837c51fb3d65449851f9c918a632659c2db52c835ab4c",
+      "hash": "sha256:d0b74ef4bb35308a907e7d9c91264264d5ee20cb4128cd993fead8b01a461917",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -688,13 +817,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/library-two-curved-wings-long-beam-and-pylon-ends.png",
-      "hash": "sha256:a76661f2e8d8e9e6a06f1cca76833d620089023b5694aebd8744c403694a7738",
+      "hash": "sha256:873e7fb66749849b35bffef3c03619fafba9af0c1ce14339456ffc1749cba533",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -726,13 +863,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/circular-dark-glazed-gallery-and-low-roof-rim.png",
-      "hash": "sha256:8dd1ba054314e6644c1f18b0f5138da05cc3f41c53b2b6fae5f28e4bf477b325",
+      "hash": "sha256:cca2d0b12fca42e5cb611bc8110c4f8934dd819bdd6520eda0e4a0d2253f6a87",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -764,13 +909,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-twin-wave-auditorium-shells-glazed-ends-and-recessed-eaves.png",
-      "hash": "sha256:04c784c6a746f961d5553f57215816c45f4f1c60a57c39d9cb4d5e1be47d1369",
+      "hash": "sha256:bba896ccb5f34959a48d99021d114bf2b2a88d1c77f77d116af6268f4279e8d6",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -802,13 +955,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/former-parlatino-cylinder-folded-white-crown-and-entry-ramp.png",
-      "hash": "sha256:2205b3b1521cdc7942050a4ae74d46efb1a5e654f820ca6d330a358ff84ceb26",
+      "hash": "sha256:9af53c36000d6d5727b70017b3b9b66d9091fca9a0a380d6cd7169cfb215aabb",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -840,13 +1001,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-long-creativity-pavilion-open-arcade-and-curved-footprint.png",
-      "hash": "sha256:3cd1688816000586aaf3dc2245ab26449aac08f557d6efe2dc9406de462ebe2a",
+      "hash": "sha256:1f1f9f0750d7b4d2f8b876357678a1bd6e02faca2c4e65bb935d2b56595e4e82",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -878,13 +1047,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/administration-open-piloti-and-congressist-service-wings.png",
-      "hash": "sha256:dd5bf21db2aa9af3ad7fe2b637e4012a3976687aeaff69f8a2cdf3a147131694",
+      "hash": "sha256:b47ab15d589fb98ad702d1f320ac5c6a65d52586c800f54b1051f2f1e987305e",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -916,13 +1093,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/complete-curved-interparcel-bridge-thickness-piers-and-open-rails.png",
-      "hash": "sha256:08d10b7d736a5606e95d3ce12fa78a78dead3915affc1bbfacd7e10bdd2981ea",
+      "hash": "sha256:e4b6e3894a8f673db19af1eae28080d99b203706d0f11362a020ec6495290750",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -954,13 +1139,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/intrinsic-open-hand-fingers-and-bounded-red-palm-inlay.png",
-      "hash": "sha256:eab1ed0dd0ced13ceb853ad0b02b22062816b0452a92d26d39669ae7f79ffbd1",
+      "hash": "sha256:dbed6f78a2d82b14b36f894c50f6f257669e83e4ae1f7b1a0ca62eb5d339b08a",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -992,13 +1185,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:c5af3aa2c2be295526ab8ee61714de0abbe787a5e2a5a2c8e4010b9f9968fea2",
+      "hash": "sha256:b9329528bc9533ee1e0febf98d5b0d464706baf3dc3b8553b11a8ce01a9d6f11",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -1030,13 +1231,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:f48d410646d19900067fb29df18e0d57f7f266f95c760d87dd1c1d41a7e14cf7",
+      "hash": "sha256:04e92cb39b1a2fb161837404a0a05c0e0c70723cc108b2486a10714d2e92545e",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -1068,13 +1277,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:5f807ff22b28cd7843f8efe3c9d30a3ec1bb7ba7c940839918fac1828f99ea06",
+      "hash": "sha256:3ca91e0a3086e226a52abd3ecc75e1e62310830f9885ee97a6e469c18304cd40",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -1106,13 +1323,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:da24ec779aa6cb648424330a9bd500ecc79bd8d00575255fc77246bce41443cb",
+      "hash": "sha256:657bd5e948e3184e5b0aacd3f96f8b3915fca0915392c87222d47a65621c5ecd",
       "state": {
         "assetId": "molen.worldgen.structure.latin_america_memorial",
         "runtimeHash": "sha256:bfa0a1c209c1848d060a0230c40edfc8548d0196e77dfa1cc44ac8e42a0e1d02",
@@ -1144,6 +1369,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

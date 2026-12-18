@@ -1,171 +1,188 @@
 {
-  "reviewedOn": "2026-12-01",
-  "status": "approved-preview",
-  "scope": "Medium-fi exterior",
-  "app": "World Explorer WebGL",
-  "asset": "molen.worldgen.structure.museo_fortabat_buenos_aires",
-  "sourceHash": "sha256:50c8238d344a139a35381da4b06ce10055471fcdd41215fc723a9b0a2916e036",
-  "runtimeHash": "sha256:deaca89c1dd9c8a91e8b24d95b71eb183248440c0c0a7d8d9b0aca313de892cf",
-  "placement": "content/earth/source/placements/69/69y/museo.fortabat.buenos.aires.json",
-  "site": {
+  "reviewedOn": "2026-12-17",
+  "status": "pending",
+  "placementId": "museo.fortabat.buenos.aires",
+  "scope": "Medium-fi exterior and retained World Explorer terrain preview",
+  "placement": {
+    "id": "museo.fortabat.buenos.aires",
+    "title": "Museo Fortabat (Colección de Arte Amalia Lacroze de Fortabat)",
+    "asset": "molen.worldgen.structure.museo_fortabat_buenos_aires",
     "anchor": [
       -58.36499774409019,
       -34.59954820536206
     ],
     "heading": -1.477659971151499,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/53638821",
+    "note": "Approximate viewer exterior fitted to the OpenStreetMap museum outline. The central Olga Cossettini landing meets the existing entrance steps. Geography remains under review at the southern promenade.",
+    "scale": [
+      1.0478412611633368,
+      1,
+      0.6801360552041693
+    ],
     "elevation": 0.4,
-    "datum": "sea-level"
-  },
-  "findings": "The revised dockside apron grounds the gallery and keeps the lower glazing visible. The retained shoreline and public paving remain clear.",
-  "limitations": "The southern approach and apron grade are approximate exterior fit controls.",
-  "terrain": {
-    "sources": [
-      {
-        "address": [
-          15,
-          11071,
-          19744
-        ],
-        "vectorHash": "c92eb18b9464530e23f4a07a9193f7765f70fab66c40293facc9dca2a18b8fe1",
-        "elevationAddress": [
-          15,
-          11071,
-          19744
-        ],
-        "elevationSource": ".artifacts/top-100-landmarks/torre-ypf-placement-next/terrain-source",
-        "elevationSourceHash": "sha256:e3fa987a993ccafe119f84fe22f9ac96bcf7d17a46e43decd487388b582b94ac"
-      }
+    "minLevel": 14,
+    "replaceFootprint": true,
+    "bounds": [
+      -58.36519565612793,
+      -34.600029272746895,
+      -58.36478743522644,
+      -34.59905458127586
     ],
-    "retainedElevationArchive": "sha256:4e295feece115508920e2669dd2e579b9b6418a124af4ecd88e35445705d9890",
-    "worldHash": "sha256:3cc7d23749d7fa1002551abda338ea72ff0a781f680c89ba8e69f78de3320ec5",
-    "terrainHash": "sha256:4e295feece115508920e2669dd2e579b9b6418a124af4ecd88e35445705d9890",
-    "datumMeters": 0.4,
-    "centerApproachControls": [
-      {
-        "model": [
-          -40,
-          -30
+    "mapIdentity": {
+      "osmFeature": "way/53638821",
+      "names": [
+        "Colección de Arte Amalia Lacroze de Fortabat",
+        "Museo Fortabat"
+      ],
+      "maxDistance": 20
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          42.168333952464,
+          10.31058954104269
         ],
-        "coordinate": [
-          -58.36481857313609,
-          -34.59915627014316
+        [
+          -43.39036436807224,
+          11.063782544673499
         ],
-        "ground": 0.308
-      },
-      {
-        "model": [
-          0,
-          -30
+        [
+          -43.30824197879897,
+          -13.603782544673498
         ],
-        "coordinate": [
-          -58.364776032453335,
-          -34.59953115866594
+        [
+          42.63027239440719,
+          -12.85058954104269
+        ]
+      ],
+      "minimumCoverage": 0.97,
+      "basis": "Exact W53638821 retained standard viewer footprint, isolated from docks and neighbor buildings."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -45.7,
+          -13.18
         ],
-        "ground": 0.487
-      },
-      {
-        "model": [
-          40,
-          -30
+        [
+          -45.7,
+          13.82
         ],
-        "coordinate": [
-          -58.364733491770565,
-          -34.599906045496624
+        [
+          48.3,
+          13.82
         ],
-        "ground": 6.217
-      },
-      {
-        "model": [
-          -40,
-          20
-        ],
-        "coordinate": [
-          -58.36518809253086,
-          -34.59918468142964
-        ],
-        "ground": 0.435
-      },
-      {
-        "model": [
-          0,
-          20
-        ],
-        "coordinate": [
-          -58.3651455518481,
-          -34.5995595698242
-        ],
-        "ground": -0.901
-      },
-      {
-        "model": [
-          40,
-          20
-        ],
-        "coordinate": [
-          -58.36510301116533,
-          -34.599934456526626
-        ],
-        "ground": 3.364
-      }
-    ],
-    "scope": "The visual origin follows the north and middle street-side terrain samples. The south rise is capped only within the modeled apron. Background dock and street levels remain approximate."
+        [
+          48.3,
+          -13.18
+        ]
+      ],
+      "preservePaving": true,
+      "minHeight": 0,
+      "basis": "Caps the local retained terrain under the solid museum apron only. The skirt meets the lower dock surface and the cap preserves the area outside the occupied slab."
+    }
   },
-  "footprint": {
-    "retainedId": 35184425727653,
-    "bodyBefore": {
-      "area": 2051.14,
-      "overlapArea": 1282.918,
-      "iou": 57.539
-    },
-    "bodyAfter": {
-      "area": 1461.795,
-      "overlapArea": 1448.981,
-      "iou": 98.286
-    },
-    "mappedLengthAndDepthMeters": [
-      89.852,
-      16.269
-    ],
-    "independentPolygonOverlap": [],
-    "roadCenterlinesInsideApron": [],
-    "maskCoverage": 0.97
-  },
-  "detailLevels": [
+  "sourceHash": "sha256:3295c9e69112f5880f234542ba7c936ace98c8b046228eb76da8df53411572fa",
+  "reviewedViews": [
     {
-      "name": "skyline",
-      "hash": "sha256:4035b8b466579dbb60206216a354c2ab488eb7e936997d170f3513b0e2315dd6",
-      "triangles": 482
+      "run": "archive-baseline",
+      "name": "dique-four-context",
+      "imageHash": "sha256:ce80908dcc2c7ba215d8e51d19eecfe76abd8bdfe24398d1044dfb9abc18a253",
+      "observation": "The silver roof, waterfront curtain and central opening are visible across Dock 4. The south promenade rises above the modeled lower gallery. The quay and neighboring footprints remain visible."
     },
     {
-      "name": "district",
-      "hash": "sha256:64ad9fc913042815e4e7ad70c6609e05fd2df807ab5ab15bbebb00168aa7801b",
-      "triangles": 2208
+      "run": "archive-baseline",
+      "name": "cossettini-walk-and-covered-entry",
+      "imageHash": "sha256:83cdea0b2b1194649c243d6d5a8f2e97960517a35f0e4f07c57b9d6fc660fcb0",
+      "observation": "Water and the opposite quay are visible through the opening, but the inherited sloping ground crosses the lower treads asymmetrically."
     },
     {
-      "name": "street",
-      "hash": "sha256:e892d7f601fd4a73b5659110f2a47b81fd54daaceef707963a407d64fdf80922",
-      "triangles": 4538
+      "run": "archive-baseline",
+      "name": "dockside-lower-glass-and-waterfront-paving",
+      "imageHash": "sha256:467c86c2f1f446cabbc3d129fb16bbe8170da23bd9506e2a655f0c66aaccfc70",
+      "observation": "The two facade levels, quay path and covered passage are visible. The neighboring southern shoulder rises into the same lower facade on the right."
     },
     {
-      "name": "closeup",
-      "hash": "sha256:e892d7f601fd4a73b5659110f2a47b81fd54daaceef707963a407d64fdf80922",
-      "triangles": 4538
+      "run": "archive-baseline",
+      "name": "southern-service-grade-and-vault-end",
+      "imageHash": "sha256:70627fcb68e1a33ea7d2694434e60ecb60d846df3967aa9bf09cf32c415cba4f",
+      "observation": "The ground near the service wall rises unnaturally toward the street and hides lower support. The first material pass leaves the vaulted panels almost invisible from below."
+    },
+    {
+      "run": "archive-arrival",
+      "name": "dique-four-context",
+      "imageHash": "sha256:1813eda4bc254a0edf60c025942a75c8653b591195a6ec9a2370b8cecbf63920",
+      "observation": "The local street trial leaves the dockside silhouette, visible ascent, shoreline and facing neighborhood as before."
+    },
+    {
+      "run": "archive-arrival",
+      "name": "cossettini-walk-and-covered-entry",
+      "imageHash": "sha256:4e5f12e4eba837350f98e8053ec36facf5bd72bbdadfa8da770a642cdf33f3f2",
+      "observation": "The same view now shows a connected landing, all three shallow steps and the two flanking rails. The view remains open across the building."
+    },
+    {
+      "run": "archive-arrival",
+      "name": "dockside-lower-glass-and-waterfront-paving",
+      "imageHash": "sha256:8443810d4e75be20d2e315d225de623d60354b16eb179be28b60dfef47832449",
+      "observation": "Open frontage and dock-facing steps remain visible. The patch changes the street entrance and preserves the waterfront approach."
+    },
+    {
+      "run": "archive-arrival",
+      "name": "southern-service-grade-and-vault-end",
+      "imageHash": "sha256:35536a1be937d7d3d72ea54964faa1c899427951ac44294078982ed6e6d9c3ca",
+      "observation": "The unmodified southern service slope still hides part of the lower surface. Roof, neighboring buildings and the visible route retain their positions."
+    },
+    {
+      "run": "archive-fine",
+      "name": "dique-four-context",
+      "imageHash": "sha256:7a32f05383c64e8198355e75becc46a0a0a94d55aa79ad2cf04327ca14e8a1cb",
+      "observation": "Final model has finer concrete seams across the low dockside masonry. The pale shadings, through-passage, shoreline and surrounding blocks retain their positions."
+    },
+    {
+      "run": "archive-fine",
+      "name": "cossettini-walk-and-covered-entry",
+      "imageHash": "sha256:8c0d36a3175adb1a4e29130e535b0953d834b849a28c9041d63d51b579b22a7a",
+      "observation": "The smaller concrete modules read around both door jambs and across the landing. The step edges, both handrails and water through the centre remain visible with the locally fitted ground."
+    },
+    {
+      "run": "archive-fine",
+      "name": "dockside-lower-glass-and-waterfront-paving",
+      "imageHash": "sha256:0e6552c826a5440ab1aaed26688cacdae4a9824c345e6fd4db7ac24df5b3a30c",
+      "observation": "The shade skin, continuous upper glass, lower glazing and attached terracing stay distinct beside the dock path. The unreshaped southern shoulder still rises into the right side."
+    },
+    {
+      "run": "archive-fine",
+      "name": "southern-service-grade-and-vault-end",
+      "imageHash": "sha256:26674df52b19062d14d6113259b2785f540a2571977593784c38949921c922c0",
+      "observation": "The narrowed concrete seams and translucent vaulted glass read above the solid spine with the real background visible through the glass. The inherited slope still covers part of the southern service wall base."
     }
   ],
-  "frames": [
-    {
-      "name": "dockside-final",
-      "screenshot": ".artifacts/top-100-landmarks/fortabat-exterior-brazil/native-views/museo_fortabat_buenos_aires-trial/dockside-final.png",
-      "browserReceipt": ".artifacts/top-100-landmarks/fortabat-exterior-brazil/native-views/museo_fortabat_buenos_aires-trial/dockside-final.json",
-      "frameHash": "sha256:683de4620721c5ea971c87bda7121a2dbb628250f8aec0897a029b9f29a31faa",
-      "tier": "street"
+  "archiveProtomaps": {
+    "archive": "sha256:df54a9faf123e90ee3811dee031f693c4b4fec0025fa91f9569db3c6cb4d470f",
+    "tile": "sha256:1f6216a32f8d8b32622373b57b8f989760f0a25cf0f4e98f68a37e4c03cf073d",
+    "archiveRelease": "2026-12-08 daily archive"
+  },
+  "archiveTerrarium": {
+    "archive": "sha256:aee587e7e09b1e4e96ba8c0be07f4f480cce959420df8ecbb026d410fec7859e",
+    "rawTile": "e3fa987a993ccafe119f84fe22f9ac96bcf7d17a46e43decd487388b582b94ac",
+    "attribution": "Mapzen; terrain data courtesy of the U.S. Geological Survey"
+  },
+  "coverage": {
+    "model": 0.9597376144801211,
+    "nativeMask": 0.9956213286302416,
+    "cutout": {
+      "removed": [
+        35184425727653
+      ],
+      "preservedCount": 160,
+      "roadsAndWaterUnchanged": true,
+      "restoredOnNoMask": true
     },
-    {
-      "name": "cossettini-final",
-      "screenshot": ".artifacts/top-100-landmarks/fortabat-exterior-brazil/native-views/museo_fortabat_buenos_aires-trial/cossettini-final.png",
-      "browserReceipt": ".artifacts/top-100-landmarks/fortabat-exterior-brazil/native-views/museo_fortabat_buenos_aires-trial/cossettini-final.json",
-      "frameHash": "sha256:f02351c7389c4ef0437cb013da8d8693fcef22f94c4bc62476ccb999395e1f89",
-      "tier": "street"
-    }
-  ]
+    "waterClearanceM": 10.143383156664715
+  },
+  "findings": "Direct OSM way 53638821 v19 and the archived vector cutout confirm the existing preview pose. The native dock views preserve the quay, water, and surrounding blocks, with a continuous central passage. In the unadjusted archived view, uneven ground covers the lower street steps. The bounded Olga Cossettini pad exposes all three treads. Three actual toe samples are 0.661–0.682 m after correction, 0.008–0.029 m below the 0.69 m modeled apron. In a separate runtime grid audit it moved the nearest sampled road or path by at most 0.0024 m across 399 samples. In the unchanged south, the raw terrain rises across the path beside the gallery and obscures the lower edge. The nearby open municipal contours do not resolve the walk. The narrowest tested south correction against filtered open terrain moves a neighboring walking surface by 5.20 m. The Earth preview retains its existing pose and geographic review remains pending for the southern tie.",
+  "limitations": "The dated archive is an approximate preview of the unchanged placed model. The municipal contours leave threshold elevations unresolved. Landings, water level and nearby quay grade are approximate."
 }

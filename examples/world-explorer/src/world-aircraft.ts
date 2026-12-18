@@ -600,6 +600,15 @@ export class WorldAircraft {
   get power(): number {
     return this.inputs.power;
   }
+  get guidedFlight(): boolean {
+    const kind = this.mountedKind;
+    return !!kind && !!this.aircraftData(this.typeId(kind)).spec.guidedFlight;
+  }
+  get help(): string {
+    return this.guidedFlight
+      ? 'I start/stop · S lift · W descend · Z/C power · A/D bank · Q/E turn · Space brake · Zero power to hover · V change view · R exit · Backspace recover'
+      : AIRCRAFT_HELP;
+  }
   groundHeight(x: number, z: number, y?: number): number | undefined {
     if (
       this.elevation !== undefined &&
@@ -818,8 +827,10 @@ export class WorldAircraft {
   key(code: string): void {
     if (!this.mountedKind) return;
     if (code === 'KeyI') this.inputs.engine = !this.inputs.engine;
-    if (code === 'KeyG' && !this.state?.grounded) this.inputs.gear = !this.inputs.gear;
-    if (code === 'KeyF') this.inputs.flaps = !this.inputs.flaps;
+    if ((code === 'KeyG' || code === 'KeyF') && !this.guidedFlight) {
+      if (code === 'KeyG' && !this.state?.grounded) this.inputs.gear = !this.inputs.gear;
+      if (code === 'KeyF') this.inputs.flaps = !this.inputs.flaps;
+    }
     if (code === 'KeyJ' && this.aircraftData(this.typeId(this.mountedKind)).spec.poweredLift)
       this.inputs.thrustVector = ((Math.round((this.inputs.thrustVector ?? 0) * 4) + 1) % 5) / 4;
     if (code === 'KeyM') {
@@ -1129,6 +1140,7 @@ export class WorldAircraft {
       .filter(([, part]) => part.detached)
       .map(([id]) => id.replaceAll('-', ' '));
     const bailOut = this.bailOutMode(s);
+    const hovering = spec.guidedFlight && this.inputs.engine && s.airspeed === 0;
     const alert = s.crashed
       ? `${missing.length ? `Lost ${missing.join(', ')}` : 'Airframe damaged'} — Backspace recover · ${bailOut === 'eject' ? 'Ctrl+J eject' : 'R climb out'}`
       : s.waitingForTerrain
@@ -1158,13 +1170,18 @@ export class WorldAircraft {
                         ? 'FUEL LOW'
                         : this.message ||
                           (s.grounded
-                            ? airplane && s.airspeed >= (kind === 'airliner' ? 65 : 42)
+                            ? spec.airplane && s.airspeed >= (kind === 'airliner' ? 65 : 42)
                               ? // Fast on the wheels with the power off is a landing roll.
                                 this.inputs.power < 0.5
                                 ? 'Rolling — hold Space to brake'
                                 : 'Rotate gently — S'
                               : 'On ground'
-                            : 'Airborne');
+                            : hovering
+                              ? 'Hovering'
+                              : 'Airborne');
+    if (spec.guidedFlight) {
+      return `${spec.label} · ${Math.round(s.airspeed / 0.44704)} mph · ${Math.round(s.altitudeAGL * 3.28084)} ft AGL · Power ${Math.round(this.inputs.power * 100)}% · ${this.inputs.engine ? 'On' : 'Off'} · ${alert}`;
+    }
     const load = airplane && !s.grounded ? `${(s.loadFactor ?? 1).toFixed(1)} g · ` : '';
     const reheat = Math.max(
       0,

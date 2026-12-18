@@ -13,14 +13,22 @@ const plan = JSON.parse(
       ),
     ),
   ),
+  contact = JSON.parse(
+    fs.readFileSync(
+      new URL(
+        '../../../content/worldgen/source/places/69/69y/galileo_galilei_planetarium/terrain-contact-review.json',
+        import.meta.url,
+      ),
+    ),
+  ),
   ref = 'palette:#ffffff';
 const C = {
-  concrete: rgb('c6c3ac'),
-  metal: rgb('b4b9af'),
-  screen: rgb('c7c2aa'),
-  inner: rgb('62685f'),
-  glass: rgb('6c8282'),
-  darkGlass: rgb('566f70'),
+  concrete: rgb('c4c3b9'),
+  metal: rgb('b8bab6'),
+  screen: rgb('c2bfb2'),
+  inner: rgb('626760'),
+  glass: rgb('6c777a'),
+  darkGlass: rgb('556469'),
 };
 const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_plain', roughness: 0.93, metallic: 0 },
@@ -250,6 +258,60 @@ function lower(o, d) {
       }
     }
 }
+function detailedLeg(o, raw, height) {
+  const ring = CW(raw);
+  const midpoint = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const vertex = (p, offset) => [p[0], height(p) + offset, p[1]];
+  for (let i = 0; i < ring.length; i++) {
+    const a = ring[i],
+      b = ring[(i + 1) % ring.length],
+      m = midpoint(a, b);
+    const outward = [-(b[1] - a[1]), 0, b[0] - a[0]];
+    for (const [u, v] of [
+      [a, m],
+      [m, b],
+    ]) {
+      Q(o, 'concrete', [vertex(u, -1.05), vertex(v, -1.05), vertex(v, 0), vertex(u, 0)], outward);
+    }
+  }
+  const indices = earcut(ring.flat());
+  for (let i = 0; i < indices.length; i += 3) {
+    const [a, b, c] = indices.slice(i, i + 3).map((j) => ring[j]);
+    const ab = midpoint(a, b),
+      bc = midpoint(b, c),
+      ca = midpoint(c, a);
+    for (const face of [
+      [a, ab, ca],
+      [ab, b, bc],
+      [ca, bc, c],
+      [ab, bc, ca],
+    ]) {
+      const [x, z] = face.reduce(([sx, sz], [px, pz]) => [sx + px / 3, sz + pz / 3], [0, 0]);
+      const step = 0.015,
+        dx = (height([x + step, z]) - height([x - step, z])) / (2 * step),
+        dz = (height([x, z + step]) - height([x, z - step])) / (2 * step),
+        length = Math.hypot(dx, 1, dz),
+        normal = [-dx / length, 1 / length, -dz / length],
+        uv = face.map(([px, pz]) => [px, pz]);
+      o.addTriangle(
+        'concrete',
+        ref,
+        face.map((p) => vertex(p, 0)),
+        normal,
+        uv,
+        C.concrete,
+      );
+      o.addTriangle(
+        'concrete',
+        ref,
+        face.map((p) => vertex(p, -1.05)),
+        normal.map((axis) => -axis),
+        uv,
+        C.concrete,
+      );
+    }
+  }
+}
 function legs(o, d) {
   for (const leg of plan.legs) {
     let r = leg.outline;
@@ -268,22 +330,60 @@ function legs(o, d) {
     }
     const min = Math.min(...leg.outline.map((p) => Math.hypot(...p))),
       max = Math.max(...leg.outline.map((p) => Math.hypot(...p))),
+      tipHeight = contact.feet[leg.id].tipTopY,
       height = (p) => {
-        const t = Math.max(0, Math.min(1, (max - Math.hypot(...p)) / (max - min)));
-        return 0.35 + 6.45 * Math.sin((t * Math.PI) / 2);
+        const inset = max - Math.hypot(...p);
+        const t = Math.max(0, Math.min(1, inset / (max - min)));
+        const nearTip = Math.max(0, 1 - inset / 7);
+        const blend = nearTip * nearTip * (3 - 2 * nearTip);
+        return 0.35 + 6.45 * Math.sin((t * Math.PI) / 2) + (tipHeight - 0.35) * blend;
       };
-    solid(o, 'concrete', r, (p) => height(p) - 1.05, height);
+    if (d === 3) detailedLeg(o, r, height);
+    else solid(o, 'concrete', r, (p) => height(p) - 1.05, height);
   }
 }
 function entrance(o, d) {
   solid(o, 'concrete', plan.bridge, -0.32, 0);
+  const pier = [
+    [-11.5, 20.7],
+    [-7.3, 21.12],
+    [-7.55, 22.55],
+    [-11.7, 22.14],
+  ];
+  solid(o, 'concrete', pier, -3.2, -0.71);
+  const shoulder = pier.map(([x, z]) => [x + (x + 9.5) * 0.17, z + (z - 21.62) * 0.42]);
+  for (let i = 0; i < pier.length; i++) {
+    const j = (i + 1) % pier.length,
+      a = pier[i],
+      b = pier[j],
+      c = shoulder[j],
+      e = shoulder[i];
+    Q(
+      o,
+      'concrete',
+      [
+        [a[0], -0.71, a[1]],
+        [b[0], -0.71, b[1]],
+        [c[0], -0.31, c[1]],
+        [e[0], -0.31, e[1]],
+      ],
+      [b[1] - a[1], 0, a[0] - b[0]],
+    );
+  }
   if (d === 0) return;
   const r = plan.bridge;
+  const isApproach = (p) => Math.hypot(p[0] - plan.approach[0], p[1] - plan.approach[1]) < 0.01;
+  const setBack = (a, b) => {
+    const t = 1.15 / Math.hypot(b[0] - a[0], b[1] - a[1]);
+    return a.map((p, i) => p + t * (b[i] - p));
+  };
   for (let i = 0; i < r.length; i++) {
-    const a = r[i],
-      b = r[(i + 1) % r.length];
-    if (Math.min(Math.hypot(...a), Math.hypot(...b)) < 18) continue;
-    const L = Math.hypot(b[0] - a[0], b[1] - a[1]),
+    const start = r[i],
+      end = r[(i + 1) % r.length];
+    if (Math.min(Math.hypot(...start), Math.hypot(...end)) < 18) continue;
+    const a = isApproach(start) ? setBack(start, end) : start,
+      b = isApproach(end) ? setBack(end, start) : end,
+      L = Math.hypot(b[0] - a[0], b[1] - a[1]),
       n = Math.max(1, Math.round(L / 1.8));
     beam(o, 'metal', [a[0], 0.98, a[1]], [b[0], 0.98, b[1]], 0.05, 0.05, C.metal);
     for (let j = 0; j <= n; j++) {
@@ -311,7 +411,8 @@ function dome(o, d) {
       spring + r * Math.sin(phi),
       r * Math.cos(phi) * Math.sin(a),
     ],
-    innerR = d === 0 ? R : R - 0.16;
+    innerR = d === 0 ? R : R - 0.16,
+    skylineColor = C.inner.map((shade, i) => shade * 0.8 + C.screen[i] * 0.2);
   for (let j = 0; j < bands; j++)
     for (let i = 0; i < segments; i++) {
       const a = (i * 2 * Math.PI) / segments,
@@ -320,7 +421,8 @@ function dome(o, d) {
         g = ((j + 1) * Math.PI) / 2 / bands,
         pts = [P(f, a, innerR), P(f, b, innerR), P(g, b, innerR), P(g, a, innerR)],
         n = pts[0].map((v, k) => v - (k === 1 ? spring : 0));
-      Q(o, d === 0 ? 'screen' : 'inner', pts, n);
+      if (d === 0) Q(o, 'screen', pts, n, skylineColor);
+      else Q(o, 'inner', pts, n);
     }
   if (d === 0) return;
   const N = [0, 20, 64, 144][d],
@@ -397,9 +499,7 @@ export const galileoPlanetariumModel = {
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',
-  groundContactBasis:
-    plan.geometryBasis +
-    ' Independent160mrelief frozen at nativeouterbridgevertex beforegeometry; exactbasement/grade/legfeet/hostcontactunverified.',
+  groundContactBasis: `${contact.legRule} ${contact.scope}`,
   runtimeLodOverlay: {
     module: 'packages/worldgen/scripts/structure-galileo-galilei-planetarium.mjs',
     level: 'skyline',
@@ -417,6 +517,6 @@ export const galileoPlanetariumModel = {
     'Outer gallery native28vertexplan,26vertexdomecontrol, lower18vertexglasspart, fullthreecurvedlegplans and13vertexintrinsicentrancebridge retained atnormaldetail. Skyline simplifiescircleandlegs within stated1.1merror. Coarseheighttags preservedraw; hemisphere22.15mtop/10.4mspring/~11.75mradius andlegcurve/section/Vglazedstairs/groundcore/basementsection approximate. Interiorprojectiondiameter20m is notoutergallerydiameter.',
     'Visible lowerVglazing is vertical in its original nativeplan, with photo-basedlowedgeprofiles anddiagonalconcreteframes. Groundfoyerwalls set15percentinsideandbasement/ownentryflooruseuppergalleryprojectiontojoinnativebridge; hiddenplan/sectionestimates,notasurveyofallfloorplans. No interiors/exhibits/meteorites/statues/gardens/lake/externalpublicpaths/otherbuildings orwhole-siteslab. Ownentrybridge footprintisnative; exactlevel/railmotif/supports andconcealedrearentrydetails estimated.',
     'Diamondouterdome rebuilt as intersecting thinmetalstripgeometry withrealapertures over a separateopaqueinnerhemisphere. It is an architectural mediumfi approximation, not exact panel/fastener/LEDcensus. Closeup144stripfamilieseachway, lowerlevelsreducepattern; skylineaverageclosedoutertone preservesradius/silhouette.',
-    'Original160m81x81Terrariumfield/6561values/2tiles/heightPNGfrozenbeforegeometry atnativeouterbridgepoint. RawDEMmayblurvegetation/buildingorvoids; no flattening/earthcut/fittedslab. Exactownbasement/legcontactcompatiblelivehostterrainnotverified; previewonly,replaceFootprint=false.',
+    'The three existing leg perimeter rings keep their exact horizontal controls and their lower profiles meet independently reconstructed review grade. The tapered entry pier follows the visible architecture in the licensed photograph. Its depth and the lightwell extents are approximate. The bridge datum, original terrain and preview-only placement are retained.',
   ],
 };

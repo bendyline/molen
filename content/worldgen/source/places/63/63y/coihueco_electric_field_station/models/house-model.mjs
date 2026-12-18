@@ -205,10 +205,11 @@ export function buildHouse(o, _f, lod = 3) {
       );
     }
   }
+  const supportHeight = P.boxBottom - 0.025 / 2;
   for (const dx of [-0.3, 0.3]) {
     strut(o, 'steel', [x + dx, 0.08, -0.9], [x + dx, 0.95, 0.25], 0.025);
     strut(o, 'steel', [x + dx, 0.08, 0.85], [x + dx, 0.95, 0.25], 0.025);
-    strut(o, 'steel', [x + dx, 0.1, 0.1], [x + dx, 0.1, 0.85], 0.025);
+    strut(o, 'steel', [x + dx, supportHeight, 0.1], [x + dx, supportHeight, 0.85], 0.025);
   }
   if (P.hasRadioDish) {
     const dish = (y, z) => [
@@ -216,8 +217,12 @@ export function buildHouse(o, _f, lod = 3) {
       y,
       z,
     ];
-    if (lod === 0) box(o, 'steel', -0.46, 0, 0.045, 0.58, 0.84, 1.66);
-    else {
+    if (lod === 0) {
+      const hub = dish(1.25, 0);
+      for (const [y, z] of [[0.83, 0], [1.67, 0], [1.25, -0.3], [1.25, 0.3]]) {
+        strut(o, 'steel', hub, dish(y, z), 0.02);
+      }
+    } else {
       const count = [0, 3, 5, 7][lod],
         steps = [0, 6, 8, 10][lod];
       for (const flip of [false, true])
@@ -232,22 +237,23 @@ export function buildHouse(o, _f, lod = 3) {
             last = q;
           }
         }
-      for (let j = 0; j < 20; j++) {
-        const a = (j * 2 * Math.PI) / 20,
-          b = ((j + 1) * 2 * Math.PI) / 20;
-        strut(
-          o,
-          'steel',
-          dish(1.25 + 0.42 * Math.cos(a), 0.3 * Math.sin(a)),
-          dish(1.25 + 0.42 * Math.cos(b), 0.3 * Math.sin(b)),
-          0.018,
-        );
-      }
+    }
+    const rimSegments = lod === 0 ? 8 : 20;
+    for (let j = 0; j < rimSegments; j++) {
+      const a = (j * 2 * Math.PI) / rimSegments,
+        b = ((j + 1) * 2 * Math.PI) / rimSegments;
+      strut(
+        o,
+        'steel',
+        dish(1.25 + 0.42 * Math.cos(a), 0.3 * Math.sin(a)),
+        dish(1.25 + 0.42 * Math.cos(b), 0.3 * Math.sin(b)),
+        lod === 0 ? 0.028 : 0.018,
+      );
     }
     strut(o, 'steel', [0, 1.25, 0], [-0.4, 1.25, 0], 0.04);
     if (lod >= 1) {
-      strut(o, 'steel', [-0.4, 0.86, 0], [-0.73, 1.25, 0], 0.016);
-      strut(o, 'steel', [-0.4, 1.64, 0], [-0.73, 1.25, 0], 0.016);
+      strut(o, 'steel', dish(0.83, 0), [-0.73, 1.25, 0], 0.016);
+      strut(o, 'steel', dish(1.67, 0), [-0.73, 1.25, 0], 0.016);
       box(o, 'casing', -0.74, 0, 0.09, 0.08, 1.21, 1.29);
       box(o, 'casing', -0.05, 0, 0.07, 0.07, 0.78, 0.96);
     }

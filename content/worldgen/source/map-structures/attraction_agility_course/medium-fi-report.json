@@ -4,10 +4,10 @@
   "assetId": "molen.worldgen.structure.attraction_agility_course",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.attraction_agility_course",
-    "runtimeHash": "sha256:53bb636e9f4afa35ac3a78f10f5e24da81b6d7e58096c35e1905facdccf4c6e0"
+    "runtimeHash": "sha256:5acc70818d7ec8c4fd464fdacf717c1951d911579eef255a4e4de39aa234afd5"
   },
-  "sourceHash": "sha256:0fb4fe06f9cf2b94bb568b5aec7e66c680050a23b4867a1d3fed85088cb9fd56",
-  "runtimeHash": "sha256:53bb636e9f4afa35ac3a78f10f5e24da81b6d7e58096c35e1905facdccf4c6e0",
+  "sourceHash": "sha256:49968cd7d582295af689b87258151742e41d9f95af0d1efc0e56328febb104d9",
+  "runtimeHash": "sha256:5acc70818d7ec8c4fd464fdacf717c1951d911579eef255a4e4de39aa234afd5",
   "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
   "rig": {
     "palette": {
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,21 +42,21 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:a2b36877e451c64c2355a69276f9bcbda6b9937bef8f7bdd8ad01a86f4a4ea3b",
-      "bytes": 37600,
-      "gzipBytes": 14082,
+      "hash": "sha256:54e7d25a0859c9e6601baee69c93f0ecf794d5c38091f2ea879bb80e0c647ba5",
+      "bytes": 37616,
+      "gzipBytes": 14088,
       "triangles": 1000,
-      "cpuBytes": 36512,
-      "gpuBytes": 36512,
+      "cpuBytes": 36528,
+      "gpuBytes": 36528,
       "errorMeters": 0.15989362295480686,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:1877d0226ec70ea76a50f5138b1770662a326ded9098a8ec2c66e8ada83d9c9a",
+      "hash": "sha256:e40061a9b64f0c8047c87596fd5c28d99e7f50e5130a7fc3892659f348f0dcb7",
       "bytes": 413492,
-      "gzipBytes": 84484,
+      "gzipBytes": 84407,
       "triangles": 3998,
       "cpuBytes": 408720,
       "gpuBytes": 408720,
@@ -59,9 +66,9 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:839ff2cddf4158661c1278b6b25099b1ba2cba351d63d888f6268d5a0256338a",
+      "hash": "sha256:4a7da6a406983d8001b3ae759a60d35c2b12e97beec24645fba487fad4bfe9bc",
       "bytes": 597096,
-      "gzipBytes": 118042,
+      "gzipBytes": 118160,
       "triangles": 6956,
       "cpuBytes": 594672,
       "gpuBytes": 594672,
@@ -71,9 +78,9 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:839ff2cddf4158661c1278b6b25099b1ba2cba351d63d888f6268d5a0256338a",
+      "hash": "sha256:4a7da6a406983d8001b3ae759a60d35c2b12e97beec24645fba487fad4bfe9bc",
       "bytes": 597096,
-      "gzipBytes": 118042,
+      "gzipBytes": 118160,
       "triangles": 6956,
       "cpuBytes": 594672,
       "gpuBytes": 594672,
@@ -88,11 +95,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:c05e21a74e0f160c16d24f874eeb904d445ffc24d3b3d1875fe2a8b4ddf5b047",
+      "hash": "sha256:476d477c4585dc3030bbafe391c143471464e841539bd1228abdbf1d6c758145",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_agility_course",
-        "runtimeHash": "sha256:53bb636e9f4afa35ac3a78f10f5e24da81b6d7e58096c35e1905facdccf4c6e0",
-        "lodHash": "sha256:839ff2cddf4158661c1278b6b25099b1ba2cba351d63d888f6268d5a0256338a",
+        "runtimeHash": "sha256:5acc70818d7ec8c4fd464fdacf717c1951d911579eef255a4e4de39aa234afd5",
+        "lodHash": "sha256:4a7da6a406983d8001b3ae759a60d35c2b12e97beec24645fba487fad4bfe9bc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -136,11 +143,11 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:6e616ad493697a9c96c4d6dce6e1f3681e654fb3fb73daf5affc4b4cad352c3b",
+      "hash": "sha256:617da4fea2a08d407f95a2d01aff216532b655949274bc9d1a05efd082d128a7",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_agility_course",
-        "runtimeHash": "sha256:53bb636e9f4afa35ac3a78f10f5e24da81b6d7e58096c35e1905facdccf4c6e0",
-        "lodHash": "sha256:839ff2cddf4158661c1278b6b25099b1ba2cba351d63d888f6268d5a0256338a",
+        "runtimeHash": "sha256:5acc70818d7ec8c4fd464fdacf717c1951d911579eef255a4e4de39aa234afd5",
+        "lodHash": "sha256:4a7da6a406983d8001b3ae759a60d35c2b12e97beec24645fba487fad4bfe9bc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -184,11 +191,11 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:4e136fb8fc98ec92a06847607728681c14adf96c649002b76d7958d1643dcde5",
+      "hash": "sha256:462c397ff45b8f8df4bd747be969bb085907e923513a169a8a8bdbda091d0a65",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_agility_course",
-        "runtimeHash": "sha256:53bb636e9f4afa35ac3a78f10f5e24da81b6d7e58096c35e1905facdccf4c6e0",
-        "lodHash": "sha256:839ff2cddf4158661c1278b6b25099b1ba2cba351d63d888f6268d5a0256338a",
+        "runtimeHash": "sha256:5acc70818d7ec8c4fd464fdacf717c1951d911579eef255a4e4de39aa234afd5",
+        "lodHash": "sha256:4a7da6a406983d8001b3ae759a60d35c2b12e97beec24645fba487fad4bfe9bc",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -232,11 +239,11 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:e653040d089172a548aa1dc8872e210870ae6fb0ee70f6f106ef6edbddfebc62",
+      "hash": "sha256:278876ee4610d6eda9d57fd044355bd795df698a177d2e49a50e988f8c488484",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_agility_course",
-        "runtimeHash": "sha256:53bb636e9f4afa35ac3a78f10f5e24da81b6d7e58096c35e1905facdccf4c6e0",
-        "lodHash": "sha256:839ff2cddf4158661c1278b6b25099b1ba2cba351d63d888f6268d5a0256338a",
+        "runtimeHash": "sha256:5acc70818d7ec8c4fd464fdacf717c1951d911579eef255a4e4de39aa234afd5",
+        "lodHash": "sha256:4a7da6a406983d8001b3ae759a60d35c2b12e97beec24645fba487fad4bfe9bc",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -280,11 +287,11 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:641b77a3cda73bc9d5561005031ee66b3af5e3a00e9927170ef542124f737b65",
+      "hash": "sha256:6acd8ec9999a6993c3afbcbb2e4010eda9840a1033c6f4a0547b200f5526ae03",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_agility_course",
-        "runtimeHash": "sha256:53bb636e9f4afa35ac3a78f10f5e24da81b6d7e58096c35e1905facdccf4c6e0",
-        "lodHash": "sha256:1877d0226ec70ea76a50f5138b1770662a326ded9098a8ec2c66e8ada83d9c9a",
+        "runtimeHash": "sha256:5acc70818d7ec8c4fd464fdacf717c1951d911579eef255a4e4de39aa234afd5",
+        "lodHash": "sha256:e40061a9b64f0c8047c87596fd5c28d99e7f50e5130a7fc3892659f348f0dcb7",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -328,11 +335,11 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:bfe3e8ce91d297401b246f2e9935b2039483558530fb951b844475e79afebfb3",
+      "hash": "sha256:3ec3fd94aed493475826c265bd2ad627ab01d963f68d5e61ef213a48291bc6b7",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_agility_course",
-        "runtimeHash": "sha256:53bb636e9f4afa35ac3a78f10f5e24da81b6d7e58096c35e1905facdccf4c6e0",
-        "lodHash": "sha256:1877d0226ec70ea76a50f5138b1770662a326ded9098a8ec2c66e8ada83d9c9a",
+        "runtimeHash": "sha256:5acc70818d7ec8c4fd464fdacf717c1951d911579eef255a4e4de39aa234afd5",
+        "lodHash": "sha256:e40061a9b64f0c8047c87596fd5c28d99e7f50e5130a7fc3892659f348f0dcb7",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -376,11 +383,11 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:89b1ba59e0006af80ef72b438f5000562d803e83edd50bad498ec4fe2ee79989",
+      "hash": "sha256:291c442eec57770a0bb4e823524e614341198b2ea19378026c107dbde960a4a8",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_agility_course",
-        "runtimeHash": "sha256:53bb636e9f4afa35ac3a78f10f5e24da81b6d7e58096c35e1905facdccf4c6e0",
-        "lodHash": "sha256:1877d0226ec70ea76a50f5138b1770662a326ded9098a8ec2c66e8ada83d9c9a",
+        "runtimeHash": "sha256:5acc70818d7ec8c4fd464fdacf717c1951d911579eef255a4e4de39aa234afd5",
+        "lodHash": "sha256:e40061a9b64f0c8047c87596fd5c28d99e7f50e5130a7fc3892659f348f0dcb7",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -424,11 +431,11 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:2f5453235789a949282aabc8eb33673b90ae510add4cad75469d1bac3e418b68",
+      "hash": "sha256:7bba78861f4a77945d6b2ba8b24f14b8490136e43438f9b1b6e5465bc9c48914",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_agility_course",
-        "runtimeHash": "sha256:53bb636e9f4afa35ac3a78f10f5e24da81b6d7e58096c35e1905facdccf4c6e0",
-        "lodHash": "sha256:1877d0226ec70ea76a50f5138b1770662a326ded9098a8ec2c66e8ada83d9c9a",
+        "runtimeHash": "sha256:5acc70818d7ec8c4fd464fdacf717c1951d911579eef255a4e4de39aa234afd5",
+        "lodHash": "sha256:e40061a9b64f0c8047c87596fd5c28d99e7f50e5130a7fc3892659f348f0dcb7",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -472,11 +479,11 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:dd0c771a8037c316e182aa9d7eb71df7d95058450916994d0ba7b1e20ef5f823",
+      "hash": "sha256:872f48cc7bb83f7b3556c1ad54a93aca07b7ba5b683b3c7e648a88a06a292bd3",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_agility_course",
-        "runtimeHash": "sha256:53bb636e9f4afa35ac3a78f10f5e24da81b6d7e58096c35e1905facdccf4c6e0",
-        "lodHash": "sha256:a2b36877e451c64c2355a69276f9bcbda6b9937bef8f7bdd8ad01a86f4a4ea3b",
+        "runtimeHash": "sha256:5acc70818d7ec8c4fd464fdacf717c1951d911579eef255a4e4de39aa234afd5",
+        "lodHash": "sha256:54e7d25a0859c9e6601baee69c93f0ecf794d5c38091f2ea879bb80e0c647ba5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -520,11 +527,11 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b026428848d4b1dc8820e2ec8dd7c02486ba74aa20f39ba31c276efb1203695c",
+      "hash": "sha256:980a0948836dae5fe305f013649196edec3017c3a01326a2b5a4579c72b656fc",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_agility_course",
-        "runtimeHash": "sha256:53bb636e9f4afa35ac3a78f10f5e24da81b6d7e58096c35e1905facdccf4c6e0",
-        "lodHash": "sha256:a2b36877e451c64c2355a69276f9bcbda6b9937bef8f7bdd8ad01a86f4a4ea3b",
+        "runtimeHash": "sha256:5acc70818d7ec8c4fd464fdacf717c1951d911579eef255a4e4de39aa234afd5",
+        "lodHash": "sha256:54e7d25a0859c9e6601baee69c93f0ecf794d5c38091f2ea879bb80e0c647ba5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -568,11 +575,11 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:f71ba0ae74357dce431d33ce5479f5fd0b25d9c279d38ef9c78454eeebb0c317",
+      "hash": "sha256:21e25fa21fe83a71385d97a6c8bea50a972affd0290eb827f82d072a99896d51",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_agility_course",
-        "runtimeHash": "sha256:53bb636e9f4afa35ac3a78f10f5e24da81b6d7e58096c35e1905facdccf4c6e0",
-        "lodHash": "sha256:a2b36877e451c64c2355a69276f9bcbda6b9937bef8f7bdd8ad01a86f4a4ea3b",
+        "runtimeHash": "sha256:5acc70818d7ec8c4fd464fdacf717c1951d911579eef255a4e4de39aa234afd5",
+        "lodHash": "sha256:54e7d25a0859c9e6601baee69c93f0ecf794d5c38091f2ea879bb80e0c647ba5",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -616,11 +623,11 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:8025dc57348ff931f9768a1f41543bd3aa22e1b47b52c83ca2a4d8a6267e61ea",
+      "hash": "sha256:3cc69ae6da9343a8f4ce0dbcd08812db2111dd8272ac23886f66c17531e662ec",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_agility_course",
-        "runtimeHash": "sha256:53bb636e9f4afa35ac3a78f10f5e24da81b6d7e58096c35e1905facdccf4c6e0",
-        "lodHash": "sha256:a2b36877e451c64c2355a69276f9bcbda6b9937bef8f7bdd8ad01a86f4a4ea3b",
+        "runtimeHash": "sha256:5acc70818d7ec8c4fd464fdacf717c1951d911579eef255a4e4de39aa234afd5",
+        "lodHash": "sha256:54e7d25a0859c9e6601baee69c93f0ecf794d5c38091f2ea879bb80e0c647ba5",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -664,11 +671,11 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:14502077ed3270030bd666caf17e648d41af6c4c9a4cad540c34e2fb3fb8e1c1",
+      "hash": "sha256:600e7b98032fc66a44505d8bcb748be822e1b00aab30301922690b174088f25f",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_agility_course",
-        "runtimeHash": "sha256:53bb636e9f4afa35ac3a78f10f5e24da81b6d7e58096c35e1905facdccf4c6e0",
-        "lodHash": "sha256:a2b36877e451c64c2355a69276f9bcbda6b9937bef8f7bdd8ad01a86f4a4ea3b",
+        "runtimeHash": "sha256:5acc70818d7ec8c4fd464fdacf717c1951d911579eef255a4e4de39aa234afd5",
+        "lodHash": "sha256:54e7d25a0859c9e6601baee69c93f0ecf794d5c38091f2ea879bb80e0c647ba5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -712,11 +719,11 @@
     },
     {
       "path": "medium-fi/eye-30m.png",
-      "hash": "sha256:d3f468cf4a199f26ac68e798234e150e04fb7fce5c0580d235c8dd85632d5f4f",
+      "hash": "sha256:946a8d34f96301fbd17aa2a47de83f76aeb1a49ab697778f4e7a73b33ab9ff08",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_agility_course",
-        "runtimeHash": "sha256:53bb636e9f4afa35ac3a78f10f5e24da81b6d7e58096c35e1905facdccf4c6e0",
-        "lodHash": "sha256:839ff2cddf4158661c1278b6b25099b1ba2cba351d63d888f6268d5a0256338a",
+        "runtimeHash": "sha256:5acc70818d7ec8c4fd464fdacf717c1951d911579eef255a4e4de39aa234afd5",
+        "lodHash": "sha256:4a7da6a406983d8001b3ae759a60d35c2b12e97beec24645fba487fad4bfe9bc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -760,11 +767,11 @@
     },
     {
       "path": "medium-fi/a-frame.png",
-      "hash": "sha256:8b00d26864f9812865d90b9248f5ca5763b5eaf893c177a285897b664d994dc0",
+      "hash": "sha256:586692a2189049572b52b054493f815d9f76e1d74c924df0d4b6ec93a2b082f8",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_agility_course",
-        "runtimeHash": "sha256:53bb636e9f4afa35ac3a78f10f5e24da81b6d7e58096c35e1905facdccf4c6e0",
-        "lodHash": "sha256:839ff2cddf4158661c1278b6b25099b1ba2cba351d63d888f6268d5a0256338a",
+        "runtimeHash": "sha256:5acc70818d7ec8c4fd464fdacf717c1951d911579eef255a4e4de39aa234afd5",
+        "lodHash": "sha256:4a7da6a406983d8001b3ae759a60d35c2b12e97beec24645fba487fad4bfe9bc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -807,12 +814,60 @@
       }
     },
     {
-      "path": "medium-fi/aerial-300m.png",
-      "hash": "sha256:cb05b2aba2d2dd81048894dddc10bb8b0ad8616db5514bc1fc3d50b8357a37c0",
+      "path": "medium-fi/tunnel-mouth.png",
+      "hash": "sha256:1b2f6f2590acdade80b7048df32400410fa5d5838067530288da6347c7645c45",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_agility_course",
-        "runtimeHash": "sha256:53bb636e9f4afa35ac3a78f10f5e24da81b6d7e58096c35e1905facdccf4c6e0",
-        "lodHash": "sha256:a2b36877e451c64c2355a69276f9bcbda6b9937bef8f7bdd8ad01a86f4a4ea3b",
+        "runtimeHash": "sha256:5acc70818d7ec8c4fd464fdacf717c1951d911579eef255a4e4de39aa234afd5",
+        "lodHash": "sha256:4a7da6a406983d8001b3ae759a60d35c2b12e97beec24645fba487fad4bfe9bc",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 14612,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          -9.85,
+          0.65,
+          -3.65
+        ],
+        "lookAt": [
+          -8.88,
+          0.3,
+          -1.15
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.siding_lap": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.shingle_asphalt": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.generic.house",
+        "contextScale": 0.35,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/aerial-300m.png",
+      "hash": "sha256:99c56428db44f1b4c1fe7c400935b9a4dda9bbf0794e082494fc671ba270bede",
+      "state": {
+        "assetId": "molen.worldgen.structure.attraction_agility_course",
+        "runtimeHash": "sha256:5acc70818d7ec8c4fd464fdacf717c1951d911579eef255a4e4de39aa234afd5",
+        "lodHash": "sha256:54e7d25a0859c9e6601baee69c93f0ecf794d5c38091f2ea879bb80e0c647ba5",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -856,11 +911,11 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:2fbfd4ea9e330294f9eac698ac2754760ff7e1288ee687db3dc71b1e1341a46d",
+      "hash": "sha256:485c6c2405acdf7a26e0cf641aa379df0cf95ffd970aca6f69f58b6287b2fcbe",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_agility_course",
-        "runtimeHash": "sha256:53bb636e9f4afa35ac3a78f10f5e24da81b6d7e58096c35e1905facdccf4c6e0",
-        "lodHash": "sha256:a2b36877e451c64c2355a69276f9bcbda6b9937bef8f7bdd8ad01a86f4a4ea3b",
+        "runtimeHash": "sha256:5acc70818d7ec8c4fd464fdacf717c1951d911579eef255a4e4de39aa234afd5",
+        "lodHash": "sha256:54e7d25a0859c9e6601baee69c93f0ecf794d5c38091f2ea879bb80e0c647ba5",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -904,11 +959,11 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:bfe3e8ce91d297401b246f2e9935b2039483558530fb951b844475e79afebfb3",
+      "hash": "sha256:3ec3fd94aed493475826c265bd2ad627ab01d963f68d5e61ef213a48291bc6b7",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_agility_course",
-        "runtimeHash": "sha256:53bb636e9f4afa35ac3a78f10f5e24da81b6d7e58096c35e1905facdccf4c6e0",
-        "lodHash": "sha256:1877d0226ec70ea76a50f5138b1770662a326ded9098a8ec2c66e8ada83d9c9a",
+        "runtimeHash": "sha256:5acc70818d7ec8c4fd464fdacf717c1951d911579eef255a4e4de39aa234afd5",
+        "lodHash": "sha256:e40061a9b64f0c8047c87596fd5c28d99e7f50e5130a7fc3892659f348f0dcb7",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -952,11 +1007,11 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:4c4605f46a042ed2a343e4d7c639b798d2c32bb8740f3f2a2a33daa3be87e4c9",
+      "hash": "sha256:6da9bc680b9ce139bff7bd4057bf9497d7628b198bca4c0f7b3df75732c3815a",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_agility_course",
-        "runtimeHash": "sha256:53bb636e9f4afa35ac3a78f10f5e24da81b6d7e58096c35e1905facdccf4c6e0",
-        "lodHash": "sha256:839ff2cddf4158661c1278b6b25099b1ba2cba351d63d888f6268d5a0256338a",
+        "runtimeHash": "sha256:5acc70818d7ec8c4fd464fdacf717c1951d911579eef255a4e4de39aa234afd5",
+        "lodHash": "sha256:4a7da6a406983d8001b3ae759a60d35c2b12e97beec24645fba487fad4bfe9bc",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -1000,11 +1055,11 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:632bc107b6ee7afd6dc2f172ea29efcec0169e69d73a7a3d006bdc7d139333a0",
+      "hash": "sha256:81f6d59b5d7faa148a356f6c7b498c2079fdcef10833877abdd82a7915b73e83",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_agility_course",
-        "runtimeHash": "sha256:53bb636e9f4afa35ac3a78f10f5e24da81b6d7e58096c35e1905facdccf4c6e0",
-        "lodHash": "sha256:839ff2cddf4158661c1278b6b25099b1ba2cba351d63d888f6268d5a0256338a",
+        "runtimeHash": "sha256:5acc70818d7ec8c4fd464fdacf717c1951d911579eef255a4e4de39aa234afd5",
+        "lodHash": "sha256:4a7da6a406983d8001b3ae759a60d35c2b12e97beec24645fba487fad4bfe9bc",
         "level": "closeup",
         "distance": "block",
         "time": "noon",

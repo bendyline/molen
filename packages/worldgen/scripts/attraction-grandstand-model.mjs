@@ -204,7 +204,7 @@ function canopy(out) {
   // Pressed trapezoidal folds run downhill. Each station shares its edge with the
   // next, so the eave and the underside have the same corrugated silhouette.
   const width = 18.48,
-    folds = 70,
+    folds = 68,
     skin = 0.036;
   const stations = [[-width / 2, 0]];
   for (let i = 0; i < folds; i++) {

@@ -71,7 +71,7 @@ export async function auditAnimationCoverage({ runtime = false } = {}) {
           fixed =
             spec.model === 'helicopter'
               ? spec.helicopter?.fixedGear !== false
-              : !!spec.airplane?.fixedGear;
+              : !!spec.guidedFlight || !!spec.airplane?.fixedGear;
         for (const name of actuators)
           if (!channels.has(name)) issues.push(`Unbound actuator: ${name}`);
         if (runtime) {
@@ -108,12 +108,22 @@ export async function auditAnimationCoverage({ runtime = false } = {}) {
         if (kind === 'vehicles' && !open && !actuators.some((n) => n.startsWith('door')))
           issues.push('Missing doors');
         if (kind === 'aircraft') {
-          if (!visual.rotors.length) issues.push('Missing propeller/rotor/turbine');
+          if (spec.guidedFlight) {
+            if (
+              !Object.entries(visual.animation?.sources ?? {}).some(
+                ([name, field]) =>
+                  channels.has(name) &&
+                  field.component === 'aircraftState' &&
+                  field.path[0] === 'rotorAngle',
+              )
+            )
+              issues.push('Missing drive animation');
+          } else if (!visual.rotors.length) issues.push('Missing propeller/rotor/turbine');
           for (const rotor of visual.rotors)
             if (!names.includes(rotor.node)) issues.push(`Missing rotor: ${rotor.node}`);
           if (!fixed && !channels.has('gear') && !channels.has('gearPosition'))
             issues.push('Missing retractable gear binding');
-          if (spec.model === 'airplane') {
+          if (spec.airplane) {
             if (!visual.flaps.length && !channels.has('flapPosition') && !channels.has('flaps'))
               issues.push('Missing flaps');
             if (!visual.ailerons.length && !channels.has('rollInput'))

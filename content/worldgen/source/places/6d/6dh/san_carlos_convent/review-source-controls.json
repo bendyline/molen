@@ -1,0 +1,247 @@
+{
+  "format": "molen/structure-source-review@1",
+  "date": "2026-12-17",
+  "representedDate": "2011-01-11",
+  "map": {
+    "verifiedRelation": 1475937,
+    "version": 8,
+    "ways": {
+      "104218374": 6,
+      "104218377": 2,
+      "104218379": 2,
+      "104218380": 2,
+      "104218381": 2,
+      "104218383": 5
+    },
+    "maxLocalProjectionResidualM": 0,
+    "licence": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "rights": "https://www.openstreetmap.org/copyright",
+    "liveRecord": {
+      "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-60.734,-32.748,-60.729,-32.743",
+      "sha256": "sha256:05e6a055d4038237427f4c348ee75cedd7d59258a9665002c80a512fcc2d5264"
+    },
+    "limitations": "Current mapped topology fixes the review footprint. The survey date of the exact 2011 ground footprint is unknown."
+  },
+  "terrain": {
+    "datumMeters": 33.8974,
+    "count": 16641,
+    "maxGridDifferenceMeters": 0.00004999899154256582,
+    "pixelGroundSpacingMeters": 4.018098916469864,
+    "rawTiles": [
+      {
+        "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/10855/19541.png",
+        "sha256": "sha256:d55efdd19280eb541610360dd159d6085a7a4abe027eea367dc0aa94ad29332f",
+        "zoom": 15,
+        "x": 10855,
+        "y": 19541,
+        "path": "terrain-sources/terrarium-15-10855-19541.png"
+      },
+      {
+        "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/10856/19541.png",
+        "sha256": "sha256:70f176c9935e06b8360ac9c524c362356ee4b68355de64c95b8b2f14a7cfc85f",
+        "zoom": 15,
+        "x": 10856,
+        "y": 19541,
+        "path": "terrain-sources/terrarium-15-10856-19541.png"
+      }
+    ],
+    "entranceDatumResidualM": 0,
+    "frontages": [
+      {
+        "door": "south",
+        "x": -47.10828626832498,
+        "samples": [
+          [
+            0,
+            0.1454
+          ],
+          [
+            0.25,
+            0.1584
+          ],
+          [
+            0.5,
+            0.1714
+          ],
+          [
+            1,
+            0.2029
+          ],
+          [
+            2,
+            0.2741
+          ],
+          [
+            3,
+            0.3452
+          ],
+          [
+            4,
+            0.4161
+          ],
+          [
+            6,
+            0.5565
+          ],
+          [
+            8,
+            0.6957
+          ]
+        ],
+        "acrossDoor": [
+          0.2227,
+          0.1714,
+          0.121
+        ]
+      },
+      {
+        "door": "main",
+        "x": -42.615028750298904,
+        "samples": [
+          [
+            0,
+            -0.0867
+          ],
+          [
+            0.25,
+            -0.0705
+          ],
+          [
+            0.5,
+            -0.0542
+          ],
+          [
+            1,
+            -0.0133
+          ],
+          [
+            2,
+            0.0753
+          ],
+          [
+            3,
+            0.1638
+          ],
+          [
+            4,
+            0.2521
+          ],
+          [
+            6,
+            0.4272
+          ],
+          [
+            8,
+            0.6012
+          ]
+        ],
+        "acrossDoor": [
+          -0.0042,
+          -0.0542,
+          -0.1042
+        ]
+      },
+      {
+        "door": "north",
+        "x": -38.121771232272835,
+        "samples": [
+          [
+            0,
+            -0.317
+          ],
+          [
+            0.25,
+            -0.2975
+          ],
+          [
+            0.5,
+            -0.278
+          ],
+          [
+            1,
+            -0.2272
+          ],
+          [
+            2,
+            -0.1214
+          ],
+          [
+            3,
+            -0.0157
+          ],
+          [
+            4,
+            0.0899
+          ],
+          [
+            6,
+            0.2998
+          ],
+          [
+            8,
+            0.5089
+          ]
+        ],
+        "acrossDoor": [
+          -0.2283,
+          -0.278,
+          -0.3275
+        ]
+      }
+    ],
+    "foundationBottomM": -1.55,
+    "floorM": 0.54,
+    "ranges": {
+      "convent": [
+        -1.1032,
+        2.0025
+      ],
+      "church": [
+        -0.7418,
+        1.1783
+      ],
+      "court1": [
+        0.1513,
+        0.894
+      ],
+      "court2": [
+        -0.8601,
+        0.7478
+      ],
+      "court3": [
+        0.9949,
+        1.9174
+      ],
+      "court4": [
+        -0.8974,
+        -0.1548
+      ]
+    },
+    "sampledThresholdsM": [
+      0.16,
+      -0.07,
+      -0.3
+    ],
+    "thresholdRule": "Round the frozen field grade within 0.25 m of each mapped front door centerline to match the shallow threshold seen in the 2011 photo. Preserve the existing field and the native placement datum.",
+    "limitations": "Provider pixels resolve about 4.02 m. Court 3 varies from 0.9949 to 1.9174 m above datum across its perimeter, sealing part of the approximate registered cloister. Local paving, grades and native duplicate handling remain unverified."
+  },
+  "photography": {
+    "file": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Convento_San_Carlos.JPG",
+      "sha256": "sha256:da0a3120bf505423ac895a4ba5f9aa113e09efa8390efad5799654b2ddf6015b"
+    },
+    "nativeCommonsSha1": "99f3d06c2b8104f90d0b8a5325517618ac208ffe",
+    "license": "Public domain, photographer self-dedication",
+    "author": "Belgrano (current Commons account Cambalachero)",
+    "authorAccountId": 117895,
+    "firstUpload": "2011-02-06T14:43:45Z",
+    "dedication": "https://commons.wikimedia.org/w/index.php?oldid=49357611",
+    "creatorRevision": 49357611,
+    "supportedAppearance": "Cream plaster, ochre molded trim, dark timber door panels, a shallow threshold at three bays, an oval pediment motif, and a stepped clock and bell tower beneath a narrow pale spire and iron cross. Other elevations, roofs, courts and heights remain estimates."
+  },
+  "chronology": {
+    "source": "https://sanlorenzo.gob.ar/parroquia-san-lorenzo-martir/",
+    "fact": "The municipal parish history dates the tower and dome to 1850."
+  }
+}

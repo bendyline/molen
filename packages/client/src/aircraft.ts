@@ -605,9 +605,13 @@ export function aircraftCameraPose(
     // following that swung through a circle on every roll, and the airplane was seen turning
     // about a point beneath itself.
     target = new THREE.Vector3().fromArray(spec.centerOfMass).applyQuaternion(q).add(origin);
+    // A long, narrow team recedes into a single column at the usual wing clearance.
+    const distance = spec.guidedFlight
+      ? Math.max(spec.span, spec.length * 0.95)
+      : spec.length * 1.5;
     position = target
       .clone()
-      .addScaledVector(direction, -spec.length * 1.5)
+      .addScaledVector(direction, -distance)
       .add(new THREE.Vector3(0, 4.5, 0));
     const hit = options.obstructionDistance?.(target.toArray(), position.toArray());
     if (hit !== undefined && hit < target.distanceTo(position)) {

@@ -1,4 +1,4 @@
-/** Whole independent six-telescope building; original numeric outline, written facts only. */
+/** Whole six-telescope building on the native outline, with an estimated radial roof. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import fs from 'node:fs';
 import { MeshBufferBuilder } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
@@ -15,9 +15,9 @@ export const surfaces = {
   foundation: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.97, metallic: 0 },
 };
 const colors = {
-  wall: rgb('e0ddcc'),
-  roof: rgb('abb5b1'),
-  trim: rgb('c7ccc4'),
+  wall: rgb('e0e4e4'),
+  roof: rgb('78899d'),
+  trim: rgb('aab9c7'),
   foundation: rgb('a8a79a'),
 };
 export const componentEvidence = [];
@@ -55,9 +55,39 @@ function cap(o, k, r, y, up) {
       [0, up, 0],
     );
 }
-const roofY = (p) =>
-  P.roofBack + ((P.roofFront - P.roofBack) * (p[1] - P.roofBackZ)) / (P.roofFrontZ - P.roofBackZ);
+const eaveHeight = P.roofCrown.eaveHeight;
 const strut = (o, k, a, b, w = 0.06, tint = colors[k]) => beam(o, k, a, b, w, w, tint);
+
+function buildRoof(o, ring, lod) {
+  const { center, scale, height, railHeight } = P.roofCrown;
+  const crown = ring.map(([x, z]) => [
+    center[0] + (x - center[0]) * scale,
+    center[1] + (z - center[1]) * scale,
+  ]);
+  for (let i = 0; i < ring.length; i++) {
+    const next = (i + 1) % ring.length;
+    const [a, b] = [ring[i], ring[next]].map((p) => [p[0], eaveHeight, p[1]]);
+    const [c, d] = [crown[i], crown[next]].map((p) => [p[0], height, p[1]]);
+    face(o, 'roof', [a, b, d, c], [0, 1, 0]);
+  }
+  cap(o, 'roof', crown, height, 1);
+
+  const rail = crown.slice(1, 9);
+  const railTint = rgb('e8ebea');
+  for (const [i, [x, z]] of rail.entries()) {
+    strut(o, 'trim', [x, height, z], [x, height + railHeight, z], 0.065, railTint);
+    const next = rail[i + 1];
+    if (!next) continue;
+    strut(
+      o, 'trim', [x, height + railHeight, z], [next[0], height + railHeight, next[1]], 0.065, railTint,
+    );
+    if (lod >= 2) {
+      const midRail = height + railHeight * 0.48;
+      strut(o, 'trim', [x, midRail, z], [next[0], midRail, next[1]], 0.04, railTint);
+    }
+  }
+}
+
 function wallPatch(o, k, c, u, n, width, y0, y1, depth = 0.06, tint = colors[k]) {
   const p = (s, y, d) => [c[0] + s * u[0] + d * n[0], y, c[1] + s * u[1] + d * n[1]],
     w = width / 2,
@@ -97,17 +127,17 @@ export function buildHouse(o, f, lod = 3) {
       [
         [a[0], P.floor, a[1]],
         [b[0], P.floor, b[1]],
-        [b[0], roofY(b), b[1]],
-        [a[0], roofY(a), a[1]],
+        [b[0], eaveHeight, b[1]],
+        [a[0], eaveHeight, a[1]],
       ],
       n,
     );
     if (lod >= 1)
-      strut(o, 'trim', [a[0], roofY(a) + 0.035, a[1]], [b[0], roofY(b) + 0.035, b[1]], 0.1);
+      strut(o, 'trim', [a[0], eaveHeight + 0.035, a[1]], [b[0], eaveHeight + 0.035, b[1]], 0.1);
   }
   cap(o, 'foundation', r, P.foundationBottom, -1);
   cap(o, 'foundation', r, P.floor, 1);
-  cap(o, 'roof', r, roofY, 1);
+  buildRoof(o, r, lod);
   const edges = r.slice(0, -1).map((a, i) => {
       const b = r[i + 1],
         L = Math.hypot(b[0] - a[0], b[1] - a[1]),
@@ -125,6 +155,8 @@ export function buildHouse(o, f, lod = 3) {
       if (t <= q.L) break;
       t -= q.L;
     }
+    const shutterClearance = (P.shutterWidth + 0.24) * 0.5 + 0.26;
+    t = Math.max(shutterClearance, Math.min(t, e.L - shutterClearance));
     const c = [e.a[0] + t * e.u[0] + 0.045 * e.n[0], e.a[1] + t * e.u[1] + 0.045 * e.n[1]],
       u = e.u,
       n = e.n;
@@ -138,7 +170,7 @@ export function buildHouse(o, f, lod = 3) {
       P.shutterBottom - 0.12,
       P.shutterTop + 0.12,
       0.08,
-      rgb('8e9993'),
+      rgb('8796a0'),
     );
     for (const s of [-1, 1]) {
       const p = [
@@ -155,8 +187,11 @@ export function buildHouse(o, f, lod = 3) {
         P.shutterBottom,
         P.shutterTop,
         0.04,
-        rgb('d4d9d1'),
+        rgb('cfcac0'),
       );
+      const postOffset = s * (P.shutterWidth * 0.5 + 0.2);
+      const post = [c[0] + postOffset * u[0], c[1] + postOffset * u[1]];
+      wallPatch(o, 'trim', post, u, n, 0.16, P.floor, eaveHeight - 0.04, 0.07);
     }
     if (lod >= 2) {
       for (const s of [-1, 1]) {
@@ -205,7 +240,7 @@ export function buildHouse(o, f, lod = 3) {
   if (lod >= 2) {
     for (const i of [1, 3, 5, 7, 9]) {
       const p = r[i];
-      strut(o, 'trim', [p[0], P.floor, p[1]], [p[0], roofY(p), p[1]], 0.055, rgb('d0d2c6'));
+      strut(o, 'trim', [p[0], P.floor, p[1]], [p[0], eaveHeight, p[1]], 0.055, rgb('d0d2c6'));
     }
   }
   componentEvidence.push({
@@ -213,6 +248,7 @@ export function buildHouse(o, f, lod = 3) {
     nativeCorners: 11,
     wholeBuilding: true,
     completeRoof: true,
+    raisedRoofCrown: true,
     allOuterWalls: true,
     telescopeBays: 6,
     closedDaylightShutters: true,
@@ -243,7 +279,7 @@ export const houseModel = {
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-002.PROGRESS.md',
   brief:
-    'Whole original named eleven-corner semicircular fluorescence building, allwalls/fullroof/base and six daytime closed telescope bays/rearentry. Native numerical outline and written operator architecture only; roof/height/facade/finish estimated.',
+    'Los Leones fluorescence building on its named eleven-corner footprint, with six closed telescope bays and a raised, railed roof crown. Open 2024 exterior photographs corroborate the roof profile and relative palette of this approximate 2018 phase.',
   camera,
   lookAt: look,
   portableGroundY: -0.63,
@@ -259,7 +295,7 @@ export const houseModel = {
     'concrete_plain',
   ],
   qaCameras: [
-    { name: 'whole-six-telescope-curved-facade', position: [24, 9, 38], lookAt: [0, 2.7, 5] },
+    { name: 'whole-six-telescope-curved-facade', position: [7, 12, 53], lookAt: [0, 3.0, 4] },
     { name: 'whole-backwall-roof-service-entry', position: [-34, 20, -38], lookAt: [0, 2.7, 2] },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
@@ -280,7 +316,11 @@ export const houseModel = {
       closeup: { export: 'houseCloseup', errorMeters: 0.001, surfaces },
     },
   },
-  limitations: P.limitations,
+  limitations: [
+    'The named 2011 OpenStreetMap footprint and terrain datum retain their original fit for the approximate 2018 phase. Local ground and vertical registration remain unsurveyed.',
+    'Tobias Schulz’s 2024 photos support the blue-gray radial roof, pale raised railing, light gray walls, light blue-gray posts and beige-gray closed shutters. Roof crown dimensions and rear shape, exact finish and reflectance, shutter size and bay detail are estimates.',
+    'The six closed bays represent the daylight state. The interior, adjacent tower, LIDAR and other atmospheric equipment are separate from the building.',
+  ],
   sourceLicense:
-    'Original procedural geometry under repository license. Original OSM native numerical footprint ODbL attribution retained. Operator written engineering facts only; every photo/figure/plan unused.',
+    'Original procedural geometry under the repository license. OpenStreetMap contributors provide the native numerical footprint under ODbL 1.0. Exterior review references two Tobias Schulz photographs (CC BY-SA 4.0); see qa.json for attribution.',
 };

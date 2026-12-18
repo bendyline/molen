@@ -261,8 +261,9 @@ export function clipStructureObject(source: THREE.Object3D, size: number): THREE
     source.traverseVisible((object) => {
       const mesh = object as THREE.Mesh;
       if (!mesh.isMesh) return;
+      const operatingWind = mesh.userData.molenOperatingSkin === true;
       if (
-        (mesh as THREE.SkinnedMesh).isSkinnedMesh ||
+        ((mesh as THREE.SkinnedMesh).isSkinnedMesh && !operatingWind) ||
         (mesh as THREE.InstancedMesh).isInstancedMesh ||
         Object.keys(mesh.geometry.morphAttributes).length > 0
       )
@@ -273,6 +274,17 @@ export function clipStructureObject(source: THREE.Object3D, size: number): THREE
         return;
       }
       const part = new THREE.Mesh(geometry, mesh.material);
+      // Extended views remain clipped static geometry. Wind assets use their original
+      // bind-pose positions and separately clipped fixed collision surfaces here.
+      if (operatingWind) {
+        geometry.deleteAttribute('skinIndex');
+        geometry.deleteAttribute('skinWeight');
+        part.userData.molenOperatingSkin = true;
+      }
+      if (mesh.userData.walkCollisionOnly === true) {
+        part.layers.disableAll();
+        part.userData.walkCollisionOnly = true;
+      }
       part.name = mesh.name;
       part.renderOrder = mesh.renderOrder;
       part.castShadow = mesh.userData.shadowCaster !== false;
@@ -1106,7 +1118,14 @@ export function structureFootprint(
   const bounds = new THREE.Box3();
   object.traverse((part) => {
     const mesh = part as THREE.Mesh;
-    if (!mesh.isMesh || mesh.geometry.getAttribute('position') === undefined) return;
+    // The operating wind skin has fixed collision children. They describe the ground
+    // footprint without projecting the rotating sails or blades onto adjacent lots.
+    if (
+      !mesh.isMesh ||
+      mesh.userData.molenOperatingSkin === true ||
+      mesh.geometry.getAttribute('position') === undefined
+    )
+      return;
     const matrix = new THREE.Matrix4().multiplyMatrices(toFrame, mesh.matrixWorld);
     if (mesh.geometry.boundingBox === null) mesh.geometry.computeBoundingBox();
     bounds.union((mesh.geometry.boundingBox as THREE.Box3).clone().applyMatrix4(matrix));

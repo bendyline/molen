@@ -1,15 +1,17 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
-  "status": "completed",
-  "reviewedOn": "2026-10-27",
-  "reviewedBy": "Codex",
+  "status": "pending",
+  "reviewedOn": "2026-12-17",
+  "reviewedBy": "OpenAI Codex",
   "inputHash": "sha256:a9381833cafbed18730c409540ca2ef8df7f75bc813ae87e39f63155d0243b97",
   "sourceHash": "sha256:75c8334e6a8ebf08c711f53dab8be0ae01d1340e61e1a4ec54234ab24cdbf3f3",
   "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:67e62236abe8e7c7d995086c3c27dc94118f7db8826b341dd59ff896c526f07a",
+    "reviewedOn": "2026-12-17",
+    "inputHash": "sha256:a9381833cafbed18730c409540ca2ef8df7f75bc813ae87e39f63155d0243b97",
+    "captureReportHash": "sha256:1c2838391e9ee0e2cf22a16146f0c287deff5cf5030970109b553e8fbe596f58",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -22,11 +24,56 @@
       "shots/recessed-entry-masonry-taper-and-steps.png",
       "shots/whole-upper-tower-belts-gallery-and-landward-lantern.png"
     ],
-    "notes": "Personally inspected all10 current portable frames: complete tapered roundtower withallthree redbands/twowhitebands/whitebeltmouldings, realrecesseddoor/fourstair-servicewindows, wholeprojectinggallery/cornice/slab/railing, full12panellantern/glazedseafacinghalf/structuraldiagonals/opaque landwardback/simpleoptic/closedredconicalroof/finial andentrytreads. Foundation exposed inisolatedviews asintended. Photographicproportions/markings recognizable; hiddenentry/windowbearings/radii/heightpartition estimated, not a survey."
+    "inspectedFrameHashes": [
+      {
+        "path": "preview.png",
+        "hash": "sha256:259a71b38734a0d95aafaaddc4f60620a5ac9016f524347a8907b6712d5f33a8"
+      },
+      {
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:9ef879c07f88de17d61b9bb0e704e8250b9686cf5400e6a5504cf7d345695155"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:0736adac96eb00f1ed0116885136e04109a0108ea913f750bfc9d8d38f1ccc24"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:89c3767e3ec2c5e904dc8cb5e5a1e02300a1c9734c027187e40549c8665af9bc"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:382f20858ba68eec7be048ba944ca160f86d1ba32b41aab5aadb9326e9a956c1"
+      },
+      {
+        "path": "shots/whole-tapered-lighthouse-all-bands-gallery-lantern-roof.png",
+        "hash": "sha256:259a71b38734a0d95aafaaddc4f60620a5ac9016f524347a8907b6712d5f33a8"
+      },
+      {
+        "path": "shots/whole-landward-back-and-recessed-entry.png",
+        "hash": "sha256:8b599910fe7735f013f87e7eefc6e9d4732a73d3e28d67023c993dafabcdce6a"
+      },
+      {
+        "path": "shots/glazed-sea-facing-lantern-gallery-braces-and-roof.png",
+        "hash": "sha256:e1443f05f0c2fdc55cf11d111e6bfb365a913746df452b370dca45339f7ea5f5"
+      },
+      {
+        "path": "shots/recessed-entry-masonry-taper-and-steps.png",
+        "hash": "sha256:1b9d5af273a57af5225428bcfd3e3de54f4973fe6f16fc9d79c864fb34c637a0"
+      },
+      {
+        "path": "shots/whole-upper-tower-belts-gallery-and-landward-lantern.png",
+        "hash": "sha256:d0e004c8239eea4382f163034c8c2effb033b6fba2b8d5d15c65330efdb1a010"
+      }
+    ],
+    "notes": "Ten restored views cover the full red-and-white tapered tower and five close and whole views, including the closed entry, lantern glazing and braces, gallery and red roof. The source and runtime geometry match the inspected versions."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:69ea98fab7b49b70bef0cad92bdeb39eee21e0da5d8c1ac8a742744840b0b530",
+    "reviewedOn": "2026-12-17",
+    "inputHash": "sha256:a9381833cafbed18730c409540ca2ef8df7f75bc813ae87e39f63155d0243b97",
+    "captureReportHash": "sha256:7d288444a53ff13aecd69c20e65b89046f8b810bf9f734955cb447b224f7fa31",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=happisburgh_lighthouse --force --reflections --adaptive-clipping --target-only --bounded-placement --viewing-date=2026-12-17",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -39,11 +86,55 @@
       "shots/shared/whole-upper-tower-belts-gallery-and-landward-lantern.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Personally inspected all10 current shared-world frames dated2007-04-29, including360degreeviews/fivearchitecturalviews/native18controltoweroutline. Fourcanonical limeplaster/plainconcrete/standingseammetal/paintedmetalgraphs pluslocalglass resolve, transparency/diagonals/railing/doorrecesses persist. Boundedtarget-onlydatedplacement/adaptiveclipping/load/unload pass. Correctactualtoweranchor/Q5652375, no distantstorypoint/cottages/pillbox substituted."
+    "inspectedFrameHashes": [
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:370971bc1f8d6070851ec27feadb78a4e9e9780cebd077c5f3d9ee9770ae1fe5"
+      },
+      {
+        "path": "shots/shared/angle-1.png",
+        "hash": "sha256:d171a48c6221e0ccc579d3344f41832b5a866f24cc5541bbbaa937c28893986a"
+      },
+      {
+        "path": "shots/shared/angle-2.png",
+        "hash": "sha256:b7cb34df329fd94dfd8cfdb0347e4e9a9580bf21091a27a5e886484ae8c778da"
+      },
+      {
+        "path": "shots/shared/angle-3.png",
+        "hash": "sha256:4c990d2a613b017fccdd78b18560d863bb483f987b7351958035e202efc131e6"
+      },
+      {
+        "path": "shots/shared/whole-tapered-lighthouse-all-bands-gallery-lantern-roof.png",
+        "hash": "sha256:d919c1b9cf220b38485ccf3abf487f0e27e61658777499191d926815acbff468"
+      },
+      {
+        "path": "shots/shared/whole-landward-back-and-recessed-entry.png",
+        "hash": "sha256:4dfcbf3142999650d821f36760499c9b87368fe728036b557587dd8880b835b2"
+      },
+      {
+        "path": "shots/shared/glazed-sea-facing-lantern-gallery-braces-and-roof.png",
+        "hash": "sha256:39c99724f2be02cba89c9b0b4d3ee6596ee9ff56ba5ca861e7b43b8f17a40ea0"
+      },
+      {
+        "path": "shots/shared/recessed-entry-masonry-taper-and-steps.png",
+        "hash": "sha256:9fc0cc934e07b81dc9b85725376f4a09741e31d6e86196389116fc3898e69f93"
+      },
+      {
+        "path": "shots/shared/whole-upper-tower-belts-gallery-and-landward-lantern.png",
+        "hash": "sha256:4ff5f47211790ed231988dcb33ace64e930cba2cfe103811d3a988ec801a1b44"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:8dfe243174fef90f76fb359ffaba14f40e777425272c10ab7e18036e8044b82f"
+      }
+    ],
+    "notes": "Ten current frames verify the masked placement, tower silhouette and color, lantern and entry, shared surfaces, and unloading. Settled native pairs cover the neighboring cottages and the approach grading."
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:a3180e63ce8878f058e037b9ba28fd8ae933eb1e6bc5c112947634e4d8bdb3b1",
+    "reviewedOn": "2026-12-17",
+    "inputHash": "sha256:a9381833cafbed18730c409540ca2ef8df7f75bc813ae87e39f63155d0243b97",
+    "captureReportHash": "sha256:53b78a5a7e6ebde2a90f5f960d8dc79efa7d340cbae694b3824c2856757ca16a",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -72,12 +163,118 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Personally inspected all26 current medium-fi/contextframes plusunmasked originalfield. Scale/silhouette/lighting/fivearchitectureviews/fourforcedLODs/transitions pass.726/3922/10734/15694triangles retainwhole26mtower/taper/allbands/entry/gallery/lantern/closedroof/finial. Skyline12sectors/entryonly/8galleryposts/mergedentrystep, district24sectors/all5realrecesses/12posts/full3steps, street48sectors/24posts/diagonalbraces/opticribs/windowframes, closeup96sectors/finerroofandshaft. Originalfieldpartiallyconcealsfoundation andlowestentrytreads; geographicgrade/contactapproximate. Original256mfield/frame/floors/mainsectionsunchanged, no cutout/mask/flattening/reacquisition/refit/sitepad."
+    "inspectedFrameHashes": [
+      {
+        "path": "medium-fi/street-noon-economy.png",
+        "hash": "sha256:7e925e3e95f504658b8497c304f7ba74515e40bf1f2105dcb72f6ac78fdfb976"
+      },
+      {
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:fe54cc02e7009d2418bf7caba56d4e329521fb844d5b6faf1e9924a2311e9c0f"
+      },
+      {
+        "path": "medium-fi/street-late-economy.png",
+        "hash": "sha256:6d4a94d549f66a229033ee0fad2c0935be74978c1ccb1dc001beddaf2a69ee57"
+      },
+      {
+        "path": "medium-fi/street-late-high.png",
+        "hash": "sha256:321ada0a67b2eedaef5b149bacc3c61859409fd251cc0c8d14a52ff0b15a8688"
+      },
+      {
+        "path": "medium-fi/block-noon-economy.png",
+        "hash": "sha256:c382e1047da365e729e7329dddbc1806673e7cbbc1abd0b964c97d7967951a3c"
+      },
+      {
+        "path": "medium-fi/block-noon-high.png",
+        "hash": "sha256:f7d3d0eaf9079cb2ed070a23d90971ac27c4a0c8c446b06176acf91575b51275"
+      },
+      {
+        "path": "medium-fi/block-late-economy.png",
+        "hash": "sha256:01244ae0627c87dde18055f565aaa30488d603a5f4b0d578387cb15c301da46d"
+      },
+      {
+        "path": "medium-fi/block-late-high.png",
+        "hash": "sha256:b039c3bdbed676f918b3c876e8ef40deff43cc7999fbaef93128eb47ef9345e2"
+      },
+      {
+        "path": "medium-fi/skyline-noon-economy.png",
+        "hash": "sha256:3d8d83432afebe67dadf7ddeb1f50fdb7dbb5194020cb133ef9476d38008f288"
+      },
+      {
+        "path": "medium-fi/skyline-noon-high.png",
+        "hash": "sha256:f9f6a2c58b91fc36650bfdfa35bfb41b75f2a7156985a6c7af240a84ee9ed5bb"
+      },
+      {
+        "path": "medium-fi/skyline-late-economy.png",
+        "hash": "sha256:bed5ae19c520c004ddc4eb30c3bdf6c81b4ffeabf6b37db91bd5361e3ab15cbf"
+      },
+      {
+        "path": "medium-fi/skyline-late-high.png",
+        "hash": "sha256:8a124290944152390b8535ffda5908ca9faefa4fa9912262db25d40af4f2e923"
+      },
+      {
+        "path": "medium-fi/silhouette.png",
+        "hash": "sha256:37f8d3d3cfff477cf4096eb1b88486fffbaa1fc581317fe8ed622c6b518072c6"
+      },
+      {
+        "path": "medium-fi/whole-tapered-lighthouse-all-bands-gallery-lantern-roof.png",
+        "hash": "sha256:4ad9af630f91852327d9c039ee6e7c57db8156da7e4c1b9adfb137d74007768f"
+      },
+      {
+        "path": "medium-fi/whole-landward-back-and-recessed-entry.png",
+        "hash": "sha256:ae808259dd36def8a1b05d16b5325802549e3fc279a0d2f76b8d529849937ea2"
+      },
+      {
+        "path": "medium-fi/glazed-sea-facing-lantern-gallery-braces-and-roof.png",
+        "hash": "sha256:89685c3ec2a4144385ba360336b3e43162982e21ca4d1df8723309f4ecf11398"
+      },
+      {
+        "path": "medium-fi/recessed-entry-masonry-taper-and-steps.png",
+        "hash": "sha256:aa9fec58feb3373266ccb84d69815fb629f98a6319b9177fdfe125cc30317a6d"
+      },
+      {
+        "path": "medium-fi/whole-upper-tower-belts-gallery-and-landward-lantern.png",
+        "hash": "sha256:138e99503cec9e53c37a8fc78ca18f7d87bbb68e8500f0315f8a0d40248dc919"
+      },
+      {
+        "path": "medium-fi/whole-happisburgh-lighthouse-skyline.png",
+        "hash": "sha256:23530c6c025f96ee7af513c7870031a307b13cd4225b65d3b504ba6cb0870c35"
+      },
+      {
+        "path": "medium-fi/whole-happisburgh-lighthouse-district.png",
+        "hash": "sha256:5c345601640aecdb4010ec6dff1905c4ee0ac4416d789b2900fae49dd07f038b"
+      },
+      {
+        "path": "medium-fi/whole-happisburgh-lighthouse-street.png",
+        "hash": "sha256:c1c659078e1a9d554589d9511a81f8ee410465f7961daafd9fa8587cf5f01765"
+      },
+      {
+        "path": "medium-fi/whole-happisburgh-lighthouse-closeup.png",
+        "hash": "sha256:4ad9af630f91852327d9c039ee6e7c57db8156da7e4c1b9adfb137d74007768f"
+      },
+      {
+        "path": "medium-fi/transition-skyline.png",
+        "hash": "sha256:e2c80c042c7efee6a55abea4a90c43fbf895321717d42d2607139f17239b9654"
+      },
+      {
+        "path": "medium-fi/transition-district.png",
+        "hash": "sha256:f7d3d0eaf9079cb2ed070a23d90971ac27c4a0c8c446b06176acf91575b51275"
+      },
+      {
+        "path": "medium-fi/transition-street.png",
+        "hash": "sha256:b88ab8ed8cb716f2b683499f155a08974f2c8ccb0e744c5e4788f14488f35297"
+      },
+      {
+        "path": "medium-fi/transition-closeup.png",
+        "hash": "sha256:e7c8151515fa7d64ecd279f19eefcd7015f443a3ec2c702058bf0cf83d8ea92c"
+      }
+    ],
+    "notes": "Twenty-six restored medium-fi frames cover both quality modes and daylight conditions, three distances, silhouette, whole and detail views, four runtime levels and their transitions. The tower remains legible at distance and the glazed and opaque faces read from opposite sides. The native stair contact remains pending in geographic review."
   },
-  "captureReportHash": "sha256:67e62236abe8e7c7d995086c3c27dc94118f7db8826b341dd59ff896c526f07a",
+  "captureReportHash": "sha256:1c2838391e9ee0e2cf22a16146f0c287deff5cf5030970109b553e8fbe596f58",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:02f90f68d3d21d561e550146ad611c4f1e42fa6a2a952f48d2d00cb9b636a35d",
+    "status": "pending",
+    "placementHash": "sha256:970694d1eea74ac69af3c2691ac2ced73c15ad48dfc871b112442c590911fe40",
     "mapGeometryHash": "sha256:9a3a057328976367c6976fc552c4b7fc325628e295f4607ff32c1f0c76730936",
     "terrain": {
       "path": "terrain-grid.json",
@@ -92,11 +289,90 @@
       "pngRoundTripMaxErrorMeters": 0.00010722866058543445,
       "frozenBeforeFloorsAndSections": true,
       "actualUnmaskedFieldInspected": true,
-      "historicalGradeAndRegistrationApproximate": true
+      "historicalGradeAndRegistrationApproximate": true,
+      "renderedDatumMeters": 18.845355825304694,
+      "independentEnvironmentAgencyRasterHash": "sha256:d98fd3c545b8c65c9bf1eb5184eb139c5981585f890e1f0c508db9ae008c35ff",
+      "approach": [
+        {
+          "station": "inner-tread-center-4.51m",
+          "modeledTopY": 0.4,
+          "nativeGroundY": 0.31175620992906516,
+          "modeledRiseAboveRuntimeGrade": 0.08824379007093486,
+          "independentGroundY": 0.5260486602783203,
+          "modeledRiseAboveIndependentGrade": -0.1260486602783203
+        },
+        {
+          "station": "mid-tread-center-4.83m",
+          "modeledTopY": 0.26666666666666666,
+          "nativeGroundY": 0.3061889459236937,
+          "modeledRiseAboveRuntimeGrade": -0.03952227925702706,
+          "independentGroundY": 0.5131645202636719,
+          "modeledRiseAboveIndependentGrade": -0.2464978535970052
+        },
+        {
+          "station": "outer-tread-center-5.15m",
+          "modeledTopY": 0.13333333333333333,
+          "nativeGroundY": 0.30049983057557483,
+          "modeledRiseAboveRuntimeGrade": -0.1671664972422415,
+          "independentGroundY": 0.5003604888916016,
+          "modeledRiseAboveIndependentGrade": -0.36702715555826826
+        },
+        {
+          "station": "first-tread-toe-5.31m",
+          "modeledTopY": 0.13333333333333333,
+          "nativeGroundY": 0.2976095786456341,
+          "modeledRiseAboveRuntimeGrade": -0.16427624531230076,
+          "independentGroundY": 0.4939918518066406,
+          "modeledRiseAboveIndependentGrade": -0.3606585184733073
+        }
+      ]
     },
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Actual18-control named lighthouse way212790843/Q5652375 center[1.5370315166666666,52.82047807777778], correcting distantstorycoordinatecontext; no cottageparcel/parkpoint substituted. All1077every-statusreservationsclear. North-upanchor/heading0/SWapproach fixedbeforeoriginal256m129²field16641heights/2rawtiles/datum18.8492m andallmainparameters. Basefloor.4/foundation−2.5/topfinial26.4 gives26m physicaltowerheight fromprimarylocaltechnicalpage; light41mabove tide/native45m nottowerheight. Shaft20.6/galleryfloor21.02/lantern21.02–24.5/rooftip25.75 fixed beforegeometry. Nativebaseradius4.34054m, topradius3.15 estimatedfromphotograph. Hiddenentry/windowbearings/verticalpartition/registration±2m/bearing±15degrees/historicgradeestimated.2007-04-29originalpublication notprovenphotoday. Separatekeepercottages/trees/fences/pillbox outside towerbuilding scope."
+    "notes": "Current open map retains the eighteen original tower nodes. The exact lighthouse mask removes an intersecting 45 m generic OSM extrusion and retains the keeper cottages and path. The native lower tread is partially below grade. The independent 2022 OGL 1 m survey puts the fixed sill below local grade relative to the same southwest reference. The public-domain photograph establishes the 2007 tower presentation and leaves entry ground details unresolved.",
+    "reviewedOn": "2026-12-17",
+    "reviewedBy": "OpenAI Codex",
+    "inputHash": "sha256:a9381833cafbed18730c409540ca2ef8df7f75bc813ae87e39f63155d0243b97",
+    "captureReportHash": "sha256:7d288444a53ff13aecd69c20e65b89046f8b810bf9f734955cb447b224f7fa31",
+    "sources": "reference-rights/placement-review.md",
+    "checks": {
+      "towerFootprint": "passed",
+      "sameTowerDuplicateSuppression": "passed",
+      "adjoiningCottageAndPath": "passed",
+      "stairAndApproachContact": "pending",
+      "footprintWay": "way/212790843 v10",
+      "cottageWay": "way/251503861",
+      "buildingCutoutMinimumCoverage": 0.95,
+      "nativeViews": [
+        {
+          "name": "tower-cottages-and-approach",
+          "currentImageHash": "sha256:cb77ac5e84cb4d6eb1c34cbaafe7596c9883c9c7b07edc0588f868f4466d625a",
+          "trialImageHash": "sha256:685ee67ca3f989442751c576840970c97efe67599866e44c0998b585b435c375",
+          "buildings": [
+            212,
+            211
+          ]
+        },
+        {
+          "name": "opposite-coastal-side",
+          "currentImageHash": "sha256:fb0209afc4662297f397550445d442a43c9ff417979b39598575536c7f39983f",
+          "trialImageHash": "sha256:7ae8b5fec859da0d2d74f337c14dabf7eb4872285093bc5a5be9ed3c3b3a3ea6",
+          "buildings": [
+            212,
+            211
+          ]
+        },
+        {
+          "name": "entry-and-footpath",
+          "currentImageHash": "sha256:1aff7b30ba9480810f40cab7ba3c0556a1dc01579700cd245c68fcc480a33bbf",
+          "trialImageHash": "sha256:ecf37ea1e6e717e22734e472bf55334d59c6f544315be66039eeafcf6af4387f",
+          "buildings": [
+            212,
+            211
+          ]
+        }
+      ]
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -108,7 +384,7 @@
     "policy": "qualla-public-domain-imagery@1",
     "status": "passed",
     "scope": "all-model-reference-imagery",
-    "reviewedOn": "2026-10-27",
+    "reviewedOn": "2026-12-17",
     "inputHash": "sha256:a9381833cafbed18730c409540ca2ef8df7f75bc813ae87e39f63155d0243b97",
     "referenceInputHash": "76c5fc9f7be0aaf665ddab893786a57c3d17c0df3f890becc4d1b88c81e5e36e",
     "acceptedReferencePaths": [],
@@ -117,11 +393,11 @@
     ],
     "imageryEvidenceHash": "sha256:88cd380c8b08304a824d6ca1ba587d28d748d105a7789ec4d15c81274359d24e",
     "excludedHistoricalImagery": [],
-    "notes": "Qualla-first36families/zeroconflicts screenedbeforegapfilling. Unrelatedpublishedcharts/towns/jetty/lifeboat andattributionphotos unselected; primary404CC0file unused. Exactlyone native single-versionoriginal720x960/459910bytes personallyinspected, SHA152fffa925b367d568433f7cccc564991df8ad7b3/SHA256d01071637bdff5350fe1aaa39d9f823a64e4fcff4da425c942aab0cd55ecea67/native revision1292077659. NativeAuthoraccountSiJa2007, explicitnamedPD-user-en release sameaccount, exactoriginal2007-04-29 16:52uploaderrow/bytecount/dimensions and TakenbySimonJacobsoriginalcaption agree. Narrowtested original-captionbinding rejectswronggrant/author/uploader/caption/bytes/derivativehistory/restrictiverights. No fabricatedprofile-alias/Own tag/nativeJSONchanges/Quallamedia-rights repair. Primarylocal lighthouse technicaltext gives26m tower versus41m lightabove tide andblacklamproomback; textonly, no protectedwebsitephotos/maps/diagrams/cottages/trees/pillbox/artwork/photographictextures/generatedbitmaps adopted."
+    "notes": "Qualla-first36families/zeroconflicts screenedbeforegapfilling. Unrelatedpublishedcharts/towns/jetty/lifeboat andattributionphotos unselected; primary404CC0file unused. Exactlyone native single-versionoriginal720x960/459910bytes personallyinspected, SHA152fffa925b367d568433f7cccc564991df8ad7b3/SHA256d01071637bdff5350fe1aaa39d9f823a64e4fcff4da425c942aab0cd55ecea67/native revision1292077659. NativeAuthoraccountSiJa2007, explicitnamedPD-user-en release sameaccount, exactoriginal2007-04-29 16:52uploaderrow/bytecount/dimensions and TakenbySimonJacobsoriginalcaption agree. Narrowtested original-captionbinding rejectswronggrant/author/uploader/caption/bytes/derivativehistory/restrictiverights. No fabricatedprofile-alias/Own tag/nativeJSONchanges/Quallamedia-rights repair. Primarylocal lighthouse technicaltext gives26m tower versus41m lightabove tide andblacklamproomback; textonly, no protectedwebsitephotos/maps/diagrams/cottages/trees/pillbox/artwork/photographictextures/generatedbitmaps adopted. The exact full-size credited public-domain original was inspected again for the current placement review."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:37c72251633066f9cc17f3522fd3a2c61d383453eb5bbb4325f86839f82fbe1e",
+    "recipeHash": "sha256:b1b73538186c63c7b90090330d8b9e6a4946708401b9640a4ea433da6eb7abe2",
     "levels": [
       {
         "name": "skyline",
@@ -186,7 +462,54 @@
     "stateHash": "sha256:51d7bdfef3f8c6403b0fc1daef762d768d6e0f59a7a7bbbaa7f146793528c8a9",
     "sharedCaptureScope": "bounded-target-only-historical-placement-2007-04-29; wholeHappisburghtower18nativecontrols/original256mfield/fourauthoredLODs",
     "viewingDate": "2007-04-29",
-    "historicalDatePlacementVerified": true
+    "historicalDatePlacementVerified": true,
+    "khronos": {
+      "id": "molen.worldgen.structure.happisburgh_lighthouse",
+      "recipeHash": "sha256:b1b73538186c63c7b90090330d8b9e6a4946708401b9640a4ea433da6eb7abe2",
+      "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
+      "sourceHash": "sha256:75c8334e6a8ebf08c711f53dab8be0ae01d1340e61e1a4ec54234ab24cdbf3f3",
+      "khronosValidated": true,
+      "validatorVersion": "2.0.0-dev.3.10",
+      "reports": [
+        {
+          "name": "source",
+          "hash": "sha256:75c8334e6a8ebf08c711f53dab8be0ae01d1340e61e1a4ec54234ab24cdbf3f3",
+          "numErrors": 0,
+          "numWarnings": 0
+        },
+        {
+          "name": "master",
+          "hash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
+          "numErrors": 0,
+          "numWarnings": 0
+        },
+        {
+          "name": "skyline",
+          "hash": "sha256:c49b2cd199053a1d69533c5e895ee81c67aaa55a9805e150b8576155d0045e2a",
+          "numErrors": 0,
+          "numWarnings": 0
+        },
+        {
+          "name": "district",
+          "hash": "sha256:18cfb65487f2f07b118408bf7d9624eb21ca7266e435366eb282fba1462ea7fd",
+          "numErrors": 0,
+          "numWarnings": 0
+        },
+        {
+          "name": "street",
+          "hash": "sha256:b15fe84df05c8b858a59e991c60db58fd4abd1550e70da0c0bacde2d7320ec72",
+          "numErrors": 0,
+          "numWarnings": 0
+        },
+        {
+          "name": "closeup",
+          "hash": "sha256:abdd30e04b21f0b4b293dc88fc93a1b938ce34f5ed0b8e8fa23830c53d024731",
+          "numErrors": 0,
+          "numWarnings": 0
+        }
+      ],
+      "sourceVersion": "current deterministic source and runtime bytes"
+    }
   },
   "limitations": [
     "Actual18-control named Happisburgh High Lighthouse way212790843/Q5652375, ordinary u1/u13 source. Actual ring center corrects distant storycoordinate context, not moved to storypoint. Nativeheight45 is not physical towerheight; localprimarytechnicalpage says26m versuslight41mabove tide. Separate cottages are not tower footprint. Hidden registered door/window/bearing/sections/radii/grade estimated; all1077reservationsclear.",

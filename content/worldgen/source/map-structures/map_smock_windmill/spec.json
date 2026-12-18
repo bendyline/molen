@@ -4,7 +4,7 @@
   "title": "Traditional gallery smock windmill",
   "category": "windmill",
   "quality": "detailed",
-  "visualBrief": "Octagonal brick base, tapered timber smock with individually lapped boards, framed windows, supported timber gallery, ogee cap, four lattice-and-cloth sails, windshaft, manual winding tailpole and access stair.",
+  "visualBrief": "Octagonal brick base, lapped timber smock, accessible gallery and interior stairs, four canvas common sails, and a working gear train and millstone.",
   "size": [
     23.3,
     30.6,
@@ -14,38 +14,51 @@
     "min": [
       -11.5,
       0,
-      -9.028800010681152
+      -9.220672607421875
     ],
     "max": [
       11.5,
       30.540918350219727,
-      7.408353805541992
+      7.397385597229004
+    ]
+  },
+  "operatingBounds": {
+    "min": [
+      -12,
+      0,
+      -9.4
+    ],
+    "max": [
+      13.4,
+      31.1,
+      9.4
     ]
   },
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Tower base at ground level; rotor axis points toward +Z"
+    "origin": "Tower base at ground level with rotor facing +Z"
   },
-  "scaleBasis": "Original generic gallery-mill design, not a measured replica. Construction vocabulary is based on museum/archival descriptions; dimensions are authored art values.",
+  "scaleBasis": "The mill is an original generic Kent-style design. Historic sources inform its construction and appearance. Meter-scale dimensions and gear counts are representative estimates.",
   "referencePages": [
     "https://collection.sciencemuseumgroup.org.uk/objects/co50772/sectioned-model-scale-1-24-of-smock-windmill-from-cranbrook-kent-c-1840-windmills",
-    "https://millsarchive.org/2019/09/13/technical-descriptions-of-english-windmills/20/"
+    "https://www.kent.gov.uk/leisure-and-community/history-and-heritage/kent-windmills",
+    "https://commons.wikimedia.org/wiki/File:Smock_Mill,_Woodchurch.JPG",
+    "https://commons.wikimedia.org/wiki/File:Union_Mill,_Cranbrook_-_geograph.org.uk_-_7773659.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cranbrook_Mill_brake_wheel.JPG",
+    "https://commons.wikimedia.org/wiki/File:Cranbrook_Mill,_great_spur_wheel.JPG",
+    "https://commons.wikimedia.org/wiki/File:Cranbrook_Mill,_millstones.JPG",
+    "https://www.unionmill.org.uk/Cap.htm",
+    "https://millsarchive.org/2019/09/13/technical-descriptions-of-english-windmills/24/"
   ],
-  "geometrySource": "Original deterministic Molen mesh; reference publications inform construction systems and dimensions only. No third-party mesh or image is embedded.",
-  "sourceLicense": "Original geometry under repository license; reference links retain their own rights.",
-  "materialMethod": "Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Standalone GLB keeps portable PBR fallback materials. Textures are resolved from the shared library and are not duplicated per model.",
+  "geometrySource": "Original deterministic Molen geometry with an authored glTF operating clip and shared surfaces.",
+  "sourceGeometry": {
+    "module": "packages/worldgen/scripts/map-smock-windmill-operating.mjs",
+    "export": "smockOperatingDefinition"
+  },
+  "sourceLicense": "Original geometry under repository license. The linked references retain their own rights.",
+  "materialMethod": "Metric UVs and vertex tints reference shared material graphs. Portable PBR fallback materials are included.",
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
-      "slot": "foundation",
-      "uv": "repeats",
-      "repeatMeters": [
-        2,
-        2
-      ],
-      "projection": "face-tangent"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.brick",
       "slot": "wall",
@@ -67,6 +80,16 @@
       "projection": "courses"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "trim",
       "uv": "repeats",
@@ -77,8 +100,8 @@
       "projection": "long-edge"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
       "uv": "repeats",
       "repeatMeters": [
         2,
@@ -107,16 +130,23 @@
       "projection": "long-edge"
     }
   ],
-  "animation": "Static rotor pose; no animation clips.",
+  "animation": "A 40-second demonstration turns the sails on a 10-degree shaft and yaws the cap through about 15 degrees. Coupled gearing turns the upright shaft and millstone.",
+  "mesh": {
+    "triangles": 23280,
+    "vertices": 45592,
+    "materials": 8,
+    "bytes": 2166024,
+    "sha256": "sha256:6e17d42cf8b9449fe68d4a4d26872a1ee07baee0ed9687ebbb292c45827b63a6"
+  },
   "limitations": [
-    "Exterior only; no milling machinery, working yaw/sail animation, collision refinement or site-specific mill identity. Do not replace a uniquely identified mill with this class fallback when a dedicated model is available.",
-    "Visual QA and site-specific orientation/height checking are required. This source has not been certified as a maximum-fidelity finished replica."
+    "The operating cycle illustrates one generic milling arrangement. The site of a mapped instance supplies its terrain and heading. An independently modeled and identified mill takes precedence.",
+    "The two nearest details include the floors, stairs and rotating machinery. Digital walking uses stationary surfaces and stair collision ramps. Mechanical loads, grain handling and the movement of the air are outside the model."
   ],
   "reviewStatus": "source-geometry; visual verification required",
   "importOptions": {
     "optimize": false
   },
-  "importReason": "Preserve small sail lattice, bolts and service fittings until a measured LOD chain is authored.",
+  "importReason": "Preserve exact skinned geometry, shared material bindings and the operating clip.",
   "qaCameras": [
     {
       "name": "near-sails",
@@ -142,6 +172,19 @@
         0,
         8,
         0
+      ]
+    },
+    {
+      "name": "gallery-access",
+      "position": [
+        17,
+        9.5,
+        -15
+      ],
+      "lookAt": [
+        5,
+        4.3,
+        -5.5
       ]
     },
     {

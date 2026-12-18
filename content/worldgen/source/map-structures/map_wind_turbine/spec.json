@@ -4,7 +4,7 @@
   "title": "Three-blade utility wind turbine",
   "category": "wind_turbine",
   "quality": "detailed",
-  "visualBrief": "Tapered steel tower, rounded nacelle with cooling louvers and service fittings, spinner, shaft, bolted roots and three twisted lofted airfoil blades.",
+  "visualBrief": "Tapered steel tower, yawing nacelle, original cambered blade stations and an articulated representative three-stage drivetrain inside the shell.",
   "size": [
     126,
     153,
@@ -12,33 +12,55 @@
   ],
   "actualBounds": {
     "min": [
-      -54.57067108154297,
+      -54.523921966552734,
       0,
       -7.699999809265137
     ],
     "max": [
-      54.534671783447266,
-      152.4619598388672,
-      7.4980974197387695
+      54.55642318725586,
+      152.46278381347656,
+      7.5658698081970215
+    ]
+  },
+  "operatingBounds": {
+    "min": [
+      -64,
+      0,
+      -13
+    ],
+    "max": [
+      64,
+      153,
+      13
     ]
   },
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Tower base at ground level; rotor axis points toward +Z"
+    "origin": "Tower base at ground level with rotor facing +Z"
   },
-  "scaleBasis": "Macro dimensions follow the public NREL 5 MW reference turbine: 126 m rotor, 90 m hub, 3 m hub diameter, 61.5 m blades, 6 m tower base, 3.87 m tower top, 5 degree shaft tilt and 2.5 degree precone. Nacelle shell and minor fittings are original visual design.",
+  "scaleBasis": "The NREL 5 MW reference fixes the 90 m hub, nominal 126 m rotor, 87.6 m tower, 5-degree shaft tilt and 2.5-degree precone. The station planform comes from the open OpenFAST numerical reference.",
   "referencePages": [
-    "https://www.nrel.gov/docs/fy09osti/38060.pdf",
-    "https://www.nrel.gov/docs/fy10osti/45891.pdf"
+    "https://doi.org/10.2172/947422",
+    "https://www.nrel.gov/docs/fy10osti/45891.pdf",
+    "https://commons.wikimedia.org/wiki/File:Vattenfall_REpower_5M_offshore_wind_turbine.jpg",
+    "https://commons.wikimedia.org/wiki/File:Vestas_V90_3MW.JPG",
+    "https://github.com/OpenFAST/r-test/blob/dd5feaaaa500ba7283140107806300d551cff0a7/glue-codes/openfast/5MW_Baseline/NRELOffshrBsline5MW_AeroDyn_blade.dat",
+    "https://digital.library.unt.edu/ark:/67531/metadc836285/",
+    "https://wisdem.readthedocs.io/en/latest/wisdem/drivetrainse/layout.html",
+    "https://doi.org/10.1002/we.1884"
   ],
-  "geometrySource": "Original deterministic Molen mesh; reference publications inform construction systems and dimensions only. No third-party mesh or image is embedded.",
-  "sourceLicense": "Original geometry under repository license; reference links retain their own rights.",
-  "materialMethod": "Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Standalone GLB keeps portable PBR fallback materials. Textures are resolved from the shared library and are not duplicated per model.",
+  "geometrySource": "Original deterministic Molen geometry with an authored glTF operating clip and shared surfaces.",
+  "sourceGeometry": {
+    "module": "packages/worldgen/scripts/map-wind-turbine-operating.mjs",
+    "export": "turbineOperatingDefinition"
+  },
+  "sourceLicense": "Original geometry under repository license. The linked references retain their own rights.",
+  "materialMethod": "Metric UVs and vertex tints reference shared material graphs. Portable PBR fallback materials are included.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
       "uv": "repeats",
       "repeatMeters": [
         2,
@@ -47,8 +69,18 @@
       "projection": "face-tangent"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "wall",
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats",
+      "repeatMeters": [
+        1,
+        1
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
       "uv": "repeats",
       "repeatMeters": [
         2,
@@ -67,16 +99,33 @@
       "projection": "face-tangent"
     }
   ],
-  "animation": "Static rotor pose; no animation clips.",
+  "animation": "Six turns at 12.1 rpm close the approximately 29.75-second demonstration loop. The nacelle yaws through a small illustrative range and the gearbox produces a 97:1 high-speed shaft step-up.",
+  "mesh": {
+    "triangles": 24400,
+    "vertices": 41606,
+    "materials": 4,
+    "bytes": 2074776,
+    "sha256": "sha256:d8375efc487cabe01390b9607ea1ddb4bac9726c4856769f842021d41a393917"
+  },
+  "mediumFiContext": {
+    "scale": 2.5,
+    "focus": {
+      "center": [
+        0,
+        52,
+        0
+      ]
+    }
+  },
   "limitations": [
-    "The blade exterior uses an approximate symmetric airfoil section and reference planform, not the full aerodynamic airfoil data. Static rotor pose; no operating animation, drivetrain internals or structural/collision certification. Declared size is swept envelope; the source AABB is smaller for this three-blade pose.",
-    "Visual QA and site-specific orientation/height checking are required. This source has not been certified as a maximum-fidelity finished replica."
+    "The blade section coordinates use an original cambered fit to published numerical dimensions and scalar thicknesses. The nacelle and internal equipment are representative engineering geometry.",
+    "Walking collision uses the fixed tower, foundation and service steps. The rotor clearance checks sample the articulated digital geometry. The operating clip represents rigid motion without aerodynamic loads or a live wind controller."
   ],
   "reviewStatus": "source-geometry; visual verification required",
   "importOptions": {
     "optimize": false
   },
-  "importReason": "Preserve small sail lattice, bolts and service fittings until a measured LOD chain is authored.",
+  "importReason": "Preserve exact skinned geometry, shared material bindings and the operating clip.",
   "qaCameras": [
     {
       "name": "near-nacelle",

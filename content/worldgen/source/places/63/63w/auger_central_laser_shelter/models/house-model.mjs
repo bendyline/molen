@@ -1,4 +1,4 @@
-/** Whole independent named Los Leones LIDAR housing; exterior sections explicitly estimated. */
+/** Central Laser Facility replacement container with an estimated exterior layout. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import fs from 'node:fs';
 import { MeshBufferBuilder } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
@@ -99,6 +99,7 @@ export function buildHouse(o, _f, lod = 3) {
     x = w / 2,
     z = d / 2,
     y = P.casingBottom,
+    railTop = y + 0.08,
     h = P.roof;
   for (const sx of [-1, 1])
     for (const sz of [-1, 1])
@@ -119,8 +120,8 @@ export function buildHouse(o, _f, lod = 3) {
       o,
       'wall',
       [
-        [a[0], y, a[1]],
-        [b[0], y, b[1]],
+        [a[0], railTop, a[1]],
+        [b[0], railTop, b[1]],
         [b[0], h, b[1]],
         [a[0], h, a[1]],
       ],
@@ -131,9 +132,9 @@ export function buildHouse(o, _f, lod = 3) {
   cap(o, 'roof', P.outlineRing, h, 1);
   // Steel underframe and corner castings retain a whole shipping-container body at every LOD.
   for (const sz of [-1, 1])
-    box(o, 'steel', 0, sz * (z - 0.075), w, 0.15, P.foundationTop, y + 0.08);
+    box(o, 'steel', 0, sz * (z - 0.075), w, 0.15, P.foundationTop, railTop);
   for (const sx of [-1, 1])
-    box(o, 'steel', sx * (x - 0.075), 0, 0.15, d, P.foundationTop, y + 0.08);
+    box(o, 'steel', sx * (x - 0.075), 0, 0.15, d, P.foundationTop, railTop);
   for (const sx of [-1, 1])
     for (const sz of [-1, 1]) {
       for (const yy of [y, h - 0.16])

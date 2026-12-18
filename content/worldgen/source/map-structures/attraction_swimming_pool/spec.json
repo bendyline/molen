@@ -126,7 +126,7 @@
       34
     ],
     "surface": "paved",
-    "notes": "At scale 1 cut the terrain at the two inside rectangles in model coordinates. Main pool spans X [-18, 7], Z [-4.75, 7.75]. Learner pool spans X [11, 19], Z [-2, 4]. Keep the paved ground beneath the deck surface and leave the central +Z gateway clear."
+    "notes": "Set the model override groundCutout to two rings in model coordinates: [[[-18, -4.75], [7, -4.75], [7, 7.75], [-18, 7.75]], [[11, -2], [19, -2], [19, 4], [11, 4]]]. Keep the paved ground beneath the deck surface and leave the central +Z gateway clear."
   },
   "limitations": [
     "Static water, equipment and changing-room doors. TourCo supplies the swimmers, loungers and umbrellas.",
@@ -180,8 +180,11 @@
     }
   ],
   "mediumFiContext": {
-    "scale": 0.35,
-    "neighborStyle": "molen.worldgen.generic.house"
+    "scale": 0.62,
+    "neighborStyle": "molen.worldgen.generic.house",
+    "groundY": -0.025,
+    "groundOpening": "[[-18,-4.75],[7,-4.75],[7,7.75],[-18,7.75]]",
+    "additionalGroundOpenings": "[[[11,-2],[19,-2],[19,4],[11,4]]]"
   },
   "mesh": {
     "triangles": 8698,

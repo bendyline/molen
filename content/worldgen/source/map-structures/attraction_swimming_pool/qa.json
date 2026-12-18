@@ -1,10 +1,45 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.attraction_swimming_pool",
-  "reviewedOn": "2026-12-01",
-  "inputHash": "sha256:939decab8107310fbb8d7f51f3698bb396e58499f17168ba8f9cf59b2523b751",
+  "reviewedOn": "2026-12-17",
+  "inputHash": "sha256:bdb70d5e5f7b2f008e3f4a744198ba00eff77b385d921fad6d83511e946c6774",
   "sourceHash": "sha256:8046346e0628f63dc476e4cf26017ac9c137135cbfd508e4db7a08ccd43e456f",
   "runtimeHash": "sha256:db487f24499707a082d3da023efc6e9b89bf3bef88b5ee6b88f4b7a26fe00ba1",
+  "captureReportHash": "sha256:333d60e03d5f0b174d5da3f6becf809311317dc6513ee30241c15b896286f500",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/eye-30m.png",
+      "shots/poolside.png",
+      "shots/aerial-300m.png"
+    ],
+    "notes": "The isolated turntables show both basins, lane markings and the blue water surfaces. The generic portable lit stage has a continuous plane at deck level, which masks the sunken basins. The cutout-enabled medium-fi views supply the in-ground water evidence.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=attraction_swimming_pool --reflections --antialias --fit-shadows"
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/eye-30m.png",
+      "shots/shared/poolside.png",
+      "shots/shared/aerial-300m.png"
+    ],
+    "notes": "The gallery shows stucco, painted metal, tiled coping and pale concrete. The eye-level angle resolves the clock, door panels and entry. The generic stage has no basin openings and its deck-height ground sometimes masks the concrete and water. Color and contact for the complete lido are established by the shared materials in the cutout-enabled medium-fi views.",
+    "captureReportHash": "sha256:16ca955e817d47311e66bd39c0cda17887d4a1cafbaea3f51b37268c671f7023",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=attraction_swimming_pool --reflections --adaptive-clipping",
+    "colorReview": {
+      "status": "passed",
+      "notes": "The cutout-enabled poolside view resolves pale blue wall and floor tiles under blue water, white concrete, red and white floats and blue changing-room doors. Both pools stay blue against the pale deck at block and skyline distance in noon and late light. The skyline bake keeps the basin color and omits the lane floats."
+    }
+  },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
@@ -29,9 +64,14 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/swimming-pool.md (Qualla) and accepted without corrections. Inspected every medium-fi frame and the model cameras eye-30m and poolside. An open-air lido: a paved deck inside a white fence with a LIDO sign at its gate, a 25 m racing basin with lane floats and a learner basin sunk below the deck (their water at -0.15 m is molenWater, 1.2 to 2.0 m deep), a springboard, a high guard chair and a clock-fronted changing house at the back. In the medium-fi rig, which cuts no ground, the basins are covered by the rig's ground and show grey; the host cuts the terrain at the basins (groundCutout, module notes).",
-    "captureReportHash": "sha256:a3b00bbb297a6e5653eba44a4e19d8ea44e4a71049d2f5f22aa309cf811e4b34",
-    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_backstop,attraction_mini_golf,attraction_splash_pad,attraction_amphitheater,attraction_conservatory,attraction_swimming_pool,attraction_museum,attraction_miniature_railway,attraction_farm_barn"
+    "notes": "Added both model-local terrain openings to the review fixture and spaced the synthetic houses outside the deck. All twenty frames report two active openings with all eighteen probes clear and the source ground heights unchanged. Street and poolside show transparent blue water and the tiled race floor without terrain intrusion. The learner basin stays distinct at block and skyline distance. Both rendering modes and all four static LOD views preserve the two basin outlines.",
+    "captureReportHash": "sha256:9e988a36f5019336f3ca79ca6dcbba3efd28a1ae90bd946bd5f3a95e9e8fd91e",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_swimming_pool"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Original generic municipal lido under the repository MIT license. The 25 by 12.5 m race pool, separate teaching basin, springboard, guard chair and clock-fronted changing house are authored design choices. The published placement example now specifies the two model-space openings required to show both recessed water surfaces."
   },
   "runtimeLods": [
     {
@@ -65,16 +105,17 @@
   ],
   "geometryValidation": {
     "checks": [
-      "generate-attraction-structures.mjs --check: byte-stable regeneration",
-      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
-      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
-      "check-landmark-lods.mjs --ids=attraction_swimming_pool: source, runtime and derivative hashes, bindings and layouts",
-      "check-medium-fi.mjs --ids=attraction_swimming_pool --strict: no level-budget, material, draw-call or palette findings"
+      "generate-attraction-structures.mjs --ids=attraction_swimming_pool --check: identical source GLB and generated definitions",
+      "validateAuthoredMesh: finite attributes, triangle area and winding",
+      "import-structure-models.mjs --ids=attraction_swimming_pool: verified runtime import",
+      "check-landmark-lods.mjs --ids=attraction_swimming_pool: four derivative layouts and shared material bindings",
+      "check-medium-fi.mjs --ids=attraction_swimming_pool --strict: no audit findings",
+      "SHA-256 verified for the source, runtime, each detail level and every inspected image"
     ],
     "errors": []
   },
   "limitations": [
-    "Needs a groundCutout of its two basins to show its water; without one the ground covers them.",
-    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+    "The host supplies both terrain cutouts and a graded site. The generic uncut portable and shared gallery fixtures cover the recessed water.",
+    "Collision and live swimming were outside the visual checks. The capture fixture verified static basin and terrain geometry."
   ]
 }

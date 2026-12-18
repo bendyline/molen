@@ -137,14 +137,21 @@ export function buildHouse(o, _f, lod = 3) {
       o,
       'steel',
       r.map((p) => p.map((v) => v * 0.98)),
-      0.68,
+      P.foundationTop,
       P.plateTop,
     );
     for (const s of [-1, 1]) {
       const x = s * (w / 2 + 0.1);
-      cylinderX(o, x, 0.78, z1 - 0.75, 0.24, 0.23, [6, 8, 12, 16][lod]);
-      strut(o, 'steel', [x, 0.3, z0 + 0.9], [x, 0.78, z1 - 1.0], [0.14, 0.12, 0.1, 0.09][lod]);
-      strut(o, 'steel', [x, 0.77, z1 - 1.0], [x, 0.8, z1 - 0.6], 0.065);
+      const bearingX = s * (w / 2 - 0.24);
+      const pivot = [x, 0.78, z1 - 0.75];
+      const anchor = [x, 0.36, z0 + 0.9];
+      const sleeveEnd = anchor.map((value, axis) => value + 0.58 * (pivot[axis] - value));
+      cylinderX(o, ...pivot, 0.24, 0.23, [6, 8, 12, 16][lod]);
+      // The fixed anchor reaches into the concrete and the pivot bears on the steel baseplate.
+      strut(o, 'steel', [bearingX, anchor[1], anchor[2]], anchor, 0.16);
+      strut(o, 'steel', [bearingX, pivot[1], pivot[2]], pivot, 0.18);
+      strut(o, 'steel', anchor, sleeveEnd, [0.14, 0.12, 0.1, 0.09][lod]);
+      strut(o, 'steel', sleeveEnd, pivot, 0.065);
     }
   }
   for (let i = 0; i < 4; i++) {
@@ -183,8 +190,8 @@ export function buildHouse(o, _f, lod = 3) {
         strut(
           o,
           'steel',
-          [-1.51, 1.28 + j * 0.5, z1 + 0.22],
-          [1.51, 1.28 + j * 0.5, z1 + 0.22],
+          [-1.51, 1.28 + j * 0.5, z1 + 0.203],
+          [1.51, 1.28 + j * 0.5, z1 + 0.203],
           0.018,
         );
     }
@@ -214,9 +221,19 @@ export function buildHouse(o, _f, lod = 3) {
         0.075,
       );
   }
-  if (isTelescope)
-    for (let i = 0; i < 3; i++)
-      box(o, 'foundation', doorX, z0 - 0.3 - i * 0.24, 1.25, 0.26, 0.05, 0.85 - i * 0.27);
+  if (isTelescope) {
+    // The sampled rear grade drops to about 0.065 m below the local datum at the toe.
+    const stairBottom = -0.08;
+    const toeDatum = -0.07;
+    const treads = 4;
+    const going = 0.91 / treads;
+    const rise = (doorBottom - toeDatum) / (treads + 1);
+    for (let i = 0; i < treads; i++) {
+      const near = z0 - i * going + (i === 0 ? 0.02 : 0);
+      const far = z0 - (i + 1) * going;
+      box(o, 'foundation', doorX, (near + far) / 2, 1.25, near - far, stairBottom, doorBottom - (i + 1) * rise);
+    }
+  }
   if (lod >= 2) {
     for (let i = 1; i < Math.ceil(d / 0.8); i++) {
       const z = z0 + (i * d) / Math.ceil(d / 0.8);
@@ -276,7 +293,7 @@ export const houseModel = {
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-002.PROGRESS.md',
   brief:
-    'Whole independent native HEAT enclosure or service container. Level parked telescope/closed shutters, complete steel housing/roof/base, estimated hydraulic/pivot support or closed service entry/ventilation. Written construction facts and numerical original footprint; every image unused.',
+    'Independent HEAT 3 enclosure with closed optical shutters in the horizontal parked pose. The complete steel housing rests on a plate and concrete foundation, with schematic hydraulic links and a rear stair fitted to the approximate local grade. The footprint follows the named mapped building.',
   camera,
   lookAt: look,
   portableGroundY: -0.63,
@@ -293,6 +310,7 @@ export const houseModel = {
   ],
   qaCameras: [
     { name: 'whole-front-shutter-body-and-base', position: [10, 4.5, 13], lookAt: [0, 2.0, 0.4] },
+    { name: 'side-pivot-and-foundation-bearings', position: [13, 4, 8], lookAt: [0, 1.25, 0.45] },
     {
       name: 'whole-rear-entry-roof-and-side-support',
       position: [-10, 5, -13],

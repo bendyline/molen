@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
-    "runtimeHash": "sha256:352856a9934e3fb2826762ed78b6dff9a14c54032df34bca914928d10f8ff6df"
+    "runtimeHash": "sha256:2190f29b61c2246e513690f5a43da20536a955741c412cb42b11f2f696987246"
   },
-  "sourceHash": "sha256:86b6e609800bdf26e409934749f9a1c27a92463ce17fe4e492012a23a19f2dd4",
-  "runtimeHash": "sha256:352856a9934e3fb2826762ed78b6dff9a14c54032df34bca914928d10f8ff6df",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:555696e8eba90e9ba3e8e7ba56f23f0b380a330f1c13d3702f4f836348d42354",
+  "runtimeHash": "sha256:2190f29b61c2246e513690f5a43da20536a955741c412cb42b11f2f696987246",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,9 +42,9 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:42cfdb88ffecf322883accef26764c2fd8f33b0c5f547fc8944f3e3aaaca2506",
+      "hash": "sha256:cb28f5559cbc929cbb8aff39538e1abd40d87951e73a502e7b9b8caef9177958",
       "bytes": 24088,
-      "gzipBytes": 4327,
+      "gzipBytes": 4323,
       "triangles": 216,
       "cpuBytes": 17856,
       "gpuBytes": 17856,
@@ -47,9 +54,9 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:8801ddeaaf8e73b97a68102916ef88a66ff23ff5300cc34291679ee12ccf85f7",
+      "hash": "sha256:9f185acbadd1fcd4ceda272f88132eb4eafab2f14e2a2108e32ca7d46f37cd84",
       "bytes": 55852,
-      "gzipBytes": 9092,
+      "gzipBytes": 9089,
       "triangles": 600,
       "cpuBytes": 49608,
       "gpuBytes": 49608,
@@ -59,7 +66,7 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:c77268ec37d4cfb805460402e9f756b01fc2ec9818a0a07e1a7e1c082e1779f3",
+      "hash": "sha256:117a9a2fb320e50254221ceebdc59e50fccf8e24ec0976c5da54cb42c8d17c72",
       "bytes": 72780,
       "gzipBytes": 11492,
       "triangles": 804,
@@ -71,9 +78,9 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:38aac083703163edc7420be6397b6fcce06a84c7b5903494dcc000cfbba8ee15",
+      "hash": "sha256:46783cc074a7aec687ab309e04abba913bbf70dec789e0d801d103b65395d604",
       "bytes": 101580,
-      "gzipBytes": 15779,
+      "gzipBytes": 15778,
       "triangles": 1152,
       "cpuBytes": 95328,
       "gpuBytes": 95328,
@@ -97,11 +104,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:2dbb8910eae46a27906a543dfd4d7ec7ea82b0e64b8da1184861d412d2e445fa",
+      "hash": "sha256:21fe827a86fc2c27d35f204bfaa29c3eda8a4c8c7e4164610ff723ec3e35ca11",
       "state": {
         "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
-        "runtimeHash": "sha256:352856a9934e3fb2826762ed78b6dff9a14c54032df34bca914928d10f8ff6df",
-        "lodHash": "sha256:38aac083703163edc7420be6397b6fcce06a84c7b5903494dcc000cfbba8ee15",
+        "runtimeHash": "sha256:2190f29b61c2246e513690f5a43da20536a955741c412cb42b11f2f696987246",
+        "lodHash": "sha256:46783cc074a7aec687ab309e04abba913bbf70dec789e0d801d103b65395d604",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -132,17 +139,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.36,
+          0.3575
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:5f2693acada61eb64b3a8fc82b07d2362eb7327a1170c41abfbde3cf02b0412f",
+      "hash": "sha256:d587b3f6e4e1de61c83fb4a38b9bca9cf8b65f7b79a7f7d03d0cd2ec83de5d28",
       "state": {
         "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
-        "runtimeHash": "sha256:352856a9934e3fb2826762ed78b6dff9a14c54032df34bca914928d10f8ff6df",
-        "lodHash": "sha256:38aac083703163edc7420be6397b6fcce06a84c7b5903494dcc000cfbba8ee15",
+        "runtimeHash": "sha256:2190f29b61c2246e513690f5a43da20536a955741c412cb42b11f2f696987246",
+        "lodHash": "sha256:46783cc074a7aec687ab309e04abba913bbf70dec789e0d801d103b65395d604",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -173,17 +188,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.36,
+          0.3575
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:fd98251b620a393cb8fc73e32165a50f10093f0f0ea4e14b7d3f2927582b1e54",
+      "hash": "sha256:fff1d015d9eb0fd27730454b1ba87de33d7423f9aae2158d45992fe8456cdca1",
       "state": {
         "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
-        "runtimeHash": "sha256:352856a9934e3fb2826762ed78b6dff9a14c54032df34bca914928d10f8ff6df",
-        "lodHash": "sha256:38aac083703163edc7420be6397b6fcce06a84c7b5903494dcc000cfbba8ee15",
+        "runtimeHash": "sha256:2190f29b61c2246e513690f5a43da20536a955741c412cb42b11f2f696987246",
+        "lodHash": "sha256:46783cc074a7aec687ab309e04abba913bbf70dec789e0d801d103b65395d604",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -214,17 +237,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.36,
+          0.3575
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:f3828207a69d968c1ae09f15a8bf07fafefa902ad0057032719c59bf6293cc37",
+      "hash": "sha256:7b45ae75a2121458bc93d9f82876d951ff9aacb5d9a541926967b27563d34c3b",
       "state": {
         "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
-        "runtimeHash": "sha256:352856a9934e3fb2826762ed78b6dff9a14c54032df34bca914928d10f8ff6df",
-        "lodHash": "sha256:38aac083703163edc7420be6397b6fcce06a84c7b5903494dcc000cfbba8ee15",
+        "runtimeHash": "sha256:2190f29b61c2246e513690f5a43da20536a955741c412cb42b11f2f696987246",
+        "lodHash": "sha256:46783cc074a7aec687ab309e04abba913bbf70dec789e0d801d103b65395d604",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -255,17 +286,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.36,
+          0.3575
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:4f09b625fb838ec9f3f7bb62b08cc2a1512dbbf3aba715e999e8326ba3779ece",
+      "hash": "sha256:62fefb68118d3a4efdd4ac785cd9f8b43979eda9a627cc1f5fc9c9250ea50bf3",
       "state": {
         "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
-        "runtimeHash": "sha256:352856a9934e3fb2826762ed78b6dff9a14c54032df34bca914928d10f8ff6df",
-        "lodHash": "sha256:8801ddeaaf8e73b97a68102916ef88a66ff23ff5300cc34291679ee12ccf85f7",
+        "runtimeHash": "sha256:2190f29b61c2246e513690f5a43da20536a955741c412cb42b11f2f696987246",
+        "lodHash": "sha256:9f185acbadd1fcd4ceda272f88132eb4eafab2f14e2a2108e32ca7d46f37cd84",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -296,17 +335,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.36,
+          0.3575
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:467db20228fbcea14b9b4163678f8fbb71a798a9322fdf5040827a7d06edc4d4",
+      "hash": "sha256:6fe30aa08024abc32e27d9ce25382675fb030d05a5d4b8803aca915dc7e5717e",
       "state": {
         "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
-        "runtimeHash": "sha256:352856a9934e3fb2826762ed78b6dff9a14c54032df34bca914928d10f8ff6df",
-        "lodHash": "sha256:8801ddeaaf8e73b97a68102916ef88a66ff23ff5300cc34291679ee12ccf85f7",
+        "runtimeHash": "sha256:2190f29b61c2246e513690f5a43da20536a955741c412cb42b11f2f696987246",
+        "lodHash": "sha256:9f185acbadd1fcd4ceda272f88132eb4eafab2f14e2a2108e32ca7d46f37cd84",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -337,17 +384,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.36,
+          0.3575
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:33bf634687f67f7522afc479841184205bc7dea80ba8696982d9aa4d7bfbe06f",
+      "hash": "sha256:493f91071e2d74ced27ad63a73561182529befe9c78e6e2b3e33608b7e740f45",
       "state": {
         "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
-        "runtimeHash": "sha256:352856a9934e3fb2826762ed78b6dff9a14c54032df34bca914928d10f8ff6df",
-        "lodHash": "sha256:8801ddeaaf8e73b97a68102916ef88a66ff23ff5300cc34291679ee12ccf85f7",
+        "runtimeHash": "sha256:2190f29b61c2246e513690f5a43da20536a955741c412cb42b11f2f696987246",
+        "lodHash": "sha256:9f185acbadd1fcd4ceda272f88132eb4eafab2f14e2a2108e32ca7d46f37cd84",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -378,17 +433,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.36,
+          0.3575
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:feaaf7c45b3c746de94fd059bf0690bf7ba58afd06872d051b83fabaebf0ea4a",
+      "hash": "sha256:76e827c019a09d714cd9be666c5b591a513bd77843a19852e7261a4cf4590160",
       "state": {
         "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
-        "runtimeHash": "sha256:352856a9934e3fb2826762ed78b6dff9a14c54032df34bca914928d10f8ff6df",
-        "lodHash": "sha256:8801ddeaaf8e73b97a68102916ef88a66ff23ff5300cc34291679ee12ccf85f7",
+        "runtimeHash": "sha256:2190f29b61c2246e513690f5a43da20536a955741c412cb42b11f2f696987246",
+        "lodHash": "sha256:9f185acbadd1fcd4ceda272f88132eb4eafab2f14e2a2108e32ca7d46f37cd84",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -419,17 +482,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.36,
+          0.3575
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:7983b8c22c7d92870b27e1878288b7341a674536acb5c4b4a637ba6ca63ec3c9",
+      "hash": "sha256:d9335e9d763dd2510906529046a73e5f23d62056d359bdd904f902cb92a7a3f8",
       "state": {
         "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
-        "runtimeHash": "sha256:352856a9934e3fb2826762ed78b6dff9a14c54032df34bca914928d10f8ff6df",
-        "lodHash": "sha256:42cfdb88ffecf322883accef26764c2fd8f33b0c5f547fc8944f3e3aaaca2506",
+        "runtimeHash": "sha256:2190f29b61c2246e513690f5a43da20536a955741c412cb42b11f2f696987246",
+        "lodHash": "sha256:cb28f5559cbc929cbb8aff39538e1abd40d87951e73a502e7b9b8caef9177958",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -460,17 +531,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.36,
+          0.3575
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:a0273e0ede6f901b6060753fd6f882ccf02dd06894a6761261ecf2dd94dc07cf",
+      "hash": "sha256:363080db16130a74068f412fa84a511a3ce40cfcdc38a825a06b1cc51206fc8c",
       "state": {
         "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
-        "runtimeHash": "sha256:352856a9934e3fb2826762ed78b6dff9a14c54032df34bca914928d10f8ff6df",
-        "lodHash": "sha256:42cfdb88ffecf322883accef26764c2fd8f33b0c5f547fc8944f3e3aaaca2506",
+        "runtimeHash": "sha256:2190f29b61c2246e513690f5a43da20536a955741c412cb42b11f2f696987246",
+        "lodHash": "sha256:cb28f5559cbc929cbb8aff39538e1abd40d87951e73a502e7b9b8caef9177958",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -501,17 +580,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.36,
+          0.3575
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:ee3b2d529f43bdbe4ec5e411464063b01db2df97447e838e7b172bc2ecf8d065",
+      "hash": "sha256:25ebbe748d3d1d6afbbd0082ffab964b7f2c69db2112ce1a5518512891d5fe2e",
       "state": {
         "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
-        "runtimeHash": "sha256:352856a9934e3fb2826762ed78b6dff9a14c54032df34bca914928d10f8ff6df",
-        "lodHash": "sha256:42cfdb88ffecf322883accef26764c2fd8f33b0c5f547fc8944f3e3aaaca2506",
+        "runtimeHash": "sha256:2190f29b61c2246e513690f5a43da20536a955741c412cb42b11f2f696987246",
+        "lodHash": "sha256:cb28f5559cbc929cbb8aff39538e1abd40d87951e73a502e7b9b8caef9177958",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -542,17 +629,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.36,
+          0.3575
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:3ac3fc66aa5b6e54c4b1ecc08e4eb3530ee51704029783270832d1970c35885a",
+      "hash": "sha256:346457cdda5cf2ca77af8bf3a8ed0e4ce4fd2252e5dd049c5aba896527081d69",
       "state": {
         "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
-        "runtimeHash": "sha256:352856a9934e3fb2826762ed78b6dff9a14c54032df34bca914928d10f8ff6df",
-        "lodHash": "sha256:42cfdb88ffecf322883accef26764c2fd8f33b0c5f547fc8944f3e3aaaca2506",
+        "runtimeHash": "sha256:2190f29b61c2246e513690f5a43da20536a955741c412cb42b11f2f696987246",
+        "lodHash": "sha256:cb28f5559cbc929cbb8aff39538e1abd40d87951e73a502e7b9b8caef9177958",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -583,17 +678,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.36,
+          0.3575
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:0646180a927e0edd198d714dabbf66b79717030cc1dfec9c129c4e89e7f5448f",
+      "hash": "sha256:7568df6f1dc9e14fc54f1db6f0839212723bee1f4f19e30dc6226f19245237c5",
       "state": {
         "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
-        "runtimeHash": "sha256:352856a9934e3fb2826762ed78b6dff9a14c54032df34bca914928d10f8ff6df",
-        "lodHash": "sha256:42cfdb88ffecf322883accef26764c2fd8f33b0c5f547fc8944f3e3aaaca2506",
+        "runtimeHash": "sha256:2190f29b61c2246e513690f5a43da20536a955741c412cb42b11f2f696987246",
+        "lodHash": "sha256:cb28f5559cbc929cbb8aff39538e1abd40d87951e73a502e7b9b8caef9177958",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -624,17 +727,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.36,
+          0.3575
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-entry-vents-and-roof.png",
-      "hash": "sha256:97dcbdafc02868446a9ce551f0541c6854cce47ba5608d291527ede5a86d2bdb",
+      "hash": "sha256:3856d19adcdf9a8cb6a9df3aed0e33b425069dca996ae1a4aeb76fb92d7b7dcf",
       "state": {
         "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
-        "runtimeHash": "sha256:352856a9934e3fb2826762ed78b6dff9a14c54032df34bca914928d10f8ff6df",
-        "lodHash": "sha256:38aac083703163edc7420be6397b6fcce06a84c7b5903494dcc000cfbba8ee15",
+        "runtimeHash": "sha256:2190f29b61c2246e513690f5a43da20536a955741c412cb42b11f2f696987246",
+        "lodHash": "sha256:46783cc074a7aec687ab309e04abba913bbf70dec789e0d801d103b65395d604",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -665,17 +776,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.36,
+          0.3575
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rear-whole-roof-and-side-vents.png",
-      "hash": "sha256:517ff2b07e63e782b9cdf8efa1d77805ffad2f35f10c81b0d09ec56d0630ab05",
+      "hash": "sha256:5686c913ce1e7c01d714d8808d73f25953aa8db62e1682aacc07c541978f6362",
       "state": {
         "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
-        "runtimeHash": "sha256:352856a9934e3fb2826762ed78b6dff9a14c54032df34bca914928d10f8ff6df",
-        "lodHash": "sha256:38aac083703163edc7420be6397b6fcce06a84c7b5903494dcc000cfbba8ee15",
+        "runtimeHash": "sha256:2190f29b61c2246e513690f5a43da20536a955741c412cb42b11f2f696987246",
+        "lodHash": "sha256:46783cc074a7aec687ab309e04abba913bbf70dec789e0d801d103b65395d604",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -706,17 +825,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.36,
+          0.3575
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-support-building-skyline.png",
-      "hash": "sha256:b75edc269fa45592df85c7ba016dd10e0edcbb557e159fe98d5aa1db0833fb9e",
+      "hash": "sha256:122b23d90e76a0c0c1cc8c4eeafad5f667cbcd0add4107c804ae3bea97722dfe",
       "state": {
         "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
-        "runtimeHash": "sha256:352856a9934e3fb2826762ed78b6dff9a14c54032df34bca914928d10f8ff6df",
-        "lodHash": "sha256:42cfdb88ffecf322883accef26764c2fd8f33b0c5f547fc8944f3e3aaaca2506",
+        "runtimeHash": "sha256:2190f29b61c2246e513690f5a43da20536a955741c412cb42b11f2f696987246",
+        "lodHash": "sha256:cb28f5559cbc929cbb8aff39538e1abd40d87951e73a502e7b9b8caef9177958",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -747,17 +874,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.36,
+          0.3575
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-support-building-district.png",
-      "hash": "sha256:bd5f67f5131f9e15dd8b4f41fe6699aaf08e6cbb34dfd2ceb95871381007101d",
+      "hash": "sha256:af881855aba0ff59c4ba55b8d68b2c081d6a55d066f06240d805101a872587bc",
       "state": {
         "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
-        "runtimeHash": "sha256:352856a9934e3fb2826762ed78b6dff9a14c54032df34bca914928d10f8ff6df",
-        "lodHash": "sha256:8801ddeaaf8e73b97a68102916ef88a66ff23ff5300cc34291679ee12ccf85f7",
+        "runtimeHash": "sha256:2190f29b61c2246e513690f5a43da20536a955741c412cb42b11f2f696987246",
+        "lodHash": "sha256:9f185acbadd1fcd4ceda272f88132eb4eafab2f14e2a2108e32ca7d46f37cd84",
         "level": "district",
         "distance": "street",
         "time": "noon",
@@ -788,17 +923,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.36,
+          0.3575
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-support-building-street.png",
-      "hash": "sha256:e8a244ceff472187bef76e84ab6766a6d4bedc492f0eb607a815045ed3efa480",
+      "hash": "sha256:d62f4cd65620371c7af1fd241eb4d9aa7e26bb7169d850411c89365925afd2ad",
       "state": {
         "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
-        "runtimeHash": "sha256:352856a9934e3fb2826762ed78b6dff9a14c54032df34bca914928d10f8ff6df",
-        "lodHash": "sha256:c77268ec37d4cfb805460402e9f756b01fc2ec9818a0a07e1a7e1c082e1779f3",
+        "runtimeHash": "sha256:2190f29b61c2246e513690f5a43da20536a955741c412cb42b11f2f696987246",
+        "lodHash": "sha256:117a9a2fb320e50254221ceebdc59e50fccf8e24ec0976c5da54cb42c8d17c72",
         "level": "street",
         "distance": "street",
         "time": "noon",
@@ -829,17 +972,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.36,
+          0.3575
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-support-building-closeup.png",
-      "hash": "sha256:9746d5712fdd7ff0a7266ec3763aaf6bf5b8a44ce168f11ff5aaf67713ba945f",
+      "hash": "sha256:be7cbf2c744b351f938520b27be1df9786bb52da983dc98a91b9640876a4ac74",
       "state": {
         "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
-        "runtimeHash": "sha256:352856a9934e3fb2826762ed78b6dff9a14c54032df34bca914928d10f8ff6df",
-        "lodHash": "sha256:38aac083703163edc7420be6397b6fcce06a84c7b5903494dcc000cfbba8ee15",
+        "runtimeHash": "sha256:2190f29b61c2246e513690f5a43da20536a955741c412cb42b11f2f696987246",
+        "lodHash": "sha256:46783cc074a7aec687ab309e04abba913bbf70dec789e0d801d103b65395d604",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -870,17 +1021,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.36,
+          0.3575
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:adab753966d086351e542982a89b8690a1e06933fd3fff2bf84227720bd0a79f",
+      "hash": "sha256:46ea40b347bd878dcd730d2a938ee6bdf097668726f66fb67838120dd42b5e9f",
       "state": {
         "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
-        "runtimeHash": "sha256:352856a9934e3fb2826762ed78b6dff9a14c54032df34bca914928d10f8ff6df",
-        "lodHash": "sha256:42cfdb88ffecf322883accef26764c2fd8f33b0c5f547fc8944f3e3aaaca2506",
+        "runtimeHash": "sha256:2190f29b61c2246e513690f5a43da20536a955741c412cb42b11f2f696987246",
+        "lodHash": "sha256:cb28f5559cbc929cbb8aff39538e1abd40d87951e73a502e7b9b8caef9177958",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -911,17 +1070,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.36,
+          0.3575
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:467db20228fbcea14b9b4163678f8fbb71a798a9322fdf5040827a7d06edc4d4",
+      "hash": "sha256:6fe30aa08024abc32e27d9ce25382675fb030d05a5d4b8803aca915dc7e5717e",
       "state": {
         "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
-        "runtimeHash": "sha256:352856a9934e3fb2826762ed78b6dff9a14c54032df34bca914928d10f8ff6df",
-        "lodHash": "sha256:8801ddeaaf8e73b97a68102916ef88a66ff23ff5300cc34291679ee12ccf85f7",
+        "runtimeHash": "sha256:2190f29b61c2246e513690f5a43da20536a955741c412cb42b11f2f696987246",
+        "lodHash": "sha256:9f185acbadd1fcd4ceda272f88132eb4eafab2f14e2a2108e32ca7d46f37cd84",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -952,17 +1119,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.36,
+          0.3575
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:f5f14db2a9e7d2a5e4c452209593b1f3e3059a933d5668ee2853a7ab77e05dee",
+      "hash": "sha256:f94167c486d0f9c2c57fc6462e5bfdcb10278271bb954c1fda8375860d2a35e4",
       "state": {
         "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
-        "runtimeHash": "sha256:352856a9934e3fb2826762ed78b6dff9a14c54032df34bca914928d10f8ff6df",
-        "lodHash": "sha256:c77268ec37d4cfb805460402e9f756b01fc2ec9818a0a07e1a7e1c082e1779f3",
+        "runtimeHash": "sha256:2190f29b61c2246e513690f5a43da20536a955741c412cb42b11f2f696987246",
+        "lodHash": "sha256:117a9a2fb320e50254221ceebdc59e50fccf8e24ec0976c5da54cb42c8d17c72",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -993,17 +1168,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.36,
+          0.3575
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:5c722e235dc89d6687dc65fe75edfc9908247f5f11a465a43446b4654b5aa4ae",
+      "hash": "sha256:5e187a45d3ac9701153b4c2de16ecf0e0a5f5797090e6e083c3a0a9d32111438",
       "state": {
         "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
-        "runtimeHash": "sha256:352856a9934e3fb2826762ed78b6dff9a14c54032df34bca914928d10f8ff6df",
-        "lodHash": "sha256:38aac083703163edc7420be6397b6fcce06a84c7b5903494dcc000cfbba8ee15",
+        "runtimeHash": "sha256:2190f29b61c2246e513690f5a43da20536a955741c412cb42b11f2f696987246",
+        "lodHash": "sha256:46783cc074a7aec687ab309e04abba913bbf70dec789e0d801d103b65395d604",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
@@ -1034,8 +1217,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.36,
+          0.3575
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

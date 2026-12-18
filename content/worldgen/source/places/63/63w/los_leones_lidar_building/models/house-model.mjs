@@ -1,4 +1,4 @@
-/** Whole independent named Los Leones LIDAR housing; exterior sections explicitly estimated. */
+/** Whole Los Leones LIDAR enclosure and its closed instrument cover. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import fs from 'node:fs';
 import { MeshBufferBuilder } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
@@ -11,14 +11,14 @@ export const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', imp
 export const surfaces = {
   wall: { slot: 'wall', graph: 'metal_painted', roughness: 0.81, metallic: 0.15 },
   roof: { slot: 'roof', graph: 'metal_corrugated', roughness: 0.78, metallic: 0.25 },
-  steel: { slot: 'trim', graph: 'metal_stainless_beadblasted', roughness: 0.63, metallic: 0.6 },
+  steel: { slot: 'trim', graph: 'metal_painted', roughness: 0.76, metallic: 0.08 },
   foundation: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.98, metallic: 0 },
 };
 const colors = {
-  wall: rgb('d8dcd4'),
-  roof: rgb('b8c0bb'),
-  steel: rgb('8a9891'),
-  foundation: rgb('a6a494'),
+  wall: rgb('e6e8e6'),
+  roof: rgb('d2d8d9'),
+  steel: rgb('a6aeb0'),
+  foundation: rgb('a9a9a1'),
 };
 export const componentEvidence = [];
 function face(o, k, p, n, tint = colors[k]) {
@@ -120,6 +120,45 @@ function cylinderX(o, x, y, z, L, r, n) {
       [s, 0, 0],
     );
 }
+
+function buildInstrumentCover(o, lod) {
+  const { base, rise, radii } = P.instrumentCover;
+  const [radiusX, radiusZ] = radii;
+  const segments = [12, 16, 20, 24][lod];
+  const bands = [3, 4, 5, 6][lod];
+  const tint = rgb('d6dfe2');
+  const rings = Array.from({ length: bands }, (_, band) => {
+    const elevation = (band * Math.PI) / (2 * bands);
+    const radius = Math.cos(elevation);
+    return Array.from({ length: segments }, (_, segment) => {
+      const angle = (segment * Math.PI * 2) / segments;
+      return [
+        radiusX * radius * Math.cos(angle),
+        base + rise * Math.sin(elevation),
+        radiusZ * radius * Math.sin(angle),
+      ];
+    });
+  });
+  prism(
+    o,
+    'steel',
+    rings[0].map(([x, , z]) => [x, z]),
+    Math.min(P.roofFront, P.roofBack) - 0.02,
+    base,
+    rgb('c5cccf'),
+  );
+  const crown = [0, base + rise, 0];
+  for (const [index, ring] of rings.entries()) {
+    const nextRing = rings[index + 1];
+    for (const [segment, point] of ring.entries()) {
+      const next = (segment + 1) % segments;
+      const normal = [point[0] / radiusX, (point[1] - base) / rise, point[2] / radiusZ];
+      const edge = nextRing ? [nextRing[next], nextRing[segment]] : [crown];
+      face(o, 'steel', [point, ring[next], ...edge], normal, tint);
+    }
+  }
+}
+
 export function buildHouse(o, _f, lod = 3) {
   componentEvidence.length = 0;
   const r = P.nativeRing,
@@ -172,6 +211,7 @@ export function buildHouse(o, _f, lod = 3) {
   }
   cap(o, 'wall', r, P.casingBottom, -1);
   cap(o, 'roof', r, roof, 1);
+  buildInstrumentCover(o, lod);
   if (isTelescope) {
     box(o, 'steel', 0, z1 + 0.06, 3.2, 0.12, 1.2, 4.36, rgb('809087'));
     for (const s of [-1, 1])
@@ -191,7 +231,7 @@ export function buildHouse(o, _f, lod = 3) {
   }
   const doorX = isTelescope ? -0.8 : 0,
     doorBottom = P.casingBottom;
-  box(o, 'steel', doorX, z0 - 0.055, 1.05, 0.11, doorBottom, doorBottom + 2.1, rgb('74877c'));
+  box(o, 'steel', doorX, z0 - 0.055, 1.05, 0.11, doorBottom, doorBottom + 2.1, rgb('adb6b7'));
   if (lod >= 1) {
     box(
       o,
@@ -243,6 +283,7 @@ export function buildHouse(o, _f, lod = 3) {
     nativeCorners: 4,
     wholeBody: true,
     fullRoof: true,
+    closedRoundedInstrumentCover: true,
     allWalls: true,
     foundation: true,
     closedRearEntry: true,
@@ -276,7 +317,7 @@ export const houseModel = {
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-002.PROGRESS.md',
   brief:
-    'Whole independent original four-corner LIDAR building/all walls/complete roof/base, closed service entry/exterior ventilation. Roof/height/facade/finish estimates; hidden instrument optics unasserted. Written operator role facts and numerical original footprint only; every image unused.',
+    'Los Leones LIDAR enclosure on the original rectangular footprint, with a pale body and closed silver-white instrument cover. The exterior is an approximation of the 2018 phase.',
   camera,
   lookAt: look,
   portableGroundY: -0.63,
@@ -288,7 +329,6 @@ export const houseModel = {
   embeddedCanonicalGraphs: [
     'metal_painted',
     'metal_corrugated',
-    'metal_stainless_beadblasted',
     'concrete_plain',
   ],
   qaCameras: [
@@ -317,7 +357,11 @@ export const houseModel = {
       closeup: { export: 'houseCloseup', errorMeters: 0.001, surfaces },
     },
   },
-  limitations: P.limitations,
+  limitations: [
+    'The 2011 OpenStreetMap outline retains the independent footprint and terrain datum. Local ground contact has no surveyed elevation.',
+    'Written early operator proceedings establish a motorized instrument cover. Tobias Schulz’s 2024 exterior view corroborates the rounded silver-white closed form and pale body. Deck height, cover dimensions, roof equipment and rear detail remain estimates for the approximate 2018 phase.',
+    'Only the enclosure is represented. The moving cover mechanism, optics and nearby buildings remain outside its scope.',
+  ],
   sourceLicense:
-    'Original procedural geometry under repository license. Native OSM numerical footprints ODbL attribution retained. Operator written engineering facts only; all photographs/figures/plans unused.',
+    'Original procedural geometry under the repository license. OpenStreetMap contributors provide the native numerical footprint under ODbL 1.0. The exterior review references a Tobias Schulz photograph (CC BY-SA 4.0). See qa.json for attribution.',
 };

@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.malargue_campus_assembly_building",
-  "status": "completed",
-  "reviewedOn": "2026-11-01",
-  "reviewedBy": "Codex",
-  "inputHash": "sha256:652b084c41fab936ed9edc3bb8ada8785c24c0977086a77be83e95a1e9a9aef3",
+  "inputHash": "sha256:9d9558924c6691c5618041f2653c3a4ecafdcd3215e87824b61dee042a81d82e",
   "sourceHash": "sha256:9719326eab4387731bcda6d83239c07fa053e45044d7bc68e18f26ac3bc6e0ea",
   "runtimeHash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
+  "reviewedOn": "2026-12-17",
+  "captureReportHash": "sha256:592cd06a04397c54efdd97402104853f9db5e6d3d0011d77d13f9187d98d89ed",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:9493ac6732f5ce6ec4eda565ba179da3299281ddf46f4d62eca3a050165dba08",
+    "inputHash": "sha256:9d9558924c6691c5618041f2653c3a4ecafdcd3215e87824b61dee042a81d82e",
+    "captureReportHash": "sha256:592cd06a04397c54efdd97402104853f9db5e6d3d0011d77d13f9187d98d89ed",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -19,11 +19,43 @@
       "shots/whole-native-body-roof-and-front-entries.png",
       "shots/whole-rear-body-roof-and-projections.png"
     ],
-    "notes": "Personally inspected all7 current portable frames. Whole original 6corner building/full walls/roof/base/closed entry retained. Whole rear warehouse including both sloping roof planes/ridge/closed large entry and high windows present. Window/door positions, roof sections and finish are explicit estimates; no photographic detail reconstruction claimed."
+    "inspectedFrameHashes": [
+      {
+        "path": "preview.png",
+        "hash": "sha256:bc7b9d90dd0fc04487197aab23fb71eb1fc0a811134da438dd9ada15af8f0a19"
+      },
+      {
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:b9bc4866d66e05e570bcc2e01abc66d84c84821a7bf01181759f6b1469a85e4d"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:a7093abb3f40e6d84678029f217c0bdffeace310c12305301896f34d86ecaa2f"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:8000a1fe3918fcf45b35a419faa2b51645f1f68c6b79c9d4ac64b7808769c782"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:7c4b674c622cf08371ec350d9c08360fc1c0235b4232eb7f5506c6f86895c4d2"
+      },
+      {
+        "path": "shots/whole-native-body-roof-and-front-entries.png",
+        "hash": "sha256:49c6e3bd60b37d439339f7123ea2e0582c747e877007a615e9ece52d842187c7"
+      },
+      {
+        "path": "shots/whole-rear-body-roof-and-projections.png",
+        "hash": "sha256:322f88e05bbac330601792ada576d02b19989a84f496275cce65ad2a664fd152"
+      }
+    ],
+    "notes": "The seven current views show the entire elongated hall, both pitched roof planes and two gable ends. The close windows follow the high wall line and the dark loading opening is visible in the third turn and the opposite detail angle.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=malargue_campus_assembly_building --reflections --antialias --fit-shadows"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:5df685d87984d548dc38512c781abed535749a89c9599882a0bddfb3b6ad7b3d",
+    "inputHash": "sha256:9d9558924c6691c5618041f2653c3a4ecafdcd3215e87824b61dee042a81d82e",
+    "captureReportHash": "sha256:11227acec57a691b7862989309bcc579e87cf4e6a2d0b2fdb58fb2eb3d29805e",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -33,11 +65,67 @@
       "shots/shared/whole-rear-body-roof-and-projections.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Personally inspected all7 current shared-material frames including original footprint overlay. Exact numerical outline/axis and full roof match original building corners. Stucco/metal roof/brushed trims/concrete material bindings work; dark closed facade openings and coping readable. Flat capture terrain not surveyed ground-contact proof."
+    "inspectedFrameHashes": [
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:1df0eff0581813760f56b86b2abd845098fecb28075d4ca8a7d47ca17b688ae2"
+      },
+      {
+        "path": "shots/shared/angle-1.png",
+        "hash": "sha256:b7ca5b83c7b55d3812aeeab6afe0570ccac9ef590a2508d43d124b249a24357f"
+      },
+      {
+        "path": "shots/shared/angle-2.png",
+        "hash": "sha256:58a2bb10b972fa9326600457848dc1e6b38b46978ebb0288aaee59ba87233510"
+      },
+      {
+        "path": "shots/shared/angle-3.png",
+        "hash": "sha256:df9df468819953f1cb055fa5197cd091bdbc2185808c2f5eadc74856acf27f99"
+      },
+      {
+        "path": "shots/shared/whole-native-body-roof-and-front-entries.png",
+        "hash": "sha256:a18f5cdaa983a1ed43214f82e55b86ecfb269558707a334f5708cb1784692282"
+      },
+      {
+        "path": "shots/shared/whole-rear-body-roof-and-projections.png",
+        "hash": "sha256:ade9287f4e8f944e41abe19aaedb2a8e4e91ce61ade5b89a2eb85f747271914f"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:f58b98fe8f5e010f10ede671f5ead7e946580f4b4d6da8a0aac56e22a46116d2"
+      }
+    ],
+    "notes": "The four turns and two details show a pale pitched metal roof, cream walls, a continuous darker base and recessed-looking dark openings. The complete roof covers the magenta six-corner plan, including the small changes along its north edge. The bounded preview loaded and unloaded cleanly.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=malargue_campus_assembly_building --reflections --adaptive-clipping --target-only --bounded-placement",
+    "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+    "materialGraphs": {
+      "matgraph:molen.worldgen.material.stucco": {
+        "path": "materials/stucco.matgraph.json",
+        "hash": "sha256:d96343590b745615051aa42e86e1117bce5a4b4f7607fa129a99d6b1bece8119"
+      },
+      "matgraph:molen.worldgen.material.metal_corrugated": {
+        "path": "materials/metal_corrugated.matgraph.json",
+        "hash": "sha256:f2d0648da95df58305679176365fd55b9656f3666312eea610394737e1c5001f"
+      },
+      "matgraph:molen.worldgen.material.metal_stainless_beadblasted": {
+        "path": "materials/metal_stainless_beadblasted.matgraph.json",
+        "hash": "sha256:49b7f5eb3d09b1b8c460f88ecf491ed3884e60717beee0ab540fe78800054aff"
+      },
+      "matgraph:molen.worldgen.material.concrete_plain": {
+        "path": "materials/concrete_plain.matgraph.json",
+        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
+      }
+    },
+    "placementHash": "sha256:47932e43a617ac033c308887666ccd0bb5f386619deaa123dfdbe53083c10613",
+    "colorReview": {
+      "status": "passed",
+      "notes": "Shared daylight keeps the walls warm off-white, the metal roof cool gray, and the dark gray base and openings separate. The finishes use generic industrial materials and colors. The written assembly role and mapped footprint do not establish the actual finish."
+    }
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:341e874981e95fa1f054da683e3246371e72b06c40a9277546519c950ceda155",
+    "inputHash": "sha256:9d9558924c6691c5618041f2653c3a4ecafdcd3215e87824b61dee042a81d82e",
+    "captureReportHash": "sha256:ab81f4ba0b0474c762a058081d08218f0f4743957a860e4e6b2a6d9a2058c164",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -63,64 +151,139 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Personally inspected all23 current context frames at noon/late economy/high street/block/skyline, silhouette, whole front/back views, four authored LODs and transitions. Whole body/roof/base/closed entry retained at48/172/868/868triangles; window trims/opening density/coping simplify with distance. Both roof slopes/full ridge and original sixcorner body retained in all four levels. Synthetic neighbors are review context only."
+    "inspectedFrameHashes": [
+      {
+        "path": "medium-fi/street-noon-economy.png",
+        "hash": "sha256:da7839f39773877b6d6d9a4d12be523f3ac131ac2c1ebd249451b35ca893a8b9"
+      },
+      {
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:d5abcb048609de8db7790e1daaba287abf00187f67d9117c097ed0b2b5317e4a"
+      },
+      {
+        "path": "medium-fi/street-late-economy.png",
+        "hash": "sha256:053a6817445041af7bb8bd856a7de94bb10e8748f2bdc2a5b8b311e1072edea7"
+      },
+      {
+        "path": "medium-fi/street-late-high.png",
+        "hash": "sha256:b10bcaacda39e0e4cf8a2d84ccb056c72c91c87209c5aaaf5c65c4986d03947b"
+      },
+      {
+        "path": "medium-fi/block-noon-economy.png",
+        "hash": "sha256:1ab30e0b52a6830d0d00b19f51fbf530e6df484dc52d639ffd0fef72696aca55"
+      },
+      {
+        "path": "medium-fi/block-noon-high.png",
+        "hash": "sha256:e3401393a29d141357ce0d704ad618c0585af72295a2571f7eeaa0c2be7141fb"
+      },
+      {
+        "path": "medium-fi/block-late-economy.png",
+        "hash": "sha256:1704e3bc0691ef2bb1bd817222893df15fb41e1e4735a5184172f2b14a9f0683"
+      },
+      {
+        "path": "medium-fi/block-late-high.png",
+        "hash": "sha256:cae1d3e80993b030c8e9d2ef86e92b1b4901d8cd07752a3f486a836a29316517"
+      },
+      {
+        "path": "medium-fi/skyline-noon-economy.png",
+        "hash": "sha256:8b8e4e3904c0c6bf5609024232683b34ba4d09bd13b7238f408ff326948dcafa"
+      },
+      {
+        "path": "medium-fi/skyline-noon-high.png",
+        "hash": "sha256:bcd4a6ef92772640e8a6da945ca79a5cfe6fe96da807b0f451e03991509889cd"
+      },
+      {
+        "path": "medium-fi/skyline-late-economy.png",
+        "hash": "sha256:ee4d42c691991590631545faf9fc52334c9199dfd15bf60340bb84c264600a92"
+      },
+      {
+        "path": "medium-fi/skyline-late-high.png",
+        "hash": "sha256:66079587029b73d7458c906c9348caa5df5ae11f882637ff585b256b8647e591"
+      },
+      {
+        "path": "medium-fi/silhouette.png",
+        "hash": "sha256:90654a5f319d445a9e5d8187e5edb6fabc8a7d2f39bdaa976601254de189a55d"
+      },
+      {
+        "path": "medium-fi/whole-native-body-roof-and-front-entries.png",
+        "hash": "sha256:af5e5ccc8bb60973e5f777d66943f26d0b617cdf0397fa72fb48e17e20e64363"
+      },
+      {
+        "path": "medium-fi/whole-rear-body-roof-and-projections.png",
+        "hash": "sha256:315749fa161e70ca4eccfd9e9319c5299e2682f09d3af473bbb0d4c44f59ee5c"
+      },
+      {
+        "path": "medium-fi/whole-building-skyline.png",
+        "hash": "sha256:79caeb6f61db05a25b1e02fe4b7445027a11190a2a71d9da060a8f51f1e74bc8"
+      },
+      {
+        "path": "medium-fi/whole-building-district.png",
+        "hash": "sha256:a251e2ab956311c618a9e69a0f41b97ac61d716ea60285e30340031828f30449"
+      },
+      {
+        "path": "medium-fi/whole-building-street.png",
+        "hash": "sha256:3b673f08da0606a7aab8eceaad7cee500aa7c0db6d2140ae87dcc30adee853b2"
+      },
+      {
+        "path": "medium-fi/whole-building-closeup.png",
+        "hash": "sha256:94b0cba3f2d35542c7086fff0262e279c193d46fdc0332481c22303a977dfcc8"
+      },
+      {
+        "path": "medium-fi/transition-skyline.png",
+        "hash": "sha256:c47c6932212fe3f8430e071066c4e79cc2fac49e2d3d8ad5ea2b6a860245ce17"
+      },
+      {
+        "path": "medium-fi/transition-district.png",
+        "hash": "sha256:e3401393a29d141357ce0d704ad618c0585af72295a2571f7eeaa0c2be7141fb"
+      },
+      {
+        "path": "medium-fi/transition-street.png",
+        "hash": "sha256:e1549e77c231da912f8f422eb09676a776bb57e65a04377455f33210e830eccc"
+      },
+      {
+        "path": "medium-fi/transition-closeup.png",
+        "hash": "sha256:58600769553075221013ae5714d70146ff49070eb2b8d4655d1260d2a60e5883"
+      }
+    ],
+    "notes": "Inspected all 23 context views. The broad gable and long mass remain at street, block and skyline scales. Economy, high and all four forced levels preserve the main profile. The modeled ground gradually covers portions of the uphill wall in the source-terrain closeups, with clear door and window heads.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=malargue_campus_assembly_building"
   },
-  "captureReportHash": "sha256:9493ac6732f5ce6ec4eda565ba179da3299281ddf46f4d62eca3a050165dba08",
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The entire six-corner rear hall follows the OSM plan. Collaboration publications confirm an assembly building at the campus. Position behind the mapped main office supports the association of this unnamed way. The 5.5 m eaves, 7.8 m ridge, loading opening and high windows use representative hall proportions."
+  },
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:2171aebbcebe90b0ea368e040875f4cceefe692755283f666863230fcbd07875",
+    "inputHash": "sha256:9d9558924c6691c5618041f2653c3a4ecafdcd3215e87824b61dee042a81d82e",
+    "placementId": "malargue-campus-assembly-building",
+    "placementHash": "sha256:47932e43a617ac033c308887666ccd0bb5f386619deaa123dfdbe53083c10613",
     "mapGeometryHash": "sha256:8bc10863d8f0ad3b9c50604e587f6b2b8f125370a1a8910182a3445231531571",
     "terrain": {
       "path": "terrain-grid.json",
       "hash": "sha256:5fab577691979731dfc8aefed799bec3ef117ac61c7ff8891442d85b2684bfc7",
       "descriptorHash": "sha256:c4d3a97069420b0d73e5cd6124aa30ef0eac14b3e45c6d81666473f657894d99",
       "heightfieldHash": "sha256:0a182e3fd89578121f870cd185b685aeb5f981451f48d43c481a5808d9386541",
-      "sourceFieldUnchanged": true,
-      "originalFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
+      "sourcePixelGroundSpacing": 3.8910459064969767,
+      "stepMeters": 2,
       "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 1,
-      "datumElevationMeters": 1415.0144,
       "absoluteHeightRangeMeters": [
         1405.4689,
         1422.6302
       ],
-      "heightmapRoundTripMaxErrorMeters": 0.0001531742095721711,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
+      "datumElevationMeters": 1415.0144,
       "gradeApproximate": true,
       "verticalRegistrationVerified": false,
-      "observedSourceGrade": "Original grade partly obscures the front/long lower foundation; small exposure/gap remains at the far corner. Whole warehouse body and roof remain visible; exact threshold/ground contact approximate."
+      "observedSourceGrade": "The source terrain intersects the lower uphill end and reveals less of its plinth. All high windows and the loading door remain visible. Border samples range from about 0.12 m below to 2.17 m above the model datum. The 2 m review raster interpolates coarser public elevation data and does not establish a surveyed threshold."
     },
+    "boundedTransformMaxErrorMeters": 0.000003255438059568405,
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Original way88327481/all6corners/anchor and north-east axes unchanged. Independent256m129x129field/16641heights/1rawtiles/datum1415.0144m fixed before floor.25m/foundation-.6..+.25m/vertical sections. Personally inspected original unmasked field. Original grade partly obscures the front/long lower foundation; small exposure/gap remains at the far corner. Whole warehouse body and roof remain visible; exact threshold/ground contact approximate. No field/frame/floor/mainsection cut/mask/flatten/refetch/reframe/refit. Original2011outline approximates2018phase; vertical registration unverified."
-  },
-  "fidelityReview": {
-    "target": "medium-fi",
-    "status": "passed",
-    "scope": "whole-independent-campus-assembly-building-way88327481-2018",
-    "notes": "Whole independent Malargüe campus assembly building at original numerical outline. Primary2006collaboration text locates assembly building behind main office; this whole large rear native building role is an explicit spatial inference, not an original way name/internal room survey. Roof/height/facade arrangement/material finish estimated with2.5m component/height uncertainty. Entire6corner rear building, estimated5.5meave/7.8mridge retained. Every photograph/figure/diagram/plan/image-derived description unused. No whole-campus/observatory proxy."
-  },
-  "imageryReview": {
-    "policy": "qualla-public-domain-imagery@1",
-    "status": "not-used",
-    "imageryUsed": false,
-    "scope": "no-reference-imagery-used",
-    "notes": "Qualla first27families/0conflicts; no qualifying architectural public-domain photograph adopted. All source photographs/figures/plans/diagrams and image-derived web descriptions unused. Native original numerical outline withODbLattribution and primary written campus role/address facts only."
-  },
-  "primaryFactsReview": {
-    "status": "passed",
-    "method": "primary-facts-only",
-    "imageryUsed": false,
-    "evidenceHash": "sha256:31ce8fa0942987aeca58798ba73962f893b8cd1ccaf4251a53fce06e425af5ea",
-    "notes": "Whole independent original main/rear campus building. Main exact address binding; rear assembly role inferred from primary location facts. Exterior heights/roof/facade/finish explicit estimates; all imagery unused.",
-    "inputHash": "sha256:652b084c41fab936ed9edc3bb8ada8785c24c0977086a77be83e95a1e9a9aef3"
+    "notes": "Checked ODbL OpenStreetMap way 88327481 v1 dated 2010-12-07 and its six retained corners, whose latest edits are from 2014-11-15. The north-up geographic render follows the derived anchor and all corners on the flat stage. The separate attributed Terrarium fixture supports terrain contact at the current approximate preview placement."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:c6e6f32bf5a8a9fb4140bdd53335e9d9c3c8f699a472216f4948afc8606df0c7",
+    "recipeHash": "sha256:033cfb851d41da65569842817b307681629bbfa51aa30c6ab172e2890f26b0a0",
     "levels": [
       {
         "name": "skyline",
@@ -170,27 +333,85 @@
         "errorMeters": 0.001,
         "drawCalls": 4
       }
+    ],
+    "initialBytes": 27172
+  },
+  "geometryValidation": {
+    "status": "passed",
+    "inputHash": "sha256:9d9558924c6691c5618041f2653c3a4ecafdcd3215e87824b61dee042a81d82e",
+    "results": [
+      {
+        "name": "source",
+        "hash": "sha256:9719326eab4387731bcda6d83239c07fa053e45044d7bc68e18f26ac3bc6e0ea",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": [
+          "Canonical stucco fallback",
+          "Canonical metal_corrugated fallback",
+          "Canonical metal_stainless_beadblasted fallback",
+          "Canonical concrete_plain fallback"
+        ]
+      },
+      {
+        "name": "import",
+        "hash": "sha256:c924949b1b8f24ee03ea1c3030b60a2a746e69a2aeea8b4157336fb4bc6bb7d2",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": [
+          "Canonical stucco fallback",
+          "Canonical metal_corrugated fallback",
+          "Canonical metal_stainless_beadblasted fallback",
+          "Canonical concrete_plain fallback"
+        ]
+      },
+      {
+        "name": "skyline",
+        "hash": "sha256:37e16a7ebe635945223d24f2032e092b66427263ff836757fbb237470a424d0b",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": []
+      },
+      {
+        "name": "district",
+        "hash": "sha256:964bd8612c3e22f2eb4e4dc965d67ed28c872694cb2b33a9648cb926fb5cc750",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": []
+      },
+      {
+        "name": "street",
+        "hash": "sha256:8c22879a4b4991d582cb4d561a18c2ef8611a29ca34f6e99969676f095613c8a",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": []
+      },
+      {
+        "name": "closeup",
+        "hash": "sha256:8c22879a4b4991d582cb4d561a18c2ef8611a29ca34f6e99969676f095613c8a",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": []
+      }
     ]
   },
-  "validation": {
-    "completed": true,
-    "exactSourceRegeneration": true,
-    "assetInspectVerified": true,
-    "mediumFiAudit": "passed without findings",
-    "currentFramesInspected": 37,
-    "activePlacement": "malargue-campus-assembly-building",
-    "storyAnnotation": "linked-and-repeat-verified",
-    "sceneValidation": true,
-    "simulationTicks": 30,
-    "stateHash": "sha256:582fa2fb0f1c4fc202ef722a8c198d65b5b8700d1cac968d5cf7311f20a2deb6",
-    "sharedCaptureScope": "Whole independent Malargüe campus assembly building with original full outline/all walls/complete roof/base/closed entries. Adjacent main/assembly/tower/utility structures separate; observatory parent unfinished.",
-    "viewingDate": "2018-08-31",
-    "historicalDatePlacementVerified": true,
-    "storySyncGroup": "auger-two-campus",
-    "storySyncChanged": 1,
-    "storyRepeatChanged": 0,
-    "storyIntegrityVerified": true,
-    "originalFieldViewsInspected": 1
+  "imageryReview": {
+    "policy": "qualla-public-domain-imagery@1",
+    "status": "not-used",
+    "imageryUsed": false,
+    "scope": "no-reference-imagery-used",
+    "notes": "The review uses OpenStreetMap plan data, open terrain, published written campus role facts, and the model renders. No photographs informed the construction or finish. The historical Qualla inventory could not be repeated from the companion checkout."
+  },
+  "primaryFactsReview": {
+    "status": "pending",
+    "method": "primary-facts-only",
+    "imageryUsed": false,
+    "evidenceHash": "sha256:31ce8fa0942987aeca58798ba73962f893b8cd1ccaf4251a53fce06e425af5ea",
+    "notes": "Bundle-local checks confirm the retained way and original vertices and bind the written evidence. The exact role of the unnamed rear way remains an inference. The historical 27-family Qualla inventory remains pending.",
+    "inputHash": "sha256:9d9558924c6691c5618041f2653c3a4ecafdcd3215e87824b61dee042a81d82e",
+    "quallaInventoryStatus": {
+      "status": "needs-review",
+      "reason": "qualla-search-stale"
+    }
   },
   "limitations": [
     "Whole independent native building/all original corners/full exterior body/roof/base and estimated closed entrances/windows. Main includes curved multi-corner office outline, north wing and narrow connecting projection; assembly separate whole large rear building. Exact height/roof profile/vertical section/finish/facade openings unestablished and estimated; original2011map geometry approximates2018phase. Every photograph/diagram/plan/image-derived description unused; whole observatory unfinished.",

@@ -1,44 +1,54 @@
 {
   "title": "Centro Cultural Gabriela Mistral",
+  "reviewState": "draft",
   "anchor": [
     -70.63978,
     -33.4392
   ],
-  "heading": 0.438,
-  "source": "https://mapcarta.com/es/W37356526",
-  "axes": "Local +Z faces Avenida Libertador Bernardo O’Higgins (Alameda), with the west building to the left.",
-  "basis": "OSM W37356526 identifies the main GAM building from the site’s Phase I footprint. GAM’s venue plan places Alameda on the entry side, Villavicencio behind, Lastarria to the west and Namur to the east. The working bearing is perpendicular to the mapped Alameda corridor, using the Universidad Católica and Baquedano metro locations as controls. Native review should align the canopy edge and Plaza Central opening with the occupied A and B buildings.",
-  "datum": "WGS84 longitude and latitude",
-  "controls": {
-    "namedBuildingWay": 37356526,
-    "wikidata": "Q5062803",
-    "metroUniversidadCatolica": {
-      "node": 252527603,
-      "coordinate": [
-        -70.63989,
-        -33.43976
-      ]
-    },
-    "metroBaquedano": {
-      "node": 1157168087,
-      "coordinate": [
-        -70.63341,
-        -33.43722
-      ]
-    },
-    "plan": {
-      "west": "Lastarria",
-      "north": "Villavicencio",
-      "east": "Namur",
-      "south": "Alameda",
-      "between": "Plaza Central"
-    }
+  "heading": 0.7076227196091462,
+  "source": "https://www.openstreetmap.org/way/37356526",
+  "axes": "Local +Z faces Alameda, local +X follows the long edge eastward, and +Y is up from the upper plaza.",
+  "datum": "WGS84 longitude and latitude. Model Y is relative to the upper plaza.",
+  "basis": "Mean of two mapped long façade headings of 40.480° and 40.607° east-toward-north. Direct Alameda road geometry and published roof survey bearing independently corroborate this proposal.",
+  "footprint": {
+    "way": 37356526,
+    "version": 16,
+    "updatedAt": "2025-02-24T10:57:24Z",
+    "osmSnapshotHash": "sha256:9f05031090abd932e1602353260b51347ea9b3c6af3fcf0f586ad03b81e439db",
+    "areaSquareMeters": 7654.4157702364,
+    "masterShapeDifferenceSquareMeters": 0.04487902664129395,
+    "skylineShapeDifferenceSquareMeters": 1.785207287640981,
+    "geometry": "site-controls.json"
   },
-  "standardTile": {
-    "z": 15,
-    "x": 9954,
-    "y": 19616
-  },
-  "reviewState": "draft",
-  "sourceCoverage": "Standard basemap footprint and terrain data were unavailable for this project during the current session."
+  "placement": "The Earth placement remains a draft. The authoring frame records the corrected alignment while the standard terrain and site levels remain under geographic review.",
+  "gradeStudy": {
+    "standardTile": {
+      "z": 15,
+      "x": 9954,
+      "y": 19616,
+      "sha256": "sha256:43ca345951f3d233c787b4a1e8fd2c2f005d0a0d8a121cd4810abecb2461d053",
+      "anchorElevationMeters": 597.5671445707875
+    },
+    "alternative": {
+      "url": "https://s3.opengeohub.org/global/edtm/filtered.dtm_edtm_m_30m_s_20060101_20151231_go_epsg.4326.3855_v20250619.tif",
+      "license": "CC BY 4.0",
+      "sampledWindowHash": "sha256:2df444d26157811e8a596d310589bb12dbb49b4a8d50b002d4d270ed70108215",
+      "originElevationMetersEgm2008": 576.4545999506299,
+      "medianSidewalkTrialFloorY": 0.02301066851430278,
+      "approximateSidewalkAndPlazaDifferenceMeters": [
+        -0.46167037360055474,
+        0.1878908901168188
+      ],
+      "outlineTerrainRelativeToTrialFloorMeters": [
+        -4.391280588718473,
+        -0.12180296343672126
+      ],
+      "corridorTrialMaximumNumericalCutMeters": 0.4117509712260988,
+      "corridorTrialAdjustedSamples": 779,
+      "corridorTrialFillMeters": 0,
+      "terrainDatum": "EPSG:3855 EGM2008",
+      "edgeCaveat": "Coarse open bare-earth study only. Individual curbs, thresholds, lower-deck limits, and seam to the standard Earth tiles still need evidence."
+    },
+    "runtimeTransition": "The existing before-roads surface sampler was tested with 10, 20, 32 and 50 m shoulders. Even with a 50 m shoulder and an empirical vertical adjustment, the test leaves comparative grade slopes near 23%, 44% and 75% at west, north and south controls. No transition has been adopted."
+  }
 }

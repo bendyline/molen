@@ -20,6 +20,8 @@ const plan = JSON.parse(
   coreR = cx + 4.25,
   left = plan.outline[5][0],
   right = plan.outline[4][0];
+const towerCenterOffset = 4.6;
+const towerLowerHalfWidth = 0.75;
 const C = {
   wall: rgb('d2d5c8'),
   trim: rgb('c5cbbb'),
@@ -291,8 +293,19 @@ function frontWall(o, d) {
       [-4.25, 10.0],
       [-4.25, 8.2],
       [left - cx, 6.4],
-    ],
-    holes = [rose, door, vent, ...sideRoses];
+    ];
+  // The Queensland heritage description records a pair of lower arched windows on either side.
+  // The public-domain street photo confirms the partial right opening. Lower dimensions are estimates.
+  const clearAisleCenters = [
+    (left - cx - towerCenterOffset - towerLowerHalfWidth) / 2,
+    (right - cx + towerCenterOffset + towerLowerHalfWidth) / 2,
+  ];
+  const lowerAisleLights = d
+    ? clearAisleCenters.flatMap((x) =>
+        [x - 0.45, x + 0.45].map((center) => arch(center, 0.72, 0.72, 1.92, d > 1 ? 10 : 5)),
+      )
+    : [];
+  const holes = [rose, door, vent, ...sideRoses, ...lowerAisleLights];
   // Even skyline keeps the main rose and portal as true closed recesses.
   panel(o, 'wall', shape, facade, 0, holes);
   for (const h of holes) {
@@ -445,13 +458,13 @@ function profile(o, s, x, z, levels, d) {
       );
 }
 function towers(o, d) {
-  for (const x of [cx - 4.6, cx + 4.6]) {
+  for (const x of [cx - towerCenterOffset, cx + towerCenterOffset]) {
     const z = front - 0.66;
     const lower = cw([
-      [x - 0.75, front - 1.45],
-      [x + 0.75, front - 1.45],
-      [x + 0.75, front + 0.08],
-      [x - 0.75, front + 0.08],
+      [x - towerLowerHalfWidth, front - 1.45],
+      [x + towerLowerHalfWidth, front - 1.45],
+      [x + towerLowerHalfWidth, front + 0.08],
+      [x - towerLowerHalfWidth, front + 0.08],
     ]);
     for (let i = 0; i < lower.length; i++) {
       const a = lower[i],
@@ -465,7 +478,7 @@ function towers(o, d) {
     // Two lower narrow slots are closed recesses in the applied tower face, with bounded unseen lower detail.
     const f = { n: [0, 0, 1], P: (u, y, v = 0) => [x + u, y, front + 0.08 + v] },
       holes = [2.7, 7.0].map((y) => rect(0, y, 0.24, 1.3));
-    panel(o, 'wall', rect(0, 0, 1.5, 9.4), f, 0, d > 1 ? holes : []);
+    panel(o, 'wall', rect(0, 0, 2 * towerLowerHalfWidth, 9.4), f, 0, d > 1 ? holes : []);
     if (d) for (const h of holes) recess(o, 'glass', h, f, 0.065, d);
     for (const [y, w, h] of [
       [1.7, 1.65, 0.14],

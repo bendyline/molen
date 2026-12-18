@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.aera_central_radio_station",
-  "status": "completed",
-  "reviewedOn": "2026-11-02",
-  "reviewedBy": "Codex",
-  "inputHash": "sha256:95de8a77f8c0912d9b4fbea90702602e542242e5d442655f39409a28c29da2d8",
-  "sourceHash": "sha256:46ff55e13f2f1fadcb5da65fc2fcb73251246fea64b30552b500c04431ba46b9",
-  "runtimeHash": "sha256:a47083af2ea3d78b1a0d61f66e79ad0b14744751a2414260cd7a7ce38a48c9c0",
+  "inputHash": "sha256:e06dbbec26fc8a5c1961b0b947852ccf0cb696893921d5f5bdafcd7eec1ad178",
+  "sourceHash": "sha256:6b6e1573a8b924bc2f423b4f173e9e680914ace025f466a653660d268e67bd30",
+  "runtimeHash": "sha256:91095836daa25a4a200bab943f3e90875549169b37533dd73b9f99aafee44df5",
+  "reviewedOn": "2026-12-17",
+  "captureReportHash": "sha256:c7f8f2cc2c728b4b58f11338cbddd9d8691e118645bd7e21398964aeed914435",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:da027779a1144f2c163d5bcc9d94765ffe60be89355dad9346cc4efff9755e47",
+    "inputHash": "sha256:e06dbbec26fc8a5c1961b0b947852ccf0cb696893921d5f5bdafcd7eec1ad178",
+    "captureReportHash": "sha256:c7f8f2cc2c728b4b58f11338cbddd9d8691e118645bd7e21398964aeed914435",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -19,11 +19,43 @@
       "shots/whole-crs-housing-cargo-doors-and-roof-efm.png",
       "shots/whole-opposite-service-entry-and-roof-sensor.png"
     ],
-    "notes": "Personally inspected all7currentportableframes. Complete nominal40ft housing with all4walls/full closed roof/underfloor/underframe/four support piers/castings/closed cargo and personnel entries, rib/vent/hinge/lock details and one estimated rooftopCS110casing/downward plate/mast/bracket. Uncropped front/end/opposite views. No optical-service roof boxes or invented internal lab equipment."
+    "inspectedFrameHashes": [
+      {
+        "path": "preview.png",
+        "hash": "sha256:019da0ce6d5c42337a4e594a386131de966c403ff939cfda917e6ddcb2ab8831"
+      },
+      {
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:d95487679d594a460d2440b72e3e613d7e75ec0d6ac81b22bb2231cdc956990b"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:5fff5cdf2f3427dae1af14b16ee188700c81d53c2779ac611bff1de5d56b01b7"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:660f2f8be5eb19c6d2b2b996984976235415b3843addb77ea17fa11b415ea09f"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:bd5c1a8efce0a56319b98ee5fedc2d68ab26229e6e99f724b376123df0f041a6"
+      },
+      {
+        "path": "shots/whole-crs-housing-cargo-doors-and-roof-efm.png",
+        "hash": "sha256:52c14ea4ee0d5ac970588fb433efc7b43d77ee6acbb613a4a867e7a9a9a1f56e"
+      },
+      {
+        "path": "shots/whole-opposite-service-entry-and-roof-sensor.png",
+        "hash": "sha256:0433b82e50cd48d71323a80bea48b3adf0c106012e74151288bd02d8b936b612"
+      }
+    ],
+    "notes": "Opened the lit preview, four turntables and two container end views. The ribbed housing has paired cargo doors, a distinct personnel door, dark continuous sills, four pier blocks and one roof sensor. The low source-grade close views show clean edges along the corrected sill and castings. The dense ribs merge optically at the smaller thumbnail scale.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=aera_central_radio_station --reflections --antialias --fit-shadows"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:f4cf6a0405c3fcfcfe052ca32690d1f000bf98211a85fbf1848842f5a166471d",
+    "inputHash": "sha256:e06dbbec26fc8a5c1961b0b947852ccf0cb696893921d5f5bdafcd7eec1ad178",
+    "captureReportHash": "sha256:0f9c270c8ebf77473d17dca73b2e072ab56884c9c8631ac0450a21f6f53dfbb4",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -33,11 +65,67 @@
       "shots/shared/whole-opposite-service-entry-and-roof-sensor.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Personally inspected all7current shared-material frames. Painted corrugated steel body, corrugated roof, metal trim and concrete piers preserve shared bindings. Closed entries and rooftop meter remain legible. Original40ft nominal offset outline retained and explicitly labeled NOT a surveyed/native footprint; flat shared context is no historic-ground proof. No other structures loaded or replaced."
+    "inspectedFrameHashes": [
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:3720f31427f51d2991c02541507598ec41aa851c0ca639b46bce63362780eeb3"
+      },
+      {
+        "path": "shots/shared/angle-1.png",
+        "hash": "sha256:1ba561cdaeb1fc0763b97196b755d75acedf0070fd4bda03a7d1e3945023a60d"
+      },
+      {
+        "path": "shots/shared/angle-2.png",
+        "hash": "sha256:74f63ed41d92ad076c83b5b02541bc50d7a2f210fc22e0c9292d68b3eb39b5fe"
+      },
+      {
+        "path": "shots/shared/angle-3.png",
+        "hash": "sha256:9726fb58e339d2fad69dbd8e5c1f01ffc4e079fe9f76d331d5cf7f7c367c63c7"
+      },
+      {
+        "path": "shots/shared/whole-crs-housing-cargo-doors-and-roof-efm.png",
+        "hash": "sha256:7123ad1052ee86a4c459b9a14970366a352181a83168173376c7f8d8dc7e1604"
+      },
+      {
+        "path": "shots/shared/whole-opposite-service-entry-and-roof-sensor.png",
+        "hash": "sha256:88bdb843d07102753ec558c13ec2c5a47eabbe02940247ffbda0240ac33fdab6"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:8a1a2fd716d94a762dbd69fb96b5222bfd2c5b97c9d57605378cd10bca8eee8d"
+      }
+    ],
+    "notes": "Opened all six angled material views and the north-up placement shot for 2023-11-30. Corrugated sidewalls, plain roof, steel trim and concrete piers read distinctly. The flat terrain plan confirms the offset nominal shell and roof detail near the published rooftop anchor. The model resolved all four canonical surface graphs and released its geometry without disturbing the ground.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=aera_central_radio_station --reflections --adaptive-clipping --target-only --bounded-placement --viewing-date=2023-11-30",
+    "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+    "materialGraphs": {
+      "matgraph:molen.worldgen.material.metal_painted": {
+        "path": "materials/metal_painted.matgraph.json",
+        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+      },
+      "matgraph:molen.worldgen.material.metal_corrugated": {
+        "path": "materials/metal_corrugated.matgraph.json",
+        "hash": "sha256:f2d0648da95df58305679176365fd55b9656f3666312eea610394737e1c5001f"
+      },
+      "matgraph:molen.worldgen.material.metal_stainless_beadblasted": {
+        "path": "materials/metal_stainless_beadblasted.matgraph.json",
+        "hash": "sha256:49b7f5eb3d09b1b8c460f88ecf491ed3884e60717beee0ab540fe78800054aff"
+      },
+      "matgraph:molen.worldgen.material.concrete_plain": {
+        "path": "materials/concrete_plain.matgraph.json",
+        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
+      }
+    },
+    "placementHash": "sha256:4cab37cd71e087e5999a6fd1c723054fb392d5294d6e169311c2c184bcc4b60d",
+    "colorReview": {
+      "status": "passed",
+      "notes": "The sunlit walls read as pale gray-green, with darker greenish steel surrounds, a gray roof, beige-gray piers and a silver sensor. Shared and portable daylight stages preserve those distinctions in brighter and darker views. These procedural colors describe generic painted steel and concrete. The published housing and sensor facts give no site palette."
+    }
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:ff8cffdcd523fbcc93fac66b84a500ec6483838f09152e37d14350f1756a9ee3",
+    "inputHash": "sha256:e06dbbec26fc8a5c1961b0b947852ccf0cb696893921d5f5bdafcd7eec1ad178",
+    "captureReportHash": "sha256:f02f54235d8f1ecc305e0b8c68d81ec89c688175de7d04d9826865538f92a2d9",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -63,138 +151,267 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Personally inspected all23currentcontextframes, noon/late economy/high, silhouette, whole opposite views, all4LODlevels and transitions. Whole housing/supports/closed entries/roof meter retained at316/476/1312/1880triangles. Fine corrugation, hinges, locks and vents simplify with distance. Synthetic neighbor buildings are review context only."
+    "inspectedFrameHashes": [
+      {
+        "path": "medium-fi/street-noon-economy.png",
+        "hash": "sha256:91577b3cd7d00c4b8371ea25e68a7d402be82a538731e76c1bce4a3a3f813dfe"
+      },
+      {
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:8be79f55307cf2abb422201558c7721f6388a24f2813b69674c5bf801c0428b3"
+      },
+      {
+        "path": "medium-fi/street-late-economy.png",
+        "hash": "sha256:fb7e2580a6e9c60c244040d9c2c02ce3a3181b3601f8e91b10dedc241e611ee6"
+      },
+      {
+        "path": "medium-fi/street-late-high.png",
+        "hash": "sha256:b9312fbafd79b44344041971628251af325bdbc3f24d6b7864e439805144d0bc"
+      },
+      {
+        "path": "medium-fi/block-noon-economy.png",
+        "hash": "sha256:8ac9fb1bcd79bf6f7a2d6c576bfe38259f643d76487a98181997fa9fad3a179a"
+      },
+      {
+        "path": "medium-fi/block-noon-high.png",
+        "hash": "sha256:88ddaca33d7cda786ff88bec2f8801fc8fea8c4a19fa3eadde2f44ead92d4b46"
+      },
+      {
+        "path": "medium-fi/block-late-economy.png",
+        "hash": "sha256:182d9fd2705291c6cb8d72ad36aebe6869b548f94508a6f7968907bed3242492"
+      },
+      {
+        "path": "medium-fi/block-late-high.png",
+        "hash": "sha256:36812687b8bdb86401f580851ee5c0c8612fdcfca92f9a840f0eddd839ba1ae6"
+      },
+      {
+        "path": "medium-fi/skyline-noon-economy.png",
+        "hash": "sha256:2d1d3135296c2022012c8f7464bfc8ea91ffc0305eef15c278eb6cce57f0a853"
+      },
+      {
+        "path": "medium-fi/skyline-noon-high.png",
+        "hash": "sha256:50529a91250e19a9e7230f397960eea240e388631d3c8ca4bb0f80c90baa7149"
+      },
+      {
+        "path": "medium-fi/skyline-late-economy.png",
+        "hash": "sha256:66e089dcdbbd58d5336a0d5e73cb3d58be67847c4e02a73452e3e74a5e1a93b3"
+      },
+      {
+        "path": "medium-fi/skyline-late-high.png",
+        "hash": "sha256:6eedca45523cf63069d8566692c0dd865b51822b6b1c6a4ca671bdab5ae93da3"
+      },
+      {
+        "path": "medium-fi/silhouette.png",
+        "hash": "sha256:3fe9e3e3e4d8971c10642a3402014411d858adec7d229c980bc82933911fe193"
+      },
+      {
+        "path": "medium-fi/whole-crs-housing-cargo-doors-and-roof-efm.png",
+        "hash": "sha256:af14cd78899243cfde38b43d581777be7fbde032a55407f6792d6247f012e7c0"
+      },
+      {
+        "path": "medium-fi/whole-opposite-service-entry-and-roof-sensor.png",
+        "hash": "sha256:058c79d03f2dcbd2fe1fae054215069676ed94e395721da04014e6613ad87752"
+      },
+      {
+        "path": "medium-fi/whole-radio-housing-skyline.png",
+        "hash": "sha256:20e727d347615ef7122c52357f93139e9db3f1fe3756091720e83d691ecbd318"
+      },
+      {
+        "path": "medium-fi/whole-radio-housing-district.png",
+        "hash": "sha256:5444724f265b7f7ce8fc136114338b74426caf493256fe2d71acbe8f282094c9"
+      },
+      {
+        "path": "medium-fi/whole-radio-housing-street.png",
+        "hash": "sha256:0f5e8bff77e1035e7ff1e9287d83e7ff296a0c6753ad25591cd93a035dafe283"
+      },
+      {
+        "path": "medium-fi/whole-radio-housing-closeup.png",
+        "hash": "sha256:ff55ab501863c32cffc1c511431b3c9ba483752c00f4ce19a057bb01dfb5711a"
+      },
+      {
+        "path": "medium-fi/transition-skyline.png",
+        "hash": "sha256:229d084a64935c3c32b26228ef6f73697e2d6f3fd4ac43755fc19904200e3f2e"
+      },
+      {
+        "path": "medium-fi/transition-district.png",
+        "hash": "sha256:88ddaca33d7cda786ff88bec2f8801fc8fea8c4a19fa3eadde2f44ead92d4b46"
+      },
+      {
+        "path": "medium-fi/transition-street.png",
+        "hash": "sha256:59ba4220bc7cd7cbfaf16627cc5de878777834fb8c4a1976d8e969574965ee0b"
+      },
+      {
+        "path": "medium-fi/transition-closeup.png",
+        "hash": "sha256:41bb4a3600bc3501fee4d432206c98c79c884108707f1d1a94cb604fa5673f1a"
+      }
+    ],
+    "notes": "Opened all 23 medium-fi frames. The long rectangular shell, corner piers and short rooftop mast persist through the four detail tiers and all matched transitions. Sidewall corrugation is simplified at district and skyline levels and appears at street and close range. The shadowed cargo end and dark base read clearly against the open fixture during noon and late afternoon.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=aera_central_radio_station"
   },
-  "captureReportHash": "sha256:da027779a1144f2c163d5bcc9d94765ffe60be89355dad9346cc4efff9755e47",
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Adrian Schmidt reports the original 40-foot container housing. The recipe uses the nominal 12.192 m length and estimated standard width and height. It includes a flat roof, paired cargo doors, one service entry and one estimated mount for the written rooftop CS110. The lower rails end at the casing and corner castings clear the neighboring surfaces to remove overlapping visible faces. Piers, openings, ribs, finish and the exact 2023 housing condition remain schematic."
+  },
   "geographicReview": {
     "status": "passed",
+    "inputHash": "sha256:e06dbbec26fc8a5c1961b0b947852ccf0cb696893921d5f5bdafcd7eec1ad178",
+    "placementId": "aera.central.radio.station",
     "placementHash": "sha256:4cab37cd71e087e5999a6fd1c723054fb392d5294d6e169311c2c184bcc4b60d",
     "mapGeometryHash": "sha256:61072d672796f61612719c4329ab13571e544c95949f8c531f24edd0870666e6",
+    "viewingDate": "2023-11-30",
     "terrain": {
       "path": "terrain-grid.json",
       "hash": "sha256:6fb075bb870299ada5e51852b2ce8218da287c1d1e23b54bb50ec8b067ae60e1",
       "descriptorHash": "sha256:a07519bf20b3c5d27a1dabfccda000d325a5193b68d79b971943b45c9421cff4",
       "heightfieldHash": "sha256:4dcf924f824de4b0ed47e6b44e0275137d6c69d07adb59c1891bd6b7088e3bea",
-      "sourceFieldUnchanged": true,
-      "originalSpatialFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
+      "sourcePixelGroundSpacing": 3.908154573885294,
+      "stepMeters": 1,
       "originalHeightValues": 16641,
-      "independentSpanMeters": 128,
-      "rawTiles": 1,
-      "datumElevationMeters": 1536.5959,
       "absoluteHeightRangeMeters": [
         1533.7583,
         1537.221
       ],
-      "heightmapRoundTripMaxErrorMeters": 0.00004595069890456216,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
+      "datumElevationMeters": 1536.5959,
       "gradeApproximate": true,
       "verticalRegistrationVerified": false,
-      "observedSourceGrade": "Original unchanged grade leaves the entire container shell, closed entries, roof and estimated roof sensor visible. Piers show varying exposure on the original slope; their buried bottoms remain below the field. Exact historic grading/vertical registration unverified. No cutout/mask/flattening, spatial-frame/floor/section refit or source-height alteration.",
-      "frameMetadataClarifiedBeforeFirstReview": "Removed an unsupported solar-array ground-location label; every numeric/spatial frame field, raw field, floor and section unchanged. Before/after evidence in batches/research/aera-crs-preacceptance-source-clarification.json."
+      "observedSourceGrade": "The modeled piers span -0.60 to +0.20 m. Sampled terrain under the pier footprints spans roughly -0.45 to +0.09 m. The supplemental source-grade closeups show the piers meeting this retained surface and see the revised rails separate from the walls. The 1 m fixture interpolates source pixels around 3.91 m. Historical ground and precise mounting heights remain approximate."
     },
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Original researcher2018WGS84UTM19Hroof reference451401.053E/6114803.350N converts to[-69.53328329234722,-35.108420310414225]. Measured point is a roof rod, not surveyed container centroid/ground. Nominal40ft body extends east around estimatedX5.866center, with15m estimated offset and180degree yaw allowance. Separately published2025CRSsensor coordinate is14.144m away; no averaging/projection/fitting or exact same mount/unchanged shell inference. Own128m129x129field/one originaltile/datum1536.5959m acquired before supporttop.2/casingbottom.35/roof2.941/sensor3.62. Published1558.385m roof altitude is not a ground datum and never fitted toDEM. Original unmasked field personally inspected. Original unchanged grade leaves the entire container shell, closed entries, roof and estimated roof sensor visible. Piers show varying exposure on the original slope; their buried bottoms remain below the field. Exact historic grading/vertical registration unverified. No cutout/mask/flattening, spatial-frame/floor/section refit or source-height alteration."
-  },
-  "fidelityReview": {
-    "target": "medium-fi",
-    "status": "passed",
-    "scope": "Whole independently published40ft CRS shipping-container housing, all walls/roof/underframe/closed cargo and service entries, plus one known rooftop CS110. Other weather instruments and the unlocated solar array remain separate; not a whole-CRS-compound or observatory proxy.",
-    "notes": "Whole independent40ft ISO CRS housing from original2011researcher written class. Nominal12.192m length; standard2.438m width/2.591m height, piers/facing/centroid/closed entry and vent layout/corrugation/finish/modified shell continuity are explicit estimates. Known CS110nominal envelope0.152x0.152x0.432m is arranged vertically at reported3.62mface height in an expressly estimated rooftop mount.2011class/2018roof point/2025sensor records approximate2023phase without claiming unchanged housing or exact temporal instrument pose. Other weather instruments and solar-array location/layout remain separate unresolved scope; no full compound/observatory proxy."
-  },
-  "imageryReview": {
-    "policy": "qualla-public-domain-imagery@1",
-    "status": "not-used",
-    "imageryUsed": false,
-    "scope": "no-reference-imagery-used",
-    "notes": "Qualla-first27currentcandidatefamilies/0conflicts. All source photographs, figures, diagrams, plans, map imagery and image-derived descriptions unused. Original researcher written40ft housing class, numerical roof survey, later sensor height and manufacturer written dimensions only. Protected PDF figures were not viewed/traced/adopted. No questionable appearance source used."
-  },
-  "primaryFactsReview": {
-    "status": "passed",
-    "method": "primary-facts-only",
-    "imageryUsed": false,
-    "evidenceHash": "sha256:712ad067ba32d3e4fb608fd84855feac57ff074e789dd4049ee94112681e2224",
-    "notes": "Whole nominal40ft ISO housing anchored to the original measured roof reference. Standard width/height, body offset, facing, modified shell continuity and roof sensor pose explicitly estimated. Separate2025sensor position remains separate; no averaging/fitting, solar-array or whole-observatory proxy.",
-    "inputHash": "sha256:95de8a77f8c0912d9b4fbea90702602e542242e5d442655f39409a28c29da2d8"
+    "notes": "The dated runtime query selects aera.central.radio.station on 2023-11-30 and leaves it absent from the default view. The anchor retains the WGS84 horizontal location of Holt’s original roof reference. The 1558.385 m reading is rooftop altitude. The separate terrain fixture provides approximate ground. Büsken’s independently reported sensor point lies about 14.144 m away and remains a separate observation. Footprint, heading, equipment offset and vertical mount registration are estimates."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:9ab72364a8041d5020b3afd94e1e361ac1e2f57671f1ffb56f8c45836cf2d89a",
+    "recipeHash": "sha256:04dce6814c7c48a86a228a4fb45bdebbc2282d9f06378b4b81a069b85626be72",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:33c67d0c1de2a5236efa8794bfc60485833ca96bf0e66191ddd09d3e79998a3d",
-        "bytes": 30232,
-        "gzipBytes": 5195,
+        "hash": "sha256:09dd771ce327e65b434a8363a44bf3a4c20db22078c2622eff84dca59b544835",
+        "bytes": 30596,
+        "gzipBytes": 5291,
         "triangles": 316,
-        "cpuBytes": 25152,
-        "gpuBytes": 25152,
+        "cpuBytes": 25512,
+        "gpuBytes": 25512,
         "errorMeters": 0.15,
         "drawCalls": 4
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:855096efa2de9076e60f00f6079cf3e6075a94dc1ef49ffe4a6287ee995b76cd",
-        "bytes": 42644,
-        "gzipBytes": 7403,
+        "hash": "sha256:027479ed57cb1415a1e96ae2b091fc528a4deafa8b110f79cd6780b8b1bf699a",
+        "bytes": 43004,
+        "gzipBytes": 7490,
         "triangles": 476,
-        "cpuBytes": 37560,
-        "gpuBytes": 37560,
+        "cpuBytes": 37920,
+        "gpuBytes": 37920,
         "errorMeters": 0.08,
         "drawCalls": 4
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:1d2316e3dc3642d6151b08c68d8577010f3c936ea09bdff3362e99ef506aa55a",
-        "bytes": 107836,
-        "gzipBytes": 16127,
+        "hash": "sha256:6df665044ba6883ffa89f70bdb6b549d5b2e54aca792e9fe9127c0ac0f78efa5",
+        "bytes": 108196,
+        "gzipBytes": 15947,
         "triangles": 1312,
-        "cpuBytes": 102696,
-        "gpuBytes": 102696,
+        "cpuBytes": 103056,
+        "gpuBytes": 103056,
         "errorMeters": 0.03,
         "drawCalls": 4
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:7395c984ae51010804e34c822bef6a7a1d29a9f76cb2cea5816286da03632f9b",
-        "bytes": 152000,
-        "gzipBytes": 22952,
+        "hash": "sha256:7ec52ddec986637c8485c9d8caeb123441763f40dcec0b7bf0fce24914e0947c",
+        "bytes": 152360,
+        "gzipBytes": 22835,
         "triangles": 1880,
-        "cpuBytes": 146856,
-        "gpuBytes": 146856,
+        "cpuBytes": 147216,
+        "gpuBytes": 147216,
         "errorMeters": 0.001,
         "drawCalls": 4
       }
+    ],
+    "initialBytes": 73600
+  },
+  "geometryValidation": {
+    "status": "passed",
+    "inputHash": "sha256:e06dbbec26fc8a5c1961b0b947852ccf0cb696893921d5f5bdafcd7eec1ad178",
+    "results": [
+      {
+        "name": "source",
+        "hash": "sha256:6b6e1573a8b924bc2f423b4f173e9e680914ace025f466a653660d268e67bd30",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": [
+          "Canonical metal_painted fallback",
+          "Canonical metal_corrugated fallback",
+          "Canonical metal_stainless_beadblasted fallback",
+          "Canonical concrete_plain fallback"
+        ]
+      },
+      {
+        "name": "import",
+        "hash": "sha256:91095836daa25a4a200bab943f3e90875549169b37533dd73b9f99aafee44df5",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": [
+          "Canonical metal_painted fallback",
+          "Canonical metal_corrugated fallback",
+          "Canonical metal_stainless_beadblasted fallback",
+          "Canonical concrete_plain fallback"
+        ]
+      },
+      {
+        "name": "skyline",
+        "hash": "sha256:09dd771ce327e65b434a8363a44bf3a4c20db22078c2622eff84dca59b544835",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": []
+      },
+      {
+        "name": "district",
+        "hash": "sha256:027479ed57cb1415a1e96ae2b091fc528a4deafa8b110f79cd6780b8b1bf699a",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": []
+      },
+      {
+        "name": "street",
+        "hash": "sha256:6df665044ba6883ffa89f70bdb6b549d5b2e54aca792e9fe9127c0ac0f78efa5",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": []
+      },
+      {
+        "name": "closeup",
+        "hash": "sha256:7ec52ddec986637c8485c9d8caeb123441763f40dcec0b7bf0fce24914e0947c",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": []
+      }
     ]
   },
-  "validation": {
-    "completed": true,
-    "exactSourceRegeneration": true,
-    "assetInspectVerified": true,
-    "mediumFiAudit": "passed without findings",
-    "currentFramesInspected": 37,
-    "activePlacement": "aera.central.radio.station",
-    "storyAnnotation": "linked-and-repeat-verified",
-    "sceneValidation": true,
-    "simulationTicks": 30,
-    "stateHash": "sha256:bc05c05333573ef8683b4de477b282da6d9aa9d96ebfce9af9748fb2a84d6fd2",
-    "sharedCaptureScope": "whole-independent-40ft-CRS-container-housing-with-estimated-known-roof-EFM-2023",
-    "viewingDate": "2023-11-30",
-    "historicalDatePlacementVerified": true,
-    "storySyncGroup": "aera-central-radio-station",
-    "storySyncChanged": 1,
-    "storyWritesThisAuthoringPass": 1,
-    "storyRepeatChanged": 0,
-    "storyIntegrityVerified": true,
-    "originalFieldViewsInspected": 1,
-    "validationGroups": 3,
-    "actualMeshRays": 16
+  "imageryReview": {
+    "policy": "qualla-public-domain-imagery@1",
+    "status": "not-used",
+    "imageryUsed": false,
+    "scope": "no-reference-imagery-used",
+    "notes": "Used the openly accessible written container class, survey records, sensor dimensions and attributed Terrarium elevations. No source photo, plan, diagram or external image was used to build or review this model."
+  },
+  "primaryFactsReview": {
+    "status": "needs-review",
+    "method": "primary-facts-only",
+    "imageryUsed": false,
+    "evidenceHash": "sha256:4354f3dc7640cc2b8292c24cdddda6c25779ed3d5a436ac0da8d0c213285aae4",
+    "inputHash": "sha256:e06dbbec26fc8a5c1961b0b947852ccf0cb696893921d5f5bdafcd7eec1ad178",
+    "notes": "Checked Schmidt’s 2011 KIT thesis for the container class, Holt’s published UTM roof reference, Büsken’s CS110 height and separate rounded coordinate, and Campbell Scientific’s written instrument envelope. The historical shell details are explicit original estimates. The separate saved Qualla inventory comparison reports qualla-search-stale against the local companion checkout.",
+    "quallaInventoryStatus": {
+      "status": "needs-review",
+      "reason": "qualla-search-stale"
+    }
   },
   "limitations": [
     "Whole independently published40ft CRS shipping-container housing, all walls/roof/underframe/closed cargo and service entries, plus one known rooftop CS110. Other weather instruments and the unlocated solar array remain separate; not a whole-CRS-compound or observatory proxy. Original WGS84roof reference fixes point/frame before field and floors. Nominal40ft rectangle is estimated, not a mapped/surveyed footprint. Standard width/height, body offset, heading, supports, door/vent/rib details and finish are explicit estimates. Source2011shell class plus2018survey/2025sensor records approximate2023phase; unchanged housing not established. All images/figures/plans/diagrams unused. The2018roof point and2025sensor point are separate observations approximately14.144m apart; this does not establish relocation, exact same device mount or surveyed container corners. No averaging, fitting, projection or adjustment of either point.",

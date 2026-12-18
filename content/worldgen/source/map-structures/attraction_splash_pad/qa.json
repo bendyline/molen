@@ -1,10 +1,45 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.attraction_splash_pad",
-  "reviewedOn": "2026-12-01",
-  "inputHash": "sha256:9b18c7221fc7bb0f8e5177c90d7f919c3c9055ca8d57f13d3ce4d8babfb2ae60",
-  "sourceHash": "sha256:2d5dc376279ae2e15f3309d20216e32997c0a4c536b772f30f41a8a53370cf5f",
-  "runtimeHash": "sha256:c92e587d5a7953fd8e31f83cf7588f36384aa3b4832551224b51645a1660e7d5",
+  "reviewedOn": "2026-12-17",
+  "inputHash": "sha256:fd5726f7b9696321308d2f46ecc81e999f6b01f891592f21a853bb892e77fc9e",
+  "sourceHash": "sha256:3c3a5871e52927772368eeb0d6a4f1c01552914e05b2fe424fa3fef8d44360c8",
+  "runtimeHash": "sha256:f6e7a976e6a6317d9cd12b12f9541ba071d588eb88c970cd5fb21f720eca5c0a",
+  "captureReportHash": "sha256:8e50ef1c66625b485564d4414438ad06c0c8361ca04a6bef9fb2bdff286cbfdf",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/eye-30m.png",
+      "shots/in-the-jets.png",
+      "shots/aerial-300m.png"
+    ],
+    "notes": "The turntables show both blue hoops, the spotted mushroom cap, central puddle, evenly arranged ground jets and tipped pail. The in-the-jets view shows the translucent pail fan leaving the rim above the ramp. The pad's edge meets the level grass stage.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=attraction_splash_pad --reflections --antialias --fit-shadows"
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/eye-30m.png",
+      "shots/shared/in-the-jets.png",
+      "shots/shared/aerial-300m.png"
+    ],
+    "notes": "The Earth viewer shows teal rubber along the outer pad, yellow and coral inside it, blue hoop hardware and contrasting paint on the ramp, tower and pail. The blue puddle is visible above the flat plane. The four angles and in-the-jets detail preserve the distinct forms of spray after simplification, and unload passed.",
+    "captureReportHash": "sha256:89589e35457dd85f7c334e4aa63fabb4e5bec65b15ea352518bd18d787116898",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=attraction_splash_pad --reflections --adaptive-clipping",
+    "colorReview": {
+      "status": "passed",
+      "notes": "The pad retains the original teal, yellow and coral bands against the blue puddle and blue hoop shapes. The skyline uses the same per-surface colors so the concentric layout matches the district. At street distance the shared painted metal separates the yellow pail and handrails from the red framing and the navy ramp side."
+    }
+  },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
@@ -29,52 +64,58 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/splash-pad.md (Qualla) and accepted without corrections. Inspected every medium-fi frame and the model cameras eye-30m and in-the-jets. A round rubber pad in bright rings with spray arches, a mushroom shower and a red-and-blue tipping-bucket tower whose translucent water sheet reads from inside; the shallow puddle is model water (molenWater) a walker wades through. At block distance it is a bright ringed disc with a coloured tower.",
-    "captureReportHash": "sha256:f1c8483ae7fc73f143d3e58552a32d665036b95e5e429d825378d2951dddcc7d",
-    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_backstop,attraction_mini_golf,attraction_splash_pad,attraction_amphitheater,attraction_conservatory,attraction_swimming_pool,attraction_museum,attraction_miniature_railway,attraction_farm_barn"
+    "notes": "At street and block distance the ramp, pail, blue hoops and shower read at noon and late afternoon in Economy and High. The previous automatic skyline lost the colored rubber bands. The authored skyline restores those bands, visible in the matched block transition and 300 m context, with simplified ramp, supports, hoops and mushroom. Small water jets and droplets resolve at the closer levels.",
+    "captureReportHash": "sha256:83d2b2e8420c04def5052eb70233461f7e86be0c8986f7415a93a79d84af6eb3",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_splash_pad"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Original MIT-licensed splash-pad design. A 15 m circular pad wraps a 4 m puddle and twelve ground jets, two spray arches, one mushroom and a tipping pail over a 3.9 m approach ramp. Streams use simpler cross-sections for the district budget while preserving the number and paths of the modeled jets and the pail fan."
   },
   "runtimeLods": [
     {
       "name": "skyline",
-      "triangles": 988,
+      "triangles": 946,
       "drawCalls": 1,
-      "bytes": 27776,
-      "errorMeters": 0.15159861224511956
+      "bytes": 69816,
+      "errorMeters": 1.6
     },
     {
       "name": "district",
-      "triangles": 4325,
+      "triangles": 3999,
       "drawCalls": 4,
-      "bytes": 458812,
+      "bytes": 419160,
       "errorMeters": 0.02962341122979843
     },
     {
       "name": "street",
-      "triangles": 6846,
+      "triangles": 5938,
       "drawCalls": 4,
-      "bytes": 697200,
+      "bytes": 609408,
       "errorMeters": 0
     },
     {
       "name": "closeup",
-      "triangles": 6846,
+      "triangles": 5938,
       "drawCalls": 4,
-      "bytes": 697200,
+      "bytes": 609408,
       "errorMeters": 0
     }
   ],
   "geometryValidation": {
     "checks": [
-      "generate-attraction-structures.mjs --check: byte-stable regeneration",
-      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
-      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
-      "check-landmark-lods.mjs --ids=attraction_splash_pad: source, runtime and derivative hashes, bindings and layouts",
-      "check-medium-fi.mjs --ids=attraction_splash_pad --strict: no level-budget, material, draw-call or palette findings"
+      "generate-attraction-structures.mjs --ids=attraction_splash_pad --check: identical source GLB and generated definitions",
+      "validateAuthoredMesh: finite attributes, triangle area and winding",
+      "import-structure-models.mjs --ids=attraction_splash_pad: verified runtime import",
+      "check-landmark-lods.mjs --ids=attraction_splash_pad: four derivative layouts and shared material bindings",
+      "check-medium-fi.mjs --ids=attraction_splash_pad --strict: no audit findings",
+      "SHA-256 verified for the source, runtime, each detail level and every inspected image"
     ],
     "errors": []
   },
   "limitations": [
-    "Jets and the bucket are static geometry; their water does not move.",
-    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+    "The pail and spray are static. The host supplies visitors, motion and gameplay collision.",
+    "Ground contact was checked on a level synthetic fixture. There is no geographic placement."
   ]
 }

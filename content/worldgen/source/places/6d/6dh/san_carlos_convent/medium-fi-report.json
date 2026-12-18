@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.san_carlos_convent",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.san_carlos_convent",
-    "runtimeHash": "sha256:786f3d5bb42c93901c06bc1083468f424a163d892c3f37ebf3d9cd79b99f3e90"
+    "runtimeHash": "sha256:07951f31db13289e120093f1b2e1886ba8a21dd8c549398ba8c0ba6cfbb7d113"
   },
-  "sourceHash": "sha256:e2c23f9d178d5b1eb7a41a08332e0eb8347f99187f8badb73b8cf7561768331f",
-  "runtimeHash": "sha256:786f3d5bb42c93901c06bc1083468f424a163d892c3f37ebf3d9cd79b99f3e90",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:9ea6156a2f7071458629a5142b0073af181870c3e969028cc07f91fe95db2f04",
+  "runtimeHash": "sha256:07951f31db13289e120093f1b2e1886ba8a21dd8c549398ba8c0ba6cfbb7d113",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:fadf3e698911113a017c7924275673d105bce5f0ddf925cf7020e8db7d41c7d8",
-      "bytes": 53020,
-      "gzipBytes": 13593,
-      "triangles": 664,
-      "cpuBytes": 45676,
-      "gpuBytes": 45676,
+      "hash": "sha256:722eb5efb17b3a811e64a31a65bb8f831f46065219e29295c76ada94b4e8fa35",
+      "bytes": 66492,
+      "gzipBytes": 18025,
+      "triangles": 856,
+      "cpuBytes": 59140,
+      "gpuBytes": 59140,
       "errorMeters": 0.25,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:316ec74a0ff7677ee9bea47f6f721a22d0d6d16b00c4cd00fcbd98278ba53b20",
-      "bytes": 155236,
-      "gzipBytes": 46607,
-      "triangles": 2382,
-      "cpuBytes": 147856,
-      "gpuBytes": 147856,
+      "hash": "sha256:eb504d8c99f057c6c7ac3023b9426c68142fcd55efdaf26374424129eaccee1d",
+      "bytes": 167152,
+      "gzipBytes": 50607,
+      "triangles": 2554,
+      "cpuBytes": 159760,
+      "gpuBytes": 159760,
       "errorMeters": 0.15,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:2e4adb0be51616a1ed2c5f6edf907e56f0e5f0f1054da482e7187b141024ec2c",
-      "bytes": 196188,
-      "gzipBytes": 59279,
-      "triangles": 3062,
-      "cpuBytes": 188800,
-      "gpuBytes": 188800,
+      "hash": "sha256:ab11b1679c0949065d16657dbf654a93e1df34a3c79166fbc4bf2e63dc25fbca",
+      "bytes": 214152,
+      "gzipBytes": 64987,
+      "triangles": 3330,
+      "cpuBytes": 206752,
+      "gpuBytes": 206752,
       "errorMeters": 0.061,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:38dc6b152a9b04b246720b5650824549b125ce271675d28aabb490a5d7f906ca",
-      "bytes": 223404,
-      "gzipBytes": 69457,
-      "triangles": 3710,
-      "cpuBytes": 216016,
-      "gpuBytes": 216016,
+      "hash": "sha256:96181835b6f38ec391629adb99c72a16db65918836c03e630e8509d1441d469d",
+      "bytes": 241368,
+      "gzipBytes": 75298,
+      "triangles": 3978,
+      "cpuBytes": 233968,
+      "gpuBytes": 233968,
       "errorMeters": 0.023,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:e888c94d0f67890eb83438ae510e82038374bf1b466a69d4953615aad33b1796",
+      "hash": "sha256:79780c4702cffdebab4ffb1ed984c69dc825383e4c865fc60a81846a69ed9f0c",
       "state": {
         "assetId": "molen.worldgen.structure.san_carlos_convent",
-        "runtimeHash": "sha256:786f3d5bb42c93901c06bc1083468f424a163d892c3f37ebf3d9cd79b99f3e90",
-        "lodHash": "sha256:38dc6b152a9b04b246720b5650824549b125ce271675d28aabb490a5d7f906ca",
+        "runtimeHash": "sha256:07951f31db13289e120093f1b2e1886ba8a21dd8c549398ba8c0ba6cfbb7d113",
+        "lodHash": "sha256:96181835b6f38ec391629adb99c72a16db65918836c03e630e8509d1441d469d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 42636,
+        "drawCalls": 12,
+        "triangles": 42988,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dh/san_carlos_convent/terrain-review.terrain.json",
@@ -115,13 +122,13 @@
         },
         "position": [
           45.474000000000004,
-          37.675,
-          82.7926
+          39.5,
+          82.8142
         ],
         "lookAt": [
           -2.526,
-          22.675,
-          -0.2074
+          24.5,
+          -0.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -135,23 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.526,
+          13.5,
+          -0.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:043f25ffe912cefb5bddbef14971053c7517db6bbd47ed875f3cc35becb05f57",
+      "hash": "sha256:0f775826192293773bde36a66de7d1963b470910af49d2d01705c92599985944",
       "state": {
         "assetId": "molen.worldgen.structure.san_carlos_convent",
-        "runtimeHash": "sha256:786f3d5bb42c93901c06bc1083468f424a163d892c3f37ebf3d9cd79b99f3e90",
-        "lodHash": "sha256:38dc6b152a9b04b246720b5650824549b125ce271675d28aabb490a5d7f906ca",
+        "runtimeHash": "sha256:07951f31db13289e120093f1b2e1886ba8a21dd8c549398ba8c0ba6cfbb7d113",
+        "lodHash": "sha256:96181835b6f38ec391629adb99c72a16db65918836c03e630e8509d1441d469d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 42636,
+        "drawCalls": 12,
+        "triangles": 42988,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dh/san_carlos_convent/terrain-review.terrain.json",
@@ -159,13 +174,13 @@
         },
         "position": [
           45.474000000000004,
-          37.675,
-          82.7926
+          39.5,
+          82.8142
         ],
         "lookAt": [
           -2.526,
-          22.675,
-          -0.2074
+          24.5,
+          -0.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -179,23 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.526,
+          13.5,
+          -0.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:472f3932a3af8fd95753852121969ae055d866fcf11fbe708a61b1814a72bab6",
+      "hash": "sha256:8790be55c0c2b15a356a6c9c10f727c369ecfd0fff2e02c8ddbd9cc2c33427fe",
       "state": {
         "assetId": "molen.worldgen.structure.san_carlos_convent",
-        "runtimeHash": "sha256:786f3d5bb42c93901c06bc1083468f424a163d892c3f37ebf3d9cd79b99f3e90",
-        "lodHash": "sha256:38dc6b152a9b04b246720b5650824549b125ce271675d28aabb490a5d7f906ca",
+        "runtimeHash": "sha256:07951f31db13289e120093f1b2e1886ba8a21dd8c549398ba8c0ba6cfbb7d113",
+        "lodHash": "sha256:96181835b6f38ec391629adb99c72a16db65918836c03e630e8509d1441d469d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 42636,
+        "drawCalls": 12,
+        "triangles": 42988,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dh/san_carlos_convent/terrain-review.terrain.json",
@@ -203,13 +226,13 @@
         },
         "position": [
           45.474000000000004,
-          37.675,
-          82.7926
+          39.5,
+          82.8142
         ],
         "lookAt": [
           -2.526,
-          22.675,
-          -0.2074
+          24.5,
+          -0.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -223,23 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.526,
+          13.5,
+          -0.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:11998daab8d8cf0890023484c77f8f24f483c26c2b7e2c56229aa12dc0863730",
+      "hash": "sha256:f3ac73ab09cb0d0e8471870dd2c0d33d3e47b417a2486cfa650238c9db56c587",
       "state": {
         "assetId": "molen.worldgen.structure.san_carlos_convent",
-        "runtimeHash": "sha256:786f3d5bb42c93901c06bc1083468f424a163d892c3f37ebf3d9cd79b99f3e90",
-        "lodHash": "sha256:38dc6b152a9b04b246720b5650824549b125ce271675d28aabb490a5d7f906ca",
+        "runtimeHash": "sha256:07951f31db13289e120093f1b2e1886ba8a21dd8c549398ba8c0ba6cfbb7d113",
+        "lodHash": "sha256:96181835b6f38ec391629adb99c72a16db65918836c03e630e8509d1441d469d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 42636,
+        "drawCalls": 12,
+        "triangles": 42988,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dh/san_carlos_convent/terrain-review.terrain.json",
@@ -247,13 +278,13 @@
         },
         "position": [
           45.474000000000004,
-          37.675,
-          82.7926
+          39.5,
+          82.8142
         ],
         "lookAt": [
           -2.526,
-          22.675,
-          -0.2074
+          24.5,
+          -0.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -267,23 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.526,
+          13.5,
+          -0.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:40bc1c1a1aa1267249c037dcfed9192d98f217febceaa591d003fc8ff251056d",
+      "hash": "sha256:6c5d6eb4bb253c78aa52d8de73653d0b01c75c768206f807b76aee32f11a9924",
       "state": {
         "assetId": "molen.worldgen.structure.san_carlos_convent",
-        "runtimeHash": "sha256:786f3d5bb42c93901c06bc1083468f424a163d892c3f37ebf3d9cd79b99f3e90",
-        "lodHash": "sha256:316ec74a0ff7677ee9bea47f6f721a22d0d6d16b00c4cd00fcbd98278ba53b20",
+        "runtimeHash": "sha256:07951f31db13289e120093f1b2e1886ba8a21dd8c549398ba8c0ba6cfbb7d113",
+        "lodHash": "sha256:eb504d8c99f057c6c7ac3023b9426c68142fcd55efdaf26374424129eaccee1d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41392,
+        "triangles": 41564,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dh/san_carlos_convent/terrain-review.terrain.json",
@@ -291,13 +330,13 @@
         },
         "position": [
           94.474,
-          73.675,
-          167.7926
+          75.5,
+          167.8142
         ],
         "lookAt": [
           -2.526,
-          22.675,
-          -0.2074
+          24.5,
+          -0.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -311,23 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.526,
+          13.5,
+          -0.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:04c09ff6294c0fb2f195108f55c8a773bf125719b25979a437204ee272632599",
+      "hash": "sha256:fa106063e0612afcaba6f26b0b979eaee99f10babbd270d3fbb0847d71fd4ce7",
       "state": {
         "assetId": "molen.worldgen.structure.san_carlos_convent",
-        "runtimeHash": "sha256:786f3d5bb42c93901c06bc1083468f424a163d892c3f37ebf3d9cd79b99f3e90",
-        "lodHash": "sha256:316ec74a0ff7677ee9bea47f6f721a22d0d6d16b00c4cd00fcbd98278ba53b20",
+        "runtimeHash": "sha256:07951f31db13289e120093f1b2e1886ba8a21dd8c549398ba8c0ba6cfbb7d113",
+        "lodHash": "sha256:eb504d8c99f057c6c7ac3023b9426c68142fcd55efdaf26374424129eaccee1d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41392,
+        "triangles": 41564,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dh/san_carlos_convent/terrain-review.terrain.json",
@@ -335,13 +382,13 @@
         },
         "position": [
           94.474,
-          73.675,
-          167.7926
+          75.5,
+          167.8142
         ],
         "lookAt": [
           -2.526,
-          22.675,
-          -0.2074
+          24.5,
+          -0.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -355,23 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.526,
+          13.5,
+          -0.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:7702042aaf259baf7c1cc4c4282e548bea0ff00d48f07185555de82afca5c32f",
+      "hash": "sha256:5fd46362b0c3e2e5d31f5aa3663f8baf9b3578cd85d181d46ea23edcc7213342",
       "state": {
         "assetId": "molen.worldgen.structure.san_carlos_convent",
-        "runtimeHash": "sha256:786f3d5bb42c93901c06bc1083468f424a163d892c3f37ebf3d9cd79b99f3e90",
-        "lodHash": "sha256:316ec74a0ff7677ee9bea47f6f721a22d0d6d16b00c4cd00fcbd98278ba53b20",
+        "runtimeHash": "sha256:07951f31db13289e120093f1b2e1886ba8a21dd8c549398ba8c0ba6cfbb7d113",
+        "lodHash": "sha256:eb504d8c99f057c6c7ac3023b9426c68142fcd55efdaf26374424129eaccee1d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41392,
+        "triangles": 41564,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dh/san_carlos_convent/terrain-review.terrain.json",
@@ -379,13 +434,13 @@
         },
         "position": [
           94.474,
-          73.675,
-          167.7926
+          75.5,
+          167.8142
         ],
         "lookAt": [
           -2.526,
-          22.675,
-          -0.2074
+          24.5,
+          -0.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -399,23 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.526,
+          13.5,
+          -0.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:8c7cdd34285883ff0c9cfec25d1deb4a94ae2996a6528b7d92d8f6043d3017de",
+      "hash": "sha256:2ef595abb7214e69a303825fa5fd3fa955af877aebbb375a871d11e1c76a3f7b",
       "state": {
         "assetId": "molen.worldgen.structure.san_carlos_convent",
-        "runtimeHash": "sha256:786f3d5bb42c93901c06bc1083468f424a163d892c3f37ebf3d9cd79b99f3e90",
-        "lodHash": "sha256:316ec74a0ff7677ee9bea47f6f721a22d0d6d16b00c4cd00fcbd98278ba53b20",
+        "runtimeHash": "sha256:07951f31db13289e120093f1b2e1886ba8a21dd8c549398ba8c0ba6cfbb7d113",
+        "lodHash": "sha256:eb504d8c99f057c6c7ac3023b9426c68142fcd55efdaf26374424129eaccee1d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41392,
+        "triangles": 41564,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dh/san_carlos_convent/terrain-review.terrain.json",
@@ -423,13 +486,13 @@
         },
         "position": [
           94.474,
-          73.675,
-          167.7926
+          75.5,
+          167.8142
         ],
         "lookAt": [
           -2.526,
-          22.675,
-          -0.2074
+          24.5,
+          -0.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -443,23 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.526,
+          13.5,
+          -0.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:34e0645cf1fccb091dde95d8189606a442d5da7036a719294edaacf944e20cf5",
+      "hash": "sha256:12589cf15783f7df9bb8a34b0bdd688fb79ad10537d1985c036497c5c83dc50e",
       "state": {
         "assetId": "molen.worldgen.structure.san_carlos_convent",
-        "runtimeHash": "sha256:786f3d5bb42c93901c06bc1083468f424a163d892c3f37ebf3d9cd79b99f3e90",
-        "lodHash": "sha256:fadf3e698911113a017c7924275673d105bce5f0ddf925cf7020e8db7d41c7d8",
+        "runtimeHash": "sha256:07951f31db13289e120093f1b2e1886ba8a21dd8c549398ba8c0ba6cfbb7d113",
+        "lodHash": "sha256:722eb5efb17b3a811e64a31a65bb8f831f46065219e29295c76ada94b4e8fa35",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39674,
+        "triangles": 39866,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dh/san_carlos_convent/terrain-review.terrain.json",
@@ -467,13 +538,13 @@
         },
         "position": [
           191.474,
-          111.675,
-          335.7926
+          113.5,
+          335.8142
         ],
         "lookAt": [
           -2.526,
-          22.675,
-          -0.2074
+          24.5,
+          -0.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -487,23 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.526,
+          13.5,
+          -0.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:e421f8bcbec50975f57c14768f5c4ebc80bd975b24782ebb4fdb3ed579b3b752",
+      "hash": "sha256:1949daafdeeefae9efcff02da502a020666a4af6f2f213e12cfedea9145595be",
       "state": {
         "assetId": "molen.worldgen.structure.san_carlos_convent",
-        "runtimeHash": "sha256:786f3d5bb42c93901c06bc1083468f424a163d892c3f37ebf3d9cd79b99f3e90",
-        "lodHash": "sha256:fadf3e698911113a017c7924275673d105bce5f0ddf925cf7020e8db7d41c7d8",
+        "runtimeHash": "sha256:07951f31db13289e120093f1b2e1886ba8a21dd8c549398ba8c0ba6cfbb7d113",
+        "lodHash": "sha256:722eb5efb17b3a811e64a31a65bb8f831f46065219e29295c76ada94b4e8fa35",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39674,
+        "triangles": 39866,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dh/san_carlos_convent/terrain-review.terrain.json",
@@ -511,13 +590,13 @@
         },
         "position": [
           191.474,
-          111.675,
-          335.7926
+          113.5,
+          335.8142
         ],
         "lookAt": [
           -2.526,
-          22.675,
-          -0.2074
+          24.5,
+          -0.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -531,23 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.526,
+          13.5,
+          -0.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:58c7619bcced8af8e5766c4347083c7018f893834368be8388a96e2ae495f95f",
+      "hash": "sha256:17d78f939d9557b0a1cb08d5faca48c54391dc2311cee3c2d015367deb842ef2",
       "state": {
         "assetId": "molen.worldgen.structure.san_carlos_convent",
-        "runtimeHash": "sha256:786f3d5bb42c93901c06bc1083468f424a163d892c3f37ebf3d9cd79b99f3e90",
-        "lodHash": "sha256:fadf3e698911113a017c7924275673d105bce5f0ddf925cf7020e8db7d41c7d8",
+        "runtimeHash": "sha256:07951f31db13289e120093f1b2e1886ba8a21dd8c549398ba8c0ba6cfbb7d113",
+        "lodHash": "sha256:722eb5efb17b3a811e64a31a65bb8f831f46065219e29295c76ada94b4e8fa35",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39674,
+        "triangles": 39866,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dh/san_carlos_convent/terrain-review.terrain.json",
@@ -555,13 +642,13 @@
         },
         "position": [
           191.474,
-          111.675,
-          335.7926
+          113.5,
+          335.8142
         ],
         "lookAt": [
           -2.526,
-          22.675,
-          -0.2074
+          24.5,
+          -0.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -575,23 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.526,
+          13.5,
+          -0.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:727b1b411f13190725612fdb9caa528b7eb86acac3b592ca05fdafca8dc7c9a1",
+      "hash": "sha256:ac13aa28d590f978f8a87741a59520b02c10ffc8e0e1f53f8fd855763d45e806",
       "state": {
         "assetId": "molen.worldgen.structure.san_carlos_convent",
-        "runtimeHash": "sha256:786f3d5bb42c93901c06bc1083468f424a163d892c3f37ebf3d9cd79b99f3e90",
-        "lodHash": "sha256:fadf3e698911113a017c7924275673d105bce5f0ddf925cf7020e8db7d41c7d8",
+        "runtimeHash": "sha256:07951f31db13289e120093f1b2e1886ba8a21dd8c549398ba8c0ba6cfbb7d113",
+        "lodHash": "sha256:722eb5efb17b3a811e64a31a65bb8f831f46065219e29295c76ada94b4e8fa35",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39674,
+        "triangles": 39866,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dh/san_carlos_convent/terrain-review.terrain.json",
@@ -599,13 +694,13 @@
         },
         "position": [
           191.474,
-          111.675,
-          335.7926
+          113.5,
+          335.8142
         ],
         "lookAt": [
           -2.526,
-          22.675,
-          -0.2074
+          24.5,
+          -0.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -619,23 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.526,
+          13.5,
+          -0.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:9bd801041326fcea84ee302617ae6ab7fa11f7b31d29b201db17e9818356462e",
+      "hash": "sha256:45131c3404181abe24c4841ddf8496dadfb1ce0224ccf02d2f4c38a3dd8e6c68",
       "state": {
         "assetId": "molen.worldgen.structure.san_carlos_convent",
-        "runtimeHash": "sha256:786f3d5bb42c93901c06bc1083468f424a163d892c3f37ebf3d9cd79b99f3e90",
-        "lodHash": "sha256:fadf3e698911113a017c7924275673d105bce5f0ddf925cf7020e8db7d41c7d8",
+        "runtimeHash": "sha256:07951f31db13289e120093f1b2e1886ba8a21dd8c549398ba8c0ba6cfbb7d113",
+        "lodHash": "sha256:722eb5efb17b3a811e64a31a65bb8f831f46065219e29295c76ada94b4e8fa35",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33434,
+        "triangles": 33626,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dh/san_carlos_convent/terrain-review.terrain.json",
@@ -643,13 +746,13 @@
         },
         "position": [
           191.474,
-          111.675,
-          335.7926
+          113.5,
+          335.8142
         ],
         "lookAt": [
           -2.526,
-          22.675,
-          -0.2074
+          24.5,
+          -0.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -663,23 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.526,
+          13.5,
+          -0.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-church-front-and-south-bell-tower.png",
-      "hash": "sha256:a6e41166513da4970f18fb1c9bea8f1cc4325124cd6c67ffca11575121c65a58",
+      "hash": "sha256:f89886f5ebbf70a073f6e69be3fb8c947fbdaa24dcf2b8f9eb7a6da9dc19c8a6",
       "state": {
         "assetId": "molen.worldgen.structure.san_carlos_convent",
-        "runtimeHash": "sha256:786f3d5bb42c93901c06bc1083468f424a163d892c3f37ebf3d9cd79b99f3e90",
-        "lodHash": "sha256:38dc6b152a9b04b246720b5650824549b125ce271675d28aabb490a5d7f906ca",
+        "runtimeHash": "sha256:07951f31db13289e120093f1b2e1886ba8a21dd8c549398ba8c0ba6cfbb7d113",
+        "lodHash": "sha256:96181835b6f38ec391629adb99c72a16db65918836c03e630e8509d1441d469d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42720,
+        "triangles": 42988,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dh/san_carlos_convent/terrain-review.terrain.json",
@@ -688,11 +799,11 @@
         "position": [
           -49,
           9,
-          93
+          100
         ],
         "lookAt": [
           -46,
-          10,
+          13.5,
           54
         ],
         "graphReads": {
@@ -707,23 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.526,
+          13.5,
+          -0.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/four-convent-courtyards.png",
-      "hash": "sha256:4b939335ea26bf1744fc537ee78d077b9188940ec24db4078c806c67abbd6514",
+      "hash": "sha256:8f68c72f4d35fe159d4162e8a457fa3f382e7d9e897be32c92e053fbce172c10",
       "state": {
         "assetId": "molen.worldgen.structure.san_carlos_convent",
-        "runtimeHash": "sha256:786f3d5bb42c93901c06bc1083468f424a163d892c3f37ebf3d9cd79b99f3e90",
-        "lodHash": "sha256:38dc6b152a9b04b246720b5650824549b125ce271675d28aabb490a5d7f906ca",
+        "runtimeHash": "sha256:07951f31db13289e120093f1b2e1886ba8a21dd8c549398ba8c0ba6cfbb7d113",
+        "lodHash": "sha256:96181835b6f38ec391629adb99c72a16db65918836c03e630e8509d1441d469d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42720,
+        "triangles": 42988,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dh/san_carlos_convent/terrain-review.terrain.json",
@@ -751,23 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.526,
+          13.5,
+          -0.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-convent-skyline.png",
-      "hash": "sha256:9b9a745dcb76f571e2efdd22db3a96f14c275550bebc9629ab1276cb4a93a67e",
+      "hash": "sha256:d617a1977c552730c438c2440f1809f9a07f0117b0972cab626f8e1d27690366",
       "state": {
         "assetId": "molen.worldgen.structure.san_carlos_convent",
-        "runtimeHash": "sha256:786f3d5bb42c93901c06bc1083468f424a163d892c3f37ebf3d9cd79b99f3e90",
-        "lodHash": "sha256:fadf3e698911113a017c7924275673d105bce5f0ddf925cf7020e8db7d41c7d8",
+        "runtimeHash": "sha256:07951f31db13289e120093f1b2e1886ba8a21dd8c549398ba8c0ba6cfbb7d113",
+        "lodHash": "sha256:722eb5efb17b3a811e64a31a65bb8f831f46065219e29295c76ada94b4e8fa35",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39674,
+        "triangles": 39866,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dh/san_carlos_convent/terrain-review.terrain.json",
@@ -795,23 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.526,
+          13.5,
+          -0.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-convent-district.png",
-      "hash": "sha256:8586247635b6ed943948c7853f51a9e9f00a6f05f634ee6b40bbd56196d38aef",
+      "hash": "sha256:b2e00fe1237cf237ea1e6eabf09e60a250fccafb3983de3edd96fb57fdddf532",
       "state": {
         "assetId": "molen.worldgen.structure.san_carlos_convent",
-        "runtimeHash": "sha256:786f3d5bb42c93901c06bc1083468f424a163d892c3f37ebf3d9cd79b99f3e90",
-        "lodHash": "sha256:316ec74a0ff7677ee9bea47f6f721a22d0d6d16b00c4cd00fcbd98278ba53b20",
+        "runtimeHash": "sha256:07951f31db13289e120093f1b2e1886ba8a21dd8c549398ba8c0ba6cfbb7d113",
+        "lodHash": "sha256:eb504d8c99f057c6c7ac3023b9426c68142fcd55efdaf26374424129eaccee1d",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41392,
+        "triangles": 41564,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dh/san_carlos_convent/terrain-review.terrain.json",
@@ -839,23 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.526,
+          13.5,
+          -0.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-convent-street.png",
-      "hash": "sha256:e9077a7e8b752f82cb7a02651e1ab5baa4968512385de0973e99de40108d6eda",
+      "hash": "sha256:1992db2529431f94097020db03ec03b6ec0e2b1be3dfe71aae0673f56381d71b",
       "state": {
         "assetId": "molen.worldgen.structure.san_carlos_convent",
-        "runtimeHash": "sha256:786f3d5bb42c93901c06bc1083468f424a163d892c3f37ebf3d9cd79b99f3e90",
-        "lodHash": "sha256:2e4adb0be51616a1ed2c5f6edf907e56f0e5f0f1054da482e7187b141024ec2c",
+        "runtimeHash": "sha256:07951f31db13289e120093f1b2e1886ba8a21dd8c549398ba8c0ba6cfbb7d113",
+        "lodHash": "sha256:ab11b1679c0949065d16657dbf654a93e1df34a3c79166fbc4bf2e63dc25fbca",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42072,
+        "triangles": 42340,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dh/san_carlos_convent/terrain-review.terrain.json",
@@ -883,23 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.526,
+          13.5,
+          -0.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-convent-closeup.png",
-      "hash": "sha256:bf0af8af43da1b69cb631406f56673996730337c6830b31464c17e516acb4af6",
+      "hash": "sha256:e73a5fec94c64326f3ff3e4d036f03c3656efcfa0f802669b4cb54029247822e",
       "state": {
         "assetId": "molen.worldgen.structure.san_carlos_convent",
-        "runtimeHash": "sha256:786f3d5bb42c93901c06bc1083468f424a163d892c3f37ebf3d9cd79b99f3e90",
-        "lodHash": "sha256:38dc6b152a9b04b246720b5650824549b125ce271675d28aabb490a5d7f906ca",
+        "runtimeHash": "sha256:07951f31db13289e120093f1b2e1886ba8a21dd8c549398ba8c0ba6cfbb7d113",
+        "lodHash": "sha256:96181835b6f38ec391629adb99c72a16db65918836c03e630e8509d1441d469d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42720,
+        "triangles": 42988,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dh/san_carlos_convent/terrain-review.terrain.json",
@@ -927,23 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.526,
+          13.5,
+          -0.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:6bad9b7a2b9a39ad7f7404ddc968a1335e2d05b0c00a616fecca0731a4ba0d10",
+      "hash": "sha256:71c9dd081233e69df49aec9fbe3b7274ca7a8b7b9fffbbc40657b52c9df58433",
       "state": {
         "assetId": "molen.worldgen.structure.san_carlos_convent",
-        "runtimeHash": "sha256:786f3d5bb42c93901c06bc1083468f424a163d892c3f37ebf3d9cd79b99f3e90",
-        "lodHash": "sha256:fadf3e698911113a017c7924275673d105bce5f0ddf925cf7020e8db7d41c7d8",
+        "runtimeHash": "sha256:07951f31db13289e120093f1b2e1886ba8a21dd8c549398ba8c0ba6cfbb7d113",
+        "lodHash": "sha256:722eb5efb17b3a811e64a31a65bb8f831f46065219e29295c76ada94b4e8fa35",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39674,
+        "triangles": 39866,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dh/san_carlos_convent/terrain-review.terrain.json",
@@ -951,13 +1110,13 @@
         },
         "position": [
           94.474,
-          73.675,
-          167.7926
+          75.5,
+          167.8142
         ],
         "lookAt": [
           -2.526,
-          22.675,
-          -0.2074
+          24.5,
+          -0.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -971,23 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.526,
+          13.5,
+          -0.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:04c09ff6294c0fb2f195108f55c8a773bf125719b25979a437204ee272632599",
+      "hash": "sha256:fa106063e0612afcaba6f26b0b979eaee99f10babbd270d3fbb0847d71fd4ce7",
       "state": {
         "assetId": "molen.worldgen.structure.san_carlos_convent",
-        "runtimeHash": "sha256:786f3d5bb42c93901c06bc1083468f424a163d892c3f37ebf3d9cd79b99f3e90",
-        "lodHash": "sha256:316ec74a0ff7677ee9bea47f6f721a22d0d6d16b00c4cd00fcbd98278ba53b20",
+        "runtimeHash": "sha256:07951f31db13289e120093f1b2e1886ba8a21dd8c549398ba8c0ba6cfbb7d113",
+        "lodHash": "sha256:eb504d8c99f057c6c7ac3023b9426c68142fcd55efdaf26374424129eaccee1d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41392,
+        "triangles": 41564,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dh/san_carlos_convent/terrain-review.terrain.json",
@@ -995,13 +1162,13 @@
         },
         "position": [
           94.474,
-          73.675,
-          167.7926
+          75.5,
+          167.8142
         ],
         "lookAt": [
           -2.526,
-          22.675,
-          -0.2074
+          24.5,
+          -0.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1015,23 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.526,
+          13.5,
+          -0.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:1ea0ecbc5a15ee7e5ae661a781c1c52f9f4dfd7f89d92d24386baa5532163a90",
+      "hash": "sha256:79bc07bba2a590a152731b15c36c58bce9e7a4b301f93c59322934e27305b2b7",
       "state": {
         "assetId": "molen.worldgen.structure.san_carlos_convent",
-        "runtimeHash": "sha256:786f3d5bb42c93901c06bc1083468f424a163d892c3f37ebf3d9cd79b99f3e90",
-        "lodHash": "sha256:2e4adb0be51616a1ed2c5f6edf907e56f0e5f0f1054da482e7187b141024ec2c",
+        "runtimeHash": "sha256:07951f31db13289e120093f1b2e1886ba8a21dd8c549398ba8c0ba6cfbb7d113",
+        "lodHash": "sha256:ab11b1679c0949065d16657dbf654a93e1df34a3c79166fbc4bf2e63dc25fbca",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42072,
+        "triangles": 42340,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dh/san_carlos_convent/terrain-review.terrain.json",
@@ -1039,13 +1214,13 @@
         },
         "position": [
           94.474,
-          73.675,
-          167.7926
+          75.5,
+          167.8142
         ],
         "lookAt": [
           -2.526,
-          22.675,
-          -0.2074
+          24.5,
+          -0.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1059,23 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.526,
+          13.5,
+          -0.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:169d7f7785b9d74c54a4d3d8fc1ad19993c2a9ad6b8d4c9b7a75c0669c274474",
+      "hash": "sha256:70579dcb117c57b2667d1eceebf4c8a313135bd7c349c485c8e384d4f2e1f11e",
       "state": {
         "assetId": "molen.worldgen.structure.san_carlos_convent",
-        "runtimeHash": "sha256:786f3d5bb42c93901c06bc1083468f424a163d892c3f37ebf3d9cd79b99f3e90",
-        "lodHash": "sha256:38dc6b152a9b04b246720b5650824549b125ce271675d28aabb490a5d7f906ca",
+        "runtimeHash": "sha256:07951f31db13289e120093f1b2e1886ba8a21dd8c549398ba8c0ba6cfbb7d113",
+        "lodHash": "sha256:96181835b6f38ec391629adb99c72a16db65918836c03e630e8509d1441d469d",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42720,
+        "triangles": 42988,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6d/6dh/san_carlos_convent/terrain-review.terrain.json",
@@ -1083,13 +1266,13 @@
         },
         "position": [
           94.474,
-          73.675,
-          167.7926
+          75.5,
+          167.8142
         ],
         "lookAt": [
           -2.526,
-          22.675,
-          -0.2074
+          24.5,
+          -0.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1103,8 +1286,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -2.526,
+          13.5,
+          -0.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -3,15 +3,16 @@
   "candidateId": "palacio_baburizza_valparaiso",
   "assetId": "molen.worldgen.structure.palacio_baburizza_valparaiso",
   "placementId": "palacio-baburizza-valparaiso",
-  "placementHash": "sha256:7a1d94f3e73e5e028dd1db5e4ca417e686651204991a06a6579f16c8900584c8",
-  "runtimeShard": "structures/placements/cells/66.json",
+  "placementHash": "sha256:b973614263d2b3334a408fd8261fcbf8b114aab22c6b532fc2dc951758ff8dbf",
+  "sourceHash": "sha256:d7ec831c1920cb7fdfcdf7d6659a1487a9d85a3a2c2edc71f82d70f1fb62193c",
+  "mapGeometryHash": "sha256:a1e6772586528bbb08f1de9b8c37d4b3fb12ee27460337a2e28701c772202d72",
   "anchor": [
     -71.628844853,
     -33.040348372
   ],
   "heading": 0,
   "datum": "sea-level",
-  "elevation": 53.859,
+  "elevation": 49.5,
   "mapIdentity": {
     "name": "Palacio Baburizza, Valparaíso",
     "wikidataId": "Q6057588",
@@ -29,16 +30,103 @@
     }
   ],
   "terrain": {
-    "datum": 51.74,
     "rawApproachSamples": [
-      52.82826582428173,
-      51.74030816546967,
-      49.438304692428225
-    ],
-    "rawSoutheastSamples": [
-      56.960132014657574,
-      54.23318188137951,
-      52.79795272426226
+      {
+        "label": "Montealegre east",
+        "local": [
+          16.22571902953667,
+          -1.8215987673812528
+        ],
+        "geographic": [
+          -71.62867097681497,
+          -33.04033200829834
+        ],
+        "height": 48.36303581151914
+      },
+      {
+        "label": "Montealegre center-east",
+        "local": [
+          11.607944525412023,
+          2.009348717126514
+        ],
+        "geographic": [
+          -71.62872046127927,
+          -33.04036642228479
+        ],
+        "height": 50.603680442585755
+      },
+      {
+        "label": "Montealegre center-west",
+        "local": [
+          6.990170021287378,
+          5.84029620163428
+        ],
+        "geographic": [
+          -71.62876994574357,
+          -33.0404008362578
+        ],
+        "height": 52.506010380041666
+      },
+      {
+        "label": "Montealegre west",
+        "local": [
+          0.0635082651004093,
+          11.586717428395929
+        ],
+        "geographic": [
+          -71.62884417244004,
+          -33.040452457192096
+        ],
+        "height": 54.66092198042438
+      },
+      {
+        "label": "Paseo corner",
+        "local": [
+          14.66198331965665,
+          -7.670609062638217
+        ],
+        "geographic": [
+          -71.62868773393981,
+          -33.04027946571946
+        ],
+        "height": 46.46961642424867
+      },
+      {
+        "label": "Paseo porch stairs",
+        "local": [
+          4.9938703848136665,
+          -12.05842987420623
+        ],
+        "geographic": [
+          -71.62879133826024,
+          -33.04024004921481
+        ],
+        "height": 45.974780384295485
+      },
+      {
+        "label": "Paseo toward garden",
+        "local": [
+          3.6208495164886543,
+          -13.453047379361866
+        ],
+        "geographic": [
+          -71.62880605166865,
+          -33.040227521136316
+        ],
+        "height": 45.42147452977896
+      },
+      {
+        "label": "Paseo salon",
+        "local": [
+          -9.269950910502766,
+          -9.255358762960084
+        ],
+        "geographic": [
+          -71.62894419058232,
+          -33.0402652296584
+        ],
+        "height": 48.369825166986836
+      }
     ],
     "tile": {
       "zoom": 15,
@@ -48,7 +136,21 @@
       "demHash": "sha256:c44446391e265cd270793a045982d0b0088797890b32dac719ae241068e860dc"
     },
     "source": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/9864/19573.png",
-    "exposedFootingCap": 0.82
+    "exposedFootingCap": 0.82,
+    "porchFloorRelativeToModel": -2.3,
+    "streetUphillGradeRelativeToModel": 5.2,
+    "modelDatumElevationMeters": 49.5,
+    "resampledGrid": {
+      "columns": 56,
+      "rows": 56,
+      "min": -24,
+      "max": 13,
+      "maxRoundingErrorMeters": 0.00028308811507571363,
+      "hash": "sha256:7551387c1f70f55700ed6958636946750409cb3c7f2351d0345bfafb628c7956"
+    },
+    "elevationBasis": "The model height is the mean of two lower Montealegre raw DEM samples rounded to 0.1 m. The garden door is set 1.2 m above the modeled bottom of its stair. The uphill sills follow the independent Montealegre west sample, with stepped spacing. The tile resolution smooths local paving and stairs. Vertical registration is approximate.",
+    "descriptorHash": "sha256:9cf9b3d80b326a71e773ab51a9925496a9ce5e373b684b24162ab9a1e93bfa9d",
+    "heightfieldHash": "sha256:7551387c1f70f55700ed6958636946750409cb3c7f2351d0345bfafb628c7956"
   },
   "replacementTest": {
     "removed": [
@@ -56,34 +158,34 @@
     ],
     "retainedBuildingCount": 131,
     "retainedRoadCount": 66,
+    "retainedNeighborBuildings": true,
+    "nativePavingPreserved": true,
     "approaches": [
       {
         "id": 35184395793630,
         "native": "way/386734914",
         "name": "Montealegre",
         "radius": 2.4,
-        "minimumFootingMargin": 6.133038448411881,
-        "minimumEaveToCenter": 7.145048306501261
+        "minimumFootingMargin": 6.1330213061217265,
+        "minimumCenterlineDistance": 8.533021306121727
       },
       {
         "id": 35184395706520,
         "native": "way/23617688",
         "name": "Paseo Yugoslavo",
         "radius": 1.15,
-        "minimumFootingMargin": 0.9328926784283791,
-        "minimumEaveToCenter": 1.8770263723319365
+        "minimumFootingMargin": 1.6340931198460598,
+        "minimumCenterlineDistance": 2.7840931198460597
       },
       {
         "id": 35184685599737,
         "native": "way/313510905",
         "name": "Ascensor El Peral",
         "radius": 1.15,
-        "minimumFootingMargin": 21.325755169964758,
-        "minimumEaveToCenter": 22.07390036993455
+        "minimumFootingMargin": 23.182174214002615,
+        "minimumCenterlineDistance": 24.332174214002613
       }
-    ],
-    "retainedNeighborBuildings": true,
-    "nativePavingPreserved": true
+    ]
   },
   "sourceFrames": {
     "identity": {
@@ -92,58 +194,36 @@
       "wikidata": "Q6057588"
     },
     "overlaps": {
-      "nativeAgainstPm": 0.9977356468119731
+      "nativeAgainstPm": 0.9932221282886597,
+      "metric": "Intersection over union in the local Mercator frame"
     },
-    "facadeBearing": 140.3205925981639,
     "modelExtent": [
       [
-        -17.390092849731445,
-        17.714876174926758
+        -17.093486785888672,
+        17.58570098876953
       ],
       [
         -9.65999984741211,
         20.739999771118164
       ],
       [
-        -12.949259757995605,
-        13.1732759475708
+        -13.439109802246094,
+        13.153717041015625
       ]
     ],
-    "placementMethod": "Footprint and wing arrangement from the published first-floor plan of the museum's restoration (Mario Pérez de Arce Arquitectos, \"PLPRIMERA 1:200\", ArchDaily 764404), registered to the OpenStreetMap palace outline by putting the plan's two Montealegre corners on the outline's east and south corner nodes (5343949010 and 6475513754), which fixes position, direction and one uniform scale (0.92 of the drawn scale bar). Baburizza's house and the second house share the Montealegre front; behind them stand a tall gabled range, a low salon wing with a roof terrace and the second house's garden range, with an open interior patio crossed by a glazed bridge and the entrance porch facing the garden. The order along Montealegre follows the Commons photographs and Spanish Wikipedia.",
-    "terrain": {
-      "datum": 51.74,
-      "rawApproachSamples": [
-        52.82826582428173,
-        51.74030816546967,
-        49.438304692428225
-      ],
-      "rawSoutheastSamples": [
-        56.960132014657574,
-        54.23318188137951,
-        52.79795272426226
-      ],
-      "tile": {
-        "zoom": 15,
-        "x": 9864,
-        "y": 19573,
-        "hash": "sha256:5c89cbb8b1190c346cf85e1131866831d5d1acc901f25134e6d27dbade1a9212",
-        "demHash": "sha256:c44446391e265cd270793a045982d0b0088797890b32dac719ae241068e860dc"
-      },
-      "source": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/9864/19573.png",
-      "exposedFootingCap": 0.82
-    }
+    "placementMethod": "The 26.12 m Montealegre wall and 10 m south return follow verified OSM corners. The Paseo parcel edge sets the 4.87° inward skew. The street house break at 17.6 m and the hall and rear setbacks use the three open roof detections as approximate controls. The high stepped roof has visible displacement, so its extents are registered against the street then rounded in a half-metre module with overhang allowance. Two street ranges share the mapped return depth. Garden ranges extend to about 16.5 and 19 m, with a simple 2.5 m court, 2.8 m link and 1.8 m porch. These depths and the unmeasured architectural details are exterior estimates from the openly licensed photographs."
   },
   "mediumFiTerrainFixture": {
     "descriptor": {
       "path": "terrain-review.terrain.json",
-      "hash": "sha256:db342a437a325a5b32231ba5af857b34d223f9ea5f639d88fc9016ce66c76dc6"
+      "hash": "sha256:9cf9b3d80b326a71e773ab51a9925496a9ce5e373b684b24162ab9a1e93bfa9d"
     },
     "heightmap": {
       "path": "terrain-review.height.png",
-      "hash": "sha256:65b05d68b29b819fe0454e2e75a0b03c24a0bc5163574dad3f599066b30fa6ab"
+      "hash": "sha256:7551387c1f70f55700ed6958636946750409cb3c7f2351d0345bfafb628c7956"
     }
   },
   "groundRestoration": true,
   "rendererUnloadPassed": true,
-  "notes": "The archived shell matches 99.774 percent of the mapped identity polygon. That polygon also covers the garden. The palace fills its south-east part along Montealegre, with the garden toward Paseo Yugoslavo. The exact existing shell is replaced while the host retains both streets, the funicular, adjacent structures and native paving. The footprint cap restores when the model unloads. Commercial imagery references were removed on 2026-12-15; the plan axis and scale now come from the OpenStreetMap outline instead of a traced roof; on 2026-12-16 the wing arrangement was re-derived from the published restoration plan registered to that outline."
+  "notes": "The 26.12 m Montealegre control and Paseo skew come from named OpenStreetMap way 334756681 version 8. The rebuilt palace occupies the southeastern portion of the larger palace-and-garden polygon. Separate Open Buildings rooftop detections and photographs support the estimated wings. The retained archival vector test removed the exact replacement building and kept 131 neighbors and all 66 roads. The independent route-buffer checks leave footings clear of Montealegre, Paseo Yugoslavo and Ascensor El Peral. The raw Terrarium tile matches its recorded hash. The resampled local terrain anchors modeled plinth, low garden door and uphill openings at preview precision. The official flat renderer verifies the footprint cap can restore and unload without disturbing paving. The original remote vector tile was unavailable, so vector comparison uses the retained decoded archive."
 }

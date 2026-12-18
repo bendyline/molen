@@ -1,5 +1,17 @@
 # Hayashi Department Store exterior review
 
+## December 2026 review
+
+The current exterior review uses two creator CC0 originals. Lchung9779's 2025 street view records the buff grooved tiles, dark window grids, pale balconies and dark ironwork. 陳錦昆's 2024 roof view shows the open terrace, stone torii and elevator headhouse. The [reference observations](reference-observations.json) and [imagery evidence](imagery-evidence.json) record the sources and rights. The October findings below are historical.
+
+The four detail levels retain their geometry and use corrected surface normals. The current fixture derives from the openly licensed Taiwan Ministry of the Interior 20 m bare-earth grid. Its established entrance reference is 9.3479 m TWVD2001. The sampled fixture preserves the source's 20 m resolution. All 205 footprint probes remain above the foundation bottom. Six entrance probes remain below the model floor.
+
+The Earth preview masks only building proxy 35184576076528. Version 23 of OSM way 203987696 agrees with the five authored corners within 0.126 m. The native drape sits 0.128–0.136 m below the modeled sill. The native height source differs from the independent MOI terrain. Geographic review stays pending on the surrounding street and entrance.
+
+Run `node verify-geometry.mjs` from this directory to check the current meshes. Run `python terrain-sources/verify-derived-grid.py <official-DEM.tif>` with NumPy, Pillow and Rasterio to reproduce the locally sampled fixture from the exact original.
+
+## October 2026 review
+
 The ordinary geographic model `hayashi_department_store` follows the five-vertex native building footprint and the matching named POI, both ID 35184576076528. The article pin is west of the building; nearby 11 m shop polygons are unrelated. The native northeast entrance chamfer is retained with photographed rounded shoulders, four circular-window levels, a tall observation bay and stepped parapet. Two street wings have four bays, horizontal window bands, projecting concrete/iron balconies and a ground-floor arcade. The fifth-floor terrace remains open; the elevator house and rooftop shrine are separate masses. Neighboring shops/bank, traffic, street furniture, interior displays and temporary banners are excluded.
 
 Five complete local originals and all 41 candidate thumbnails were inspected. The comprehensive restored 2015 exterior and 2014 upper detail control the public facades. The 2013 elevator-house roof and 2015 fifth-floor terrace supplement them; the 2009 exterior is a historical comparison. A full original rooftop photograph by HSIAO, WEN-CHIEN resolves a weathered single-lintel stone torii, paired open stone lanterns, low shrine remains and steps. It does not show a roofed shrine house. The Commons summary/upload date and EXIF date differ; neither establishes a current survey. Photo provenance and exact hashes are in `reference-images.json` and `supplemental-reference-review.json`; no original photo pixels are redistributed or used as textures.

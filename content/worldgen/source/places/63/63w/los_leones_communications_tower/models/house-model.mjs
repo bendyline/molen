@@ -94,6 +94,15 @@ export function antennaBasis(a) {
     r = radius(a.height) + 0.5;
   return { n, u, center: [n[0] * r, P.floor + a.height, n[2] * r] };
 }
+function nearestTowerLeg(direction, height) {
+  const projection = (point) => point[0] * direction[0] + point[2] * direction[2];
+  let nearest = vertex(0, height);
+  for (let i = 1; i < 3; i++) {
+    const leg = vertex(i, height);
+    if (projection(leg) > projection(nearest)) nearest = leg;
+  }
+  return nearest;
+}
 const add = (a, b, t = 1) => a.map((v, i) => v + t * b[i]);
 function antennaPanel(o, a, lod) {
   const { n, u, center } = antennaBasis(a),
@@ -118,8 +127,16 @@ function antennaPanel(o, a, lod) {
       [q(-w, s * h, -d), q(w, s * h, -d), q(w, s * h, d), q(-w, s * h, d)],
       [0, s, 0],
     );
-  for (const y of lod === 0 ? [] : [-0.8, 0.8])
-    strut(o, 'steel', q(0, y, -d), q(0, y, -0.55), 0.06);
+  for (const y of lod === 0 ? [0] : [-0.8, 0.8]) {
+    const leg = nearestTowerLeg(n, a.height + y);
+    if (lod >= 2) {
+      const pipe = q(0, y, -0.45);
+      strut(o, 'steel', q(0, y, -d), pipe, 0.06);
+      strut(o, 'steel', pipe, leg, 0.06);
+    } else {
+      strut(o, 'steel', q(0, y, -d), leg, 0.06);
+    }
+  }
   if (lod >= 2) {
     strut(o, 'steel', q(0, -1.5, -0.45), q(0, 1.5, -0.45), 0.09);
     strut(o, 'steel', q(-0.15, -1.5, -0.4), q(0.15, -1.5, -0.4), 0.05);
@@ -162,7 +179,7 @@ function antennaDish(o, a, lod) {
     for (let i = 0; i < 3; i++) strut(o, 'steel', q(r * 0.85, (i * 2 * Math.PI) / 3), feed, 0.018);
     strut(o, 'steel', feed, add(feed, n, 0.09), 0.07);
   }
-  strut(o, 'steel', add(center, n, -0.55), back, 0.1);
+  strut(o, 'steel', nearestTowerLeg(n, a.height), back, 0.1);
 }
 export function buildHouse(o, _f, lod = 3) {
   componentEvidence.length = 0;
@@ -190,15 +207,16 @@ export function buildHouse(o, _f, lod = 3) {
   }
   // All written platform levels retained; mesh floors and railing profiles simplified.
   for (const h of P.platforms) {
-    const ring = Array.from({ length: 3 }, (_, i) => {
+    const floorRing = Array.from({ length: 3 }, (_, i) => {
       const p = vertex(i, h);
-      return [p[0] * 0.9, p[2] * 0.9];
+      return [p[0], p[2]];
     });
-    prism(o, 'steel', ring, P.floor + h - 0.06, P.floor + h);
+    prism(o, 'steel', floorRing, P.floor + h - 0.06, P.floor + h);
+    const railRing = floorRing.map(([x, z]) => [x * 0.9, z * 0.9]);
     if (lod >= 1)
       for (let i = 0; i < 3; i++) {
-        const a = ring[i],
-          b = ring[(i + 1) % 3];
+        const a = railRing[i],
+          b = railRing[(i + 1) % 3];
         strut(o, 'steel', [a[0], P.floor + h, a[1]], [a[0], P.floor + h + 0.85, a[1]], 0.035);
         strut(
           o,
@@ -213,7 +231,7 @@ export function buildHouse(o, _f, lod = 3) {
     lz = 0.1,
     top = P.floor + H;
   for (const x of [lx - 0.19, lx + 0.19]) strut(o, 'steel', [x, P.floor, lz], [x, top, lz], 0.035);
-  const step = [H / 8, 1, 0.65, 0.5][lod];
+  const step = [H / 5, 1, 0.65, 0.5][lod];
   for (let h = 0.5; h < H; h += step)
     strut(o, 'steel', [lx - 0.19, P.floor + h, lz], [lx + 0.19, P.floor + h, lz], 0.025);
   if (lod >= 2) {
@@ -303,10 +321,10 @@ export const houseModel = {
   qaCameras: [
     {
       name: 'upper-array-and-platforms',
-      position: [8, P.floor + H - 3, 12],
-      lookAt: [0, P.floor + H - 7, 0],
+      position: [21, P.floor + H - 3, 31.5],
+      lookAt: [0, P.floor + H - 8.5, 0],
     },
-    { name: 'lower-lattice-ladder-and-three-footings', position: [8, 6, 12], lookAt: [0, 4, 0] },
+    { name: 'lower-lattice-ladder-and-three-footings', position: [11, 7, 17], lookAt: [0, 4, 0] },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
     name: 'whole-tower-' + reviewLod,

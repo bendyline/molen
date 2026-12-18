@@ -1,0 +1,119 @@
+{
+  "reviewedOn": "2026-12-17",
+  "numericalSources": {
+    "footprint": {
+      "id": "e19b21b0-ca0a-4125-8e30-74f249ad8258",
+      "nativeCorners": 10,
+      "remainingCorners": 7,
+      "areaSquareMeters": 407.23189859932864,
+      "dataUrl": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-10-21.0/theme=buildings/type=building/part-00003-cc865024-4c8e-5276-b51f-e8d81cd96612-c000.zstd.parquet",
+      "archiveDatasetSha256": "sha256:b9904a109847a10cd182c3464919a664152b8720dd1bca65fcfea5851a9b2bf2",
+      "license": "ODbL 1.0",
+      "terms": "https://docs.overturemaps.org/attribution/",
+      "verifiedAgainstOriginalParquet": true,
+      "exactWkbSha256": "sha256:4f2feef5571b92a9ca445da95fa8f1c3c0498b6833fd8e9bd69498e0ff2c267a",
+      "matchedRowGroup": 4,
+      "consideredRowGroups": 1
+    },
+    "height": {
+      "source": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/902d4_2023_06_30/tile_FRzHb_Wx0jw.tif",
+      "license": "ODbL 1.0 from publisher dual licensing",
+      "terms": "https://sites.research.google/gr/open-buildings/temporal/#faq",
+      "archivedCount": 64,
+      "passingOutsideCount": 8,
+      "orderedMedianHeightMeters": 4.5,
+      "middlePairArithmeticMedianMeters": 4.25,
+      "verifiedAgainstNativeNumericRaster": 64,
+      "nativeBandDescriptions": [
+        "building_fractional_count",
+        "building_height",
+        "building_presence"
+      ],
+      "sourceWindowSha256": "sha256:3a366f171813187508de61feb8a36eeb0ad0c0f3d52612aaaf56dc3fe54309fd"
+    },
+    "outlineMethod": "Independently reconstructed the original ten-corner WKB roof, intersected the bound accepted neighboring mask and confirmed the seven-corner geometric difference. The original released parquet row matches each WKB byte. Both licensed sources are numerical dataset records.",
+    "heightMethod": "All three native numeric bands and UTM centers match the 64 archived observations. Eight outside the accepted mask pass the authoring thresholds. The 4.5 m chosen existing height is the upper-middle sample, with 3 m modeling uncertainty. No appearance imagery used."
+  },
+  "terrainReview": {
+    "original": {
+      "relativePerimeter": {
+        "samples": 751,
+        "minMaxMeters": [
+          -1.0733178096984615,
+          1.3442109398383648
+        ],
+        "lowerThanFoundation": 717,
+        "higherThanModeledFloor": 0,
+        "higherThanModeledRoof": 0
+      },
+      "relativeInterior": {
+        "samples": 414,
+        "minMaxMeters": [
+          -1.0515639085055364,
+          0.9864327678296716
+        ],
+        "lowerThanFoundation": 414,
+        "higherThanModeledFloor": 0,
+        "higherThanModeledRoof": 0
+      },
+      "source": {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9107/16570.png",
+        "sha256": "sha256:0707423bf56f02562c30ecfb2c0153a52a1a3f731096f410c54e0b0d67be0954",
+        "zoom": 15,
+        "x": 9107,
+        "y": 16570,
+        "path": "terrain-sources/terrarium-15-9107-16570.png"
+      },
+      "resampleMaxErrorMeters": 0.00006240323220119137,
+      "nativeDatumMeters": 7.4928,
+      "retainedDigest": "sha256:ec6524b05a2754ec13126ba32e2d44cf03a81d532e35ed2f05c1569c503f78c3",
+      "elevationAttribution": "Mapzen AWS Terrain Tiles, SRTM elevation courtesy of the U.S. Geological Survey and NASA JPL",
+      "attributionUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    },
+    "independentStudy": {
+      "relativePerimeter": {
+        "samples": 751,
+        "minMaxMeters": [
+          -0.3255801327360528,
+          0.28860914165614737
+        ],
+        "lowerThanFoundation": 751,
+        "higherThanModeledFloor": 0,
+        "higherThanModeledRoof": 0
+      },
+      "relativeInterior": {
+        "samples": 414,
+        "minMaxMeters": [
+          -0.3181944598133253,
+          0.216845395570485
+        ],
+        "lowerThanFoundation": 414,
+        "higherThanModeledFloor": 0,
+        "higherThanModeledRoof": 0
+      },
+      "source": "https://s3.opengeohub.org/global/edtm/filtered.dtm_edtm_m_30m_s_20060101_20151231_go_epsg.4326.3855_v20250619.tif",
+      "sourceWindow": [
+        400219,
+        344200,
+        15,
+        15
+      ],
+      "sourceWindowSha256": "sha256:d52250c3ba98bb63ad03d9407aca0459b2d2f90e4e74ef3f99269d9925a05fd0",
+      "nativeDatumMeters": 6.932767279113827,
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Yu-Feng Ho, Tomislav Hengl and OpenGeoHub, GEDTM30 filtered digital terrain model",
+      "metadata": "https://doi.org/10.5281/zenodo.15645631",
+      "nativeNominalSpacingMeters": 30,
+      "method": "Bilinearly sampled the filtered original in the same plan frame, referencing each independent field to its own anchor before comparison. Absolute vertical datum conversion remains unverified."
+    },
+    "foundation": {
+      "originalBottomMeters": 1.0974000000000002,
+      "fittedBottomMeters": -1.4,
+      "coordinates": "existing seven-corner local ring",
+      "originalFloorMeters": 2.5474,
+      "minimumPerimeterPenetrationMeters": 0.32668219030153844,
+      "method": "Include perimeter and whole footprint interior at up to 1 m sampling in the retained provider surface. Subtract 0.3 m from the lowest recorded sample and round the footing bottom down to a tenth of a meter. Extend the existing foundation within the original ring. All floor, exterior walls, openings, roof, frame, raw terrain and placement controls are preserved. The result represents an approximate model foundation at existing authored elevation."
+    }
+  }
+}

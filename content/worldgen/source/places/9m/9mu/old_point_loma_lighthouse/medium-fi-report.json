@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
-    "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2"
+    "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9"
   },
-  "sourceHash": "sha256:a9ac72f6dd1e1aada049d4efc21c522f4318944b791fb7b8f5d5b95649e3d3cb",
-  "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:1a11a4d8c4a83e97f4abaaed4cea84301ae1495c64cfd236df9f4880b01cbb12",
+  "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:d2b35dddfe3a84ddb2323210dab2edefb10c116f80734da6b37cc1cd49980640",
-      "bytes": 84444,
-      "gzipBytes": 20547,
-      "triangles": 982,
-      "cpuBytes": 76024,
-      "gpuBytes": 76024,
+      "hash": "sha256:3530db7a53f7e5f90d2f4ecc01456d08e711bbb2286e24a910cf59649195c5fd",
+      "bytes": 85368,
+      "gzipBytes": 20806,
+      "triangles": 994,
+      "cpuBytes": 76960,
+      "gpuBytes": 76960,
       "errorMeters": 0.71,
       "drawCalls": 7
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:800a22edd6c2759088acf76af0c380e6dcf6e9db818500889eb4eea92b045feb",
-      "bytes": 205908,
-      "gzipBytes": 47843,
-      "triangles": 2570,
-      "cpuBytes": 196288,
-      "gpuBytes": 196288,
+      "hash": "sha256:c626e19c9d1c264e15083c36afc02378bca40596b5f2ff8439de9ff50aa24744",
+      "bytes": 217308,
+      "gzipBytes": 50508,
+      "triangles": 2720,
+      "cpuBytes": 207700,
+      "gpuBytes": 207700,
       "errorMeters": 0.27,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:63ebe12cf4090173e7f311922ad3ee876283a12f58dc6674698b574d88380756",
-      "bytes": 327580,
-      "gzipBytes": 74364,
-      "triangles": 4150,
-      "cpuBytes": 317944,
-      "gpuBytes": 317944,
+      "hash": "sha256:184cc8f84c567a03d0245c707aa90c5128595c30a7a30ebaa09ff6beeadf1d26",
+      "bytes": 341164,
+      "gzipBytes": 77753,
+      "triangles": 4328,
+      "cpuBytes": 331540,
+      "gpuBytes": 331540,
       "errorMeters": 0.11,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:399c8810416e4680cea814f9dcdc2fadf1d28c7986bb12b3e9703400614d8f25",
-      "bytes": 388688,
-      "gzipBytes": 88254,
-      "triangles": 4974,
-      "cpuBytes": 379048,
-      "gpuBytes": 379048,
+      "hash": "sha256:864b60fd520b676fc5b60f9ca335e641bb0ff0db296da4d5551e8d68c40e3781",
+      "bytes": 402272,
+      "gzipBytes": 91727,
+      "triangles": 5152,
+      "cpuBytes": 392644,
+      "gpuBytes": 392644,
       "errorMeters": 0.042,
       "drawCalls": 8
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:2fe50a955a8dae73fe3ae146510fea6b942635fe0a32945e8e0088c8839f0dcc",
+      "hash": "sha256:e99a6a8e416514acb21f509848e61a5c2e21570380efa1bae6cec3d908a9413f",
       "state": {
         "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
-        "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2",
-        "lodHash": "sha256:399c8810416e4680cea814f9dcdc2fadf1d28c7986bb12b3e9703400614d8f25",
+        "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9",
+        "lodHash": "sha256:864b60fd520b676fc5b60f9ca335e641bb0ff0db296da4d5551e8d68c40e3781",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 44004,
+        "triangles": 44182,
         "groundY": -104,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/terrain-review.terrain.json",
@@ -115,12 +122,12 @@
         },
         "position": [
           41.841300000000004,
-          32.7051,
+          33.0801,
           85.8321
         ],
         "lookAt": [
           -6.1587,
-          17.7051,
+          18.0801,
           2.8321
         ],
         "graphReads": {
@@ -137,29 +144,29 @@
         "contextScale": 1,
         "reviewCenter": [
           -6.1587,
-          6.7051,
+          7.0801,
           2.8321
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:75dd567849d762df49f620bfeb66acaea7746c1a73a41674de75d3d47834679f",
+      "hash": "sha256:d6bb1ab9293ab4f7b2ca7c3b2d483bf113d087e1f543d4f86a5221f7d03a8bde",
       "state": {
         "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
-        "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2",
-        "lodHash": "sha256:399c8810416e4680cea814f9dcdc2fadf1d28c7986bb12b3e9703400614d8f25",
+        "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9",
+        "lodHash": "sha256:864b60fd520b676fc5b60f9ca335e641bb0ff0db296da4d5551e8d68c40e3781",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 44004,
+        "triangles": 44182,
         "groundY": -104,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/terrain-review.terrain.json",
@@ -167,12 +174,12 @@
         },
         "position": [
           41.841300000000004,
-          32.7051,
+          33.0801,
           85.8321
         ],
         "lookAt": [
           -6.1587,
-          17.7051,
+          18.0801,
           2.8321
         ],
         "graphReads": {
@@ -189,29 +196,29 @@
         "contextScale": 1,
         "reviewCenter": [
           -6.1587,
-          6.7051,
+          7.0801,
           2.8321
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:7ec36297ab4356ba42fb48fbddb50a95f321fc7cf8ff0081050e401ca342f464",
+      "hash": "sha256:f71491d49bd94044a95dae06bdbc84a5ebcb470e1138af95b37c84d8d79473e2",
       "state": {
         "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
-        "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2",
-        "lodHash": "sha256:399c8810416e4680cea814f9dcdc2fadf1d28c7986bb12b3e9703400614d8f25",
+        "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9",
+        "lodHash": "sha256:864b60fd520b676fc5b60f9ca335e641bb0ff0db296da4d5551e8d68c40e3781",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 44004,
+        "triangles": 44182,
         "groundY": -104,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/terrain-review.terrain.json",
@@ -219,12 +226,12 @@
         },
         "position": [
           41.841300000000004,
-          32.7051,
+          33.0801,
           85.8321
         ],
         "lookAt": [
           -6.1587,
-          17.7051,
+          18.0801,
           2.8321
         ],
         "graphReads": {
@@ -241,29 +248,29 @@
         "contextScale": 1,
         "reviewCenter": [
           -6.1587,
-          6.7051,
+          7.0801,
           2.8321
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:1f6df079ad8573c3140df3b07cf7786476151d84c1efead6afbc4c5eda61dbd6",
+      "hash": "sha256:77d27f797d903a2c3c77673f78efd4457c43d416d00c804ede8a7d5f0e9d3eb1",
       "state": {
         "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
-        "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2",
-        "lodHash": "sha256:399c8810416e4680cea814f9dcdc2fadf1d28c7986bb12b3e9703400614d8f25",
+        "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9",
+        "lodHash": "sha256:864b60fd520b676fc5b60f9ca335e641bb0ff0db296da4d5551e8d68c40e3781",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 44004,
+        "triangles": 44182,
         "groundY": -104,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/terrain-review.terrain.json",
@@ -271,12 +278,12 @@
         },
         "position": [
           41.841300000000004,
-          32.7051,
+          33.0801,
           85.8321
         ],
         "lookAt": [
           -6.1587,
-          17.7051,
+          18.0801,
           2.8321
         ],
         "graphReads": {
@@ -293,29 +300,29 @@
         "contextScale": 1,
         "reviewCenter": [
           -6.1587,
-          6.7051,
+          7.0801,
           2.8321
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:ddd1ddebd0b0f3277e4f3a852dfee1365220fea8df31d0e2e248828a8996662b",
+      "hash": "sha256:7a714925b0dcb37a22d18e8eebabc16e5d41a56d7bbdb59f1e3ba848596ad7de",
       "state": {
         "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
-        "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2",
-        "lodHash": "sha256:800a22edd6c2759088acf76af0c380e6dcf6e9db818500889eb4eea92b045feb",
+        "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9",
+        "lodHash": "sha256:c626e19c9d1c264e15083c36afc02378bca40596b5f2ff8439de9ff50aa24744",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 41600,
+        "triangles": 41750,
         "groundY": -104,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/terrain-review.terrain.json",
@@ -323,12 +330,12 @@
         },
         "position": [
           90.8413,
-          68.7051,
+          69.0801,
           170.8321
         ],
         "lookAt": [
           -6.1587,
-          17.7051,
+          18.0801,
           2.8321
         ],
         "graphReads": {
@@ -345,29 +352,29 @@
         "contextScale": 1,
         "reviewCenter": [
           -6.1587,
-          6.7051,
+          7.0801,
           2.8321
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:939c41ea041cee3217d4bae70819e942385bcfbab7aad6896c94c2c66c5f6fa4",
+      "hash": "sha256:b744a75167e5130d645e57f971b55c78f3ed0290fff599d38a2de00e686b46d7",
       "state": {
         "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
-        "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2",
-        "lodHash": "sha256:800a22edd6c2759088acf76af0c380e6dcf6e9db818500889eb4eea92b045feb",
+        "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9",
+        "lodHash": "sha256:c626e19c9d1c264e15083c36afc02378bca40596b5f2ff8439de9ff50aa24744",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 41600,
+        "triangles": 41750,
         "groundY": -104,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/terrain-review.terrain.json",
@@ -375,12 +382,12 @@
         },
         "position": [
           90.8413,
-          68.7051,
+          69.0801,
           170.8321
         ],
         "lookAt": [
           -6.1587,
-          17.7051,
+          18.0801,
           2.8321
         ],
         "graphReads": {
@@ -397,29 +404,29 @@
         "contextScale": 1,
         "reviewCenter": [
           -6.1587,
-          6.7051,
+          7.0801,
           2.8321
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:9f6440da5e9816814ee833235c0d5213ac3d75bca0a48b7c353d38a083b1a64b",
+      "hash": "sha256:ffced9105f4d413368f77b47f647372c56fb322c9252b8064683279e3c35ad99",
       "state": {
         "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
-        "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2",
-        "lodHash": "sha256:800a22edd6c2759088acf76af0c380e6dcf6e9db818500889eb4eea92b045feb",
+        "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9",
+        "lodHash": "sha256:c626e19c9d1c264e15083c36afc02378bca40596b5f2ff8439de9ff50aa24744",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 15,
-        "triangles": 41600,
+        "triangles": 41750,
         "groundY": -104,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/terrain-review.terrain.json",
@@ -427,12 +434,12 @@
         },
         "position": [
           90.8413,
-          68.7051,
+          69.0801,
           170.8321
         ],
         "lookAt": [
           -6.1587,
-          17.7051,
+          18.0801,
           2.8321
         ],
         "graphReads": {
@@ -449,29 +456,29 @@
         "contextScale": 1,
         "reviewCenter": [
           -6.1587,
-          6.7051,
+          7.0801,
           2.8321
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:0528219bc4fb49160302ee2c1c854dfc54cbb4f3cf3a74837092454fb3eec502",
+      "hash": "sha256:6e582cbd5c8da7938f1f4888ff9b7146bb4cd45a0aa233346c0c823316d032e2",
       "state": {
         "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
-        "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2",
-        "lodHash": "sha256:800a22edd6c2759088acf76af0c380e6dcf6e9db818500889eb4eea92b045feb",
+        "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9",
+        "lodHash": "sha256:c626e19c9d1c264e15083c36afc02378bca40596b5f2ff8439de9ff50aa24744",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 41600,
+        "triangles": 41750,
         "groundY": -104,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/terrain-review.terrain.json",
@@ -479,12 +486,12 @@
         },
         "position": [
           90.8413,
-          68.7051,
+          69.0801,
           170.8321
         ],
         "lookAt": [
           -6.1587,
-          17.7051,
+          18.0801,
           2.8321
         ],
         "graphReads": {
@@ -501,29 +508,29 @@
         "contextScale": 1,
         "reviewCenter": [
           -6.1587,
-          6.7051,
+          7.0801,
           2.8321
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:3794d01ae01c13573e413abd7b9db52af0782964438ef10850f1f832f0f00019",
+      "hash": "sha256:42e87acaa0308e5184ec70983eff5bb3e458154931e79f0b5c8b0af2a827e789",
       "state": {
         "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
-        "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2",
-        "lodHash": "sha256:d2b35dddfe3a84ddb2323210dab2edefb10c116f80734da6b37cc1cd49980640",
+        "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9",
+        "lodHash": "sha256:3530db7a53f7e5f90d2f4ecc01456d08e711bbb2286e24a910cf59649195c5fd",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 39992,
+        "triangles": 40004,
         "groundY": -104,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/terrain-review.terrain.json",
@@ -531,12 +538,12 @@
         },
         "position": [
           187.8413,
-          106.7051,
+          107.0801,
           338.8321
         ],
         "lookAt": [
           -6.1587,
-          17.7051,
+          18.0801,
           2.8321
         ],
         "graphReads": {
@@ -553,29 +560,29 @@
         "contextScale": 1,
         "reviewCenter": [
           -6.1587,
-          6.7051,
+          7.0801,
           2.8321
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:4f3743f618efd8a0a3ca1aa0bfe51c96f9992eca44d0f4c82388d00cdf9fbe74",
+      "hash": "sha256:762be1031c4a660e7f99d4bfe833d65fbbaca5dd0b042980e884b370153de436",
       "state": {
         "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
-        "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2",
-        "lodHash": "sha256:d2b35dddfe3a84ddb2323210dab2edefb10c116f80734da6b37cc1cd49980640",
+        "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9",
+        "lodHash": "sha256:3530db7a53f7e5f90d2f4ecc01456d08e711bbb2286e24a910cf59649195c5fd",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39992,
+        "triangles": 40004,
         "groundY": -104,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/terrain-review.terrain.json",
@@ -583,12 +590,12 @@
         },
         "position": [
           187.8413,
-          106.7051,
+          107.0801,
           338.8321
         ],
         "lookAt": [
           -6.1587,
-          17.7051,
+          18.0801,
           2.8321
         ],
         "graphReads": {
@@ -605,29 +612,29 @@
         "contextScale": 1,
         "reviewCenter": [
           -6.1587,
-          6.7051,
+          7.0801,
           2.8321
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:aee900e08e08de7d6028c5cf75571f4c726e5722f0a875beaef172cb9f067558",
+      "hash": "sha256:9fe2edce82ee9047ee92fd0f69bf4146a414bdd60a4df3850dda2c4837664e0f",
       "state": {
         "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
-        "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2",
-        "lodHash": "sha256:d2b35dddfe3a84ddb2323210dab2edefb10c116f80734da6b37cc1cd49980640",
+        "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9",
+        "lodHash": "sha256:3530db7a53f7e5f90d2f4ecc01456d08e711bbb2286e24a910cf59649195c5fd",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 39992,
+        "triangles": 40004,
         "groundY": -104,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/terrain-review.terrain.json",
@@ -635,12 +642,12 @@
         },
         "position": [
           187.8413,
-          106.7051,
+          107.0801,
           338.8321
         ],
         "lookAt": [
           -6.1587,
-          17.7051,
+          18.0801,
           2.8321
         ],
         "graphReads": {
@@ -657,29 +664,29 @@
         "contextScale": 1,
         "reviewCenter": [
           -6.1587,
-          6.7051,
+          7.0801,
           2.8321
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:a3c4907561f0de22b757cd175e00bc28d5ae172cde353b3883ec8e8210baed4e",
+      "hash": "sha256:600995c5dc138e4d1a40dbd422de796a1772090308c25daadad059f293238c3e",
       "state": {
         "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
-        "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2",
-        "lodHash": "sha256:d2b35dddfe3a84ddb2323210dab2edefb10c116f80734da6b37cc1cd49980640",
+        "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9",
+        "lodHash": "sha256:3530db7a53f7e5f90d2f4ecc01456d08e711bbb2286e24a910cf59649195c5fd",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39992,
+        "triangles": 40004,
         "groundY": -104,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/terrain-review.terrain.json",
@@ -687,12 +694,12 @@
         },
         "position": [
           187.8413,
-          106.7051,
+          107.0801,
           338.8321
         ],
         "lookAt": [
           -6.1587,
-          17.7051,
+          18.0801,
           2.8321
         ],
         "graphReads": {
@@ -709,29 +716,29 @@
         "contextScale": 1,
         "reviewCenter": [
           -6.1587,
-          6.7051,
+          7.0801,
           2.8321
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:b9835bcff382013913c16bebc8a5ffc3d11baea79e1e08d4b009e51caf9793a5",
+      "hash": "sha256:68ad6fb1bce2e598ed4b7147fa736b13162e89fc8fd1dd1afe2dc0b998563bd0",
       "state": {
         "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
-        "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2",
-        "lodHash": "sha256:d2b35dddfe3a84ddb2323210dab2edefb10c116f80734da6b37cc1cd49980640",
+        "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9",
+        "lodHash": "sha256:3530db7a53f7e5f90d2f4ecc01456d08e711bbb2286e24a910cf59649195c5fd",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 33752,
+        "triangles": 33764,
         "groundY": -104,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/terrain-review.terrain.json",
@@ -739,12 +746,12 @@
         },
         "position": [
           187.8413,
-          106.7051,
+          107.0801,
           338.8321
         ],
         "lookAt": [
           -6.1587,
-          17.7051,
+          18.0801,
           2.8321
         ],
         "graphReads": {
@@ -761,29 +768,29 @@
         "contextScale": 1,
         "reviewCenter": [
           -6.1587,
-          6.7051,
+          7.0801,
           2.8321
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cape-cod-residence-and-copper-lantern.png",
-      "hash": "sha256:90f8a385241145b7c5d4dffc254978b3c95887c4a791f205f5329359194855fe",
+      "hash": "sha256:69eaf5819a310e4bc996e3d3986c33d1848cd8406894fb010180ef6f7f454ed9",
       "state": {
         "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
-        "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2",
-        "lodHash": "sha256:399c8810416e4680cea814f9dcdc2fadf1d28c7986bb12b3e9703400614d8f25",
+        "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9",
+        "lodHash": "sha256:864b60fd520b676fc5b60f9ca335e641bb0ff0db296da4d5551e8d68c40e3781",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 44004,
+        "triangles": 44182,
         "groundY": -104,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/terrain-review.terrain.json",
@@ -813,29 +820,29 @@
         "contextScale": 1,
         "reviewCenter": [
           -6.1587,
-          6.7051,
+          7.0801,
           2.8321
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/bay-side-stairs-and-cottage.png",
-      "hash": "sha256:5fbab957b58f0bdd49bf6b72b00f41506fa00c08b5a84958338a3d7ed6794030",
+      "hash": "sha256:08445698c2f6bbde0dc7fe857765af98fcaa79669776965b579e4b3acad078fe",
       "state": {
         "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
-        "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2",
-        "lodHash": "sha256:399c8810416e4680cea814f9dcdc2fadf1d28c7986bb12b3e9703400614d8f25",
+        "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9",
+        "lodHash": "sha256:864b60fd520b676fc5b60f9ca335e641bb0ff0db296da4d5551e8d68c40e3781",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 44004,
+        "triangles": 44182,
         "groundY": -104,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/terrain-review.terrain.json",
@@ -865,29 +872,29 @@
         "contextScale": 1,
         "reviewCenter": [
           -6.1587,
-          6.7051,
+          7.0801,
           2.8321
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/fresnel-lantern-and-gallery.png",
-      "hash": "sha256:0e7fbb81afbc78e5f89f719cf83ab35db742a48a41db2aea386f666033c9a0cc",
+      "hash": "sha256:5c5028b560dad8dac13056caefe82ed757479d1cd26869ffcc6bd8c5c5d0d1c1",
       "state": {
         "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
-        "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2",
-        "lodHash": "sha256:399c8810416e4680cea814f9dcdc2fadf1d28c7986bb12b3e9703400614d8f25",
+        "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9",
+        "lodHash": "sha256:864b60fd520b676fc5b60f9ca335e641bb0ff0db296da4d5551e8d68c40e3781",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 44004,
+        "triangles": 44182,
         "groundY": -104,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/terrain-review.terrain.json",
@@ -917,29 +924,29 @@
         "contextScale": 1,
         "reviewCenter": [
           -6.1587,
-          6.7051,
+          7.0801,
           2.8321
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/old-point-loma-lighthouse-skyline.png",
-      "hash": "sha256:a3dff1009ae1cc9caa14053662fdab7adb95469bd621db53342e8cd1ca2a5bd6",
+      "hash": "sha256:439d9e857fd78f7b3008fd87e690c3659ed5a558bd58f0da9c7ada91f925651d",
       "state": {
         "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
-        "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2",
-        "lodHash": "sha256:d2b35dddfe3a84ddb2323210dab2edefb10c116f80734da6b37cc1cd49980640",
+        "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9",
+        "lodHash": "sha256:3530db7a53f7e5f90d2f4ecc01456d08e711bbb2286e24a910cf59649195c5fd",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39992,
+        "triangles": 40004,
         "groundY": -104,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/terrain-review.terrain.json",
@@ -969,29 +976,29 @@
         "contextScale": 1,
         "reviewCenter": [
           -6.1587,
-          6.7051,
+          7.0801,
           2.8321
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/old-point-loma-lighthouse-district.png",
-      "hash": "sha256:354cf909b3be0d138523d5a7210779e70394958881bb7146f68082dbfec244ba",
+      "hash": "sha256:6eb1b36ba11e68c0cdd6df951b1b47ea212895eb580c69ec88a0473b8c11c2e3",
       "state": {
         "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
-        "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2",
-        "lodHash": "sha256:800a22edd6c2759088acf76af0c380e6dcf6e9db818500889eb4eea92b045feb",
+        "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9",
+        "lodHash": "sha256:c626e19c9d1c264e15083c36afc02378bca40596b5f2ff8439de9ff50aa24744",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 41600,
+        "triangles": 41750,
         "groundY": -104,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/terrain-review.terrain.json",
@@ -1021,29 +1028,29 @@
         "contextScale": 1,
         "reviewCenter": [
           -6.1587,
-          6.7051,
+          7.0801,
           2.8321
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/old-point-loma-lighthouse-street.png",
-      "hash": "sha256:4011e96324f88415188831b722ae84c05c0ca6fdaba00f417b8a65575de9ef1e",
+      "hash": "sha256:9cc0d55fe26733133500f55206aacd5e0b4f71b1e3683965b2013fb311a839e4",
       "state": {
         "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
-        "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2",
-        "lodHash": "sha256:63ebe12cf4090173e7f311922ad3ee876283a12f58dc6674698b574d88380756",
+        "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9",
+        "lodHash": "sha256:184cc8f84c567a03d0245c707aa90c5128595c30a7a30ebaa09ff6beeadf1d26",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 43180,
+        "triangles": 43358,
         "groundY": -104,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/terrain-review.terrain.json",
@@ -1073,29 +1080,29 @@
         "contextScale": 1,
         "reviewCenter": [
           -6.1587,
-          6.7051,
+          7.0801,
           2.8321
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/old-point-loma-lighthouse-closeup.png",
-      "hash": "sha256:012cad03c8dec75f56d54cb4450351a8c841166629dec16818a58ec9b8cd44de",
+      "hash": "sha256:7ae3e0aee54561b3bcf5e34e949b6116d534b36df7b7e863da535fb1fbaf662a",
       "state": {
         "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
-        "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2",
-        "lodHash": "sha256:399c8810416e4680cea814f9dcdc2fadf1d28c7986bb12b3e9703400614d8f25",
+        "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9",
+        "lodHash": "sha256:864b60fd520b676fc5b60f9ca335e641bb0ff0db296da4d5551e8d68c40e3781",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 44004,
+        "triangles": 44182,
         "groundY": -104,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/terrain-review.terrain.json",
@@ -1125,29 +1132,29 @@
         "contextScale": 1,
         "reviewCenter": [
           -6.1587,
-          6.7051,
+          7.0801,
           2.8321
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:7c0f78249479916f454f2fb44e1dde5e8baec9089e816427be1b61973a0a6694",
+      "hash": "sha256:c7cbf5cfe7304d0e5a4675e8e6a7331bdc16965f938aa706ceccee0ec119bbcd",
       "state": {
         "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
-        "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2",
-        "lodHash": "sha256:d2b35dddfe3a84ddb2323210dab2edefb10c116f80734da6b37cc1cd49980640",
+        "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9",
+        "lodHash": "sha256:3530db7a53f7e5f90d2f4ecc01456d08e711bbb2286e24a910cf59649195c5fd",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39992,
+        "triangles": 40004,
         "groundY": -104,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/terrain-review.terrain.json",
@@ -1155,12 +1162,12 @@
         },
         "position": [
           90.8413,
-          68.7051,
+          69.0801,
           170.8321
         ],
         "lookAt": [
           -6.1587,
-          17.7051,
+          18.0801,
           2.8321
         ],
         "graphReads": {
@@ -1177,29 +1184,29 @@
         "contextScale": 1,
         "reviewCenter": [
           -6.1587,
-          6.7051,
+          7.0801,
           2.8321
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:939c41ea041cee3217d4bae70819e942385bcfbab7aad6896c94c2c66c5f6fa4",
+      "hash": "sha256:b744a75167e5130d645e57f971b55c78f3ed0290fff599d38a2de00e686b46d7",
       "state": {
         "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
-        "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2",
-        "lodHash": "sha256:800a22edd6c2759088acf76af0c380e6dcf6e9db818500889eb4eea92b045feb",
+        "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9",
+        "lodHash": "sha256:c626e19c9d1c264e15083c36afc02378bca40596b5f2ff8439de9ff50aa24744",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 41600,
+        "triangles": 41750,
         "groundY": -104,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/terrain-review.terrain.json",
@@ -1207,12 +1214,12 @@
         },
         "position": [
           90.8413,
-          68.7051,
+          69.0801,
           170.8321
         ],
         "lookAt": [
           -6.1587,
-          17.7051,
+          18.0801,
           2.8321
         ],
         "graphReads": {
@@ -1229,29 +1236,29 @@
         "contextScale": 1,
         "reviewCenter": [
           -6.1587,
-          6.7051,
+          7.0801,
           2.8321
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:271c4ea4f6412408f303f1b4c6dd737da734b21d220d17992d013af31cebd40f",
+      "hash": "sha256:96d70963ace9974361bb3cc0d7e0740343174d8d5f3e0fa77b4690a248849324",
       "state": {
         "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
-        "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2",
-        "lodHash": "sha256:63ebe12cf4090173e7f311922ad3ee876283a12f58dc6674698b574d88380756",
+        "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9",
+        "lodHash": "sha256:184cc8f84c567a03d0245c707aa90c5128595c30a7a30ebaa09ff6beeadf1d26",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 43180,
+        "triangles": 43358,
         "groundY": -104,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/terrain-review.terrain.json",
@@ -1259,12 +1266,12 @@
         },
         "position": [
           90.8413,
-          68.7051,
+          69.0801,
           170.8321
         ],
         "lookAt": [
           -6.1587,
-          17.7051,
+          18.0801,
           2.8321
         ],
         "graphReads": {
@@ -1281,29 +1288,29 @@
         "contextScale": 1,
         "reviewCenter": [
           -6.1587,
-          6.7051,
+          7.0801,
           2.8321
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:7c7ab6a0ed3ab8414888a3b07da45dae8e5cd1460e5a2234a81d2d0bc2dba15d",
+      "hash": "sha256:515fc50615c2a31c468f532c76e8b96ba3bb119c824e53a631ada94edf507f24",
       "state": {
         "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
-        "runtimeHash": "sha256:08db9ddf45eedcfe4a58f757f6c054ecf9fe9f1e0a6ed15b8095ffccab7fe7e2",
-        "lodHash": "sha256:399c8810416e4680cea814f9dcdc2fadf1d28c7986bb12b3e9703400614d8f25",
+        "runtimeHash": "sha256:af3554ed793c21ad31295447a45698e0f71dd345fe978e55a89f8f53ba1554d9",
+        "lodHash": "sha256:864b60fd520b676fc5b60f9ca335e641bb0ff0db296da4d5551e8d68c40e3781",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 15,
-        "triangles": 44004,
+        "triangles": 44182,
         "groundY": -104,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9m/9mu/old_point_loma_lighthouse/terrain-review.terrain.json",
@@ -1311,12 +1318,12 @@
         },
         "position": [
           90.8413,
-          68.7051,
+          69.0801,
           170.8321
         ],
         "lookAt": [
           -6.1587,
-          17.7051,
+          18.0801,
           2.8321
         ],
         "graphReads": {
@@ -1333,14 +1340,14 @@
         "contextScale": 1,
         "reviewCenter": [
           -6.1587,
-          6.7051,
+          7.0801,
           2.8321
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

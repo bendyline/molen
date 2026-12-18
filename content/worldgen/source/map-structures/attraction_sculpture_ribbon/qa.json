@@ -1,10 +1,45 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.attraction_sculpture_ribbon",
-  "reviewedOn": "2026-12-01",
-  "inputHash": "sha256:c39bafa5f00fb429edf71006ff457b34da14d2e85b108fdd752f670ea4f4f266",
-  "sourceHash": "sha256:273b3a01bee25affea3618e0f5699461e9663813a1aa7ba0597e3a13091d29e9",
-  "runtimeHash": "sha256:57e7669a1afe7e949b32142ba90cbb40a346e7399bacc00cd77059fd5f4980f2",
+  "reviewedOn": "2026-12-17",
+  "inputHash": "sha256:ef31f92febc464bdc0066c71e22a866fb86eed3466b608302a2861b864260efb",
+  "sourceHash": "sha256:48f8705df3e5917c9139a053b485933d0735d5f6aeaea9d6bd4230a96c83a310",
+  "runtimeHash": "sha256:dcbb084583ccedca47de0f06530b8b09759da1015d05d2219f4f9474d4c80c37",
+  "captureReportHash": "sha256:536202a11fd26b7492a8ef63ec663fcc310c4b65df30b5b04f4c24021e06489c",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/eye-30m.png",
+      "shots/under-the-loop.png",
+      "shots/aerial-300m.png"
+    ],
+    "notes": "The four turntable poses show the same narrow front-to-back lean and continuous half-twist, from wide crown to edge-on shoulder. The low red band meets the dark disk in the lit preview. Under-the-loop shows the bevel and successive broad facets with a clean open center.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=attraction_sculpture_ribbon --reflections --antialias --fit-shadows"
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/eye-30m.png",
+      "shots/shared/under-the-loop.png",
+      "shots/shared/aerial-300m.png"
+    ],
+    "notes": "At all four orbit angles, the shared concrete pad stays distinct from the dark disk and supports the continuous red band. Reflections follow the turn and reveal the edge highlights. The eye-level and aerial renders retain the oval opening to the limit of their resolution. The fixture verified clean unload.",
+    "captureReportHash": "sha256:d63b721d90a9500515b8a5bec30b2d271de9b99a33b00d94608d51902e3d3dbb",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=attraction_sculpture_ribbon --reflections --adaptive-clipping",
+    "colorReview": {
+      "status": "passed",
+      "notes": "The authored enamel remains saturated signal red with darker inturned faces and a bright edge reflection visible in shared angle-2 and under-the-loop. The charcoal mounting disk contrasts with the light cream-grey concrete in the gallery and street views. At skyline distance the red ring remains visible while disk and pad become thin."
+    }
+  },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
@@ -29,52 +64,58 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/sculpture-ribbon.md (Qualla) and accepted without corrections. Inspected every medium-fi frame and the model cameras eye-30m and under-the-loop. A glossy red steel band rises from a round foot plate into a leaning closed loop with one half-twist; the band is a closed thin solid with smooth curvature. It is the brightest mark in the block and reads at 300 m.",
-    "captureReportHash": "sha256:c5a9ba05b7da8c55ee05659a4fe7ec34a56a7a3e081197520f8131e06d523ae3",
-    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_sculpture_arch,attraction_sculpture_spheres,attraction_sculpture_figure,attraction_sculpture_ribbon,attraction_sculpture_cairn,attraction_sculpture_sails"
+    "notes": "The untextured skyline silhouette retains the hollow oval. The loop remains a red accent at street, block and skyline distances under noon and late-afternoon light in both modes. Forced levels preserve the opening and pad contact from the same pose. Thin turned edges and the disk subside at aerial scale.",
+    "captureReportHash": "sha256:e4580732b15154c64fa89ac5256c93654a85013d5364cd2e4374ce5b747a2093",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_sculpture_ribbon"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Original abstract Loop sculpture from the repository MIT-licensed attraction-sculpture-ribbon-model.mjs recipe. The 0.70 m wide, 50 mm thick ribbon follows a forward-leaning oval with one half-twist and seats into the 1.2 m disk over a 1.6 m pad. The 44 stations and single edge chamfers preserve this design and bring each level to 992 triangles."
   },
   "runtimeLods": [
     {
       "name": "skyline",
-      "triangles": 2592,
+      "triangles": 992,
       "drawCalls": 1,
-      "bytes": 37796,
-      "errorMeters": 0.009136000000000002
+      "bytes": 15392,
+      "errorMeters": 0.009122400000000001
     },
     {
       "name": "district",
-      "triangles": 2592,
+      "triangles": 992,
       "drawCalls": 2,
-      "bytes": 221308,
+      "bytes": 86908,
       "errorMeters": 0
     },
     {
       "name": "street",
-      "triangles": 2592,
+      "triangles": 992,
       "drawCalls": 2,
-      "bytes": 221308,
+      "bytes": 86908,
       "errorMeters": 0
     },
     {
       "name": "closeup",
-      "triangles": 2592,
+      "triangles": 992,
       "drawCalls": 2,
-      "bytes": 221308,
+      "bytes": 86908,
       "errorMeters": 0
     }
   ],
   "geometryValidation": {
     "checks": [
-      "generate-attraction-structures.mjs --check: byte-stable regeneration",
-      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
-      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
-      "check-landmark-lods.mjs --ids=attraction_sculpture_ribbon: source, runtime and derivative hashes, bindings and layouts",
-      "check-medium-fi.mjs --ids=attraction_sculpture_ribbon --strict: no level-budget, material, draw-call or palette findings"
+      "generate-attraction-structures.mjs --ids=attraction_sculpture_ribbon --check: identical source GLB and generated definitions",
+      "validateAuthoredMesh: finite attributes, triangle area and winding",
+      "import-structure-models.mjs --ids=attraction_sculpture_ribbon: verified runtime import",
+      "check-landmark-lods.mjs --ids=attraction_sculpture_ribbon: four derivative layouts and shared material bindings",
+      "check-medium-fi.mjs --ids=attraction_sculpture_ribbon --strict: no audit findings",
+      "SHA-256 verified for the source, runtime, each detail level and every inspected image"
     ],
     "errors": []
   },
   "limitations": [
-    "Original abstract work, not a copy of any real sculpture.",
-    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+    "Static sculpture with the weld represented by the band entering the mounting disk. The finish has visible medium-fi facets in the closest view.",
+    "Terrain contact was checked on a synthetic level ground fixture. The host supplies the lawn and clear viewing space."
   ]
 }

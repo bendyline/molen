@@ -159,7 +159,7 @@ function railway(out) {
     }
     yardBand(out, part, offsets, width, y0, y1, tint);
   }
-  const count = Math.round(lap / 0.3);
+  const count = Math.round(lap / 0.4);
   for (let i = 0; i < count; i++) {
     const f = route((i * lap) / count);
     let outer = 0.3;
@@ -835,8 +835,9 @@ export const miniatureRailway = {
   qaCameras: [
     { name: 'eye-30m', position: [40.7, 1.7, 35.5], lookAt: [-1, 1.2, 4] },
     { name: 'platform', position: [4.78, 1.99, 9.91], lookAt: [-13, 1.56, 9.24] },
+    { name: 'tunnel-entrance', position: [-16.2, 1.6, 8.4], lookAt: [-18.65, 0.8, 3.6] },
     { name: 'aerial-300m', position: [150, 120, 230], lookAt: [0, 1, 0], reviewLod: 'skyline' },
   ],
-  mediumFiContext: { scale: 0.35, neighborStyle: 'molen.worldgen.generic.house' },
+  mediumFiContext: { scale: 0.55, neighborStyle: 'molen.worldgen.generic.house' },
   build,
 };

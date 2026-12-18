@@ -2,7 +2,7 @@
 
 ![Lit Molen preview](preview.png)
 
-Three mirror-polished stainless steel spheres balance on a low square granite plinth. The middle sphere leans right and the crown tips toward the rear.
+Three brushed stainless steel spheres balance on a low square granite plinth. The middle sphere leans right and the crown tips toward the rear.
 
 ## Identity and scale
 
@@ -42,7 +42,7 @@ Original deterministic geometry from `packages/worldgen/scripts/attraction-sculp
 helpers in `attraction-structure-kit.mjs`; no downloaded mesh, photograph or texture. Shared
 material graphs (stone_granite) carry the
 surfaces with metric repeat UVs and vertex tints from the palette in `spec.json`.
-2,192 source triangles, 4,536 vertices, 2 materials, 191,508 bytes. Source SHA-256: `sha256:b55265661813d8dcd7bd33dfdb34b48e93428f9157f6ff46a13ff6856bccad80`.
+968 source triangles, 2,048 vertices, 2 materials, 87,248 bytes. Source SHA-256: `sha256:8626b49976f4568c87567e9ef1d07be018d7852d863a95ec3702b0785b1cddc8`.
 
 Regenerate with `node packages/worldgen/scripts/generate-attraction-structures.mjs --ids=attraction_sculpture_spheres`
 (`--check` verifies the committed outputs), then import with

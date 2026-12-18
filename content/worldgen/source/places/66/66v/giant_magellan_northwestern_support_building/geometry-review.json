@@ -2,25 +2,32 @@
   "status": "passed",
   "checks": 3,
   "validationGroups": [
-    "original-source-field-frame-floor-sections-and-numerical-building-provenance",
-    "whole-native-body-closed-roof-and-current-runtime-geometry-all-four-levels",
-    "sixteen-bounded-front-face-culled-rays-at-closed-roof-and-opposite-long-walls"
+    "Original numerical building outline, historic authoring frame and pinned terrain field",
+    "Front-face-intersected roof, opposite side walls and corrected stair treads in all four runtime tiers",
+    "Source and runtime level hashes with direct numerical provenance checks"
   ],
-  "sourceHash": "sha256:cd3c889d0643c7085c1bd84d2069f8e0b722f45ca81a539d4f59ba04b67b9175",
+  "sourceHash": "sha256:5fa28d3f2d9f2b9147cd6291dcebafab55d4d78e45d48c24d30691f332ff4a0f",
   "originalHeightValues": 16641,
-  "pngRoundTripMaxErrorMeters": 0.0005588859557974502,
+  "rawTerrainGridMaxResidualMeters": 0.0003122673756479344,
+  "rawTerrainFixtureMaxResidualMeters": 0.0008023966378090108,
   "originalFieldFrameFloorsAndMainSectionsUnchanged": true,
   "actualGeometryRays": [
     {
       "lod": 0,
-      "id": "whole-source-roof-0",
-      "distance": 9.9999998336792,
+      "id": "whole-source-roof--1",
+      "distance": 9.999999929241703,
       "frontFaceCulling": true
     },
     {
       "lod": 0,
       "id": "whole-source-roof-1",
-      "distance": 10.165207287075985,
+      "distance": 9.999999929184206,
+      "frontFaceCulling": true
+    },
+    {
+      "lod": 0,
+      "id": "whole-source-exterior-wall-0",
+      "distance": 10.000000159326774,
       "frontFaceCulling": true
     },
     {
@@ -31,20 +38,32 @@
     },
     {
       "lod": 0,
-      "id": "whole-source-exterior-wall-1",
-      "distance": 9.999999795029886,
+      "id": "higher-entry-step-0",
+      "distance": 0.0900000124931335,
+      "frontFaceCulling": true
+    },
+    {
+      "lod": 0,
+      "id": "door-landing-join",
+      "distance": 0.0900000124931335,
       "frontFaceCulling": true
     },
     {
       "lod": 1,
-      "id": "whole-source-roof-0",
-      "distance": 9.9999998336792,
+      "id": "whole-source-roof--1",
+      "distance": 9.999999929241703,
       "frontFaceCulling": true
     },
     {
       "lod": 1,
       "id": "whole-source-roof-1",
-      "distance": 10.165207287075985,
+      "distance": 9.999999929184206,
+      "frontFaceCulling": true
+    },
+    {
+      "lod": 1,
+      "id": "whole-source-exterior-wall-0",
+      "distance": 10.000000159326774,
       "frontFaceCulling": true
     },
     {
@@ -55,20 +74,32 @@
     },
     {
       "lod": 1,
-      "id": "whole-source-exterior-wall-1",
-      "distance": 9.999999795029886,
+      "id": "higher-entry-step-0",
+      "distance": 0.0900000124931335,
+      "frontFaceCulling": true
+    },
+    {
+      "lod": 1,
+      "id": "door-landing-join",
+      "distance": 0.0900000124931335,
       "frontFaceCulling": true
     },
     {
       "lod": 2,
-      "id": "whole-source-roof-0",
-      "distance": 9.9999998336792,
+      "id": "whole-source-roof--1",
+      "distance": 9.999999929241703,
       "frontFaceCulling": true
     },
     {
       "lod": 2,
       "id": "whole-source-roof-1",
-      "distance": 10.165207287075985,
+      "distance": 9.999999929184206,
+      "frontFaceCulling": true
+    },
+    {
+      "lod": 2,
+      "id": "whole-source-exterior-wall-0",
+      "distance": 10.000000159326774,
       "frontFaceCulling": true
     },
     {
@@ -79,20 +110,32 @@
     },
     {
       "lod": 2,
-      "id": "whole-source-exterior-wall-1",
-      "distance": 9.999999795029886,
+      "id": "higher-entry-step-0",
+      "distance": 0.0900000124931335,
+      "frontFaceCulling": true
+    },
+    {
+      "lod": 2,
+      "id": "door-landing-join",
+      "distance": 0.0900000124931335,
       "frontFaceCulling": true
     },
     {
       "lod": 3,
-      "id": "whole-source-roof-0",
-      "distance": 9.9999998336792,
+      "id": "whole-source-roof--1",
+      "distance": 9.999999929241703,
       "frontFaceCulling": true
     },
     {
       "lod": 3,
       "id": "whole-source-roof-1",
-      "distance": 10.165207287075985,
+      "distance": 9.999999929184206,
+      "frontFaceCulling": true
+    },
+    {
+      "lod": 3,
+      "id": "whole-source-exterior-wall-0",
+      "distance": 10.000000159326774,
       "frontFaceCulling": true
     },
     {
@@ -103,33 +146,43 @@
     },
     {
       "lod": 3,
-      "id": "whole-source-exterior-wall-1",
-      "distance": 9.999999795029886,
+      "id": "higher-entry-step-0",
+      "distance": 0.0900000124931335,
+      "frontFaceCulling": true
+    },
+    {
+      "lod": 3,
+      "id": "door-landing-join",
+      "distance": 0.0900000124931335,
       "frontFaceCulling": true
     }
   ],
   "lods": [
     {
       "level": "skyline",
-      "triangles": 92,
+      "triangles": 70,
+      "hash": "sha256:c2dc2c9cbb05ae8cdef489c4936ddcb80b2be3a6a6f18c6af6b3d54d0ff15783",
       "wholeSourceOutlineAndClosedRoofRetained": true,
       "actualRuntimeGeometryMatched": true
     },
     {
       "level": "district",
-      "triangles": 176,
+      "triangles": 164,
+      "hash": "sha256:3dd10e6e470d6a620e759ac7bc32f2b9f709857045f4b2688b4b721be6fa5a8d",
       "wholeSourceOutlineAndClosedRoofRetained": true,
       "actualRuntimeGeometryMatched": true
     },
     {
       "level": "street",
-      "triangles": 596,
+      "triangles": 536,
+      "hash": "sha256:e29d75ef6b7da62342d39703bcf39b3dd6772296e12868b6300a7025032e0685",
       "wholeSourceOutlineAndClosedRoofRetained": true,
       "actualRuntimeGeometryMatched": true
     },
     {
       "level": "closeup",
-      "triangles": 788,
+      "triangles": 704,
+      "hash": "sha256:1ee5661aba0f311c0cf6f0cc2d4260bcf32257bd8657797a50beea14a6568c0d",
       "wholeSourceOutlineAndClosedRoofRetained": true,
       "actualRuntimeGeometryMatched": true
     }
@@ -141,5 +194,23 @@
     "evidenceHash": "sha256:cd477d37d5c5449c26ef9e1f13a983afbe9469ced3bf9fe99e2ebfdc4723545a",
     "notes": "Whole original Google-via-Overture outline and qualified original2023learned height retained. SS2membership inferred from operator relative location and source cluster; individual function, floor/roof/facade and historic grade explicit estimates. No unbuilt operating enclosure or whole-project proxy."
   },
-  "negativeProvenanceCases": 2
+  "negativeProvenanceCases": 2,
+  "sourceGradeApproach": {
+    "sourceTiles": [
+      "sha256:7e5b6e0931699d7d2a3b44c554536db04036d7fa3599421997eba49e5d879f6c"
+    ],
+    "minimumClearanceMeters": 0.1008166155796476,
+    "pinnedTerrainFixtureVerified": true,
+    "bands": [
+      {
+        "index": 0,
+        "topMeters": 0.8681,
+        "gradeRangeMeters": [
+          0.6235857228413091,
+          0.7672833844203524
+        ],
+        "minimumAboveGradeMeters": 0.1008166155796476
+      }
+    ]
+  }
 }

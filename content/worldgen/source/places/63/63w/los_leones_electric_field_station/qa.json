@@ -2,14 +2,15 @@
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.los_leones_electric_field_station",
   "status": "completed",
-  "reviewedOn": "2026-11-02",
+  "reviewedOn": "2026-12-17",
   "reviewedBy": "Codex",
-  "inputHash": "sha256:2996dd7f07967ea216d33f98db43763964dbe21f4e46d88a4ef70822c0e51060",
-  "sourceHash": "sha256:cadb7e02ef87c4dc806855b1311d575e081b5920dcaa52fcba4c16f9946c51db",
-  "runtimeHash": "sha256:790ef7fa963a5e085d66064a25647fe0ea378f9bc41cab8f1103b06b6f80a02d",
+  "inputHash": "sha256:2f64da6f115e62a903fc8d553badacc6bcad85cf0c301d7fe4d9ecaff615a2fa",
+  "sourceHash": "sha256:e1d2cdf681b69db90461252d067c709d1480b6bc7a5b2c1d712f43fa52034501",
+  "runtimeHash": "sha256:9430d59b6fddc93bddd0875b50bae12697e58ff0743400b5fc63356dad851ae4",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:372e832bf5764d486a6774e5514b680d428ab00c57762788ae4d55838b4f649b",
+    "inputHash": "sha256:2f64da6f115e62a903fc8d553badacc6bcad85cf0c301d7fe4d9ecaff615a2fa",
+    "captureReportHash": "sha256:3482d962ffab0cd8ae166b870dcc494eb9953d600af19848854708e6b3a3cace",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -19,11 +20,43 @@
       "shots/whole-instrument-sensor-solar-and-electronics.png",
       "shots/whole-opposite-tripod-grid-dish-and-anchor-stones.png"
     ],
-    "notes": "Personally inspected all7 current portable frames. Whole independent armadiLLo assembly: measured2m sensor face, complete casing/downward plate, full mast/3tripod legs/bracing/concrete anchor pads, full solar rack/panel, closed electronics box/seams/handles/locks, grounding and curved grid dish/feed/opposite-facing sensor. Complete uncropped front/opposite views; no hidden electronics interior claim."
+    "inspectedFrameHashes": [
+      {
+        "path": "preview.png",
+        "hash": "sha256:6f6b90ea7ac1c02ab231a8ad128dbfba8078c5a69cab9a51a42146c71134f545"
+      },
+      {
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:e36ca6f72368d9d7cf396867c4d1d9c618e840d74a42a0dec1fa926a86d5cf61"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:45b2072f0d964f743a96b8ad2a461366c64aca347db80c379f9f8443f502f83b"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:46615ae2e821625d4ac8cc504612ba0a8e71fc243bf11b056de77ed9865d012a"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:e396d0ab7e6e4e84d3d2641e8040c66ade38539e0097138c56ccd258999c9b22"
+      },
+      {
+        "path": "shots/whole-instrument-sensor-solar-and-electronics.png",
+        "hash": "sha256:6f6b90ea7ac1c02ab231a8ad128dbfba8078c5a69cab9a51a42146c71134f545"
+      },
+      {
+        "path": "shots/whole-opposite-tripod-grid-dish-and-anchor-stones.png",
+        "hash": "sha256:ef51649116072cd8a9388859084d33ca80f640588e372c4843b69b0c8aac4fa9"
+      }
+    ],
+    "notes": "Inspected all seven latest portable views. The independent armadiLLo assembly retains the high rectangular sensor, three-foot tripod, distinct oval grid dish and its mount, solar panel, enclosure and grounding run. Opposite views show the antenna face and feed rather than overlapping it with the pole.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=los_leones_electric_field_station --reflections --antialias --fit-shadows"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:d671c46a1364db7d16214ea694b3c843aecea7ccae6fddfb60f7ddbd9f1b076a",
+    "inputHash": "sha256:2f64da6f115e62a903fc8d553badacc6bcad85cf0c301d7fe4d9ecaff615a2fa",
+    "captureReportHash": "sha256:e985cfdd402a41be894c6a463caee3dbd2cb018c44aafaa08755911290de8521",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -33,11 +66,63 @@
       "shots/shared/whole-opposite-tripod-grid-dish-and-anchor-stones.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Personally inspected all7 current shared-material frames. Painted sensor/box/dark solar, steel tripod/rack and concrete footings retain correct shared bindings. Solar grid and box closure readable. Original5x3m review envelope is an estimated equipment envelope, not surveyed footprint or graded pad; no host-ground cutout. Shared observatory WikidataQ794886 with own primary station serial/point; no separate Wikidata item claimed."
+    "inspectedFrameHashes": [
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:853335f872ad9e4a7c038c67efd94377f1d514d6c6385b5530f0ce1a91c01671"
+      },
+      {
+        "path": "shots/shared/angle-1.png",
+        "hash": "sha256:7e9bbf900ebf2d6adfcf7a52a1de623b785b2035ad9473ced91ad60b9753ae1f"
+      },
+      {
+        "path": "shots/shared/angle-2.png",
+        "hash": "sha256:22f03d3677777bd4da37cef8f42ebbe9e5a1c46172ac80a3e16b1d8814b38d80"
+      },
+      {
+        "path": "shots/shared/angle-3.png",
+        "hash": "sha256:9e44947d3477507f5c42d8ead544690b13a3f79366c261ce7142f4c681530a01"
+      },
+      {
+        "path": "shots/shared/whole-instrument-sensor-solar-and-electronics.png",
+        "hash": "sha256:693d13fef9eb2252512460f4296eb4aa3b190d8812179fc5da5f6662cf117aea"
+      },
+      {
+        "path": "shots/shared/whole-opposite-tripod-grid-dish-and-anchor-stones.png",
+        "hash": "sha256:3f73a329184bc91a68d8036921aabf6afe673da6827debbfe5cc1aa01201c249"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:3a73af690811b7f17f6a009eb48dc879d7a4a63108ff3de275b5d025ead7bf8b"
+      }
+    ],
+    "notes": "Inspected all seven shared-surface and placed frames. The dish grid, supporting arm and feed show clearly from opposite sides. The light enclosure, dark blue solar cells and muted framework remain separate. The north-up placement shows the equipment inside the authored 5 by 3 m envelope.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=los_leones_electric_field_station --reflections --adaptive-clipping --target-only --viewing-date=2023-11-30",
+    "materialGraphs": {
+      "matgraph:molen.worldgen.material.metal_painted": {
+        "path": "materials/metal_painted.matgraph.json",
+        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+      },
+      "matgraph:molen.worldgen.material.metal_stainless_beadblasted": {
+        "path": "materials/metal_stainless_beadblasted.matgraph.json",
+        "hash": "sha256:49b7f5eb3d09b1b8c460f88ecf491ed3884e60717beee0ab540fe78800054aff"
+      },
+      "matgraph:molen.worldgen.material.concrete_plain": {
+        "path": "materials/concrete_plain.matgraph.json",
+        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
+      }
+    },
+    "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+    "placementHash": "sha256:d034cfdcc5785cf8bbc1a5da0dd627b9fd5b58491b2daa3f826f2e20650397f2",
+    "colorReview": {
+      "status": "passed",
+      "notes": "Muted light casing and sensor, silver-gray steel and antenna grid, dark blue solar face and gray footings form the generic outdoor instrument palette. The panels and casing remain distinct across noon and late captures, while actual station colors and finishes remain schematic."
+    }
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:3ba05f76f6d44d68000bad79d03382e8a4b7462dfb2d35bc6d73e3e01e652796",
+    "inputHash": "sha256:2f64da6f115e62a903fc8d553badacc6bcad85cf0c301d7fe4d9ecaff615a2fa",
+    "captureReportHash": "sha256:fd759e9b5b3d24dd712f57e484d8e45868278bed27bc95f673adcca545416852",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -63,45 +148,144 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Personally inspected all23 current context frames, noon/late economy/high, silhouette, both whole views,4authoredlevels and transitions. Whole sensor/tripod/solar/box preserved at312/1828/3096/4600triangles. Skyline uses a closed dish panel; nearer levels recover curved radio grid/feed. Minor locks/cell grid/bracing simplify with distance. Synthetic neighbors are review context only."
+    "inspectedFrameHashes": [
+      {
+        "path": "medium-fi/street-noon-economy.png",
+        "hash": "sha256:7dbf4b015503ff3a97ffb6cba6aefac6a34965a9d4e30980cfd3297366a3609e"
+      },
+      {
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:f17fdb93a96499e3ee77fe97e1fd7f7d74370a25aa1ed525d6f8ba8bafde52bc"
+      },
+      {
+        "path": "medium-fi/street-late-economy.png",
+        "hash": "sha256:bd7cc0948e13577fa3ac99b953b3d279ffbaaf439c66d937211f7e955c66f41a"
+      },
+      {
+        "path": "medium-fi/street-late-high.png",
+        "hash": "sha256:6b8e81a51b34c65ff489a62a3be765f9e9138cb330a3a3030f56081161ea2811"
+      },
+      {
+        "path": "medium-fi/block-noon-economy.png",
+        "hash": "sha256:1f43bc2e5c077c1a93b7cc73a48c6bf4a1ecd9060bf09c86ab1e108fb4f40604"
+      },
+      {
+        "path": "medium-fi/block-noon-high.png",
+        "hash": "sha256:c96e3af521986ea10f72a19ea4382db8deb8b5928e2e485f8aaed38817b5792f"
+      },
+      {
+        "path": "medium-fi/block-late-economy.png",
+        "hash": "sha256:a3c4427c7916e2e239d61dd80fa06a9eb5c57d9f9ecc31084e43fb20edb54c3a"
+      },
+      {
+        "path": "medium-fi/block-late-high.png",
+        "hash": "sha256:c3c902d7b262d4844839f6c480f4f00b448ee659c9b6e3c686920c46236cbc05"
+      },
+      {
+        "path": "medium-fi/skyline-noon-economy.png",
+        "hash": "sha256:48050d3c68df489cdc23da6c008f82f5bcf8b9b9b5f6f029f7865b1293d18a03"
+      },
+      {
+        "path": "medium-fi/skyline-noon-high.png",
+        "hash": "sha256:b15fbc91abfad160b38dc9adc2c3062714c707a3f918705b77de0c0255f911b6"
+      },
+      {
+        "path": "medium-fi/skyline-late-economy.png",
+        "hash": "sha256:5e056b8fd62899f5c4ff16664271fe45caf0acf0f30ef701671a91658369cf0c"
+      },
+      {
+        "path": "medium-fi/skyline-late-high.png",
+        "hash": "sha256:780116ff95eadd2d28971e8a964521dceae0fa0482f1a10d1bb4944718aeb942"
+      },
+      {
+        "path": "medium-fi/silhouette.png",
+        "hash": "sha256:ac1402c4dbdbcf79108a2bed05dcb2edaa0fc151fb278db729daa3109d9a0b9a"
+      },
+      {
+        "path": "medium-fi/whole-instrument-sensor-solar-and-electronics.png",
+        "hash": "sha256:fe7cc998e7e090349b3debb6df9814924505ee8a67e5e1a50516e2094d646638"
+      },
+      {
+        "path": "medium-fi/whole-opposite-tripod-grid-dish-and-anchor-stones.png",
+        "hash": "sha256:8c70109219eba0ea561aaa2cea6b583212d61a431da7b62095224011c291db54"
+      },
+      {
+        "path": "medium-fi/whole-electric-field-station-skyline.png",
+        "hash": "sha256:b7b285a0f32785795d9f52a809e4ad10a2f9615ce6fd49b8ba0f8f050847319d"
+      },
+      {
+        "path": "medium-fi/whole-electric-field-station-district.png",
+        "hash": "sha256:7b322a73ffd1863972e2240f71c719c2eafbf21d5dcc492d6f56e43973f75c94"
+      },
+      {
+        "path": "medium-fi/whole-electric-field-station-street.png",
+        "hash": "sha256:730b1917a8f6bda3224b9f4e3fc982e4cf9f5928fbf934dafddc4b54ec4b0f05"
+      },
+      {
+        "path": "medium-fi/whole-electric-field-station-closeup.png",
+        "hash": "sha256:fe7cc998e7e090349b3debb6df9814924505ee8a67e5e1a50516e2094d646638"
+      },
+      {
+        "path": "medium-fi/transition-skyline.png",
+        "hash": "sha256:cc4a79a13d3cf1584ae4f3fe24891ceda674528a6e2f773a40eb7d4c55548cdf"
+      },
+      {
+        "path": "medium-fi/transition-district.png",
+        "hash": "sha256:c96e3af521986ea10f72a19ea4382db8deb8b5928e2e485f8aaed38817b5792f"
+      },
+      {
+        "path": "medium-fi/transition-street.png",
+        "hash": "sha256:800ceb71c17acf2c42905688877bb0ac9134a224f0b28e7d901b6da840651615"
+      },
+      {
+        "path": "medium-fi/transition-closeup.png",
+        "hash": "sha256:8b8231cec4ca35217f07a25504e6f2f40e240ebc8cc622f141d13d845f6b9565"
+      }
+    ],
+    "notes": "Inspected 23 context, silhouette, whole-model and transition frames. An open oval rim and bracing now preserve the antenna silhouette in the skyline model. District, street and closeup retain the curved grid and its mounting. The other major assemblies read consistently across lighting and quality settings.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=los_leones_electric_field_station"
   },
-  "captureReportHash": "sha256:372e832bf5764d486a6774e5514b680d428ab00c57762788ae4d55838b4f649b",
+  "captureReportHash": "sha256:3482d962ffab0cd8ae166b870dcc494eb9953d600af19848854708e6b3a3cace",
   "geographicReview": {
     "status": "passed",
+    "inputHash": "sha256:2f64da6f115e62a903fc8d553badacc6bcad85cf0c301d7fe4d9ecaff615a2fa",
+    "placementId": "los.leones.electric.field.station",
     "placementHash": "sha256:d034cfdcc5785cf8bbc1a5da0dd627b9fd5b58491b2daa3f826f2e20650397f2",
+    "placementStatus": "historical",
     "mapGeometryHash": "sha256:93b8a9731cab19da87f0c9266869698e2481c75542c7fdf49b654587e15460e7",
+    "placementFrame": {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:3a73af690811b7f17f6a009eb48dc879d7a4a63108ff3de275b5d025ead7bf8b"
+    },
+    "viewingDate": "2023-11-30",
+    "reportHash": "sha256:c337baf0754fb30fa27a4a5caf1096ed9959b49ed2bbbd66b469b6c636882a12",
     "terrain": {
       "path": "terrain-grid.json",
       "hash": "sha256:5178c2e44b951676d6a3ec8cc085415464628f38e9da561fb10bd82c948c638b",
       "descriptorHash": "sha256:ff8d3d3d7cba1446ffd0d1e968b8393d57037522aeb7fad71cf683f62fb5085d",
       "heightfieldHash": "sha256:c89e658ad88f00491425191111d0c85b80da4c65e46e858bf7eaff3ad8c80a33",
-      "sourceFieldUnchanged": true,
-      "originalFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 64,
-      "rawTiles": 1,
       "datumElevationMeters": 1365.0207,
-      "absoluteHeightRangeMeters": [
-        1363.7632,
-        1367.0663
-      ],
-      "heightmapRoundTripMaxErrorMeters": 0.000038292503404591116,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
+      "deliveredTilePixelSpacingMeters": 3.8908296425828266,
+      "rawTiles": 1,
+      "rawTilesVerified": 0,
       "gradeApproximate": true,
       "verticalRegistrationVerified": false,
-      "observedSourceGrade": "Original source grade slightly varies support-pad and rack exposure. Entire sensor/tripod/solar/closed box remains visible; the grounding rod is intentionally buried. Exact historic local soil grading and vertical registration remain approximate. No field, frame, floor, section, cutout or mask change."
+      "observedSourceGrade": "The rough source-local grade meets the nominal instrument frame around the mounting area. The shallow concrete feet are partly obscured in one render direction and visible in the other, while the sensor, enclosure and solar rack stay above the surface. Local historic grade and vertical registration remain approximate. The raw source tile copies were unavailable locally."
     },
+    "groundLifecycle": {
+      "applicable": false,
+      "unchanged": true
+    },
+    "rendererUnloadPassed": true,
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Researcher2025Table4.2 station armadiLLo/SN1626 original coordinate[-69.45119,-35.4681] and2m sensor face retained. Datum not separately stated in the table; WGS84 modeling assumption,10m nominal horizontal and180degree yaw uncertainty explicit. Own64m129x129sourcefield/one originaltile/datum1365.0207m fixed beforefloor0/sensor2m/mast2.3m/rod-.55m. Personally inspected complete original unmasked field. Original source grade slightly varies support-pad and rack exposure. Entire sensor/tripod/solar/closed box remains visible; the grounding rod is intentionally buried. Exact historic local soil grading and vertical registration remain approximate. No field, frame, floor, section, cutout or mask change."
+    "notes": "Historical placement activated on 2023-11-30 at the published armadiLLo coordinate [-69.45119, -35.4681]. The kernel index excludes the station in the undated world and outside the recorded appearance window. The coordinate datum is assumed from the rounded source values, and the authored review envelope does not locate a surveyed pad. Geographic placement and renderer unload passed."
   },
   "fidelityReview": {
     "target": "medium-fi",
     "status": "passed",
     "scope": "Whole independent armadiLLo electric-field instrument assembly: sensor, tripod and anchoring, solar rack, closed electronics box, grounding and grid dish radio. Existing/new site fence and other observatory equipment remain separate; whole observatory unfinished.",
-    "notes": "Whole independent November2023 ground electric-field station. Primary written CM106BE galvanized tripod without extension/lightning rod/guy wires, measured2m sensor face,0.8x0.6x0.410m closed electronics box,100W solar panel/aluminum rack and concrete footings. Opposite-facing tripod radio-grid antenna follows written equipment description. Manufacturer nominal0.152x0.152x0.432m sensor envelope retained with expressly estimated vertical orientation and casing form. Other heights/diameters/spread/panel and dish dimensions, rack/fittings/offsets/yaw/colors are original schematic estimates. Site fence, other detectors and receiving-tower hardware separate; no whole-observatory or older CRS/AERAWS proxy."
+    "notes": "Medium-fi historical review covers the independently modeled November 2023 armadiLLo EFM-1626. It preserves the documented sensor height, closed enclosure, photovoltaic supply, tripod and station-specific radio dish. The skyline dish now preserves the outline and center mount with an open eight-sided rim, and the nearer grid levels retain the existing dimensions with feed bracing that reaches the dish face."
   },
   "imageryReview": {
     "policy": "qualla-public-domain-imagery@1",
@@ -114,30 +298,30 @@
     "status": "passed",
     "method": "primary-facts-only",
     "imageryUsed": false,
-    "evidenceHash": "sha256:c534dcba2bea30b43eaac485f219e4945777c430c13f4c99a770fd783d5bf94f",
+    "evidenceHash": "sha256:24ca596d7ec39f11eb2f698b727240a446fc4633fa81dc075d9061e900404923",
     "notes": "Whole independent ground instrument assembly at the researcher’s published station point. Two-metre sensor height and electronics-box dimensions retained; other geometry and component positions explicitly estimated. No imagery, fence boundary, older rooftop installation or whole-observatory proxy.",
-    "inputHash": "sha256:2996dd7f07967ea216d33f98db43763964dbe21f4e46d88a4ef70822c0e51060"
+    "inputHash": "sha256:2f64da6f115e62a903fc8d553badacc6bcad85cf0c301d7fe4d9ecaff615a2fa"
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:d52488b3cbc1a2a441531c794c4509075ed326682dd66069b1660ff7581e66e1",
+    "recipeHash": "sha256:e3c36db6a0407fd73333e92e860ca61a879087e47fa7ad0e75968dd8046a3f86",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:425e27e4c094df1c95f08eed90893b96c2cbb003349d2ee75b15dfaaf67ce0ae",
-        "bytes": 29840,
-        "gzipBytes": 5952,
-        "triangles": 312,
-        "cpuBytes": 24768,
-        "gpuBytes": 24768,
+        "hash": "sha256:44a4006fe3992432633c5f7aa20de8362adb298fb59b6d9c837b2c061cd836ac",
+        "bytes": 40064,
+        "gzipBytes": 8242,
+        "triangles": 444,
+        "cpuBytes": 34992,
+        "gpuBytes": 34992,
         "errorMeters": 0.15,
         "drawCalls": 4
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:7d709e3547e7b566c66a15b60ea3c4fb81f783a270b13d35ad610525e96156bc",
+        "hash": "sha256:9b4865e41137ce3dc314dbb4aa73528a7055674cd19ce80c8a90526e87697033",
         "bytes": 148140,
         "gzipBytes": 31191,
         "triangles": 1828,
@@ -149,9 +333,9 @@
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:27d073b52c14582b8fa3b664641442d3b61faed49f5dc89261e416d6e3706a5e",
+        "hash": "sha256:ef2120f4833d2ed5699ef37a2bb3d845f608bf2060733d1d2c59113e0c7980ac",
         "bytes": 246684,
-        "gzipBytes": 50169,
+        "gzipBytes": 50170,
         "triangles": 3096,
         "cpuBytes": 241560,
         "gpuBytes": 241560,
@@ -161,7 +345,7 @@
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:9d167b9ca0f37145ae6ce1436f6855690cf942e42d922c11f5ea772933f54d3c",
+        "hash": "sha256:c8e0bad846d33ef1a4323095230aa49b59ac04262940724624d8756c0addfae2",
         "bytes": 363856,
         "gzipBytes": 74869,
         "triangles": 4600,
@@ -173,33 +357,93 @@
     ]
   },
   "validation": {
-    "completed": true,
     "exactSourceRegeneration": true,
-    "assetInspectVerified": true,
+    "runtimeImportVerified": true,
     "mediumFiAudit": "passed without findings",
-    "currentFramesInspected": 37,
     "activePlacement": "los.leones.electric.field.station",
-    "storyAnnotation": "linked-and-repeat-verified",
-    "sceneValidation": true,
-    "simulationTicks": 30,
-    "stateHash": "sha256:383023d8a7089ddf4f7b3f4923bbdf61e8a08dce43c345e930c2051e56d462d5",
-    "sharedCaptureScope": "whole-independent-ground-electric-field-instrument-assembly-2023",
     "viewingDate": "2023-11-30",
     "historicalDatePlacementVerified": true,
-    "storySyncGroup": "los-leones-electric-field-station",
-    "storySyncChanged": 1,
-    "storyWritesThisAuthoringPass": 1,
-    "storyRepeatChanged": 0,
-    "storyIntegrityVerified": true,
-    "originalFieldViewsInspected": 1,
-    "validationGroups": 3,
-    "actualMeshRays": 16
+    "portableReplayStateHash": "sha256:383023d8a7089ddf4f7b3f4923bbdf61e8a08dce43c345e930c2051e56d462d5",
+    "currentFramesInspected": 37,
+    "geometry": [
+      {
+        "name": "source",
+        "hash": "sha256:e1d2cdf681b69db90461252d067c709d1480b6bc7a5b2c1d712f43fa52034501",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 3
+      },
+      {
+        "name": "import",
+        "hash": "sha256:9430d59b6fddc93bddd0875b50bae12697e58ff0743400b5fc63356dad851ae4",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 3
+      },
+      {
+        "name": "skyline",
+        "hash": "sha256:44a4006fe3992432633c5f7aa20de8362adb298fb59b6d9c837b2c061cd836ac",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      },
+      {
+        "name": "district",
+        "hash": "sha256:9b4865e41137ce3dc314dbb4aa73528a7055674cd19ce80c8a90526e87697033",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      },
+      {
+        "name": "street",
+        "hash": "sha256:ef2120f4833d2ed5699ef37a2bb3d845f608bf2060733d1d2c59113e0c7980ac",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      },
+      {
+        "name": "closeup",
+        "hash": "sha256:c8e0bad846d33ef1a4323095230aa49b59ac04262940724624d8756c0addfae2",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      }
+    ],
+    "sourceGeometryReviewHash": "sha256:8cd956e5cceb48a816919f189b79d515b2e66cd4d4e291f28e1aa797f00396ae"
   },
   "limitations": [
     "Whole independent armadiLLo electric-field instrument assembly: sensor, tripod and anchoring, solar rack, closed electronics box, grounding and grid dish radio. Existing/new site fence and other observatory equipment remain separate; whole observatory unfinished. Original table4.2 rounded point and north/east frame fixed before independent source field or sections. Sensor face2m, box0.8x0.6x0.410m are written measurements; other architectural shape, finish and placements are explicit schematic estimates. Every source image/figure/diagram/plan unused.",
     "Original schematic estimates: .05m mast diameter,2.30m mast top,1.15m tripod leg spread, brackets, vertical orientation of the .152x.152x.432m nominal sensor envelope, .84x.60m radio-grid dish,1.2x.67m solar panel and its slope/offset, joinery, cables, colors and all minor fittings. Sensor face remains2m over the original point datum; no lightning rod or guy wires.",
     "The exact component offsets, yaw, ground registration and graded patch are unverified. Published latitude/longitude rounded to five decimals; datum not separately stated;10m horizontal and180degree orientation uncertainty are nominal estimates.",
     "Whole independent instrument assembly only. Existing BATATA fencing/new15m field-station fences remain separate because exact boundaries are unprovided. Other detectors, CRS, AERAWS, receiving-tower antenna and entire observatory are not represented by this model.",
-    "Represented November2023 installation after documented battery servicing. Every source photograph, figure, diagram, plan and image-derived description unused. Original source field fixed before these floor/section estimates; no grade cutout/flattening/mask/refit."
-  ]
+    "Represented November2023 installation after documented battery servicing. Every source photograph, figure, diagram, plan and image-derived description unused. Original source field fixed before these floor/section estimates; no grade cutout/flattening/mask/refit.",
+    "The documented historic instrument is schematic. Its exact dish proportions, bracket dimensions, finish and graded pad are unverified. The viewing date is limited to the published deployment period recorded for the bundle."
+  ],
+  "sourceReview": {
+    "reviewedOn": "2026-12-17",
+    "references": [
+      {
+        "title": "Calibrating the cosmic-ray energy scale of the Pierre Auger Observatory using radio detection of extensive air showers in AERA",
+        "author": "Max Büsken, KIT doctoral dissertation",
+        "url": "https://publikationen.bibliothek.kit.edu/1000180290",
+        "allowedUse": "Published positions, dimensions and textual facts only",
+        "usage": "Retained station serials, coordinate values, hardware names and written dimensions. Published visual material was excluded."
+      },
+      {
+        "title": "CS110 Electric Field Meter",
+        "author": "Campbell Scientific",
+        "url": "https://www.campbellsci.co.uk/cs110",
+        "allowedUse": "Published textual and numerical facts only",
+        "usage": "Basic hardware identity and written product dimensions."
+      },
+      {
+        "title": "Mapzen/Terrarium elevation dataset, Argentina land tiles",
+        "author": "Mapzen / Tilezen; original NASA and USGS SRTM elevation data",
+        "url": "https://github.com/tilezen/joerd/blob/master/docs/data-sources.md#what-is-sourced-at-what-zooms",
+        "rightsUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "allowedUse": "Public-domain SRTM source elevation",
+        "usage": "Review of the existing source-local heightfield assembled from attributed tiles. Delivered zoom-15 pixel spacing oversamples the nominal 30 m source terrain."
+      }
+    ]
+  }
 }

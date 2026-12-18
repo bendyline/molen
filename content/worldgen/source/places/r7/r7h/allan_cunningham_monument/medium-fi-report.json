@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.allan_cunningham_monument",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.allan_cunningham_monument",
-    "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc"
+    "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60"
   },
-  "sourceHash": "sha256:bdee6b8aed15e9383c4c86c8295297a7d694b8206fa88161a9e0d61f80d76535",
-  "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:8f05f08a02b901a7d6198f7ece74f35480426f8cb3f131fb3f35e041c0234517",
+  "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:25bdb107309c77021586f9bfccaca2e92ca8fae04a2e54ad17404e09300f9c4f",
-      "bytes": 51404,
-      "gzipBytes": 7977,
-      "triangles": 594,
-      "cpuBytes": 46476,
-      "gpuBytes": 46476,
+      "hash": "sha256:2ec07f41cf0baeb903065941136f0c39d436af3743e8dde3f30037c75d38f66e",
+      "bytes": 48072,
+      "gzipBytes": 9972,
+      "triangles": 540,
+      "cpuBytes": 43128,
+      "gpuBytes": 43128,
       "errorMeters": 0.12,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:bf3b89cf4fed7f0721ffa12d064de4c264c5ab2072e3588ce41ef545de1864e2",
-      "bytes": 64516,
-      "gzipBytes": 13122,
-      "triangles": 762,
-      "cpuBytes": 59580,
-      "gpuBytes": 59580,
+      "hash": "sha256:bc325c1358915a875f03d78194bd06afb242e2988030e7cbac08d496e0dae69c",
+      "bytes": 61184,
+      "gzipBytes": 15078,
+      "triangles": 708,
+      "cpuBytes": 56232,
+      "gpuBytes": 56232,
       "errorMeters": 0.06,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:401f88cc8e13c01c36bcf4e8fa04023a49f10cfa9d241e7b9d923fcb3cfb8276",
-      "bytes": 92604,
-      "gzipBytes": 23394,
-      "triangles": 1122,
-      "cpuBytes": 87660,
-      "gpuBytes": 87660,
+      "hash": "sha256:cca4c646f8090859b4765993e097b1d53e93b28a2c8f4b52eb221cd10a24fcf2",
+      "bytes": 89272,
+      "gzipBytes": 25380,
+      "triangles": 1068,
+      "cpuBytes": 84312,
+      "gpuBytes": 84312,
       "errorMeters": 0.025,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:deb0d7363e00cbdbfdc31f14531fd2b7032c65eaff43187c98d2573655306158",
-      "bytes": 392528,
-      "gzipBytes": 158192,
-      "triangles": 3586,
-      "cpuBytes": 387564,
-      "gpuBytes": 387564,
+      "hash": "sha256:0d70fa4a3c3dab49ba375f24d3e4bef457b6cd9d868ffd0b660b7413217e88ab",
+      "bytes": 389196,
+      "gzipBytes": 160042,
+      "triangles": 3532,
+      "cpuBytes": 384216,
+      "gpuBytes": 384216,
       "errorMeters": 0,
       "drawCalls": 4
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:d676e88e0b01d64055d0fc5d45b0fdfac358ebce2dc8e9de51aeec431b7555d4",
+      "hash": "sha256:3ad9862c4d88e6467b297526203841f8095c3f5d8e44dd86172774b86ac71e51",
       "state": {
         "assetId": "molen.worldgen.structure.allan_cunningham_monument",
-        "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc",
-        "lodHash": "sha256:deb0d7363e00cbdbfdc31f14531fd2b7032c65eaff43187c98d2573655306158",
+        "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
+        "lodHash": "sha256:0d70fa4a3c3dab49ba375f24d3e4bef457b6cd9d868ffd0b660b7413217e88ab",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 42596,
+        "triangles": 42542,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/allan_cunningham_monument/terrain-review.terrain.json",
@@ -115,13 +122,13 @@
         },
         "position": [
           48,
-          28.41,
-          83
+          28.1965,
+          83.275
         ],
         "lookAt": [
           0,
-          13.41,
-          0
+          13.1965,
+          0.275
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -133,23 +140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1965,
+          0.275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:7c686d1cb5bcf4b04153d46fb97f3ac7f2a53fa2e39cef8ae05428b3de64777c",
+      "hash": "sha256:a03e4d4e32f9778c84143aa8dde9d7637b02bf9a4d2eef9ad4e3700a1d2fe21a",
       "state": {
         "assetId": "molen.worldgen.structure.allan_cunningham_monument",
-        "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc",
-        "lodHash": "sha256:deb0d7363e00cbdbfdc31f14531fd2b7032c65eaff43187c98d2573655306158",
+        "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
+        "lodHash": "sha256:0d70fa4a3c3dab49ba375f24d3e4bef457b6cd9d868ffd0b660b7413217e88ab",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42596,
+        "triangles": 42542,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/allan_cunningham_monument/terrain-review.terrain.json",
@@ -157,13 +172,13 @@
         },
         "position": [
           48,
-          28.41,
-          83
+          28.1965,
+          83.275
         ],
         "lookAt": [
           0,
-          13.41,
-          0
+          13.1965,
+          0.275
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -175,23 +190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1965,
+          0.275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:9839a44bd9d7f3b8d31fe31c2b70304da0cb6d0ea2c3ee058f94088ffb3668a4",
+      "hash": "sha256:031dcdfdad8ea3bff6fcc4612261ee5375405bd0393e0f2aa091993df33bd227",
       "state": {
         "assetId": "molen.worldgen.structure.allan_cunningham_monument",
-        "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc",
-        "lodHash": "sha256:deb0d7363e00cbdbfdc31f14531fd2b7032c65eaff43187c98d2573655306158",
+        "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
+        "lodHash": "sha256:0d70fa4a3c3dab49ba375f24d3e4bef457b6cd9d868ffd0b660b7413217e88ab",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 42596,
+        "triangles": 42542,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/allan_cunningham_monument/terrain-review.terrain.json",
@@ -199,13 +222,13 @@
         },
         "position": [
           48,
-          28.41,
-          83
+          28.1965,
+          83.275
         ],
         "lookAt": [
           0,
-          13.41,
-          0
+          13.1965,
+          0.275
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -217,23 +240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1965,
+          0.275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:76b72148e8017871da56a9a40746ef27a55e3e429bf1b8cafeb6bd8042d913b0",
+      "hash": "sha256:18f3638cca74dfcfa20b74aaf9f3e2d358ac6bfefe32dd8d59bb61710edef75f",
       "state": {
         "assetId": "molen.worldgen.structure.allan_cunningham_monument",
-        "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc",
-        "lodHash": "sha256:deb0d7363e00cbdbfdc31f14531fd2b7032c65eaff43187c98d2573655306158",
+        "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
+        "lodHash": "sha256:0d70fa4a3c3dab49ba375f24d3e4bef457b6cd9d868ffd0b660b7413217e88ab",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42596,
+        "triangles": 42542,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/allan_cunningham_monument/terrain-review.terrain.json",
@@ -241,13 +272,13 @@
         },
         "position": [
           48,
-          28.41,
-          83
+          28.1965,
+          83.275
         ],
         "lookAt": [
           0,
-          13.41,
-          0
+          13.1965,
+          0.275
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -259,23 +290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1965,
+          0.275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:ac6b6943adf82399aaf879c91e063f35f0066420de29ae9b4370450ddbd127ff",
+      "hash": "sha256:65f7c5c6691bdc2501395ecdae87bfc3e3ce7e5b5ca55b7b49ed402f82fe5d50",
       "state": {
         "assetId": "molen.worldgen.structure.allan_cunningham_monument",
-        "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc",
-        "lodHash": "sha256:bf3b89cf4fed7f0721ffa12d064de4c264c5ab2072e3588ce41ef545de1864e2",
+        "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
+        "lodHash": "sha256:bc325c1358915a875f03d78194bd06afb242e2988030e7cbac08d496e0dae69c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39772,
+        "triangles": 39718,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/allan_cunningham_monument/terrain-review.terrain.json",
@@ -283,13 +322,13 @@
         },
         "position": [
           97,
-          64.41,
-          168
+          64.1965,
+          168.275
         ],
         "lookAt": [
           0,
-          13.41,
-          0
+          13.1965,
+          0.275
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -301,23 +340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1965,
+          0.275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:4e69421727ae35ba909e23b87090e1873042b098205dffcae01d337de5aaa57c",
+      "hash": "sha256:1e500011e714ef757766375088b28fe5a301d4d50456077e786a86e875c12e64",
       "state": {
         "assetId": "molen.worldgen.structure.allan_cunningham_monument",
-        "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc",
-        "lodHash": "sha256:bf3b89cf4fed7f0721ffa12d064de4c264c5ab2072e3588ce41ef545de1864e2",
+        "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
+        "lodHash": "sha256:bc325c1358915a875f03d78194bd06afb242e2988030e7cbac08d496e0dae69c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39772,
+        "triangles": 39718,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/allan_cunningham_monument/terrain-review.terrain.json",
@@ -325,13 +372,13 @@
         },
         "position": [
           97,
-          64.41,
-          168
+          64.1965,
+          168.275
         ],
         "lookAt": [
           0,
-          13.41,
-          0
+          13.1965,
+          0.275
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -343,23 +390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1965,
+          0.275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:b015939a9e69816dddf6bfe8a7f706c39bdb82f3ff1e6a05a648d444672598e4",
+      "hash": "sha256:73862951b3b7a320eebbca85f923fcc2f20b4c70996f0bc184faed94cc8cd5ba",
       "state": {
         "assetId": "molen.worldgen.structure.allan_cunningham_monument",
-        "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc",
-        "lodHash": "sha256:bf3b89cf4fed7f0721ffa12d064de4c264c5ab2072e3588ce41ef545de1864e2",
+        "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
+        "lodHash": "sha256:bc325c1358915a875f03d78194bd06afb242e2988030e7cbac08d496e0dae69c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39772,
+        "triangles": 39718,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/allan_cunningham_monument/terrain-review.terrain.json",
@@ -367,13 +422,13 @@
         },
         "position": [
           97,
-          64.41,
-          168
+          64.1965,
+          168.275
         ],
         "lookAt": [
           0,
-          13.41,
-          0
+          13.1965,
+          0.275
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -385,23 +440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1965,
+          0.275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:3487851c981cd0e72e4ed226eba0f5da7ffc275d2215dddfd2a0be06919012f6",
+      "hash": "sha256:547a3e4fb8f3abaa3f640efedefe79e7855fb84435ddf3c05811092fb6042de2",
       "state": {
         "assetId": "molen.worldgen.structure.allan_cunningham_monument",
-        "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc",
-        "lodHash": "sha256:bf3b89cf4fed7f0721ffa12d064de4c264c5ab2072e3588ce41ef545de1864e2",
+        "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
+        "lodHash": "sha256:bc325c1358915a875f03d78194bd06afb242e2988030e7cbac08d496e0dae69c",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39772,
+        "triangles": 39718,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/allan_cunningham_monument/terrain-review.terrain.json",
@@ -409,13 +472,13 @@
         },
         "position": [
           97,
-          64.41,
-          168
+          64.1965,
+          168.275
         ],
         "lookAt": [
           0,
-          13.41,
-          0
+          13.1965,
+          0.275
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -427,23 +490,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1965,
+          0.275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:e20d90ae59cd5e8a2608ea7986f0c7f685743faabb9a7033ce14cbd5c5f3e120",
+      "hash": "sha256:3bacce00224e514a87141f9d159f2f40275e404a427c17e739c411419eb54ee2",
       "state": {
         "assetId": "molen.worldgen.structure.allan_cunningham_monument",
-        "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc",
-        "lodHash": "sha256:25bdb107309c77021586f9bfccaca2e92ca8fae04a2e54ad17404e09300f9c4f",
+        "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
+        "lodHash": "sha256:2ec07f41cf0baeb903065941136f0c39d436af3743e8dde3f30037c75d38f66e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39604,
+        "triangles": 39550,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/allan_cunningham_monument/terrain-review.terrain.json",
@@ -451,13 +522,13 @@
         },
         "position": [
           194,
-          102.41,
-          336
+          102.1965,
+          336.275
         ],
         "lookAt": [
           0,
-          13.41,
-          0
+          13.1965,
+          0.275
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -469,23 +540,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1965,
+          0.275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b744372ddbd0713be7bf8fad8cfbf508dbb84193c66e73ac9fd2ee8e1cb12d37",
+      "hash": "sha256:fcfdb1220b6d69e2d13928b8578505956211c4f11b8dc3859c88e12cd81cafc4",
       "state": {
         "assetId": "molen.worldgen.structure.allan_cunningham_monument",
-        "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc",
-        "lodHash": "sha256:25bdb107309c77021586f9bfccaca2e92ca8fae04a2e54ad17404e09300f9c4f",
+        "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
+        "lodHash": "sha256:2ec07f41cf0baeb903065941136f0c39d436af3743e8dde3f30037c75d38f66e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39604,
+        "triangles": 39550,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/allan_cunningham_monument/terrain-review.terrain.json",
@@ -493,13 +572,13 @@
         },
         "position": [
           194,
-          102.41,
-          336
+          102.1965,
+          336.275
         ],
         "lookAt": [
           0,
-          13.41,
-          0
+          13.1965,
+          0.275
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -511,23 +590,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1965,
+          0.275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:8285d0408da7816553a2414e5c22ddb82658766ddc3e0d51673702b3e48174ae",
+      "hash": "sha256:154f8e52f594d05d1753b05995dbacf453dbcda70f9643fe8aab8efe5fa3e508",
       "state": {
         "assetId": "molen.worldgen.structure.allan_cunningham_monument",
-        "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc",
-        "lodHash": "sha256:25bdb107309c77021586f9bfccaca2e92ca8fae04a2e54ad17404e09300f9c4f",
+        "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
+        "lodHash": "sha256:2ec07f41cf0baeb903065941136f0c39d436af3743e8dde3f30037c75d38f66e",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39604,
+        "triangles": 39550,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/allan_cunningham_monument/terrain-review.terrain.json",
@@ -535,13 +622,13 @@
         },
         "position": [
           194,
-          102.41,
-          336
+          102.1965,
+          336.275
         ],
         "lookAt": [
           0,
-          13.41,
-          0
+          13.1965,
+          0.275
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -553,23 +640,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1965,
+          0.275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:5ebf0aae8d31b786009f94fa58f73998dfe8c17e4d58ecbbde7079186e46b9b5",
+      "hash": "sha256:b7ac17ff373d2248940b671bada02a914f579730e8f40e74dbda3b5fb056e4bc",
       "state": {
         "assetId": "molen.worldgen.structure.allan_cunningham_monument",
-        "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc",
-        "lodHash": "sha256:25bdb107309c77021586f9bfccaca2e92ca8fae04a2e54ad17404e09300f9c4f",
+        "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
+        "lodHash": "sha256:2ec07f41cf0baeb903065941136f0c39d436af3743e8dde3f30037c75d38f66e",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39604,
+        "triangles": 39550,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/allan_cunningham_monument/terrain-review.terrain.json",
@@ -577,13 +672,13 @@
         },
         "position": [
           194,
-          102.41,
-          336
+          102.1965,
+          336.275
         ],
         "lookAt": [
           0,
-          13.41,
-          0
+          13.1965,
+          0.275
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -595,23 +690,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1965,
+          0.275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:47f85c8a108c7d1407dae48d8b6eafc3d850727b2bd7fe028fa0f985fe189047",
+      "hash": "sha256:007b4f82ae1a01486568d9a23b8a85be843c711d8e658f7c0e6ac8e2bc26013a",
       "state": {
         "assetId": "molen.worldgen.structure.allan_cunningham_monument",
-        "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc",
-        "lodHash": "sha256:25bdb107309c77021586f9bfccaca2e92ca8fae04a2e54ad17404e09300f9c4f",
+        "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
+        "lodHash": "sha256:2ec07f41cf0baeb903065941136f0c39d436af3743e8dde3f30037c75d38f66e",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33364,
+        "triangles": 33310,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/allan_cunningham_monument/terrain-review.terrain.json",
@@ -619,13 +722,13 @@
         },
         "position": [
           194,
-          102.41,
-          336
+          102.1965,
+          336.275
         ],
         "lookAt": [
           0,
-          13.41,
-          0
+          13.1965,
+          0.275
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -637,23 +740,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1965,
+          0.275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-monument-and-enclosure.png",
-      "hash": "sha256:4da5d555bb16691f5f066085e82a3e388d15f9b34554eb16ae29a8e059878359",
+      "hash": "sha256:3cce1eaba8bc4374b0d7f84ca62b0fb9f3d3dcb71e8c3e760c904e59c4c8a4be",
       "state": {
         "assetId": "molen.worldgen.structure.allan_cunningham_monument",
-        "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc",
-        "lodHash": "sha256:deb0d7363e00cbdbfdc31f14531fd2b7032c65eaff43187c98d2573655306158",
+        "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
+        "lodHash": "sha256:0d70fa4a3c3dab49ba375f24d3e4bef457b6cd9d868ffd0b660b7413217e88ab",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42596,
+        "triangles": 42542,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/allan_cunningham_monument/terrain-review.terrain.json",
@@ -679,23 +790,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1965,
+          0.275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-facing-marble-plaques-and-stepped-base.png",
-      "hash": "sha256:5b99bbd6212987b44ae25b3f8e2ddbdd3a2b5c90cae2fbbf9969f2ef1b92a045",
+      "hash": "sha256:e085813048bbcc36a3aa66bcaa19557189c448cf44d3fe1786172a78863dfb87",
       "state": {
         "assetId": "molen.worldgen.structure.allan_cunningham_monument",
-        "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc",
-        "lodHash": "sha256:deb0d7363e00cbdbfdc31f14531fd2b7032c65eaff43187c98d2573655306158",
+        "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
+        "lodHash": "sha256:0d70fa4a3c3dab49ba375f24d3e4bef457b6cd9d868ffd0b660b7413217e88ab",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42596,
+        "triangles": 42542,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/allan_cunningham_monument/terrain-review.terrain.json",
@@ -721,23 +840,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1965,
+          0.275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rear-obelisk-stonework-and-complete-enclosure.png",
-      "hash": "sha256:9c8616028beef3d6995f7030290fd731a0fc5fe2964bcf0dcb21d18d47bbe0ee",
+      "hash": "sha256:89bcc9d6055ace4aa21bf481cde1ed68548201d032ab7bb8eff1cb26ce2b5754",
       "state": {
         "assetId": "molen.worldgen.structure.allan_cunningham_monument",
-        "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc",
-        "lodHash": "sha256:deb0d7363e00cbdbfdc31f14531fd2b7032c65eaff43187c98d2573655306158",
+        "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
+        "lodHash": "sha256:0d70fa4a3c3dab49ba375f24d3e4bef457b6cd9d868ffd0b660b7413217e88ab",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42596,
+        "triangles": 42542,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/allan_cunningham_monument/terrain-review.terrain.json",
@@ -763,23 +890,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1965,
+          0.275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-cunningham-skyline.png",
-      "hash": "sha256:9957f63169249db6f7750a135b0582e5623fff797fcc54a37fa1758dbf69abbc",
+      "hash": "sha256:d9c3735e7bdd591a87b63c82fa1365da252d454ef9a55ff6aa81c3b1e2f0e106",
       "state": {
         "assetId": "molen.worldgen.structure.allan_cunningham_monument",
-        "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc",
-        "lodHash": "sha256:25bdb107309c77021586f9bfccaca2e92ca8fae04a2e54ad17404e09300f9c4f",
+        "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
+        "lodHash": "sha256:2ec07f41cf0baeb903065941136f0c39d436af3743e8dde3f30037c75d38f66e",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39604,
+        "triangles": 39550,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/allan_cunningham_monument/terrain-review.terrain.json",
@@ -805,23 +940,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1965,
+          0.275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-cunningham-district.png",
-      "hash": "sha256:beaeab06f7326ea90f233d638bf88c46b54e888249f327cc4f56cf453a86aaf5",
+      "hash": "sha256:f0bdaebafbe2d8192c95e25889d5da36598ab479c8ce02a1b03ee14c1fa79d57",
       "state": {
         "assetId": "molen.worldgen.structure.allan_cunningham_monument",
-        "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc",
-        "lodHash": "sha256:bf3b89cf4fed7f0721ffa12d064de4c264c5ab2072e3588ce41ef545de1864e2",
+        "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
+        "lodHash": "sha256:bc325c1358915a875f03d78194bd06afb242e2988030e7cbac08d496e0dae69c",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39772,
+        "triangles": 39718,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/allan_cunningham_monument/terrain-review.terrain.json",
@@ -847,23 +990,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1965,
+          0.275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-cunningham-street.png",
-      "hash": "sha256:41595476c6ec61e147da60dbd2d46427d7acfbf9547a4962c8b2b411e7a3ecf6",
+      "hash": "sha256:677edfd1722885dd53c3aa11732688980ec354d4b8e6990c47d2e50c8bd99372",
       "state": {
         "assetId": "molen.worldgen.structure.allan_cunningham_monument",
-        "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc",
-        "lodHash": "sha256:401f88cc8e13c01c36bcf4e8fa04023a49f10cfa9d241e7b9d923fcb3cfb8276",
+        "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
+        "lodHash": "sha256:cca4c646f8090859b4765993e097b1d53e93b28a2c8f4b52eb221cd10a24fcf2",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40132,
+        "triangles": 40078,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/allan_cunningham_monument/terrain-review.terrain.json",
@@ -889,23 +1040,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1965,
+          0.275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-cunningham-closeup.png",
-      "hash": "sha256:4da5d555bb16691f5f066085e82a3e388d15f9b34554eb16ae29a8e059878359",
+      "hash": "sha256:3cce1eaba8bc4374b0d7f84ca62b0fb9f3d3dcb71e8c3e760c904e59c4c8a4be",
       "state": {
         "assetId": "molen.worldgen.structure.allan_cunningham_monument",
-        "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc",
-        "lodHash": "sha256:deb0d7363e00cbdbfdc31f14531fd2b7032c65eaff43187c98d2573655306158",
+        "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
+        "lodHash": "sha256:0d70fa4a3c3dab49ba375f24d3e4bef457b6cd9d868ffd0b660b7413217e88ab",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42596,
+        "triangles": 42542,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/allan_cunningham_monument/terrain-review.terrain.json",
@@ -931,23 +1090,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1965,
+          0.275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:6d8b229b9c00d8b07692f42309150c05500909835cdef511f767d5f2f2c696b5",
+      "hash": "sha256:1824616cfe008b1a64a0746f81ca3f008084d419a73196585fdf2ea9b188482a",
       "state": {
         "assetId": "molen.worldgen.structure.allan_cunningham_monument",
-        "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc",
-        "lodHash": "sha256:25bdb107309c77021586f9bfccaca2e92ca8fae04a2e54ad17404e09300f9c4f",
+        "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
+        "lodHash": "sha256:2ec07f41cf0baeb903065941136f0c39d436af3743e8dde3f30037c75d38f66e",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39604,
+        "triangles": 39550,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/allan_cunningham_monument/terrain-review.terrain.json",
@@ -955,13 +1122,13 @@
         },
         "position": [
           97,
-          64.41,
-          168
+          64.1965,
+          168.275
         ],
         "lookAt": [
           0,
-          13.41,
-          0
+          13.1965,
+          0.275
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -973,23 +1140,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1965,
+          0.275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:4e69421727ae35ba909e23b87090e1873042b098205dffcae01d337de5aaa57c",
+      "hash": "sha256:1e500011e714ef757766375088b28fe5a301d4d50456077e786a86e875c12e64",
       "state": {
         "assetId": "molen.worldgen.structure.allan_cunningham_monument",
-        "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc",
-        "lodHash": "sha256:bf3b89cf4fed7f0721ffa12d064de4c264c5ab2072e3588ce41ef545de1864e2",
+        "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
+        "lodHash": "sha256:bc325c1358915a875f03d78194bd06afb242e2988030e7cbac08d496e0dae69c",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39772,
+        "triangles": 39718,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/allan_cunningham_monument/terrain-review.terrain.json",
@@ -997,13 +1172,13 @@
         },
         "position": [
           97,
-          64.41,
-          168
+          64.1965,
+          168.275
         ],
         "lookAt": [
           0,
-          13.41,
-          0
+          13.1965,
+          0.275
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1015,23 +1190,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1965,
+          0.275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:2b722774e8a6e53bfa0b49fae083e017378b9ce1c99a7810919b58fac695defe",
+      "hash": "sha256:d38130f025011ca4e1bc2e7125fba3387c53aa484a75bec513f2fd7af85813d1",
       "state": {
         "assetId": "molen.worldgen.structure.allan_cunningham_monument",
-        "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc",
-        "lodHash": "sha256:401f88cc8e13c01c36bcf4e8fa04023a49f10cfa9d241e7b9d923fcb3cfb8276",
+        "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
+        "lodHash": "sha256:cca4c646f8090859b4765993e097b1d53e93b28a2c8f4b52eb221cd10a24fcf2",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40132,
+        "triangles": 40078,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/allan_cunningham_monument/terrain-review.terrain.json",
@@ -1039,13 +1222,13 @@
         },
         "position": [
           97,
-          64.41,
-          168
+          64.1965,
+          168.275
         ],
         "lookAt": [
           0,
-          13.41,
-          0
+          13.1965,
+          0.275
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1057,23 +1240,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1965,
+          0.275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:774b262d696b54ba147356181419f54a7fecb3d5fbeede96059e2a49ee616baa",
+      "hash": "sha256:35c6cd2ee1f755d1afb8be06bff9d90048b7f17733a0cd3115a126db60b0fbe4",
       "state": {
         "assetId": "molen.worldgen.structure.allan_cunningham_monument",
-        "runtimeHash": "sha256:3deaeb62153edc4cdbab1f0e8214d4c0530113117aad9a790183e4a3decf8dfc",
-        "lodHash": "sha256:deb0d7363e00cbdbfdc31f14531fd2b7032c65eaff43187c98d2573655306158",
+        "runtimeHash": "sha256:6f9fa4fd8fee48eabb2c431406e8e1bf6ef80a7728ffded63aae157413417b60",
+        "lodHash": "sha256:0d70fa4a3c3dab49ba375f24d3e4bef457b6cd9d868ffd0b660b7413217e88ab",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 42596,
+        "triangles": 42542,
         "groundY": -29,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r7/r7h/allan_cunningham_monument/terrain-review.terrain.json",
@@ -1081,13 +1272,13 @@
         },
         "position": [
           97,
-          64.41,
-          168
+          64.1965,
+          168.275
         ],
         "lookAt": [
           0,
-          13.41,
-          0
+          13.1965,
+          0.275
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1099,8 +1290,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.1965,
+          0.275
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

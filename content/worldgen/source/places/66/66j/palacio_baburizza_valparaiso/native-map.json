@@ -8,7 +8,7 @@
     -71.62892550230026,
     -33.04028479233759
   ],
-  "orientationControl": "The published plan's north arrow and Montealegre wall agree with the OpenStreetMap edge between the outline's east and south corners. The Commons photographs and Spanish Wikipedia put the tower, gabled pavilion and two balconies on Montealegre, the corner oriel at the east corner, and the garden and entrance toward Paseo Yugoslavo.",
+  "orientationControl": "Native Montealegre corners and the Paseo parcel edge fix orientation. Licensed photos give the ordering of the principal facade motifs.",
   "geographyStatus": "native-polygon-covers-mixed-grounds-and-roof",
   "sources": {
     "archive": "https://build.protomaps.com/20261128.pmtiles",
@@ -21,7 +21,7 @@
       }
     ]
   },
-  "caveat": "The native named polygon (building=yes) also covers the garden on the Paseo Yugoslavo side; the building fills its south-east part. The model takes its footprint from the published restoration plan registered to that polygon's Montealegre corners; the mapped polygon selects the exact named procedural shell. Commercial imagery references were removed on 2026-12-15, together with the roof outline traced from them; on 2026-12-16 the wing arrangement was re-derived from the published plan.",
+  "caveat": "The source OSM polygon includes garden grounds. Replacement selects the exact archived named shell, while the separate ground cap follows the modeled building and preserves the open court, neighboring buildings, funicular, gardens, public approaches and paving.",
   "nativePolygon": [
     [
       -71.6289555,
@@ -99,7 +99,8 @@
     ]
   ],
   "overlaps": {
-    "nativeAgainstPm": 0.9977356468119731
+    "nativeAgainstPm": 0.9932221282886597,
+    "metric": "Intersection over union in the local Mercator frame"
   },
   "retainedSeparate": [
     {
@@ -109,19 +110,19 @@
     }
   ],
   "facadeBearing": 140.3205925981639,
-  "placementMethod": "Footprint and wing arrangement from the published first-floor plan of the museum's restoration (Mario Pérez de Arce Arquitectos, \"PLPRIMERA 1:200\", ArchDaily 764404), registered to the OpenStreetMap palace outline by putting the plan's two Montealegre corners on the outline's east and south corner nodes (5343949010 and 6475513754), which fixes position, direction and one uniform scale (0.92 of the drawn scale bar). Baburizza's house and the second house share the Montealegre front; behind them stand a tall gabled range, a low salon wing with a roof terrace and the second house's garden range, with an open interior patio crossed by a glazed bridge and the entrance porch facing the garden. The order along Montealegre follows the Commons photographs and Spanish Wikipedia.",
+  "placementMethod": "The 26.12 m Montealegre wall and 10 m south return follow verified OSM corners. The Paseo parcel edge sets the 4.87° inward skew. The street house break at 17.6 m and the hall and rear setbacks use the three open roof detections as approximate controls. The high stepped roof has visible displacement, so its extents are registered against the street then rounded in a half-metre module with overhang allowance. Two street ranges share the mapped return depth. Garden ranges extend to about 16.5 and 19 m, with a simple 2.5 m court, 2.8 m link and 1.8 m porch. These depths and the unmeasured architectural details are exterior estimates from the openly licensed photographs.",
   "modelExtent": [
     [
-      -17.390092849731445,
-      17.714876174926758
+      -17.093486785888672,
+      17.58570098876953
     ],
     [
       -9.65999984741211,
       20.739999771118164
     ],
     [
-      -12.949259757995605,
-      13.1732759475708
+      -13.439109802246094,
+      13.153717041015625
     ]
   ],
   "approaches": [
@@ -132,44 +133,44 @@
       "radius": 2.4,
       "line": [
         [
-          -165.19645188562572,
-          227.01997251529247
+          -172.72233678258405,
+          219.94215557439415
         ],
         [
-          -156.1857363274321,
-          163.44436830608174
+          -163.7116277285747,
+          156.36659725045305
         ],
         [
-          -150.92948558647186,
-          155.43484336696565
+          -158.4553807804026,
+          148.35707809223715
         ],
         [
-          -43.30149420630187,
-          67.07977137109265
+          -50.82746707973561,
+          60.002069866425444
         ],
         [
-          27.5327419815585,
-          12.264585063792765
+          20.006717983726624,
+          5.1869231219871015
         ],
         [
-          32.78899272251874,
-          6.507739013526589
+          25.262964931898736,
+          -0.5699187747428587
         ],
         [
-          37.54464815650135,
-          9.761608520057052
+          30.018616932625882,
+          2.683948383375113
         ],
         [
-          40.297922355122864,
-          13.516073336359113
+          32.771889143573176,
+          6.438410489809087
         ],
         [
-          45.05357778724283,
-          22.27649123966694
+          37.52754114430032,
+          15.198822070499018
         ]
       ],
-      "minimumFootingMargin": 6.133038448411881,
-      "minimumEaveToCenter": 7.145048306501261
+      "minimumFootingMargin": 6.1330213061217265,
+      "minimumCenterlineDistance": 8.533021306121727
     },
     {
       "id": 35184395706520,
@@ -178,32 +179,32 @@
       "radius": 1.15,
       "line": [
         [
-          32.78899272251874,
-          6.507739013526589
+          25.262964931898736,
+          -0.5699187747428587
         ],
         [
-          -5.005953086540103,
-          -28.78423025365919
+          -12.531953600195957,
+          -35.86186256928617
         ],
         [
-          -20.524407658725977,
-          -17.771133460570127
+          -28.050396970989805,
+          -24.848773725329455
         ],
         [
-          -24.77946778293699,
-          -9.511310865171254
+          -32.30545402427199,
+          -16.58895709176832
         ],
         [
-          -24.77946778293699,
-          3.2538695060648024
+          -32.30545402427199,
+          -3.823785932860831
         ],
         [
-          -28.53393259830773,
-          17.020240497309715
+          -36.05991613010921,
+          9.942575121491455
         ]
       ],
-      "minimumFootingMargin": 0.9328926784283791,
-      "minimumEaveToCenter": 1.8770263723319365
+      "minimumFootingMargin": 1.6340931198460598,
+      "minimumCenterlineDistance": 2.7840931198460597
     },
     {
       "id": 35184685599737,
@@ -212,33 +213,120 @@
       "radius": 1.15,
       "line": [
         [
-          -48.80804260261357,
-          -75.08929631160572
+          -56.3340115016302,
+          -82.16689520778618
         ],
         [
-          -36.54345753788948,
-          -44.302684823051095
+          -44.069435289228615,
+          -51.38030593799563
         ],
         [
-          -22.02619358431548,
-          -15.017859262414277
+          -29.55218181332469,
+          -22.09550151434028
         ]
       ],
-      "minimumFootingMargin": 21.325755169964758,
-      "minimumEaveToCenter": 22.07390036993455
+      "minimumFootingMargin": 23.182174214002615,
+      "minimumCenterlineDistance": 24.332174214002613
     }
   ],
   "terrain": {
-    "datum": 51.74,
     "rawApproachSamples": [
-      52.82826582428173,
-      51.74030816546967,
-      49.438304692428225
-    ],
-    "rawSoutheastSamples": [
-      56.960132014657574,
-      54.23318188137951,
-      52.79795272426226
+      {
+        "label": "Montealegre east",
+        "local": [
+          16.22571902953667,
+          -1.8215987673812528
+        ],
+        "geographic": [
+          -71.62867097681497,
+          -33.04033200829834
+        ],
+        "height": 48.36303581151914
+      },
+      {
+        "label": "Montealegre center-east",
+        "local": [
+          11.607944525412023,
+          2.009348717126514
+        ],
+        "geographic": [
+          -71.62872046127927,
+          -33.04036642228479
+        ],
+        "height": 50.603680442585755
+      },
+      {
+        "label": "Montealegre center-west",
+        "local": [
+          6.990170021287378,
+          5.84029620163428
+        ],
+        "geographic": [
+          -71.62876994574357,
+          -33.0404008362578
+        ],
+        "height": 52.506010380041666
+      },
+      {
+        "label": "Montealegre west",
+        "local": [
+          0.0635082651004093,
+          11.586717428395929
+        ],
+        "geographic": [
+          -71.62884417244004,
+          -33.040452457192096
+        ],
+        "height": 54.66092198042438
+      },
+      {
+        "label": "Paseo corner",
+        "local": [
+          14.66198331965665,
+          -7.670609062638217
+        ],
+        "geographic": [
+          -71.62868773393981,
+          -33.04027946571946
+        ],
+        "height": 46.46961642424867
+      },
+      {
+        "label": "Paseo porch stairs",
+        "local": [
+          4.9938703848136665,
+          -12.05842987420623
+        ],
+        "geographic": [
+          -71.62879133826024,
+          -33.04024004921481
+        ],
+        "height": 45.974780384295485
+      },
+      {
+        "label": "Paseo toward garden",
+        "local": [
+          3.6208495164886543,
+          -13.453047379361866
+        ],
+        "geographic": [
+          -71.62880605166865,
+          -33.040227521136316
+        ],
+        "height": 45.42147452977896
+      },
+      {
+        "label": "Paseo salon",
+        "local": [
+          -9.269950910502766,
+          -9.255358762960084
+        ],
+        "geographic": [
+          -71.62894419058232,
+          -33.0402652296584
+        ],
+        "height": 48.369825166986836
+      }
     ],
     "tile": {
       "zoom": 15,
@@ -248,6 +336,18 @@
       "demHash": "sha256:c44446391e265cd270793a045982d0b0088797890b32dac719ae241068e860dc"
     },
     "source": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/9864/19573.png",
-    "exposedFootingCap": 0.82
+    "exposedFootingCap": 0.82,
+    "porchFloorRelativeToModel": -2.3,
+    "streetUphillGradeRelativeToModel": 5.2,
+    "modelDatumElevationMeters": 49.5,
+    "resampledGrid": {
+      "columns": 56,
+      "rows": 56,
+      "min": -24,
+      "max": 13,
+      "maxRoundingErrorMeters": 0.00028308811507571363,
+      "hash": "sha256:7551387c1f70f55700ed6958636946750409cb3c7f2351d0345bfafb628c7956"
+    },
+    "elevationBasis": "The model height is the mean of two lower Montealegre raw DEM samples rounded to 0.1 m. The garden door is set 1.2 m above the modeled bottom of its stair. The uphill sills follow the independent Montealegre west sample, with stepped spacing. The tile resolution smooths local paving and stairs. Vertical registration is approximate."
   }
 }

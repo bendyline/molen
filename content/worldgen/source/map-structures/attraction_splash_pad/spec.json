@@ -105,6 +105,32 @@
     "optimize": false
   },
   "importReason": "Preserve the shared-surface UVs, vertex tints and slender ironwork; the registered runtime LOD job derives the detail levels.",
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "packages/worldgen/scripts/attraction-splash-pad-model.mjs",
+    "export": "buildSplashPadSkyline",
+    "errorMeters": 1.6,
+    "surfaces": {
+      "rubber": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "metal": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "puddle": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85,
+        "metallic": 0
+      }
+    }
+  },
   "qaCameras": [
     {
       "name": "eye-30m",
@@ -153,10 +179,10 @@
     "neighborStyle": "molen.worldgen.generic.house"
   },
   "mesh": {
-    "triangles": 6846,
-    "vertices": 17014,
+    "triangles": 5938,
+    "vertices": 14878,
     "materials": 4,
-    "bytes": 697268,
-    "sha256": "sha256:2d5dc376279ae2e15f3309d20216e32997c0a4c536b772f30f41a8a53370cf5f"
+    "bytes": 609476,
+    "sha256": "sha256:3c3a5871e52927772368eeb0d6a4f1c01552914e05b2fe424fa3fef8d44360c8"
   }
 }

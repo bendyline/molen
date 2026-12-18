@@ -21,8 +21,13 @@ const types = JSON.parse(
 ).types;
 const spec = (suffix) => types[`molen.entities.aircraft.${suffix}`].components.aircraft.spec;
 
-it('covers every shipped aircraft and distinguishes sourced anchors from estimates', () => {
-  expect(performanceLedger.aircraft.map((p) => p.id).sort()).toEqual(Object.keys(types).sort());
+it('covers every aerodynamic aircraft and distinguishes sourced anchors from estimates', () => {
+  // Fictional guided craft have no wing or rotor to calibrate. Their speed, hover
+  // and brake contracts are exercised directly in santas-sleigh.test.mjs.
+  const aerodynamic = Object.keys(types).filter(
+    (id) => !types[id].components.aircraft.spec.guidedFlight,
+  );
+  expect(performanceLedger.aircraft.map((p) => p.id).sort()).toEqual(aerodynamic.sort());
   for (const p of performanceLedger.aircraft) {
     expect(performanceLedger.sources[p.reference.source].url).toMatch(/^https:\/\//);
     expect(p.reference.evidence).toBeTruthy();

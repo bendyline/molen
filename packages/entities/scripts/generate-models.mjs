@@ -232,6 +232,7 @@ function projectDocument(bundles) {
     scenes: {
       gallery: 'scenes/gallery.scene.json',
       aircraft: 'scenes/aircraft.scene.json',
+      'santas-sleigh': 'scenes/santas-sleigh.scene.json',
       vehicles: 'scenes/vehicles.scene.json',
       transit: 'scenes/transit.scene.json',
       fleet: 'scenes/fleet.scene.json',

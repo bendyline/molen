@@ -16,16 +16,16 @@ const plan = JSON.parse(
   ref = 'palette:#ffffff';
 const C = {
   concrete: rgb('c4bba3'),
-  steel: rgb('b6beb5'),
+  steel: rgb('bcbfbe'),
   red: rgb('a16b58'),
-  glass: rgb('657570'),
+  glass: rgb('87918f'),
   dark: rgb('49544f'),
 };
 const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_plain', roughness: 0.96, metallic: 0 },
   steel: { slot: 'trim', graph: 'metal_stainless_beadblasted', roughness: 0.81, metallic: 0.4 },
   red: { slot: 'trim', graph: 'metal_painted', roughness: 0.88, metallic: 0.12 },
-  glass: { slot: 'window', localRef: 'palette:#fffffe', roughness: 0.46, metallic: 0.07 },
+  glass: { slot: 'window', localRef: 'palette:#fffffe', roughness: 0.34, metallic: 0.12 },
   dark: { slot: 'trim', graph: 'metal_painted', roughness: 0.92, metallic: 0.08 },
 };
 const TAU = 2 * Math.PI,
@@ -105,8 +105,8 @@ function rod(o, s, a, b, r, d) {
 function piers(o, d) {
   const N = [4, 8, 12, 20][d],
     profile = [
-      [-4.2, -0.5],
-      [4.2, -0.5],
+      [-4.2, -1.35],
+      [4.2, -1.35],
       [7.8, 24.8],
       ...Array.from({ length: N + 1 }, (_, i) => {
         const x = 4.8 - (9.6 * i) / N;
@@ -178,7 +178,7 @@ function mezzanine(o, d) {
     [1.55, 1.55],
     [-1.55, 1.55],
   ];
-  prism(o, 'concrete', core, -0.45, 24.8);
+  prism(o, 'concrete', core, -0.8, 24.8);
   if (d > 0) {
     Q(
       o,
@@ -430,8 +430,8 @@ export const brasiliaTvTowerModel = {
     plan.geometryBasis,
     'Three exact2012 Daderot own CC0 originals individually inspected: already published Qualla DSC00092 first, two supplemental originals after bounded native category search. No government bare-PDM, attribution photo, stamps, copied texture or generated image used. Detached modern sculpture/art is excluded. Current structural forms represented with bounded cosmetic/equipment changes.',
     'Full original native triangle defines mezzanine perimeter/orientation; all three V supports with curved openings, glazed volume/structural soffit/roof, center ground access core, whole open steel lattice, lift/stair cage, observation and service decks, red/white mast and needle retained. Native imported18.09m height/min20m tags conflict; not used as whole-tower height. Operator confirms224m and75m observation deck.',
-    'Mezzanine25..32m section, V curves/foot positions/thickness, main lattice top154m, upper mast199m/224m and service deck85m are photographic estimates. Hidden basement/interiors, exact antenna/dish count and current fixture alterations are not reconstructed. Optical glass is average neutral glazing; no reflected photo environment baked.',
+    'Mezzanine25..32m section, V curves/foot positions/thickness, main lattice top154m, upper mast199m/224m and service deck85m are photographic estimates. Hidden basement/interiors, exact antenna/dish count and current fixture alterations are not reconstructed. Neutral-gray glazing and silver-gray lattice follow the three dated CC0 photographs. No reflected photo environment is baked.',
     'Lower detail levels reduce truss bays, supports curves, mullions and antenna fixtures while preserving triangular body, open base, narrow complete mast and principal decks. No square lattice or opaque cone substitute. Interior maintenance stairs approximate the externally visible switchback pattern.',
-    'Independent180m91x91 Terrariumfield and raw source tiles frozen before geometry; no flattened/fitted whole park ground. Model pier and access-core footings extend0.5m below datum; exact compatible live host terrain/contact unverified. Preview placement only, replaceFootprint=false. No fountain/market/plaza/landscape/paths/people/vehicles/signage/sculpture.',
+    'Independent180m91x91 Terrariumfield and raw source tiles frozen before geometry; no flattened/fitted whole park ground. The three pier bases extend to 1.35 m and the access core to 0.8 m below the approach datum. These visualization depths follow the range of the independent bare-earth samples. Preview placement only, replaceFootprint=false. No fountain/market/plaza/landscape/paths/people/vehicles/signage/sculpture.',
   ],
 };

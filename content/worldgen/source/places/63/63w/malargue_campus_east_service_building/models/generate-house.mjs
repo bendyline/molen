@@ -226,7 +226,7 @@ for (const model of authoredPlaceModels.filter(
       source: frame.sourceUrl,
       mapGeometrySource: 'map-frame.json',
       mapGeometryHash: hashEvidenceText(fs.readFileSync(path.join(dir, 'map-frame.json'))),
-      notes: frame.notes,
+      notes: model.geographicNotes ?? frame.notes,
     },
     sharedSurfaces: [...used]
       .filter(([, s]) => s.graph)

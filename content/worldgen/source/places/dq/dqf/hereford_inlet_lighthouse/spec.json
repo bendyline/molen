@@ -44,7 +44,9 @@
     "https://commons.wikimedia.org/wiki/File:Hereford_Inlet_Lighthouse_01.jpg",
     "https://commons.wikimedia.org/wiki/File:Hereford_Inlet_Lighthouse_04.jpg",
     "https://commons.wikimedia.org/wiki/File:Hereford_Inlet_Lighthouse_07.jpg",
-    "https://commons.wikimedia.org/wiki/File:Hereford_Inlet_Lighthouse_08.jpg"
+    "https://commons.wikimedia.org/wiki/File:Hereford_Inlet_Lighthouse_08.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hereford_Inlet_Lighthouse_10.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hereford_Inlet_Lighthouse_11.jpg"
   ],
   "stories": [
     {
@@ -52,7 +54,7 @@
       "url": "https://qualla.com/hereford-inlet-lighthouse/"
     }
   ],
-  "referenceInputHash": "8d4030c5ce57b97b4340725759bb30bd0bb52e210a4b7430332315cc02a435a7",
+  "referenceInputHash": "736a90f11f04ee299b6d62497ba9fe05be85006f620e168170bb6e4792bfd555",
   "sourceGeometry": {
     "module": "content/worldgen/source/places/dq/dqf/hereford_inlet_lighthouse/models/light-model.mjs"
   },
@@ -73,6 +75,12 @@
         "roughness": 0.9,
         "metallic": 0
       },
+      "towerSiding": {
+        "slot": "wall",
+        "graph": "wood_vertical",
+        "roughness": 0.9,
+        "metallic": 0
+      },
       "brick": {
         "slot": "foundation",
         "graph": "brick",
@@ -81,8 +89,8 @@
       },
       "roof": {
         "slot": "roof",
-        "graph": "slate",
-        "roughness": 0.89,
+        "graph": "shingle_cedar",
+        "roughness": 0.96,
         "metallic": 0
       },
       "trim": {
@@ -109,6 +117,12 @@
             "roughness": 0.9,
             "metallic": 0
           },
+          "towerSiding": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.9,
+            "metallic": 0
+          },
           "brick": {
             "slot": "foundation",
             "graph": "brick",
@@ -117,8 +131,8 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "slate",
-            "roughness": 0.89,
+            "graph": "shingle_cedar",
+            "roughness": 0.96,
             "metallic": 0
           },
           "trim": {
@@ -145,6 +159,12 @@
             "roughness": 0.9,
             "metallic": 0
           },
+          "towerSiding": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.9,
+            "metallic": 0
+          },
           "brick": {
             "slot": "foundation",
             "graph": "brick",
@@ -153,8 +173,8 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "slate",
-            "roughness": 0.89,
+            "graph": "shingle_cedar",
+            "roughness": 0.96,
             "metallic": 0
           },
           "trim": {
@@ -181,6 +201,12 @@
             "roughness": 0.9,
             "metallic": 0
           },
+          "towerSiding": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.9,
+            "metallic": 0
+          },
           "brick": {
             "slot": "foundation",
             "graph": "brick",
@@ -189,8 +215,8 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "slate",
-            "roughness": 0.89,
+            "graph": "shingle_cedar",
+            "roughness": 0.96,
             "metallic": 0
           },
           "trim": {
@@ -211,8 +237,9 @@
   },
   "portableCanonicalFallbacks": [
     "wood_weatherboard",
+    "wood_vertical",
     "brick",
-    "slate",
+    "shingle_cedar",
     "metal_painted"
   ],
   "fidelityTarget": "medium-fi",
@@ -345,12 +372,21 @@
       ]
     },
     {
-      "ref": "matgraph:molen.worldgen.material.slate",
-      "slot": "roof",
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "wall",
       "uv": "repeats",
       "repeatMeters": [
         1.5,
-        1.6
+        2
+      ]
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.shingle_cedar",
+      "slot": "roof",
+      "uv": "repeats",
+      "repeatMeters": [
+        1.8,
+        1.75
       ]
     },
     {
@@ -472,10 +508,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3220,
-    "vertices": 9660,
-    "materials": 5,
-    "bytes": 550448,
-    "sha256": "sha256:79526a837a587ae427a55b8d7f4e665947b6af648d5fa0bc2cad8fcfef61ac20"
+    "triangles": 4450,
+    "vertices": 13350,
+    "materials": 6,
+    "bytes": 722880,
+    "sha256": "sha256:457a3bca66e86ecefc88a85ef933b0aa1ca5e14b4220169fefd89c857fa83f1c"
   }
 }

@@ -1,8 +1,8 @@
 # Qualla compat — local 500 — completion progress
 
-**500 / 500 recorded complete.** The current readiness ledger shows 475 local approvals and 3 catalog reuses. 22 previously accepted entries still have evidence flagged in this snapshot.
+**500 / 500 recorded complete.** The current readiness ledger shows 471 local approvals and 3 catalog reuses. 26 previously accepted entries still have evidence flagged in this snapshot.
 
-480 targets have technical validation. 435 reference sets meet the public-domain Qualla imagery policy.
+476 targets have technical validation. 435 reference sets meet the public-domain Qualla imagery policy.
 
 Finish each model using Qualla photographs, current renders and story synchronization in the same authoring pass. Every structure catalog candidate and collection member remains assigned to the other device.
 
@@ -24,7 +24,7 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 12 | [Arctic and Antarctic Museum](https://qualla.com/arctic-and-antarctic-museum/) | Complete | All required evidence current |
 | 13 | [Canada Aviation and Space Museum](https://qualla.com/canada-aviation-and-space-museum/) | Complete | All required evidence current |
 | 14 | [Canterbury Museum, Christchurch](https://qualla.com/canterbury-museum-christchurch/) | In review | review-inputs-stale-or-missing; visual-review-missing-or-unbound; shared-surface-review-missing-or-unbound; medium-fi-fidelity-review-missing-or-unbound; geographic-review-missing-or-unbound; public-domain-fidelity-review-missing-or-unbound |
-| 15 | [San Carlos Convent](https://qualla.com/san-carlos-convent/) | Complete | All required evidence current |
+| 15 | [San Carlos Convent](https://qualla.com/san-carlos-convent/) | In review | geographic-review-missing-or-unbound |
 | 16 | [Minaret of Jam](https://qualla.com/minaret-of-jam/) | Complete | All required evidence current |
 | 17 | [Saint Catherine's Monastery](https://qualla.com/saint-catherine-s-monastery/) | Complete | All required evidence current |
 | 18 | [El Paso Museum of Art](https://qualla.com/el-paso-museum-of-art/) | Complete | All required evidence current |
@@ -80,7 +80,7 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 68 | [Basilica of Saint Servatius](https://qualla.com/basilica-of-saint-servatius/) | Complete | All required evidence current |
 | 69 | [Griffith Mansion](https://qualla.com/griffith-mansion/) | Complete | All required evidence current |
 | 70 | [Charters Towers Stock Exchange Arcade](https://qualla.com/charters-towers-stock-exchange-arcade/) | Complete | All required evidence current |
-| 71 | [Lima Art Museum](https://qualla.com/lima-art-museum/) | Complete | All required evidence current |
+| 71 | [Lima Art Museum](https://qualla.com/lima-art-museum/) | In review | geographic-review-missing-or-unbound |
 | 72 | [Bazaar of Tabriz](https://qualla.com/bazaar-of-tabriz/) | Complete | All required evidence current |
 | 73 | [Nan Hua Temple](https://qualla.com/nan-hua-temple/) | Complete | All required evidence current |
 | 74 | [Blackbeard's Castle](https://qualla.com/blackbeard-s-castle/) | Complete | All required evidence current |
@@ -104,7 +104,7 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 92 | [Kunsthistorisches Museum](https://qualla.com/kunsthistorisches-museum/) | Complete | All required evidence current |
 | 93 | [Royal Aviation Museum of Western Canada](https://qualla.com/royal-aviation-museum-of-western-canada/) | Complete | All required evidence current |
 | 94 | [Tivoli Theatre, Brisbane](https://qualla.com/tivoli-theatre-brisbane/) | Complete | All required evidence current |
-| 95 | [Larco Museum](https://qualla.com/larco-museum/) | Complete | All required evidence current |
+| 95 | [Larco Museum](https://qualla.com/larco-museum/) | In review | geographic-review-missing-or-unbound |
 | 96 | [Tehran Museum of Contemporary Art](https://qualla.com/tehran-museum-of-contemporary-art/) | Complete | All required evidence current |
 | 97 | [Gibran Museum](https://qualla.com/gibran-museum/) | Complete | All required evidence current |
 | 98 | [Sans-Souci Palace](https://qualla.com/sans-souci-palace/) | Complete | All required evidence current |
@@ -235,7 +235,7 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 223 | [Gothenburg opera house](https://qualla.com/gothenburg-opera-house/) | Complete | All required evidence current |
 | 224 | [Dodger Stadium](https://qualla.com/dodger-stadium/) | Complete | All required evidence current |
 | 225 | [Adelaide Gaol](https://qualla.com/adelaide-gaol/) | Complete | All required evidence current |
-| 226 | [Marquis of Sobremonte Provincial Historical Museum](https://qualla.com/marquis-of-sobremonte-provincial-historical-museum/) | Complete | All required evidence current |
+| 226 | [Marquis of Sobremonte Provincial Historical Museum](https://qualla.com/marquis-of-sobremonte-provincial-historical-museum/) | In review | geographic-review-missing-or-unbound |
 | 227 | [National Museum of India](https://qualla.com/national-museum-of-india/) | Complete | All required evidence current |
 | 228 | [Holy Trinity Cathedral, Addis Ababa](https://qualla.com/holy-trinity-cathedral-addis-ababa/) | Complete | All required evidence current |
 | 229 | [Wat Bang Phra](https://qualla.com/wat-bang-phra/) | Complete | All required evidence current |

@@ -1,17 +1,18 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.sir_thomas_brisbane_planetarium",
-  "inputHash": "sha256:972db3ae562562d086d0d61bf48015dda107f99cf7cfe011bda48f40a24fe5a9",
-  "sourceHash": "sha256:6e2d20a68cafa1af40781d29dace1b6b0a44da2bfbb1cc089743c4af6ab1abd4",
-  "runtimeHash": "sha256:1bbe02a15a5f4dd600e56dd5302b97d80e122291526e503f34d6874c80dc5243",
+  "inputHash": "sha256:092a62542a9bbf3375cba921e0cd2760f30a2009fc723b1f502e3135defdce86",
+  "sourceHash": "sha256:91603aa5d415b824e41e1b5e25b093f35ba8d5c3d47822fc907a29a698747bfc",
+  "runtimeHash": "sha256:69372cc750a9510798cd6d98ef7467baebb06856b336ab903a2cbf6762955985",
   "reviewGroundY": -3.25,
-  "fixtureHash": "sha256:7602608105f3d55798b8e573ee16fbb6b58dd3c8834f0a9e3ba65a3b00360afa",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:2e9fbe9826fcfd8205ab2bbc2bd55a723702fe784f3500d3f40e65fd46929511",
   "footprintLabel": "Whole planetarium native51-vertex multilobed plan and original western entry",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
   "targetOnly": true,
-  "placementHash": "sha256:da1e2e2010482f394a9e40801f3cc8c6e90a0279bed949a37bf46eaaa01d0c5a",
+  "placementHash": "sha256:c951129a9b608f7ab4031865981ba6472b1547029dc665a39785c25283b7c72d",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.concrete_plain": {
       "path": "materials/concrete_plain.matgraph.json",
@@ -37,7 +38,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:75b059ad3670d1ef0457864574bf763389fdd6d5f0b8662e378bd1e6e591f4d9",
+      "hash": "sha256:8e0ff92158b52fdf84c63697068c771471b36167160d52b56e03383b4a1cdcb5",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -47,41 +48,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "sir-thomas-brisbane-planetarium",
         "position": [
+          -60.32670848816633,
           0,
-          0,
-          0
+          -60.67950104409829
         ],
-        "heading": -1.62936205176055,
+        "heading": 0,
         "meshes": 6,
         "triangles": 12976,
         "bounds": {
           "min": [
-            -17.478510277636406,
-            -3.4000000953674316,
-            -19.994876988465492
+            -15.390833549201488,
+            -2.4200000762939453,
+            -19.511780249420553
           ],
           "max": [
-            24.82514258680618,
-            11.5,
-            26.635916224628367
+            23.927441902458668,
+            12.479999542236328,
+            25.55474425619468
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -15.390835027767944,
+            -2.4200000953674317,
+            -19.511780272760426
+          ],
+          "max": [
+            23.927444160341324,
+            12.48,
+            25.554745371185092
           ]
         },
         "reviewGroundY": -3.25,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "032ef06f-d64c-43f7-8caf-9082fc788bf7",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "d7903a61-009f-4f6f-84b4-b2a32c6fedb4",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "7ff83d4c-65f0-4150-abf9-b7c30935ae42",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "17aea19a-d849-4218-916a-758aaf76609c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "28261f69-8fe4-4cd4-9efe-c4700322a1d4"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2edf4a18-edd6-4401-acc0-f550c4e0d2d6",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "ca2c88ef-2e93-4d69-a9c5-9ae0dc94f41d",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "763a619d-8296-4394-b482-64c2eb2c666f",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "e844b7f7-4e1c-46cc-88c9-b10833d60627",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "39fea5c9-791e-48ca-8b84-19570c6830ca"
         },
         "loads": [
           "molen.worldgen.structure.sir_thomas_brisbane_planetarium"
         ],
         "selectionBounds": [
-          152.9756247553387,
-          -27.47686339246556,
-          152.97821680936715,
-          -27.474563705338326
+          152.97630996169764,
+          -27.47631830357372,
+          152.97760598871184,
+          -27.47516846032136
         ],
         "terrainSamples": [
           {
@@ -112,7 +125,7 @@
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:2e27b6f1e6e0ac49462cabfd1e558bb880322b5313c4ba267296ea3f1d15e0ba",
+      "hash": "sha256:f9fda48ab709e641b668173ac1e381940f8437506a401cf04657e9ddfcb5b0ce",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -122,41 +135,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "sir-thomas-brisbane-planetarium",
         "position": [
+          -60.32670848816633,
           0,
-          0,
-          0
+          -60.67950104409829
         ],
-        "heading": -1.62936205176055,
+        "heading": 0,
         "meshes": 6,
         "triangles": 12976,
         "bounds": {
           "min": [
-            -17.478510277636406,
-            -3.4000000953674316,
-            -19.994876988465492
+            -15.390833549201488,
+            -2.4200000762939453,
+            -19.511780249420553
           ],
           "max": [
-            24.82514258680618,
-            11.5,
-            26.635916224628367
+            23.927441902458668,
+            12.479999542236328,
+            25.55474425619468
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -15.390835027767944,
+            -2.4200000953674317,
+            -19.511780272760426
+          ],
+          "max": [
+            23.927444160341324,
+            12.48,
+            25.554745371185092
           ]
         },
         "reviewGroundY": -3.25,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "032ef06f-d64c-43f7-8caf-9082fc788bf7",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "d7903a61-009f-4f6f-84b4-b2a32c6fedb4",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "7ff83d4c-65f0-4150-abf9-b7c30935ae42",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "17aea19a-d849-4218-916a-758aaf76609c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "28261f69-8fe4-4cd4-9efe-c4700322a1d4"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2edf4a18-edd6-4401-acc0-f550c4e0d2d6",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "ca2c88ef-2e93-4d69-a9c5-9ae0dc94f41d",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "763a619d-8296-4394-b482-64c2eb2c666f",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "e844b7f7-4e1c-46cc-88c9-b10833d60627",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "39fea5c9-791e-48ca-8b84-19570c6830ca"
         },
         "loads": [
           "molen.worldgen.structure.sir_thomas_brisbane_planetarium"
         ],
         "selectionBounds": [
-          152.9756247553387,
-          -27.47686339246556,
-          152.97821680936715,
-          -27.474563705338326
+          152.97630996169764,
+          -27.47631830357372,
+          152.97760598871184,
+          -27.47516846032136
         ],
         "terrainSamples": [
           {
@@ -187,7 +212,7 @@
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:17cc4a374c7067915fc8d833718dee218eb0923727e448588a35190ab483edcb",
+      "hash": "sha256:bf8fda4fec375d3a5cceb9afea66294454401e5a6c17e18aca8278703c2b6cfb",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -197,41 +222,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "sir-thomas-brisbane-planetarium",
         "position": [
+          -60.32670848816633,
           0,
-          0,
-          0
+          -60.67950104409829
         ],
-        "heading": -1.62936205176055,
+        "heading": 0,
         "meshes": 6,
         "triangles": 12976,
         "bounds": {
           "min": [
-            -17.478510277636406,
-            -3.4000000953674316,
-            -19.994876988465492
+            -15.390833549201488,
+            -2.4200000762939453,
+            -19.511780249420553
           ],
           "max": [
-            24.82514258680618,
-            11.5,
-            26.635916224628367
+            23.927441902458668,
+            12.479999542236328,
+            25.55474425619468
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -15.390835027767944,
+            -2.4200000953674317,
+            -19.511780272760426
+          ],
+          "max": [
+            23.927444160341324,
+            12.48,
+            25.554745371185092
           ]
         },
         "reviewGroundY": -3.25,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "032ef06f-d64c-43f7-8caf-9082fc788bf7",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "d7903a61-009f-4f6f-84b4-b2a32c6fedb4",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "7ff83d4c-65f0-4150-abf9-b7c30935ae42",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "17aea19a-d849-4218-916a-758aaf76609c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "28261f69-8fe4-4cd4-9efe-c4700322a1d4"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2edf4a18-edd6-4401-acc0-f550c4e0d2d6",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "ca2c88ef-2e93-4d69-a9c5-9ae0dc94f41d",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "763a619d-8296-4394-b482-64c2eb2c666f",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "e844b7f7-4e1c-46cc-88c9-b10833d60627",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "39fea5c9-791e-48ca-8b84-19570c6830ca"
         },
         "loads": [
           "molen.worldgen.structure.sir_thomas_brisbane_planetarium"
         ],
         "selectionBounds": [
-          152.9756247553387,
-          -27.47686339246556,
-          152.97821680936715,
-          -27.474563705338326
+          152.97630996169764,
+          -27.47631830357372,
+          152.97760598871184,
+          -27.47516846032136
         ],
         "terrainSamples": [
           {
@@ -262,7 +299,7 @@
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:54af356f04f4431ef001f8c6b877e0e8c54e7bda01c03d26c74e25a976def7d4",
+      "hash": "sha256:7fba0cf917472e8e613fe023aecc11dad44d6e900cd756b479022a61638b14ab",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -272,41 +309,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "sir-thomas-brisbane-planetarium",
         "position": [
+          -60.32670848816633,
           0,
-          0,
-          0
+          -60.67950104409829
         ],
-        "heading": -1.62936205176055,
+        "heading": 0,
         "meshes": 6,
         "triangles": 12976,
         "bounds": {
           "min": [
-            -17.478510277636406,
-            -3.4000000953674316,
-            -19.994876988465492
+            -15.390833549201488,
+            -2.4200000762939453,
+            -19.511780249420553
           ],
           "max": [
-            24.82514258680618,
-            11.5,
-            26.635916224628367
+            23.927441902458668,
+            12.479999542236328,
+            25.55474425619468
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -15.390835027767944,
+            -2.4200000953674317,
+            -19.511780272760426
+          ],
+          "max": [
+            23.927444160341324,
+            12.48,
+            25.554745371185092
           ]
         },
         "reviewGroundY": -3.25,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "032ef06f-d64c-43f7-8caf-9082fc788bf7",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "d7903a61-009f-4f6f-84b4-b2a32c6fedb4",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "7ff83d4c-65f0-4150-abf9-b7c30935ae42",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "17aea19a-d849-4218-916a-758aaf76609c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "28261f69-8fe4-4cd4-9efe-c4700322a1d4"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2edf4a18-edd6-4401-acc0-f550c4e0d2d6",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "ca2c88ef-2e93-4d69-a9c5-9ae0dc94f41d",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "763a619d-8296-4394-b482-64c2eb2c666f",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "e844b7f7-4e1c-46cc-88c9-b10833d60627",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "39fea5c9-791e-48ca-8b84-19570c6830ca"
         },
         "loads": [
           "molen.worldgen.structure.sir_thomas_brisbane_planetarium"
         ],
         "selectionBounds": [
-          152.9756247553387,
-          -27.47686339246556,
-          152.97821680936715,
-          -27.474563705338326
+          152.97630996169764,
+          -27.47631830357372,
+          152.97760598871184,
+          -27.47516846032136
         ],
         "terrainSamples": [
           {
@@ -337,7 +386,7 @@
     },
     {
       "path": "shots/shared/whole-native-three-region-building-and-both-domes.png",
-      "hash": "sha256:e8d61652faba3da5df59e8d8b8f42da781aea915e190eb4e54122001c35d3017",
+      "hash": "sha256:36234b6e878f0107ce4aa8b1332a89a36450b7a5ed0999a6aaf53264a2edbf81",
       "camera": {
         "name": "whole-native-three-region-building-and-both-domes",
         "position": [
@@ -356,41 +405,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "sir-thomas-brisbane-planetarium",
         "position": [
+          -60.32670848816633,
           0,
-          0,
-          0
+          -60.67950104409829
         ],
-        "heading": -1.62936205176055,
+        "heading": 0,
         "meshes": 6,
         "triangles": 12976,
         "bounds": {
           "min": [
-            -17.478510277636406,
-            -3.4000000953674316,
-            -19.994876988465492
+            -15.390833549201488,
+            -2.4200000762939453,
+            -19.511780249420553
           ],
           "max": [
-            24.82514258680618,
-            11.5,
-            26.635916224628367
+            23.927441902458668,
+            12.479999542236328,
+            25.55474425619468
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -15.390835027767944,
+            -2.4200000953674317,
+            -19.511780272760426
+          ],
+          "max": [
+            23.927444160341324,
+            12.48,
+            25.554745371185092
           ]
         },
         "reviewGroundY": -3.25,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "032ef06f-d64c-43f7-8caf-9082fc788bf7",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "d7903a61-009f-4f6f-84b4-b2a32c6fedb4",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "7ff83d4c-65f0-4150-abf9-b7c30935ae42",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "17aea19a-d849-4218-916a-758aaf76609c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "28261f69-8fe4-4cd4-9efe-c4700322a1d4"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2edf4a18-edd6-4401-acc0-f550c4e0d2d6",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "ca2c88ef-2e93-4d69-a9c5-9ae0dc94f41d",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "763a619d-8296-4394-b482-64c2eb2c666f",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "e844b7f7-4e1c-46cc-88c9-b10833d60627",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "39fea5c9-791e-48ca-8b84-19570c6830ca"
         },
         "loads": [
           "molen.worldgen.structure.sir_thomas_brisbane_planetarium"
         ],
         "selectionBounds": [
-          152.9756247553387,
-          -27.47686339246556,
-          152.97821680936715,
-          -27.474563705338326
+          152.97630996169764,
+          -27.47631830357372,
+          152.97760598871184,
+          -27.47516846032136
         ],
         "terrainSamples": [
           {
@@ -421,7 +482,7 @@
     },
     {
       "path": "shots/shared/curved-auditorium-and-open-cantilever-undercroft.png",
-      "hash": "sha256:69f030a78fb972422ee633b4063a9b9c45b1f2adcd2f38b9b9d10c82e08d80d2",
+      "hash": "sha256:39ffb6e2f43e350231077dd961a19a0e7f4282da506130015391f0e59391e84b",
       "camera": {
         "name": "curved-auditorium-and-open-cantilever-undercroft",
         "position": [
@@ -440,41 +501,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "sir-thomas-brisbane-planetarium",
         "position": [
+          -60.32670848816633,
           0,
-          0,
-          0
+          -60.67950104409829
         ],
-        "heading": -1.62936205176055,
+        "heading": 0,
         "meshes": 6,
         "triangles": 12976,
         "bounds": {
           "min": [
-            -17.478510277636406,
-            -3.4000000953674316,
-            -19.994876988465492
+            -15.390833549201488,
+            -2.4200000762939453,
+            -19.511780249420553
           ],
           "max": [
-            24.82514258680618,
-            11.5,
-            26.635916224628367
+            23.927441902458668,
+            12.479999542236328,
+            25.55474425619468
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -15.390835027767944,
+            -2.4200000953674317,
+            -19.511780272760426
+          ],
+          "max": [
+            23.927444160341324,
+            12.48,
+            25.554745371185092
           ]
         },
         "reviewGroundY": -3.25,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "032ef06f-d64c-43f7-8caf-9082fc788bf7",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "d7903a61-009f-4f6f-84b4-b2a32c6fedb4",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "7ff83d4c-65f0-4150-abf9-b7c30935ae42",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "17aea19a-d849-4218-916a-758aaf76609c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "28261f69-8fe4-4cd4-9efe-c4700322a1d4"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2edf4a18-edd6-4401-acc0-f550c4e0d2d6",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "ca2c88ef-2e93-4d69-a9c5-9ae0dc94f41d",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "763a619d-8296-4394-b482-64c2eb2c666f",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "e844b7f7-4e1c-46cc-88c9-b10833d60627",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "39fea5c9-791e-48ca-8b84-19570c6830ca"
         },
         "loads": [
           "molen.worldgen.structure.sir_thomas_brisbane_planetarium"
         ],
         "selectionBounds": [
-          152.9756247553387,
-          -27.47686339246556,
-          152.97821680936715,
-          -27.474563705338326
+          152.97630996169764,
+          -27.47631830357372,
+          152.97760598871184,
+          -27.47516846032136
         ],
         "terrainSamples": [
           {
@@ -505,7 +578,7 @@
     },
     {
       "path": "shots/shared/ribbed-observatory-raised-shutter-and-open-curved-access.png",
-      "hash": "sha256:d2780a17f5dd06e6033925cda7b4e1c6eebab94db09594ac52f3af9fa39e910b",
+      "hash": "sha256:176963a4fc6e716cec151064fc7329280ca887ff3ce0bb9f6954caa6f9e15812",
       "camera": {
         "name": "ribbed-observatory-raised-shutter-and-open-curved-access",
         "position": [
@@ -524,41 +597,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "sir-thomas-brisbane-planetarium",
         "position": [
+          -60.32670848816633,
           0,
-          0,
-          0
+          -60.67950104409829
         ],
-        "heading": -1.62936205176055,
+        "heading": 0,
         "meshes": 6,
         "triangles": 12976,
         "bounds": {
           "min": [
-            -17.478510277636406,
-            -3.4000000953674316,
-            -19.994876988465492
+            -15.390833549201488,
+            -2.4200000762939453,
+            -19.511780249420553
           ],
           "max": [
-            24.82514258680618,
-            11.5,
-            26.635916224628367
+            23.927441902458668,
+            12.479999542236328,
+            25.55474425619468
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -15.390835027767944,
+            -2.4200000953674317,
+            -19.511780272760426
+          ],
+          "max": [
+            23.927444160341324,
+            12.48,
+            25.554745371185092
           ]
         },
         "reviewGroundY": -3.25,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "032ef06f-d64c-43f7-8caf-9082fc788bf7",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "d7903a61-009f-4f6f-84b4-b2a32c6fedb4",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "7ff83d4c-65f0-4150-abf9-b7c30935ae42",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "17aea19a-d849-4218-916a-758aaf76609c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "28261f69-8fe4-4cd4-9efe-c4700322a1d4"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2edf4a18-edd6-4401-acc0-f550c4e0d2d6",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "ca2c88ef-2e93-4d69-a9c5-9ae0dc94f41d",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "763a619d-8296-4394-b482-64c2eb2c666f",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "e844b7f7-4e1c-46cc-88c9-b10833d60627",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "39fea5c9-791e-48ca-8b84-19570c6830ca"
         },
         "loads": [
           "molen.worldgen.structure.sir_thomas_brisbane_planetarium"
         ],
         "selectionBounds": [
-          152.9756247553387,
-          -27.47686339246556,
-          152.97821680936715,
-          -27.474563705338326
+          152.97630996169764,
+          -27.47631830357372,
+          152.97760598871184,
+          -27.47516846032136
         ],
         "terrainSamples": [
           {
@@ -589,7 +674,7 @@
     },
     {
       "path": "shots/shared/mapped-entrance-foyer-roof-and-complete-service-jogs.png",
-      "hash": "sha256:39e0ea53f06f5ad20d0cc06db75bbddf77d64bbfbbe544d5c4ab30891b57d577",
+      "hash": "sha256:734429f85596369613d14942c050a7799c7cc042e97305ff4d52a6d77d2848b9",
       "camera": {
         "name": "mapped-entrance-foyer-roof-and-complete-service-jogs",
         "position": [
@@ -608,41 +693,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "sir-thomas-brisbane-planetarium",
         "position": [
+          -60.32670848816633,
           0,
-          0,
-          0
+          -60.67950104409829
         ],
-        "heading": -1.62936205176055,
+        "heading": 0,
         "meshes": 6,
         "triangles": 12976,
         "bounds": {
           "min": [
-            -17.478510277636406,
-            -3.4000000953674316,
-            -19.994876988465492
+            -15.390833549201488,
+            -2.4200000762939453,
+            -19.511780249420553
           ],
           "max": [
-            24.82514258680618,
-            11.5,
-            26.635916224628367
+            23.927441902458668,
+            12.479999542236328,
+            25.55474425619468
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -15.390835027767944,
+            -2.4200000953674317,
+            -19.511780272760426
+          ],
+          "max": [
+            23.927444160341324,
+            12.48,
+            25.554745371185092
           ]
         },
         "reviewGroundY": -3.25,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "032ef06f-d64c-43f7-8caf-9082fc788bf7",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "d7903a61-009f-4f6f-84b4-b2a32c6fedb4",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "7ff83d4c-65f0-4150-abf9-b7c30935ae42",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "17aea19a-d849-4218-916a-758aaf76609c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "28261f69-8fe4-4cd4-9efe-c4700322a1d4"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2edf4a18-edd6-4401-acc0-f550c4e0d2d6",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "ca2c88ef-2e93-4d69-a9c5-9ae0dc94f41d",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "763a619d-8296-4394-b482-64c2eb2c666f",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "e844b7f7-4e1c-46cc-88c9-b10833d60627",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "39fea5c9-791e-48ca-8b84-19570c6830ca"
         },
         "loads": [
           "molen.worldgen.structure.sir_thomas_brisbane_planetarium"
         ],
         "selectionBounds": [
-          152.9756247553387,
-          -27.47686339246556,
-          152.97821680936715,
-          -27.474563705338326
+          152.97630996169764,
+          -27.47631830357372,
+          152.97760598871184,
+          -27.47516846032136
         ],
         "terrainSamples": [
           {
@@ -673,7 +770,7 @@
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:a5f9556b673a3b84f5de8807873127af09c4e91225f6132e16d75d2f76d78a75",
+      "hash": "sha256:6fe800b9700eeaff6319fc0abf5f148b552e7be1b56013cdfa2d568c377e03a0",
       "camera": {
         "name": "placement",
         "placement": true
@@ -683,41 +780,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "sir-thomas-brisbane-planetarium",
         "position": [
+          -60.32670848816633,
           0,
-          0,
-          0
+          -60.67950104409829
         ],
-        "heading": -1.62936205176055,
+        "heading": 0,
         "meshes": 6,
         "triangles": 12976,
         "bounds": {
           "min": [
-            -17.478510277636406,
-            -3.4000000953674316,
-            -19.994876988465492
+            -15.390833549201488,
+            -2.4200000762939453,
+            -19.511780249420553
           ],
           "max": [
-            24.82514258680618,
-            11.5,
-            26.635916224628367
+            23.927441902458668,
+            12.479999542236328,
+            25.55474425619468
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -15.390835027767944,
+            -2.4200000953674317,
+            -19.511780272760426
+          ],
+          "max": [
+            23.927444160341324,
+            12.48,
+            25.554745371185092
           ]
         },
         "reviewGroundY": -3.25,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "032ef06f-d64c-43f7-8caf-9082fc788bf7",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "d7903a61-009f-4f6f-84b4-b2a32c6fedb4",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "7ff83d4c-65f0-4150-abf9-b7c30935ae42",
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "17aea19a-d849-4218-916a-758aaf76609c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "28261f69-8fe4-4cd4-9efe-c4700322a1d4"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "2edf4a18-edd6-4401-acc0-f550c4e0d2d6",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "ca2c88ef-2e93-4d69-a9c5-9ae0dc94f41d",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "763a619d-8296-4394-b482-64c2eb2c666f",
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "e844b7f7-4e1c-46cc-88c9-b10833d60627",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "39fea5c9-791e-48ca-8b84-19570c6830ca"
         },
         "loads": [
           "molen.worldgen.structure.sir_thomas_brisbane_planetarium"
         ],
         "selectionBounds": [
-          152.9756247553387,
-          -27.47686339246556,
-          152.97821680936715,
-          -27.474563705338326
+          152.97630996169764,
+          -27.47631830357372,
+          152.97760598871184,
+          -27.47516846032136
         ],
         "terrainSamples": [
           {

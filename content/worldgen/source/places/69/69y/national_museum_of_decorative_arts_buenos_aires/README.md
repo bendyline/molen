@@ -16,4 +16,6 @@ Detached garden monuments, gate, neighboring buildings and interiors are outside
 
 The original independent terrain is preserved. Vertical registration is an approximate source-ground fit.
 
-Build: `node content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/models/generate-palace.mjs`. Add `--check` to verify exact regeneration. 15551 triangles; 5 materials; no embedded photographs.
+The garden elevation is placed on the northwest end facing the mapped formal garden. The open terrain establishes the portico datum, while the exact garden path elevation remains pending. The current placement is an undated preview of the documented exterior.
+
+Build: `node content/worldgen/source/places/69/69y/national_museum_of_decorative_arts_buenos_aires/models/generate-palace.mjs`. Add `--check` to verify exact regeneration. 15471 triangles; 5 materials; no embedded photographs.

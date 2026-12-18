@@ -1,6 +1,6 @@
 # ESMA Museum and Site of Memory
 
-The former ESMA Officers’ Quarters in July 2013, with brick-pier porch, tile roofs and open courts.
+The preserved ESMA Officers’ Quarters with its brick-pier porch, tile roofs, rear courts and the present museum’s removable front and rear glazing.
 
 ![Molen preview](preview.png)
 
@@ -8,12 +8,10 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 - [ESMA Museum and Site of Memory](https://qualla.com/navy-petty-officers-school/)
 
-The modern mapped main-building envelope is used for the July 2013 exterior. The entrance porch projection, roof sections, wing heights, bay spacing and southeast assignment of the low rear arm are visual estimates.
+OpenStreetMap way 219731998 fixes the Officers’ Quarters outline. The 2017 city aerial shows both rear courts and a terracotta pitched covering on all three arms. The roof heights, entry steps and individual bay dimensions remain architectural estimates.
 
-The two 2013 photographs establish the material palette and the distinction between the low arm and the three-storey wings. Main avenue elevation details are reconstructed from the written record.
+Celesterrr and Camilo Del Cerro document the contemporary open entrance screen over the preserved brick-and-plaster elevation. The screen’s rear offsets and side returns are shallow generic estimates. The commemorative artwork and the rest of the former naval campus are outside the model’s exterior scope.
 
-The original 128-meter elevation field remains unchanged. Ground contact, the approach steps and the exposure of the textured base are estimates at the original provider resolution.
+The museum documents a reversible glass-and-steel structure in the south court. The 12 m published height is interpreted above the court surface, and the 5 m by 4 m design and framing simplify the limited open evidence. The original 128 m terrain field supplies approximate source-grade contact.
 
-The model depicts the exterior before the 2014–2015 exhibit works. Its date range applies to the represented 2013 state.
-
-Build: `node content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/models/generate-esma.mjs`. Add `--check` to verify exact regeneration. 4742 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/69/69y/esma_museum_and_site_of_memory/models/generate-esma.mjs`. Add `--check` to verify exact regeneration. 6384 triangles; 8 materials; no embedded photographs.

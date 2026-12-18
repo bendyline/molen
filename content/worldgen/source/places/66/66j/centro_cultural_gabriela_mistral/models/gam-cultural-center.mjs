@@ -1,186 +1,219 @@
-/** Two occupied GAM volumes beneath a spanning canopy and a perforated steel skin. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import site from '../site-controls.json' with { type: 'json' };
 
 export const surfaces = {
-  ground: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.89, metallic: 0 },
-  steel: { graph: 'metal_painted', slot: 'wall', roughness: 0.86, metallic: 0.16 },
-  roof: { graph: 'membrane', slot: 'roof', roughness: 0.83, metallic: 0.07 },
-  trim: { graph: 'metal_painted', slot: 'trim', roughness: 0.58, metallic: 0.18 },
-  glass: { localRef: 'palette:#ffffff', slot: 'window', roughness: 0.27, metallic: 0.16 },
+  ground: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.9, metallic: 0 },
+  steel: { graph: 'metal_painted', slot: 'wall', roughness: 0.85, metallic: 0.15 },
+  roof: { graph: 'metal_painted', slot: 'roof', roughness: 0.79, metallic: 0.13 },
+  trim: { graph: 'metal_painted', slot: 'trim', roughness: 0.63, metallic: 0.16 },
+  glass: { localRef: 'palette:#ffffff', slot: 'window', roughness: 0.28, metallic: 0.14 },
+  solar: { localRef: 'palette:#ffffff', name: 'solar', slot: 'roof', roughness: 0.37, metallic: 0.19 },
 };
-const corten = [0.526, 0.283, 0.179];
-const orange = [0.582, 0.291, 0.17];
-const dark = [0.285, 0.267, 0.224];
-const stone = [0.601, 0.592, 0.539];
-const glass = [0.192, 0.333, 0.356];
-const shade = [0.386, 0.437, 0.407];
-const ash = [0.546, 0.438, 0.327];
-const tint = (color, m) => color.map((v) => v * m);
 
-function face(out, slot, p, color) {
-  quad(out, slot, p, normalFor(...p.slice(0, 3)), color);
+const concrete = [0.50, 0.50, 0.47];
+const paving = [0.42, 0.42, 0.40];
+const umber = [0.26, 0.112, 0.061];
+const rust = [0.34, 0.16, 0.085];
+const dark = [0.072, 0.076, 0.075];
+const roof = [0.165, 0.177, 0.172];
+const soffit = [0.107, 0.094, 0.077];
+const glass = [0.225, 0.287, 0.275];
+const lights = [0.64, 0.62, 0.54];
+const solar = [0.050, 0.071, 0.099];
+const scaleColor = (color, multiplier) => color.map((value) => value * multiplier);
+
+const peakHeight = 18.15;
+const slope = Math.tan((5 * Math.PI) / 180);
+const roofHeight = (z) => peakHeight - slope * Math.abs(z);
+const roofBottom = (z) => roofHeight(z) - 0.57;
+const plazaWest = -13;
+const plazaEast = 13;
+
+function face(out, slot, points, color) {
+  const normal = normalFor(...points.slice(0, 3));
+  if (points.length === 3) {
+    out.addTriangle(slot, 'palette:#ffffff', points, normal, [[0, 0], [1, 0], [1, 1]], color);
+  } else {
+    quad(out, slot, points, normal, color);
+  }
 }
 
-function screen(out, a, b, y0, y1, tier, seed) {
-  const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  const n =
-    tier === 'skyline'
-      ? 4
-      : tier === 'district'
-        ? Math.round(length / 5.65)
-        : Math.round(length / 3.35);
-  const rows = tier === 'skyline' ? 2 : tier === 'district' ? 4 : 6;
-  const point = (t, y) => [a[0] + (b[0] - a[0]) * t, y, a[1] + (b[1] - a[1]) * t];
-  const pane = (u, v, lo, hi, color) =>
-    face(out, 'steel', [point(u, lo), point(v, lo), point(v, hi), point(u, hi)], color);
-  for (let i = 0; i < n; i++) {
-    const left = i / n,
-      right = (i + 1) / n;
-    for (let row = 0; row < rows; row++) {
-      const bottom = y0 + ((y1 - y0) * row) / rows;
-      const top = y0 + ((y1 - y0) * (row + 1)) / rows;
-      const pattern = (seed + row * 5 + i * 9) % 13;
-      const color = tint(pattern < 7 ? corten : orange, 0.86 + 0.032 * (pattern % 7));
-      if (tier === 'skyline' || pattern < 2) {
-        pane(left, right, bottom, top, color);
-        continue;
-      }
-      const center = (left + right) / 2;
-      const width = (right - left) * (pattern < 5 ? 0.33 : 0.23);
-      const height = (top - bottom) * (pattern < 6 ? 0.29 : 0.2);
-      const middle = (bottom + top) / 2;
-      pane(left, right, bottom, middle - height, color);
-      pane(left, right, middle + height, top, color);
-      pane(left, center - width, middle - height, middle + height, color);
-      pane(center + width, right, middle - height, middle + height, color);
+function horizontal(x0, x1, z0, z1, height) {
+  return [[x0, height(z0), z0], [x0, height(z1), z1], [x1, height(z1), z1], [x1, height(z0), z0]];
+}
+
+function deck(out, control) {
+  for (const triangle of control.pavingTriangles) {
+    face(out, 'ground', triangle.map(([x, z]) => [x, 0, z]), paving);
+  }
+  const [left, start, right, end] = site.centralApproach;
+  face(out, 'ground', horizontal(left, right, start, end, () => 0.008), paving);
+}
+
+function canopy(out, tier, control) {
+  for (const triangle of control.roofTriangles) {
+    face(out, 'roof', triangle.map(([x, z]) => [x, roofHeight(z), z]), roof);
+    face(out, 'trim', triangle.toReversed().map(([x, z]) => [x, roofBottom(z), z]), soffit);
+  }
+  for (const [index, [x, z]] of control.roofRim.entries()) {
+    const [right, far] = control.roofRim[(index + 1) % control.roofRim.length];
+    const lower = 0.4;
+    face(out, 'steel', [[x, roofBottom(z) - lower, z], [right, roofBottom(far) - lower, far],
+      [right, roofHeight(far), far], [x, roofHeight(z), z]], scaleColor(umber, 0.90 + 0.025 * (index % 7)));
+  }
+  const primarySupports = [[-70, 17.7], [-49, 19.1], [-27, 19.1], [-13.7, 19.1], [13.7, 19.1], [32, 19.0], [52, 18.8], [71, 16.9],
+    [-68, -17.9], [-40, -17.9], [-13.7, -16], [13.7, -16], [40, -17.8], [72, -16.8]];
+  for (const [x, z] of primarySupports) {
+    const width = Math.abs(x) > 68 ? 0.48 : 0.57;
+    box(out, 'ground', [x - width, 0.002, z - width], [x + width, roofBottom(z), z + width], concrete);
+  }
+  if (tier === 'skyline') return;
+
+  for (const x of [-64, -55, -46, -37, -28, -19, -10, -1, 8, 17, 26, 35, 44, 53, 62, 70]) {
+    for (const z of [-16.8, 17.4]) {
+      const y = roofBottom(z);
+      box(out, 'trim', [x - 3.9, y - 0.42, z - 0.11], [x + 3.9, y + 0.24, z + 0.11], dark);
+    }
+  }
+  for (const x of [-8.1, 6.1]) {
+    for (const z of [-3.3, 5.2]) {
+      face(out, 'trim', horizontal(x - 1.22, x + 1.22, z - 1.2, z + 1.2, (depth) => roofBottom(depth) - 0.027).toReversed(), lights);
     }
   }
 }
 
-function curtain(out, a, b, y0, y1, tier, seed) {
-  const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  const bays =
-    tier === 'skyline' ? 3 : Math.max(4, Math.round(length / (tier === 'master' ? 3.1 : 6.7)));
-  const point = (t, y, step = 0) => [
-    a[0] + (b[0] - a[0]) * t - ((b[1] - a[1]) * step) / length,
-    y,
-    a[1] + (b[1] - a[1]) * t + ((b[0] - a[0]) * step) / length,
-  ];
-  for (let i = 0; i < bays; i++) {
-    const u = i / bays,
-      v = (i + 1) / bays;
-    face(
-      out,
-      'glass',
-      [point(u, y0), point(v, y0), point(v, y1), point(u, y1)],
-      tint(glass, 0.91 + ((seed + i) % 9) * 0.039),
-    );
+function pointOn(a, b, fraction, y) {
+  return [a[0] + (b[0] - a[0]) * fraction, y, a[1] + (b[1] - a[1]) * fraction];
+}
+
+function pane(out, slot, a, b, u, v, bottom, top, tone) {
+  face(out, slot, [pointOn(a, b, u, bottom), pointOn(a, b, v, bottom), pointOn(a, b, v, top), pointOn(a, b, u, top)], tone);
+}
+
+function diagonal(out, slot, a, b, u, v, low, high, width, tone) {
+  face(out, slot, [pointOn(a, b, u, low - width), pointOn(a, b, v, high - width), pointOn(a, b, v, high + width), pointOn(a, b, u, low + width)], tone);
+}
+
+function glazedWall(out, a, b, start, tier, braced) {
+  const span = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const bays = tier === 'skyline' ? 4 : Math.max(5, Math.round(span / (tier === 'district' ? 5.8 : 3.65)));
+  const upper = 16.08;
+  for (let bay = 0; bay < bays; bay++) {
+    const left = bay / bays;
+    const right = (bay + 1) / bays;
+    const tint = scaleColor(glass, 0.84 + ((start + bay * 3) % 7) * 0.047);
+    pane(out, 'glass', a, b, left, right, 0.085, upper, tint);
     if (tier === 'skyline') continue;
-    const stop = u + 0.09 / length;
-    face(
-      out,
-      'trim',
-      [point(u, y0, 0.06), point(stop, y0, 0.06), point(stop, y1, 0.06), point(u, y1, 0.06)],
-      shade,
-    );
+    const inward = [-(b[1] - a[1]) / span * 0.055, (b[0] - a[0]) / span * 0.055];
+    const startTrim = [a[0] + inward[0], a[1] + inward[1]];
+    const endTrim = [b[0] + inward[0], b[1] + inward[1]];
+    pane(out, 'trim', startTrim, endTrim, left, left + 0.14 / span, 0.08, upper, dark);
+    if (braced && bay % 3 === 1) {
+      diagonal(out, 'trim', startTrim, endTrim, left, right, 1.5, 9.8, 0.12, dark);
+      diagonal(out, 'trim', startTrim, endTrim, left, right, 9.8, 1.5, 0.12, dark);
+    }
   }
   if (tier === 'skyline') return;
-  for (const y of [y0 + (y1 - y0) * 0.28, y0 + (y1 - y0) * 0.55, y0 + (y1 - y0) * 0.79])
-    face(
-      out,
-      'trim',
-      [
-        point(0, y - 0.06, 0.05),
-        point(1, y - 0.06, 0.05),
-        point(1, y + 0.06, 0.05),
-        point(0, y + 0.06, 0.05),
-      ],
-      shade,
-    );
+  const offset = [-(b[1] - a[1]) / span * 0.074, (b[0] - a[0]) / span * 0.074];
+  const startTrim = [a[0] + offset[0], a[1] + offset[1]];
+  const endTrim = [b[0] + offset[0], b[1] + offset[1]];
+  for (const y of [4.3, 8.1, 11.7, 15.2]) pane(out, 'trim', startTrim, endTrim, 0, 1, y - 0.06, y + 0.06, dark);
 }
 
-function wing(out, boxBounds, tier, west) {
-  const [x0, z0, x1, z1] = boxBounds;
-  const y0 = 0.48,
-    y1 = 17.05;
-  box(out, 'ground', [x0 - 0.6, 0, z0 - 0.48], [x1 + 0.6, y0, z1 + 0.55], stone);
-  const p = [
-    [x0, z1],
-    [x1, z1],
-    [x1, z0],
-    [x0, z0],
-  ];
-  for (let side = 0; side < 4; side++) {
-    curtain(out, p[side], p[(side + 1) % 4], y0, y1, tier, side + (west ? 0 : 2));
-  }
-  box(out, 'ground', [x0, y1 - 0.23, z0], [x1, y1, z1], stone);
-  const z = z1 + 3.7;
-  const a = west ? x0 - 0.9 : x0 - 1.7;
-  const b = west ? x1 + 1.35 : x1 + 2.3;
-  const start = west ? 5.28 : 6.37;
-  screen(out, [a, z], [b, z], start, 17.13, tier, west ? 3 : 7);
-  box(out, 'steel', [a, start - 0.23, z - 0.22], [b, start + 0.12, z + 0.23], corten);
-  const side = west ? b : a;
-  if (west) screen(out, [side, z], [side, z0 + 1.1], 6.57, 17.06, tier, 2);
-  else screen(out, [side, z0 + 1.1], [side, z], 5.29, 17.06, tier, 1);
-  for (const x of [a + 2.43, a + 12.9, b - 12.1, b - 1.91])
-    box(out, 'ground', [x - 0.49, 0.47, z - 1.03], [x + 0.49, start, z + 0.02], dark);
-  if (tier === 'skyline') return;
-  const rows = west ? 7 : 10;
-  for (let i = 0; i < rows; i++) {
-    const x = a + 0.48 + ((b - a - 0.96) * i) / rows;
-    face(
-      out,
-      'trim',
-      [
-        [x, start, z + 0.04],
-        [x + 0.078, start, z + 0.04],
-        [x + 0.078, 17.13, z + 0.04],
-        [x, 17.13, z + 0.04],
-      ],
-      tint(corten, 0.78),
-    );
+function perforatedWall(out, a, b, bottom, top, tier, shift) {
+  const span = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const bays = Math.max(2, Math.round(span / (tier === 'skyline' ? 10 : tier === 'district' ? 5.4 : 2.1)));
+  const rows = tier === 'skyline' ? 2 : tier === 'district' ? 3 : 6;
+  for (let i = 0; i < bays; i++) {
+    const left = i / bays;
+    const right = (i + 1) / bays;
+    for (let j = 0; j < rows; j++) {
+      const low = bottom + (top - bottom) * j / rows;
+      const high = bottom + (top - bottom) * (j + 1) / rows;
+      const pattern = (i * 5 + j * 7 + shift) % 13;
+      const tint = scaleColor(pattern < 8 ? umber : rust, 0.92 + 0.034 * (pattern % 7));
+      if (tier === 'skyline' || pattern < 2) {
+        pane(out, 'steel', a, b, left, right, low, high, tint);
+        continue;
+      }
+      const mid = (left + right) * 0.5;
+      const du = (right - left) * (pattern < 7 ? 0.27 : 0.15);
+      const dy = (high - low) * (pattern < 8 ? 0.18 : 0.29);
+      const y = (low + high) * 0.5;
+      pane(out, 'steel', a, b, left, right, low, y - dy, tint);
+      pane(out, 'steel', a, b, left, right, y + dy, high, tint);
+      pane(out, 'steel', a, b, left, mid - du, y - dy, y + dy, tint);
+      pane(out, 'steel', a, b, mid + du, right, y - dy, y + dy, tint);
+    }
   }
 }
 
-function plaza(out, tier) {
-  box(out, 'ground', [-66, 0, -31.9], [66, 0.24, 33.1], stone);
-  box(out, 'roof', [-65.5, 16.91, -31.06], [65.5, 18.22, 30.7], ash);
-  box(out, 'steel', [-65.65, 16.76, 30.22], [65.66, 18.24, 30.92], corten);
-  box(out, 'steel', [-65.64, 16.8, -31.1], [65.64, 18.21, -30.75], corten);
-  for (const x of [-60.3, -18, 12.3, 53.2]) {
-    box(out, 'trim', [x - 0.48, 0.24, 27.8], [x + 0.48, 16.94, 28.7], dark);
-  }
-  for (const z of [-25.48, -16.2, 12.8, 22.7]) {
-    box(out, 'trim', [-15.5, 0.23, z - 0.41], [-14.7, 16.93, z + 0.41], dark);
-    box(out, 'trim', [11.1, 0.23, z - 0.41], [11.9, 16.93, z + 0.41], dark);
-  }
-  if (tier === 'skyline') return;
-  for (let i = 0; i < 18; i++) {
-    const z = -28.6 + 3.24 * i;
-    box(out, 'trim', [-64.7, 16.59, z], [64.9, 16.96, z + 0.17], tint(ash, 0.83 + (i % 5) * 0.048));
-  }
-  for (const [x, z] of [
-    [-10.1, 18.2],
-    [6.2, 18.2],
-    [-10.1, -10.5],
-    [6.2, -10.5],
-  ]) {
-    box(
-      out,
-      'ground',
-      [x - 1.55, 0.24, z - 0.45],
-      [x + 1.55, 0.83, z + 0.45],
-      [0.73, 0.734, 0.687],
-    );
+function wing(out, tier, west) {
+  const left = west ? -66.5 : plazaEast;
+  const right = west ? plazaWest : 72.8;
+  const back = west ? -17.4 : -18.3;
+  const front = west ? 14.4 : 14.8;
+  const ring = [[left, front], [right, front], [right, back], [left, back]];
+  for (const [index, start] of ring.entries()) glazedWall(out, start, ring[(index + 1) % 4], tier === 'skyline' ? index : index + (west ? 1 : 4), tier, !west && (index === 0 || index === 1));
+
+  const screenZ = west ? 19.25 : 19.5;
+  const screenStart = west ? left - 0.6 : left + 1;
+  const screenEnd = west ? right - 1 : right - 1.4;
+  const underside = west ? 6.15 : 5.5;
+  perforatedWall(out, [screenStart, screenZ], [screenEnd, screenZ], underside, 15.85, tier, west ? 3 : 8);
+  box(out, 'steel', [screenStart, underside - 0.39, screenZ - 0.18], [screenEnd, underside + 0.09, screenZ + 0.12], umber);
+  const returnX = west ? screenEnd : screenStart;
+  const entryEdge = west ? [[returnX, screenZ], [returnX, 1.5]] : [[returnX, 1.5], [returnX, screenZ]];
+  perforatedWall(out, ...entryEdge, 7.15, 15.67, tier, west ? 5 : 7);
+  if (tier !== 'skyline') {
+    for (let i = 0; i < 9; i++) {
+      const x = screenStart + 1 + (screenEnd - screenStart - 2) * i / 9;
+      const a = [x, screenZ - 0.05];
+      const b = [x + 4.1, screenZ - 0.05];
+      diagonal(out, 'trim', a, b, 0, 1, 14.47, 15.72, 0.055, dark);
+    }
   }
 }
+
+function solarArrays(out, tier) {
+  // The documented installation has 324 modules. Bank geometry is a generic substitute.
+  for (const [startX, startZ] of [[-64, -20.5], [24, -20.5], [29, -9.8]]) {
+    const pitchX = 1.99;
+    const pitchZ = 1.24;
+    const northOnRoof = (z) => roofHeight(z) + 0.30;
+    if (tier !== 'master') {
+      for (let row = 0; row < 6; row++) {
+        const z = startZ + pitchZ * row;
+        face(out, 'solar', horizontal(startX, startX + 18 * pitchX - 0.07, z, z + 0.96, northOnRoof), solar);
+      }
+      continue;
+    }
+    for (let row = 0; row < 6; row++) {
+      for (let column = 0; column < 18; column++) {
+        const x = startX + pitchX * column;
+        const z = startZ + pitchZ * row;
+        const modulePitch = (depth) => northOnRoof(depth) + (depth - z) * 0.26;
+        face(out, 'solar', horizontal(x, x + 1.93, z, z + 0.96, modulePitch), scaleColor(solar, 0.93 + 0.026 * ((row + column) % 5)));
+      }
+    }
+  }
+  if (tier === 'skyline') return;
+  for (const [x, z] of [[-62, 7.6], [-35, 11.1], [30, 8.3], [58, 10.2]]) {
+    const y = roofHeight(z);
+    box(out, 'trim', [x - 1.5, y - 0.1, z - 1.1], [x + 1.5, y + 0.79, z + 1.1], roof);
+  }
+}
+
 function gam(out, tier) {
-  plaza(out, tier);
-  wing(out, [-59.4, -25.3, -16.6, 20.9], tier, true);
-  wing(out, [13.2, -24.1, 61.2, 19.7], tier, false);
+  const control = tier === 'skyline' ? site.skyline : site.full;
+  deck(out, control);
+  canopy(out, tier, control);
+  wing(out, tier, true);
+  wing(out, tier, false);
+  solarArrays(out, tier);
 }
-export const buildMaster = (out) => gam(out, 'master');
-export const buildDistrict = (out) => gam(out, 'district');
+
 export const buildSkyline = (out) => gam(out, 'skyline');
+export const buildDistrict = (out) => gam(out, 'district');
+export const buildMaster = (out) => gam(out, 'master');

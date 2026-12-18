@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.malargue_campus_main_building",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.malargue_campus_main_building",
-    "runtimeHash": "sha256:5445bb88bcbb320b078ac270f3e27aeab4a0c18f93c15f0d15f4ba5c10ce19f5"
+    "runtimeHash": "sha256:8cfbb5c2747ff3cf1ca1758aecb6fcde27be559f69cfbe7e34295a746a771544"
   },
-  "sourceHash": "sha256:f7cf988e5f91e63baf358b40ec13770516d7fea828f9beee09c7338a63ce8bbc",
-  "runtimeHash": "sha256:5445bb88bcbb320b078ac270f3e27aeab4a0c18f93c15f0d15f4ba5c10ce19f5",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:de4b1a0a3de4e67c659b6c4f5cb074c687faef74fe6dcb5f5ea183ba0a3e9521",
+  "runtimeHash": "sha256:8cfbb5c2747ff3cf1ca1758aecb6fcde27be559f69cfbe7e34295a746a771544",
+  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:6f20135e3471eab2354f40fb2c21073d0cb465f05b1b33c154b1ed71ec49c029",
-      "bytes": 14712,
-      "gzipBytes": 3477,
-      "triangles": 146,
-      "cpuBytes": 9736,
-      "gpuBytes": 9736,
+      "hash": "sha256:94c4267ff93ac719530e12e8530e9c3e3d7e32f22ac98575bec9e8688cfcd412",
+      "bytes": 20920,
+      "gzipBytes": 5433,
+      "triangles": 214,
+      "cpuBytes": 15868,
+      "gpuBytes": 15868,
       "errorMeters": 0.2,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:74a2f316ab0f69bc033dbab4ffb6c87a77f63894120344aee3dddf711d44ea34",
-      "bytes": 37512,
-      "gzipBytes": 9714,
-      "triangles": 438,
-      "cpuBytes": 32512,
-      "gpuBytes": 32512,
+      "hash": "sha256:512f9e1c0081255b476b326d5ad8796933ac8a77a7904b33d3af8ba5200a0d95",
+      "bytes": 23748,
+      "gzipBytes": 6163,
+      "triangles": 252,
+      "cpuBytes": 18688,
+      "gpuBytes": 18688,
       "errorMeters": 0.12,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:0634eeeff09b2d79ce055e6caa9ac750f6864e1aa3112535f5c175c0ee3e532e",
-      "bytes": 159220,
-      "gzipBytes": 35268,
-      "triangles": 1998,
-      "cpuBytes": 154192,
-      "gpuBytes": 154192,
+      "hash": "sha256:2e1141f02285d0ee83dcae8519b18746eb91ddbfb90b1b77a9b17f32598c4c65",
+      "bytes": 26584,
+      "gzipBytes": 6900,
+      "triangles": 292,
+      "cpuBytes": 21520,
+      "gpuBytes": 21520,
       "errorMeters": 0.04,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:0634eeeff09b2d79ce055e6caa9ac750f6864e1aa3112535f5c175c0ee3e532e",
-      "bytes": 159220,
-      "gzipBytes": 35268,
-      "triangles": 1998,
-      "cpuBytes": 154192,
-      "gpuBytes": 154192,
+      "hash": "sha256:f51cfa3e7e8f73bf89fdd99111df7b310c1e18af7dd5c4308d6e61cfd1050eb2",
+      "bytes": 26752,
+      "gzipBytes": 6971,
+      "triangles": 296,
+      "cpuBytes": 21688,
+      "gpuBytes": 21688,
       "errorMeters": 0.001,
       "drawCalls": 4
     }
@@ -97,31 +104,31 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:1b46461ab2894a585929562b4c96370552eda9048ca33fda0ae69a15abe60eb6",
+      "hash": "sha256:1b5f17ae1e41b1881c8525114ab8fd768553602b2a8fc3a3dd9e6df89f618b46",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_main_building",
-        "runtimeHash": "sha256:5445bb88bcbb320b078ac270f3e27aeab4a0c18f93c15f0d15f4ba5c10ce19f5",
-        "lodHash": "sha256:0634eeeff09b2d79ce055e6caa9ac750f6864e1aa3112535f5c175c0ee3e532e",
+        "runtimeHash": "sha256:8cfbb5c2747ff3cf1ca1758aecb6fcde27be559f69cfbe7e34295a746a771544",
+        "lodHash": "sha256:f51cfa3e7e8f73bf89fdd99111df7b310c1e18af7dd5c4308d6e61cfd1050eb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 41008,
+        "triangles": 39306,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.height.png"
         },
         "position": [
-          50.5556,
-          27.9863,
-          82.6771
+          50.5576,
+          28.5,
+          82.6769
         ],
         "lookAt": [
-          2.5556,
-          12.9863,
-          -0.3229
+          2.5576,
+          13.5,
+          -0.3231
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -134,37 +141,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          2.5576,
+          2.5,
+          -0.3231
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:2b755de79d3f2254cb7f19b07c6b8c855b8a29c5e07cf44b7e751f4b5d08903f",
+      "hash": "sha256:9b5bb7fb0da32ff7a751b55407eddf4215045778c321c0ad3429cd3e4e8c32c1",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_main_building",
-        "runtimeHash": "sha256:5445bb88bcbb320b078ac270f3e27aeab4a0c18f93c15f0d15f4ba5c10ce19f5",
-        "lodHash": "sha256:0634eeeff09b2d79ce055e6caa9ac750f6864e1aa3112535f5c175c0ee3e532e",
+        "runtimeHash": "sha256:8cfbb5c2747ff3cf1ca1758aecb6fcde27be559f69cfbe7e34295a746a771544",
+        "lodHash": "sha256:f51cfa3e7e8f73bf89fdd99111df7b310c1e18af7dd5c4308d6e61cfd1050eb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41008,
+        "triangles": 39306,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.height.png"
         },
         "position": [
-          50.5556,
-          27.9863,
-          82.6771
+          50.5576,
+          28.5,
+          82.6769
         ],
         "lookAt": [
-          2.5556,
-          12.9863,
-          -0.3229
+          2.5576,
+          13.5,
+          -0.3231
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -177,37 +192,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          2.5576,
+          2.5,
+          -0.3231
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:6afc5329165e0cc82da49df3adfba685aaaff7d905b4ec262581694c7dd3e4a9",
+      "hash": "sha256:660fd8fca68c141739666d7060641f2f249ab84b8aa913f563b06a1574417c18",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_main_building",
-        "runtimeHash": "sha256:5445bb88bcbb320b078ac270f3e27aeab4a0c18f93c15f0d15f4ba5c10ce19f5",
-        "lodHash": "sha256:0634eeeff09b2d79ce055e6caa9ac750f6864e1aa3112535f5c175c0ee3e532e",
+        "runtimeHash": "sha256:8cfbb5c2747ff3cf1ca1758aecb6fcde27be559f69cfbe7e34295a746a771544",
+        "lodHash": "sha256:f51cfa3e7e8f73bf89fdd99111df7b310c1e18af7dd5c4308d6e61cfd1050eb2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 41008,
+        "triangles": 39306,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.height.png"
         },
         "position": [
-          50.5556,
-          27.9863,
-          82.6771
+          50.5576,
+          28.5,
+          82.6769
         ],
         "lookAt": [
-          2.5556,
-          12.9863,
-          -0.3229
+          2.5576,
+          13.5,
+          -0.3231
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -220,37 +243,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          2.5576,
+          2.5,
+          -0.3231
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:028746a7b099cbc2a3dfb2f3b8044209d40e54de37878db1aa300ca5469b5dd1",
+      "hash": "sha256:bb2f1eaaf925ab00a055ee625f057a206ba0a6cc22dc1aa6688a4ac2f5a1c911",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_main_building",
-        "runtimeHash": "sha256:5445bb88bcbb320b078ac270f3e27aeab4a0c18f93c15f0d15f4ba5c10ce19f5",
-        "lodHash": "sha256:0634eeeff09b2d79ce055e6caa9ac750f6864e1aa3112535f5c175c0ee3e532e",
+        "runtimeHash": "sha256:8cfbb5c2747ff3cf1ca1758aecb6fcde27be559f69cfbe7e34295a746a771544",
+        "lodHash": "sha256:f51cfa3e7e8f73bf89fdd99111df7b310c1e18af7dd5c4308d6e61cfd1050eb2",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41008,
+        "triangles": 39306,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.height.png"
         },
         "position": [
-          50.5556,
-          27.9863,
-          82.6771
+          50.5576,
+          28.5,
+          82.6769
         ],
         "lookAt": [
-          2.5556,
-          12.9863,
-          -0.3229
+          2.5576,
+          13.5,
+          -0.3231
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -263,37 +294,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          2.5576,
+          2.5,
+          -0.3231
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:8be1e4f46d90aa1d01f7923952d2751ca7eeee327cdafb1f4722855a7b345f2f",
+      "hash": "sha256:a990f28221a7842e505ba1bfc405f84d0286c4e606844ce8b64e92701aa8cc77",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_main_building",
-        "runtimeHash": "sha256:5445bb88bcbb320b078ac270f3e27aeab4a0c18f93c15f0d15f4ba5c10ce19f5",
-        "lodHash": "sha256:74a2f316ab0f69bc033dbab4ffb6c87a77f63894120344aee3dddf711d44ea34",
+        "runtimeHash": "sha256:8cfbb5c2747ff3cf1ca1758aecb6fcde27be559f69cfbe7e34295a746a771544",
+        "lodHash": "sha256:512f9e1c0081255b476b326d5ad8796933ac8a77a7904b33d3af8ba5200a0d95",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39448,
+        "triangles": 39262,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.height.png"
         },
         "position": [
-          99.5556,
-          63.9863,
-          167.6771
+          99.5576,
+          64.5,
+          167.6769
         ],
         "lookAt": [
-          2.5556,
-          12.9863,
-          -0.3229
+          2.5576,
+          13.5,
+          -0.3231
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -306,37 +345,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          2.5576,
+          2.5,
+          -0.3231
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:5413f1438ae80b3dd263252a11ac963610f484cf309741df0d40577115afd737",
+      "hash": "sha256:86d514e1a93db79d9d67ba39b2b430ebc5797cc991ec0eb3b0ca6ed4ebe9764c",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_main_building",
-        "runtimeHash": "sha256:5445bb88bcbb320b078ac270f3e27aeab4a0c18f93c15f0d15f4ba5c10ce19f5",
-        "lodHash": "sha256:74a2f316ab0f69bc033dbab4ffb6c87a77f63894120344aee3dddf711d44ea34",
+        "runtimeHash": "sha256:8cfbb5c2747ff3cf1ca1758aecb6fcde27be559f69cfbe7e34295a746a771544",
+        "lodHash": "sha256:512f9e1c0081255b476b326d5ad8796933ac8a77a7904b33d3af8ba5200a0d95",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39448,
+        "triangles": 39262,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.height.png"
         },
         "position": [
-          99.5556,
-          63.9863,
-          167.6771
+          99.5576,
+          64.5,
+          167.6769
         ],
         "lookAt": [
-          2.5556,
-          12.9863,
-          -0.3229
+          2.5576,
+          13.5,
+          -0.3231
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -349,37 +396,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          2.5576,
+          2.5,
+          -0.3231
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:801c9b6c9892980d31d0645644f808222ba1db3957e047f090701391be3d0ceb",
+      "hash": "sha256:877cb686141092820bc0ccce7e3f978d3f33ad0e072de7a28f5fad937318d6e3",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_main_building",
-        "runtimeHash": "sha256:5445bb88bcbb320b078ac270f3e27aeab4a0c18f93c15f0d15f4ba5c10ce19f5",
-        "lodHash": "sha256:74a2f316ab0f69bc033dbab4ffb6c87a77f63894120344aee3dddf711d44ea34",
+        "runtimeHash": "sha256:8cfbb5c2747ff3cf1ca1758aecb6fcde27be559f69cfbe7e34295a746a771544",
+        "lodHash": "sha256:512f9e1c0081255b476b326d5ad8796933ac8a77a7904b33d3af8ba5200a0d95",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39448,
+        "triangles": 39262,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.height.png"
         },
         "position": [
-          99.5556,
-          63.9863,
-          167.6771
+          99.5576,
+          64.5,
+          167.6769
         ],
         "lookAt": [
-          2.5556,
-          12.9863,
-          -0.3229
+          2.5576,
+          13.5,
+          -0.3231
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -392,37 +447,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          2.5576,
+          2.5,
+          -0.3231
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:4c11e9bc4f9032b1b4872827a1165fdf9e129d298c3189852b1226bc3d1181e7",
+      "hash": "sha256:2713cd7ab32e18fe41f6fc3c414a6ace0a3bd95cd839661a7a7fcf37968fcdf7",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_main_building",
-        "runtimeHash": "sha256:5445bb88bcbb320b078ac270f3e27aeab4a0c18f93c15f0d15f4ba5c10ce19f5",
-        "lodHash": "sha256:74a2f316ab0f69bc033dbab4ffb6c87a77f63894120344aee3dddf711d44ea34",
+        "runtimeHash": "sha256:8cfbb5c2747ff3cf1ca1758aecb6fcde27be559f69cfbe7e34295a746a771544",
+        "lodHash": "sha256:512f9e1c0081255b476b326d5ad8796933ac8a77a7904b33d3af8ba5200a0d95",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39448,
+        "triangles": 39262,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.height.png"
         },
         "position": [
-          99.5556,
-          63.9863,
-          167.6771
+          99.5576,
+          64.5,
+          167.6769
         ],
         "lookAt": [
-          2.5556,
-          12.9863,
-          -0.3229
+          2.5576,
+          13.5,
+          -0.3231
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -435,37 +498,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          2.5576,
+          2.5,
+          -0.3231
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:65a63de9772dbc2acaffb5eea35335b5fe9de729a872b7479009898138b18a99",
+      "hash": "sha256:38f39bd24de9a07316af76dbd7af10bd0e8eecc626cd2ad72f124ff38118618e",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_main_building",
-        "runtimeHash": "sha256:5445bb88bcbb320b078ac270f3e27aeab4a0c18f93c15f0d15f4ba5c10ce19f5",
-        "lodHash": "sha256:6f20135e3471eab2354f40fb2c21073d0cb465f05b1b33c154b1ed71ec49c029",
+        "runtimeHash": "sha256:8cfbb5c2747ff3cf1ca1758aecb6fcde27be559f69cfbe7e34295a746a771544",
+        "lodHash": "sha256:94c4267ff93ac719530e12e8530e9c3e3d7e32f22ac98575bec9e8688cfcd412",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39156,
+        "triangles": 39224,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.height.png"
         },
         "position": [
-          196.5556,
-          101.9863,
-          335.6771
+          196.5576,
+          102.5,
+          335.6769
         ],
         "lookAt": [
-          2.5556,
-          12.9863,
-          -0.3229
+          2.5576,
+          13.5,
+          -0.3231
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -478,37 +549,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          2.5576,
+          2.5,
+          -0.3231
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:937c5b78877d54cd109784da83dd33a67c709da9000f14287e6240e88981c420",
+      "hash": "sha256:90cb1167612b4f55426fe0468d19d86a8a28ca7bb833653bdd16e0b6d2760864",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_main_building",
-        "runtimeHash": "sha256:5445bb88bcbb320b078ac270f3e27aeab4a0c18f93c15f0d15f4ba5c10ce19f5",
-        "lodHash": "sha256:6f20135e3471eab2354f40fb2c21073d0cb465f05b1b33c154b1ed71ec49c029",
+        "runtimeHash": "sha256:8cfbb5c2747ff3cf1ca1758aecb6fcde27be559f69cfbe7e34295a746a771544",
+        "lodHash": "sha256:94c4267ff93ac719530e12e8530e9c3e3d7e32f22ac98575bec9e8688cfcd412",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39156,
+        "triangles": 39224,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.height.png"
         },
         "position": [
-          196.5556,
-          101.9863,
-          335.6771
+          196.5576,
+          102.5,
+          335.6769
         ],
         "lookAt": [
-          2.5556,
-          12.9863,
-          -0.3229
+          2.5576,
+          13.5,
+          -0.3231
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -521,37 +600,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          2.5576,
+          2.5,
+          -0.3231
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:e8e39619debce2debdd0a5d7c55c4920254e7ec077b218cf2f0b915655e5934d",
+      "hash": "sha256:67d6674f9b76e51f9d89b54363037ebf8e5ebf4e2afb060b69d5c60454f2452b",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_main_building",
-        "runtimeHash": "sha256:5445bb88bcbb320b078ac270f3e27aeab4a0c18f93c15f0d15f4ba5c10ce19f5",
-        "lodHash": "sha256:6f20135e3471eab2354f40fb2c21073d0cb465f05b1b33c154b1ed71ec49c029",
+        "runtimeHash": "sha256:8cfbb5c2747ff3cf1ca1758aecb6fcde27be559f69cfbe7e34295a746a771544",
+        "lodHash": "sha256:94c4267ff93ac719530e12e8530e9c3e3d7e32f22ac98575bec9e8688cfcd412",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39156,
+        "triangles": 39224,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.height.png"
         },
         "position": [
-          196.5556,
-          101.9863,
-          335.6771
+          196.5576,
+          102.5,
+          335.6769
         ],
         "lookAt": [
-          2.5556,
-          12.9863,
-          -0.3229
+          2.5576,
+          13.5,
+          -0.3231
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -564,37 +651,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          2.5576,
+          2.5,
+          -0.3231
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:2baedcfad18cc2e8a43a70121a784c3e69ab1b04b293b6503044a0674e0b8974",
+      "hash": "sha256:75d4ad948c91a0893da05906502dad6df404030755a248fb12d1236cf1cc286b",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_main_building",
-        "runtimeHash": "sha256:5445bb88bcbb320b078ac270f3e27aeab4a0c18f93c15f0d15f4ba5c10ce19f5",
-        "lodHash": "sha256:6f20135e3471eab2354f40fb2c21073d0cb465f05b1b33c154b1ed71ec49c029",
+        "runtimeHash": "sha256:8cfbb5c2747ff3cf1ca1758aecb6fcde27be559f69cfbe7e34295a746a771544",
+        "lodHash": "sha256:94c4267ff93ac719530e12e8530e9c3e3d7e32f22ac98575bec9e8688cfcd412",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39156,
+        "triangles": 39224,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.height.png"
         },
         "position": [
-          196.5556,
-          101.9863,
-          335.6771
+          196.5576,
+          102.5,
+          335.6769
         ],
         "lookAt": [
-          2.5556,
-          12.9863,
-          -0.3229
+          2.5576,
+          13.5,
+          -0.3231
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -607,37 +702,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          2.5576,
+          2.5,
+          -0.3231
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:38688bbfea544cab272b326a8cc120cc6d118307d57d028d3900c781a82e907c",
+      "hash": "sha256:5b22e48639eb47a7009a917f72c817aefd48506b3f58abebd36561c27dd17f82",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_main_building",
-        "runtimeHash": "sha256:5445bb88bcbb320b078ac270f3e27aeab4a0c18f93c15f0d15f4ba5c10ce19f5",
-        "lodHash": "sha256:6f20135e3471eab2354f40fb2c21073d0cb465f05b1b33c154b1ed71ec49c029",
+        "runtimeHash": "sha256:8cfbb5c2747ff3cf1ca1758aecb6fcde27be559f69cfbe7e34295a746a771544",
+        "lodHash": "sha256:94c4267ff93ac719530e12e8530e9c3e3d7e32f22ac98575bec9e8688cfcd412",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 32916,
+        "triangles": 32984,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.height.png"
         },
         "position": [
-          196.5556,
-          101.9863,
-          335.6771
+          196.5576,
+          102.5,
+          335.6769
         ],
         "lookAt": [
-          2.5556,
-          12.9863,
-          -0.3229
+          2.5576,
+          13.5,
+          -0.3231
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -650,32 +753,91 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          2.5576,
+          2.5,
+          -0.3231
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/whole-native-body-roof-and-front-entries.png",
-      "hash": "sha256:d0eaa33ae7594dae72ea7d62366c8800e92a872f078bd5ded5da98e90ceb9ad0",
+      "path": "medium-fi/white-wing-and-circle-glazing.png",
+      "hash": "sha256:660769e3021230bd46461fb0b3d9d62b42b8b15fce315b9402509c5f15b422ce",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_main_building",
-        "runtimeHash": "sha256:5445bb88bcbb320b078ac270f3e27aeab4a0c18f93c15f0d15f4ba5c10ce19f5",
-        "lodHash": "sha256:0634eeeff09b2d79ce055e6caa9ac750f6864e1aa3112535f5c175c0ee3e532e",
+        "runtimeHash": "sha256:8cfbb5c2747ff3cf1ca1758aecb6fcde27be559f69cfbe7e34295a746a771544",
+        "lodHash": "sha256:f51cfa3e7e8f73bf89fdd99111df7b310c1e18af7dd5c4308d6e61cfd1050eb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41008,
+        "triangles": 39306,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.height.png"
         },
         "position": [
-          43,
-          18,
-          48
+          -33,
+          8,
+          -38
+        ],
+        "lookAt": [
+          -4,
+          2.6,
+          -4
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_stainless_beadblasted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          2.5576,
+          2.5,
+          -0.3231
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/rear-volume-and-canopy.png",
+      "hash": "sha256:f845c4e17c7a2c61739ba7c69ea2c435efd35e4d09e533d8dae34d34c301d8f4",
+      "state": {
+        "assetId": "molen.worldgen.structure.malargue_campus_main_building",
+        "runtimeHash": "sha256:8cfbb5c2747ff3cf1ca1758aecb6fcde27be559f69cfbe7e34295a746a771544",
+        "lodHash": "sha256:f51cfa3e7e8f73bf89fdd99111df7b310c1e18af7dd5c4308d6e61cfd1050eb2",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 39306,
+        "groundY": -6,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.height.png"
+        },
+        "position": [
+          40,
+          14,
+          47
         ],
         "lookAt": [
           0,
@@ -693,80 +855,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
-        "cameraYaw": 0,
-        "reflections": "sky-pmrem"
-      }
-    },
-    {
-      "path": "medium-fi/whole-rear-body-roof-and-projections.png",
-      "hash": "sha256:084ec5f1ebd4a54843eba46bc92638873c1e18d43bc96a3b07a71400c22e656b",
-      "state": {
-        "assetId": "molen.worldgen.structure.malargue_campus_main_building",
-        "runtimeHash": "sha256:5445bb88bcbb320b078ac270f3e27aeab4a0c18f93c15f0d15f4ba5c10ce19f5",
-        "lodHash": "sha256:0634eeeff09b2d79ce055e6caa9ac750f6864e1aa3112535f5c175c0ee3e532e",
-        "level": "closeup",
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "drawCalls": 10,
-        "triangles": 41008,
-        "groundY": -6,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.height.png"
-        },
-        "position": [
-          -43,
-          20,
-          -48
+        "reviewCenter": [
+          2.5576,
+          2.5,
+          -0.3231
         ],
-        "lookAt": [
-          0,
-          2.6,
-          0
-        ],
-        "graphReads": {
-          "molen.worldgen.material.brick_longformat": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
-          "molen.worldgen.material.concrete_plain": 1
-        },
-        "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-building-skyline.png",
-      "hash": "sha256:f3a1ac4aee4d98a721b22740752e65fa7097b88fee9b5f4beaa4c39ed324a6f3",
+      "hash": "sha256:588140c8c6db5ec21ce13c0a8192e5f7852f109b56d92640d12a91c058bcc5b3",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_main_building",
-        "runtimeHash": "sha256:5445bb88bcbb320b078ac270f3e27aeab4a0c18f93c15f0d15f4ba5c10ce19f5",
-        "lodHash": "sha256:6f20135e3471eab2354f40fb2c21073d0cb465f05b1b33c154b1ed71ec49c029",
+        "runtimeHash": "sha256:8cfbb5c2747ff3cf1ca1758aecb6fcde27be559f69cfbe7e34295a746a771544",
+        "lodHash": "sha256:94c4267ff93ac719530e12e8530e9c3e3d7e32f22ac98575bec9e8688cfcd412",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39156,
+        "triangles": 39224,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.height.png"
         },
         "position": [
-          52,
-          30,
-          58
+          -32,
+          11,
+          -41
         ],
         "lookAt": [
-          0,
+          -4,
           2.8,
-          0
+          -4
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -779,37 +906,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          2.5576,
+          2.5,
+          -0.3231
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-building-district.png",
-      "hash": "sha256:9837a8c0a0e47e8f701e9877d4d287d727a630a8c257d417b1a6125d84c45578",
+      "hash": "sha256:d06d069bf78f2319631cc8a29e16375a05fc71c5cac6adaea54ba84b5688840f",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_main_building",
-        "runtimeHash": "sha256:5445bb88bcbb320b078ac270f3e27aeab4a0c18f93c15f0d15f4ba5c10ce19f5",
-        "lodHash": "sha256:74a2f316ab0f69bc033dbab4ffb6c87a77f63894120344aee3dddf711d44ea34",
+        "runtimeHash": "sha256:8cfbb5c2747ff3cf1ca1758aecb6fcde27be559f69cfbe7e34295a746a771544",
+        "lodHash": "sha256:512f9e1c0081255b476b326d5ad8796933ac8a77a7904b33d3af8ba5200a0d95",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39448,
+        "triangles": 39262,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.height.png"
         },
         "position": [
-          52,
-          30,
-          58
+          -32,
+          11,
+          -41
         ],
         "lookAt": [
-          0,
+          -4,
           2.8,
-          0
+          -4
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -822,37 +957,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          2.5576,
+          2.5,
+          -0.3231
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-building-street.png",
-      "hash": "sha256:e8b712f3b6ee980b4c800323fc2619ed1b6bfd1319b32128cffcf9074053d089",
+      "hash": "sha256:09c6fc816aff755236f646ddc6c67e529b3e1b27a4fd7b738402300dcc09dd92",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_main_building",
-        "runtimeHash": "sha256:5445bb88bcbb320b078ac270f3e27aeab4a0c18f93c15f0d15f4ba5c10ce19f5",
-        "lodHash": "sha256:0634eeeff09b2d79ce055e6caa9ac750f6864e1aa3112535f5c175c0ee3e532e",
+        "runtimeHash": "sha256:8cfbb5c2747ff3cf1ca1758aecb6fcde27be559f69cfbe7e34295a746a771544",
+        "lodHash": "sha256:2e1141f02285d0ee83dcae8519b18746eb91ddbfb90b1b77a9b17f32598c4c65",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41008,
+        "triangles": 39302,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.height.png"
         },
         "position": [
-          52,
-          30,
-          58
+          -32,
+          11,
+          -41
         ],
         "lookAt": [
-          0,
+          -4,
           2.8,
-          0
+          -4
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -865,37 +1008,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          2.5576,
+          2.5,
+          -0.3231
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-building-closeup.png",
-      "hash": "sha256:99d138003e38f2808df6d73483685fe7be5bb920614aa9a2ba0925eaa6be7d9b",
+      "hash": "sha256:4af90a1a7baf522ea37608f760035f2da6d7f8601bb5607ee8e9f7651513636a",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_main_building",
-        "runtimeHash": "sha256:5445bb88bcbb320b078ac270f3e27aeab4a0c18f93c15f0d15f4ba5c10ce19f5",
-        "lodHash": "sha256:0634eeeff09b2d79ce055e6caa9ac750f6864e1aa3112535f5c175c0ee3e532e",
+        "runtimeHash": "sha256:8cfbb5c2747ff3cf1ca1758aecb6fcde27be559f69cfbe7e34295a746a771544",
+        "lodHash": "sha256:f51cfa3e7e8f73bf89fdd99111df7b310c1e18af7dd5c4308d6e61cfd1050eb2",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41008,
+        "triangles": 39306,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.height.png"
         },
         "position": [
-          52,
-          30,
-          58
+          -32,
+          11,
+          -41
         ],
         "lookAt": [
-          0,
+          -4,
           2.8,
-          0
+          -4
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -908,37 +1059,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          2.5576,
+          2.5,
+          -0.3231
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:c84eb06ffc07385392215b8ea088eb94ab6b1e9b94c73ce8a98083a92f569748",
+      "hash": "sha256:bc4abd48a1b3e5bab126df0f416ac30c9ab62fe947e5f4f88d235198b0f9c423",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_main_building",
-        "runtimeHash": "sha256:5445bb88bcbb320b078ac270f3e27aeab4a0c18f93c15f0d15f4ba5c10ce19f5",
-        "lodHash": "sha256:6f20135e3471eab2354f40fb2c21073d0cb465f05b1b33c154b1ed71ec49c029",
+        "runtimeHash": "sha256:8cfbb5c2747ff3cf1ca1758aecb6fcde27be559f69cfbe7e34295a746a771544",
+        "lodHash": "sha256:94c4267ff93ac719530e12e8530e9c3e3d7e32f22ac98575bec9e8688cfcd412",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39156,
+        "triangles": 39224,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.height.png"
         },
         "position": [
-          99.5556,
-          63.9863,
-          167.6771
+          99.5576,
+          64.5,
+          167.6769
         ],
         "lookAt": [
-          2.5556,
-          12.9863,
-          -0.3229
+          2.5576,
+          13.5,
+          -0.3231
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -951,37 +1110,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          2.5576,
+          2.5,
+          -0.3231
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:5413f1438ae80b3dd263252a11ac963610f484cf309741df0d40577115afd737",
+      "hash": "sha256:86d514e1a93db79d9d67ba39b2b430ebc5797cc991ec0eb3b0ca6ed4ebe9764c",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_main_building",
-        "runtimeHash": "sha256:5445bb88bcbb320b078ac270f3e27aeab4a0c18f93c15f0d15f4ba5c10ce19f5",
-        "lodHash": "sha256:74a2f316ab0f69bc033dbab4ffb6c87a77f63894120344aee3dddf711d44ea34",
+        "runtimeHash": "sha256:8cfbb5c2747ff3cf1ca1758aecb6fcde27be559f69cfbe7e34295a746a771544",
+        "lodHash": "sha256:512f9e1c0081255b476b326d5ad8796933ac8a77a7904b33d3af8ba5200a0d95",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39448,
+        "triangles": 39262,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.height.png"
         },
         "position": [
-          99.5556,
-          63.9863,
-          167.6771
+          99.5576,
+          64.5,
+          167.6769
         ],
         "lookAt": [
-          2.5556,
-          12.9863,
-          -0.3229
+          2.5576,
+          13.5,
+          -0.3231
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -994,37 +1161,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          2.5576,
+          2.5,
+          -0.3231
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:350ca4873897b162d2ab51a56366b20116858be3ab0dfe7084210aacde115b8d",
+      "hash": "sha256:f96ab630051d32a8ed71eb3246ca67f9b44d95febee2af8ddc78b3aab05e58c7",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_main_building",
-        "runtimeHash": "sha256:5445bb88bcbb320b078ac270f3e27aeab4a0c18f93c15f0d15f4ba5c10ce19f5",
-        "lodHash": "sha256:0634eeeff09b2d79ce055e6caa9ac750f6864e1aa3112535f5c175c0ee3e532e",
+        "runtimeHash": "sha256:8cfbb5c2747ff3cf1ca1758aecb6fcde27be559f69cfbe7e34295a746a771544",
+        "lodHash": "sha256:2e1141f02285d0ee83dcae8519b18746eb91ddbfb90b1b77a9b17f32598c4c65",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41008,
+        "triangles": 39302,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.height.png"
         },
         "position": [
-          99.5556,
-          63.9863,
-          167.6771
+          99.5576,
+          64.5,
+          167.6769
         ],
         "lookAt": [
-          2.5556,
-          12.9863,
-          -0.3229
+          2.5576,
+          13.5,
+          -0.3231
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1037,37 +1212,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          2.5576,
+          2.5,
+          -0.3231
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:5dae02e40e6b9dfd7b54fc4d00a5e135621a1cb6f6889863333790093c320bcf",
+      "hash": "sha256:6824f23896145b9192b76479b4bbd5a1e4638cce816d480143e01ce2c9cb174c",
       "state": {
         "assetId": "molen.worldgen.structure.malargue_campus_main_building",
-        "runtimeHash": "sha256:5445bb88bcbb320b078ac270f3e27aeab4a0c18f93c15f0d15f4ba5c10ce19f5",
-        "lodHash": "sha256:0634eeeff09b2d79ce055e6caa9ac750f6864e1aa3112535f5c175c0ee3e532e",
+        "runtimeHash": "sha256:8cfbb5c2747ff3cf1ca1758aecb6fcde27be559f69cfbe7e34295a746a771544",
+        "lodHash": "sha256:f51cfa3e7e8f73bf89fdd99111df7b310c1e18af7dd5c4308d6e61cfd1050eb2",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41008,
+        "triangles": 39306,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/63/63w/malargue_campus_main_building/terrain-review.height.png"
         },
         "position": [
-          99.5556,
-          63.9863,
-          167.6771
+          99.5576,
+          64.5,
+          167.6769
         ],
         "lookAt": [
-          2.5556,
-          12.9863,
-          -0.3229
+          2.5576,
+          13.5,
+          -0.3231
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1080,8 +1263,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          2.5576,
+          2.5,
+          -0.3231
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

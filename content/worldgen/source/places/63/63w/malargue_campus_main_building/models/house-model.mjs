@@ -1,4 +1,4 @@
-/** Complete original campus building outline; vertical and facade detail estimates explicit. */
+/** Mapped main building with an openly documented facade and estimated exterior sections. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import fs from 'node:fs';
 import { MeshBufferBuilder } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 export const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
+const reference = JSON.parse(fs.readFileSync(new URL('../reference-rights/office-facade.json', import.meta.url)));
 export const surfaces = {
   wall: { slot: 'wall', graph: 'stucco', roughness: 0.94, metallic: 0 },
   roof: { slot: 'roof', graph: 'metal_corrugated', roughness: 0.78, metallic: 0.25 },
@@ -108,135 +109,164 @@ const split = (r, mid, keep) => {
   }
   return out;
 };
+// This draft replaces buildHouse in the main building recipe, reusing its mesh helpers.
 export function buildHouse(o, _f, lod = 3) {
   componentEvidence.length = 0;
-  const r = P.nativeRing,
-    sg = Math.sign(
-      r.reduce((s, p, i) => {
-        const q = r[(i + 1) % r.length];
-        return s + p[0] * q[1] - p[1] * q[0];
-      }, 0),
-    ),
-    z0 = Math.min(...r.map((p) => p[1])),
-    z1 = Math.max(...r.map((p) => p[1])),
-    mid = (z0 + z1) / 2,
-    roof = (p) => P.eave + (P.ridge - P.eave) * (1 - Math.abs((p[1] - mid) / ((z1 - z0) / 2))),
-    assembly = P.kind === 'campus-assembly';
+
+  const r = P.nativeRing;
+  const sign = Math.sign(r.reduce((sum, p, i) => {
+    const q = r[(i + 1) % r.length];
+    return sum + p[0] * q[1] - p[1] * q[0];
+  }, 0));
+  const wing = r.slice(12, 17);
+  const canopy = r.slice(6, 10);
+  const office = [...r.slice(16), ...r.slice(0, 7), ...r.slice(9, 13)];
+  const wallWhite = rgb('ece9e2');
+  const wallPeach = rgb('e7ab86');
+  const roofDark = rgb('575f5d');
+  const roofPale = rgb('c8cfce');
+  const glass = rgb('395059');
+
+  const officeRidgeZ = (r[0][1] + r[6][1]) / 2;
+  const officeRoof = (p) => P.eave + (P.ridge - P.eave) *
+    Math.max(0, 1 - Math.abs(p[1] - officeRidgeZ) / 6.5);
+  const wingRoof = (p) => P.wingEave + (P.wingRidge - P.wingEave) *
+    Math.max(0, 1 - Math.abs(p[0] - (r[13][0] + r[14][0]) / 2) / 6);
+  const capRoof = (ring, height, axis, ridge, tint) => {
+    const oriented = axis === 1 ? ring : ring.map(([x, z]) => [z, x]);
+    for (const keep of [(v) => v <= 0, (v) => v >= 0]) {
+      const section = split(oriented, ridge, keep);
+      if (section.length < 3) continue;
+      cap(o, 'roof', axis === 1 ? section : section.map(([z, x]) => [x, z]), height, 1, tint);
+    }
+  };
+
   prism(o, 'foundation', r, P.foundationBottom, P.foundationTop);
-  let walls = r;
-  if (assembly) {
-    walls = [];
-    for (let i = 0; i < r.length; i++) {
-      const a = r[i],
-        b = r[(i + 1) % r.length];
-      walls.push(a);
-      if ((a[1] - mid) * (b[1] - mid) < 0) {
-        const t = (mid - a[1]) / (b[1] - a[1]);
-        walls.push([a[0] + t * (b[0] - a[0]), mid]);
-      }
-    }
-  }
-  for (let i = 0; i < walls.length; i++) {
-    const a = walls[i],
-      b = walls[(i + 1) % walls.length];
-    face(
-      o,
-      'wall',
-      [
-        [a[0], P.floor, a[1]],
-        [b[0], P.floor, b[1]],
-        [b[0], roof(b), b[1]],
-        [a[0], roof(a), a[1]],
-      ],
-      [(b[1] - a[1]) * sg, 0, (a[0] - b[0]) * sg],
-    );
-    if (lod >= 1)
-      strut(o, 'steel', [a[0], roof(a) + 0.035, a[1]], [b[0], roof(b) + 0.035, b[1]], 0.075);
-  }
-  cap(o, 'wall', r, P.floor, -1);
-  if (assembly) {
-    for (const keep of [(v) => v <= 0, (v) => v >= 0]) cap(o, 'roof', split(r, mid, keep), roof, 1);
-  } else cap(o, 'roof', r, roof, 1);
-  let windows = 0,
-    entries = 0;
+  cap(o, 'wall', office, P.floor, -1, wallPeach);
+  cap(o, 'wall', wing, P.floor, -1, wallWhite);
+  capRoof(office, officeRoof, 1, officeRidgeZ, roofDark);
+  capRoof(wing, wingRoof, 0, (r[13][0] + r[14][0]) / 2, roofPale);
+  prism(o, 'wall', canopy, P.canopyHeight - 0.2, P.canopyHeight, wallWhite);
+
+  let windowBands = 0;
+  let windows = 0;
   for (let i = 0; i < r.length; i++) {
-    const a = r[i],
-      b = r[(i + 1) % r.length],
-      L = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    if (L < 4) continue;
-    const u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L],
-      n = [u[1] * sg, -u[0] * sg],
-      pt = (t, y, depth = 0.025) => [
-        a[0] + u[0] * t + n[0] * depth,
-        y,
-        a[1] + u[1] * t + n[1] * depth,
-      ],
-      first = entries === 0 && L > 6;
-    if (first) {
-      const W = assembly ? 3 : 1.8,
-        y1 = assembly ? 4.6 : 2.7,
-        t = L / 2;
-      face(
-        o,
-        'steel',
-        [pt(t - W / 2, P.floor), pt(t + W / 2, P.floor), pt(t + W / 2, y1), pt(t - W / 2, y1)],
-        [n[0], 0, n[1]],
-        rgb('44514e'),
-      );
-      if (lod >= 2)
-        for (const s of [-1, 1])
-          strut(
-            o,
-            'steel',
-            pt(t + (s * W) / 2, P.floor, 0.055),
-            pt(t + (s * W) / 2, y1, 0.055),
-            0.07,
-          );
-      entries++;
-    }
-    if (lod >= 1) {
-      const count = Math.max(1, Math.floor(L / (assembly ? 7 : 3.3)));
-      for (let j = 0; j < count; j++) {
-        const t = ((j + 0.5) * L) / count;
-        if (first && Math.abs(t - L / 2) < (assembly ? 2 : 1.6)) continue;
-        const W = Math.min(assembly ? 1.6 : 1.65, (L / count) * 0.6),
-          bottom = assembly ? 3.8 : 0.95,
-          top = assembly ? 4.6 : 2.55;
-        const quad = [
-          pt(t - W / 2, bottom),
-          pt(t + W / 2, bottom),
-          pt(t + W / 2, top),
-          pt(t - W / 2, top),
-        ];
-        face(o, 'steel', quad, [n[0], 0, n[1]], rgb('4c6268'));
+    if (i >= 6 && i <= 8) continue;
+    const a = r[i];
+    const b = r[(i + 1) % r.length];
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const dx = (b[0] - a[0]) / L;
+    const dz = (b[1] - a[1]) / L;
+    const nx = dz * sign;
+    const nz = -dx * sign;
+    const norm = [nx, 0, nz];
+    const isWing = i >= 12 && i <= 15;
+    const height = isWing ? wingRoof : officeRoof;
+    const ridge = isWing ? (r[13][0] + r[14][0]) / 2 : officeRidgeZ;
+    const axis = isWing ? 0 : 1;
+    const pt = (t, y, depth = 0.025) => [a[0] + dx*t + nx*depth, y, a[1] + dz*t + nz*depth];
+    const drawWall = (s, t) => {
+      const high = (v) => {
+        const [x,,z] = pt(v, 0, 0);
+        return pt(v, height([x,z]), 0);
+      };
+      face(o, 'wall', [pt(s, P.floor, 0), pt(t, P.floor, 0), high(t), high(s)], norm,
+        isWing ? wallWhite : wallPeach);
+    };
+    const splitAt = (ridge - a[axis])/(b[axis] - a[axis]) * L;
+    if (splitAt > 1e-6 && splitAt < L - 1e-6) {
+      drawWall(0, splitAt);
+      drawWall(splitAt, L);
+    } else drawWall(0, L);
+
+    const panel = (left, right, bottom, top, tint, depth = 0.035) => {
+      face(o, 'steel', [pt(left,bottom,depth), pt(right,bottom,depth),
+        pt(right,top,depth), pt(left,top,depth)], norm, tint);
+    };
+    if (isWing) {
+      const side = Math.min(0.8, L * 0.12);
+      for (const [bottom,top] of [[1.66,2.41],[2.79,3.67]]) {
+        panel(side, L-side, bottom, top, glass);
+        if (lod >= 1) panel(side, L-side, bottom-0.08, bottom+0.025, roofPale, 0.045);
         if (lod >= 2)
-          for (let k = 0; k < 4; k++)
-            strut(o, 'steel', quad[k], quad[(k + 1) % 4], 0.055, rgb('a6b2ad'));
-        windows++;
+          for (const n of [1/3,2/3]) {
+            const s = side+(L-2*side)*n;
+            panel(s-0.025,s+0.025,bottom,top,roofPale,0.045);
+          }
+        windowBands++;
       }
+    } else if (i === 0) {
+      const center = L * 0.55;
+      const y = P.eave * 0.63;
+      const radius = Math.min(1.26, L * 0.23);
+      const segments = [12,16,24,28][lod];
+      face(o, 'steel', Array.from({length:segments}, (_,j) => {
+        const turn = j*2*Math.PI/segments;
+        return pt(center+radius*Math.cos(turn),y+radius*Math.sin(turn));
+      }), norm, glass);
+      if (lod >= 1) {
+        panel(center-radius,center+radius,y-0.045,y+0.045,roofPale,0.048);
+        panel(center-0.042,center+0.042,y-radius,y+radius,roofPale,0.048);
+      }
+      windows++;
+    } else if (lod >= 1 && L >= 4) {
+      const width = Math.min(1.6, L * 0.42);
+      panel((L-width)/2,(L+width)/2,2.1,3.18,glass);
+      windows++;
     }
   }
-  componentEvidence.push({
-    lod,
-    wholeBody: true,
-    nativeCorners: r.length,
-    allWalls: true,
-    fullRoof: true,
-    foundation: true,
-    closedEntries: entries,
-    facadeWindows: windows,
-    pitchedAssemblyRoof: assembly,
-    mainAllCurvedAndProjectingSections: P.kind === 'campus-main',
-    notWholeObservatoryProxy: true,
-  });
+
+  // The wings share a footprint boundary and use separate roof heights.
+  const closeJoin = (a, b, base) => {
+    const dx = b[0] - a[0];
+    const dz = b[1] - a[1];
+    const length = Math.hypot(dx, dz);
+    const normal = [dz * sign / length, 0, -dx * sign / length];
+    face(o, 'wall', [
+      [a[0], base(a), a[1]],
+      [b[0], base(b), b[1]],
+      [b[0], officeRoof(b), b[1]],
+      [a[0], officeRoof(a), a[1]],
+    ], normal, wallPeach);
+    return normal;
+  };
+  closeJoin(r[12], r[16], wingRoof);
+
+  const [a, b] = [r[6], r[9]];
+  const doorNormal = closeJoin(a, b, () => P.floor);
+  const door = (fraction, height, depth) => [
+    a[0] + (b[0] - a[0]) * fraction + doorNormal[0] * depth,
+    height,
+    a[1] + (b[1] - a[1]) * fraction + doorNormal[2] * depth,
+  ];
+  const entryPanel = (left, right, tint, depth) => face(o, 'steel', [
+    door(left, P.floor + 0.06, depth),
+    door(right, P.floor + 0.06, depth),
+    door(right, 2.9, depth),
+    door(left, 2.9, depth),
+  ], doorNormal, tint);
+  entryPanel(0.17, 0.83, glass, 0.035);
+  entryPanel(0.49, 0.51, roofPale, 0.048);
+
+  // Slender supports sit inside the mapped canopy projection.
+  for (const p of [r[7],r[8]]) {
+    const inset = r[7] === p ? r[8] : r[7];
+    const x = p[0] * 0.9 + inset[0] * 0.1;
+    const z = p[1] * 0.88 + r[6][1] * 0.12;
+    box(o, 'wall', x, z, 0.24, 0.24, P.floor, P.canopyHeight - 0.2, wallWhite);
+  }
+  componentEvidence.push({lod, nativeCorners:r.length, wholeBody:true, foundation:true,
+    whiteWingWindowBands:windowBands, roundGlazing:true, officeWindows:windows,
+    canopy:true, estimatedEntries:1});
 }
+
 export const houseSkyline = (o, f) => buildHouse(o, f, 0),
   houseDistrict = (o, f) => buildHouse(o, f, 1),
   houseStreet = (o, f) => buildHouse(o, f, 2),
   houseCloseup = (o, f) => buildHouse(o, f, 3);
 const root = 'content/worldgen/source/places/' + P.cell + '/' + P.model,
-  camera = [52, 30, 58],
-  look = [0, 2.8, 0];
+  camera = [-32, 11, -41],
+  look = [-4, 2.8, -4];
 export const houseModel = {
   id: P.model,
   key: P.model,
@@ -252,7 +282,7 @@ export const houseModel = {
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-002.PROGRESS.md',
   brief:
-    'Whole original independent campus building/all original outline corners, full exterior walls/roof/base and estimated closed entries/facade windows. Written role/address facts and numerical outline only; exact vertical sections, roof and finish estimated. All photographs/figures/plans and image-derived descriptions unused.',
+    'Main office and visitor center of the Pierre Auger Observatory in Malargüe. The mapped plan and an open exterior photograph establish the principal massing, white glazed wing and peach entrance with circular glazing.',
   camera,
   lookAt: look,
   portableGroundY: -0.63,
@@ -269,11 +299,11 @@ export const houseModel = {
   ],
   qaCameras: [
     {
-      name: 'whole-native-body-roof-and-front-entries',
-      position: [43, 18, 48],
-      lookAt: [0, 2.6, 0],
+      name: 'white-wing-and-circle-glazing',
+      position: [-33, 8, -38],
+      lookAt: [-4, 2.6, -4],
     },
-    { name: 'whole-rear-body-roof-and-projections', position: [-43, 20, -48], lookAt: [0, 2.6, 0] },
+    { name: 'rear-volume-and-canopy', position: [40, 14, 47], lookAt: [0, 2.6, 0] },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
     name: 'whole-building-' + reviewLod,
@@ -294,6 +324,9 @@ export const houseModel = {
     },
   },
   limitations: P.limitations,
+  geographicNotes: P.geometryBasis,
+  referencePages: [reference.sourceUrl],
+  referenceDocuments: ['reference-rights/office-facade.json'],
   sourceLicense:
-    'Original procedural geometry under repository license. Native OSM numerical outlines with ODbL attribution. Written operator campus role/address facts; every source image/plan/diagram unused.',
+    'Original procedural geometry under the repository license. Mapped plan from OpenStreetMap contributors under ODbL. Facade observations from Roberto Fiadone’s public-domain 2007 photograph.',
 };

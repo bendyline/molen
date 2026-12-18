@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
-    "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d"
+    "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b"
   },
-  "sourceHash": "sha256:ff603387c9761710baafebcb268ced74948eaac3b0ce3ca1ff336cccc6bf5908",
-  "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:6ac881ded1eaf3c5f389e2850f6aaf0adac24fff76206d14604d76a520a3fd32",
+  "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
+  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,9 +42,9 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:73643024b14e6417a966469040977cce69ab6d476dc2496d1d3d458b9db445de",
+      "hash": "sha256:277fd5bdad11081f175f13204cf6f03446ab716e29cfe507aa3f967c56edc69f",
       "bytes": 30372,
-      "gzipBytes": 4645,
+      "gzipBytes": 4649,
       "triangles": 312,
       "cpuBytes": 25272,
       "gpuBytes": 25272,
@@ -47,9 +54,9 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:31f1afa3a74b424cb513f7c4e6b598d795d5f506e6f0697c5984b4e3cb49782e",
+      "hash": "sha256:1581df8bbc5c7d14a22d3944aeba4e84b11e84334ebd4af2e04bc0453dad9ee1",
       "bytes": 41752,
-      "gzipBytes": 6606,
+      "gzipBytes": 6608,
       "triangles": 456,
       "cpuBytes": 36648,
       "gpuBytes": 36648,
@@ -59,9 +66,9 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:2fb22aca49377d098778b39f925b72ced1eb594ef13295a0e0eb41e67c6f5d2e",
+      "hash": "sha256:8dd7f5543f205da4acbe4fad82e42150846db2347b2ec6684a5e16faebf9db3c",
       "bytes": 101968,
-      "gzipBytes": 14742,
+      "gzipBytes": 14748,
       "triangles": 1224,
       "cpuBytes": 96840,
       "gpuBytes": 96840,
@@ -71,9 +78,9 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:5335e389f159e855f858023dc455edd8086710f4a277a721f25af3ce308c28d6",
+      "hash": "sha256:f2c8039f26221525627a850856a78698c744141cf40e7e2d9a5cde22e44aca15",
       "bytes": 145036,
-      "gzipBytes": 21402,
+      "gzipBytes": 21408,
       "triangles": 1776,
       "cpuBytes": 139896,
       "gpuBytes": 139896,
@@ -97,11 +104,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:549ef56f0ff6a118ec5df896c159eb05624f68a601604cdcfa6a9014a79f68fe",
+      "hash": "sha256:55b6847742214d0ffdaa4016f98becd9c3c9cc5a1f4fd69d43a87909627671c5",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
-        "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d",
-        "lodHash": "sha256:5335e389f159e855f858023dc455edd8086710f4a277a721f25af3ce308c28d6",
+        "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
+        "lodHash": "sha256:f2c8039f26221525627a850856a78698c744141cf40e7e2d9a5cde22e44aca15",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -134,17 +141,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.055,
+          1.3505,
+          -0.0113
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e8b56d1700a8b78b39a830967cb2bf456532c1a0eb26d95aea9e74332fb41f2e",
+      "hash": "sha256:5c6c166beb7604e72e453502719af56d4d276843c8aaa2b29f7823eeaa501c7f",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
-        "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d",
-        "lodHash": "sha256:5335e389f159e855f858023dc455edd8086710f4a277a721f25af3ce308c28d6",
+        "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
+        "lodHash": "sha256:f2c8039f26221525627a850856a78698c744141cf40e7e2d9a5cde22e44aca15",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -177,17 +192,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.055,
+          1.3505,
+          -0.0113
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:20b9c1fe334dc776daa48bd9ebcea80f66c00e3deff2b8394c140e8b7cdd36eb",
+      "hash": "sha256:12af711b69b2b58b5c673e622941a4ff3b860afaddd1e5e1ef4e0c867b2051c3",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
-        "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d",
-        "lodHash": "sha256:5335e389f159e855f858023dc455edd8086710f4a277a721f25af3ce308c28d6",
+        "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
+        "lodHash": "sha256:f2c8039f26221525627a850856a78698c744141cf40e7e2d9a5cde22e44aca15",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -220,17 +243,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.055,
+          1.3505,
+          -0.0113
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:9c94b7044c5500aab5dd13d1735a104cec44deca3c864409fa03817b263e7e7f",
+      "hash": "sha256:ef8706ea0f8d5d76522351b74a85ab27c6446bc58bd27bc35b8e480dae1f9b41",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
-        "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d",
-        "lodHash": "sha256:5335e389f159e855f858023dc455edd8086710f4a277a721f25af3ce308c28d6",
+        "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
+        "lodHash": "sha256:f2c8039f26221525627a850856a78698c744141cf40e7e2d9a5cde22e44aca15",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -263,17 +294,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.055,
+          1.3505,
+          -0.0113
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:4d12d1bf209d44c470c5c25ab14804e862eeac2a7807bfa4d6adcfb63c977258",
+      "hash": "sha256:64affd4404913b85979736c1770bc73ffb1fc5a4f17fc09043845be4a2bbe776",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
-        "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d",
-        "lodHash": "sha256:31f1afa3a74b424cb513f7c4e6b598d795d5f506e6f0697c5984b4e3cb49782e",
+        "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
+        "lodHash": "sha256:1581df8bbc5c7d14a22d3944aeba4e84b11e84334ebd4af2e04bc0453dad9ee1",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -306,17 +345,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.055,
+          1.3505,
+          -0.0113
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:0dbce68c612c29574f16b4d686fd7ded65f9ed20608e3477e450ea451c5b7cc0",
+      "hash": "sha256:f75a4933d6357f4be4ccfd36344aef11f0b8c49d551e58382ef34de7bdf3fcc0",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
-        "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d",
-        "lodHash": "sha256:31f1afa3a74b424cb513f7c4e6b598d795d5f506e6f0697c5984b4e3cb49782e",
+        "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
+        "lodHash": "sha256:1581df8bbc5c7d14a22d3944aeba4e84b11e84334ebd4af2e04bc0453dad9ee1",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -349,17 +396,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.055,
+          1.3505,
+          -0.0113
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:b2a116c59e3a640e949c94c523a55032018d4f3d6feb6f3016703e3056e27a72",
+      "hash": "sha256:478f6bb2fb3eafc3faaad2414d18a2bbee4f92480089270cfd3ba42dc452bb55",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
-        "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d",
-        "lodHash": "sha256:31f1afa3a74b424cb513f7c4e6b598d795d5f506e6f0697c5984b4e3cb49782e",
+        "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
+        "lodHash": "sha256:1581df8bbc5c7d14a22d3944aeba4e84b11e84334ebd4af2e04bc0453dad9ee1",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -392,17 +447,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.055,
+          1.3505,
+          -0.0113
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:1fd07e5ed0e6d52c245dc9d282881757bfe531892005502a4b021332e728011c",
+      "hash": "sha256:608cc109d37a17c1bd940e981366257da78780830915f97eea0565bb09ce433f",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
-        "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d",
-        "lodHash": "sha256:31f1afa3a74b424cb513f7c4e6b598d795d5f506e6f0697c5984b4e3cb49782e",
+        "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
+        "lodHash": "sha256:1581df8bbc5c7d14a22d3944aeba4e84b11e84334ebd4af2e04bc0453dad9ee1",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -435,17 +498,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.055,
+          1.3505,
+          -0.0113
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:b2048f0f50efba69d350bb9141007c0f08985016f307549acec094b79516697b",
+      "hash": "sha256:53c28fe3cc0cfe552e4fe84ffe9d67d66b0b545311d7a12ae5c57da2007d7dea",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
-        "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d",
-        "lodHash": "sha256:73643024b14e6417a966469040977cce69ab6d476dc2496d1d3d458b9db445de",
+        "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
+        "lodHash": "sha256:277fd5bdad11081f175f13204cf6f03446ab716e29cfe507aa3f967c56edc69f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -478,17 +549,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.055,
+          1.3505,
+          -0.0113
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:a0f7cd048c08be62db9fa1a247deca7e888fc49f603d08b038c5e3430c69970b",
+      "hash": "sha256:ad98a022dc93a61715726c66d9adc249e1b0703b5f86368217da0c8ef4336f2d",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
-        "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d",
-        "lodHash": "sha256:73643024b14e6417a966469040977cce69ab6d476dc2496d1d3d458b9db445de",
+        "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
+        "lodHash": "sha256:277fd5bdad11081f175f13204cf6f03446ab716e29cfe507aa3f967c56edc69f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -521,17 +600,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.055,
+          1.3505,
+          -0.0113
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:c96cc79cf1beadf3d6ac59758300f45394062ffd73565b20f0a6c5192a22e414",
+      "hash": "sha256:c88bc1aec8f9bf4398c49bd5630fb491874c99e1b5644de192e44e748e60ab89",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
-        "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d",
-        "lodHash": "sha256:73643024b14e6417a966469040977cce69ab6d476dc2496d1d3d458b9db445de",
+        "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
+        "lodHash": "sha256:277fd5bdad11081f175f13204cf6f03446ab716e29cfe507aa3f967c56edc69f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -564,17 +651,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.055,
+          1.3505,
+          -0.0113
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:1156a2d5b2325134ad807d386435ad77ecc6cd8adfce297780c301013a8dcc39",
+      "hash": "sha256:919f2911a8deb09f4882bf9328d467231c65d356d8e8ba62155a985a2e55e367",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
-        "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d",
-        "lodHash": "sha256:73643024b14e6417a966469040977cce69ab6d476dc2496d1d3d458b9db445de",
+        "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
+        "lodHash": "sha256:277fd5bdad11081f175f13204cf6f03446ab716e29cfe507aa3f967c56edc69f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -607,17 +702,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.055,
+          1.3505,
+          -0.0113
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:82b20554ee0ff044937f8e0a1cec96e5bb8cd4ff3d204e56e1bcbc27c4e07eae",
+      "hash": "sha256:673046bd17cff5dc9ebd41d570217d1f13e6f6b783fcbab1b678cf79046b3581",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
-        "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d",
-        "lodHash": "sha256:73643024b14e6417a966469040977cce69ab6d476dc2496d1d3d458b9db445de",
+        "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
+        "lodHash": "sha256:277fd5bdad11081f175f13204cf6f03446ab716e29cfe507aa3f967c56edc69f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -650,17 +753,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.055,
+          1.3505,
+          -0.0113
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-long-body-roof-cargo-doors.png",
-      "hash": "sha256:e8db1abeea195ef33b9e63374f81fe8499d2061376b3ba586426eb502180932d",
+      "hash": "sha256:6eb77607e32134d1e4990c40d1db732f9f095b7f2a1a51640591a922f8ed0c28",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
-        "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d",
-        "lodHash": "sha256:5335e389f159e855f858023dc455edd8086710f4a277a721f25af3ce308c28d6",
+        "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
+        "lodHash": "sha256:f2c8039f26221525627a850856a78698c744141cf40e7e2d9a5cde22e44aca15",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -693,17 +804,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.055,
+          1.3505,
+          -0.0113
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-service-entry-underframe-and-roof.png",
-      "hash": "sha256:d2e8c1d209eef95b715404083da8cbfb8ea5f7785aa52bbc03362ce3d1da9ba4",
+      "hash": "sha256:1bd5494d37ce18f0375e0e8184cafa69954772ee6a0b9a529e4a49f4c5795d96",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
-        "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d",
-        "lodHash": "sha256:5335e389f159e855f858023dc455edd8086710f4a277a721f25af3ce308c28d6",
+        "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
+        "lodHash": "sha256:f2c8039f26221525627a850856a78698c744141cf40e7e2d9a5cde22e44aca15",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -736,17 +855,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.055,
+          1.3505,
+          -0.0113
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-enclosure-skyline.png",
-      "hash": "sha256:a26e30692c6e91986e756aa7fdfde52f6d5a51be03f413b05e94089679c4a79a",
+      "hash": "sha256:c8f00f1cc5f7a6078b98d4aa5e0421d393580c325bd73acd916aec1fc0e35cea",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
-        "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d",
-        "lodHash": "sha256:73643024b14e6417a966469040977cce69ab6d476dc2496d1d3d458b9db445de",
+        "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
+        "lodHash": "sha256:277fd5bdad11081f175f13204cf6f03446ab716e29cfe507aa3f967c56edc69f",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -779,17 +906,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.055,
+          1.3505,
+          -0.0113
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-enclosure-district.png",
-      "hash": "sha256:8a01ffd421fb7c9102253c8fffe2bdf434893c1a694dfac83a72318f21808e80",
+      "hash": "sha256:2a4e1c8001777a65f8dc273204392bf74031f37a1a4faadc173196711c82b853",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
-        "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d",
-        "lodHash": "sha256:31f1afa3a74b424cb513f7c4e6b598d795d5f506e6f0697c5984b4e3cb49782e",
+        "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
+        "lodHash": "sha256:1581df8bbc5c7d14a22d3944aeba4e84b11e84334ebd4af2e04bc0453dad9ee1",
         "level": "district",
         "distance": "street",
         "time": "noon",
@@ -822,17 +957,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.055,
+          1.3505,
+          -0.0113
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-enclosure-street.png",
-      "hash": "sha256:c7797c28473def49a69690f545360fbc25cd35c4a58ceffcbf4764bb7c8567cf",
+      "hash": "sha256:a05f37a69e12767f05582667f794b2985135cbb7ac2c016290b232bc35703c88",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
-        "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d",
-        "lodHash": "sha256:2fb22aca49377d098778b39f925b72ced1eb594ef13295a0e0eb41e67c6f5d2e",
+        "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
+        "lodHash": "sha256:8dd7f5543f205da4acbe4fad82e42150846db2347b2ec6684a5e16faebf9db3c",
         "level": "street",
         "distance": "street",
         "time": "noon",
@@ -865,17 +1008,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.055,
+          1.3505,
+          -0.0113
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-enclosure-closeup.png",
-      "hash": "sha256:04556ebcce7996036070b6be56df4c640e7e22200022ff34c61261cd546c36a4",
+      "hash": "sha256:564dd80c18ea06bb98f45dcde54d08285de2f002bbea9f72e0e585b3a4d7f30e",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
-        "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d",
-        "lodHash": "sha256:5335e389f159e855f858023dc455edd8086710f4a277a721f25af3ce308c28d6",
+        "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
+        "lodHash": "sha256:f2c8039f26221525627a850856a78698c744141cf40e7e2d9a5cde22e44aca15",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -908,17 +1059,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.055,
+          1.3505,
+          -0.0113
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:b92766fd520f8b083ddc48e520a9a2b187b842e42c47ea32a549002939d7d853",
+      "hash": "sha256:117b73ef31907d496deb0b6e9fa520294952edaec6194bf28091deb0749db555",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
-        "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d",
-        "lodHash": "sha256:73643024b14e6417a966469040977cce69ab6d476dc2496d1d3d458b9db445de",
+        "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
+        "lodHash": "sha256:277fd5bdad11081f175f13204cf6f03446ab716e29cfe507aa3f967c56edc69f",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -951,17 +1110,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.055,
+          1.3505,
+          -0.0113
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:0dbce68c612c29574f16b4d686fd7ded65f9ed20608e3477e450ea451c5b7cc0",
+      "hash": "sha256:f75a4933d6357f4be4ccfd36344aef11f0b8c49d551e58382ef34de7bdf3fcc0",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
-        "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d",
-        "lodHash": "sha256:31f1afa3a74b424cb513f7c4e6b598d795d5f506e6f0697c5984b4e3cb49782e",
+        "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
+        "lodHash": "sha256:1581df8bbc5c7d14a22d3944aeba4e84b11e84334ebd4af2e04bc0453dad9ee1",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -994,17 +1161,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.055,
+          1.3505,
+          -0.0113
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:f4cb7fa0f81f2e39bd3f8d396f18fb54dfcde1dd5a45c308451ca4cf5bfa5cf9",
+      "hash": "sha256:045d4a32a28f531371b09b5a2d4f9b998cbf3f9067d8b604ad24897e701b6026",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
-        "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d",
-        "lodHash": "sha256:2fb22aca49377d098778b39f925b72ced1eb594ef13295a0e0eb41e67c6f5d2e",
+        "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
+        "lodHash": "sha256:8dd7f5543f205da4acbe4fad82e42150846db2347b2ec6684a5e16faebf9db3c",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -1037,17 +1212,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.055,
+          1.3505,
+          -0.0113
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:fb43ecbbcc8b2ab015911efb75209bdac486e1aab823cb329f857db3b19d7951",
+      "hash": "sha256:cf358cc42707892cf76cf546881c99825583aae7704a4e9fe0cd5092fd4f6ba2",
       "state": {
         "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
-        "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d",
-        "lodHash": "sha256:5335e389f159e855f858023dc455edd8086710f4a277a721f25af3ce308c28d6",
+        "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
+        "lodHash": "sha256:f2c8039f26221525627a850856a78698c744141cf40e7e2d9a5cde22e44aca15",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
@@ -1080,8 +1263,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.055,
+          1.3505,
+          -0.0113
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

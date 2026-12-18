@@ -927,6 +927,146 @@ function build(out) {
   collection(out);
 }
 
+// Retain the outdoor massing, distinct column silhouettes and copper crown at initial load.
+export function buildMuseumSkyline(out) {
+  // The skyline uses a flat-color material, so match the darker shared copper at block range.
+  const roofTint = linear('#365e50');
+  const domeTint = linear('#58836e');
+  const drumTint = linear('#848c77');
+  stone(out, [-28.1, -0.6, -17], [28.1, FLOOR, 7.25], c.shade);
+  stone(out, [-12.55, -0.6, 7.25], [12.55, FLOOR, 12.85], c.shade);
+  sweep(
+    out,
+    'stone',
+    [
+      [12.84, -0.36],
+      [17, -0.36],
+      [17, 0],
+      [12.84, FLOOR],
+    ],
+    -10,
+    10,
+    c.shade,
+  );
+  stone(out, [-12.14, FLOOR, -16.23], [12.14, 14.1, 7.25]);
+  for (const sign of [-1, 1]) {
+    const x = sign * 19.9;
+    stone(out, [x - 8, FLOOR, -15.8], [x + 8, 11.8, 6.6]);
+    stone(out, [x - 7.95, 11.8, -15.7], [x + 7.95, 12.5, 6.55], roofTint);
+    for (const [frame, count, spacing] of [
+      [face(x, 6.61), 4, 3.95],
+      [face(sign * 27.91, -4.6, sign, 0), 4, 5.32],
+      [face(x, -15.81, 0, -1), 3, 5.27],
+    ]) {
+      for (let i = 0; i < count; i++) {
+        const u = (i - (count - 1) / 2) * spacing;
+        const arch = [[u + 1.06, 3.05], ...arc(u, 8.03, 1.06, 4), [u - 1.06, 3.05]];
+        out.addConvexPolygon(
+          'collection',
+          'palette:#ffffff',
+          arch.map(([a, b]) => frame.point(a, b, 0)),
+          frame.normal,
+          () => [0, 0],
+          c.window,
+        );
+      }
+    }
+  }
+  for (let i = 0; i < 8; i++) {
+    const x = (i - 3.5) * 3.16;
+    lathe(
+      out,
+      'stone',
+      [
+        [0.78, FLOOR],
+        [0.62, 2],
+        [0.5, 9.69],
+        [0.78, 10.42],
+      ],
+      6,
+      c.ivory,
+      { center: [x, 11.61] },
+    );
+  }
+  stone(out, [-12.29, 10.4, 7.56], [12.29, 11.97, 12.61], c.ivory);
+  panel(
+    out,
+    'stone',
+    face(0, 10.11),
+    [
+      [-12.36, 11.94],
+      [12.36, 11.94],
+      [0, 14.89],
+    ],
+    0,
+    5.03,
+    c.limestone,
+  );
+  for (const x of [-9.48, -3.16, 3.16, 9.48]) {
+    box(out, 'cloth', [x - 0.6, 4.45, 11.34], [x + 0.6, 10.3, 11.38], c.red);
+  }
+  for (const [part, profile, tint] of [
+    [
+      'stone',
+      [
+        [8.03, 14.05],
+        [8.6, 14.6],
+        [8.6, 14.81],
+        [8.03, 14.81],
+      ],
+      c.shade,
+    ],
+    [
+      'collection',
+      [
+        [8.18, 14.81],
+        [8.18, 16.55],
+      ],
+      drumTint,
+    ],
+    [
+      'stone',
+      [
+        [8.57, 16.54],
+        [8.65, 16.88],
+      ],
+      c.ivory,
+    ],
+    [
+      'metal',
+      [
+        [8.62, 16.84],
+        [7.6, 18.88],
+        [4.95, 20.94],
+        [1.49, 22.03],
+        [0, 22.04],
+      ],
+      domeTint,
+    ],
+    [
+      'collection',
+      [
+        [1.34, 22],
+        [1.34, 23.28],
+      ],
+      c.window,
+    ],
+    [
+      'metal',
+      [
+        [1.68, 23.19],
+        [1.46, 23.44],
+        [0.5, 24],
+        [0, 24],
+      ],
+      domeTint,
+    ],
+  ])
+    lathe(out, part, profile, 12, tint, { center: [0, ROTUNDA], offset: 0 });
+}
+
+const skylineSurface = { slot: 'wall', localRef: 'palette:#ffffff', roughness: 0.85, metallic: 0 };
+
 export const museum = {
   id: 'attraction_museum',
   recipe: 'attraction-museum-model.mjs',
@@ -974,6 +1114,19 @@ export const museum = {
     { name: 'in-the-hall', position: [0, 3.1, 3.25], lookAt: [0, 5.6, -13.7] },
     { name: 'aerial-300m', position: [150, 120, 230], lookAt: [0, 9, 0], reviewLod: 'skyline' },
   ],
-  mediumFiContext: { scale: 0.35, neighborStyle: 'molen.worldgen.generic.house' },
+  mediumFiContext: { scale: 0.65, neighborStyle: 'molen.worldgen.generic.house' },
+  runtimeLodOverlay: {
+    level: 'skyline',
+    module: 'packages/worldgen/scripts/attraction-museum-model.mjs',
+    export: 'buildMuseumSkyline',
+    errorMeters: 2.5,
+    surfaces: {
+      stone: skylineSurface,
+      metal: skylineSurface,
+      collection: skylineSurface,
+      cloth: skylineSurface,
+    },
+    caps: { district: { triangles: 3950, errorMeters: 0.45, prune: true } },
+  },
   build,
 };

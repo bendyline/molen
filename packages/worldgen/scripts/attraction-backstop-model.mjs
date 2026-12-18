@@ -4,7 +4,14 @@
  * aluminium spectator seating on braced steel trestles behind each bench.
  */
 import './install-deterministic-math.mjs';
-import { linear, plate, prism, tube, verticalFrame } from './attraction-structure-kit.mjs';
+import {
+  linear,
+  plate,
+  prism,
+  triangle,
+  tube,
+  verticalFrame,
+} from './attraction-structure-kit.mjs';
 import { tubePath } from './structure-mesh.mjs';
 
 const palette = {
@@ -44,37 +51,30 @@ function bayFrame(a, b) {
   return verticalFrame(a, [dz, 0, -dx]);
 }
 
-// Two courses of flattened wire form one open, 20 mm thick panel. Each diagonal is a closed
-// strip, clipped to the bay at both ends. Scale the diamond pitch to repeat across post joints.
+// Two layers of double-sided ribbons form an open grid. The ribbons stop at the bay rails;
+// their pitch divides the bay evenly so the diamond pattern carries across the posts.
 function net(out, a, b, bottom, top) {
   const frame = bayFrame(a, b);
   const width = Math.hypot(b[0] - a[0], b[2] - a[2]);
   const height = top - bottom;
   const pitch = width / Math.round(width / 0.405);
   const slope = 0.75;
+  const halfWire = 0.012;
   for (const reversed of [false, true]) {
     const offset = reversed ? 0.004 : -0.004;
-    const face = { ...frame, point: (x, y, z) => frame.point(x, y, z + offset) };
     for (let i = -Math.ceil((height * slope) / pitch); i * pitch < width; i++) {
       const intercept = (i + 0.5) * pitch;
-      const lo = Math.max(0, -intercept / slope);
-      const hi = Math.min(height, (width - intercept) / slope);
+      const lo = Math.max(0, (halfWire - intercept) / slope);
+      const hi = Math.min(height, (width - halfWire - intercept) / slope);
       if (hi - lo < 0.02) continue;
       const x = (y) => (reversed ? width - (intercept + slope * y) : intercept + slope * y);
-      plate(
-        out,
-        'wire',
-        face,
-        [
-          [x(lo) - 0.012, bottom + lo],
-          [x(lo) + 0.012, bottom + lo],
-          [x(hi) + 0.012, bottom + hi],
-          [x(hi) - 0.012, bottom + hi],
-        ],
-        [],
-        0.012,
-        color.wire,
-      );
+      const point = (y, edge) => frame.point(x(y) + edge, bottom + y, offset);
+      const lowLeft = point(lo, -halfWire);
+      const lowRight = point(lo, halfWire);
+      const highRight = point(hi, halfWire);
+      const highLeft = point(hi, -halfWire);
+      triangle(out, 'wire', [lowLeft, lowRight, highRight], color.wire);
+      triangle(out, 'wire', [lowLeft, highRight, highLeft], color.wire);
     }
   }
 }
@@ -240,7 +240,7 @@ export const backstop = {
       roughness: 0.54,
       metallic: 0.3,
       alphaMode: 'BLEND',
-      baseColorFactor: [1, 1, 1, 0.3],
+      baseColorFactor: [1, 1, 1, 0.52],
       doubleSided: true,
     },
     timber: {

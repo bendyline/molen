@@ -443,33 +443,27 @@ function kerbs(out) {
 }
 
 // A flush drain at each corner of the riding area. Each slotted cover replaces
-// a rectangle of slab. Its rounded slot mouths bevel down to shallow closed beds.
+// a rectangle of slab. Four-sided slots bevel down to shallow closed beds.
 function drain(out, x, z, holes) {
   const halfWidth = 0.16,
     pitch = 0.075,
     count = 10;
   const back = z - (count * pitch) / 2;
   holes.push([x - halfWidth, x + halfWidth, back, back + count * pitch]);
-  const rim = 0.012;
   for (let i = 0; i < count; i++) {
     const mid = back + (i + 0.5) * pitch;
-    // Eight perimeter stations correspond to the flats and bevels of each slot.
-    const outline = (w, d, bevel, y) =>
+    const outline = (w, d, y) =>
       [
-        [-w + bevel, -d],
-        [w - bevel, -d],
-        [w, -d + bevel],
-        [w, d - bevel],
-        [w - bevel, d],
-        [-w + bevel, d],
-        [-w, d - bevel],
-        [-w, -d + bevel],
+        [-w, -d],
+        [w, -d],
+        [w, d],
+        [-w, d],
       ].map(([dx, dz]) => [x + dx, y, mid + dz]);
-    const outer = outline(halfWidth, pitch / 2, rim, slabY);
-    const mouth = outline(0.118, 0.018, 0.011, slabY);
-    const bed = outline(0.114, 0.014, 0.008, slabY - 0.024);
-    for (let k = 0; k < 8; k++) {
-      const next = (k + 1) % 8;
+    const outer = outline(halfWidth, pitch / 2, slabY);
+    const mouth = outline(0.118, 0.018, slabY);
+    const bed = outline(0.114, 0.014, slabY - 0.024);
+    for (let k = 0; k < 4; k++) {
+      const next = (k + 1) % 4;
       face(out, 'metal', [outer[k], outer[next], mouth[next], mouth[k]], [0, 1, 0], c.polished);
       const dx = mouth[next][0] - mouth[k][0],
         dz = mouth[next][2] - mouth[k][2];
@@ -487,21 +481,6 @@ function drain(out, x, z, holes) {
       );
     }
     out.addConvexPolygon('metal', ref, bed, [0, 1, 0], () => [0, 0], c.steel);
-    // Square off the cover's four corners so successive ribs share a continuous face.
-    for (const [a, b, k] of [
-      [7, 0, [-1, -1]],
-      [1, 2, [1, -1]],
-      [3, 4, [1, 1]],
-      [5, 6, [-1, 1]],
-    ]) {
-      face(
-        out,
-        'metal',
-        [outer[a], [x + k[0] * halfWidth, slabY, mid + (k[1] * pitch) / 2], outer[b]],
-        [0, 1, 0],
-        c.polished,
-      );
-    }
   }
 }
 
@@ -550,10 +529,10 @@ export const skatePark = {
   },
   limits: 'Static castings and hardware. Skaters and their motion belong to the host scene.',
   qaCameras: [
-    { name: 'eye-30m', position: [-18, 1.7, 24], lookAt: [0, 0.65, 0] },
+    { name: 'eye-30m', position: [0, 1.7, 30], lookAt: [0, 0.65, 0] },
     { name: 'half-pipe', position: [-5.95, 1.72, -5.45], lookAt: [2.5, 0.94, -5.25] },
     { name: 'aerial-300m', position: [150, 120, 230], lookAt: [0, 1, 0], reviewLod: 'skyline' },
   ],
-  mediumFiContext: { scale: 0.35, neighborStyle: 'molen.worldgen.generic.house' },
+  mediumFiContext: { scale: 0.5, neighborStyle: 'molen.worldgen.generic.house' },
   build,
 };

@@ -1,6 +1,6 @@
 # Coihueco HEAT service container
 
-Whole independent native HEAT enclosure or service container. Level parked telescope/closed shutters, complete steel housing/roof/base, estimated hydraulic/pivot support or closed service entry/ventilation. Written construction facts and numerical original footprint; every image unused.
+Independent HEAT service container with a pale ribbed steel enclosure, a complete roof and base, a closed rear door and ventilation fittings. The numerical footprint follows the mapped building and the exact service fittings are estimates.
 
 ![Molen preview](preview.png)
 
@@ -20,4 +20,4 @@ Qualla first27families/0conflicts; every photo/figure/diagram/plan unused. Quest
 
 Four detail levels retain whole enclosure/roof/base/closed entry and telescope shutter/hydraulic support where applicable. Panel joints/vents/hinges/ram curvature/handles simplify with distance. Independent asset and placement, no compositeHEAT or wholeobservatory proxy; parent still unfinished.
 
-Build: `node content/worldgen/source/places/63/63y/coihueco_heat_service_container/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 240 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/63/63y/coihueco_heat_service_container/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 624 triangles; 4 materials; no embedded photographs.

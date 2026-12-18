@@ -118,6 +118,11 @@ export {
   SIGN_PLATE_PIXELS,
 } from './client/sign-object';
 export {
+  isOperatingWindModel,
+  OperatingStructureClock,
+  prepareWindStructure,
+} from './client/structure-animation';
+export {
   markModelWater,
   routeStructureModels,
   type StructureAcquireOptions,

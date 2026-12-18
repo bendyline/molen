@@ -15,8 +15,8 @@ export const surfaces = {
   foundation: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.97, metallic: 0 },
 };
 const colors = {
-  wall: rgb('e0ddcc'),
-  roof: rgb('abb5b1'),
+  wall: rgb('d4d6cf'),
+  roof: rgb('b5bcb9'),
   trim: rgb('c7ccc4'),
   foundation: rgb('a8a79a'),
 };
@@ -117,6 +117,8 @@ export function buildHouse(o, f, lod = 3) {
     }),
     total = edges.reduce((s, e) => s + e.L, 0),
     bays = [];
+  const frameWidth = P.shutterWidth + 0.24;
+  const minEndClearance = frameWidth / 2 + 0.08;
   for (let i = 0; i < 6; i++) {
     let t = ((i + 0.5) * total) / 6,
       e;
@@ -125,25 +127,27 @@ export function buildHouse(o, f, lod = 3) {
       if (t <= q.L) break;
       t -= q.L;
     }
-    const c = [e.a[0] + t * e.u[0] + 0.045 * e.n[0], e.a[1] + t * e.u[1] + 0.045 * e.n[1]],
+    // Keep each full frame on its selected wall face, inside the neighboring corners.
+    t = Math.max(minEndClearance, Math.min(t, e.L - minEndClearance));
+    const c = [e.a[0] + t * e.u[0], e.a[1] + t * e.u[1]],
       u = e.u,
       n = e.n;
     wallPatch(
       o,
       'trim',
-      c,
+      [c[0] - 0.015 * n[0], c[1] - 0.015 * n[1]],
       u,
       n,
-      P.shutterWidth + 0.24,
+      frameWidth,
       P.shutterBottom - 0.12,
       P.shutterTop + 0.12,
-      0.08,
+      0.14,
       rgb('8e9993'),
     );
     for (const s of [-1, 1]) {
       const p = [
-        c[0] + ((s * P.shutterWidth) / 4) * u[0] + 0.09 * n[0],
-        c[1] + ((s * P.shutterWidth) / 4) * u[1] + 0.09 * n[1],
+        c[0] + ((s * P.shutterWidth) / 4) * u[0] + 0.12 * n[0],
+        c[1] + ((s * P.shutterWidth) / 4) * u[1] + 0.12 * n[1],
       ];
       wallPatch(
         o,
@@ -154,31 +158,31 @@ export function buildHouse(o, f, lod = 3) {
         P.shutterWidth / 2 - 0.02,
         P.shutterBottom,
         P.shutterTop,
-        0.04,
+        0.055,
         rgb('d4d9d1'),
       );
     }
     if (lod >= 2) {
       for (const s of [-1, 1]) {
-        const a = [c[0] + s * 0.11 * u[0] + 0.15 * n[0], 2.5, c[1] + s * 0.11 * u[1] + 0.15 * n[1]];
+        const a = [c[0] + s * 0.11 * u[0] + 0.182 * n[0], 2.5, c[1] + s * 0.11 * u[1] + 0.182 * n[1]];
         strut(o, 'trim', a, [a[0], 2.8, a[2]], 0.035, rgb('68756f'));
       }
       for (let j = 1; j < 5; j++) {
         const y = P.shutterBottom + ((P.shutterTop - P.shutterBottom) * j) / 5,
           a = [
-            c[0] - 0.5 * P.shutterWidth * u[0] + 0.145 * n[0],
+            c[0] - 0.5 * P.shutterWidth * u[0] + 0.177 * n[0],
             y,
-            c[1] - 0.5 * P.shutterWidth * u[1] + 0.145 * n[1],
+            c[1] - 0.5 * P.shutterWidth * u[1] + 0.177 * n[1],
           ],
           b = [
-            c[0] + 0.5 * P.shutterWidth * u[0] + 0.145 * n[0],
+            c[0] + 0.5 * P.shutterWidth * u[0] + 0.177 * n[0],
             y,
-            c[1] + 0.5 * P.shutterWidth * u[1] + 0.145 * n[1],
+            c[1] + 0.5 * P.shutterWidth * u[1] + 0.177 * n[1],
           ];
         strut(o, 'trim', a, b, 0.018, rgb('a7afa7'));
       }
     }
-    bays.push({ center: c, edgeDirection: u, outward: n });
+    bays.push({ center: c, edgeDirection: u, outward: n, cornerClearance: Math.min(t, e.L - t) - frameWidth / 2 });
   }
   const a = r.at(-1),
     b = r[0],
@@ -259,7 +263,8 @@ export const houseModel = {
     'concrete_plain',
   ],
   qaCameras: [
-    { name: 'whole-six-telescope-curved-facade', position: [24, 9, 38], lookAt: [0, 2.7, 5] },
+    { name: 'whole-six-telescope-curved-facade', position: [29, 11, 52], lookAt: [-1.5, 2.7, 5] },
+    { name: 'opposite-curved-facade-and-shutter-joints', position: [-31, 11, 46], lookAt: [-1.5, 2.7, 5] },
     { name: 'whole-backwall-roof-service-entry', position: [-34, 20, -38], lookAt: [0, 2.7, 2] },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({

@@ -1,18 +1,19 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.bristol_hotel_mar_del_plata",
-  "inputHash": "sha256:85e8b97168f83c012fe6857aaffbfe22744d5102663daae9344fbd250a098e03",
-  "sourceHash": "sha256:cfadc40db403030374ad277658276766f022457a60c729340a9c530e8cbf24cb",
-  "runtimeHash": "sha256:67f262a4d315ad0ae93485b45152bc14823748e0321a9ee1ecb6791ca8e460d3",
+  "inputHash": "sha256:2c19d9c7c9714d9673927bfd97d089b2ff40eff85732a1db71d06c5ce7780e9f",
+  "sourceHash": "sha256:19efaac8c738bc083476f3d99185ec37a368c053d3e47a7ab1865039c5f9a595",
+  "runtimeHash": "sha256:6459208b6f9380ec66f121a426d38292ec7fdeea59708badb72f2dead8a950c8",
   "reviewGroundY": -1.5,
-  "fixtureHash": "sha256:7602608105f3d55798b8e573ee16fbb6b58dd3c8834f0a9e3ba65a3b00360afa",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "viewingDate": "1913-06-01",
   "footprintEvidenceHash": "sha256:b98244d07880d9ea229e6f183653a73ac7dc97426202e60019727863794f3de6",
   "footprintLabel": "Approximate1913building envelopes registered to current street controls; NOT original demolished-building footprints",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
   "targetOnly": true,
-  "placementHash": "sha256:a57c188dc69a9f49f169274f9e955a50a8a1d9be0e07674a51a88c0bc4dd84d3",
+  "placementHash": "sha256:6db6194f7cbaecfbbc7ac1a2bb0c6e25e5141834d3a74217cdf05f0891edffd6",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.plaster_lime": {
       "path": "materials/plaster_lime.matgraph.json",
@@ -38,7 +39,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:2395cce42f5cf6ae0f6112bd9e878f93e8e445385a7138ce8d248fed0ee28c6b",
+      "hash": "sha256:fe966801bcef3569d81adfc9f22aed1a228fc659574f915901d4566836b97579",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -48,41 +49,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "bristol-hotel-mar-del-plata",
         "position": [
+          -107.05054941866547,
           0,
-          0,
-          0
+          -69.66979221161455
         ],
-        "heading": 1.0109833863645181,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 31237,
+        "triangles": 31429,
         "bounds": {
           "min": [
-            -99.05141688767947,
+            -51.285477549768984,
             -1,
-            -57.850687061971726
+            -52.851293600164354
           ],
           "max": [
-            164.48988338073818,
+            155.5233946731314,
+            24.5,
+            198.05130764190108
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -51.28547676264552,
+            -1,
+            -52.85129445706972
+          ],
+          "max": [
+            155.52338789916809,
             24.5,
             198.05132271994978
           ]
         },
         "reviewGroundY": -1.5,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "361f2b28-cdd3-4ef9-b71f-e2347c102c34",
-          "worldgen:matgraph:molen.worldgen.material.slate": "2cd6dab8-9257-4879-b841-02afed1322ee",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "001e3550-691b-491f-b909-41cf13f45eda",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "c913cb8a-09f8-438e-8bb7-a9fcff991833",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "bfad35fb-6264-4b5b-b9c7-ff40f1f61936"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1a8dcdd8-0a46-46d3-9fd1-3a88744db59e",
+          "worldgen:matgraph:molen.worldgen.material.slate": "397fec6d-c9b0-4c8a-94c5-512754364b38",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "232abbbc-2053-4901-bf95-072ff89ec3bc",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "93a25498-5cff-437c-804b-f3909b8b2a42",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "343d1087-58a8-45d2-9699-add4e2756c5d"
         },
         "loads": [
           "molen.worldgen.structure.bristol_hotel_mar_del_plata"
         ],
         "selectionBounds": [
-          -57.545192955103936,
-          -38.00279205954875,
-          -57.54227454489607,
-          -38.00049237242147
+          -57.544954130531956,
+          -38.00352748786565,
+          -57.54176737487398,
+          -38.001016367937424
         ],
         "terrainSamples": [
           {
@@ -108,12 +121,12 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 31239
+        "renderedTriangles": 31431
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:4a5a1d1de7648d428fb1ea1661a756d48209b909dc35b9f899d6b0b88cf5a543",
+      "hash": "sha256:a92cda405e3b52580f668a8f95aefc91eb2424ae22e80bff66b4c2e0ea4d909f",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -123,41 +136,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "bristol-hotel-mar-del-plata",
         "position": [
+          -107.05054941866547,
           0,
-          0,
-          0
+          -69.66979221161455
         ],
-        "heading": 1.0109833863645181,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 31237,
+        "triangles": 31429,
         "bounds": {
           "min": [
-            -99.05141688767947,
+            -51.285477549768984,
             -1,
-            -57.850687061971726
+            -52.851293600164354
           ],
           "max": [
-            164.48988338073818,
+            155.5233946731314,
+            24.5,
+            198.05130764190108
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -51.28547676264552,
+            -1,
+            -52.85129445706972
+          ],
+          "max": [
+            155.52338789916809,
             24.5,
             198.05132271994978
           ]
         },
         "reviewGroundY": -1.5,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "361f2b28-cdd3-4ef9-b71f-e2347c102c34",
-          "worldgen:matgraph:molen.worldgen.material.slate": "2cd6dab8-9257-4879-b841-02afed1322ee",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "001e3550-691b-491f-b909-41cf13f45eda",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "c913cb8a-09f8-438e-8bb7-a9fcff991833",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "bfad35fb-6264-4b5b-b9c7-ff40f1f61936"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1a8dcdd8-0a46-46d3-9fd1-3a88744db59e",
+          "worldgen:matgraph:molen.worldgen.material.slate": "397fec6d-c9b0-4c8a-94c5-512754364b38",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "232abbbc-2053-4901-bf95-072ff89ec3bc",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "93a25498-5cff-437c-804b-f3909b8b2a42",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "343d1087-58a8-45d2-9699-add4e2756c5d"
         },
         "loads": [
           "molen.worldgen.structure.bristol_hotel_mar_del_plata"
         ],
         "selectionBounds": [
-          -57.545192955103936,
-          -38.00279205954875,
-          -57.54227454489607,
-          -38.00049237242147
+          -57.544954130531956,
+          -38.00352748786565,
+          -57.54176737487398,
+          -38.001016367937424
         ],
         "terrainSamples": [
           {
@@ -183,12 +208,12 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 31239
+        "renderedTriangles": 31431
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:5bd08ec2d561c77ebfd0d148489ce9252ea03adbca4026034cd92103e319a801",
+      "hash": "sha256:b077d351b591f3413f79bfa5efc9a906a7bdeb0d9682d91866dabf7cb519382c",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -198,41 +223,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "bristol-hotel-mar-del-plata",
         "position": [
+          -107.05054941866547,
           0,
-          0,
-          0
+          -69.66979221161455
         ],
-        "heading": 1.0109833863645181,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 31237,
+        "triangles": 31429,
         "bounds": {
           "min": [
-            -99.05141688767947,
+            -51.285477549768984,
             -1,
-            -57.850687061971726
+            -52.851293600164354
           ],
           "max": [
-            164.48988338073818,
+            155.5233946731314,
+            24.5,
+            198.05130764190108
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -51.28547676264552,
+            -1,
+            -52.85129445706972
+          ],
+          "max": [
+            155.52338789916809,
             24.5,
             198.05132271994978
           ]
         },
         "reviewGroundY": -1.5,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "361f2b28-cdd3-4ef9-b71f-e2347c102c34",
-          "worldgen:matgraph:molen.worldgen.material.slate": "2cd6dab8-9257-4879-b841-02afed1322ee",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "001e3550-691b-491f-b909-41cf13f45eda",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "c913cb8a-09f8-438e-8bb7-a9fcff991833",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "bfad35fb-6264-4b5b-b9c7-ff40f1f61936"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1a8dcdd8-0a46-46d3-9fd1-3a88744db59e",
+          "worldgen:matgraph:molen.worldgen.material.slate": "397fec6d-c9b0-4c8a-94c5-512754364b38",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "232abbbc-2053-4901-bf95-072ff89ec3bc",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "93a25498-5cff-437c-804b-f3909b8b2a42",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "343d1087-58a8-45d2-9699-add4e2756c5d"
         },
         "loads": [
           "molen.worldgen.structure.bristol_hotel_mar_del_plata"
         ],
         "selectionBounds": [
-          -57.545192955103936,
-          -38.00279205954875,
-          -57.54227454489607,
-          -38.00049237242147
+          -57.544954130531956,
+          -38.00352748786565,
+          -57.54176737487398,
+          -38.001016367937424
         ],
         "terrainSamples": [
           {
@@ -258,12 +295,12 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 31239
+        "renderedTriangles": 31431
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:4601331938f9a3488f1fae82900a82dc954ea98f402c6e02aa2cd08f6013ae52",
+      "hash": "sha256:4bf86f9e55913c4450dcef1d5c7f2f3e69de6a1410e3e11a5d4bf3317bbfe671",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -273,41 +310,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "bristol-hotel-mar-del-plata",
         "position": [
+          -107.05054941866547,
           0,
-          0,
-          0
+          -69.66979221161455
         ],
-        "heading": 1.0109833863645181,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 31237,
+        "triangles": 31429,
         "bounds": {
           "min": [
-            -99.05141688767947,
+            -51.285477549768984,
             -1,
-            -57.850687061971726
+            -52.851293600164354
           ],
           "max": [
-            164.48988338073818,
+            155.5233946731314,
+            24.5,
+            198.05130764190108
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -51.28547676264552,
+            -1,
+            -52.85129445706972
+          ],
+          "max": [
+            155.52338789916809,
             24.5,
             198.05132271994978
           ]
         },
         "reviewGroundY": -1.5,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "361f2b28-cdd3-4ef9-b71f-e2347c102c34",
-          "worldgen:matgraph:molen.worldgen.material.slate": "2cd6dab8-9257-4879-b841-02afed1322ee",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "001e3550-691b-491f-b909-41cf13f45eda",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "c913cb8a-09f8-438e-8bb7-a9fcff991833",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "bfad35fb-6264-4b5b-b9c7-ff40f1f61936"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1a8dcdd8-0a46-46d3-9fd1-3a88744db59e",
+          "worldgen:matgraph:molen.worldgen.material.slate": "397fec6d-c9b0-4c8a-94c5-512754364b38",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "232abbbc-2053-4901-bf95-072ff89ec3bc",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "93a25498-5cff-437c-804b-f3909b8b2a42",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "343d1087-58a8-45d2-9699-add4e2756c5d"
         },
         "loads": [
           "molen.worldgen.structure.bristol_hotel_mar_del_plata"
         ],
         "selectionBounds": [
-          -57.545192955103936,
-          -38.00279205954875,
-          -57.54227454489607,
-          -38.00049237242147
+          -57.544954130531956,
+          -38.00352748786565,
+          -57.54176737487398,
+          -38.001016367937424
         ],
         "terrainSamples": [
           {
@@ -333,12 +382,12 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 31239
+        "renderedTriangles": 31431
       }
     },
     {
       "path": "shots/shared/original-tudor-lodging-house-four-gables-balconies-and-two-turrets.png",
-      "hash": "sha256:d0310238bc50f0e63c612a20cfde162e1bf747e9fcae058041384d0959a80848",
+      "hash": "sha256:ce73cc39cb82eaf0118dcda85c6c0c6beeac0bc13c193f4038e00e826e0a1c12",
       "camera": {
         "name": "original-tudor-lodging-house-four-gables-balconies-and-two-turrets",
         "position": [
@@ -357,41 +406,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "bristol-hotel-mar-del-plata",
         "position": [
+          -107.05054941866547,
           0,
-          0,
-          0
+          -69.66979221161455
         ],
-        "heading": 1.0109833863645181,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 31237,
+        "triangles": 31429,
         "bounds": {
           "min": [
-            -99.05141688767947,
+            -51.285477549768984,
             -1,
-            -57.850687061971726
+            -52.851293600164354
           ],
           "max": [
-            164.48988338073818,
+            155.5233946731314,
+            24.5,
+            198.05130764190108
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -51.28547676264552,
+            -1,
+            -52.85129445706972
+          ],
+          "max": [
+            155.52338789916809,
             24.5,
             198.05132271994978
           ]
         },
         "reviewGroundY": -1.5,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "361f2b28-cdd3-4ef9-b71f-e2347c102c34",
-          "worldgen:matgraph:molen.worldgen.material.slate": "2cd6dab8-9257-4879-b841-02afed1322ee",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "001e3550-691b-491f-b909-41cf13f45eda",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "c913cb8a-09f8-438e-8bb7-a9fcff991833",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "bfad35fb-6264-4b5b-b9c7-ff40f1f61936"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1a8dcdd8-0a46-46d3-9fd1-3a88744db59e",
+          "worldgen:matgraph:molen.worldgen.material.slate": "397fec6d-c9b0-4c8a-94c5-512754364b38",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "232abbbc-2053-4901-bf95-072ff89ec3bc",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "93a25498-5cff-437c-804b-f3909b8b2a42",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "343d1087-58a8-45d2-9699-add4e2756c5d"
         },
         "loads": [
           "molen.worldgen.structure.bristol_hotel_mar_del_plata"
         ],
         "selectionBounds": [
-          -57.545192955103936,
-          -38.00279205954875,
-          -57.54227454489607,
-          -38.00049237242147
+          -57.544954130531956,
+          -38.00352748786565,
+          -57.54176737487398,
+          -38.001016367937424
         ],
         "terrainSamples": [
           {
@@ -417,12 +478,12 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 31239
+        "renderedTriangles": 31431
       }
     },
     {
       "path": "shots/shared/half-timber-tracery-real-arched-base-and-open-balconies.png",
-      "hash": "sha256:1e02d64afc76143ece034329a44654800af93bb871a75edc0fa84f7795128181",
+      "hash": "sha256:bec9730c2af9b621f1966c0c44a8696fd90afe615c69f46e554f07da0ac0cd2a",
       "camera": {
         "name": "half-timber-tracery-real-arched-base-and-open-balconies",
         "position": [
@@ -441,41 +502,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "bristol-hotel-mar-del-plata",
         "position": [
+          -107.05054941866547,
           0,
-          0,
-          0
+          -69.66979221161455
         ],
-        "heading": 1.0109833863645181,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 31237,
+        "triangles": 31429,
         "bounds": {
           "min": [
-            -99.05141688767947,
+            -51.285477549768984,
             -1,
-            -57.850687061971726
+            -52.851293600164354
           ],
           "max": [
-            164.48988338073818,
+            155.5233946731314,
+            24.5,
+            198.05130764190108
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -51.28547676264552,
+            -1,
+            -52.85129445706972
+          ],
+          "max": [
+            155.52338789916809,
             24.5,
             198.05132271994978
           ]
         },
         "reviewGroundY": -1.5,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "361f2b28-cdd3-4ef9-b71f-e2347c102c34",
-          "worldgen:matgraph:molen.worldgen.material.slate": "2cd6dab8-9257-4879-b841-02afed1322ee",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "001e3550-691b-491f-b909-41cf13f45eda",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "c913cb8a-09f8-438e-8bb7-a9fcff991833",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "bfad35fb-6264-4b5b-b9c7-ff40f1f61936"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1a8dcdd8-0a46-46d3-9fd1-3a88744db59e",
+          "worldgen:matgraph:molen.worldgen.material.slate": "397fec6d-c9b0-4c8a-94c5-512754364b38",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "232abbbc-2053-4901-bf95-072ff89ec3bc",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "93a25498-5cff-437c-804b-f3909b8b2a42",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "343d1087-58a8-45d2-9699-add4e2756c5d"
         },
         "loads": [
           "molen.worldgen.structure.bristol_hotel_mar_del_plata"
         ],
         "selectionBounds": [
-          -57.545192955103936,
-          -38.00279205954875,
-          -57.54227454489607,
-          -38.00049237242147
+          -57.544954130531956,
+          -38.00352748786565,
+          -57.54176737487398,
+          -38.001016367937424
         ],
         "terrainSamples": [
           {
@@ -501,12 +574,12 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 31239
+        "renderedTriangles": 31431
       }
     },
     {
       "path": "shots/shared/separate-public-u-halls-open-courtyard-and-low-glazed-terrace.png",
-      "hash": "sha256:7cc614b60e5b67a14e259f978a784df65b4100ae238070c2af030012dec8609d",
+      "hash": "sha256:6d34798e839d85ec798050c5c98ae1dcf19f6ac3cdc36ea55139aab3ea131aab",
       "camera": {
         "name": "separate-public-u-halls-open-courtyard-and-low-glazed-terrace",
         "position": [
@@ -525,41 +598,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "bristol-hotel-mar-del-plata",
         "position": [
+          -107.05054941866547,
           0,
-          0,
-          0
+          -69.66979221161455
         ],
-        "heading": 1.0109833863645181,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 31237,
+        "triangles": 31429,
         "bounds": {
           "min": [
-            -99.05141688767947,
+            -51.285477549768984,
             -1,
-            -57.850687061971726
+            -52.851293600164354
           ],
           "max": [
-            164.48988338073818,
+            155.5233946731314,
+            24.5,
+            198.05130764190108
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -51.28547676264552,
+            -1,
+            -52.85129445706972
+          ],
+          "max": [
+            155.52338789916809,
             24.5,
             198.05132271994978
           ]
         },
         "reviewGroundY": -1.5,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "361f2b28-cdd3-4ef9-b71f-e2347c102c34",
-          "worldgen:matgraph:molen.worldgen.material.slate": "2cd6dab8-9257-4879-b841-02afed1322ee",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "001e3550-691b-491f-b909-41cf13f45eda",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "c913cb8a-09f8-438e-8bb7-a9fcff991833",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "bfad35fb-6264-4b5b-b9c7-ff40f1f61936"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1a8dcdd8-0a46-46d3-9fd1-3a88744db59e",
+          "worldgen:matgraph:molen.worldgen.material.slate": "397fec6d-c9b0-4c8a-94c5-512754364b38",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "232abbbc-2053-4901-bf95-072ff89ec3bc",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "93a25498-5cff-437c-804b-f3909b8b2a42",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "343d1087-58a8-45d2-9699-add4e2756c5d"
         },
         "loads": [
           "molen.worldgen.structure.bristol_hotel_mar_del_plata"
         ],
         "selectionBounds": [
-          -57.545192955103936,
-          -38.00279205954875,
-          -57.54227454489607,
-          -38.00049237242147
+          -57.544954130531956,
+          -38.00352748786565,
+          -57.54176737487398,
+          -38.001016367937424
         ],
         "terrainSamples": [
           {
@@ -585,12 +670,12 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 31239
+        "renderedTriangles": 31431
       }
     },
     {
       "path": "shots/shared/third-block-academicist-guest-annex-mansard-and-three-pavilions.png",
-      "hash": "sha256:5239ed43c84ffda80ace0b94ac9518fcdc662a96a5013ae8a0ee156698205caf",
+      "hash": "sha256:42068a7bdabab5ff34c8cecad0542ba2aff67082823da4a4f180f439a470d141",
       "camera": {
         "name": "third-block-academicist-guest-annex-mansard-and-three-pavilions",
         "position": [
@@ -609,41 +694,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "bristol-hotel-mar-del-plata",
         "position": [
+          -107.05054941866547,
           0,
-          0,
-          0
+          -69.66979221161455
         ],
-        "heading": 1.0109833863645181,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 31237,
+        "triangles": 31429,
         "bounds": {
           "min": [
-            -99.05141688767947,
+            -51.285477549768984,
             -1,
-            -57.850687061971726
+            -52.851293600164354
           ],
           "max": [
-            164.48988338073818,
+            155.5233946731314,
+            24.5,
+            198.05130764190108
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -51.28547676264552,
+            -1,
+            -52.85129445706972
+          ],
+          "max": [
+            155.52338789916809,
             24.5,
             198.05132271994978
           ]
         },
         "reviewGroundY": -1.5,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "361f2b28-cdd3-4ef9-b71f-e2347c102c34",
-          "worldgen:matgraph:molen.worldgen.material.slate": "2cd6dab8-9257-4879-b841-02afed1322ee",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "001e3550-691b-491f-b909-41cf13f45eda",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "c913cb8a-09f8-438e-8bb7-a9fcff991833",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "bfad35fb-6264-4b5b-b9c7-ff40f1f61936"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1a8dcdd8-0a46-46d3-9fd1-3a88744db59e",
+          "worldgen:matgraph:molen.worldgen.material.slate": "397fec6d-c9b0-4c8a-94c5-512754364b38",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "232abbbc-2053-4901-bf95-072ff89ec3bc",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "93a25498-5cff-437c-804b-f3909b8b2a42",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "343d1087-58a8-45d2-9699-add4e2756c5d"
         },
         "loads": [
           "molen.worldgen.structure.bristol_hotel_mar_del_plata"
         ],
         "selectionBounds": [
-          -57.545192955103936,
-          -38.00279205954875,
-          -57.54227454489607,
-          -38.00049237242147
+          -57.544954130531956,
+          -38.00352748786565,
+          -57.54176737487398,
+          -38.001016367937424
         ],
         "terrainSamples": [
           {
@@ -668,13 +765,13 @@
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.wood_plain": 1
         },
-        "draws": 7,
-        "renderedTriangles": 31239
+        "draws": 6,
+        "renderedTriangles": 27355
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:9f93f88e8c87b471b6779cacb42662dbfe97ca4f98372c98c5f11a4479f09a9d",
+      "hash": "sha256:c2fd9deea77c96dd3c929383b80a72b4095c9c565821f2645e249f7c2dc8d5c9",
       "camera": {
         "name": "placement",
         "placement": true
@@ -684,41 +781,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "bristol-hotel-mar-del-plata",
         "position": [
+          -107.05054941866547,
           0,
-          0,
-          0
+          -69.66979221161455
         ],
-        "heading": 1.0109833863645181,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 31237,
+        "triangles": 31429,
         "bounds": {
           "min": [
-            -99.05141688767947,
+            -51.285477549768984,
             -1,
-            -57.850687061971726
+            -52.851293600164354
           ],
           "max": [
-            164.48988338073818,
+            155.5233946731314,
+            24.5,
+            198.05130764190108
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -51.28547676264552,
+            -1,
+            -52.85129445706972
+          ],
+          "max": [
+            155.52338789916809,
             24.5,
             198.05132271994978
           ]
         },
         "reviewGroundY": -1.5,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "361f2b28-cdd3-4ef9-b71f-e2347c102c34",
-          "worldgen:matgraph:molen.worldgen.material.slate": "2cd6dab8-9257-4879-b841-02afed1322ee",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "001e3550-691b-491f-b909-41cf13f45eda",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "c913cb8a-09f8-438e-8bb7-a9fcff991833",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "bfad35fb-6264-4b5b-b9c7-ff40f1f61936"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1a8dcdd8-0a46-46d3-9fd1-3a88744db59e",
+          "worldgen:matgraph:molen.worldgen.material.slate": "397fec6d-c9b0-4c8a-94c5-512754364b38",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "232abbbc-2053-4901-bf95-072ff89ec3bc",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "93a25498-5cff-437c-804b-f3909b8b2a42",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "343d1087-58a8-45d2-9699-add4e2756c5d"
         },
         "loads": [
           "molen.worldgen.structure.bristol_hotel_mar_del_plata"
         ],
         "selectionBounds": [
-          -57.545192955103936,
-          -38.00279205954875,
-          -57.54227454489607,
-          -38.00049237242147
+          -57.544954130531956,
+          -38.00352748786565,
+          -57.54176737487398,
+          -38.001016367937424
         ],
         "terrainSamples": [
           {
@@ -744,7 +853,7 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 31239
+        "renderedTriangles": 31431
       }
     }
   ],

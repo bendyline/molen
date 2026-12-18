@@ -4,77 +4,86 @@
   "assetId": "molen.worldgen.structure.eden_hotel",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.eden_hotel",
-    "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e"
+    "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af"
   },
-  "sourceHash": "sha256:806c0bbfa6091a87a021e255be7acca20de94ff3fdac308918865ada24f5ba86",
-  "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-  "fixtureHash": "sha256:68c857128f67ab8b4f019adb0867e1117b2074ccf7bbaecd51114341fce107a9",
+  "sourceHash": "sha256:218655e969fd93435f26ca0bc96e77d66d509131cdc024c0fc2c821382e9eb87",
+  "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:65c03f89cbd45775e8ef1b7b5cbcccdadd477e3b5f60ce216bbc59cac4629480",
-      "bytes": 96492,
-      "gzipBytes": 20377,
-      "triangles": 1000,
-      "cpuBytes": 89340,
-      "gpuBytes": 89340,
+      "hash": "sha256:47e0610a8167eddcb67735f086d665766df70f7f9e7b0481070b4d2c86665d15",
+      "bytes": 96512,
+      "gzipBytes": 20405,
+      "triangles": 997,
+      "cpuBytes": 89360,
+      "gpuBytes": 89360,
       "errorMeters": 1.4,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:d53aa66e28d57834a658d2ff54ee2afd508f9cfc2d5989c913c8619c646c85fc",
-      "bytes": 353796,
-      "gzipBytes": 68305,
-      "triangles": 3911,
-      "cpuBytes": 346604,
-      "gpuBytes": 346604,
+      "hash": "sha256:41c2963966694de807352613ad6e53d9a2286675d16fad1e50558000d35963cb",
+      "bytes": 349388,
+      "gzipBytes": 67214,
+      "triangles": 3854,
+      "cpuBytes": 342196,
+      "gpuBytes": 342196,
       "errorMeters": 0.6,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:457dbe0628f1bd7248d0029b8cad9225d87ca9e29c10a2852355009598b69444",
-      "bytes": 1070988,
-      "gzipBytes": 206618,
-      "triangles": 12015,
-      "cpuBytes": 1063748,
-      "gpuBytes": 1063748,
+      "hash": "sha256:0fa953e8718a37d08da70d431d9e595c680cf88a4b920c057f244f501c06f3e5",
+      "bytes": 1057664,
+      "gzipBytes": 203056,
+      "triangles": 11859,
+      "cpuBytes": 1050428,
+      "gpuBytes": 1050428,
       "errorMeters": 0.16,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:56a48877b12719dc85bf8029d9b0a71e07fbe770ab515c0d3588772c0b1fffe8",
-      "bytes": 1422204,
-      "gzipBytes": 287124,
-      "triangles": 16015,
-      "cpuBytes": 1414952,
-      "gpuBytes": 1414952,
+      "hash": "sha256:a015a04c774dc09839849ffb7b21afd0f203aa1e8344e2cb63bff42652ea2478",
+      "bytes": 1408500,
+      "gzipBytes": 284284,
+      "triangles": 15855,
+      "cpuBytes": 1401248,
+      "gpuBytes": 1401248,
       "errorMeters": 0,
       "drawCalls": 6
     }
@@ -86,17 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:e2038f09f204196e4ed5d391755a6247b18bee2110684a58d1d1c4adcea5f1ee",
+      "hash": "sha256:6606e85a798c7838b2420686748dc2459afd1b5d80d5fc550721fe7a4e1b0443",
       "state": {
         "assetId": "molen.worldgen.structure.eden_hotel",
-        "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-        "lodHash": "sha256:56a48877b12719dc85bf8029d9b0a71e07fbe770ab515c0d3588772c0b1fffe8",
+        "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+        "lodHash": "sha256:a015a04c774dc09839849ffb7b21afd0f203aa1e8344e2cb63bff42652ea2478",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 22257,
+        "triangles": 22097,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -119,23 +128,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:f08884e3027a2511ebd2723e8d020da41c53f32e925c6c7c42d887fa8f07d717",
+      "hash": "sha256:23594155cd015c4147283e72c5e915fb093061b083c421aee9da1c15451756f1",
       "state": {
         "assetId": "molen.worldgen.structure.eden_hotel",
-        "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-        "lodHash": "sha256:56a48877b12719dc85bf8029d9b0a71e07fbe770ab515c0d3588772c0b1fffe8",
+        "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+        "lodHash": "sha256:a015a04c774dc09839849ffb7b21afd0f203aa1e8344e2cb63bff42652ea2478",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 22257,
+        "triangles": 22097,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -158,23 +175,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:a66d529560f8b0522dd7937115e9db2f704e65b818d3226a4cb4fe7c9c913020",
+      "hash": "sha256:00b26955a4114393beb6bdfdf510171d788073e99654460607b6e3ddcb8a78e6",
       "state": {
         "assetId": "molen.worldgen.structure.eden_hotel",
-        "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-        "lodHash": "sha256:56a48877b12719dc85bf8029d9b0a71e07fbe770ab515c0d3588772c0b1fffe8",
+        "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+        "lodHash": "sha256:a015a04c774dc09839849ffb7b21afd0f203aa1e8344e2cb63bff42652ea2478",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 22257,
+        "triangles": 22097,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -197,23 +222,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:8bf31e7975cf745575d3c31861e273b5036d54598f5179a83d882350b9884322",
+      "hash": "sha256:ec2dbc86439b79530d15e607b327d6cbac5317850443e1c1f8decdb2a6995641",
       "state": {
         "assetId": "molen.worldgen.structure.eden_hotel",
-        "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-        "lodHash": "sha256:56a48877b12719dc85bf8029d9b0a71e07fbe770ab515c0d3588772c0b1fffe8",
+        "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+        "lodHash": "sha256:a015a04c774dc09839849ffb7b21afd0f203aa1e8344e2cb63bff42652ea2478",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 22257,
+        "triangles": 22097,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -236,23 +269,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:8aaa1c65ef95fd8e35fd53c52646f80752ea596a380f95c1a28213029ff2328b",
+      "hash": "sha256:b9ba0d1a3e6ec725df4d461983c2ca25b56afcf0c1ddbe6db6468f4f0eb89473",
       "state": {
         "assetId": "molen.worldgen.structure.eden_hotel",
-        "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-        "lodHash": "sha256:d53aa66e28d57834a658d2ff54ee2afd508f9cfc2d5989c913c8619c646c85fc",
+        "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+        "lodHash": "sha256:41c2963966694de807352613ad6e53d9a2286675d16fad1e50558000d35963cb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 10153,
+        "triangles": 10096,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -275,23 +316,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:a056b99e5a19486edffa89a7d73faaa87ccadc1b3801403810115f9ef33091e5",
+      "hash": "sha256:2682284e0a7ce4c351869d9e516ca23851005ab8003fdc78fc0d4082c00dc3e5",
       "state": {
         "assetId": "molen.worldgen.structure.eden_hotel",
-        "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-        "lodHash": "sha256:d53aa66e28d57834a658d2ff54ee2afd508f9cfc2d5989c913c8619c646c85fc",
+        "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+        "lodHash": "sha256:41c2963966694de807352613ad6e53d9a2286675d16fad1e50558000d35963cb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 10153,
+        "triangles": 10096,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -314,23 +363,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:4d2466ff6cf729939e9d61d47348515364d6b032c8818c413da190a402a0385c",
+      "hash": "sha256:0ba110e412d51587cfac77c1280359fc64d3efd06ae08fc00b6080f23c05fcb5",
       "state": {
         "assetId": "molen.worldgen.structure.eden_hotel",
-        "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-        "lodHash": "sha256:d53aa66e28d57834a658d2ff54ee2afd508f9cfc2d5989c913c8619c646c85fc",
+        "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+        "lodHash": "sha256:41c2963966694de807352613ad6e53d9a2286675d16fad1e50558000d35963cb",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 10153,
+        "triangles": 10096,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -353,23 +410,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:b23633cc5ce43c1b1042692593be19f97cd7d234ed334f848dd4ceacf4fc3d2c",
+      "hash": "sha256:6c7ea6d33c53631894cebd0572809edf0135dfddfbaa67fc796cc98c0829ac2e",
       "state": {
         "assetId": "molen.worldgen.structure.eden_hotel",
-        "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-        "lodHash": "sha256:d53aa66e28d57834a658d2ff54ee2afd508f9cfc2d5989c913c8619c646c85fc",
+        "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+        "lodHash": "sha256:41c2963966694de807352613ad6e53d9a2286675d16fad1e50558000d35963cb",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 10153,
+        "triangles": 10096,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -392,23 +457,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:01e3b0b6addb237097670969484f040bd49ba30f4352edff6afda632a6ba1040",
+      "hash": "sha256:00440d68c9b0c217ad4aa082022e1af8582c4ef9b65caa8c31aaae9074c9668a",
       "state": {
         "assetId": "molen.worldgen.structure.eden_hotel",
-        "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-        "lodHash": "sha256:65c03f89cbd45775e8ef1b7b5cbcccdadd477e3b5f60ce216bbc59cac4629480",
+        "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+        "lodHash": "sha256:47e0610a8167eddcb67735f086d665766df70f7f9e7b0481070b4d2c86665d15",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 7242,
+        "triangles": 7239,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -431,23 +504,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:27f7b18380f08ee0f7aa6a51ea8bbc0e6961b75db40a698942f6047bad572de6",
+      "hash": "sha256:042f6afc80c256e0d65743a5be00c4be640e3ec7e189d050f05bc045e880b4e1",
       "state": {
         "assetId": "molen.worldgen.structure.eden_hotel",
-        "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-        "lodHash": "sha256:65c03f89cbd45775e8ef1b7b5cbcccdadd477e3b5f60ce216bbc59cac4629480",
+        "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+        "lodHash": "sha256:47e0610a8167eddcb67735f086d665766df70f7f9e7b0481070b4d2c86665d15",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 7242,
+        "triangles": 7239,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -470,23 +551,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:21750ce6baef8d7fdb8364f231d4c68b5974551a74c7b3ba5329289d9d857f01",
+      "hash": "sha256:b9dc4ee8622a215e71f10aeba8c91cc2769a712509ee8495c05382e09160bafc",
       "state": {
         "assetId": "molen.worldgen.structure.eden_hotel",
-        "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-        "lodHash": "sha256:65c03f89cbd45775e8ef1b7b5cbcccdadd477e3b5f60ce216bbc59cac4629480",
+        "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+        "lodHash": "sha256:47e0610a8167eddcb67735f086d665766df70f7f9e7b0481070b4d2c86665d15",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 7242,
+        "triangles": 7239,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -509,23 +598,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:8bb851ca3c7dde1590f734137ce6d165e4f22797f09e479bbdc1ee1434fbe819",
+      "hash": "sha256:258286abed2c51dde00629cce173ca0d6203bf45c3bd24dada468af0cabd02e0",
       "state": {
         "assetId": "molen.worldgen.structure.eden_hotel",
-        "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-        "lodHash": "sha256:65c03f89cbd45775e8ef1b7b5cbcccdadd477e3b5f60ce216bbc59cac4629480",
+        "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+        "lodHash": "sha256:47e0610a8167eddcb67735f086d665766df70f7f9e7b0481070b4d2c86665d15",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 7242,
+        "triangles": 7239,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -548,23 +645,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:e4ba75825d38e783537e97422eb29e4c13594388f1a3172987784be0e60ea78d",
+      "hash": "sha256:2621b9d4404de93ba1cf0f6eefee998405f963ec97124954f53b5235c210ddb9",
       "state": {
         "assetId": "molen.worldgen.structure.eden_hotel",
-        "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-        "lodHash": "sha256:65c03f89cbd45775e8ef1b7b5cbcccdadd477e3b5f60ce216bbc59cac4629480",
+        "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+        "lodHash": "sha256:47e0610a8167eddcb67735f086d665766df70f7f9e7b0481070b4d2c86665d15",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 1002,
+        "triangles": 999,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -587,23 +692,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-west-twin-oculus-towers-open-verandas-and-glazed-winter-garden.png",
-      "hash": "sha256:2674ca242b9cc7bf96db049a8bbd5b4385d4df03303edd2f172e8753773bc096",
+      "hash": "sha256:739889c770ca25fd33f1a53ba5433733c0e5b2164935b3148553018c1f0630b5",
       "state": {
         "assetId": "molen.worldgen.structure.eden_hotel",
-        "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-        "lodHash": "sha256:56a48877b12719dc85bf8029d9b0a71e07fbe770ab515c0d3588772c0b1fffe8",
+        "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+        "lodHash": "sha256:a015a04c774dc09839849ffb7b21afd0f203aa1e8344e2cb63bff42652ea2478",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 22257,
+        "triangles": 22097,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -626,23 +739,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-rear-room-wings-roofs-and-northern-l-gallery.png",
-      "hash": "sha256:215c63b035f1fedd2bdace67888bb210eb22b58aa0c05c79c5d99e7c9d6ef2c0",
+      "hash": "sha256:2ac87adffb81db6e1a9f0a5fd2b567c14f1c2432518a3ac9626dd3df62e63dd0",
       "state": {
         "assetId": "molen.worldgen.structure.eden_hotel",
-        "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-        "lodHash": "sha256:56a48877b12719dc85bf8029d9b0a71e07fbe770ab515c0d3588772c0b1fffe8",
+        "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+        "lodHash": "sha256:a015a04c774dc09839849ffb7b21afd0f203aa1e8344e2cb63bff42652ea2478",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 22257,
+        "triangles": 22097,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -665,23 +786,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-elevation-raised-stair-twelve-risers-towers-and-pediment.png",
-      "hash": "sha256:56a5269b94742a5d8740ebd865d591fbfc62bf2adf34157e9db705c2c961d138",
+      "hash": "sha256:7332ae69f661270749558fe5adc2de5630240f65f2b97cc93b7266500c1250de",
       "state": {
         "assetId": "molen.worldgen.structure.eden_hotel",
-        "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-        "lodHash": "sha256:56a48877b12719dc85bf8029d9b0a71e07fbe770ab515c0d3588772c0b1fffe8",
+        "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+        "lodHash": "sha256:a015a04c774dc09839849ffb7b21afd0f203aa1e8344e2cb63bff42652ea2478",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 22257,
+        "triangles": 22097,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -704,23 +833,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/southern-tower-real-oculus-recessed-windows-and-tiled-hip.png",
-      "hash": "sha256:7f5f6ef1d887a4ea2eacfc15678ca9d7d92a18d9e9e23e22a4d2ac761f7183bf",
+      "hash": "sha256:50674ca8d43030360fd27f05cb1d39089971c8cb05e6b4aa04a61b7b61686fcc",
       "state": {
         "assetId": "molen.worldgen.structure.eden_hotel",
-        "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-        "lodHash": "sha256:56a48877b12719dc85bf8029d9b0a71e07fbe770ab515c0d3588772c0b1fffe8",
+        "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+        "lodHash": "sha256:a015a04c774dc09839849ffb7b21afd0f203aa1e8344e2cb63bff42652ea2478",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 22257,
+        "triangles": 22097,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -743,23 +880,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-upper-and-lower-verandas-columns-and-baluster-spaces.png",
-      "hash": "sha256:939629dc7ce7acd20fd097f3f92a1ffa42f31dd9f70f8c00a3926fcd6f9cd565",
+      "hash": "sha256:1a30999aafb85b4667d15390719912e7dfb20bc628915175cdfb3ecca6a2362f",
       "state": {
         "assetId": "molen.worldgen.structure.eden_hotel",
-        "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-        "lodHash": "sha256:56a48877b12719dc85bf8029d9b0a71e07fbe770ab515c0d3588772c0b1fffe8",
+        "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+        "lodHash": "sha256:a015a04c774dc09839849ffb7b21afd0f203aa1e8344e2cb63bff42652ea2478",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 22257,
+        "triangles": 22097,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -782,23 +927,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/winter-garden-grid-glazing-central-upper-bays-and-bounded-pediment.png",
-      "hash": "sha256:0a6801407eb2156ccc752e36c6097dd61b0adc89c54adbae18c1b553a5c38ead",
+      "hash": "sha256:6cf55917a793fe09c157b0b83284fe6fa127adc053ef5069d0f89c813bfdd1ba",
       "state": {
         "assetId": "molen.worldgen.structure.eden_hotel",
-        "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-        "lodHash": "sha256:56a48877b12719dc85bf8029d9b0a71e07fbe770ab515c0d3588772c0b1fffe8",
+        "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+        "lodHash": "sha256:a015a04c774dc09839849ffb7b21afd0f203aa1e8344e2cb63bff42652ea2478",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 22257,
+        "triangles": 22097,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -821,23 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-open-northern-courtyard-stage-steps-and-long-gallery.png",
-      "hash": "sha256:92b36870bddc2802682d137fec014090d45f98aa84e7e445dc1461a37a677a2c",
+      "hash": "sha256:460f6435a94ced095bba9316ed30ec4921e3904da47687f09d1526f09a6c5f57",
       "state": {
         "assetId": "molen.worldgen.structure.eden_hotel",
-        "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-        "lodHash": "sha256:56a48877b12719dc85bf8029d9b0a71e07fbe770ab515c0d3588772c0b1fffe8",
+        "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+        "lodHash": "sha256:a015a04c774dc09839849ffb7b21afd0f203aa1e8344e2cb63bff42652ea2478",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 22257,
+        "triangles": 22097,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -860,23 +1021,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/curved-outdoor-stage-wall-open-balustrade-and-six-step-run.png",
-      "hash": "sha256:e2c2e0e36de6b8105b741fe1f19a1cd9f7d39a672c9aab5480079f2705e43cdd",
+      "hash": "sha256:2c16d82a88fa3f3d1ef88b04b204ad8d594719c41a7bc9e2f25cfeeedec4f270",
       "state": {
         "assetId": "molen.worldgen.structure.eden_hotel",
-        "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-        "lodHash": "sha256:56a48877b12719dc85bf8029d9b0a71e07fbe770ab515c0d3588772c0b1fffe8",
+        "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+        "lodHash": "sha256:a015a04c774dc09839849ffb7b21afd0f203aa1e8344e2cb63bff42652ea2478",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 22257,
+        "triangles": 22097,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -899,23 +1068,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:6f82eeecbc3e26a6ec7bd3744207d081bb0df7270b3dab6b6990dd5aae006877",
+      "hash": "sha256:f8fc4486fec43426b3688180bc1c01fe48a562e0422c6be3c9ff530bfd984fee",
       "state": {
         "assetId": "molen.worldgen.structure.eden_hotel",
-        "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-        "lodHash": "sha256:65c03f89cbd45775e8ef1b7b5cbcccdadd477e3b5f60ce216bbc59cac4629480",
+        "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+        "lodHash": "sha256:47e0610a8167eddcb67735f086d665766df70f7f9e7b0481070b4d2c86665d15",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 7242,
+        "triangles": 7239,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -938,23 +1115,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:a056b99e5a19486edffa89a7d73faaa87ccadc1b3801403810115f9ef33091e5",
+      "hash": "sha256:2682284e0a7ce4c351869d9e516ca23851005ab8003fdc78fc0d4082c00dc3e5",
       "state": {
         "assetId": "molen.worldgen.structure.eden_hotel",
-        "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-        "lodHash": "sha256:d53aa66e28d57834a658d2ff54ee2afd508f9cfc2d5989c913c8619c646c85fc",
+        "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+        "lodHash": "sha256:41c2963966694de807352613ad6e53d9a2286675d16fad1e50558000d35963cb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 10153,
+        "triangles": 10096,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -977,23 +1162,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:1c67e5b46ad4199b3047698016bfff69a450c76324ba0dbf46e4ac7daf79bb6d",
+      "hash": "sha256:9dd641482f0ddfa90beb50e1a1ae6c4abf7c14021c88d7d1e2c2aa0f51a95764",
       "state": {
         "assetId": "molen.worldgen.structure.eden_hotel",
-        "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-        "lodHash": "sha256:457dbe0628f1bd7248d0029b8cad9225d87ca9e29c10a2852355009598b69444",
+        "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+        "lodHash": "sha256:0fa953e8718a37d08da70d431d9e595c680cf88a4b920c057f244f501c06f3e5",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 18257,
+        "triangles": 18101,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1016,23 +1209,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c479a6c24723fb04ce1680a3d15dc179d0158648bf12b62fa0ad172105e9ad34",
+      "hash": "sha256:b9f4a13dcb790396622ec61001b824e2925b45f7c1aa3ff329ee6cbf3c1d4827",
       "state": {
         "assetId": "molen.worldgen.structure.eden_hotel",
-        "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
-        "lodHash": "sha256:56a48877b12719dc85bf8029d9b0a71e07fbe770ab515c0d3588772c0b1fffe8",
+        "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
+        "lodHash": "sha256:a015a04c774dc09839849ffb7b21afd0f203aa1e8344e2cb63bff42652ea2478",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 22257,
+        "triangles": 22097,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1055,6 +1256,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

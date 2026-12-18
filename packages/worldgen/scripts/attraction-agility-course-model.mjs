@@ -20,6 +20,7 @@ const palette = {
   white: '#f2f2ee',
   grey: '#c9cbc8',
   tunnel: '#2449a8',
+  liner: '#142855',
   hoop: '#1b336f',
   red: '#d23b2f',
   sandbag: '#8b7a52',
@@ -170,7 +171,7 @@ function tunnel(out) {
       skin = next;
     }
     const nextLining = tunnelSection(to, 0.282);
-    join(out, 'cloth', nextLining, lining, c.tunnel);
+    join(out, 'cloth', nextLining, lining, c.liner);
     lining = nextLining;
   }
   join(out, 'cloth', skin, lining, c.hoop);
@@ -371,6 +372,7 @@ export const agilityCourse = {
   qaCameras: [
     { name: 'eye-30m', position: [18, 1.7, 24], lookAt: [0, 0.68, 0] },
     { name: 'a-frame', position: [2.75, 1.68, 3.6], lookAt: [-0.39, 0.59, 1.12] },
+    { name: 'tunnel-mouth', position: [-9.85, 0.65, -3.65], lookAt: [-8.88, 0.3, -1.15] },
     { name: 'aerial-300m', position: [150, 120, 230], lookAt: [0, 0.6, 0], reviewLod: 'skyline' },
   ],
   mediumFiContext: { scale: 0.35, neighborStyle: 'molen.worldgen.generic.house' },

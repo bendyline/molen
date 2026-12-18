@@ -38,6 +38,9 @@ const palette = {
 const c = Object.fromEntries(Object.entries(palette).map(([name, hex]) => [name, linear(hex)]));
 const tau = 2 * Math.PI;
 const bridgeX = 6.3;
+const basinFloorY = -0.22;
+const basinLipY = 0.043;
+const waterY = 0.023;
 const millX = -1.4;
 const millZ = -0.3;
 
@@ -111,36 +114,40 @@ function pavingAndPond(out) {
     const mid = rim.reduce(([x, z], p) => [x + p[0] / rim.length, z + p[1] / rim.length], [0, 0]);
     const scaledRim = (scale) =>
       rim.map(([x, z]) => [mid[0] + (x - mid[0]) * scale, mid[1] + (z - mid[1]) * scale]);
-    const lip = scaledRim(0.89),
-      inset = scaledRim(0.78);
+    const lipScale = 0.89;
+    const floorScale = 0.78;
+    const lip = scaledRim(lipScale);
+    const inset = scaledRim(floorScale);
+    const fillFraction = (waterY - basinFloorY) / (basinLipY - basinFloorY);
+    const waterOutline = scaledRim(floorScale + (lipScale - floorScale) * fillFraction);
     for (let i = 0; i < rim.length; i++) {
       const j = (i + 1) % rim.length;
       face(
         out,
         'stone',
         at(rim[i], 0.08),
-        at(lip[i], 0.043),
-        at(lip[j], 0.043),
+        at(lip[i], basinLipY),
+        at(lip[j], basinLipY),
         at(rim[j], 0.08),
         i % 4 === 1 ? c.rock : c.stone,
       );
       face(
         out,
         'paint',
-        at(lip[i], 0.043),
-        at(inset[i], -0.22),
-        at(inset[j], -0.22),
-        at(lip[j], 0.043),
+        at(lip[i], basinLipY),
+        at(inset[i], basinFloorY),
+        at(inset[j], basinFloorY),
+        at(lip[j], basinLipY),
         c.seafoam,
       );
     }
-    // The water face closes the basin. The underside of the pad is its structural floor.
-    const fill = earcut(inset.flat());
+    // Keep the decorative water below the paving and above grade so host ground cannot cover it.
+    const fill = earcut(waterOutline.flat());
     for (let i = 0; i < fill.length; i += 3)
       triangle(
         out,
         'water',
-        [fill[i], fill[i + 2], fill[i + 1]].map((k) => at(inset[k], -0.22)),
+        [fill[i], fill[i + 2], fill[i + 1]].map((k) => at(waterOutline[k], waterY)),
         c.pond,
       );
   }
@@ -937,17 +944,18 @@ export const miniGolf = {
     overrideSize: [34, 26],
     surface: 'paved',
     notes:
-      'Place at metre scale with a 2 m apron on each side. Expose the recessed pond bed down to Y=-0.22 m on both sides of the bridge at X=6.3 m. The host supplies players.',
+      'Place at metre scale with a 2 m apron on each side. Both pond surfaces sit below the paving and above level ground, so the standard ground fit keeps them visible. The host supplies players.',
   },
   limits:
     'Static course furniture. The cup discs mark ball targets and the raised sill carries the bridge between the two recessed pond lobes.',
   qaCameras: [
-    { name: 'eye-30m', position: [33, 1.7, 35], lookAt: [0, 1.05, 0] },
+    { name: 'eye-30m', position: [0, 1.7, 30], lookAt: [0, 1.05, 0] },
     {
       name: 'windmill-hole',
       position: [millX + 0.22, 1.2, millZ + 4],
       lookAt: [millX, 1.55, millZ],
     },
+    { name: 'pond-bridge', position: [10.8, 2.8, 6.2], lookAt: [bridgeX, 0.2, 0] },
     { name: 'aerial-300m', position: [150, 120, 230], lookAt: [0, 1, 0], reviewLod: 'skyline' },
   ],
   mediumFiContext: { scale: 0.35, neighborStyle: 'molen.worldgen.generic.house' },

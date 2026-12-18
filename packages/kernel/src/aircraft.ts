@@ -413,6 +413,53 @@ function rollBack(s: AircraftStateData, previous: AircraftStateData): void {
   for (const key of Object.keys(s)) if (!Object.hasOwn(previous, key)) delete s[key];
   Object.assign(s, previous, { waitingForTerrain: true });
 }
+
+/** Powered, ground-relative guidance for fictional aircraft. A released stick holds
+ * altitude even at zero airspeed. Throttle is squared for precise low-speed approaches. */
+function stepGuidedFlight(
+  s: AircraftStateData,
+  input: AircraftInputData,
+  flight: NonNullable<AircraftSpec['guidedFlight']>,
+  power: number,
+  running: boolean,
+  clearance: number,
+  length: number,
+  h: number,
+): Quat {
+  const speed = m.hypot(...s.velocity);
+  const steering = running && !input.brake;
+  const pitch = steering ? m.clamp(input.pitch, -1, 1) : 0;
+  const roll = steering ? m.clamp(input.roll, -1, 1) : 0;
+  // Level near touchdown so the ends of a long craft clear the ground.
+  const tilt = m.clamp(clearance, 0, 1);
+  const pitchLimit = m.max(0, clearance) / (0.55 * length);
+  const bank = m.clamp(approach(s.roll, 0.55 * roll, h * 1.8), -tilt, tilt);
+  const nose = m.clamp(approach(s.pitch, 0.4 * pitch, h * 1.2), -pitchLimit, pitchLimit);
+  s.rollRate = (bank - s.roll) / h;
+  s.pitchRate = (nose - s.pitch) / h;
+  s.roll = bank;
+  s.pitch = nose;
+  s.yawRate = steering ? -(1.6 * bank + input.yaw) / (1 + speed / 100) : 0;
+  s.yaw += h * s.yawRate;
+  const target = steering ? flight.maxSpeed * power * power : 0;
+  const climb = pitch * m.min(flight.maxSpeed, m.max(flight.hoverClimb, target * m.sin(0.4)));
+  const forward = m.sqrt(m.max(0, target * target - climb * climb));
+  const desired: Vec3 = [forward * m.sin(s.yaw), climb, forward * m.cos(s.yaw)];
+  // Limit the whole velocity change, including turns and the stop out of a dive.
+  const delta = desired.map((v, i) => v - (s.velocity[i] ?? 0)) as Vec3;
+  const rate = input.brake ? flight.brakeDeceleration : flight.acceleration;
+  const fraction = m.min(1, (rate * h) / m.max(1e-9, m.hypot(...delta)));
+  for (const i of [0, 1, 2] as const)
+    s.velocity[i] += !running && i === 1 ? -9.81 * h : delta[i] * fraction;
+  s.gearPosition = 1;
+  s.flapPosition = 0;
+  s.stalled = false;
+  s.angleOfAttack = 0;
+  s.airspeed = m.hypot(...s.velocity);
+  s.loadFactor = running ? 1 : 0;
+  return vehicleRotation(s.yaw, -s.pitch, s.roll);
+}
+
 /**
  * Deterministic flight, substepped independently of rendering. No second physics body.
  *
@@ -446,7 +493,7 @@ export function stepAircraft(
 ): { transform: TransformData; state: AircraftStateData } {
   const airplane = spec.model === 'airplane' ? spec.airplane : undefined;
   const helicopter = spec.model === 'helicopter' ? spec.helicopter : undefined;
-  if (spec.model === 'airplane' && airplane === undefined)
+  if (spec.model === 'airplane' && airplane === undefined && !spec.guidedFlight)
     throw new Error(`aircraft "${spec.label}" is missing airplane physics`);
   if (spec.model === 'helicopter' && helicopter === undefined)
     throw new Error(`aircraft "${spec.label}" is missing helicopter physics`);
@@ -645,7 +692,21 @@ export function stepAircraft(
     let groundPitch = 0;
     // What the landing gear did this substep, where it is down and within reach of the ground.
     let gear: GearStep | undefined;
-    if (airplane) {
+    if (spec.guidedFlight) {
+      rot = stepGuidedFlight(
+        s,
+        input,
+        spec.guidedFlight,
+        controls[0]?.power ?? power,
+        (bank.main?.combustion ?? 0) > 0,
+        t.pos[1] - ground,
+        spec.length,
+        h,
+      );
+      s.mach = s.airspeed / atmosphere.speedOfSound;
+      s.equivalentAirspeed = s.airspeed * m.sqrt(density / 1.225);
+      pos = t.pos.map((v, i) => v + (s.velocity[i] ?? 0) * h * travelScale) as Vec3;
+    } else if (airplane) {
       const poweredLift = spec.poweredLift;
       if (poweredLift)
         s.thrustVectorPosition = approach(
@@ -1798,7 +1859,7 @@ export function stepAircraft(
         }
       }
     } else {
-      // A helicopter on the assisted model stands on its skids by the ground laws it had.
+      // Assisted helicopters and guided aircraft rest directly on their skids or runners.
       s.grounded = pos[1] <= support;
       if (s.grounded) {
         const touchdown = quaternionAttitude
@@ -1821,6 +1882,7 @@ export function stepAircraft(
         const scale = m.max(0, groundSpeed - deceleration * h) / m.max(0.0001, groundSpeed);
         s.velocity[0] *= scale;
         s.velocity[2] *= scale;
+        if (spec.guidedFlight) s.airspeed = m.hypot(...s.velocity);
       }
     }
     const candidate = { ...t, pos, rot };

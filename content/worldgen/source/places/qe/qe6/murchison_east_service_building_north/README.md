@@ -20,4 +20,6 @@ Qualla first4imagefamilies/1metadata conflict, everyimageunused. Original provid
 
 Approximate2013 datedproposal/currentWorldEligible false. FourLODs retainentirebuilding/roof/base/entry/vents; roofseams/claddingjoints/grillebars reduce atdistance. Otherindependentmappedbuildings andentireASKAP/MWA/EDGEScoverage remainseparate.
 
-Build: `node content/worldgen/source/places/qe/qe6/murchison_east_service_building_north/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 1242 triangles; 5 materials; no embedded photographs.
+The preview relocates its estimated entry to the lower northeast return. The sill is 0.395 m above the unchanged authored datum and three solid treads at +0.025 m, +0.21 m and +0.395 m span the original and displayed ground profiles. Floor, roof, shell and body footprint stay fixed. Coarse open terrain supports only an approximate approach.
+
+Build: `node content/worldgen/source/places/qe/qe6/murchison_east_service_building_north/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 1266 triangles; 5 materials; no embedded photographs.

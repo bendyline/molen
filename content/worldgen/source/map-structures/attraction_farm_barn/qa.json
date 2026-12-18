@@ -1,10 +1,45 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.attraction_farm_barn",
-  "reviewedOn": "2026-12-01",
-  "inputHash": "sha256:333a87646dddbca9bc98c4330cdaa4f627702ff455f2bc178a56653e9f952860",
-  "sourceHash": "sha256:02b42edff5d2ee482a850742ce9c39e53449bd18774fd2ba88f41364efeec052",
-  "runtimeHash": "sha256:779f3994a2ac6ff78978b5c3b336a8aea9569462c9a2cded8841b5e25845c4be",
+  "reviewedOn": "2026-12-17",
+  "inputHash": "sha256:7ee81ff0dd66a5745be4db6235f32c96e42b864b6ac3ba36ecb2636003073bbd",
+  "sourceHash": "sha256:2f90aa8b8b73b182bf2555d14c6492639db3b414aa29d6b4eb96056f4ff0c358",
+  "runtimeHash": "sha256:363582e04e63470c76062be6ce117515212819674da233a39ab667571e779a87",
+  "captureReportHash": "sha256:6988cc86e0645f564491a58cf04e9b31c29e28dfaf9c6f6c37e775a2892e8304",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/eye-30m.png",
+      "shots/barn-doors.png",
+      "shots/aerial-300m.png"
+    ],
+    "notes": "The preview and turntables show the gambrel roof, ventilated cupola, lean-to and feed store in distinct masses. The barn-doors view shows open trimmed door leaves, the concrete apron, hay bales and timber framing.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=attraction_farm_barn --reflections --antialias --fit-shadows"
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/eye-30m.png",
+      "shots/shared/barn-doors.png",
+      "shots/shared/aerial-300m.png"
+    ],
+    "notes": "The shared gallery angles show continuous standing seams across the roof slopes and board-and-batten detail on the rear and flanks. The side view shows open straw-bedded stalls and the front view shows the apron and clear doorway. The loft hoist and rooster weathervane remain visible on the yard side.",
+    "captureReportHash": "sha256:12f34ba1b29f5e36d1278e5316e979bbcfe19dec4ee2df947174a9ee1ef91960",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=attraction_farm_barn --reflections --adaptive-clipping",
+    "colorReview": {
+      "status": "passed",
+      "notes": "The shared angled views retain warm red siding, near-white trim, charcoal roofing and pale straw. The light grazing the back roof produces a grey metallic highlight in angle-1 without changing the main hue. Block and skyline context views preserve the saturated red facade against the charcoal roof."
+    }
+  },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
@@ -29,52 +64,58 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/farm-barn.md (Qualla) and accepted without corrections. Inspected every medium-fi frame and the model cameras eye-30m and barn-doors. A red gambrel barn with white trim, its big doors swung open onto a concrete apron and a floor a walker enters, a hayloft door with a hoist beam, a lean-to shelter with stalls and straw, a feed store and a cupola with a rooster weathervane. Storybook red at every distance.",
-    "captureReportHash": "sha256:2efb8f32dd527279897a39a31d31659933c3aec084257dac6c57f655dd5092c8",
-    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_backstop,attraction_mini_golf,attraction_splash_pad,attraction_amphitheater,attraction_conservatory,attraction_swimming_pool,attraction_museum,attraction_miniature_railway,attraction_farm_barn"
+    "notes": "The texture-free skyline silhouette retains the gambrel and two lower roofs. In noon and afternoon Economy and High, street and block shots keep the barn profile and open entrance, with the floor visibly meeting the apron. Across forced levels, the roof pitch and broad red-and-white front persist as the hardware resolves at nearer distances.",
+    "captureReportHash": "sha256:c5676645c0d116392120d66fd837ddfc5e377856bea0da7e889a648f800d33e4",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_farm_barn"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Original reusable petting-farm barn from the MIT-licensed attraction-farm-barn-model.mjs recipe. The 10 × 8 m barn and 3 × 3.2 m opening are generic design dimensions. Shared board-and-batten and standing-seam graphs now carry repetitive roof and side or rear detail, while the front keeps modeled battens and trim. District geometry is down from 4,134 to 3,998 triangles."
   },
   "runtimeLods": [
     {
       "name": "skyline",
-      "triangles": 998,
+      "triangles": 994,
       "drawCalls": 1,
-      "bytes": 40760,
+      "bytes": 39440,
       "errorMeters": 0.26768680393325334
     },
     {
       "name": "district",
-      "triangles": 4134,
+      "triangles": 3998,
       "drawCalls": 5,
-      "bytes": 387448,
-      "errorMeters": 0.05000886443979234
+      "bytes": 353956,
+      "errorMeters": 0.026284695900745097
     },
     {
       "name": "street",
-      "triangles": 5488,
+      "triangles": 4012,
       "drawCalls": 5,
-      "bytes": 503216,
+      "bytes": 369436,
       "errorMeters": 0
     },
     {
       "name": "closeup",
-      "triangles": 5488,
+      "triangles": 4012,
       "drawCalls": 5,
-      "bytes": 503216,
+      "bytes": 369436,
       "errorMeters": 0
     }
   ],
   "geometryValidation": {
     "checks": [
-      "generate-attraction-structures.mjs --check: byte-stable regeneration",
-      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
-      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
-      "check-landmark-lods.mjs --ids=attraction_farm_barn: source, runtime and derivative hashes, bindings and layouts",
-      "check-medium-fi.mjs --ids=attraction_farm_barn --strict: no level-budget, material, draw-call or palette findings"
+      "generate-attraction-structures.mjs --ids=attraction_farm_barn --check: identical source GLB and generated definitions",
+      "validateAuthoredMesh: finite attributes, triangle area and winding",
+      "import-structure-models.mjs --ids=attraction_farm_barn: verified runtime import",
+      "check-landmark-lods.mjs --ids=attraction_farm_barn: four derivative layouts and shared material bindings",
+      "check-medium-fi.mjs --ids=attraction_farm_barn --strict: no audit findings",
+      "SHA-256 verified for the source, runtime, each detail level and every inspected image"
     ],
     "errors": []
   },
   "limitations": [
-    "Animals, paddocks and hay are the host's.",
-    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+    "The loft and feed store are closed. The host supplies farm animals, visitors and outdoor fencing.",
+    "Ground contact was checked on the flat review fixture. The asset has no geographic placement."
   ]
 }

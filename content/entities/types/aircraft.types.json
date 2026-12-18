@@ -480688,6 +480688,874 @@
         }
       },
       "assets": ["molen.entities.aircraft.ov_10"]
+    },
+    "molen.entities.aircraft.santas_sleigh": {
+      "doc": "Open runner sleigh with a waving driver and a team of nine. Powered hover and airborne braking.",
+      "components": {
+        "transform": {
+          "pos": [0, 0, 0],
+          "rot": [0, 0, 0, 1]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.entities.aircraft.santas_sleigh",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        },
+        "aircraft": {
+          "kind": "molen.entities.aircraft.santas_sleigh",
+          "spec": {
+            "label": "Santa's Sleigh",
+            "genericLabel": "Open flying sleigh",
+            "model": "airplane",
+            "mass": 1450,
+            "span": 2.383,
+            "length": 14.435,
+            "height": 2.622,
+            "centerOfMass": [0, 1.18, -0.85],
+            "pilotEye": [0, 1.92, -5.135000000000001],
+            "engine": {
+              "position": [0, 1, 0],
+              "thrustAxis": [0, 0, 1],
+              "power": 1,
+              "idleRpm": 0.53,
+              "spoolRate": 3,
+              "rotorAngularSpeed": 9
+            },
+            "guidedFlight": {
+              "maxSpeed": 447.04,
+              "acceleration": 64,
+              "brakeDeceleration": 230,
+              "hoverClimb": 4
+            },
+            "hardLandingSpeed": 8,
+            "hardLandingRoll": 0.65,
+            "hardLandingPitch": 0.52,
+            "maxSupportStep": 0.55,
+            "collisionProbes": [
+              [-0.79, 1.17, -2.77],
+              [-0.79, 1.65, -2.1],
+              [0.79, 1.217, -2.77],
+              [0.79, 1.697, -2.1],
+              [-0.79, 1.208, -0.53],
+              [-0.79, 1.688, 0.14],
+              [0.79, 1.255, -0.53],
+              [0.79, 1.735, 0.14],
+              [-0.79, 1.246, 1.71],
+              [-0.79, 1.726, 2.38],
+              [0.79, 1.293, 1.71],
+              [0.79, 1.773, 2.38],
+              [-0.79, 1.284, 3.95],
+              [-0.79, 1.764, 4.62],
+              [0.79, 1.331, 3.95],
+              [0.79, 1.811, 4.62],
+              [0, 1.322, 6.19],
+              [0, 1.802, 6.86],
+              [-0.45, 0.704, -6.65],
+              [-0.45, 1.296, -6.65],
+              [0.45, 0.704, -6.65],
+              [0.45, 1.296, -6.65],
+              [-0.45, 0.704, -5.65],
+              [-0.45, 1.296, -5.65],
+              [0.45, 0.704, -5.65],
+              [0.45, 1.296, -5.65],
+              [-0.45, 0.704, -4.65],
+              [-0.45, 1.296, -4.65],
+              [0.45, 0.704, -4.65],
+              [0.45, 1.296, -4.65],
+              [0, 1.885, -5.46],
+              [0, 1.676, -6.49]
+            ],
+            "visual": {
+              "rotors": [],
+              "gearNodes": [],
+              "flaps": [],
+              "ailerons": [],
+              "animation": {
+                "sources": {
+                  "stride": {
+                    "component": "aircraftState",
+                    "path": ["rotorAngle"]
+                  }
+                },
+                "derived": {
+                  "phase0": {
+                    "op": "add",
+                    "args": ["stride", 0]
+                  },
+                  "swing0": {
+                    "op": "sin",
+                    "args": ["phase0"]
+                  },
+                  "fold0": {
+                    "op": "cos",
+                    "args": ["phase0"]
+                  },
+                  "phase1": {
+                    "op": "add",
+                    "args": ["stride", 2.37]
+                  },
+                  "swing1": {
+                    "op": "sin",
+                    "args": ["phase1"]
+                  },
+                  "fold1": {
+                    "op": "cos",
+                    "args": ["phase1"]
+                  },
+                  "phase2": {
+                    "op": "add",
+                    "args": ["stride", 4.74]
+                  },
+                  "swing2": {
+                    "op": "sin",
+                    "args": ["phase2"]
+                  },
+                  "fold2": {
+                    "op": "cos",
+                    "args": ["phase2"]
+                  },
+                  "phase3": {
+                    "op": "add",
+                    "args": ["stride", 0.8268]
+                  },
+                  "swing3": {
+                    "op": "sin",
+                    "args": ["phase3"]
+                  },
+                  "fold3": {
+                    "op": "cos",
+                    "args": ["phase3"]
+                  },
+                  "phase4": {
+                    "op": "add",
+                    "args": ["stride", 3.1968]
+                  },
+                  "swing4": {
+                    "op": "sin",
+                    "args": ["phase4"]
+                  },
+                  "fold4": {
+                    "op": "cos",
+                    "args": ["phase4"]
+                  },
+                  "phase5": {
+                    "op": "add",
+                    "args": ["stride", 5.5668]
+                  },
+                  "swing5": {
+                    "op": "sin",
+                    "args": ["phase5"]
+                  },
+                  "fold5": {
+                    "op": "cos",
+                    "args": ["phase5"]
+                  },
+                  "phase6": {
+                    "op": "add",
+                    "args": ["stride", 1.6536]
+                  },
+                  "swing6": {
+                    "op": "sin",
+                    "args": ["phase6"]
+                  },
+                  "fold6": {
+                    "op": "cos",
+                    "args": ["phase6"]
+                  },
+                  "phase7": {
+                    "op": "add",
+                    "args": ["stride", 4.0236]
+                  },
+                  "swing7": {
+                    "op": "sin",
+                    "args": ["phase7"]
+                  },
+                  "fold7": {
+                    "op": "cos",
+                    "args": ["phase7"]
+                  },
+                  "phase8": {
+                    "op": "add",
+                    "args": ["stride", 0.1104]
+                  },
+                  "swing8": {
+                    "op": "sin",
+                    "args": ["phase8"]
+                  },
+                  "fold8": {
+                    "op": "cos",
+                    "args": ["phase8"]
+                  }
+                },
+                "bindings": [
+                  {
+                    "node": "reindeer-1",
+                    "source": "fold0",
+                    "property": "position",
+                    "axis": "y",
+                    "scale": 0.046
+                  },
+                  {
+                    "node": "reindeer-1",
+                    "source": "swing0",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.044
+                  },
+                  {
+                    "node": "reindeer-1-fore-right",
+                    "source": "swing0",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.48
+                  },
+                  {
+                    "node": "reindeer-1-fore-right-knee",
+                    "source": "fold0",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.53
+                  },
+                  {
+                    "node": "reindeer-1-hind-right",
+                    "source": "swing0",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.4
+                  },
+                  {
+                    "node": "reindeer-1-fore-left",
+                    "source": "swing0",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.48
+                  },
+                  {
+                    "node": "reindeer-1-fore-left-knee",
+                    "source": "fold0",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.53
+                  },
+                  {
+                    "node": "reindeer-1-hind-left",
+                    "source": "swing0",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.4
+                  },
+                  {
+                    "node": "reindeer-2",
+                    "source": "fold1",
+                    "property": "position",
+                    "axis": "y",
+                    "scale": 0.046
+                  },
+                  {
+                    "node": "reindeer-2",
+                    "source": "swing1",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.044
+                  },
+                  {
+                    "node": "reindeer-2-fore-right",
+                    "source": "swing1",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.48
+                  },
+                  {
+                    "node": "reindeer-2-fore-right-knee",
+                    "source": "fold1",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.53
+                  },
+                  {
+                    "node": "reindeer-2-hind-right",
+                    "source": "swing1",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.4
+                  },
+                  {
+                    "node": "reindeer-2-fore-left",
+                    "source": "swing1",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.48
+                  },
+                  {
+                    "node": "reindeer-2-fore-left-knee",
+                    "source": "fold1",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.53
+                  },
+                  {
+                    "node": "reindeer-2-hind-left",
+                    "source": "swing1",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.4
+                  },
+                  {
+                    "node": "reindeer-3",
+                    "source": "fold2",
+                    "property": "position",
+                    "axis": "y",
+                    "scale": 0.046
+                  },
+                  {
+                    "node": "reindeer-3",
+                    "source": "swing2",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.044
+                  },
+                  {
+                    "node": "reindeer-3-fore-right",
+                    "source": "swing2",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.48
+                  },
+                  {
+                    "node": "reindeer-3-fore-right-knee",
+                    "source": "fold2",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.53
+                  },
+                  {
+                    "node": "reindeer-3-hind-right",
+                    "source": "swing2",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.4
+                  },
+                  {
+                    "node": "reindeer-3-fore-left",
+                    "source": "swing2",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.48
+                  },
+                  {
+                    "node": "reindeer-3-fore-left-knee",
+                    "source": "fold2",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.53
+                  },
+                  {
+                    "node": "reindeer-3-hind-left",
+                    "source": "swing2",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.4
+                  },
+                  {
+                    "node": "reindeer-4",
+                    "source": "fold3",
+                    "property": "position",
+                    "axis": "y",
+                    "scale": 0.046
+                  },
+                  {
+                    "node": "reindeer-4",
+                    "source": "swing3",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.044
+                  },
+                  {
+                    "node": "reindeer-4-fore-right",
+                    "source": "swing3",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.48
+                  },
+                  {
+                    "node": "reindeer-4-fore-right-knee",
+                    "source": "fold3",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.53
+                  },
+                  {
+                    "node": "reindeer-4-hind-right",
+                    "source": "swing3",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.4
+                  },
+                  {
+                    "node": "reindeer-4-fore-left",
+                    "source": "swing3",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.48
+                  },
+                  {
+                    "node": "reindeer-4-fore-left-knee",
+                    "source": "fold3",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.53
+                  },
+                  {
+                    "node": "reindeer-4-hind-left",
+                    "source": "swing3",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.4
+                  },
+                  {
+                    "node": "reindeer-5",
+                    "source": "fold4",
+                    "property": "position",
+                    "axis": "y",
+                    "scale": 0.046
+                  },
+                  {
+                    "node": "reindeer-5",
+                    "source": "swing4",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.044
+                  },
+                  {
+                    "node": "reindeer-5-fore-right",
+                    "source": "swing4",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.48
+                  },
+                  {
+                    "node": "reindeer-5-fore-right-knee",
+                    "source": "fold4",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.53
+                  },
+                  {
+                    "node": "reindeer-5-hind-right",
+                    "source": "swing4",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.4
+                  },
+                  {
+                    "node": "reindeer-5-fore-left",
+                    "source": "swing4",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.48
+                  },
+                  {
+                    "node": "reindeer-5-fore-left-knee",
+                    "source": "fold4",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.53
+                  },
+                  {
+                    "node": "reindeer-5-hind-left",
+                    "source": "swing4",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.4
+                  },
+                  {
+                    "node": "reindeer-6",
+                    "source": "fold5",
+                    "property": "position",
+                    "axis": "y",
+                    "scale": 0.046
+                  },
+                  {
+                    "node": "reindeer-6",
+                    "source": "swing5",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.044
+                  },
+                  {
+                    "node": "reindeer-6-fore-right",
+                    "source": "swing5",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.48
+                  },
+                  {
+                    "node": "reindeer-6-fore-right-knee",
+                    "source": "fold5",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.53
+                  },
+                  {
+                    "node": "reindeer-6-hind-right",
+                    "source": "swing5",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.4
+                  },
+                  {
+                    "node": "reindeer-6-fore-left",
+                    "source": "swing5",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.48
+                  },
+                  {
+                    "node": "reindeer-6-fore-left-knee",
+                    "source": "fold5",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.53
+                  },
+                  {
+                    "node": "reindeer-6-hind-left",
+                    "source": "swing5",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.4
+                  },
+                  {
+                    "node": "reindeer-7",
+                    "source": "fold6",
+                    "property": "position",
+                    "axis": "y",
+                    "scale": 0.046
+                  },
+                  {
+                    "node": "reindeer-7",
+                    "source": "swing6",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.044
+                  },
+                  {
+                    "node": "reindeer-7-fore-right",
+                    "source": "swing6",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.48
+                  },
+                  {
+                    "node": "reindeer-7-fore-right-knee",
+                    "source": "fold6",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.53
+                  },
+                  {
+                    "node": "reindeer-7-hind-right",
+                    "source": "swing6",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.4
+                  },
+                  {
+                    "node": "reindeer-7-fore-left",
+                    "source": "swing6",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.48
+                  },
+                  {
+                    "node": "reindeer-7-fore-left-knee",
+                    "source": "fold6",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.53
+                  },
+                  {
+                    "node": "reindeer-7-hind-left",
+                    "source": "swing6",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.4
+                  },
+                  {
+                    "node": "reindeer-8",
+                    "source": "fold7",
+                    "property": "position",
+                    "axis": "y",
+                    "scale": 0.046
+                  },
+                  {
+                    "node": "reindeer-8",
+                    "source": "swing7",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.044
+                  },
+                  {
+                    "node": "reindeer-8-fore-right",
+                    "source": "swing7",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.48
+                  },
+                  {
+                    "node": "reindeer-8-fore-right-knee",
+                    "source": "fold7",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.53
+                  },
+                  {
+                    "node": "reindeer-8-hind-right",
+                    "source": "swing7",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.4
+                  },
+                  {
+                    "node": "reindeer-8-fore-left",
+                    "source": "swing7",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.48
+                  },
+                  {
+                    "node": "reindeer-8-fore-left-knee",
+                    "source": "fold7",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.53
+                  },
+                  {
+                    "node": "reindeer-8-hind-left",
+                    "source": "swing7",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.4
+                  },
+                  {
+                    "node": "lantern-leader",
+                    "source": "fold8",
+                    "property": "position",
+                    "axis": "y",
+                    "scale": 0.046
+                  },
+                  {
+                    "node": "lantern-leader",
+                    "source": "swing8",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.044
+                  },
+                  {
+                    "node": "lantern-leader-fore-right",
+                    "source": "swing8",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.48
+                  },
+                  {
+                    "node": "lantern-leader-fore-right-knee",
+                    "source": "fold8",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.53
+                  },
+                  {
+                    "node": "lantern-leader-hind-right",
+                    "source": "swing8",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.4
+                  },
+                  {
+                    "node": "lantern-leader-fore-left",
+                    "source": "swing8",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.48
+                  },
+                  {
+                    "node": "lantern-leader-fore-left-knee",
+                    "source": "fold8",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.53
+                  },
+                  {
+                    "node": "lantern-leader-hind-left",
+                    "source": "swing8",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.4
+                  },
+                  {
+                    "node": "waving-mitten",
+                    "source": "swing0",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 0.29
+                  }
+                ]
+              },
+              "interior": {
+                "nodes": ["drivers-panel"],
+                "bindings": [
+                  {
+                    "node": "speed-needle",
+                    "source": "airspeed",
+                    "property": "rotation",
+                    "axis": "y",
+                    "scale": 0.010541313932499753,
+                    "offset": -2.356194490192345
+                  },
+                  {
+                    "node": "rein-stick",
+                    "source": "pitchInput",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.39,
+                    "offset": 0
+                  },
+                  {
+                    "node": "rein-stick",
+                    "source": "rollInput",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 0.4,
+                    "offset": 0
+                  },
+                  {
+                    "node": "power-lever",
+                    "source": "power",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": 0.9,
+                    "offset": -0.45
+                  },
+                  {
+                    "node": "steering-pedals",
+                    "source": "yawInput",
+                    "property": "rotation",
+                    "axis": "y",
+                    "scale": -0.35,
+                    "offset": 0
+                  }
+                ]
+              },
+              "lights": [
+                {
+                  "id": "port",
+                  "kind": "navLeft",
+                  "position": [0.721, 1.487, -4.579]
+                },
+                {
+                  "id": "starboard",
+                  "kind": "navRight",
+                  "position": [-0.721, 1.487, -4.579]
+                },
+                {
+                  "id": "tail",
+                  "kind": "navTail",
+                  "position": [0.479, 0.986, -6.932]
+                },
+                {
+                  "id": "tail-right",
+                  "kind": "navTail",
+                  "position": [-0.479, 0.986, -6.932]
+                },
+                {
+                  "id": "leader",
+                  "kind": "beacon",
+                  "position": [0, 1.32, 6.98],
+                  "pattern": false,
+                  "radius": 0.28
+                },
+                {
+                  "id": "bow",
+                  "kind": "landing",
+                  "position": [0, 1.049, -4.483],
+                  "color": "#ffe2b4"
+                }
+              ]
+            },
+            "actuators": {
+              "navLights": {
+                "seconds": 0
+              },
+              "beaconLights": {
+                "seconds": 0
+              },
+              "landingLights": {
+                "seconds": 0
+              }
+            }
+          }
+        },
+        "aircraftInput": {
+          "power": 0,
+          "pitch": 0,
+          "roll": 0,
+          "yaw": 0,
+          "brake": true,
+          "engine": false,
+          "gear": true,
+          "flaps": false
+        },
+        "aircraftState": {
+          "velocity": [0, 0, 0],
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0,
+          "pitchRate": 0,
+          "rollRate": 0,
+          "yawRate": 0,
+          "rpm": 0,
+          "rotorAngle": 0,
+          "airspeed": 0,
+          "altitudeAGL": 0,
+          "verticalSpeed": 0,
+          "angleOfAttack": 0,
+          "stalled": false,
+          "grounded": true,
+          "crashed": false,
+          "waitingForTerrain": false,
+          "gearPosition": 1,
+          "flapPosition": 0,
+          "actuators": {
+            "navLights": 0,
+            "beaconLights": 0,
+            "landingLights": 0
+          }
+        },
+        "mountable": {
+          "seats": [
+            {
+              "id": "driver",
+              "role": "driver",
+              "position": [0, 1.92, -5.135000000000001]
+            }
+          ],
+          "entries": [[0.93, 0, -5.44]],
+          "exits": [[1.3, 0, -5.44], [-1.3, 0, -5.44]],
+          "reach": 3
+        },
+        "ambientRole": {
+          "role": "aircraft",
+          "length": 14.435,
+          "width": 2.383,
+          "height": 2.622,
+          "cruise": 50,
+          "max": 447.04,
+          "weight": 0
+        }
+      }
     }
   }
 }

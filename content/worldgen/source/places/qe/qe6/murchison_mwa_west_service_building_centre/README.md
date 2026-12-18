@@ -20,4 +20,6 @@ Qualla first4imagefamilies/1metadata conflict, everyimageunused. Original provid
 
 Approximate2013 datedproposal/currentWorldEligible false. FourLODs retainentirebuilding/roof/base/entry/vents; roofseams/claddingjoints/grillebars reduce atdistance. Otherindependentmappedbuildings andentireASKAP/MWA/EDGEScoverage remainseparate.
 
+The same 1.2 m by 0.76 m concrete apron meets the inherited +0.15 m sill. Only its underside extends to −0.38 m. The visible approach meets the modeled apron above the native ground surface and cover with the original footprint and no ground modification. It remains a generic access estimate from coarse terrain.
+
 Build: `node content/worldgen/source/places/qe/qe6/murchison_mwa_west_service_building_centre/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 1152 triangles; 5 materials; no embedded photographs.

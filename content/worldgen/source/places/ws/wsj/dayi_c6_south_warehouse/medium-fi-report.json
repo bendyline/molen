@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
-    "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271"
+    "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62"
   },
-  "sourceHash": "sha256:5837ec9500a060a8b522eb4995e1d6c65508cf7d27ef21479a2aaf0f557e7f8a",
-  "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:2c07fde9c2fec9f7e916a5c771a9adb3b2ce4960528c5d477da5e4388f51a7de",
+  "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:c7ffb59dab3c3c419ed2f64f98e95f64d10fb9d9b054aa1bbf596c0a1214b47a",
-      "bytes": 42148,
-      "gzipBytes": 7449,
-      "triangles": 450,
-      "cpuBytes": 37116,
-      "gpuBytes": 37116,
+      "hash": "sha256:7e1d8f93dfade470e8f8d53b6b890f2f898ea398c5b9361647e7ca1996b84814",
+      "bytes": 60516,
+      "gzipBytes": 9877,
+      "triangles": 682,
+      "cpuBytes": 54348,
+      "gpuBytes": 54348,
       "errorMeters": 0.3,
-      "drawCalls": 4
+      "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:151566ea3c2bf4f31ced7707a8e6b1f98c793000b47f8c76dacab52bd9786195",
-      "bytes": 135268,
-      "gzipBytes": 21662,
-      "triangles": 1590,
-      "cpuBytes": 130212,
-      "gpuBytes": 130212,
+      "hash": "sha256:a766572c0f7c1aa56a3a20a72c707f75213a200d8a8528196404372ac5093693",
+      "bytes": 158544,
+      "gzipBytes": 24813,
+      "triangles": 1882,
+      "cpuBytes": 152340,
+      "gpuBytes": 152340,
       "errorMeters": 0.2,
-      "drawCalls": 4
+      "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:77d5e5aa3ed5bd3f4e4a64c95b0f835d1bbd40dc1e0915ad0f7b6f52c6cdd40c",
-      "bytes": 143296,
-      "gzipBytes": 22642,
-      "triangles": 1678,
-      "cpuBytes": 137076,
-      "gpuBytes": 137076,
+      "hash": "sha256:fbaf0ee6f024913a5a6e36177af31962d19ca59a10e73427467ace4920a478b0",
+      "bytes": 165576,
+      "gzipBytes": 25957,
+      "triangles": 1972,
+      "cpuBytes": 159360,
+      "gpuBytes": 159360,
       "errorMeters": 0.06,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:92b654a6a9c4d9a3c0fe0de0420de34bc27a1201d2d14ff64cc4e3b652212d0e",
-      "bytes": 323052,
-      "gzipBytes": 41101,
-      "triangles": 3982,
-      "cpuBytes": 316788,
-      "gpuBytes": 316788,
+      "hash": "sha256:c6d5cdd4c0f6231ae27303ea7a1035d8f63f40e515fb0594975ccf8638401a1c",
+      "bytes": 243268,
+      "gzipBytes": 36193,
+      "triangles": 2968,
+      "cpuBytes": 237048,
+      "gpuBytes": 237048,
       "errorMeters": 0.01,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:cab5e034ae1aa5b8ac884082705e28229618f685ce8b6092f850d54b2f59e376",
+      "hash": "sha256:784c0875497427df86848c4e826ffd5a97be7dfc737fc759d5d5d658503cff0e",
       "state": {
         "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
-        "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271",
-        "lodHash": "sha256:92b654a6a9c4d9a3c0fe0de0420de34bc27a1201d2d14ff64cc4e3b652212d0e",
+        "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
+        "lodHash": "sha256:c6d5cdd4c0f6231ae27303ea7a1035d8f63f40e515fb0594975ccf8638401a1c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42992,
+        "triangles": 41978,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/dayi_c6_south_warehouse/terrain-review.terrain.json",
@@ -115,12 +122,12 @@
         },
         "position": [
           48,
-          30.36,
+          28.585,
           83.0022
         ],
         "lookAt": [
           0,
-          15.36,
+          13.585,
           0.0022
         ],
         "graphReads": {
@@ -129,29 +136,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.brick": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.585,
+          0.0022
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:8f5382f16d83fcdc4e9841245bab6d223f37e59420f11c59d08b8bd40ab07017",
+      "hash": "sha256:0c3ffccf95fe77e7a6134f655ca39acbe3a03c7c6d1dfe865944f41a61adb569",
       "state": {
         "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
-        "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271",
-        "lodHash": "sha256:92b654a6a9c4d9a3c0fe0de0420de34bc27a1201d2d14ff64cc4e3b652212d0e",
+        "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
+        "lodHash": "sha256:c6d5cdd4c0f6231ae27303ea7a1035d8f63f40e515fb0594975ccf8638401a1c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42992,
+        "triangles": 41978,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/dayi_c6_south_warehouse/terrain-review.terrain.json",
@@ -159,12 +174,12 @@
         },
         "position": [
           48,
-          30.36,
+          28.585,
           83.0022
         ],
         "lookAt": [
           0,
-          15.36,
+          13.585,
           0.0022
         ],
         "graphReads": {
@@ -173,29 +188,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.brick": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.585,
+          0.0022
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:039892d65c020537a544159670da343e6838d9b89816a3f953fcfe36ff35c914",
+      "hash": "sha256:af9262ac50f00e498836dc2d90f1b6df584669a1e3c2a36049ff1639d855adba",
       "state": {
         "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
-        "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271",
-        "lodHash": "sha256:92b654a6a9c4d9a3c0fe0de0420de34bc27a1201d2d14ff64cc4e3b652212d0e",
+        "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
+        "lodHash": "sha256:c6d5cdd4c0f6231ae27303ea7a1035d8f63f40e515fb0594975ccf8638401a1c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42992,
+        "triangles": 41978,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/dayi_c6_south_warehouse/terrain-review.terrain.json",
@@ -203,12 +226,12 @@
         },
         "position": [
           48,
-          30.36,
+          28.585,
           83.0022
         ],
         "lookAt": [
           0,
-          15.36,
+          13.585,
           0.0022
         ],
         "graphReads": {
@@ -217,29 +240,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.brick": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.585,
+          0.0022
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a8f61e7c8a9d434ae6411f979e31bca57e34eecbc58e2e2aa411ee181be108ed",
+      "hash": "sha256:29a976efeebd2432c55069fabb1b22131d5506ebc66467ff4e426bdcfbd62721",
       "state": {
         "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
-        "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271",
-        "lodHash": "sha256:92b654a6a9c4d9a3c0fe0de0420de34bc27a1201d2d14ff64cc4e3b652212d0e",
+        "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
+        "lodHash": "sha256:c6d5cdd4c0f6231ae27303ea7a1035d8f63f40e515fb0594975ccf8638401a1c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42992,
+        "triangles": 41978,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/dayi_c6_south_warehouse/terrain-review.terrain.json",
@@ -247,12 +278,12 @@
         },
         "position": [
           48,
-          30.36,
+          28.585,
           83.0022
         ],
         "lookAt": [
           0,
-          15.36,
+          13.585,
           0.0022
         ],
         "graphReads": {
@@ -261,29 +292,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.brick": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.585,
+          0.0022
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:f76858b0e4025989ce766375a0bf616851e359086241e73d58c31a182be871a2",
+      "hash": "sha256:c4532b027977c3a2489a4dd50a3c4d7d549e7d0d149de9c52c2cbf7bf446b7a9",
       "state": {
         "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
-        "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271",
-        "lodHash": "sha256:151566ea3c2bf4f31ced7707a8e6b1f98c793000b47f8c76dacab52bd9786195",
+        "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
+        "lodHash": "sha256:a766572c0f7c1aa56a3a20a72c707f75213a200d8a8528196404372ac5093693",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 10,
-        "triangles": 40600,
+        "drawCalls": 11,
+        "triangles": 40892,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/dayi_c6_south_warehouse/terrain-review.terrain.json",
@@ -291,12 +330,12 @@
         },
         "position": [
           97,
-          66.36,
+          64.585,
           168.0022
         ],
         "lookAt": [
           0,
-          15.36,
+          13.585,
           0.0022
         ],
         "graphReads": {
@@ -305,29 +344,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.brick": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.585,
+          0.0022
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:fd65df1ca782f08dda328ec6cd44ca25902dfea08631c455cb1f8b87549b90ef",
+      "hash": "sha256:a8bbef0020bb48d826ace2d6f8905493de09052c549e003815769bf0afe0478d",
       "state": {
         "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
-        "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271",
-        "lodHash": "sha256:151566ea3c2bf4f31ced7707a8e6b1f98c793000b47f8c76dacab52bd9786195",
+        "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
+        "lodHash": "sha256:a766572c0f7c1aa56a3a20a72c707f75213a200d8a8528196404372ac5093693",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 40600,
+        "drawCalls": 11,
+        "triangles": 40892,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/dayi_c6_south_warehouse/terrain-review.terrain.json",
@@ -335,12 +382,12 @@
         },
         "position": [
           97,
-          66.36,
+          64.585,
           168.0022
         ],
         "lookAt": [
           0,
-          15.36,
+          13.585,
           0.0022
         ],
         "graphReads": {
@@ -349,29 +396,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.brick": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.585,
+          0.0022
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:e546adfe3e03bbfd696dfd024f412493174e749b0eb1ac5902777221a030e499",
+      "hash": "sha256:9c299b5703143687effe239e8946b68ce680a80279cf5ad5f16a0cf5ad8d47e6",
       "state": {
         "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
-        "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271",
-        "lodHash": "sha256:151566ea3c2bf4f31ced7707a8e6b1f98c793000b47f8c76dacab52bd9786195",
+        "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
+        "lodHash": "sha256:a766572c0f7c1aa56a3a20a72c707f75213a200d8a8528196404372ac5093693",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 10,
-        "triangles": 40600,
+        "drawCalls": 11,
+        "triangles": 40892,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/dayi_c6_south_warehouse/terrain-review.terrain.json",
@@ -379,12 +434,12 @@
         },
         "position": [
           97,
-          66.36,
+          64.585,
           168.0022
         ],
         "lookAt": [
           0,
-          15.36,
+          13.585,
           0.0022
         ],
         "graphReads": {
@@ -393,29 +448,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.brick": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.585,
+          0.0022
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:48d798b22a344cb8ce3e09a84313041c8a3e098e3136827eecf8efc3bafb82b1",
+      "hash": "sha256:b35f5c630b4513dd9a1d71baca516a43f3a263aa0bc31ba4346a5be35f2fe34d",
       "state": {
         "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
-        "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271",
-        "lodHash": "sha256:151566ea3c2bf4f31ced7707a8e6b1f98c793000b47f8c76dacab52bd9786195",
+        "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
+        "lodHash": "sha256:a766572c0f7c1aa56a3a20a72c707f75213a200d8a8528196404372ac5093693",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 40600,
+        "drawCalls": 11,
+        "triangles": 40892,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/dayi_c6_south_warehouse/terrain-review.terrain.json",
@@ -423,12 +486,12 @@
         },
         "position": [
           97,
-          66.36,
+          64.585,
           168.0022
         ],
         "lookAt": [
           0,
-          15.36,
+          13.585,
           0.0022
         ],
         "graphReads": {
@@ -437,29 +500,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.brick": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.585,
+          0.0022
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:536fdd361229786da9b16ebfa0e72772b6117661bfa636b07b86c5dc7674f436",
+      "hash": "sha256:a3652d4f2f81ea4e4320371b37a2de6833e85ef2064ef1b988a718153786f520",
       "state": {
         "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
-        "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271",
-        "lodHash": "sha256:c7ffb59dab3c3c419ed2f64f98e95f64d10fb9d9b054aa1bbf596c0a1214b47a",
+        "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
+        "lodHash": "sha256:7e1d8f93dfade470e8f8d53b6b890f2f898ea398c5b9361647e7ca1996b84814",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 10,
-        "triangles": 39460,
+        "drawCalls": 11,
+        "triangles": 39692,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/dayi_c6_south_warehouse/terrain-review.terrain.json",
@@ -467,12 +538,12 @@
         },
         "position": [
           194,
-          104.36,
+          102.585,
           336.0022
         ],
         "lookAt": [
           0,
-          15.36,
+          13.585,
           0.0022
         ],
         "graphReads": {
@@ -481,29 +552,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.brick": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.585,
+          0.0022
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:9a697746870be41b26af3ad6b3a5089fbb18b06e1586eac67ee2a07b65cd1211",
+      "hash": "sha256:c8ec1cb9d945bf08272ca34b390e972888376454381e14bf37dafa7325ec76d1",
       "state": {
         "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
-        "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271",
-        "lodHash": "sha256:c7ffb59dab3c3c419ed2f64f98e95f64d10fb9d9b054aa1bbf596c0a1214b47a",
+        "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
+        "lodHash": "sha256:7e1d8f93dfade470e8f8d53b6b890f2f898ea398c5b9361647e7ca1996b84814",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 39460,
+        "drawCalls": 11,
+        "triangles": 39692,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/dayi_c6_south_warehouse/terrain-review.terrain.json",
@@ -511,12 +590,12 @@
         },
         "position": [
           194,
-          104.36,
+          102.585,
           336.0022
         ],
         "lookAt": [
           0,
-          15.36,
+          13.585,
           0.0022
         ],
         "graphReads": {
@@ -525,29 +604,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.brick": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.585,
+          0.0022
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:13b8a314a6f27b500cfaaa1aac713e40a58e5c980b6df13e0d04a3bdd1817318",
+      "hash": "sha256:a2e8fbd79c0f8c4a70a492a05e93f2e384f284a05f921a211c3ebf2829ac4a1f",
       "state": {
         "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
-        "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271",
-        "lodHash": "sha256:c7ffb59dab3c3c419ed2f64f98e95f64d10fb9d9b054aa1bbf596c0a1214b47a",
+        "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
+        "lodHash": "sha256:7e1d8f93dfade470e8f8d53b6b890f2f898ea398c5b9361647e7ca1996b84814",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 10,
-        "triangles": 39460,
+        "drawCalls": 11,
+        "triangles": 39692,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/dayi_c6_south_warehouse/terrain-review.terrain.json",
@@ -555,12 +642,12 @@
         },
         "position": [
           194,
-          104.36,
+          102.585,
           336.0022
         ],
         "lookAt": [
           0,
-          15.36,
+          13.585,
           0.0022
         ],
         "graphReads": {
@@ -569,29 +656,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.brick": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.585,
+          0.0022
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:3df622309e9188edf83506d467e821eeb43d38d53b359d854a01abff632c616c",
+      "hash": "sha256:0d33cabee5654336eaec45a18a029a4e079c4d2a17509ea57e606753b08b45e5",
       "state": {
         "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
-        "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271",
-        "lodHash": "sha256:c7ffb59dab3c3c419ed2f64f98e95f64d10fb9d9b054aa1bbf596c0a1214b47a",
+        "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
+        "lodHash": "sha256:7e1d8f93dfade470e8f8d53b6b890f2f898ea398c5b9361647e7ca1996b84814",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 39460,
+        "drawCalls": 11,
+        "triangles": 39692,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/dayi_c6_south_warehouse/terrain-review.terrain.json",
@@ -599,12 +694,12 @@
         },
         "position": [
           194,
-          104.36,
+          102.585,
           336.0022
         ],
         "lookAt": [
           0,
-          15.36,
+          13.585,
           0.0022
         ],
         "graphReads": {
@@ -613,29 +708,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.brick": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.585,
+          0.0022
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:1c168c3d190c156044cfdd2db3ae4ccd4bb293353d93b690a60cf76fb94bdef2",
+      "hash": "sha256:e542fe66330bbf130f3b975878f793831050667bf2e547ce4168e342f49d71a1",
       "state": {
         "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
-        "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271",
-        "lodHash": "sha256:c7ffb59dab3c3c419ed2f64f98e95f64d10fb9d9b054aa1bbf596c0a1214b47a",
+        "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
+        "lodHash": "sha256:7e1d8f93dfade470e8f8d53b6b890f2f898ea398c5b9361647e7ca1996b84814",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 6,
-        "triangles": 33220,
+        "drawCalls": 7,
+        "triangles": 33452,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/dayi_c6_south_warehouse/terrain-review.terrain.json",
@@ -643,12 +746,12 @@
         },
         "position": [
           194,
-          104.36,
+          102.585,
           336.0022
         ],
         "lookAt": [
           0,
-          15.36,
+          13.585,
           0.0022
         ],
         "graphReads": {
@@ -657,29 +760,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.brick": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.585,
+          0.0022
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-c6-south-side-front-and-roof.png",
-      "hash": "sha256:ef576e0acd1d70d1736cb335033eaa37704794ecc11655396389b24a0fd892d2",
+      "hash": "sha256:cd8baed3368a324c60280a1c5ed74451f7f305800d87bd635d36697e3d3f4e66",
       "state": {
         "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
-        "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271",
-        "lodHash": "sha256:92b654a6a9c4d9a3c0fe0de0420de34bc27a1201d2d14ff64cc4e3b652212d0e",
+        "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
+        "lodHash": "sha256:c6d5cdd4c0f6231ae27303ea7a1035d8f63f40e515fb0594975ccf8638401a1c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42992,
+        "triangles": 41978,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/dayi_c6_south_warehouse/terrain-review.terrain.json",
@@ -701,29 +812,89 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.brick": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.585,
+          0.0022
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/whole-estimated-opposite-side-and-rear.png",
-      "hash": "sha256:af9491baa11deed728678696d031299f84ee36f69931f34ba00dfddc03f05954",
+      "path": "medium-fi/c6-south-roof-deck-and-entrance.png",
+      "hash": "sha256:08f38fa6570af5a0cac7782cf64dae97f7755c25a9cc48d7d2b316ba47e89c45",
       "state": {
         "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
-        "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271",
-        "lodHash": "sha256:92b654a6a9c4d9a3c0fe0de0420de34bc27a1201d2d14ff64cc4e3b652212d0e",
+        "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
+        "lodHash": "sha256:c6d5cdd4c0f6231ae27303ea7a1035d8f63f40e515fb0594975ccf8638401a1c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42992,
+        "triangles": 41978,
+        "groundY": -9,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ws/wsj/dayi_c6_south_warehouse/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ws/wsj/dayi_c6_south_warehouse/terrain-review.height.png"
+        },
+        "position": [
+          -17,
+          7,
+          38
+        ],
+        "lookAt": [
+          0,
+          3.6,
+          17
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.585,
+          0.0022
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/whole-estimated-opposite-side-and-rear.png",
+      "hash": "sha256:361917186626e0cab10aaa7f3ad3f77f956618aa90bf947f6a0a520849220a18",
+      "state": {
+        "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
+        "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
+        "lodHash": "sha256:c6d5cdd4c0f6231ae27303ea7a1035d8f63f40e515fb0594975ccf8638401a1c",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 41978,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/dayi_c6_south_warehouse/terrain-review.terrain.json",
@@ -745,29 +916,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.brick": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.585,
+          0.0022
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-c6south-warehouse-skyline.png",
-      "hash": "sha256:381dee8b23194323f315f3077fbead8cfa45ee44036d6e1ee7eada701726939e",
+      "hash": "sha256:5bd054f93cea96ec4020e7e50efa9d164815ebf901a0243bfd30ac91ab85f476",
       "state": {
         "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
-        "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271",
-        "lodHash": "sha256:c7ffb59dab3c3c419ed2f64f98e95f64d10fb9d9b054aa1bbf596c0a1214b47a",
+        "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
+        "lodHash": "sha256:7e1d8f93dfade470e8f8d53b6b890f2f898ea398c5b9361647e7ca1996b84814",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 39460,
+        "drawCalls": 11,
+        "triangles": 39692,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/dayi_c6_south_warehouse/terrain-review.terrain.json",
@@ -789,29 +968,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.brick": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.585,
+          0.0022
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-c6south-warehouse-district.png",
-      "hash": "sha256:426e425514020a23cf0746bf2cfa1519f7b313f5b7404ddd3c9d5cfcf987ed98",
+      "hash": "sha256:113b9e444d2698b3fec43fad804dbbf0ce0293f77b27bddadb26d0d3a5412172",
       "state": {
         "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
-        "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271",
-        "lodHash": "sha256:151566ea3c2bf4f31ced7707a8e6b1f98c793000b47f8c76dacab52bd9786195",
+        "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
+        "lodHash": "sha256:a766572c0f7c1aa56a3a20a72c707f75213a200d8a8528196404372ac5093693",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 40600,
+        "drawCalls": 11,
+        "triangles": 40892,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/dayi_c6_south_warehouse/terrain-review.terrain.json",
@@ -833,29 +1020,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.brick": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.585,
+          0.0022
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-c6south-warehouse-street.png",
-      "hash": "sha256:28096cd30c38dc22a1559f240d40fa1fb71d08c9aed710494af21e41bae9aa1c",
+      "hash": "sha256:7d49a102773812d6a3524bd29d2a0770696d5a92cd9b56aba506d5d298a1c91c",
       "state": {
         "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
-        "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271",
-        "lodHash": "sha256:77d5e5aa3ed5bd3f4e4a64c95b0f835d1bbd40dc1e0915ad0f7b6f52c6cdd40c",
+        "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
+        "lodHash": "sha256:fbaf0ee6f024913a5a6e36177af31962d19ca59a10e73427467ace4920a478b0",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40688,
+        "triangles": 40982,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/dayi_c6_south_warehouse/terrain-review.terrain.json",
@@ -877,29 +1072,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.brick": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.585,
+          0.0022
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-c6south-warehouse-closeup.png",
-      "hash": "sha256:1bf305b8dbdb5312ed70292808e8d7ec22142ddc230be8cc5171229885b87820",
+      "hash": "sha256:5e35955c221e3d8ce400d73c1c9126b90759143408dd92264ef88949892a2de6",
       "state": {
         "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
-        "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271",
-        "lodHash": "sha256:92b654a6a9c4d9a3c0fe0de0420de34bc27a1201d2d14ff64cc4e3b652212d0e",
+        "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
+        "lodHash": "sha256:c6d5cdd4c0f6231ae27303ea7a1035d8f63f40e515fb0594975ccf8638401a1c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42992,
+        "triangles": 41978,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/dayi_c6_south_warehouse/terrain-review.terrain.json",
@@ -921,29 +1124,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.brick": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.585,
+          0.0022
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:9d31a9b46832d2cf3d5e35bfb61b1ab7c411a6478cd01f3d1eea240f0937e5b2",
+      "hash": "sha256:462169ff9a5f56a3c4edce45db0337339d8fb3a8266f14fc7b02b4d705f00025",
       "state": {
         "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
-        "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271",
-        "lodHash": "sha256:c7ffb59dab3c3c419ed2f64f98e95f64d10fb9d9b054aa1bbf596c0a1214b47a",
+        "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
+        "lodHash": "sha256:7e1d8f93dfade470e8f8d53b6b890f2f898ea398c5b9361647e7ca1996b84814",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 39460,
+        "drawCalls": 11,
+        "triangles": 39692,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/dayi_c6_south_warehouse/terrain-review.terrain.json",
@@ -951,12 +1162,12 @@
         },
         "position": [
           97,
-          66.36,
+          64.585,
           168.0022
         ],
         "lookAt": [
           0,
-          15.36,
+          13.585,
           0.0022
         ],
         "graphReads": {
@@ -965,29 +1176,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.brick": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.585,
+          0.0022
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:fd65df1ca782f08dda328ec6cd44ca25902dfea08631c455cb1f8b87549b90ef",
+      "hash": "sha256:a8bbef0020bb48d826ace2d6f8905493de09052c549e003815769bf0afe0478d",
       "state": {
         "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
-        "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271",
-        "lodHash": "sha256:151566ea3c2bf4f31ced7707a8e6b1f98c793000b47f8c76dacab52bd9786195",
+        "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
+        "lodHash": "sha256:a766572c0f7c1aa56a3a20a72c707f75213a200d8a8528196404372ac5093693",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 40600,
+        "drawCalls": 11,
+        "triangles": 40892,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/dayi_c6_south_warehouse/terrain-review.terrain.json",
@@ -995,12 +1214,12 @@
         },
         "position": [
           97,
-          66.36,
+          64.585,
           168.0022
         ],
         "lookAt": [
           0,
-          15.36,
+          13.585,
           0.0022
         ],
         "graphReads": {
@@ -1009,29 +1228,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.brick": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.585,
+          0.0022
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:b37318f4808a3418fd421aa97fd4aba51d4fcadd8da7bfc2b07be3f4c1c3eb59",
+      "hash": "sha256:0c462810843d7f2ea93f3f2317f4a316f16da181de52257ad152163de1dddcda",
       "state": {
         "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
-        "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271",
-        "lodHash": "sha256:77d5e5aa3ed5bd3f4e4a64c95b0f835d1bbd40dc1e0915ad0f7b6f52c6cdd40c",
+        "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
+        "lodHash": "sha256:fbaf0ee6f024913a5a6e36177af31962d19ca59a10e73427467ace4920a478b0",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40688,
+        "triangles": 40982,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/dayi_c6_south_warehouse/terrain-review.terrain.json",
@@ -1039,12 +1266,12 @@
         },
         "position": [
           97,
-          66.36,
+          64.585,
           168.0022
         ],
         "lookAt": [
           0,
-          15.36,
+          13.585,
           0.0022
         ],
         "graphReads": {
@@ -1053,29 +1280,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.brick": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.585,
+          0.0022
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c9ec094ea0a83671a8e3cf9c10ab2b95577d356ad7934eb0842c03f375c40e93",
+      "hash": "sha256:6a9831a983cd8b116e8d81ef21acc5a2511825e576fe98fef6d83d894380a605",
       "state": {
         "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
-        "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271",
-        "lodHash": "sha256:92b654a6a9c4d9a3c0fe0de0420de34bc27a1201d2d14ff64cc4e3b652212d0e",
+        "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
+        "lodHash": "sha256:c6d5cdd4c0f6231ae27303ea7a1035d8f63f40e515fb0594975ccf8638401a1c",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42992,
+        "triangles": 41978,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ws/wsj/dayi_c6_south_warehouse/terrain-review.terrain.json",
@@ -1083,12 +1318,12 @@
         },
         "position": [
           97,
-          66.36,
+          64.585,
           168.0022
         ],
         "lookAt": [
           0,
-          15.36,
+          13.585,
           0.0022
         ],
         "graphReads": {
@@ -1097,14 +1332,22 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.brick": 1
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          2.585,
+          0.0022
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -42,7 +42,7 @@ Original deterministic geometry from `packages/worldgen/scripts/attraction-conse
 helpers in `attraction-structure-kit.mjs`; no downloaded mesh, photograph or texture. Shared
 material graphs (brick) carry the
 surfaces with metric repeat UVs and vertex tints from the palette in `spec.json`.
-11,992 source triangles, 27,660 vertices, 5 materials, 1,142,708 bytes. Source SHA-256: `sha256:b3ca50fdd74e6ed727355c4e43b63bded18a59321f5810596535e1e722c75a55`.
+10,570 source triangles, 24,154 vertices, 5 materials, 999,424 bytes. Source SHA-256: `sha256:1f5a39aa5ad78ec7f76aaca56f88ec5bef44b9666c94d06fec1ed9e8f1da96f9`.
 
 Regenerate with `node packages/worldgen/scripts/generate-attraction-structures.mjs --ids=attraction_conservatory`
 (`--check` verifies the committed outputs), then import with

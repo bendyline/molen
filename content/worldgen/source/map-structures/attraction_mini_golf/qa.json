@@ -1,10 +1,47 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.attraction_mini_golf",
-  "reviewedOn": "2026-12-01",
-  "inputHash": "sha256:8e36734b914340b9b83f232d02fd62ca7626931e5b623d4d53ab9498178acd58",
-  "sourceHash": "sha256:e15070d034243ef0e3a7abfd7a659b5fb2e4471554357be6c4a9a55daec4df58",
-  "runtimeHash": "sha256:50ba9718c09c7ac0acad732007a31fe91667284fd152a68542a7f8b1f33f76cc",
+  "reviewedOn": "2026-12-17",
+  "inputHash": "sha256:88d9523d80e6006c1e8cb59363c2415635db21adc0fbaff9ec3d75348e9d8881",
+  "sourceHash": "sha256:b362582d6cc60726a81f85fa66a6a4605d9fb6c340531c9e0a4fa4560c9f379e",
+  "runtimeHash": "sha256:9a6a4bd4d0a167a7c13908fc18286177629adf7ace929a21249e22e846433b7f",
+  "captureReportHash": "sha256:a37abdb9bbedbf1b9773cc302c2877e247d4c309955835ec99ecaf1879075415",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/eye-30m.png",
+      "shots/windmill-hole.png",
+      "shots/pond-bridge.png",
+      "shots/aerial-300m.png"
+    ],
+    "notes": "The lit preview and four turntables show nine kerbed lanes, the windmill with four lattice sails, the harbour light, the stone passage and club hut. The windmill-hole view shows a continuous open arch over the carpet. The pond-bridge view confirms the new waterline surfaces meet the basin slopes above grade and below the rim.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=attraction_mini_golf --reflections --antialias --fit-shadows"
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/eye-30m.png",
+      "shots/shared/windmill-hole.png",
+      "shots/shared/pond-bridge.png",
+      "shots/shared/aerial-300m.png"
+    ],
+    "notes": "The Earth viewer applies shared concrete, dry-wall stone and timber. The pond-bridge view shows blue water on both sides of the putting bridge, with a clear joint at the stone edging. The front camera shows both obstacle openings, contrasting flags and the striped lighthouse and club-hut awning. Unload passed.",
+    "captureReportHash": "sha256:585721377609a969c474058381f822ffcbd37774aa960c9bf6902aafd3eb650f",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=attraction_mini_golf --reflections --adaptive-clipping",
+    "colorReview": {
+      "status": "passed",
+      "notes": "The original warm paving, green carpet, blue pond water, chalk-white windmill below its charcoal cap and red-and-white harbour light remain distinct. Shared bridge and windmill details preserve the beige stone and warm timber kerbs. The lanes carry the contrast at district and skyline distance after the smaller colored accents soften."
+    }
+  },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
@@ -23,29 +60,35 @@
       "medium-fi/silhouette.png",
       "medium-fi/eye-30m.png",
       "medium-fi/windmill-hole.png",
+      "medium-fi/pond-bridge.png",
       "medium-fi/aerial-300m.png",
       "medium-fi/transition-skyline.png",
       "medium-fi/transition-district.png",
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/mini-golf.md (Qualla) and accepted without corrections. Inspected every medium-fi frame and the model cameras eye-30m and windmill-hole. Nine green felt fairways on a paved plaza with a stone windmill whose arch a ball rolls through, a striped lighthouse, a bridge over a pond, boulders and a striped kiosk; the hole flags and the windmill arch read up close. At block distance the green fairways and the red-and-white lighthouse carry it.",
-    "captureReportHash": "sha256:aee4fe820f9222d86f979495eebf3e1abdffb04b00626875357baca99ef46e40",
-    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_backstop,attraction_mini_golf,attraction_splash_pad,attraction_amphitheater,attraction_conservatory,attraction_swimming_pool,attraction_museum,attraction_miniature_railway,attraction_farm_barn"
+    "notes": "The course reads as miniature golf from the low structures on the paved pad. Green lanes and the windmill carry the block view in Economy and High, both at noon and late afternoon. The ponds read blue beside the bridge at street distance, including in the late High shadow. Skyline reduces flags, sails, lighthouse stripes and pond detail while keeping the windmill mass, course pad and green lanes.",
+    "captureReportHash": "sha256:c6e3d058c4165bfa57d4ed37901144c88543afb38b3b10e731d894e50d708159",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_mini_golf"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The original Harbour Links recipe is an MIT-licensed generic design. Nine 5–9 m putting lanes are spaced to leave room for the authored obstacles, circulation and the 3 × 2.5 m club hut on the 30 × 22 m pad. The model uses original colors and procedural materials."
   },
   "runtimeLods": [
     {
       "name": "skyline",
       "triangles": 987,
       "drawCalls": 1,
-      "bytes": 37832,
+      "bytes": 38120,
       "errorMeters": 0.4743416490252569
     },
     {
       "name": "district",
       "triangles": 3969,
       "drawCalls": 5,
-      "bytes": 395904,
+      "bytes": 395908,
       "errorMeters": 0.08719865718295025
     },
     {
@@ -65,16 +108,17 @@
   ],
   "geometryValidation": {
     "checks": [
-      "generate-attraction-structures.mjs --check: byte-stable regeneration",
-      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
-      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
-      "check-landmark-lods.mjs --ids=attraction_mini_golf: source, runtime and derivative hashes, bindings and layouts",
-      "check-medium-fi.mjs --ids=attraction_mini_golf --strict: no level-budget, material, draw-call or palette findings"
+      "generate-attraction-structures.mjs --ids=attraction_mini_golf --check: identical source GLB and generated definitions",
+      "validateAuthoredMesh: finite attributes, triangle area and winding",
+      "import-structure-models.mjs --ids=attraction_mini_golf: verified runtime import",
+      "check-landmark-lods.mjs --ids=attraction_mini_golf: four derivative layouts and shared material bindings",
+      "check-medium-fi.mjs --ids=attraction_mini_golf --strict: no audit findings",
+      "SHA-256 verified for the source, runtime, each detail level and every inspected image"
     ],
     "errors": []
   },
   "limitations": [
-    "The windmill's sails are static; a turning scene is left for later.",
-    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+    "Static decorative equipment. The host provides ball dynamics, players and scoring. The runtime collision is a single convex hull.",
+    "Ground contact and the ponds were checked on level review fixtures. There is no geographic placement."
   ]
 }

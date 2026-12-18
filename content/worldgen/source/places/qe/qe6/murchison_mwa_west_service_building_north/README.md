@@ -20,4 +20,6 @@ Qualla first4imagefamilies/1metadata conflict, everyimageunused. Original provid
 
 Approximate2013 datedproposal/currentWorldEligible false. FourLODs retainentirebuilding/roof/base/entry/vents; roofseams/claddingjoints/grillebars reduce atdistance. Otherindependentmappedbuildings andentireASKAP/MWA/EDGEScoverage remainseparate.
 
-Build: `node content/worldgen/source/places/qe/qe6/murchison_mwa_west_service_building_north/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 1332 triangles; 5 materials; no embedded photographs.
+The original -0.40 m foundation and entry pad showed clearance above sampled terrain. The reviewed footing extends to -0.55 m inside the same plan, and three short rises connect the original entry terrace to its fixed 0.15 m threshold. Placement, wall and roof geometry above the threshold remain as they were. Actual construction details and survey heights remain unconfirmed.
+
+Build: `node content/worldgen/source/places/qe/qe6/murchison_mwa_west_service_building_north/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 1356 triangles; 5 materials; no embedded photographs.

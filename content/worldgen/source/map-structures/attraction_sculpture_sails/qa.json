@@ -1,10 +1,45 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.attraction_sculpture_sails",
-  "reviewedOn": "2026-12-01",
-  "inputHash": "sha256:6d93f4fe0afa5ee821a492493274f2799b89d85231e961086b8b9fc309aa808d",
-  "sourceHash": "sha256:1172b155813cddecfbdaa0f339c5e22f4fd85e22af781eb9f0b568a3a6f7c645",
-  "runtimeHash": "sha256:9f7ee3e1179b912630188d7de276247bd52ef165c15293d41e2e0ae7d8b353c7",
+  "reviewedOn": "2026-12-17",
+  "inputHash": "sha256:923e8c0e4101b99a05ec4c59f32102ecd0cab14e4addf91d3ca50ce723d8b382",
+  "sourceHash": "sha256:929704f5d6bd3628b09f039f8d517aaa59e49bde808a655c4800760d7eda5800",
+  "runtimeHash": "sha256:bb59efb0600ab14308aa402660209a52ceb1a09f4f6cb1d793a481a971a988ec",
+  "captureReportHash": "sha256:62c008c7f1f43ed4cc93dbf16921c2b4be399d438978c3fd43090b0789a39bf3",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/eye-30m.png",
+      "shots/under-the-sails.png",
+      "shots/aerial-300m.png"
+    ],
+    "notes": "The eye-30m view shows all three offset peaks. Four turns show the distinct mast bearings, each stay meeting the outer canvas corner and its own socket, and the circular plinth. Under-the-sails shows the taut curved panels and darker hems, with both skins visible across the turntable.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=attraction_sculpture_sails --reflections --antialias --fit-shadows"
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/eye-30m.png",
+      "shots/shared/under-the-sails.png",
+      "shots/shared/aerial-300m.png"
+    ],
+    "notes": "The current shared canvas, brushed steel and concrete bindings separate clearly. Angle-1 and angle-3 show the mast sockets seated on the plinth. The larger sails read cleanly from opposite sides, and the coral overlaps the others at some angles as expected from the three bearings. The fixture verified clean unload.",
+    "captureReportHash": "sha256:296a196efd7c7ff9895f8692d748538ee2c5a1aac514520197a6f930e250414e",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=attraction_sculpture_sails --reflections --adaptive-clipping",
+    "colorReview": {
+      "status": "passed",
+      "notes": "Original saffron, teal and coral canvas stays saturated against the pale concrete drum. In shared eye-30m and under-the-sails, the cloth has darker stitched edges and the masts range from light silver to charcoal in reflection. Saffron and teal remain distinct at block and skyline, while coral is partly edge-on in the block camera."
+    }
+  },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
@@ -29,53 +64,58 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/sculpture-sails.md (Qualla) and accepted without corrections. Inspected every medium-fi frame and the model cameras eye-30m and under-the-sails. Three leaning stainless masts on a round concrete base carry cambered saffron, teal and coral sails with stays, their lowest corners well above head height. It is the tallest of the garden's works and reads from across the block.",
-    "captureReportHash": "sha256:9067e2186051a52dba133c90ec278dc849e997ee26532bc7d7ec140debe39041",
-    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_sculpture_arch,attraction_sculpture_spheres,attraction_sculpture_figure,attraction_sculpture_ribbon,attraction_sculpture_cairn,attraction_sculpture_sails"
+    "notes": "The offset triangular peaks remain legible in the untextured silhouette and the four forced levels. The ground-level plinth contact holds across street and block and at both noon and late afternoon in Economy and High. Fine stays recede at skyline and aerial scale while the larger sails retain volume.",
+    "captureReportHash": "sha256:fecdb5060fac1212e76b4bbd18056a305da4f190283a207fefaccaa0c7884f27",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_sculpture_sails"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Original Wind Sails sculpture from the MIT-licensed attraction-sculpture-sails-model.mjs recipe. The three offset masts rise 7, 6 and 5.2 m above a 2 m drum. Reduced cloth sections and fewer facets on tubes, sockets and fasteners preserve the original extent, rigging connections and raised cloth edges at 972 triangles per level."
   },
   "runtimeLods": [
     {
       "name": "skyline",
-      "triangles": 1800,
+      "triangles": 972,
       "drawCalls": 1,
-      "bytes": 37620,
-      "errorMeters": 0.0154108
+      "bytes": 21416,
+      "errorMeters": 0.015411000000000001
     },
     {
       "name": "district",
-      "triangles": 1800,
+      "triangles": 972,
       "drawCalls": 3,
-      "bytes": 188132,
+      "bytes": 101292,
       "errorMeters": 0
     },
     {
       "name": "street",
-      "triangles": 1800,
+      "triangles": 972,
       "drawCalls": 3,
-      "bytes": 188132,
+      "bytes": 101292,
       "errorMeters": 0
     },
     {
       "name": "closeup",
-      "triangles": 1800,
+      "triangles": 972,
       "drawCalls": 3,
-      "bytes": 188132,
+      "bytes": 101292,
       "errorMeters": 0
     }
   ],
   "geometryValidation": {
     "checks": [
-      "generate-attraction-structures.mjs --check: byte-stable regeneration",
-      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
-      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
-      "check-landmark-lods.mjs --ids=attraction_sculpture_sails: source, runtime and derivative hashes, bindings and layouts",
-      "check-medium-fi.mjs --ids=attraction_sculpture_sails --strict: no level-budget, material, draw-call or palette findings"
+      "generate-attraction-structures.mjs --ids=attraction_sculpture_sails --check: identical source GLB and generated definitions",
+      "validateAuthoredMesh: finite attributes, triangle area and winding",
+      "import-structure-models.mjs --ids=attraction_sculpture_sails: verified runtime import",
+      "check-landmark-lods.mjs --ids=attraction_sculpture_sails: four derivative layouts and shared material bindings",
+      "check-medium-fi.mjs --ids=attraction_sculpture_sails --strict: no audit findings",
+      "SHA-256 verified for the source, runtime, each detail level and every inspected image"
     ],
     "errors": []
   },
   "limitations": [
-    "Original wind sculpture, drawn still; sails do not move.",
-    "Stainless masts read dark grey in the Earth rig (no reflection map); acceptable for thin masts.",
-    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+    "The sails and stays represent a single static wind pose. Fine stays become too thin to resolve at skyline scale.",
+    "Ground contact was checked on a synthetic level fixture. The host supplies lawn and room around the sculpture."
   ]
 }

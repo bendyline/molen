@@ -76,7 +76,7 @@ function landing(out) {
     const [innerA, innerB] = arc(2.94, deckY);
     triangle(out, 'mat', [[0, deckY, 0], innerA, innerB], c.rubber);
     for (const [inner, outer, part, tint] of [
-      [2.94, 3.06, 'mat', c.white],
+      [2.94, 3.06, 'guide', c.white],
       [3.06, 6, 'mat', c.rubber],
       [6, 7, 'slab', i % 6 < 4 ? c.yellow : c.white],
     ]) {
@@ -123,11 +123,13 @@ function landing(out) {
 }
 
 function railings(out) {
-  // The inner rails return down both sides of the ramp as continuous bent pipes.
+  // The inner rails use square-section tubing, returning down both sides of the ramp.
   const inner = [],
     r = 6.8,
     start = Math.asin(0.94 / r);
-  for (let i = 0; i <= 22; i++) inner.push(polar(r, start + ((turn - 2 * start) * i) / 22, deckY));
+  const railSpans = 18;
+  for (let i = 0; i <= railSpans; i++)
+    inner.push(polar(r, start + ((turn - 2 * start) * i) / railSpans, deckY));
   const stations = [
     [0.94, 0.02, toeZ - 0.04],
     [0.94, 0.31, (heelZ + toeZ) / 2],
@@ -136,7 +138,13 @@ function railings(out) {
     [-0.94, 0.02, toeZ - 0.04],
   ];
   for (const [x, y, z] of stations) {
-    tube(out, 'hardware', [x, y - 0.09, z], [x, y + 1.055, z], 0.052, c.white, 8);
+    box(
+      out,
+      'hardware',
+      [x - 0.045, y - 0.09, z - 0.045],
+      [x + 0.045, y + 1.055, z + 0.045],
+      c.white,
+    );
   }
   for (const [height, radius] of [
     [1.052, 0.048],
@@ -148,28 +156,16 @@ function railings(out) {
       stations.map(([x, y, z]) => [x, y + height, z]),
       radius,
       c.white,
-      8,
+      4,
     );
 
   const fence = [];
-  for (let i = 0; i <= 20; i++) {
-    const angle = 0.27 + (i * (turn - 0.54)) / 20;
+  const fenceSpans = 18;
+  for (let i = 0; i <= fenceSpans; i++) {
+    const angle = 0.27 + (i * (turn - 0.54)) / fenceSpans;
     const [x, , z] = polar(12.91, angle, 0);
     fence.push([x, z]);
-    lathe(
-      out,
-      'hardware',
-      [
-        [0, -0.38],
-        [0.095, -0.38],
-        [0.095, 0.86],
-        [0.067, 0.9],
-        [0, 0.9],
-      ],
-      6,
-      c.white,
-      { center: [x, z] },
-    );
+    box(out, 'hardware', [x - 0.079, -0.38, z - 0.079], [x + 0.079, 0.9, z + 0.079], c.white);
   }
   for (const height of [0.35, 0.74])
     tubePath(
@@ -178,7 +174,7 @@ function railings(out) {
       fence.map(([x, z]) => [x, height, z]),
       0.038,
       c.white,
-      6,
+      4,
     );
 }
 
@@ -336,25 +332,22 @@ function booth(out) {
       [bx, bz] = outline[(i + 1) % outline.length];
     const front = az === 1 && bz === 1;
     // End each pane inside its mullions, leaving the adjacent pane on its own plane.
-    const inset = 0.023 / Math.hypot(bx - ax, bz - az);
-    const dx = (bx - ax) * inset,
-      dz = (bz - az) * inset;
+    const span = Math.hypot(bx - ax, bz - az);
+    const east = (bx - ax) / span,
+      south = (bz - az) / span;
+    const dx = east * 0.023,
+      dz = south * 0.023;
     const u = ax + dx,
       v = az + dz,
       s = bx - dx,
       t = bz - dz;
-    const points = [
-      [u, v],
-      [s, t],
-      [s * 0.977, t * 0.977],
-      [u * 0.977, v * 0.977],
-    ];
-    prism(
+    const low = front ? 1.38 : 1.046;
+    const pane = (u, v, y) => [x + u * 0.97, y, z + v * 0.97];
+    face(
       out,
       'glazing',
-      points.map(([u, v]) => [x + u * 0.97, z + v * 0.97]),
-      front ? 1.38 : 1.046,
-      2.26,
+      [pane(u, v, low), pane(u, v, 2.26), pane(s, t, 2.26), pane(s, t, low)],
+      [south, 0, -east],
       c.glass,
     );
   }
@@ -411,6 +404,81 @@ function build(out) {
   booth(out);
 }
 
+export function buildBalloonBaseSkyline(out) {
+  // The pad is already inexpensive. Keep its material boundaries at skyline distance,
+  // where simplifying the coplanar painted surfaces can blur the grey rubber and markings.
+  landing(out);
+  lathe(
+    out,
+    'hardware',
+    [
+      [0, 0.57],
+      [1.5, 0.57],
+      [1.5, 0.75],
+      [1.38, 0.75],
+      [1.38, 1.52],
+      [0, 1.6],
+    ],
+    12,
+    c.navy,
+  );
+  box(out, 'hardware', [-0.76, 1.54, -0.12], [0, 2.4, 0.12], c.yellow);
+  box(out, 'hardware', [-0.02, 2.02, -0.02], [0.02, 8.02, 0.02], c.cable);
+  box(out, 'hardware', [-0.1, 8.02, -0.05], [0.1, 8.39, 0.05], c.yellow);
+
+  const cabin = { center: [-3.18, 9.8] };
+  lathe(
+    out,
+    'booth',
+    [
+      [0, -0.35],
+      [1.22, -0.35],
+      [1.22, 1.02],
+      [1.22, 2.27, 'glazing', c.glass],
+      [1.68, 2.3, 'hardware', c.white],
+      [1.68, 2.405, 'hardware', c.yellow],
+      [1.42, 2.52, 'hardware', c.white],
+      [0, 2.65, 'hardware', c.white],
+    ],
+    10,
+    c.navy,
+    cabin,
+  );
+  for (let i = 0; i < 4; i++) {
+    const [x, , z] = polar(8.55, ((i + 0.5) * turn) / 4, 0);
+    box(out, 'hardware', [x - 0.21, 0, z - 0.21], [x + 0.21, 0.62, z + 0.21], c.navy);
+  }
+
+  const fence = Array.from({ length: 19 }, (_, i) =>
+    polar(12.91, 0.27 + (i * (turn - 0.54)) / 18, 0.74),
+  );
+  for (const [x, , z] of fence.filter((_, i) => i % 2 === 0))
+    box(out, 'hardware', [x - 0.079, -0.38, z - 0.079], [x + 0.079, 0.9, z + 0.079], c.white);
+  tubePath(out, 'hardware', fence, 0.038, c.white, 4);
+  const start = Math.asin(0.94 / 6.8);
+  const rail = Array.from({ length: 13 }, (_, i) =>
+    polar(6.8, start + (i * (turn - 2 * start)) / 12, deckY + 1.052),
+  );
+  for (const i of [0, 4, 8, 12]) {
+    const [x, , z] = rail[i];
+    box(
+      out,
+      'hardware',
+      [x - 0.045, deckY, z - 0.045],
+      [x + 0.045, deckY + 1.055, z + 0.045],
+      c.white,
+    );
+  }
+  tubePath(
+    out,
+    'hardware',
+    [[0.94, 1.072, toeZ - 0.04], ...rail, [-0.94, 1.072, toeZ - 0.04]],
+    0.048,
+    c.white,
+    4,
+  );
+}
+
 export const balloonBase = {
   id: 'attraction_balloon_base',
   recipe: 'attraction-balloon-base-model.mjs',
@@ -426,6 +494,7 @@ export const balloonBase = {
   surfaces: {
     slab: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.9, metallic: 0 },
     mat: { name: 'landing-rubber', slot: 'foundation', roughness: 0.94, metallic: 0 },
+    guide: { name: 'landing-guide-paint', slot: 'foundation', roughness: 0.94, metallic: 0 },
     hardware: { graph: 'metal_painted', slot: 'trim', roughness: 0.53, metallic: 0.22 },
     booth: { graph: 'wood_board_batten', slot: 'wall', roughness: 0.82, metallic: 0 },
     glazing: {
@@ -452,5 +521,11 @@ export const balloonBase = {
     { name: 'aerial-300m', position: [150, 120, 230], lookAt: [0, 2, 0], reviewLod: 'skyline' },
   ],
   mediumFiContext: { scale: 0.35, neighborStyle: 'molen.worldgen.generic.house' },
+  runtimeLodOverlay: {
+    level: 'skyline',
+    module: 'packages/worldgen/scripts/attraction-balloon-base-model.mjs',
+    export: 'buildBalloonBaseSkyline',
+    errorMeters: 1.2,
+  },
   build,
 };

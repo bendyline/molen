@@ -9,7 +9,7 @@
     "longitude": -58.36029555645971,
     "latitude": -34.612395629000446
   },
-  "visualBrief": "Pale rounded residential floor belts and narrow blue glazed returns rise through stepped terraces to an open sloping river bow. A curved white canopy shelters the north forecourt.",
+  "visualBrief": "A pale concrete cantilever with translucent inserts shelters the north lobby. The river-facing stepped crown and the curved pale façade bands follow the open completed tower views.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z points east toward Río de la Plata. +X points toward the Azucena Villaflor arrival.",
@@ -17,30 +17,32 @@
   },
   "sourceFacts": {
     "reportedArchitecturalHeightMeters": 235.2,
-    "publishedResidentialFloorCount": 54,
     "opened": 2019,
     "approvedNativeOccupancyRingCount": 5,
     "sourceFootprintEnvelopeMeters": [
       32.57,
       41.76
-    ]
+    ],
+    "publishedAboveGroundFloors": 55,
+    "municipalPermitHabitableFloors": 53,
+    "reportedOccupiedHeightMeters": 208.8,
+    "reportedCanopyCantileverMeters": 14.5,
+    "documentedMembraneSquareMeters": 133,
+    "reportedVisibleLightTransmission": 0.5
   },
   "geometrySource": "Retained individual footprints and levels, completed photographs, facade contractor photographs and the published 235.2 m height.",
   "referencePages": [
-    "https://www.skyscrapercenter.com/building/id/13268",
-    "https://www.cascio.com.ar/listado-de-obras/alvear-tower/",
-    "https://patagoniaflooring.com/descargas/PatagoniaRevistaN3web.pdf#page=14",
-    "https://www.cascio.com.ar/el-desafio-de-la-altura-en-alvear-tower-carpinterias-cascio-y-metra/",
-    "https://es.wikipedia.org/wiki/Alvear_Tower",
-    "https://mapcarta.com/W417051290",
-    "https://whc.unesco.org/en/list/1681/maps/",
-    "https://puertomadero.com/nuevo-sitio/alvear-tower/",
-    "https://www.batconsultores.com.ar/portfolio-item/alvear-tower/",
-    "https://wagg.com.ar/alvear-tower-puerto-madero/",
-    "https://images.skyscrapercenter.com/building/untitled-8.jpg",
+    "https://commons.wikimedia.org/wiki/File:Buenos_Aires_Puerto_Madero_30.jpg",
+    "https://commons.wikimedia.org/wiki/File:J37_612_Hochh%C3%A4user_bei_Azucena_Villaflor.jpg",
+    "https://data.buenosaires.gob.ar/dataset/tiles-fotografia-aerea",
     "https://build.protomaps.com/20261208.pmtiles",
     "https://doi.org/10.5281/zenodo.15645631",
-    "https://data.buenosaires.gob.ar/dataset/elevacion-terreno"
+    "https://data.buenosaires.gob.ar/dataset/elevacion-terreno",
+    "https://www.skyscrapercenter.com/building/alvear-tower-puerto-madero/13268",
+    "https://documentosboletinoficial.buenosaires.gob.ar/publico/ck_PE-DIS-MJGGC-DGROC-481-18-6134.pdf#page=1",
+    "https://patagoniaflooring.com/descargas/PatagoniaRevistaN3web.pdf#page=14",
+    "https://es.linkedin.com/pulse/alvear-tower-alta-en-el-cielo-marcelo-lozano",
+    "https://wagg.com.ar/alvear-tower-puerto-madero/"
   ],
   "geographicProposal": {
     "status": "preview",
@@ -54,7 +56,7 @@
     "datum": "sea-level",
     "source": "https://www.skyscrapercenter.com/building/id/13268",
     "sourceDocument": "site-reference.json",
-    "note": "The retained tower polygons and confirmed Azucena Villaflor approach establish the geographic fit. The curved wood-toned and white canopy opens north and the open crown rises east toward Río de la Plata."
+    "note": "Five pinned native OSM rings register the tower to the named Azucena Villaflor site. Public dimensions and the independent GEDTM30 cross-frontage profile bound the approximate entrance."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -187,10 +189,11 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "reviewed",
+  "fidelityStatus": "review-in-qa.json",
   "limitations": [
-    "The lower and intermediate terraces follow the mapped bands and published photographs. Exact balcony depth, decorative lighting and interior glazing are simplified.",
-    "The north arrival is graded on a visual datum anchored to the retained scene. The surrounding public realm and independently owned buildings use the native representation."
+    "The approximate geographic preview retains the current footprint, orientation and vertical datum. GEDTM30 constrains the relative approach slope at coarse resolution.",
+    "The 14.5 m canopy, representative aperture dimensions, translucent infill and shallow concrete section follow the printed project and contractor facts. Exact north elevation details, individual apertures and landscaping are approximate.",
+    "The licensed completed skyline images establish the pale bands, dark glazed slots, continuous crown strip and stepped roof profile. Individual balcony rails and crown equipment are simplified."
   ],
   "qaCameras": [
     {
@@ -254,7 +257,7 @@
     "optimize": false
   },
   "size": [
-    47.17900085449219,
+    44.93400001525879,
     236.99999690055847,
     41.7599983215332
   ],
@@ -265,7 +268,7 @@
       -20.8799991607666
     ],
     "max": [
-      30.895000457763672,
+      28.649999618530273,
       235.1999969482422,
       20.8799991607666
     ]
@@ -288,10 +291,72 @@
     }
   ],
   "mesh": {
-    "triangles": 11136,
-    "vertices": 22478,
+    "triangles": 10816,
+    "vertices": 21938,
     "materials": 5,
-    "bytes": 946004,
-    "sha256": "sha256:89bb797be672deea086d557208e13db74a0546613cdcd33d5101f23f56682124"
-  }
+    "bytes": 922720,
+    "sha256": "sha256:79c4731701b94e409f10068fc32daa8974db2555e2e6e0767be761950080e613"
+  },
+  "qaLodCameras": [
+    {
+      "name": "full-height-skyline",
+      "position": [
+        258,
+        255,
+        425
+      ],
+      "lookAt": [
+        0,
+        115,
+        0
+      ],
+      "fov": 45,
+      "reviewLod": "skyline"
+    },
+    {
+      "name": "full-height-district",
+      "position": [
+        258,
+        255,
+        425
+      ],
+      "lookAt": [
+        0,
+        115,
+        0
+      ],
+      "fov": 45,
+      "reviewLod": "district"
+    },
+    {
+      "name": "full-height-street",
+      "position": [
+        258,
+        255,
+        425
+      ],
+      "lookAt": [
+        0,
+        115,
+        0
+      ],
+      "fov": 45,
+      "reviewLod": "street"
+    },
+    {
+      "name": "full-height-closeup",
+      "position": [
+        258,
+        255,
+        425
+      ],
+      "lookAt": [
+        0,
+        115,
+        0
+      ],
+      "fov": 45,
+      "reviewLod": "closeup"
+    }
+  ]
 }

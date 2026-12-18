@@ -1,10 +1,45 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.attraction_museum",
-  "reviewedOn": "2026-12-01",
-  "inputHash": "sha256:ed8724ab6501569ac2a4c0aaa846c5da6660acb403d9861950ae308d74d8f694",
+  "reviewedOn": "2026-12-17",
+  "inputHash": "sha256:67f93a0487609c3754d9f2921940d5fccb0f928dc0e7b4f14dbf1cd79589618a",
   "sourceHash": "sha256:155f6eac9c8686b76aa18de8a4ce1ea14072bfaf6644d9ee288c07b75b9e2f91",
   "runtimeHash": "sha256:2dac1784724c2b530e97ad6f7642df9124283bbec974437d020c3677fc624d69",
+  "captureReportHash": "sha256:efcfe9a5b25a65411e570cec4dd0c3be4dd1e20aabafee5909808cd7cb407d3a",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/eye-30m.png",
+      "shots/in-the-hall.png",
+      "shots/aerial-300m.png"
+    ],
+    "notes": "The four turntables and entrance view preserve the portico, arcaded wings, radial copper roof ribs and lantern. The open central doorway frames the navigator. In the hall camera the floor compass, ship case and amphora are visible. The podium and approach meet the flat stage.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=attraction_museum --reflections --antialias --fit-shadows"
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/eye-30m.png",
+      "shots/shared/in-the-hall.png",
+      "shots/shared/aerial-300m.png"
+    ],
+    "notes": "The Earth views confirm shared limestone, copper and cloth. The portico shows pale fluted columns, oxblood standards with gold compass stars, dark wing arches and a copper dome. The hall camera shows the untextured marble navigator, gold wall compass and display case. The capture reports clean unload.",
+    "captureReportHash": "sha256:6e030e6780cb352f8cdaab38febc0140485420de52ea425fb516792601b73fa9",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=attraction_museum --reflections --adaptive-clipping",
+    "colorReview": {
+      "status": "passed",
+      "notes": "The pale limestone, deep green copper, dark blue-green glazing and oxblood banners hold their contrasts at all three distances. The close entrance and gallery images show gold decorations. The skyline material uses a darker local tint for the copper and a lighter drum band to match the shared copper and stone values visible in the same block view at district."
+    }
+  },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
@@ -29,24 +64,29 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/museum.md (Qualla) and accepted without corrections. Inspected every medium-fi frame and the model cameras eye-30m and in-the-hall. An original neoclassical museum: a podium with a broad stepped ramp, an eight-column portico with a pediment and red-and-gold banners, arched-window wings, a patinated copper dome on a drum; inside a top-lit hall with pilasters, a compass rose and exhibits on plinths (a statue, an amphora, a cased ship). At 300 m the green dome and pale stone read as a civic landmark.",
-    "captureReportHash": "sha256:055ca069a5839454bccaad8c9da7058d3fa05e98fed5b59f5dc3c5763d8fbc8e",
-    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_backstop,attraction_mini_golf,attraction_splash_pad,attraction_amphitheater,attraction_conservatory,attraction_swimming_pool,attraction_museum,attraction_miniature_railway,attraction_farm_barn"
+    "notes": "The widened synthetic context leaves the podium and wings clear of neighboring buildings. The authored skyline preserves the eight columns, red banners, arched window rhythm and stepped copper crown. The district reduction retains the main facade, wing roofs, patinated dome and approach in Economy and High at noon and late afternoon. The matched block views show the small step from simplified to full dome ribs and window divisions.",
+    "captureReportHash": "sha256:f4d6757b801e3b84a23d42071b9ac2bf2030b36b0b1b3a80c3229d13e179e592",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_museum"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Original MIT-licensed civic museum reconstruction from the model recipe. Its 56 by 34 m envelope, 1.4 m podium, 24 m lantern height and eight-column entry are generic design dimensions. The open doorway, hall compass and standing navigator match the original brief. The authored skyline simplifies the interior, wing roofing and mullions."
   },
   "runtimeLods": [
     {
       "name": "skyline",
-      "triangles": 960,
+      "triangles": 850,
       "drawCalls": 1,
-      "bytes": 44708,
-      "errorMeters": 1.7772000450146292
+      "bytes": 64788,
+      "errorMeters": 2.5
     },
     {
       "name": "district",
-      "triangles": 4456,
+      "triangles": 3940,
       "drawCalls": 5,
-      "bytes": 459896,
-      "errorMeters": 0.2738700751781839
+      "bytes": 409780,
+      "errorMeters": 0.7238700751781839
     },
     {
       "name": "street",
@@ -65,16 +105,17 @@
   ],
   "geometryValidation": {
     "checks": [
-      "generate-attraction-structures.mjs --check: byte-stable regeneration",
-      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
-      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
-      "check-landmark-lods.mjs --ids=attraction_museum: source, runtime and derivative hashes, bindings and layouts",
-      "check-medium-fi.mjs --ids=attraction_museum --strict: no level-budget, material, draw-call or palette findings"
+      "generate-attraction-structures.mjs --ids=attraction_museum --check: identical source GLB and generated definitions",
+      "validateAuthoredMesh: finite attributes, triangle area and winding",
+      "import-structure-models.mjs --ids=attraction_museum: verified runtime import",
+      "check-landmark-lods.mjs --ids=attraction_museum: four derivative layouts and shared material bindings",
+      "check-medium-fi.mjs --ids=attraction_museum --strict: no audit findings",
+      "SHA-256 verified for the source, runtime, each detail level and every inspected image"
     ],
     "errors": []
   },
   "limitations": [
-    "Original design, not a copy of any named museum.",
-    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+    "The side wing interiors and side doors are closed. Displays are static and the host supplies navigation and collision behavior.",
+    "The surroundings are a level synthetic review block. The museum has no geographic placement."
   ]
 }

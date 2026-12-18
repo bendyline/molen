@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.douglas_city_hall",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-11-11",
   "reviewedBy": "Codex",
   "inputHash": "sha256:a62292ae24ed73700452e9324c083a914dc3a1c044f32f554e1ea16955348a44",
@@ -24,7 +24,10 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:3586d4581b82d766b3662362916afb5496fea276173cd4d62003ffbe8a951b5b",
+    "reviewedOn": "2026-12-17",
+    "inputHash": "sha256:a62292ae24ed73700452e9324c083a914dc3a1c044f32f554e1ea16955348a44",
+    "captureReportHash": "sha256:14bcbdd489b37d966268c706fe3dc499a71988c1c462bc7b2e2dd6b4af7b75a0",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=douglas_city_hall --force --reflections --adaptive-clipping --target-only --bounded-placement --viewing-date=2026-12-17",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +38,41 @@
       "shots/shared/turret-and-returning-roofs.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Inspected eight dated viewer frames. Dressed rubble, pale stone, slate, the metal cupola and timber door render in place. Placement and unloading passed."
+    "inspectedFrameHashes": [
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:6a93657c226954c9b3e90a5c71aa709c2f799aaedf39eb62e583b6ef7d8ff558"
+      },
+      {
+        "path": "shots/shared/angle-1.png",
+        "hash": "sha256:d55f6c0fdc984cf8bae8455a6b3dcaf821f062cd5b1360284dd91cd366fb1653"
+      },
+      {
+        "path": "shots/shared/angle-2.png",
+        "hash": "sha256:0b5f50d6a8385f59be2dbc485c18d2ba4a1a4389afea5531f88eadb03dfc7c61"
+      },
+      {
+        "path": "shots/shared/angle-3.png",
+        "hash": "sha256:869b55c68ca514aa9f51d66e0a65f2c6e2f6f8e5811bacf61caed04546ee9ba4"
+      },
+      {
+        "path": "shots/shared/ridgeway-street-gable-and-clock.png",
+        "hash": "sha256:6e75d5df7c9d2e457a878b6cc9a602caabf1c7a4c16c4b21c67a04b978e96a00"
+      },
+      {
+        "path": "shots/shared/john-street-entrance.png",
+        "hash": "sha256:167977876d2e89c82e78832c3b3adf1c5a96e05f117121756db88dd2b9f0034e"
+      },
+      {
+        "path": "shots/shared/turret-and-returning-roofs.png",
+        "hash": "sha256:b715b36abbb30c4ae0692d0e086ac79415031d2db197d40afa7597385205438b"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:a56e4a6027de01e7789429a0c5a851ff314928a6b757554d2b97199290d59609"
+      }
+    ],
+    "notes": "Eight current frames verify the preview transform, Ridgeway gable and corner, John Street return, shared materials and unloading on the flat fixture. The native context reviews the sill and neighboring grades."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -70,8 +107,8 @@
   },
   "captureReportHash": "sha256:851723b9c840f683d8ea65ca92cb6f236a7e9afd53076770c620146e5fdf9af7",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:34f030c84db95029b854e55465a4b3606aef86eadf9bee9a277cfda7616fc81d",
+    "status": "pending",
+    "placementHash": "sha256:45604a3a1d54732ad407641629f987f92f9f5a98272cfd3d66ecc2c7c6b4beec",
     "mapGeometryHash": "sha256:cb30f0536b0a5a07834553aeb8454307b216ba0988e27b3ed8dd8d36b763415d",
     "terrain": {
       "path": "terrain-grid.json",
@@ -90,17 +127,65 @@
       "originalUnmaskedFieldPersonallyInspected": true,
       "groundCutoutApplied": false,
       "gradeApproximate": true,
-      "verticalRegistrationVerified": false
+      "verticalRegistrationVerified": false,
+      "originalFieldUnchanged": true,
+      "verifiedSamples": 16641,
+      "maximumNativeResamplingErrorMeters": 0.00004999693295637542,
+      "maximumPngEncodingErrorMeters": 0.00021419851987225513,
+      "rawTerrariumRiseAtSillToeMeters": 0.07782681178715345,
+      "runtimeSampleAtSillToeMeters": 16.90646806235236,
+      "modelThresholdMeters": 17.778154694803263,
+      "modeledSillRiseAboveRuntimeToeMeters": 0.8716866324509027
     },
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "The mapped civic outline sets the Ridgeway Street elevation and angled John Street return. The unchanged original field rises toward the rear. The hall's masonry base and entry threshold meet the ground at the sampled grade."
+    "notes": "An 1898 scaled plan, the 1900 municipal account and the current city address support the approximate body orientation and location. The ODbL runtime data confirm the current cutout covers only the intended civic building. The settled John Street view shows a high, unsupported threshold. The open coarse terrain and current rendered surface disagree at the sill. A fine, independently reusable pavement or threshold control and a dated opening detail are needed before geographic approval.",
+    "reviewedOn": "2026-12-17",
+    "reviewedBy": "OpenAI Codex",
+    "sources": "reference-rights/placement-review.md",
+    "appearanceEra": {
+      "modelDate": "2013-11-14",
+      "contemporaryPreview": true,
+      "notes": "The appearance remains November 2013. In later records the 2018 approvals proposed a reconstructed John Street access and the 2024 approvals added a commemorative City Hall plaque on Ridgeway Street."
+    },
+    "checks": {
+      "approximateEnvelopeAndStreetOrientation": "passed",
+      "individualDuplicateSuppression": "passed",
+      "johnStreetGradeAndThreshold": "pending",
+      "footprintSourceWay": "way/79143118 v6",
+      "ridgewaySidewalk": "way/1185526346 v3",
+      "johnStreetPedestrianRoute": "way/25988108 v9",
+      "sourceTileSha256": "sha256:b532c5e4d2d924f03e54ff612befd615a3b094855d36f0a23ddea05738036e78",
+      "nativeViews": [
+        {
+          "name": "ridgeway-street-grade-and-gable",
+          "hash": "sha256:4baf272c9dc3af675ee8323785024dc3ec30c8b13022687914cb4d48f08ff574"
+        },
+        {
+          "name": "john-street-pedestrian-approach",
+          "hash": "sha256:cae17d75f85954a6d3e17b95c5f9e476f0da389ad693eda12d47273c351fd348"
+        },
+        {
+          "name": "block-and-civic-approaches",
+          "hash": "sha256:c4fa4c4446ecb761255228fa61c7c4cdc16408e8e5925b4bf8d546c502ee9037"
+        },
+        {
+          "name": "ridgeway-john-street-junction",
+          "hash": "sha256:229ee4c5d8012a022c677204d2fd71be631281aa49bb2eb588fb916b25d7662e"
+        },
+        {
+          "name": "raised-rear-and-neighbors",
+          "hash": "sha256:d55934633a4109c3a2ff13965a4eb30233792361a8835a0639105d00e1076eac"
+        }
+      ]
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",
-    "status": "passed",
+    "status": "pending",
     "scope": "The 1899 municipal building in Douglas, Isle of Man, as photographed in 2013. Includes its rounded roof turret, stepped gable, projecting clock, dark local rubble and Bath stone trim.",
-    "notes": "The two 2013 photos establish the stepped gable, oculus, turret, limestone frames, clock and plaque. The 1900 municipal account establishes the main entrance on John Street and the local rubble and Bath stone palette. The unpictured elevations, roof layout, dimensions and small lettering are approximate."
+    "notes": "The two 2013 photos establish the stepped gable, oculus, turret, limestone frames, clock and plaque. The 1900 municipal account establishes the main entrance on John Street and the local rubble and Bath stone palette. The unpictured elevations, roof layout, dimensions and small lettering are approximate. The 1900 account and the 1898 design establish the original entrance location. The 2017 planning officer records a sash in the John Street return where a doorway was proposed. The intervening alteration date and exact 2013 opening remain unresolved. The modeled wood door and sill are visible and cannot be verified by the two dated exterior photographs.",
+    "recheckedOn": "2026-12-17"
   },
   "imageryReview": {
     "policy": "qualla-public-domain-imagery@1",

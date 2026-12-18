@@ -1,10 +1,45 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.attraction_conservatory",
-  "reviewedOn": "2026-12-01",
-  "inputHash": "sha256:038d1b6a2db891798594999d02cdafe69e1fa93bafb2dcfc80e2c930faf5513d",
-  "sourceHash": "sha256:b3ca50fdd74e6ed727355c4e43b63bded18a59321f5810596535e1e722c75a55",
-  "runtimeHash": "sha256:fd60333d13e3d5035eccd9f7c90d139825f1ebcc340de13362f78d97489c78fa",
+  "reviewedOn": "2026-12-17",
+  "inputHash": "sha256:131ac8be3ed70b209a407d9dd345edc78949fc822d6997b8bbdb63a6f4aed4bd",
+  "sourceHash": "sha256:1f5a39aa5ad78ec7f76aaca56f88ec5bef44b9666c94d06fec1ed9e8f1da96f9",
+  "runtimeHash": "sha256:bf1740655989d8aa63a39f524204f27a4d186aaa4b38d84726ba5d412cc60132",
+  "captureReportHash": "sha256:d2e7b53fd70a833bede33332395ccd114aae97d3a5baaa4bf4399fd25752ed60",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/eye-30m.png",
+      "shots/inside.png",
+      "shots/aerial-300m.png"
+    ],
+    "notes": "The orthogonal angles show a tall ribbed dome over two barrel-vaulted wings. The frontal view preserves the open entrance beneath the fanlight and a ramp meeting the lawn. The inside view shows the pool, palm beds and a continuous glazed roof.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=attraction_conservatory --reflections --antialias --fit-shadows"
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/eye-30m.png",
+      "shots/shared/inside.png",
+      "shots/shared/aerial-300m.png"
+    ],
+    "notes": "The gallery angles show the brick courses continuously following the pavilion and wing plinths. The fanlight and open entrance read in eye-30m. Under the glass, the inside view shows white iron ribs, brick planters and foliage with clear sight through the sash.",
+    "captureReportHash": "sha256:3883e97c011c2c23d5071a587780e2ba56f480fa3729c2df6cf944c008270b2d",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=attraction_conservatory --reflections --adaptive-clipping",
+    "colorReview": {
+      "status": "passed",
+      "notes": "Muted green-blue glazing contrasts with the white frame and russet brick plinth in the shared gallery angles. The skyline bake retains the pale green-blue shell rather than misreading it as white iron. The district keeps translucent glass and the darker brick strip. The viewer approximates glazing with solid baked color at the skyline tier."
+    }
+  },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
@@ -29,52 +64,58 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/conservatory.md (Qualla) and accepted without corrections. Inspected every medium-fi frame and the model cameras eye-30m and inside. A glass-domed pavilion with a finial and two curved glass wings on a red brick plinth, white glazing bars, an arched entrance reached by a ramp; inside, palms in brick planters, paved galleries and still water. The glass is translucent up close (alphaMode BLEND).",
-    "captureReportHash": "sha256:b66dce6671f4ac3eb25f7870239b2cdf475572008a9aed36646c5ebca7264188",
-    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_backstop,attraction_mini_golf,attraction_splash_pad,attraction_amphitheater,attraction_conservatory,attraction_swimming_pool,attraction_museum,attraction_miniature_railway,attraction_farm_barn"
+    "notes": "The untextured silhouette retains the central dome, finial, twin wings and entrance mass. At street and block the paler roof shell, iron ribs and brick base read in both modes and lighting conditions. The matched block transition views retain the roof profile and base while progressively adding glazing and planting detail.",
+    "captureReportHash": "sha256:3d6631a98cd7fc35603e2517d121dd1356990ed396fc7bacaa3cc1b8d94e4bb7",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_conservatory"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Original Victorian palm house type from the MIT-licensed attraction-conservatory-model.mjs recipe. Its 12 m central pavilion and paired 11 × 10 m wings use generic design dimensions. Single-surface glazing on the wall runs and roofs, simpler dome hoops and regular vault ribs reduce district geometry from 4,310 to 3,978 triangles while retaining the dome, fanlight, plinth and interior plantings."
   },
   "runtimeLods": [
     {
       "name": "skyline",
       "triangles": 1000,
       "drawCalls": 1,
-      "bytes": 32480,
-      "errorMeters": 0.5379034299946414
+      "bytes": 39216,
+      "errorMeters": 0.4020448331856873
     },
     {
       "name": "district",
-      "triangles": 4310,
+      "triangles": 3978,
       "drawCalls": 5,
-      "bytes": 447020,
-      "errorMeters": 0.09981261205733186
+      "bytes": 408212,
+      "errorMeters": 0.10082996648610001
     },
     {
       "name": "street",
-      "triangles": 11992,
+      "triangles": 10570,
       "drawCalls": 5,
-      "bytes": 1142520,
+      "bytes": 999236,
       "errorMeters": 0
     },
     {
       "name": "closeup",
-      "triangles": 11992,
+      "triangles": 10570,
       "drawCalls": 5,
-      "bytes": 1142520,
+      "bytes": 999236,
       "errorMeters": 0
     }
   ],
   "geometryValidation": {
     "checks": [
-      "generate-attraction-structures.mjs --check: byte-stable regeneration",
-      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
-      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
-      "check-landmark-lods.mjs --ids=attraction_conservatory: source, runtime and derivative hashes, bindings and layouts",
-      "check-medium-fi.mjs --ids=attraction_conservatory --strict: no level-budget, material, draw-call or palette findings"
+      "generate-attraction-structures.mjs --ids=attraction_conservatory --check: identical source GLB and generated definitions",
+      "validateAuthoredMesh: finite attributes, triangle area and winding",
+      "import-structure-models.mjs --ids=attraction_conservatory: verified runtime import",
+      "check-landmark-lods.mjs --ids=attraction_conservatory: four derivative layouts and shared material bindings",
+      "check-medium-fi.mjs --ids=attraction_conservatory --strict: no audit findings",
+      "SHA-256 verified for the source, runtime, each detail level and every inspected image"
     ],
     "errors": []
   },
   "limitations": [
-    "At the skyline level molen merges its materials and the glass draws opaque white, so from afar it reads as a white domed hall.",
-    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+    "At skyline distance the baked shell preserves the broad shape and color. Transparency, planting and fine glazing bars resolve at nearer detail levels.",
+    "Terrain contact was checked on a synthetic flat fixture. The reusable model has no geographic placement."
   ]
 }

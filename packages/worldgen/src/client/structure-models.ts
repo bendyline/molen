@@ -4,6 +4,7 @@ import type { GlbSharedSurface } from '../kernel/glb';
 import type { ModelNight } from '../kernel/model-night';
 import type { ModelLoader } from './instanced-models';
 import type { NightWindowLighting } from './night-windows';
+import type { OperatingStructureClock } from './structure-animation';
 
 /**
  * Let lying snow settle on a landmark's own opaque surfaces (see `enableSnowCover`): its roofs,
@@ -31,6 +32,8 @@ function settleSnow(scene: THREE.Object3D): void {
 }
 
 export interface StructureModelLibraryOptions {
+  /** Supplies the clock for models whose loader attaches an authored Operating clip. */
+  operatingClock?: OperatingStructureClock;
   /** Night layers for tagged glass/lamp materials. Caller owns the controller. */
   nightWindows?: NightWindowLighting;
   /**
@@ -156,7 +159,7 @@ export function markModelWater(scene: THREE.Object3D): boolean {
   return found;
 }
 
-/** On-demand static landmark assets. The loader transfers ownership of each returned scene to this
+/** On-demand landmark assets. The loader transfers ownership of each returned scene to this
  * library; unlike prop instancing, this path retains UVs, textures and individual materials. */
 export class StructureModelLibrary {
   private disposed = false;
@@ -298,7 +301,10 @@ export class StructureModelLibrary {
             scene.traverse((object) => {
               if ((object as THREE.SkinnedMesh).isSkinnedMesh) skinned = true;
             });
-            if (skinned) {
+            if (
+              skinned &&
+              (!this.options.operatingClock || scene.animations[0]?.name !== 'Operating')
+            ) {
               this.disposeOwnedScene(scene);
               throw new Error(`Structure model "${ref}" must use static meshes`);
             }
@@ -342,6 +348,9 @@ export class StructureModelLibrary {
   instantiate(model: StructureModel, options?: StructureInstanceOptions): THREE.Object3D {
     if (this.disposed || this.ready.get(model.ref) !== model)
       throw new Error(`Structure model "${model.ref}" is no longer acquired`);
+    const clip = model.scene.animations[0];
+    if (clip?.name === 'Operating' && this.options.operatingClock)
+      return this.options.operatingClock.instantiate(model.scene, clip, options?.prepare);
     const instance = model.scene.clone(true);
     return options?.prepare?.(instance) ?? instance;
   }

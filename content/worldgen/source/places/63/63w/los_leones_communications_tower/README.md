@@ -20,4 +20,4 @@ Independent256m129x129field/16641heights/2rawtiles/datum1391.9282m frozen before
 
 All Qualla imagery first screened27families/0conflicts; every photograph/figure/diagram/plan unused, questionable source skipped. Original written engineering facts and numerical table coordinates only. Separate ancillary shelter/cablebridge footprints remain a separate task; this asset is whole tower, not whole observatory.
 
-Build: `node content/worldgen/source/places/63/63w/los_leones_communications_tower/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 6780 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/63/63w/los_leones_communications_tower/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 6924 triangles; 4 materials; no embedded photographs.
