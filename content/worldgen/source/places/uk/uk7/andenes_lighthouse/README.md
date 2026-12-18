@@ -20,4 +20,4 @@ Original independent128m/16641height source field frozen before floor/main secti
 
 Dated2025-11-18 approximate representation follows native mapping and owner construction text; not an automatic current-world replacement or current condition certification.
 
-Build: `node content/worldgen/source/places/uk/uk7/andenes_lighthouse/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 15614 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/uk/uk7/andenes_lighthouse/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 15675 triangles; 5 materials; no embedded photographs.

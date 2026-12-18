@@ -262,22 +262,26 @@ function window(o, E, center, width, bot, top, arched, lod) {
 }
 function facade(o, E, lod) {
   const long = Math.abs(E.u[0]) > 0.95,
-    front = E.n[2] > 0.8,
+    front = long && E.n[2] > 0.8,
+    count = front ? P.windows.frontBays : long ? P.windows.longBays : P.windows.endBays,
+    center = Math.floor(count / 2),
+    lowerWidth = front ? P.windows.frontLowerWidth : P.windows.lowerWidth,
+    upperWidth = front ? P.windows.frontUpperWidth : P.windows.upperWidth,
     original = long
-      ? Array.from({ length: P.windows.longBays }, (_, i) => ({
+      ? Array.from({ length: count }, (_, i) => ({
           index: i,
-          s: (P.xMin + ((P.xMax - P.xMin) * (i + 0.5)) / P.windows.longBays - E.a[0]) / E.u[0],
+          s: (P.xMin + ((P.xMax - P.xMin) * (i + 0.5)) / count - E.a[0]) / E.u[0],
         }))
-      : Array.from({ length: P.windows.endBays }, (_, i) => ({
+      : Array.from({ length: count }, (_, i) => ({
           index: i,
-          s: (E.L * (i + 0.5)) / P.windows.endBays,
+          s: (E.L * (i + 0.5)) / count,
         })),
     bays = original
       .filter(
         (p) =>
           p.s > 1.2 &&
           p.s < E.L - 1.2 &&
-          (lod > 0 || p.index % 2 === 0 || p.index === Math.floor(P.windows.longBays / 2)),
+          (lod > 0 || p.index % 2 === 0 || (long && p.index === center)),
       )
       .sort((a, b) => a.s - b.s),
     rows = [
@@ -289,22 +293,22 @@ function facade(o, E, lod) {
   for (let floor = 0; floor < 4; floor++) {
     const [bot, top] = rows[floor];
     if (lod === 3) {
-      const entry = floor === 0 && front ? bays.find((b) => b.index === 13) : null;
+      const entry = floor === 0 && front ? bays.find((b) => b.index === center) : null;
       if (entry) {
-        wall(o, E, 0, entry.s - P.windows.lowerWidth / 2, previous, bot);
-        wall(o, E, entry.s + P.windows.lowerWidth / 2, E.L, previous, bot);
+        wall(o, E, 0, entry.s - lowerWidth / 2, previous, bot);
+        wall(o, E, entry.s + lowerWidth / 2, E.L, previous, bot);
       } else wall(o, E, 0, E.L, previous, bot);
     }
     let last = 0;
     for (const { index, s } of bays) {
-      const width = floor === 0 ? P.windows.lowerWidth : P.windows.upperWidth,
+      const width = floor === 0 ? lowerWidth : upperWidth,
         a = s - width / 2,
         b = s + width / 2,
         arched =
           floor === 3 &&
           front &&
-          (index === 0 || index === P.windows.longBays - 1 || Math.abs(index - 13) <= 1),
-        door = front && floor === 0 && index === 13,
+          (index === 0 || index === count - 1 || Math.abs(index - center) <= 1),
+        door = front && floor === 0 && index === center,
         low = door ? P.baseFloorY + 0.03 : bot;
       if (lod === 3) {
         wall(o, E, last, a, bot, top);
@@ -497,11 +501,11 @@ export function buildHouse(out, _frame, lod = 3) {
   };
   for (const y of P.floorYs) cap(o, 'stone', P.outline, y);
   if (lod > 0) {
-    cap(o, 'stone', P.outline, P.foundationBase, false);
+    cap(o, 'stone', P.outline, P.perimeterFoundationBottom, false);
     for (const y of P.floorYs.slice(1)) cap(o, 'plaster', P.outline, y - P.slabThickness, false);
   }
   for (const E of edges(P.outline)) {
-    wall(o, E, 0, E.L, P.foundationBase, P.baseFloorY, 0, 'stone');
+    wall(o, E, 0, E.L, P.perimeterFoundationBottom, P.baseFloorY, 0, 'stone');
     facade(o, E, lod);
   }
   roof(o, lod);
@@ -579,6 +583,16 @@ export const houseModel = {
       name: 'whole-rear-end-walls-and-four-sided-roof',
       position: toWorld([105, 60, -115]),
       lookAt: look,
+    },
+    {
+      name: 'low-rear-plinth-and-site-grade',
+      position: toWorld([66, 5.5, -38]),
+      lookAt: toWorld([17, 2.5, -11]),
+    },
+    {
+      name: 'garden-approach-and-street-setback',
+      position: toWorld([-27, 4.8, 30]),
+      lookAt: toWorld([1, 5, 12]),
     },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({

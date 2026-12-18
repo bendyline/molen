@@ -1460,6 +1460,10 @@ const PROFILES = {
     maxDistance: 4000,
     ...helicopter({ rotor: 'aircraft.heli.medium', pitch: 0.88, level: 1.2 }),
   },
+  'aircraft.sleigh': {
+    description: 'Wind over the open sleigh.',
+    layers: [AIRFLOW(0.7)],
+  },
   'aircraft.heli.tandem': {
     description: 'A tandem-rotor Chinook (two-blade and medium recordings pitched down).',
     start: 'aircraft.start.turbine',
@@ -1499,6 +1503,7 @@ function aircraftFamily(id, spec) {
   const short = id.split('.').pop();
   if (spec.model === 'helicopter') return `aircraft.heli.${HELI[short] ?? 'medium'}`;
   if (short === 'p51d') return 'aircraft.prop.merlin';
+  if (short === 'santas_sleigh') return 'aircraft.sleigh';
   if (short === 'mv_22b') return 'aircraft.tiltrotor';
   const engines = spec.engines ?? (spec.engine ? [spec.engine] : []);
   const e = engines[0] ?? {};

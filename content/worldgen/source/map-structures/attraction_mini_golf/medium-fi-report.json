@@ -4,10 +4,10 @@
   "assetId": "molen.worldgen.structure.attraction_mini_golf",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.attraction_mini_golf",
-    "runtimeHash": "sha256:50ba9718c09c7ac0acad732007a31fe91667284fd152a68542a7f8b1f33f76cc"
+    "runtimeHash": "sha256:9a6a4bd4d0a167a7c13908fc18286177629adf7ace929a21249e22e846433b7f"
   },
-  "sourceHash": "sha256:e15070d034243ef0e3a7abfd7a659b5fb2e4471554357be6c4a9a55daec4df58",
-  "runtimeHash": "sha256:50ba9718c09c7ac0acad732007a31fe91667284fd152a68542a7f8b1f33f76cc",
+  "sourceHash": "sha256:b362582d6cc60726a81f85fa66a6a4605d9fb6c340531c9e0a4fa4560c9f379e",
+  "runtimeHash": "sha256:9a6a4bd4d0a167a7c13908fc18286177629adf7ace929a21249e22e846433b7f",
   "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
   "rig": {
     "palette": {
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,21 +42,21 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:48c49eb3cc205bbb2e7cabd262f8a920e35802b43ca8c2ad378049d9c1f77535",
-      "bytes": 37832,
-      "gzipBytes": 13522,
+      "hash": "sha256:fb664737f914e9623bfa560af232931933eed7e92f1ae1d476137c20aea8f7d1",
+      "bytes": 38120,
+      "gzipBytes": 13628,
       "triangles": 987,
-      "cpuBytes": 36804,
-      "gpuBytes": 36804,
+      "cpuBytes": 37092,
+      "gpuBytes": 37092,
       "errorMeters": 0.4743416490252569,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:20eb40b9d9ea82156facfa625685ab3ec210343f009851201f517019478da85d",
-      "bytes": 395904,
-      "gzipBytes": 94741,
+      "hash": "sha256:85f6d42e796b37a91f337e42fa6d0c9aaa903abedf14fe8a52b37ed76b119c36",
+      "bytes": 395908,
+      "gzipBytes": 94747,
       "triangles": 3969,
       "cpuBytes": 389828,
       "gpuBytes": 389828,
@@ -59,9 +66,9 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:8b491486739b71db0ea51bd7b350aea948ff7dfb25954259a1922d4b43084b1c",
+      "hash": "sha256:e963bf3ed54f7dcfe721904404f46a535c03100f12f470e2ceaa3ebd6d7a9324",
       "bytes": 1004928,
-      "gzipBytes": 224642,
+      "gzipBytes": 224649,
       "triangles": 9786,
       "cpuBytes": 1002024,
       "gpuBytes": 1002024,
@@ -71,9 +78,9 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:8b491486739b71db0ea51bd7b350aea948ff7dfb25954259a1922d4b43084b1c",
+      "hash": "sha256:e963bf3ed54f7dcfe721904404f46a535c03100f12f470e2ceaa3ebd6d7a9324",
       "bytes": 1004928,
-      "gzipBytes": 224642,
+      "gzipBytes": 224649,
       "triangles": 9786,
       "cpuBytes": 1002024,
       "gpuBytes": 1002024,
@@ -88,11 +95,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:58326693346bfeb93a8c930311064350798040ad4993a877bb24ece48235ac04",
+      "hash": "sha256:5a0a45559ebc2f6c1c2129922a9de77fd4171499e340155c07c064aa214a8f3f",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_mini_golf",
-        "runtimeHash": "sha256:50ba9718c09c7ac0acad732007a31fe91667284fd152a68542a7f8b1f33f76cc",
-        "lodHash": "sha256:8b491486739b71db0ea51bd7b350aea948ff7dfb25954259a1922d4b43084b1c",
+        "runtimeHash": "sha256:9a6a4bd4d0a167a7c13908fc18286177629adf7ace929a21249e22e846433b7f",
+        "lodHash": "sha256:e963bf3ed54f7dcfe721904404f46a535c03100f12f470e2ceaa3ebd6d7a9324",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -138,11 +145,11 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:86f00e3023d99fa35cb2ce00e703a0ba2302e70cb6e1e1132d8ba4f42b37b88c",
+      "hash": "sha256:9357c56a4194b317eb157e4b8092d0ef595a51b6bf3fc1f731e219430873be5f",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_mini_golf",
-        "runtimeHash": "sha256:50ba9718c09c7ac0acad732007a31fe91667284fd152a68542a7f8b1f33f76cc",
-        "lodHash": "sha256:8b491486739b71db0ea51bd7b350aea948ff7dfb25954259a1922d4b43084b1c",
+        "runtimeHash": "sha256:9a6a4bd4d0a167a7c13908fc18286177629adf7ace929a21249e22e846433b7f",
+        "lodHash": "sha256:e963bf3ed54f7dcfe721904404f46a535c03100f12f470e2ceaa3ebd6d7a9324",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -188,11 +195,11 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:11a8451f7c870c5c67830788e3722a50203b27ee9977c845e1d7a3ee82031556",
+      "hash": "sha256:601e9c580e44cb47f93e4abe829cd55d7c225b57c37cced1e8f23ed1576a7530",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_mini_golf",
-        "runtimeHash": "sha256:50ba9718c09c7ac0acad732007a31fe91667284fd152a68542a7f8b1f33f76cc",
-        "lodHash": "sha256:8b491486739b71db0ea51bd7b350aea948ff7dfb25954259a1922d4b43084b1c",
+        "runtimeHash": "sha256:9a6a4bd4d0a167a7c13908fc18286177629adf7ace929a21249e22e846433b7f",
+        "lodHash": "sha256:e963bf3ed54f7dcfe721904404f46a535c03100f12f470e2ceaa3ebd6d7a9324",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -238,11 +245,11 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:357fd4b308312cc89971e08b1a7f489bb7776acc2d397a20eebe2e990f14059b",
+      "hash": "sha256:fbcc6353a85b43496e5978a4a749406aaf70e918053637533b5e071a1d9d9a91",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_mini_golf",
-        "runtimeHash": "sha256:50ba9718c09c7ac0acad732007a31fe91667284fd152a68542a7f8b1f33f76cc",
-        "lodHash": "sha256:8b491486739b71db0ea51bd7b350aea948ff7dfb25954259a1922d4b43084b1c",
+        "runtimeHash": "sha256:9a6a4bd4d0a167a7c13908fc18286177629adf7ace929a21249e22e846433b7f",
+        "lodHash": "sha256:e963bf3ed54f7dcfe721904404f46a535c03100f12f470e2ceaa3ebd6d7a9324",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -288,11 +295,11 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:9ee3c7813553630c19a3c8d74948e52e1cf54240dad88b9f7637a4b85b477533",
+      "hash": "sha256:a9881c6f86558135339d2b8cdfdc407d27f63221550b6dee6c640313584a2849",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_mini_golf",
-        "runtimeHash": "sha256:50ba9718c09c7ac0acad732007a31fe91667284fd152a68542a7f8b1f33f76cc",
-        "lodHash": "sha256:20eb40b9d9ea82156facfa625685ab3ec210343f009851201f517019478da85d",
+        "runtimeHash": "sha256:9a6a4bd4d0a167a7c13908fc18286177629adf7ace929a21249e22e846433b7f",
+        "lodHash": "sha256:85f6d42e796b37a91f337e42fa6d0c9aaa903abedf14fe8a52b37ed76b119c36",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -338,11 +345,11 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:f41540022cd2982c4edd3fb686158d8a46b21a4eebb0c8d7550840ed26ccce54",
+      "hash": "sha256:fad20afa39278cca461c034eefb6bd447d5621904cb7d85018eb6570d02bcfb3",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_mini_golf",
-        "runtimeHash": "sha256:50ba9718c09c7ac0acad732007a31fe91667284fd152a68542a7f8b1f33f76cc",
-        "lodHash": "sha256:20eb40b9d9ea82156facfa625685ab3ec210343f009851201f517019478da85d",
+        "runtimeHash": "sha256:9a6a4bd4d0a167a7c13908fc18286177629adf7ace929a21249e22e846433b7f",
+        "lodHash": "sha256:85f6d42e796b37a91f337e42fa6d0c9aaa903abedf14fe8a52b37ed76b119c36",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -388,11 +395,11 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:c3d70d0b0fce79bf2d3c6b7a049c89318d170d483d669b3a6419478220019276",
+      "hash": "sha256:a87f623e60f8ebb1df4cb439eb89c950e1f8a4f669ff0076fe8806185748d5f7",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_mini_golf",
-        "runtimeHash": "sha256:50ba9718c09c7ac0acad732007a31fe91667284fd152a68542a7f8b1f33f76cc",
-        "lodHash": "sha256:20eb40b9d9ea82156facfa625685ab3ec210343f009851201f517019478da85d",
+        "runtimeHash": "sha256:9a6a4bd4d0a167a7c13908fc18286177629adf7ace929a21249e22e846433b7f",
+        "lodHash": "sha256:85f6d42e796b37a91f337e42fa6d0c9aaa903abedf14fe8a52b37ed76b119c36",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -438,11 +445,11 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:ac8605d488a993b5e921a8263af2e91759891db20ed24c4b831a00690ba5cad7",
+      "hash": "sha256:c8d3e56e08b30a3ddb10727c548187bb829c11e556b5146511c64a775f3ed3fc",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_mini_golf",
-        "runtimeHash": "sha256:50ba9718c09c7ac0acad732007a31fe91667284fd152a68542a7f8b1f33f76cc",
-        "lodHash": "sha256:20eb40b9d9ea82156facfa625685ab3ec210343f009851201f517019478da85d",
+        "runtimeHash": "sha256:9a6a4bd4d0a167a7c13908fc18286177629adf7ace929a21249e22e846433b7f",
+        "lodHash": "sha256:85f6d42e796b37a91f337e42fa6d0c9aaa903abedf14fe8a52b37ed76b119c36",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -488,11 +495,11 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:07ec9ce347feee147d06dc9e3974533cacde22807b882031cd98ce2a4afa3280",
+      "hash": "sha256:80b8b2243c3d0067d943ce20e80ee2abff8878f98ede0a50fac2ce0bcb48ee4a",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_mini_golf",
-        "runtimeHash": "sha256:50ba9718c09c7ac0acad732007a31fe91667284fd152a68542a7f8b1f33f76cc",
-        "lodHash": "sha256:48c49eb3cc205bbb2e7cabd262f8a920e35802b43ca8c2ad378049d9c1f77535",
+        "runtimeHash": "sha256:9a6a4bd4d0a167a7c13908fc18286177629adf7ace929a21249e22e846433b7f",
+        "lodHash": "sha256:fb664737f914e9623bfa560af232931933eed7e92f1ae1d476137c20aea8f7d1",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -538,11 +545,11 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:c172ccaf4b4190e2b97011ec6345033c33cb5389a3915b2fe8ae8f0c7b7573e0",
+      "hash": "sha256:ee02de4e725e51e1eab7827e9cdf79c96046ee2cf3af4ec59651a3575167f689",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_mini_golf",
-        "runtimeHash": "sha256:50ba9718c09c7ac0acad732007a31fe91667284fd152a68542a7f8b1f33f76cc",
-        "lodHash": "sha256:48c49eb3cc205bbb2e7cabd262f8a920e35802b43ca8c2ad378049d9c1f77535",
+        "runtimeHash": "sha256:9a6a4bd4d0a167a7c13908fc18286177629adf7ace929a21249e22e846433b7f",
+        "lodHash": "sha256:fb664737f914e9623bfa560af232931933eed7e92f1ae1d476137c20aea8f7d1",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -588,11 +595,11 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:3a0bafa226feba19e7c437cc772ef4d3366f937311f7a276f7346aa336c733fd",
+      "hash": "sha256:77efd70222afe8041628a7e30f6500c5a62a29b90eeae76ac41d3f684725dc7f",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_mini_golf",
-        "runtimeHash": "sha256:50ba9718c09c7ac0acad732007a31fe91667284fd152a68542a7f8b1f33f76cc",
-        "lodHash": "sha256:48c49eb3cc205bbb2e7cabd262f8a920e35802b43ca8c2ad378049d9c1f77535",
+        "runtimeHash": "sha256:9a6a4bd4d0a167a7c13908fc18286177629adf7ace929a21249e22e846433b7f",
+        "lodHash": "sha256:fb664737f914e9623bfa560af232931933eed7e92f1ae1d476137c20aea8f7d1",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -638,11 +645,11 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:12ff048160e58071b04f82e7bae361480c8fca39a007ee1262f7f5bd3e754cdc",
+      "hash": "sha256:73bc0ce6fdfe39aedad4c4a224a96710db6321c0c8c624a78a0b8d62c3420778",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_mini_golf",
-        "runtimeHash": "sha256:50ba9718c09c7ac0acad732007a31fe91667284fd152a68542a7f8b1f33f76cc",
-        "lodHash": "sha256:48c49eb3cc205bbb2e7cabd262f8a920e35802b43ca8c2ad378049d9c1f77535",
+        "runtimeHash": "sha256:9a6a4bd4d0a167a7c13908fc18286177629adf7ace929a21249e22e846433b7f",
+        "lodHash": "sha256:fb664737f914e9623bfa560af232931933eed7e92f1ae1d476137c20aea8f7d1",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -688,11 +695,11 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:9b784a4604a75c09348eea1bc4e17d894ee58f9c34f2671f36352377cc94e9c9",
+      "hash": "sha256:660e12cda0fdd778053112a0cb81d2f1cfcd240654337bb1bfaa8a1b174c2806",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_mini_golf",
-        "runtimeHash": "sha256:50ba9718c09c7ac0acad732007a31fe91667284fd152a68542a7f8b1f33f76cc",
-        "lodHash": "sha256:48c49eb3cc205bbb2e7cabd262f8a920e35802b43ca8c2ad378049d9c1f77535",
+        "runtimeHash": "sha256:9a6a4bd4d0a167a7c13908fc18286177629adf7ace929a21249e22e846433b7f",
+        "lodHash": "sha256:fb664737f914e9623bfa560af232931933eed7e92f1ae1d476137c20aea8f7d1",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -738,11 +745,11 @@
     },
     {
       "path": "medium-fi/eye-30m.png",
-      "hash": "sha256:ba50093db4dba2cf3ed7105a01b5ad9fe2a3dac8188747d7271133a9c56fe8e6",
+      "hash": "sha256:d9cc600ddb59acd0ad429b741f8cb602dd926941fe4a494dcc5d11ffa2359843",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_mini_golf",
-        "runtimeHash": "sha256:50ba9718c09c7ac0acad732007a31fe91667284fd152a68542a7f8b1f33f76cc",
-        "lodHash": "sha256:8b491486739b71db0ea51bd7b350aea948ff7dfb25954259a1922d4b43084b1c",
+        "runtimeHash": "sha256:9a6a4bd4d0a167a7c13908fc18286177629adf7ace929a21249e22e846433b7f",
+        "lodHash": "sha256:e963bf3ed54f7dcfe721904404f46a535c03100f12f470e2ceaa3ebd6d7a9324",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -752,9 +759,9 @@
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          33,
+          0,
           1.7,
-          35
+          30
         ],
         "lookAt": [
           0,
@@ -788,11 +795,11 @@
     },
     {
       "path": "medium-fi/windmill-hole.png",
-      "hash": "sha256:86194861f220d546fa4a9e8647774d64301693d37da6193e71c4d0d0fc237092",
+      "hash": "sha256:c15cf2a67238d088d8c2d636ba3d9163706ff3b03320f822481a591a1438300a",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_mini_golf",
-        "runtimeHash": "sha256:50ba9718c09c7ac0acad732007a31fe91667284fd152a68542a7f8b1f33f76cc",
-        "lodHash": "sha256:8b491486739b71db0ea51bd7b350aea948ff7dfb25954259a1922d4b43084b1c",
+        "runtimeHash": "sha256:9a6a4bd4d0a167a7c13908fc18286177629adf7ace929a21249e22e846433b7f",
+        "lodHash": "sha256:e963bf3ed54f7dcfe721904404f46a535c03100f12f470e2ceaa3ebd6d7a9324",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -837,12 +844,62 @@
       }
     },
     {
-      "path": "medium-fi/aerial-300m.png",
-      "hash": "sha256:da6d0c3dbbaa10d65c2d6362099d0a0e3ec7aaa6eed280f89d538c0915732761",
+      "path": "medium-fi/pond-bridge.png",
+      "hash": "sha256:173e3248a2d28f18054c1391378021871d088dbc01890de9a2ee9acc44feba0c",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_mini_golf",
-        "runtimeHash": "sha256:50ba9718c09c7ac0acad732007a31fe91667284fd152a68542a7f8b1f33f76cc",
-        "lodHash": "sha256:48c49eb3cc205bbb2e7cabd262f8a920e35802b43ca8c2ad378049d9c1f77535",
+        "runtimeHash": "sha256:9a6a4bd4d0a167a7c13908fc18286177629adf7ace929a21249e22e846433b7f",
+        "lodHash": "sha256:e963bf3ed54f7dcfe721904404f46a535c03100f12f470e2ceaa3ebd6d7a9324",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 17442,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          10.8,
+          2.8,
+          6.2
+        ],
+        "lookAt": [
+          6.3,
+          0.2,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.siding_lap": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.shingle_asphalt": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_drywall": 1
+        },
+        "neighborStyle": "molen.worldgen.generic.house",
+        "contextScale": 0.35,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/aerial-300m.png",
+      "hash": "sha256:40e34ed5db0f183405a859138e9d3bd9df76ba278de56b56f8143e48b2f6233a",
+      "state": {
+        "assetId": "molen.worldgen.structure.attraction_mini_golf",
+        "runtimeHash": "sha256:9a6a4bd4d0a167a7c13908fc18286177629adf7ace929a21249e22e846433b7f",
+        "lodHash": "sha256:fb664737f914e9623bfa560af232931933eed7e92f1ae1d476137c20aea8f7d1",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -888,11 +945,11 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:1c7320159851c925269a432ad902541684308af407d8970a1ba733145083e629",
+      "hash": "sha256:de127a452211ccfb4e5006d1e40a02711e881d30dfe70a9e04012e3cfe6f6263",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_mini_golf",
-        "runtimeHash": "sha256:50ba9718c09c7ac0acad732007a31fe91667284fd152a68542a7f8b1f33f76cc",
-        "lodHash": "sha256:48c49eb3cc205bbb2e7cabd262f8a920e35802b43ca8c2ad378049d9c1f77535",
+        "runtimeHash": "sha256:9a6a4bd4d0a167a7c13908fc18286177629adf7ace929a21249e22e846433b7f",
+        "lodHash": "sha256:fb664737f914e9623bfa560af232931933eed7e92f1ae1d476137c20aea8f7d1",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -938,11 +995,11 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:f41540022cd2982c4edd3fb686158d8a46b21a4eebb0c8d7550840ed26ccce54",
+      "hash": "sha256:fad20afa39278cca461c034eefb6bd447d5621904cb7d85018eb6570d02bcfb3",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_mini_golf",
-        "runtimeHash": "sha256:50ba9718c09c7ac0acad732007a31fe91667284fd152a68542a7f8b1f33f76cc",
-        "lodHash": "sha256:20eb40b9d9ea82156facfa625685ab3ec210343f009851201f517019478da85d",
+        "runtimeHash": "sha256:9a6a4bd4d0a167a7c13908fc18286177629adf7ace929a21249e22e846433b7f",
+        "lodHash": "sha256:85f6d42e796b37a91f337e42fa6d0c9aaa903abedf14fe8a52b37ed76b119c36",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -988,11 +1045,11 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:ce31ae90736e907c9e2915e862e266433eea3d18ba92b4a5fe94886d382dc0d5",
+      "hash": "sha256:e5ddb17aa081b753e4ff2c5cb4958aa871beb6a1684da5aeb75b72c7d5dcf19a",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_mini_golf",
-        "runtimeHash": "sha256:50ba9718c09c7ac0acad732007a31fe91667284fd152a68542a7f8b1f33f76cc",
-        "lodHash": "sha256:8b491486739b71db0ea51bd7b350aea948ff7dfb25954259a1922d4b43084b1c",
+        "runtimeHash": "sha256:9a6a4bd4d0a167a7c13908fc18286177629adf7ace929a21249e22e846433b7f",
+        "lodHash": "sha256:e963bf3ed54f7dcfe721904404f46a535c03100f12f470e2ceaa3ebd6d7a9324",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -1038,11 +1095,11 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:434137b7ea120606fe07bad5a74f4a0530a296292badf9790db9378e9c8e523f",
+      "hash": "sha256:4a627d76b3483b660a7400278931af925b4d8b336c2bdcfff50125e29897b60f",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_mini_golf",
-        "runtimeHash": "sha256:50ba9718c09c7ac0acad732007a31fe91667284fd152a68542a7f8b1f33f76cc",
-        "lodHash": "sha256:8b491486739b71db0ea51bd7b350aea948ff7dfb25954259a1922d4b43084b1c",
+        "runtimeHash": "sha256:9a6a4bd4d0a167a7c13908fc18286177629adf7ace929a21249e22e846433b7f",
+        "lodHash": "sha256:e963bf3ed54f7dcfe721904404f46a535c03100f12f470e2ceaa3ebd6d7a9324",
         "level": "closeup",
         "distance": "block",
         "time": "noon",

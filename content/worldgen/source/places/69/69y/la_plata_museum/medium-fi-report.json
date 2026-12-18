@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:506f8f89d32eb6ad2e85f072d80af1784cbe35cec3a770062b9fc2e3ecd5c6a4",
   "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,31 +42,31 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:bdcdeffec60997c3c1c26511d03ed836b864854d95d9315d57b274c14bf20ef0",
-      "bytes": 61244,
-      "gzipBytes": 14321,
-      "triangles": 736,
-      "cpuBytes": 55140,
-      "gpuBytes": 55140,
+      "hash": "sha256:e7c9baecc3de8a36fa33b81abae2ce728e12e1c9a86c5fa0600a999191d1139f",
+      "bytes": 64988,
+      "gzipBytes": 14975,
+      "triangles": 784,
+      "cpuBytes": 58884,
+      "gpuBytes": 58884,
       "errorMeters": 1.15,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:4cc05f3bbd18561244a841d2ca7d63e01fcffca334de69ab70ec41104fd9f594",
-      "bytes": 307340,
-      "gzipBytes": 81874,
-      "triangles": 3842,
-      "cpuBytes": 301188,
-      "gpuBytes": 301188,
+      "hash": "sha256:d414f9b55d2f47b0ae2ecdcb99767e4c8f934dc78f8ea2f10a6f813c95b4a6a6",
+      "bytes": 309212,
+      "gzipBytes": 82091,
+      "triangles": 3866,
+      "cpuBytes": 303060,
+      "gpuBytes": 303060,
       "errorMeters": 0.52,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:1b327f4ea9aaca78b8062e1e7bf8c7d825cc5c7875614a12cea358cde2655063",
+      "hash": "sha256:c905e5a04d7e55778c81a58cb44287a31d588067a03a82871018173a16b753ce",
       "bytes": 773924,
       "gzipBytes": 203493,
       "triangles": 9904,
@@ -83,12 +90,12 @@
   ],
   "terrainFixture": {
     "descriptor": {
-      "path": "terrain-review.terrain.json",
-      "hash": "sha256:0eae6e65f3a8c06754636a82f5f05cc89790356df9540a08159ec2905d452a42"
+      "path": "terrain-bare-earth.terrain.json",
+      "hash": "sha256:75185a71cb248a5f79cb28973f063a7363e69d3160ed5418950d771d58398418"
     },
     "heightmap": {
-      "path": "terrain-review.height.png",
-      "hash": "sha256:2a42da4962c63353a79dd0f9041f0fee66ab223962afdb30452c8e73a9d08b9c"
+      "path": "terrain-bare-earth.height.png",
+      "hash": "sha256:d1ffe0355fbcb48ce8a8a4de00e1bb0e408797a58c7d8c40aff50f19dff2ed47"
     }
   },
   "fixtureEntities": [],
@@ -97,7 +104,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:219981fb415c6e560223bc777f066289bb327febcc492817f91f10d41b3b6ac2",
+      "hash": "sha256:1c2b6d95b0f01b1b55cb59a63a5cf30c248edebf18a7a5b1d4b5c99389b073c9",
       "state": {
         "assetId": "molen.worldgen.structure.la_plata_museum",
         "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
@@ -108,10 +115,10 @@
         "mode": "economy",
         "drawCalls": 11,
         "triangles": 49506,
-        "groundY": -7,
+        "groundY": -6,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
         },
         "position": [
           128.37400000000002,
@@ -134,13 +141,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:6e3abf4e9f0935011feedf012a0e6912cadc72ba6da7ee57a5d3662f76e3dcd0",
+      "hash": "sha256:451f7a60d52bd32e5d61040c381c6c6ffa7647078b75ea18d49d7309f91d08f8",
       "state": {
         "assetId": "molen.worldgen.structure.la_plata_museum",
         "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
@@ -151,10 +166,10 @@
         "mode": "high",
         "drawCalls": 11,
         "triangles": 49506,
-        "groundY": -7,
+        "groundY": -6,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
         },
         "position": [
           128.37400000000002,
@@ -177,13 +192,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:9bb95b73aad8f611f89f13a76a1d6c1aa18444f1832d8971de1358716d1270d7",
+      "hash": "sha256:0add3f791d2cac8653f0afcb66f58aafa1b793e37e8ad74d48832e34a40c0701",
       "state": {
         "assetId": "molen.worldgen.structure.la_plata_museum",
         "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
@@ -194,10 +217,10 @@
         "mode": "economy",
         "drawCalls": 11,
         "triangles": 49506,
-        "groundY": -7,
+        "groundY": -6,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
         },
         "position": [
           128.37400000000002,
@@ -220,13 +243,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:c954eb5748cfa38d330cb9d19f2364d51dd5966ebc9193e744b4e6289bf1a735",
+      "hash": "sha256:2b96b88b588adf2249a9858bfe3428f5e8d16feedf8e30ff4d1f84c7145f56a7",
       "state": {
         "assetId": "molen.worldgen.structure.la_plata_museum",
         "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
@@ -237,10 +268,10 @@
         "mode": "high",
         "drawCalls": 11,
         "triangles": 49506,
-        "groundY": -7,
+        "groundY": -6,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
         },
         "position": [
           128.37400000000002,
@@ -263,27 +294,35 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:57646584acf8be776ad3784a598f768381e42b26e4aca76ec4f52062b35fad52",
+      "hash": "sha256:45b0bd0752a5c7c30d8c1bfbffe67caac3be273917ded11781e4f711868a1c2b",
       "state": {
         "assetId": "molen.worldgen.structure.la_plata_museum",
         "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
-        "lodHash": "sha256:4cc05f3bbd18561244a841d2ca7d63e01fcffca334de69ab70ec41104fd9f594",
+        "lodHash": "sha256:d414f9b55d2f47b0ae2ecdcb99767e4c8f934dc78f8ea2f10a6f813c95b4a6a6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42852,
-        "groundY": -7,
+        "triangles": 42876,
+        "groundY": -6,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
         },
         "position": [
           260.67400000000004,
@@ -306,27 +345,35 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:b0c4da20a96d3a777ae8f94b104647ee29c56924164819a67209c7c0a81bb41d",
+      "hash": "sha256:92f289b3432e6aa55cd22fb2c7ff3a477c63dcdf6145e3e4c6e0737e3d73ff12",
       "state": {
         "assetId": "molen.worldgen.structure.la_plata_museum",
         "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
-        "lodHash": "sha256:4cc05f3bbd18561244a841d2ca7d63e01fcffca334de69ab70ec41104fd9f594",
+        "lodHash": "sha256:d414f9b55d2f47b0ae2ecdcb99767e4c8f934dc78f8ea2f10a6f813c95b4a6a6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42852,
-        "groundY": -7,
+        "triangles": 42876,
+        "groundY": -6,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
         },
         "position": [
           260.67400000000004,
@@ -349,27 +396,35 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:4a3a20f27ebea8a4bcf5d72d6e6c49ec866a101eb2a93668f41315201c2db98a",
+      "hash": "sha256:8ced8555690a5f40b4b009e422febed8f6aa4f3d4a9f457cf80e8dafb9dfe094",
       "state": {
         "assetId": "molen.worldgen.structure.la_plata_museum",
         "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
-        "lodHash": "sha256:4cc05f3bbd18561244a841d2ca7d63e01fcffca334de69ab70ec41104fd9f594",
+        "lodHash": "sha256:d414f9b55d2f47b0ae2ecdcb99767e4c8f934dc78f8ea2f10a6f813c95b4a6a6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42852,
-        "groundY": -7,
+        "triangles": 42876,
+        "groundY": -6,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
         },
         "position": [
           260.67400000000004,
@@ -392,27 +447,35 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:8972cef335c014c499dfae9ed90701e72c377c6b2cce1b46261f735f983f322c",
+      "hash": "sha256:0c98b6575b32f9f73cc6b96d4e9254237f9e7505d6c0f6c322aaeb33ed341e11",
       "state": {
         "assetId": "molen.worldgen.structure.la_plata_museum",
         "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
-        "lodHash": "sha256:4cc05f3bbd18561244a841d2ca7d63e01fcffca334de69ab70ec41104fd9f594",
+        "lodHash": "sha256:d414f9b55d2f47b0ae2ecdcb99767e4c8f934dc78f8ea2f10a6f813c95b4a6a6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42852,
-        "groundY": -7,
+        "triangles": 42876,
+        "groundY": -6,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
         },
         "position": [
           260.67400000000004,
@@ -435,27 +498,35 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:cd9aa9ae7b17770ebd0f33cd549922f38949533627ea90b0686e89d029fb0946",
+      "hash": "sha256:c38dd29fb39d253a574402895f83cbb9d2ccb0b78ed306786936e327e8a7adba",
       "state": {
         "assetId": "molen.worldgen.structure.la_plata_museum",
         "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
-        "lodHash": "sha256:bdcdeffec60997c3c1c26511d03ed836b864854d95d9315d57b274c14bf20ef0",
+        "lodHash": "sha256:e7c9baecc3de8a36fa33b81abae2ce728e12e1c9a86c5fa0600a999191d1139f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39746,
-        "groundY": -7,
+        "triangles": 39794,
+        "groundY": -6,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
         },
         "position": [
           522.5740000000001,
@@ -478,27 +549,35 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:46f6c5189dba9ac295499c24d7062428995dc70c30293c2fe87138d8a325f105",
+      "hash": "sha256:1dc16c2849f9c0defe0c84c18fb03d19afc48dce88d6d3eab0225af78c6d454b",
       "state": {
         "assetId": "molen.worldgen.structure.la_plata_museum",
         "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
-        "lodHash": "sha256:bdcdeffec60997c3c1c26511d03ed836b864854d95d9315d57b274c14bf20ef0",
+        "lodHash": "sha256:e7c9baecc3de8a36fa33b81abae2ce728e12e1c9a86c5fa0600a999191d1139f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39746,
-        "groundY": -7,
+        "triangles": 39794,
+        "groundY": -6,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
         },
         "position": [
           522.5740000000001,
@@ -521,27 +600,35 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:6e0512d61f806ca927a9cfb9f41152a1b27708e292968276cda8ead8800e5026",
+      "hash": "sha256:6b1dfd439971d74527e0a2ea7745a86e09ccd8c8bdda6453ac3244efecb38153",
       "state": {
         "assetId": "molen.worldgen.structure.la_plata_museum",
         "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
-        "lodHash": "sha256:bdcdeffec60997c3c1c26511d03ed836b864854d95d9315d57b274c14bf20ef0",
+        "lodHash": "sha256:e7c9baecc3de8a36fa33b81abae2ce728e12e1c9a86c5fa0600a999191d1139f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39746,
-        "groundY": -7,
+        "triangles": 39794,
+        "groundY": -6,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
         },
         "position": [
           522.5740000000001,
@@ -564,27 +651,35 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:b4596d02bb53d30e70adc4eb377c50137a6fdfc309adf84899a85519768262ee",
+      "hash": "sha256:69af32acee6f9af9178907dbf275c79bee6704185b53f03dd2dcfe7e1a2eb16c",
       "state": {
         "assetId": "molen.worldgen.structure.la_plata_museum",
         "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
-        "lodHash": "sha256:bdcdeffec60997c3c1c26511d03ed836b864854d95d9315d57b274c14bf20ef0",
+        "lodHash": "sha256:e7c9baecc3de8a36fa33b81abae2ce728e12e1c9a86c5fa0600a999191d1139f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39746,
-        "groundY": -7,
+        "triangles": 39794,
+        "groundY": -6,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
         },
         "position": [
           522.5740000000001,
@@ -607,27 +702,35 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:ff206e45974c6b38f2e443c58bace9cd9cdda010355b7fbd168e7591f4d2be85",
+      "hash": "sha256:1789553665a80a46b0e65d65cd55d8bb22634bc3ca09529ac73d826f04e57456",
       "state": {
         "assetId": "molen.worldgen.structure.la_plata_museum",
         "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
-        "lodHash": "sha256:bdcdeffec60997c3c1c26511d03ed836b864854d95d9315d57b274c14bf20ef0",
+        "lodHash": "sha256:e7c9baecc3de8a36fa33b81abae2ce728e12e1c9a86c5fa0600a999191d1139f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33506,
-        "groundY": -7,
+        "triangles": 33554,
+        "groundY": -6,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
         },
         "position": [
           522.5740000000001,
@@ -650,13 +753,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/corinthian-portico-and-granite-steps.png",
-      "hash": "sha256:18610e1e7509f55084165f3bbe8b1904b3e208254bdd5058034d54db1df5cbe0",
+      "hash": "sha256:27ae4923b592447ee304f2038dfc0c62cd1cd69cb407d58bacc0c5e8211058d1",
       "state": {
         "assetId": "molen.worldgen.structure.la_plata_museum",
         "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
@@ -667,10 +778,10 @@
         "mode": "high",
         "drawCalls": 11,
         "triangles": 49506,
-        "groundY": -7,
+        "groundY": -6,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
         },
         "position": [
           -36,
@@ -693,13 +804,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/curving-west-gallery-and-portico.png",
-      "hash": "sha256:fb907a059a798ec72661b2cd4cf3f42adf5ce94661aa2a8a9cb9a5cd5eb19085",
+      "hash": "sha256:19e71f670f6a4b8968905dd40b42a8d3091c3a532afb190015528783001a9963",
       "state": {
         "assetId": "molen.worldgen.structure.la_plata_museum",
         "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
@@ -710,10 +829,10 @@
         "mode": "high",
         "drawCalls": 11,
         "triangles": 49506,
-        "groundY": -7,
+        "groundY": -6,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
         },
         "position": [
           -119,
@@ -736,13 +855,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-courts-and-raised-rotunda.png",
-      "hash": "sha256:e28a6ea08367f6768364750173b47ede696f211728e5c3454c8d4f63bc5958ef",
+      "hash": "sha256:4acb38b9f1c1154ebee336181273e40bfa6d51ff1c5aa445972d3d9e5a36fde2",
       "state": {
         "assetId": "molen.worldgen.structure.la_plata_museum",
         "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
@@ -753,10 +880,10 @@
         "mode": "high",
         "drawCalls": 11,
         "triangles": 49506,
-        "groundY": -7,
+        "groundY": -6,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
         },
         "position": [
           97,
@@ -779,37 +906,147 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/front-lawn-and-cellar-windows.png",
+      "hash": "sha256:acc2ab7db0f384d3fcb6804274fd3f667dca4e6667edb7e652d674c1f5045a97",
+      "state": {
+        "assetId": "molen.worldgen.structure.la_plata_museum",
+        "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
+        "lodHash": "sha256:d453709b04e47983683f7ba7c008e0d6736c913f0ae6a022015316ab91b6a4f4",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 49506,
+        "groundY": -6,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
+        },
+        "position": [
+          -82,
+          10.4,
+          91
+        ],
+        "lookAt": [
+          -18,
+          6.7,
+          13
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/low-rear-gallery-and-plinth.png",
+      "hash": "sha256:647fc850dc501ec9e90c37b459bacfffacc6f33e29e0d3080f48e1c86f834af7",
+      "state": {
+        "assetId": "molen.worldgen.structure.la_plata_museum",
+        "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
+        "lodHash": "sha256:d453709b04e47983683f7ba7c008e0d6736c913f0ae6a022015316ab91b6a4f4",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 49506,
+        "groundY": -6,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
+        },
+        "position": [
+          56,
+          10.4,
+          -77
+        ],
+        "lookAt": [
+          10,
+          5.3,
+          -19
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-la-plata-museum-skyline.png",
-      "hash": "sha256:bbdce1ba0134958ed2e070c81cb43ad5cfe2f24680331714500f7aca883cf894",
+      "hash": "sha256:5062161e00ad1a94130be5b7a031066a106ac862b7714713340111b463f0351f",
       "state": {
         "assetId": "molen.worldgen.structure.la_plata_museum",
         "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
-        "lodHash": "sha256:bdcdeffec60997c3c1c26511d03ed836b864854d95d9315d57b274c14bf20ef0",
+        "lodHash": "sha256:e7c9baecc3de8a36fa33b81abae2ce728e12e1c9a86c5fa0600a999191d1139f",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39746,
-        "groundY": -7,
+        "triangles": 39794,
+        "groundY": -6,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
         },
         "position": [
-          -155,
-          75,
-          186
+          -102,
+          50,
+          117
         ],
         "lookAt": [
-          0,
+          -6,
           7.9,
-          2.5
+          -5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -822,37 +1059,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-la-plata-museum-district.png",
-      "hash": "sha256:dad6c1656dc7bf93b9fc824c88fbfd66300c490653004f360fca4ae3eb7bebd4",
+      "hash": "sha256:2e78e77efbf9196f7ebd425e82a06c3a05dbc36a27d488a85dd81d1ede81e9a3",
       "state": {
         "assetId": "molen.worldgen.structure.la_plata_museum",
         "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
-        "lodHash": "sha256:4cc05f3bbd18561244a841d2ca7d63e01fcffca334de69ab70ec41104fd9f594",
+        "lodHash": "sha256:d414f9b55d2f47b0ae2ecdcb99767e4c8f934dc78f8ea2f10a6f813c95b4a6a6",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42852,
-        "groundY": -7,
+        "triangles": 42876,
+        "groundY": -6,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
         },
         "position": [
-          -155,
-          75,
-          186
+          -102,
+          50,
+          117
         ],
         "lookAt": [
-          0,
+          -6,
           7.9,
-          2.5
+          -5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -865,37 +1110,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-la-plata-museum-street.png",
-      "hash": "sha256:ac8691ab70fd89d1f525152b2e06e8d33ddb2abaeb4459b236ecaef167fa3d56",
+      "hash": "sha256:7223a52f90713e3ea10c1a5e24802b5e6aa7b61992100daa3ec4e5eb22e11df4",
       "state": {
         "assetId": "molen.worldgen.structure.la_plata_museum",
         "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
-        "lodHash": "sha256:1b327f4ea9aaca78b8062e1e7bf8c7d825cc5c7875614a12cea358cde2655063",
+        "lodHash": "sha256:c905e5a04d7e55778c81a58cb44287a31d588067a03a82871018173a16b753ce",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 48914,
-        "groundY": -7,
+        "groundY": -6,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
         },
         "position": [
-          -155,
-          75,
-          186
+          -102,
+          50,
+          117
         ],
         "lookAt": [
-          0,
+          -6,
           7.9,
-          2.5
+          -5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -908,13 +1161,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-la-plata-museum-closeup.png",
-      "hash": "sha256:ef9ca6f0e7c234aa92bd06591dbf539cb5eeaf33f4ea1580b28fd34b6a1ec3c8",
+      "hash": "sha256:34de5b698237b720e31c5425720682ec37ee54275f6e7af3e7786fd821416f82",
       "state": {
         "assetId": "molen.worldgen.structure.la_plata_museum",
         "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
@@ -925,20 +1186,20 @@
         "mode": "high",
         "drawCalls": 11,
         "triangles": 49506,
-        "groundY": -7,
+        "groundY": -6,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
         },
         "position": [
-          -155,
-          75,
-          186
+          -102,
+          50,
+          117
         ],
         "lookAt": [
-          0,
+          -6,
           7.9,
-          2.5
+          -5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -951,27 +1212,35 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:a2b965773daa63a4342426f33e82969b3c167044a9dd4bb30dc97e0defc9c12d",
+      "hash": "sha256:295a6ae8987ebe4158e8494f0de27ba14132d2774f5ad1a1c7cf66abd3d94fae",
       "state": {
         "assetId": "molen.worldgen.structure.la_plata_museum",
         "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
-        "lodHash": "sha256:bdcdeffec60997c3c1c26511d03ed836b864854d95d9315d57b274c14bf20ef0",
+        "lodHash": "sha256:e7c9baecc3de8a36fa33b81abae2ce728e12e1c9a86c5fa0600a999191d1139f",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39746,
-        "groundY": -7,
+        "triangles": 39794,
+        "groundY": -6,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
         },
         "position": [
           260.67400000000004,
@@ -994,27 +1263,35 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:b0c4da20a96d3a777ae8f94b104647ee29c56924164819a67209c7c0a81bb41d",
+      "hash": "sha256:92f289b3432e6aa55cd22fb2c7ff3a477c63dcdf6145e3e4c6e0737e3d73ff12",
       "state": {
         "assetId": "molen.worldgen.structure.la_plata_museum",
         "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
-        "lodHash": "sha256:4cc05f3bbd18561244a841d2ca7d63e01fcffca334de69ab70ec41104fd9f594",
+        "lodHash": "sha256:d414f9b55d2f47b0ae2ecdcb99767e4c8f934dc78f8ea2f10a6f813c95b4a6a6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42852,
-        "groundY": -7,
+        "triangles": 42876,
+        "groundY": -6,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
         },
         "position": [
           260.67400000000004,
@@ -1037,27 +1314,35 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:9f3ef4a85fa87802db47934c226dcd630af6ac06cfb264e82a779c2a020d6ea9",
+      "hash": "sha256:4b58ca1c6ddfcd06a50e7093b0be9cd1878921c3e552488da9817d2c2228d5b0",
       "state": {
         "assetId": "molen.worldgen.structure.la_plata_museum",
         "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
-        "lodHash": "sha256:1b327f4ea9aaca78b8062e1e7bf8c7d825cc5c7875614a12cea358cde2655063",
+        "lodHash": "sha256:c905e5a04d7e55778c81a58cb44287a31d588067a03a82871018173a16b753ce",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 48914,
-        "groundY": -7,
+        "groundY": -6,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
         },
         "position": [
           260.67400000000004,
@@ -1080,13 +1365,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:8d31f3aa80429741dda82184c5765c8dbd8de931941460335ba103d3d7bb04ad",
+      "hash": "sha256:1ccd0ba7f41b345bf53cfaae551b1ed5dbf996dc2065a44e003c5fdd272089c6",
       "state": {
         "assetId": "molen.worldgen.structure.la_plata_museum",
         "runtimeHash": "sha256:09c54b2b22f87f9bdf762b6f0e675cc8cf6f1b21773e55e66032413da1272d8f",
@@ -1097,10 +1390,10 @@
         "mode": "high",
         "drawCalls": 11,
         "triangles": 49506,
-        "groundY": -7,
+        "groundY": -6,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/la_plata_museum/terrain-bare-earth.height.png"
         },
         "position": [
           260.67400000000004,
@@ -1123,8 +1416,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.7,
+        "reviewCenter": [
+          -1.226,
+          6.025,
+          5.9646
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

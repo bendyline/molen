@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
-    "runtimeHash": "sha256:e095de20c15695ca4e6838ae8155d0d04af455553b93327532fffa658b453bb0"
+    "runtimeHash": "sha256:1ec36da59c779f2a0bdd93ef0aed55eabe41316af64b914305d1ad25d62ee1e7"
   },
-  "sourceHash": "sha256:17bf41fe3dff1171a57b165bf38e2ebe5fc1a61af5dad92412b0f9efafc32f8f",
-  "runtimeHash": "sha256:e095de20c15695ca4e6838ae8155d0d04af455553b93327532fffa658b453bb0",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:31ac45b34dd0bf4a28fa8746b23598a7f0e9a8cd8d77ef1a39a82befc58a2f82",
+  "runtimeHash": "sha256:1ec36da59c779f2a0bdd93ef0aed55eabe41316af64b914305d1ad25d62ee1e7",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:9b05955068e6eccb688c971820f0585cd00bfc3047a075be5522b2b9dc83bcc1",
-      "bytes": 74940,
-      "gzipBytes": 20160,
-      "triangles": 936,
-      "cpuBytes": 69840,
-      "gpuBytes": 69840,
+      "hash": "sha256:487c595e4353edfc567c12347909d32982aae484d78f51b52c5d523e04514da2",
+      "bytes": 78108,
+      "gzipBytes": 20839,
+      "triangles": 984,
+      "cpuBytes": 73008,
+      "gpuBytes": 73008,
       "errorMeters": 1.9,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:ec89501f063a3ff15a9d22b2ed6f9537057797c4bfd8b35d890b58281c23e0ea",
-      "bytes": 204100,
-      "gzipBytes": 53185,
-      "triangles": 2709,
-      "cpuBytes": 198956,
-      "gpuBytes": 198956,
+      "hash": "sha256:aba0ac9bd7643a49f8f5bc289b6f7f8997a1700188d6327fc736436f7a0d87b9",
+      "bytes": 287708,
+      "gzipBytes": 71917,
+      "triangles": 3892,
+      "cpuBytes": 282552,
+      "gpuBytes": 282552,
       "errorMeters": 0.58,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:b7237d99f5f4e61dc7e954f1b8d7336e55d599783432087e46cf2639bacb5bb4",
-      "bytes": 363092,
-      "gzipBytes": 100411,
-      "triangles": 4811,
-      "cpuBytes": 357944,
-      "gpuBytes": 357944,
+      "hash": "sha256:7ab3787ced35dae182c332eb8fe9563427d5c1ab94ca9952bf3d8ed9582a0a64",
+      "bytes": 624908,
+      "gzipBytes": 158180,
+      "triangles": 8384,
+      "cpuBytes": 619752,
+      "gpuBytes": 619752,
       "errorMeters": 0.19,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:4981c3a0d1973bf64defeaf928a9d33284aa2e4a89b895ef8a0a7ff5c36f36f9",
-      "bytes": 480248,
-      "gzipBytes": 134002,
-      "triangles": 6313,
-      "cpuBytes": 475100,
-      "gpuBytes": 475100,
+      "hash": "sha256:d06640c9e14f9347c9dab139e0fadcd84be34752c2190542849273004629c89a",
+      "bytes": 693240,
+      "gzipBytes": 175829,
+      "triangles": 9260,
+      "cpuBytes": 688080,
+      "gpuBytes": 688080,
       "errorMeters": 0.056,
       "drawCalls": 4
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:bc5f2c3272ab1850aa168510423380059dc526d011c56dc111f4fc237a44e274",
+      "hash": "sha256:6efd527ed7463d59e07d152e26939f6b398f6cc393c6ee7d4542aa988bbb3c1f",
       "state": {
         "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
-        "runtimeHash": "sha256:e095de20c15695ca4e6838ae8155d0d04af455553b93327532fffa658b453bb0",
-        "lodHash": "sha256:4981c3a0d1973bf64defeaf928a9d33284aa2e4a89b895ef8a0a7ff5c36f36f9",
+        "runtimeHash": "sha256:1ec36da59c779f2a0bdd93ef0aed55eabe41316af64b914305d1ad25d62ee1e7",
+        "lodHash": "sha256:d06640c9e14f9347c9dab139e0fadcd84be34752c2190542849273004629c89a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 20747,
+        "triangles": 23694,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.terrain.json",
@@ -155,17 +162,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:3729f72a317d79889cb0485c4849ab4eae3eba4fa016bae4d91cff4fb01544a5",
+      "hash": "sha256:2e185d41658ce1924c3796efeedfef96b1cf4f6576643ddbff0c0c69dbc531b9",
       "state": {
         "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
-        "runtimeHash": "sha256:e095de20c15695ca4e6838ae8155d0d04af455553b93327532fffa658b453bb0",
-        "lodHash": "sha256:4981c3a0d1973bf64defeaf928a9d33284aa2e4a89b895ef8a0a7ff5c36f36f9",
+        "runtimeHash": "sha256:1ec36da59c779f2a0bdd93ef0aed55eabe41316af64b914305d1ad25d62ee1e7",
+        "lodHash": "sha256:d06640c9e14f9347c9dab139e0fadcd84be34752c2190542849273004629c89a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20747,
+        "triangles": 23694,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.terrain.json",
@@ -206,17 +213,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:798b7e9fef6ae74008893c792e9fa42010d32dcc0772f496d2301015e12e8e7f",
+      "hash": "sha256:8af28af90ec05982462f8d2301de4fc65d729a620dcab7a3299b37961fa0a375",
       "state": {
         "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
-        "runtimeHash": "sha256:e095de20c15695ca4e6838ae8155d0d04af455553b93327532fffa658b453bb0",
-        "lodHash": "sha256:4981c3a0d1973bf64defeaf928a9d33284aa2e4a89b895ef8a0a7ff5c36f36f9",
+        "runtimeHash": "sha256:1ec36da59c779f2a0bdd93ef0aed55eabe41316af64b914305d1ad25d62ee1e7",
+        "lodHash": "sha256:d06640c9e14f9347c9dab139e0fadcd84be34752c2190542849273004629c89a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 20747,
+        "triangles": 23694,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.terrain.json",
@@ -257,17 +264,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:6d9d2f14d97762b76521cbf8f848d8428f5a2ed5f610c0c60674b0dc7dd3688a",
+      "hash": "sha256:630a7ea00b0ff2eb03642ea4f2b3182a3d7f22b318ff912c6b8bb3e8af0e764b",
       "state": {
         "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
-        "runtimeHash": "sha256:e095de20c15695ca4e6838ae8155d0d04af455553b93327532fffa658b453bb0",
-        "lodHash": "sha256:4981c3a0d1973bf64defeaf928a9d33284aa2e4a89b895ef8a0a7ff5c36f36f9",
+        "runtimeHash": "sha256:1ec36da59c779f2a0bdd93ef0aed55eabe41316af64b914305d1ad25d62ee1e7",
+        "lodHash": "sha256:d06640c9e14f9347c9dab139e0fadcd84be34752c2190542849273004629c89a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20747,
+        "triangles": 23694,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.terrain.json",
@@ -308,17 +315,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:8c832cae0dfff07539f648d9a35d24c0c554c06b0734daa1cee84a3de9a093e0",
+      "hash": "sha256:d70816c68f2a951b7e7484733e054c09f4c9711c22b898ba3a25cf2ce5c6dc70",
       "state": {
         "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
-        "runtimeHash": "sha256:e095de20c15695ca4e6838ae8155d0d04af455553b93327532fffa658b453bb0",
-        "lodHash": "sha256:ec89501f063a3ff15a9d22b2ed6f9537057797c4bfd8b35d890b58281c23e0ea",
+        "runtimeHash": "sha256:1ec36da59c779f2a0bdd93ef0aed55eabe41316af64b914305d1ad25d62ee1e7",
+        "lodHash": "sha256:aba0ac9bd7643a49f8f5bc289b6f7f8997a1700188d6327fc736436f7a0d87b9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 17143,
+        "triangles": 18326,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.terrain.json",
@@ -359,17 +366,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:73e744214255c95729e49dea655169c6cf8aececc50f5a1db6e51fb4645fa281",
+      "hash": "sha256:f70024b5f1f913682eaf52ef94ed9f0f4c4b837b2621b87b224dea0676fab211",
       "state": {
         "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
-        "runtimeHash": "sha256:e095de20c15695ca4e6838ae8155d0d04af455553b93327532fffa658b453bb0",
-        "lodHash": "sha256:ec89501f063a3ff15a9d22b2ed6f9537057797c4bfd8b35d890b58281c23e0ea",
+        "runtimeHash": "sha256:1ec36da59c779f2a0bdd93ef0aed55eabe41316af64b914305d1ad25d62ee1e7",
+        "lodHash": "sha256:aba0ac9bd7643a49f8f5bc289b6f7f8997a1700188d6327fc736436f7a0d87b9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 17143,
+        "triangles": 18326,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.terrain.json",
@@ -410,17 +417,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:7b3ef17f697266553c4f49008a23c6c2668d5ffe15fe362f64b64277bd6f4f6d",
+      "hash": "sha256:4368534a26e5e96c9f97bd69ba3fbac06791fb04335e7c52aff2d884efd6a600",
       "state": {
         "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
-        "runtimeHash": "sha256:e095de20c15695ca4e6838ae8155d0d04af455553b93327532fffa658b453bb0",
-        "lodHash": "sha256:ec89501f063a3ff15a9d22b2ed6f9537057797c4bfd8b35d890b58281c23e0ea",
+        "runtimeHash": "sha256:1ec36da59c779f2a0bdd93ef0aed55eabe41316af64b914305d1ad25d62ee1e7",
+        "lodHash": "sha256:aba0ac9bd7643a49f8f5bc289b6f7f8997a1700188d6327fc736436f7a0d87b9",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 17143,
+        "triangles": 18326,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.terrain.json",
@@ -461,17 +468,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:aa658cbd912d0f598b4402164cb2f03c069f21776cfd94638500bea4d8eae229",
+      "hash": "sha256:c54fc291ee29eb33d8f8d1d51de7fc3c1000e43c37a8fafcefebf898c6cfa627",
       "state": {
         "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
-        "runtimeHash": "sha256:e095de20c15695ca4e6838ae8155d0d04af455553b93327532fffa658b453bb0",
-        "lodHash": "sha256:ec89501f063a3ff15a9d22b2ed6f9537057797c4bfd8b35d890b58281c23e0ea",
+        "runtimeHash": "sha256:1ec36da59c779f2a0bdd93ef0aed55eabe41316af64b914305d1ad25d62ee1e7",
+        "lodHash": "sha256:aba0ac9bd7643a49f8f5bc289b6f7f8997a1700188d6327fc736436f7a0d87b9",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 17143,
+        "triangles": 18326,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.terrain.json",
@@ -512,17 +519,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:ef3546728a1dce07ac545516757b64454f82d6a1e9064919ae0ee33f4cbe6b49",
+      "hash": "sha256:618e47ae0c2410c6dbd987f716b3f972e28f911254635c49d3a0b7a58eadae3e",
       "state": {
         "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
-        "runtimeHash": "sha256:e095de20c15695ca4e6838ae8155d0d04af455553b93327532fffa658b453bb0",
-        "lodHash": "sha256:9b05955068e6eccb688c971820f0585cd00bfc3047a075be5522b2b9dc83bcc1",
+        "runtimeHash": "sha256:1ec36da59c779f2a0bdd93ef0aed55eabe41316af64b914305d1ad25d62ee1e7",
+        "lodHash": "sha256:487c595e4353edfc567c12347909d32982aae484d78f51b52c5d523e04514da2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 15370,
+        "triangles": 15418,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.terrain.json",
@@ -563,17 +570,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ceb8b3f8eda0ecfd639fa288040059cd93f64b496d8e2f5ca61dd1d2e188d9c9",
+      "hash": "sha256:80fd1ca347a4e5177571ef1422bb455646cd5035fb44e2b19639b7bf964ddf7b",
       "state": {
         "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
-        "runtimeHash": "sha256:e095de20c15695ca4e6838ae8155d0d04af455553b93327532fffa658b453bb0",
-        "lodHash": "sha256:9b05955068e6eccb688c971820f0585cd00bfc3047a075be5522b2b9dc83bcc1",
+        "runtimeHash": "sha256:1ec36da59c779f2a0bdd93ef0aed55eabe41316af64b914305d1ad25d62ee1e7",
+        "lodHash": "sha256:487c595e4353edfc567c12347909d32982aae484d78f51b52c5d523e04514da2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 15370,
+        "triangles": 15418,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.terrain.json",
@@ -614,17 +621,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:f019b996a5bcfe7d969568a86c042df849cd1b1ac5c298e764fd579a34ccb3a2",
+      "hash": "sha256:a5147fc316a8b610473f232f79c94da2c3879a256ce76dd1114a06b0b980a4aa",
       "state": {
         "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
-        "runtimeHash": "sha256:e095de20c15695ca4e6838ae8155d0d04af455553b93327532fffa658b453bb0",
-        "lodHash": "sha256:9b05955068e6eccb688c971820f0585cd00bfc3047a075be5522b2b9dc83bcc1",
+        "runtimeHash": "sha256:1ec36da59c779f2a0bdd93ef0aed55eabe41316af64b914305d1ad25d62ee1e7",
+        "lodHash": "sha256:487c595e4353edfc567c12347909d32982aae484d78f51b52c5d523e04514da2",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 15370,
+        "triangles": 15418,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.terrain.json",
@@ -665,17 +672,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:76c28eb9e02c6582a3a965558ab5a24c9e241f05f6a82b4511641680dd2176b3",
+      "hash": "sha256:221f76faf40c740b1f69010ac603031ec94d2b1695805c13b69f64868dca3133",
       "state": {
         "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
-        "runtimeHash": "sha256:e095de20c15695ca4e6838ae8155d0d04af455553b93327532fffa658b453bb0",
-        "lodHash": "sha256:9b05955068e6eccb688c971820f0585cd00bfc3047a075be5522b2b9dc83bcc1",
+        "runtimeHash": "sha256:1ec36da59c779f2a0bdd93ef0aed55eabe41316af64b914305d1ad25d62ee1e7",
+        "lodHash": "sha256:487c595e4353edfc567c12347909d32982aae484d78f51b52c5d523e04514da2",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 15370,
+        "triangles": 15418,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.terrain.json",
@@ -716,17 +723,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:fac1acf28e2adc6538b3552689e95ee9b7a94f7b23de2454f2e1c91c04217569",
+      "hash": "sha256:2e3926662548dc1f7bab5ae6ac09b572bfbcf2f7aa43bc2164546f4ae6e545d6",
       "state": {
         "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
-        "runtimeHash": "sha256:e095de20c15695ca4e6838ae8155d0d04af455553b93327532fffa658b453bb0",
-        "lodHash": "sha256:9b05955068e6eccb688c971820f0585cd00bfc3047a075be5522b2b9dc83bcc1",
+        "runtimeHash": "sha256:1ec36da59c779f2a0bdd93ef0aed55eabe41316af64b914305d1ad25d62ee1e7",
+        "lodHash": "sha256:487c595e4353edfc567c12347909d32982aae484d78f51b52c5d523e04514da2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 9130,
+        "triangles": 9178,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.terrain.json",
@@ -767,31 +774,31 @@
     },
     {
       "path": "medium-fi/trefoil-front-and-unfinished-towers.png",
-      "hash": "sha256:33a0c6af752b4b6acf35296f450ef83370444eab3f55bea031df6d0ccc8b7f20",
+      "hash": "sha256:1fce897764731e28545e4412afa3ec305dddf0941822c613185097fdede1c582",
       "state": {
         "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
-        "runtimeHash": "sha256:e095de20c15695ca4e6838ae8155d0d04af455553b93327532fffa658b453bb0",
-        "lodHash": "sha256:4981c3a0d1973bf64defeaf928a9d33284aa2e4a89b895ef8a0a7ff5c36f36f9",
+        "runtimeHash": "sha256:1ec36da59c779f2a0bdd93ef0aed55eabe41316af64b914305d1ad25d62ee1e7",
+        "lodHash": "sha256:d06640c9e14f9347c9dab139e0fadcd84be34752c2190542849273004629c89a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20747,
+        "triangles": 23694,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.height.png"
         },
         "position": [
-          -22.729012219388764,
-          15,
-          -74.80903691086309
+          -15.461643516918738,
+          9.4,
+          -64.26459040370307
         ],
         "lookAt": [
-          1.7807751574054755,
-          6,
-          -24.93649614197567
+          2.0513852540715196,
+          7.4,
+          -32.93754420929675
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -818,31 +825,31 @@
     },
     {
       "path": "medium-fi/three-open-mudejar-portals.png",
-      "hash": "sha256:186be855e3ff4397d55fe2e2bf1629483f7dcb5908e9fb754f0e74bc3364b957",
+      "hash": "sha256:de28b097be97f4bdf53c0bd8fa9575ed452387c4e933675fbb2a18876e88cff6",
       "state": {
         "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
-        "runtimeHash": "sha256:e095de20c15695ca4e6838ae8155d0d04af455553b93327532fffa658b453bb0",
-        "lodHash": "sha256:4981c3a0d1973bf64defeaf928a9d33284aa2e4a89b895ef8a0a7ff5c36f36f9",
+        "runtimeHash": "sha256:1ec36da59c779f2a0bdd93ef0aed55eabe41316af64b914305d1ad25d62ee1e7",
+        "lodHash": "sha256:d06640c9e14f9347c9dab139e0fadcd84be34752c2190542849273004629c89a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20747,
+        "triangles": 23694,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.height.png"
         },
         "position": [
-          5.05762720456351,
-          7,
-          -56.78398019740831
+          4.416322390365579,
+          8.06,
+          -61.84251043209966
         ],
         "lookAt": [
-          2.564316226663885,
-          7,
-          -35.90855444444497
+          2.635547232960104,
+          7.1,
+          -36.90601429012399
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -869,31 +876,31 @@
     },
     {
       "path": "medium-fi/grass-nave-and-remaining-pier-bases.png",
-      "hash": "sha256:897e85b60122c0ecdd263b1f956da4875bd82024a3833eb72f754eb9ab3ec240",
+      "hash": "sha256:7d6d69e990e8cc3b70f2f10505de7cd14307bf83d46e5abea7913a57837f86c7",
       "state": {
         "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
-        "runtimeHash": "sha256:e095de20c15695ca4e6838ae8155d0d04af455553b93327532fffa658b453bb0",
-        "lodHash": "sha256:4981c3a0d1973bf64defeaf928a9d33284aa2e4a89b895ef8a0a7ff5c36f36f9",
+        "runtimeHash": "sha256:1ec36da59c779f2a0bdd93ef0aed55eabe41316af64b914305d1ad25d62ee1e7",
+        "lodHash": "sha256:d06640c9e14f9347c9dab139e0fadcd84be34752c2190542849273004629c89a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20747,
+        "triangles": 23694,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.height.png"
         },
         "position": [
-          2.079900232343203,
-          7,
-          -31.9329612629881
+          2.4218542140714465,
+          4.7,
+          -33.91363475308691
         ],
         "lookAt": [
-          -0.24198223962838017,
-          4,
-          16.023465436531026
+          -1.5670821385168185,
+          2,
+          21.94411660493859
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -920,31 +927,31 @@
     },
     {
       "path": "medium-fi/high-blind-arches-and-chancel.png",
-      "hash": "sha256:9aa3092ed8bb0925de18c17a5236cc4c39a9821b6215ad8ba0769afddaf95894",
+      "hash": "sha256:59717d41bdf2cdec2597cce99b759d51a8d9fb13a5e0777ac5b6faa25bf4c2d3",
       "state": {
         "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
-        "runtimeHash": "sha256:e095de20c15695ca4e6838ae8155d0d04af455553b93327532fffa658b453bb0",
-        "lodHash": "sha256:4981c3a0d1973bf64defeaf928a9d33284aa2e4a89b895ef8a0a7ff5c36f36f9",
+        "runtimeHash": "sha256:1ec36da59c779f2a0bdd93ef0aed55eabe41316af64b914305d1ad25d62ee1e7",
+        "lodHash": "sha256:d06640c9e14f9347c9dab139e0fadcd84be34752c2190542849273004629c89a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 20747,
+        "drawCalls": 9,
+        "triangles": 23524,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.height.png"
         },
         "position": [
-          0.9264545969147682,
-          15,
-          15.10435969777784
+          -4.132527152840506,
+          3.2,
+          -12.325673179629415
         ],
         "lookAt": [
-          -5.414233751108527,
-          4,
-          33.699941734198255
+          -3.9893878676521863,
+          5,
+          27.786413666420312
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -971,17 +978,17 @@
     },
     {
       "path": "medium-fi/entire-roofless-ruin.png",
-      "hash": "sha256:6f6a9ca2a81db9e9aa0ec40806ec0df0c69530089a9eb71ec8c4bcf3c721b1a0",
+      "hash": "sha256:342dfa8650ac8830548a17126b062ff021d022724e812ff44578f4db726cd354",
       "state": {
         "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
-        "runtimeHash": "sha256:e095de20c15695ca4e6838ae8155d0d04af455553b93327532fffa658b453bb0",
-        "lodHash": "sha256:4981c3a0d1973bf64defeaf928a9d33284aa2e4a89b895ef8a0a7ff5c36f36f9",
+        "runtimeHash": "sha256:1ec36da59c779f2a0bdd93ef0aed55eabe41316af64b914305d1ad25d62ee1e7",
+        "lodHash": "sha256:d06640c9e14f9347c9dab139e0fadcd84be34752c2190542849273004629c89a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20747,
+        "triangles": 23694,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.terrain.json",
@@ -1022,17 +1029,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:9a9cc9617382cb054c2f87ae551f11250e9d5bb422541524acdb2ec44617e7ef",
+      "hash": "sha256:a93c5f4c69288102961956c19b5fb26210e2b2464055ce67b1f25c7ed3954473",
       "state": {
         "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
-        "runtimeHash": "sha256:e095de20c15695ca4e6838ae8155d0d04af455553b93327532fffa658b453bb0",
-        "lodHash": "sha256:9b05955068e6eccb688c971820f0585cd00bfc3047a075be5522b2b9dc83bcc1",
+        "runtimeHash": "sha256:1ec36da59c779f2a0bdd93ef0aed55eabe41316af64b914305d1ad25d62ee1e7",
+        "lodHash": "sha256:487c595e4353edfc567c12347909d32982aae484d78f51b52c5d523e04514da2",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 15370,
+        "triangles": 15418,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.terrain.json",
@@ -1073,17 +1080,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:73e744214255c95729e49dea655169c6cf8aececc50f5a1db6e51fb4645fa281",
+      "hash": "sha256:f70024b5f1f913682eaf52ef94ed9f0f4c4b837b2621b87b224dea0676fab211",
       "state": {
         "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
-        "runtimeHash": "sha256:e095de20c15695ca4e6838ae8155d0d04af455553b93327532fffa658b453bb0",
-        "lodHash": "sha256:ec89501f063a3ff15a9d22b2ed6f9537057797c4bfd8b35d890b58281c23e0ea",
+        "runtimeHash": "sha256:1ec36da59c779f2a0bdd93ef0aed55eabe41316af64b914305d1ad25d62ee1e7",
+        "lodHash": "sha256:aba0ac9bd7643a49f8f5bc289b6f7f8997a1700188d6327fc736436f7a0d87b9",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 17143,
+        "triangles": 18326,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.terrain.json",
@@ -1124,17 +1131,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:4ca0e5375d3645813440bf0baa8e2b1743985c1d17cb3da80ae622138a62035d",
+      "hash": "sha256:958955f8b24d27d1b904386d79e686e91f3bc359b94989cd4eb6bc9c8540bb41",
       "state": {
         "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
-        "runtimeHash": "sha256:e095de20c15695ca4e6838ae8155d0d04af455553b93327532fffa658b453bb0",
-        "lodHash": "sha256:b7237d99f5f4e61dc7e954f1b8d7336e55d599783432087e46cf2639bacb5bb4",
+        "runtimeHash": "sha256:1ec36da59c779f2a0bdd93ef0aed55eabe41316af64b914305d1ad25d62ee1e7",
+        "lodHash": "sha256:7ab3787ced35dae182c332eb8fe9563427d5c1ab94ca9952bf3d8ed9582a0a64",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 19245,
+        "triangles": 22818,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.terrain.json",
@@ -1175,17 +1182,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:4efc50a9c1f91a0e295c351cfc758d08ce9867cec9898dff06dbce325b36a214",
+      "hash": "sha256:2b2b73e4e0a45d749599e7762edba814f3bf51b46dd91bbc13e05a095a5543ff",
       "state": {
         "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
-        "runtimeHash": "sha256:e095de20c15695ca4e6838ae8155d0d04af455553b93327532fffa658b453bb0",
-        "lodHash": "sha256:4981c3a0d1973bf64defeaf928a9d33284aa2e4a89b895ef8a0a7ff5c36f36f9",
+        "runtimeHash": "sha256:1ec36da59c779f2a0bdd93ef0aed55eabe41316af64b914305d1ad25d62ee1e7",
+        "lodHash": "sha256:d06640c9e14f9347c9dab139e0fadcd84be34752c2190542849273004629c89a",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20747,
+        "triangles": 23694,
         "groundY": -3,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6g/6g0/jesus_de_tavarangue_unfinished_church/terrain-review.terrain.json",

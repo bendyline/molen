@@ -20,4 +20,6 @@ Qualla first4imagefamilies/1metadata conflict, everyimageunused. Original provid
 
 Approximate2013 datedproposal/currentWorldEligible false. FourLODs retainentirebuilding/roof/base/entry/vents; roofseams/claddingjoints/grillebars reduce atdistance. Otherindependentmappedbuildings andentireASKAP/MWA/EDGEScoverage remainseparate.
 
+The current original-footprint footing reaches −0.60 m below datum and the underside of the retained pedestrian pad reaches −0.37 m. The floor, sill, closed bay, exterior envelope and terrain remain at the authored positions. The additional depth closes source-field and native contact gaps in the approximate preview.
+
 Build: `node content/worldgen/source/places/qe/qe6/murchison_south_service_building/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 1650 triangles; 5 materials; no embedded photographs.

@@ -93,21 +93,6 @@ function prism(o, k, r, y0, y1, tint) {
 const box = (o, k, x, z, w, d, y0, y1, tint) =>
     prism(o, k, rect(x - w / 2, x + w / 2, z - d / 2, z + d / 2), y0, y1, tint),
   strut = (o, k, a, b, w = 0.08, tint) => beam(o, k, a, b, w, w, tint ?? colors[k]);
-function split(r, keep) {
-  const out = [];
-  for (let i = 0; i < r.length; i++) {
-    const a = r[i],
-      b = r[(i + 1) % r.length],
-      aa = keep(a[0]),
-      bb = keep(b[0]);
-    if (aa) out.push(a);
-    if (aa !== bb) {
-      const t = -a[0] / (b[0] - a[0]);
-      out.push([0, a[1] + t * (b[1] - a[1])]);
-    }
-  }
-  return out;
-}
 function sidePanel(o, x, n, z, w, y0, y1, tint) {
   face(
     o,
@@ -149,45 +134,33 @@ export function buildHouse(o, _frame, lod = 3) {
     x1 = Math.max(...r.map((p) => p[0])),
     z0 = Math.min(...r.map((p) => p[1])),
     z1 = Math.max(...r.map((p) => p[1])),
-    half = (x1 - x0) / 2,
-    roof = (p) => P.eave + (P.ridge - P.eave) * (1 - Math.abs(p[0]) / half),
-    body = [];
+    roof = P.eave;
   prism(o, 'foundation', r, P.foundationBottom, P.floor);
-  for (let i = 0; i < r.length; i++) {
-    const a = r[i],
-      b = r[(i + 1) % r.length];
-    body.push(a);
-    if (a[0] * b[0] < 0) {
-      const t = -a[0] / (b[0] - a[0]);
-      body.push([0, a[1] + t * (b[1] - a[1])]);
-    }
-  }
   const sign = Math.sign(
     r.reduce((s, a, i) => {
       const b = r[(i + 1) % r.length];
       return s + a[0] * b[1] - a[1] * b[0];
     }, 0),
   );
-  for (let i = 0; i < body.length; i++) {
-    const a = body[i],
-      b = body[(i + 1) % body.length];
+  for (let i = 0; i < r.length; i++) {
+    const a = r[i],
+      b = r[(i + 1) % r.length];
     face(
       o,
       'wall',
       [
         [a[0], P.floor, a[1]],
         [b[0], P.floor, b[1]],
-        [b[0], roof(b), b[1]],
-        [a[0], roof(a), a[1]],
+        [b[0], roof, b[1]],
+        [a[0], roof, a[1]],
       ],
       [(b[1] - a[1]) * sign, 0, (a[0] - b[0]) * sign],
     );
   }
   cap(o, 'wall', r, P.floor, -1);
-  const over = P.roofOverhang,
-    roofRing = rect(x0 - over, x1 + over, z0 - over, z1 + over);
-  for (const keep of [(x) => x <= 0, (x) => x >= 0])
-    cap(o, 'roof', split(roofRing, keep), (p) => roof(p) + 0.12, 1);
+  const over = P.roofOverhang;
+  const roofRing = rect(x0 - over, x1 + over, z0 - over, z1 + over);
+  prism(o, 'roof', roofRing, roof - 0.06, roof + 0.16);
   let windows = 0,
     rollers = 0,
     pilasters = 0;
@@ -236,6 +209,29 @@ export function buildHouse(o, _frame, lod = 3) {
       top = P.floor + (front ? 4 : 3.05);
     for (const x of [x0 + 0.15, x1 - 0.15]) box(o, 'foundation', x, z, 0.3, 0.22, P.floor, P.eave);
     box(o, 'foundation', 0, z, x1 - x0, 0.2, P.eave - 0.47, P.eave - 0.28);
+    if (n > 0) {
+      const y1 = P.floor + 3.25;
+      const width = 9.3;
+      face(
+        o,
+        'steel',
+        [
+          [-width / 2, P.floor + 0.09, z + 0.05],
+          [width / 2, P.floor + 0.09, z + 0.05],
+          [width / 2, y1, z + 0.05],
+          [-width / 2, y1, z + 0.05],
+        ],
+        [0, 0, 1],
+        rgb('3b4a4a'),
+      );
+      if (lod >= 1) {
+        for (const x of [-4.65, -2.33, 0, 2.33, 4.65]) {
+          box(o, 'steel', x, z + 0.08, 0.095, 0.09, P.floor + 0.08, y1 + 0.04, rgb('535452'));
+        }
+        box(o, 'steel', 0, z + 0.08, width, 0.09, y1 - 0.045, y1 + 0.04, rgb('535452'));
+      }
+      continue;
+    }
     face(
       o,
       'steel',
@@ -258,63 +254,28 @@ export function buildHouse(o, _frame, lod = 3) {
         const y = P.floor + ((top - P.floor) * i) / 14;
         strut(o, 'steel', [-hw, y, z + n * 0.08], [hw, y, z + n * 0.08], 0.035);
       }
-    for (const side of [-1, 1])
-      strut(
-        o,
-        'steel',
-        [0, P.ridge + 0.12, z + n * over],
-        [side * (half + over), roof([side * (half + over), z]) + 0.12, z + n * over],
-        lod ? 0.16 : 0.12,
-        rgb('383f41'),
-      );
   }
-  if (lod >= 1)
-    strut(
-      o,
-      'steel',
-      [0, P.ridge + 0.15, z0 - over],
-      [0, P.ridge + 0.15, z1 + over],
-      0.14,
-      rgb('586165'),
-    );
-  if (lod >= 2)
+  if (lod >= 2) {
     for (const x of [x0 - over, x1 + over]) {
-      strut(
-        o,
-        'steel',
-        [x, roof([x, z0]) + 0.12, z0 - over],
-        [x, roof([x, z1]) + 0.12, z1 + over],
-        0.15,
-      );
-      for (const z of [z0 + 0.4, z1 - 0.4])
-        strut(o, 'steel', [x, roof([x, z]) + 0.08, z], [x, P.floor + 0.05, z], 0.075);
+      for (const z of [z0 + 0.4, z1 - 0.4]) {
+        strut(o, 'steel', [x, roof, z], [x, P.floor + 0.05, z], 0.075);
+      }
     }
-  if (lod === 3)
-    for (let i = 0; i <= 60; i++) {
-      const z = z0 - over + ((z1 - z0 + 2 * over) * i) / 60;
-      for (const side of [-1, 1])
-        strut(
-          o,
-          'roof',
-          [0, P.ridge + 0.15, z],
-          [side * (half + over), roof([side * (half + over), z]) + 0.15, z],
-          0.026,
-          rgb('525a5c'),
-        );
-    }
+  }
   componentEvidence.push({
     lod,
     nativeCorners: P.nativeRing.length,
     wholeBody: true,
     allWalls: true,
-    fullGabledRoof: true,
-    fullGableEnds: true,
+    continuousFlatRoof: true,
+    closedEndWalls: true,
     foundation: true,
     longwallPilasters: pilasters,
     estimatedSideWindowPanels: windows,
     estimatedSideRollerDoors: rollers,
     allElevationsEstimated: true,
-    closedGableServiceEntries: 2,
+    estimatedClosedServiceEntries: 1,
+    approximateRailSideGlazing: true,
     broadNorthernEntry: true,
     notWholePier2Proxy: true,
   });
@@ -380,5 +341,5 @@ export const houseModel = {
   },
   limitations: P.limitations,
   sourceLicense:
-    'Original deterministic geometry/repository license; original OSM numerical northern c9 south footprint ODbLattribution retained. Exactphotographer53500205916/137596559@N07/2015-11-29CC0original for general neighboring C5 warehouse family only; every c9 southelevation/section/census estimated; no protectedimagepixels/signs/art/people/phototextures.',
+    'Original Molen geometry. Footprint from OpenStreetMap contributors, ODbL 1.0. Open photographs by WEI, WAN-CHEN, CC BY-SA 4.0, establish broad local concrete and rail-side context. Exact finishes and elevations are generic estimates.',
 };

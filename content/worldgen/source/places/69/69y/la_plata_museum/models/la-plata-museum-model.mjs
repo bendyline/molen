@@ -337,18 +337,22 @@ function steps(out, lod) {
       ),
     ) - 0.65;
   box(out, 'base', center, base - 0.7, 24.1, width, galleryFloor - base + 0.7, 10.6, c.steps);
-  const count = [4, 10, 16, 18][lod],
-    half = count / 2;
+  const count = [8, 12, 16, 18][lod],
+    half = count / 2,
+    detailedStepsPerFlight = 9;
   for (let i = 0; i < count; i++) {
-    const fraction = (i + 1) / count;
-    const front = toe - 0.73 * i - (i >= half ? 2.25 : 0);
+    const upperFlight = i >= half;
+    const sample = Math.round(((i % half) * (detailedStepsPerFlight - 1)) / (half - 1));
+    const originalStep = sample + (upperFlight ? detailedStepsPerFlight : 0);
+    const fraction = (originalStep + 1) / (2 * detailedStepsPerFlight);
+    const front = toe - 0.73 * originalStep - (upperFlight ? 2.25 : 0);
     box(
       out,
       'base',
       center,
       footing,
       (front + back) / 2,
-      width - 0.05 * i,
+      width - 0.05 * originalStep,
       base + (galleryFloor - base) * fraction - footing,
       front - back,
       c.steps,
@@ -436,8 +440,8 @@ export const museumStreet = (out) => build(out, 2);
 export const museumCloseup = (out) => build(out, 3);
 
 const recipe = 'la-plata-museum-model.mjs',
-  camera = [-155, 75, 186],
-  lookAt = [0, 7.9, 2.5];
+  camera = [-102, 50, 117],
+  lookAt = [-6, 7.9, -5];
 const authoredLevels = Object.fromEntries(
   [
     ['district', 'museumDistrict', 0.52],
@@ -471,6 +475,7 @@ export const museumModel = {
   },
   camera,
   lookAt,
+  portableGroundY: -0.15,
   buildingCutout: {
     outline,
     minimumCoverage: 0.9,
@@ -479,7 +484,10 @@ export const museumModel = {
   mediumFiContext: {
     scale: 2.7,
     groundY: 0,
-    terrain: { descriptor: 'terrain-review.terrain.json', heightmap: 'terrain-review.height.png' },
+    terrain: {
+      descriptor: 'terrain-bare-earth.terrain.json',
+      heightmap: 'terrain-bare-earth.height.png',
+    },
   },
   embeddedCanonicalGraphs: [
     'plaster_lime',
@@ -495,6 +503,8 @@ export const museumModel = {
     },
     { name: 'curving-west-gallery-and-portico', position: [-119, 20, 83], lookAt: [-19, 7.2, 4.5] },
     { name: 'open-courts-and-raised-rotunda', position: [97, 109, -89], lookAt: [1, 8, -1] },
+    { name: 'front-lawn-and-cellar-windows', position: [-82, 10.4, 91], lookAt: [-18, 6.7, 13] },
+    { name: 'low-rear-gallery-and-plinth', position: [56, 10.4, -77], lookAt: [10, 5.3, -19] },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
     name: `whole-la-plata-museum-${reviewLod}`,
@@ -512,5 +522,5 @@ export const museumModel = {
   },
   limitations: plan.limitations,
   sourceLicense:
-    'Original geometry under the repository license. Footprint © OpenStreetMap contributors, ODbL 1.0. Public-domain reference from Holland’s 1913 publication.',
+    'Original geometry under the repository license. Footprint © OpenStreetMap contributors, ODbL 1.0. Public-domain reference from Holland’s 1913 publication. Review terrain is a crop of OpenGeoHub filtered GEDTM30, CC BY 4.0, resampled and referenced to the main stair.',
 };

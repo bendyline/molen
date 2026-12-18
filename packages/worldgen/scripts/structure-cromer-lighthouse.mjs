@@ -312,26 +312,23 @@ function cottage(o, part, idx, d) {
       B = [x1, part.ridge, cz];
     roofPlane(o, q[0], q[1], A, B, d, 7);
     roofPlane(o, q[2], q[3], B, A, d, 8);
-    T(
-      o,
-      'wall',
-      [
-        [r[0][0], top, r[0][1]],
-        [r[3][0], top, r[3][1]],
-        [x0, part.ridge - 0.03, cz],
-      ],
-      [-1, 0, 0],
-    );
-    T(
-      o,
-      'wall',
-      [
-        [r[1][0], top, r[1][1]],
-        [r[2][0], top, r[2][1]],
-        [x1, part.ridge - 0.03, cz],
-      ],
-      [1, 0, 0],
-    );
+    // Fill each wall section to the underside of the existing overhanging slates.
+    for (const [a, b, normal] of [
+      [0, 3, [-1, 0, 0]],
+      [1, 2, [1, 0, 0]],
+    ]) {
+      const [ax, az] = r[a],
+        [bx, bz] = r[b],
+        [, ay, roofNorthZ] = q[a],
+        [, by, roofSouthZ] = q[b],
+        northRise = (az - roofNorthZ) / (cz - roofNorthZ),
+        southRise = (bz - roofSouthZ) / (cz - roofSouthZ),
+        northEave = [ax, ay + northRise * (part.ridge - ay), az],
+        southEave = [bx, by + southRise * (part.ridge - by), bz],
+        ridge = [ax + ((bx - ax) * (cz - az)) / (bz - az), part.ridge, cz];
+      Q(o, 'wall', [[ax, top, az], [bx, top, bz], southEave, northEave], normal);
+      T(o, 'wall', [northEave, southEave, ridge], normal);
+    }
     if (d) rod(o, 'roof', A, B, 0.12, d);
   }
   for (let i = 0; i < 4; i++) {

@@ -162,8 +162,7 @@ for (const model of authoredPlaceModels.filter(
     },
     referencePages: [
       ...new Set(
-        [...refs.references, ...(refs.externalReferences ?? [])]
-          .map((r) => r.sourceUrl)
+        [...(model.referencePages ?? []), ...[...refs.references, ...(refs.externalReferences ?? [])].map((r) => r.sourceUrl)]
           .filter(Boolean),
       ),
     ],
@@ -226,7 +225,7 @@ for (const model of authoredPlaceModels.filter(
       source: frame.sourceUrl,
       mapGeometrySource: 'map-frame.json',
       mapGeometryHash: hashEvidenceText(fs.readFileSync(path.join(dir, 'map-frame.json'))),
-      notes: frame.notes,
+      notes: model.geographicNotes ?? frame.notes,
     },
     sharedSurfaces: [...used]
       .filter(([, s]) => s.graph)
@@ -352,6 +351,7 @@ for (const model of authoredPlaceModels.filter(
           'README.md',
           'map-frame.json',
           'reference-images.json',
+          ...(model.referenceDocuments ?? []),
           ...(hasTerrain
             ? ['terrain-grid.json', 'terrain-review.terrain.json', 'terrain-review.height.png']
             : []),

@@ -216,33 +216,34 @@ export function buildHouse(o, _f, lod = 3) {
       y,
       z,
     ];
-    if (lod === 0) box(o, 'steel', -0.46, 0, 0.045, 0.58, 0.84, 1.66);
-    else {
-      const count = [0, 3, 5, 7][lod],
-        steps = [0, 6, 8, 10][lod];
-      for (const flip of [false, true])
-        for (let j = -count; j <= count; j++) {
-          const t = j / (count + 1),
-            r = Math.sqrt(1 - t * t);
-          let last;
-          for (let s = 0; s <= steps; s++) {
-            const u = (-1 + (2 * s) / steps) * r,
-              q = flip ? dish(1.25 + 0.42 * t, 0.3 * u) : dish(1.25 + 0.42 * u, 0.3 * t);
-            if (last) strut(o, 'steel', last, q, lod === 1 ? 0.015 : 0.01);
-            last = q;
-          }
+    const count = [1, 3, 5, 7][lod];
+    const steps = [3, 6, 8, 10][lod];
+    const rimSegments = lod === 0 ? 12 : 20;
+    const gridWidth = [0.021, 0.015, 0.01, 0.01][lod];
+    // Retain the open oval in the distance instead of substituting a solid panel.
+    for (const flip of [false, true]) {
+      for (let j = -count; j <= count; j++) {
+        const t = j / (count + 1);
+        const r = Math.sqrt(1 - t * t);
+        let last;
+        for (let s = 0; s <= steps; s++) {
+          const u = (-1 + (2 * s) / steps) * r;
+          const q = flip ? dish(1.25 + 0.42 * t, 0.3 * u) : dish(1.25 + 0.42 * u, 0.3 * t);
+          if (last) strut(o, 'steel', last, q, gridWidth);
+          last = q;
         }
-      for (let j = 0; j < 20; j++) {
-        const a = (j * 2 * Math.PI) / 20,
-          b = ((j + 1) * 2 * Math.PI) / 20;
-        strut(
-          o,
-          'steel',
-          dish(1.25 + 0.42 * Math.cos(a), 0.3 * Math.sin(a)),
-          dish(1.25 + 0.42 * Math.cos(b), 0.3 * Math.sin(b)),
-          0.018,
-        );
       }
+    }
+    for (let j = 0; j < rimSegments; j++) {
+      const a = (j * 2 * Math.PI) / rimSegments;
+      const b = ((j + 1) * 2 * Math.PI) / rimSegments;
+      strut(
+        o,
+        'steel',
+        dish(1.25 + 0.42 * Math.cos(a), 0.3 * Math.sin(a)),
+        dish(1.25 + 0.42 * Math.cos(b), 0.3 * Math.sin(b)),
+        0.018,
+      );
     }
     strut(o, 'steel', [0, 1.25, 0], [-0.4, 1.25, 0], 0.04);
     if (lod >= 1) {

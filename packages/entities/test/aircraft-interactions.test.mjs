@@ -7,7 +7,7 @@ import { GLTFLoader } from './helpers/gltf-loader.mjs';
 it.each([
   'source',
   'runtime',
-])('models every supported control across all 54 %s cockpits, with reachable additions and independent throttles', async (version) => {
+])('models every supported control across all %s cockpits, with reachable additions and independent throttles', async (version) => {
   const root = new URL('../../../content/entities/source/aircraft/', import.meta.url);
   let count = 0;
   for (const slug of await readdir(root)) {
@@ -95,7 +95,7 @@ it.each([
       controls.some((c) => c.action === 'gear'),
       slug,
     ).toBe(
-      (spec.model === 'airplane' && !spec.airplane?.fixedGear) ||
+      (spec.model === 'airplane' && !spec.guidedFlight && !spec.airplane?.fixedGear) ||
         spec.helicopter?.fixedGear === false,
     );
     visual.update(components.aircraftState, components.aircraftInput, 0);
@@ -145,5 +145,5 @@ it.each([
     visual.dispose();
     count++;
   }
-  expect(count).toBe(54);
+  expect(count).toBe(55);
 }, 30000);

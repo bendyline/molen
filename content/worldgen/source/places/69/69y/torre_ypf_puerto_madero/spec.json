@@ -9,7 +9,7 @@
     "longitude": -58.36222,
     "latitude": -34.60547
   },
-  "visualBrief": "A curved glass prow and inclined roof face the Río de la Plata. The darker city elevation has a steel grid and the high winter garden.",
+  "visualBrief": "The rounded blue river curtain meets a bright steel city grid. A tall dark glazed corner holds the winter garden above a shaded columned entrance and pale approach pergola.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z follows the approximate east-northeast river prow, with the winter garden on the city side opposite it.",
@@ -24,26 +24,37 @@
     ],
     "opened": 2008
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original geometry built from the approved OSM outer and upper shells and exact pergola ring, verified open daylight photographs and published height and levels.",
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Torre_YPF.JPG",
+    "https://commons.wikimedia.org/wiki/File:Repsol_YPF_Tower.jpg",
+    "https://commons.wikimedia.org/wiki/File:Torre_Repsol-YPF_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Torre_Repsol-YPF_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:YPF_Tower.jpg",
+    "https://www.fujitec.com/project/420",
+    "https://knx.org/projects/ypf-torre-puerto-madero",
     "https://puertomadero.com/nuevo-sitio/torre-ypf/",
-    "https://www.skyscrapercenter.com/building/id/3358",
-    "https://zinco-usa.com/references/torre-ypf-buenos-aires",
     "https://static.buenosaires.gob.ar/sites/default/files/media/document/2020/09/17/bfe1d71fe7d64e3381d981786e16458a15eafa57.pdf#page=159",
-    "https://mapcarta.com/W185230283",
-    "https://whc.unesco.org/en/list/1681/maps/"
+    "https://www.openstreetmap.org/way/185230283",
+    "https://www.openstreetmap.org/way/256800262",
+    "https://www.openstreetmap.org/relation/2226807",
+    "https://www.openstreetmap.org/way/167030952",
+    "https://www.openstreetmap.org/way/167030953",
+    "https://build.protomaps.com/20261208.pmtiles",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/11071/19744.png",
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -58.36222,
       -34.60547
     ],
     "heading": 1.81,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W185230283",
+    "source": "https://www.openstreetmap.org/way/185230283",
     "sourceDocument": "site-reference.json",
-    "note": "The named OpenStreetMap tower way supplies the approximate building center. The Puerto Madero development authority identifies the river prow versus the city-side winter garden. Published points differ slightly and the wing extents and grade remain to be fitted."
+    "note": "Pool and approach elevations are local display estimates tied to the archived terrain. The exterior review uses the existing OSM pose, with the exact level of paving and water still approximate."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -89,7 +100,7 @@
               1,
               1,
               1,
-              0.6
+              0.86
             ]
           },
           "foliage": {
@@ -103,10 +114,10 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "review-in-qa.json",
   "limitations": [
-    "The folded plan and twin facade palettes follow published photos and design descriptions. Exact footprint, crown fit, glazing modules and lobby dimensions remain approximations.",
-    "The winter garden uses two stylized trees behind translucent glazing and steel trim. The offline image shows opaquely tinted panes."
+    "The exterior uses repeated glazing modules, a representative inclined crown, two simplified trees and evenly spaced pergola beams. The model covers the exterior and visible glazed garden.",
+    "Pool and approach elevations are local display estimates tied to the archived terrain. The exterior review uses the existing OSM pose, with the exact level of paving and water still approximate."
   ],
   "qaCameras": [
     {
@@ -164,24 +175,52 @@
         -10
       ],
       "fov": 57
+    },
+    {
+      "name": "approach-beams",
+      "position": [
+        -3,
+        6,
+        -85
+      ],
+      "lookAt": [
+        8,
+        6,
+        -51
+      ],
+      "fov": 55
+    },
+    {
+      "name": "roof-and-river-shoulders",
+      "position": [
+        -20,
+        201,
+        70
+      ],
+      "lookAt": [
+        0,
+        150,
+        0
+      ],
+      "fov": 54
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    54.700706481933594,
-    161.4097100496292,
-    98.78634834289551
+    54.75625991821289,
+    162.24000000953674,
+    98.84214210510254
   ],
   "actualBounds": {
     "min": [
       -21.666149139404297,
-      -1.4097100496292114,
-      -70.89492797851562
+      -2.240000009536743,
+      -70.95072174072266
     ],
     "max": [
-      33.0345573425293,
+      33.090110778808594,
       160,
       27.891420364379883
     ]
@@ -204,10 +243,21 @@
     }
   ],
   "mesh": {
-    "triangles": 8890,
-    "vertices": 18084,
+    "triangles": 13208,
+    "vertices": 26604,
     "materials": 6,
-    "bytes": 761216,
-    "sha256": "sha256:8c828b2eed0f2a5bb38de03dabcb78059ef7f2afd6217a70229f61c444ceadf9"
+    "bytes": 1119756,
+    "sha256": "sha256:183bba1d9465b7fa6f58e28fc1cb1c94c9cec0d87a76bae4aab12384c4d2b274"
+  },
+  "mediumFiContext": {
+    "scale": 1.65,
+    "cameraYaw": 2.07,
+    "focus": {
+      "center": [
+        0,
+        52,
+        -5
+      ]
+    }
   }
 }

@@ -12,6 +12,8 @@ import { heightfieldFromPng, type TerrainDescriptor } from '@bendyline/molen-ter
 import {
   buffersToObject3D,
   createResolvedMaterialSet,
+  OperatingStructureClock,
+  prepareWindStructure,
   StructureModelLibrary,
 } from '@bendyline/molen-worldgen/client';
 import {
@@ -120,11 +122,13 @@ const materials = createResolvedMaterialSet(
   ),
 );
 const loader = new GLTFLoader();
+const operatingClock = new OperatingStructureClock();
 const library = new StructureModelLibrary(
   async (file) => {
     const bytes = await (await fetch(base + path.replace(/asset\.json$/, file))).arrayBuffer();
-    const model = (await loader.parseAsync(bytes, '')).scene,
-      refs = new Set<string>();
+    const { scene: model, animations } = await loader.parseAsync(bytes, '');
+    prepareWindStructure(match.assetId, model, animations);
+    const refs = new Set<string>();
     model.traverse((o) => {
       const mesh = o as THREE.Mesh;
       if (mesh.isMesh)
@@ -134,7 +138,7 @@ const library = new StructureModelLibrary(
     await materials.prepare([...refs]);
     return model;
   },
-  { resolveSurface: ({ ref, slot }) => materials.materialFor(slot, ref) },
+  { operatingClock, resolveSurface: ({ ref, slot }) => materials.materialFor(slot, ref) },
 );
 const scene = new THREE.Scene();
 const terrainDescriptor = contextOptions.get('terraindescriptor'),

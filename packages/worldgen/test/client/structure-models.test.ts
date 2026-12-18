@@ -1,6 +1,10 @@
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import {
+  OperatingStructureClock,
+  prepareWindStructure,
+} from '../../src/client/structure-animation';
+import {
   markModelWater,
   routeStructureModels,
   StructureModelLibrary,
@@ -23,6 +27,52 @@ function texturedModel() {
 }
 
 describe('full-fidelity structure streaming', () => {
+  it('keeps operating wind skins independent and gives replacement instances the current phase', async () => {
+    const scene = new THREE.Group();
+    const fixed = new THREE.Bone();
+    const rotor = new THREE.Bone();
+    rotor.name = 'Rotor';
+    fixed.add(rotor);
+    const geometry = new THREE.BoxGeometry(1, 1, 1);
+    const vertices = geometry.getAttribute('position').count;
+    geometry.setAttribute(
+      'skinIndex',
+      new THREE.Uint16BufferAttribute(new Uint16Array(vertices * 4), 4),
+    );
+    const weights = new Float32Array(vertices * 4);
+    for (let i = 0; i < vertices; i++) weights[i * 4] = 1;
+    geometry.setAttribute('skinWeight', new THREE.Float32BufferAttribute(weights, 4));
+    const mesh = new THREE.SkinnedMesh(geometry, new THREE.MeshStandardMaterial());
+    scene.add(fixed, mesh);
+    mesh.bind(new THREE.Skeleton([fixed, rotor]));
+    const clip = new THREE.AnimationClip('Operating', 2, [
+      new THREE.QuaternionKeyframeTrack(
+        'Rotor.quaternion',
+        [0, 1, 2],
+        [0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1],
+      ),
+    ]);
+    const id = 'molen.worldgen.structure.map_smock_windmill';
+    prepareWindStructure(id, scene, [clip]);
+    const clock = new OperatingStructureClock();
+    const library = new StructureModelLibrary(async () => scene, { operatingClock: clock });
+    const model = await library.acquire(id);
+    const first = library.instantiate(model);
+    clock.setTime(0.5);
+    const later = library.instantiate(model);
+    const rotorOf = (root: THREE.Object3D) => root.getObjectByName('Rotor') as THREE.Bone;
+    expect(rotorOf(first)).not.toBe(rotorOf(later));
+    expect(rotorOf(first).quaternion.toArray()).toEqual(rotorOf(later).quaternion.toArray());
+    expect(rotorOf(first).quaternion.y).toBeCloseTo(Math.SQRT1_2);
+    expect(rotor.quaternion.y).toBe(0);
+    first.userData.disposeTerrainSurfaces();
+    clock.setTime(1);
+    expect(rotorOf(first).quaternion.y).toBe(0);
+    expect(rotorOf(later).quaternion.y).toBe(1);
+    clock.dispose();
+    library.release(id);
+  });
+
   it('preserves canonical cutout settings and texture ownership when replacing a GLB fallback', async () => {
     const original = texturedModel();
     original.material.userData.molenSurface = {

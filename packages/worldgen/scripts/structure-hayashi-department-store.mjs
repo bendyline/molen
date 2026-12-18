@@ -3,7 +3,14 @@ import './install-deterministic-math.mjs';
 import nativeFrame from '../../../content/worldgen/source/places/ws/wsj/hayashi_department_store/map-frame.json' with {
   type: 'json',
 };
-import { beam, loft, normalFor, radialRing, sphere } from './authored-structure-mesh.mjs';
+import {
+  beam,
+  loft,
+  normalFor,
+  normalize,
+  radialRing,
+  sphere,
+} from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
 import { quad } from './structure-mesh.mjs';
 
@@ -69,7 +76,7 @@ function poly(o, s, outline, y0, y1, col) {
         [b[0], y1, b[1]],
         [a[0], y1, a[1]],
       ],
-      [b[1] - a[1], 0, a[0] - b[0]],
+      normalize([b[1] - a[1], 0, a[0] - b[0]]),
       col,
     );
   }
@@ -546,7 +553,7 @@ export const hayashiDepartmentStoreModel = {
   reviewStatus: 'medium-fi-exterior-source-preview-reviewed-in-qa',
   geographicStatus: 'bounded-preview',
   groundContactBasis:
-    'Native chamfered polygon and exterior dry threshold datum fixed before independently frozen published third-party NLSC-claimed2024 20mDTM and model geometry. Datum9.2145m; actual17.59m pixels interpolated at1m. Original official raster/private conversion unavailable. Floor.15/base-.6 are photographic architecture, not terrain-fitting controls; original source field retained.',
+    'The mapped outline and photographed dry approach fix the local reference. The open MOI 20 m grid gives 9.3479 m TWVD2001 at that reference. The 1 m review grid interpolates those cells. The 0.15 m model floor and −0.60 m foundation remain approximate exterior geometry.',
   qaCameras: [
     { name: 'corner-entry-arcade', position: [17, 2.2, -19], lookAt: [9, 1.8, -10] },
     { name: 'corner-front', position: [35, 13, -39], lookAt: [7, 10, -8] },
@@ -572,7 +579,7 @@ export const hayashiDepartmentStoreModel = {
     'Approximate photographic exterior with bounded source-ground preview. Current source/story completion evidence is bound in qa.json; this is not a surveyed current replacement or navigable interior.',
     'Quantized native551.25m² polygon and generic15m map height retained as map facts. Photo-directed approximately17.4m street roof and21.7m corner parapet are visualization estimates, not survey dimensions.',
     'Rounded corner shoulders, terrace/elevator-house/shrine positions, upper/rear fenestration and fine artwork are conservative estimates; interior and neighboring buildings excluded.',
-    'Third-party published NLSC-claimed20mDTM preserved before geometry; original official raster/private conversion unavailable.1m interpolation is not1m accuracy. Compatible source preview only; another host DEM needs contact review.',
-    'Original photo pixels are not model textures; all shared materials use ordinary catalog graphs. No generic footprint replacement or whole-site terrain pad.',
+    'Review terrain comes from Taiwan’s openly licensed MOI 20 m bare-earth DEM. It supports general relief and foundation contact. Finished paving and the native Earth host require separate verification.',
+    'Original photo pixels are not model textures; all shared materials use ordinary catalog graphs. The five-corner footprint masks only the duplicate map building. Native terrain remains untouched.',
   ],
 };

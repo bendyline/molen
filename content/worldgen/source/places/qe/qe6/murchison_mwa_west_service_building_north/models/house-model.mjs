@@ -102,7 +102,8 @@ export const entryX = xmax - xmin < 4 ? -0.45 : -1.25,
   ventWidth = xmax - xmin < 4 ? 0.86 : 1.3;
 export function buildHouse(o, _f, lod = 3) {
   componentEvidence.length = 0;
-  polygon(o, 'foundation', R, P.foundationBottom, P.floor);
+  // Extend the solid base within the original outline below the sampled earth.
+  polygon(o, 'foundation', R, P.supportFit.foundationBottom, P.floor);
   polygon(o, 'wall', R, P.floor, P.eaves);
   polygon(o, 'roof', R, P.eaves, P.roofTop);
   // Full original outline and roof remain at every distance; rim follows all four original edges.
@@ -124,7 +125,14 @@ export function buildHouse(o, _f, lod = 3) {
   for (const x of [entryX - 0.49, entryX + 0.49])
     box(o, 'trim', x, zmax + 0.055, 0.07, 0.1, P.floor, P.floor + 2.18);
   box(o, 'trim', entryX, zmax + 0.055, 1.05, 0.1, P.floor + 2.1, P.floor + 2.2);
-  box(o, 'foundation', entryX, zmax + 0.38, 1.2, 0.76, -0.03, P.floor);
+  // Keep the entrance run within its existing projection and the original floor height.
+  const { apron } = P.supportFit;
+  const landingEdges = apron.edges;
+  const landingTops = [P.floor, apron.middle, apron.toe];
+  for (const [index, height] of landingTops.entries()) {
+    const rear = landingEdges[index], front = landingEdges[index + 1];
+    box(o, 'foundation', entryX, zmax + (rear + front) / 2, 1.2, front - rear, apron.bottom, height);
+  }
   box(o, 'trim', ventX, zmax + 0.03, ventWidth + 0.15, 0.08, 1.0, 2.2);
   box(o, 'door', ventX, zmax + 0.075, ventWidth, 0.06, 1.1, 2.1);
   for (const side of [-1, 1]) {

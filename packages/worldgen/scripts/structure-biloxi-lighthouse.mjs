@@ -54,15 +54,15 @@ function tower(out, _frame, d = 3) {
           p[1],
           (radius(p[1]) - 0.2) * Math.cos(k === 0 || k === 3 ? a : b),
         ]);
-        quad(
-          out,
-          hole === holes[0] ? 'trim' : 'glass',
-          inset,
-          normalFor(...inset),
-          hole === holes[0] ? dark : glass,
-        );
+        const door = hole === holes[0];
+        quad(out, door ? 'trim' : 'glass', inset, normalFor(...inset), door ? white : glass);
         for (let k = 0; k < 4; k++) {
+          // The cylinder sectors share one doorway. Only its two outside edges have jambs.
+          const interiorDoorSeam =
+            door && ((k === 1 && i + 1 < n / 2 + hole.half) || (k === 3 && i > n / 2 - hole.half));
+          if (interiorDoorSeam) continue;
           const q = [panel[k], inset[k], inset[(k + 1) % 4], panel[(k + 1) % 4]];
+          if (door) q.reverse();
           quad(out, 'trim', q, normalFor(...q), edge);
         }
       }
@@ -78,8 +78,9 @@ function tower(out, _frame, d = 3) {
         ],
         edge,
       );
+  // The photographs show a shallow cover over the pale entrance panel.
+  B(out, 'trim', 0, 2.77, radius(2.8) + 0.09, 1.05, 0.055, 0.35, dark);
   if (d > 1) {
-    B(out, 'trim', 0, 0.5, 1.925, 0.045, 2.1, 0.045, edge);
     B(out, 'trim', 0, 11.72, radius(11.72) - 0.15, 0.48, 0.035, 0.04, edge);
   }
   loft(

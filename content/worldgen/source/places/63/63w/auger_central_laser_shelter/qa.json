@@ -2,14 +2,15 @@
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
   "status": "completed",
-  "reviewedOn": "2026-11-01",
+  "reviewedOn": "2026-12-17",
   "reviewedBy": "Codex",
-  "inputHash": "sha256:23b2d2521adc3bb9103b565c64b4e6735b62d76c66db2127747e0e58f28618dc",
-  "sourceHash": "sha256:ff603387c9761710baafebcb268ced74948eaac3b0ce3ca1ff336cccc6bf5908",
-  "runtimeHash": "sha256:7d0d85e15653d1b1400a3e19f1997f571631828d4bb31699896c1266d288c51d",
+  "inputHash": "sha256:d1d862f8e773a14520bc56883c0ebfd3e1df69ec16b9217bad48879ba58c08a7",
+  "sourceHash": "sha256:6ac881ded1eaf3c5f389e2850f6aaf0adac24fff76206d14604d76a520a3fd32",
+  "runtimeHash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:a0acd776c713a3d09da927856429fdf458d1ca3d0c0636c5d6aa680a12c34d78",
+    "inputHash": "sha256:d1d862f8e773a14520bc56883c0ebfd3e1df69ec16b9217bad48879ba58c08a7",
+    "captureReportHash": "sha256:3d06ac8ee679b5e6304bd5ba6554878f205f9902ea21bb93a28f633f07ed8411",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -19,11 +20,43 @@
       "shots/whole-long-body-roof-cargo-doors.png",
       "shots/whole-service-entry-underframe-and-roof.png"
     ],
-    "notes": "Personally inspected all7 current portable frames. Complete40ft shell, all walls/underfloor/roof/corner castings/underframe/four piers/closed cargo doors/personnel entry and three closed estimated service covers present. Corrugation/hinges/locking bars readable. Exact external service layout and finish remain explicit estimates; no optical operating mechanism or hidden interior reconstruction."
+    "inspectedFrameHashes": [
+      {
+        "path": "preview.png",
+        "hash": "sha256:882e1fafc650c72243e04e0cddb21be59526c64f7575fd28e5b057d8dff85ffb"
+      },
+      {
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:7de31b8970baa7ef7914d1d3727b7f41ca51402d60cf56837c1432b1734aec94"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:f6a754fe560494a5165f5868f0002c1fd6eb97146a8c87180b167032d2164c17"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:d6deeb06b0d293e84835542ee259aef86a9c20cea345d0e5a7b9a4e6b30a9955"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:c6ecac826e2127f4cbb405b381f5b5d288f3f8f5a2609ded8a5163311aa625c7"
+      },
+      {
+        "path": "shots/whole-long-body-roof-cargo-doors.png",
+        "hash": "sha256:77ec4b9ef96567ec85acd4e6095253f5d7c5f7cbda90c62b5ac4249836c237d4"
+      },
+      {
+        "path": "shots/whole-service-entry-underframe-and-roof.png",
+        "hash": "sha256:f1867e85f2f4b35c9716547ed199c48bec28b03613fcc32285ed27d20c941457"
+      }
+    ],
+    "notes": "Inspected all seven current frames. The light corrugated shell, both closed cargo leaves and side service door, four piers, dark underframe and three simple roof cover housings read from the four sides and two diagonal views. The stepped underside and low piers retain their original silhouettes.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=auger_central_laser_shelter --reflections --antialias --fit-shadows"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:5cc8472793152dbd75c3b219a98726edca4026a8722d69bc44ff0d068d971d9f",
+    "inputHash": "sha256:d1d862f8e773a14520bc56883c0ebfd3e1df69ec16b9217bad48879ba58c08a7",
+    "captureReportHash": "sha256:d528b6594ea6118bc136d967bea1b040f55d96e284c1a4af6c2f934d33fe8a8a",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -33,11 +66,67 @@
       "shots/shared/whole-service-entry-underframe-and-roof.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Personally inspected all7 current shared-material frames including estimated-outline overlay. Nominal12.192x2.438m full rectangle and east-west assumed axis retained. Painted steel/corrugated roof/brushed trim/concrete material bindings work. Outline is an authored nominal container rectangle, not a native mapped survey; flat capture ground is not surveyed ground-contact proof."
+    "inspectedFrameHashes": [
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:d11ec7ad391cd7aba67b600920d30563f63094ab6e3977ea6731d2665d4a3f95"
+      },
+      {
+        "path": "shots/shared/angle-1.png",
+        "hash": "sha256:932f66333390c18ecdfa4ee60745a2a278acb31b274344d12a36c94683d13623"
+      },
+      {
+        "path": "shots/shared/angle-2.png",
+        "hash": "sha256:c69413113b03b2950e648788240505c88006ecf7d18695c3ad3ca9ae46bfc858"
+      },
+      {
+        "path": "shots/shared/angle-3.png",
+        "hash": "sha256:7af7e037f1f25798b001adfbabd98b39fc97e69b566bf116b57ae9fc5d7e3d26"
+      },
+      {
+        "path": "shots/shared/whole-long-body-roof-cargo-doors.png",
+        "hash": "sha256:b91b3bd9a9e0cad92114fdf4fd98abc146b6bff094832af86f501fcf18ffb736"
+      },
+      {
+        "path": "shots/shared/whole-service-entry-underframe-and-roof.png",
+        "hash": "sha256:4ccea8f858ce920bbefad4c9ca15d9756f4367df7ef10b3817fa0f40dd1bb61d"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:70a69859f808441ff0446324d2a16179ca8c63f31931f0bde07fb5b93ee931da"
+      }
+    ],
+    "notes": "Inspected all seven frames, including the undated bounded placement and the matching close cargo-side view. The light wall meets the lower dark rail cleanly at the repaired seam, with no flickering along either long side. Corner castings, hinges, locking bars and the contrasting side entry remain visible.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=auger_central_laser_shelter --reflections --adaptive-clipping --target-only --bounded-placement",
+    "materialGraphs": {
+      "matgraph:molen.worldgen.material.metal_painted": {
+        "path": "materials/metal_painted.matgraph.json",
+        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+      },
+      "matgraph:molen.worldgen.material.metal_corrugated": {
+        "path": "materials/metal_corrugated.matgraph.json",
+        "hash": "sha256:f2d0648da95df58305679176365fd55b9656f3666312eea610394737e1c5001f"
+      },
+      "matgraph:molen.worldgen.material.metal_stainless_beadblasted": {
+        "path": "materials/metal_stainless_beadblasted.matgraph.json",
+        "hash": "sha256:49b7f5eb3d09b1b8c460f88ecf491ed3884e60717beee0ab540fe78800054aff"
+      },
+      "matgraph:molen.worldgen.material.concrete_plain": {
+        "path": "materials/concrete_plain.matgraph.json",
+        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
+      }
+    },
+    "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+    "placementHash": "sha256:1c33e70bd73b3976eaf43e86762f467f0eb4004b4e00ca774277bbb33cdc9126",
+    "colorReview": {
+      "status": "passed",
+      "notes": "Pale warm-gray painted steel, muted gray-green doors and trim, gray corrugated roof and warm gray concrete form an explicitly estimated industrial palette. The roof covers separate from the shell in shared lighting and the main light/dark distinction survives both noon and late context shots. No cleared photograph establishes this shelter's exact colors."
+    }
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:497fa86f72c8c5d170150573960190fdcfed74472354273557bd92ea8574ce01",
+    "inputHash": "sha256:d1d862f8e773a14520bc56883c0ebfd3e1df69ec16b9217bad48879ba58c08a7",
+    "captureReportHash": "sha256:776b24c03f202bb44a58ba06fa3d03cdb17bdf3df72f7cd0598c14e5bed8be19",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -63,45 +152,143 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Personally inspected all23 current context frames including street/block/skyline noon/late economy/high, silhouette, front/back whole-body views, four authored LODs and transitions. Whole shell/roof/underframe/four piers/closed entries/service covers retained at312/456/1224/1776triangles. Corrugation/hinge/lock detail simplifies with distance. Synthetic neighboring buildings are review context only."
+    "inspectedFrameHashes": [
+      {
+        "path": "medium-fi/street-noon-economy.png",
+        "hash": "sha256:55b6847742214d0ffdaa4016f98becd9c3c9cc5a1f4fd69d43a87909627671c5"
+      },
+      {
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:5c6c166beb7604e72e453502719af56d4d276843c8aaa2b29f7823eeaa501c7f"
+      },
+      {
+        "path": "medium-fi/street-late-economy.png",
+        "hash": "sha256:12af711b69b2b58b5c673e622941a4ff3b860afaddd1e5e1ef4e0c867b2051c3"
+      },
+      {
+        "path": "medium-fi/street-late-high.png",
+        "hash": "sha256:ef8706ea0f8d5d76522351b74a85ab27c6446bc58bd27bc35b8e480dae1f9b41"
+      },
+      {
+        "path": "medium-fi/block-noon-economy.png",
+        "hash": "sha256:64affd4404913b85979736c1770bc73ffb1fc5a4f17fc09043845be4a2bbe776"
+      },
+      {
+        "path": "medium-fi/block-noon-high.png",
+        "hash": "sha256:f75a4933d6357f4be4ccfd36344aef11f0b8c49d551e58382ef34de7bdf3fcc0"
+      },
+      {
+        "path": "medium-fi/block-late-economy.png",
+        "hash": "sha256:478f6bb2fb3eafc3faaad2414d18a2bbee4f92480089270cfd3ba42dc452bb55"
+      },
+      {
+        "path": "medium-fi/block-late-high.png",
+        "hash": "sha256:608cc109d37a17c1bd940e981366257da78780830915f97eea0565bb09ce433f"
+      },
+      {
+        "path": "medium-fi/skyline-noon-economy.png",
+        "hash": "sha256:53c28fe3cc0cfe552e4fe84ffe9d67d66b0b545311d7a12ae5c57da2007d7dea"
+      },
+      {
+        "path": "medium-fi/skyline-noon-high.png",
+        "hash": "sha256:ad98a022dc93a61715726c66d9adc249e1b0703b5f86368217da0c8ef4336f2d"
+      },
+      {
+        "path": "medium-fi/skyline-late-economy.png",
+        "hash": "sha256:c88bc1aec8f9bf4398c49bd5630fb491874c99e1b5644de192e44e748e60ab89"
+      },
+      {
+        "path": "medium-fi/skyline-late-high.png",
+        "hash": "sha256:919f2911a8deb09f4882bf9328d467231c65d356d8e8ba62155a985a2e55e367"
+      },
+      {
+        "path": "medium-fi/silhouette.png",
+        "hash": "sha256:673046bd17cff5dc9ebd41d570217d1f13e6f6b783fcbab1b678cf79046b3581"
+      },
+      {
+        "path": "medium-fi/whole-long-body-roof-cargo-doors.png",
+        "hash": "sha256:6eb77607e32134d1e4990c40d1db732f9f095b7f2a1a51640591a922f8ed0c28"
+      },
+      {
+        "path": "medium-fi/whole-service-entry-underframe-and-roof.png",
+        "hash": "sha256:1bd5494d37ce18f0375e0e8184cafa69954772ee6a0b9a529e4a49f4c5795d96"
+      },
+      {
+        "path": "medium-fi/whole-enclosure-skyline.png",
+        "hash": "sha256:c8f00f1cc5f7a6078b98d4aa5e0421d393580c325bd73acd916aec1fc0e35cea"
+      },
+      {
+        "path": "medium-fi/whole-enclosure-district.png",
+        "hash": "sha256:2a4e1c8001777a65f8dc273204392bf74031f37a1a4faadc173196711c82b853"
+      },
+      {
+        "path": "medium-fi/whole-enclosure-street.png",
+        "hash": "sha256:a05f37a69e12767f05582667f794b2985135cbb7ac2c016290b232bc35703c88"
+      },
+      {
+        "path": "medium-fi/whole-enclosure-closeup.png",
+        "hash": "sha256:564dd80c18ea06bb98f45dcde54d08285de2f002bbea9f72e0e585b3a4d7f30e"
+      },
+      {
+        "path": "medium-fi/transition-skyline.png",
+        "hash": "sha256:117b73ef31907d496deb0b6e9fa520294952edaec6194bf28091deb0749db555"
+      },
+      {
+        "path": "medium-fi/transition-district.png",
+        "hash": "sha256:f75a4933d6357f4be4ccfd36344aef11f0b8c49d551e58382ef34de7bdf3fcc0"
+      },
+      {
+        "path": "medium-fi/transition-street.png",
+        "hash": "sha256:045d4a32a28f531371b09b5a2d4f9b998cbf3f9067d8b604ad24897e701b6026"
+      },
+      {
+        "path": "medium-fi/transition-closeup.png",
+        "hash": "sha256:cf358cc42707892cf76cf546881c99825583aae7704a4e9fe0cd5092fd4f6ba2"
+      }
+    ],
+    "notes": "Inspected 23 frames for street, block and skyline lighting and quality modes, silhouette, both whole closeups, all four model levels and their transitions. All four levels retain the long enclosure, corner supports, roof and covers. Repeated wall ribs, hinges and hardware simplify at a distance while the light wall and dark trim stay distinct.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=auger_central_laser_shelter"
   },
-  "captureReportHash": "sha256:a0acd776c713a3d09da927856429fdf458d1ca3d0c0636c5d6aa680a12c34d78",
+  "captureReportHash": "sha256:3d06ac8ee679b5e6304bd5ba6554878f205f9902ea21bb93a28f633f07ed8411",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:0163e3cb7e0ea20c65ef662db86869b2eaccb298b720c47538f2c0805c02ecb9",
+    "inputHash": "sha256:d1d862f8e773a14520bc56883c0ebfd3e1df69ec16b9217bad48879ba58c08a7",
+    "placementId": "auger-central-laser-shelter",
+    "placementHash": "sha256:1c33e70bd73b3976eaf43e86762f467f0eb4004b4e00ca774277bbb33cdc9126",
+    "placementStatus": "preview",
     "mapGeometryHash": "sha256:77640f78d767892ee2a38aa3f4de10929db69d17b5301e46915e36bfe045cc65",
+    "placementFrame": {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:70a69859f808441ff0446324d2a16179ca8c63f31931f0bde07fb5b93ee931da"
+    },
+    "boundedTransformMaxErrorMeters": 0.0000019082799553871155,
     "terrain": {
       "path": "terrain-grid.json",
       "hash": "sha256:fa3a35e5524441f8b537349fec96edebe050f54b0cc2a53da0ab17c900c0f947",
       "descriptorHash": "sha256:6b5eba1124eff2f492373fc54c51276e195e0945801f283c97671e28bf09e8bc",
       "heightfieldHash": "sha256:35fcf4a9210da90458fad4db88eb3c2e66d98a0a1cf6625237cbcd616f5291d9",
-      "sourceFieldUnchanged": true,
-      "originalFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 2,
       "datumElevationMeters": 1378.0697,
-      "absoluteHeightRangeMeters": [
-        1375.2204,
-        1383.333
-      ],
-      "heightmapRoundTripMaxErrorMeters": 0.00007657527930859942,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
+      "deliveredTilePixelSpacingMeters": 3.899872539478659,
+      "rawTiles": 2,
+      "rawTilesVerified": 0,
       "gradeApproximate": true,
       "verticalRegistrationVerified": false,
-      "observedSourceGrade": "Original grade partly obscures lower support piers and varies underframe exposure along the long shell. Whole container body, roof, cargo doors and service entry remain visible. No original field/frame/floor/section fitting; grade and vertical registration approximate."
+      "observedSourceGrade": "The preserved source-local heightfield puts some of the short concrete piers partly below the approximate grade. The long enclosure clears the terrain and the upper body remains readable. The existing grade and vertical registration remain approximate, and the raw source tile copies were unavailable in this checkout."
     },
+    "groundLifecycle": {
+      "applicable": false,
+      "unchanged": true
+    },
+    "rendererUnloadPassed": true,
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Original primary CLF UTM19South469378,6095769 converts to anchor[-69.33673104900534,-35.28076020732763]. Published original site point predates2013container replacement: exact replacement centroid offset estimated15m and assumed east-west heading uncertainty180degrees. Independent256m129x129field/16641heights/2originaltiles/datum1378.0697m fixed before floor.2m/pierbase-.6..+.2m/shellbottom.35m/roof2.941m. Original unmasked field personally inspected. Original grade partly obscures lower support piers and varies underframe exposure along the long shell. Whole container body, roof, cargo doors and service entry remain visible. No original field/frame/floor/section fitting; grade and vertical registration approximate."
+    "notes": "The undated bounded geographic preview is consistent with the archived original CLF UTM point and the authored east-west nominal outline. The anchor precedes the exact replacement-container location, so the existing estimated 15 m offset uncertainty and unverified heading are retained. The outline is an authored nominal rectangle. Flat placement review verified the transform, ground lifecycle and unload."
   },
   "fidelityReview": {
     "target": "medium-fi",
     "status": "passed",
     "scope": "whole-post2013-40ft-CLF-replacement-container-housing-2018",
-    "notes": "Whole independent post2013 replacement40ft laser housing. Primary operator2015section2.1 binds replacement40ft length and Raman/solid-state laser upgrade. Standard2.438m width/2.591m height assume standard-height ISO container with.4m uncertainty. Exact centroid, heading, door/vent/corrugation/casting/support/closed roof-cover positions and finish explicitly estimated. Three closed service/optical covers are symbolic estimated housings, not surveyed port arrangements. All photographs/figures/plans/diagrams/image-derived descriptions unused. External solar/weather/microwave equipment separate; no whole-CLF-compound or observatory proxy."
+    "notes": "The authored medium-fi exterior represents the openly documented modified 40-foot replacement shelter. The nominal 12.192 m length, assumed standard-height ISO width and height, intact shell, closed entries, underframe and retained roof silhouette read consistently. Roof covers and exterior service details are schematic estimates. The rail and shell now meet cleanly in all four detail levels."
   },
   "imageryReview": {
     "policy": "qualla-public-domain-imagery@1",
@@ -114,20 +301,20 @@
     "status": "passed",
     "method": "primary-facts-only",
     "imageryUsed": false,
-    "evidenceHash": "sha256:6ccc5fdd1901cc5fd974a6a6550dba5b2ae08c732bd1aa57ccb7fe5f28865f42",
+    "evidenceHash": "sha256:b7159088b932ad10b1766b4c7a321ebf579c8dd12e4fe1f1505842540ae670b6",
     "notes": "Whole post2013 forty-foot housing at original published CLF site. Width/height, exact container centroid, heading and exterior service details explicit estimates; no whole-compound or observatory proxy. Every image unused.",
-    "inputHash": "sha256:23b2d2521adc3bb9103b565c64b4e6735b62d76c66db2127747e0e58f28618dc"
+    "inputHash": "sha256:d1d862f8e773a14520bc56883c0ebfd3e1df69ec16b9217bad48879ba58c08a7"
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:ae74a8d232f83a86687f3290e307860e0d1be7aafd5f97e91979aca1e9faf0d0",
+    "recipeHash": "sha256:0596c80778d3b752b786a11dfd9a1c82c1fa7f45739d62f9a357b273db239aeb",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:73643024b14e6417a966469040977cce69ab6d476dc2496d1d3d458b9db445de",
+        "hash": "sha256:277fd5bdad11081f175f13204cf6f03446ab716e29cfe507aa3f967c56edc69f",
         "bytes": 30372,
-        "gzipBytes": 4645,
+        "gzipBytes": 4649,
         "triangles": 312,
         "cpuBytes": 25272,
         "gpuBytes": 25272,
@@ -137,9 +324,9 @@
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:31f1afa3a74b424cb513f7c4e6b598d795d5f506e6f0697c5984b4e3cb49782e",
+        "hash": "sha256:1581df8bbc5c7d14a22d3944aeba4e84b11e84334ebd4af2e04bc0453dad9ee1",
         "bytes": 41752,
-        "gzipBytes": 6606,
+        "gzipBytes": 6608,
         "triangles": 456,
         "cpuBytes": 36648,
         "gpuBytes": 36648,
@@ -149,9 +336,9 @@
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:2fb22aca49377d098778b39f925b72ced1eb594ef13295a0e0eb41e67c6f5d2e",
+        "hash": "sha256:8dd7f5543f205da4acbe4fad82e42150846db2347b2ec6684a5e16faebf9db3c",
         "bytes": 101968,
-        "gzipBytes": 14742,
+        "gzipBytes": 14748,
         "triangles": 1224,
         "cpuBytes": 96840,
         "gpuBytes": 96840,
@@ -161,9 +348,9 @@
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:5335e389f159e855f858023dc455edd8086710f4a277a721f25af3ce308c28d6",
+        "hash": "sha256:f2c8039f26221525627a850856a78698c744141cf40e7e2d9a5cde22e44aca15",
         "bytes": 145036,
-        "gzipBytes": 21402,
+        "gzipBytes": 21408,
         "triangles": 1776,
         "cpuBytes": 139896,
         "gpuBytes": 139896,
@@ -173,30 +360,92 @@
     ]
   },
   "validation": {
-    "completed": true,
     "exactSourceRegeneration": true,
-    "assetInspectVerified": true,
+    "runtimeImportVerified": true,
     "mediumFiAudit": "passed without findings",
-    "currentFramesInspected": 37,
     "activePlacement": "auger-central-laser-shelter",
-    "storyAnnotation": "linked-and-repeat-verified",
-    "sceneValidation": true,
-    "simulationTicks": 30,
-    "stateHash": "sha256:cd46f137a22d8dcba7d528bf573cb7aa4250a3428370d0ddbd50b72018b89533",
-    "sharedCaptureScope": "Whole post2013 replacement40ft CLF housing with full shell/roof/underfloor/closed doors/underframe/supports. External CLF equipment and remaining observatory members separate; parent unfinished.",
-    "viewingDate": "2018-08-31",
-    "historicalDatePlacementVerified": true,
-    "storySyncGroup": "auger-clf",
-    "storySyncChanged": 1,
-    "storyRepeatChanged": 0,
-    "storyIntegrityVerified": true,
-    "originalFieldViewsInspected": 1
+    "portableReplayStateHash": "sha256:cd46f137a22d8dcba7d528bf573cb7aa4250a3428370d0ddbd50b72018b89533",
+    "currentFramesInspected": 37,
+    "geometry": [
+      {
+        "name": "source",
+        "hash": "sha256:6ac881ded1eaf3c5f389e2850f6aaf0adac24fff76206d14604d76a520a3fd32",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 4
+      },
+      {
+        "name": "import",
+        "hash": "sha256:85926f0e148733796ad8c0371e9a389c0b85600a6bcb2edf940a2eef31708d5b",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 4
+      },
+      {
+        "name": "skyline",
+        "hash": "sha256:277fd5bdad11081f175f13204cf6f03446ab716e29cfe507aa3f967c56edc69f",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      },
+      {
+        "name": "district",
+        "hash": "sha256:1581df8bbc5c7d14a22d3944aeba4e84b11e84334ebd4af2e04bc0453dad9ee1",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      },
+      {
+        "name": "street",
+        "hash": "sha256:8dd7f5543f205da4acbe4fad82e42150846db2347b2ec6684a5e16faebf9db3c",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      },
+      {
+        "name": "closeup",
+        "hash": "sha256:f2c8039f26221525627a850856a78698c744141cf40e7e2d9a5cde22e44aca15",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      }
+    ],
+    "sourceGeometryReviewHash": "sha256:6f13492442ac70832fe57f6499103fa6339bbce4e207bb9069d6be81e53a4286"
   },
   "limitations": [
     "Whole post2013 replacement40ft laser housing. Primary written upgrade establishes40ft length, separate laser room and Raman receiver. Nominal12.192m length;2.438m width/2.591m height assume standard-height ISO container, not surveyed high-cube exclusion. Site point is published CLF UTM19South469378,6095769; exact container centroid offset and heading unverified. Authored nominal rectangle is NOT a native mapped footprint. Heading0 is an explicit visualization estimate; exterior doors, corrugation, closed rooftop service/optical covers, finish and support piers estimated. No photos, figures, plans, diagrams or image-derived descriptions used. Whole housing only; external solar array/weather station/microwave equipment and other observatory structures separate.",
     "Whole40ft replacement housing, all four walls/full closed roof/underfloor/closed cargo doors/service door retained. Standard2.438m width and2.591m height explicitly assumed, with .4m height/width uncertainty. Nominal40ft length12.192m follows written container class; actual modified shell dimensions unsurveyed.",
     "Published original CLF UTM point establishes the site, not the exact2013replacement housing centroid. Estimated15m site-to-container offset uncertainty and180degree heading uncertainty. Original independent256m129x129 source field fixed before floor.2m/pier top.2m/body bottom.35m/roof2.941m. Field/frame/floor/sections never cut, masked, flattened, refetched, reframed or refitted.",
     "Door/vent/corrugation/corner-casting/closed optical-service cover positions, sizes and finish are explicit component estimates with1.5m placement uncertainty. Three closed roof covers symbolize service/vertical/steered/receiver access and do not assert measured optical-port layout or operating mechanisms. No visible laser beam or reconstructed hidden laser/thermal/receiver optics.",
-    "This is the whole independent replacement housing, not an exhaustive CLF compound: external solar/battery/weather/microwave equipment and observatory array remain separate. Every photograph/figure/diagram/plan/image-derived description unused; no cleared current exterior photograph. Approximate2018phase, vertical registration and exact grade contact unverified."
-  ]
+    "This is the whole independent replacement housing, not an exhaustive CLF compound: external solar/battery/weather/microwave equipment and observatory array remain separate. Every photograph/figure/diagram/plan/image-derived description unused; no cleared current exterior photograph. Approximate2018phase, vertical registration and exact grade contact unverified.",
+    "Approval covers the independently modeled replacement housing at preview accuracy. Field equipment and the documented adjacent concrete pad extension are outside this housing model. Actual door and optical-cover arrangement and finish remain unverified."
+  ],
+  "sourceReview": {
+    "reviewedOn": "2026-12-17",
+    "references": [
+      {
+        "title": "NSF award 1102768, Central Laser Facility outcomes",
+        "author": "National Science Foundation / award investigator",
+        "url": "https://scixplorer.org/abs/2011nsf....1102768W/abstract?ads_compat=1&fromADS=true",
+        "rightsUrl": "https://www.nsf.gov/funding/award-search",
+        "allowedUse": "Public-domain NSF award information and abstract",
+        "usage": "Written evidence for replacing the shelter with a newer modified 40-foot shipping container. Service details, finish and exact placement remain estimates."
+      },
+      {
+        "title": "Published Central Laser Facility site coordinate record",
+        "author": "Pierre Auger Observatory researchers",
+        "url": "https://www.le.infn.it/~lorenzo/allow_listing/thesis_mimmo_221205.pdf",
+        "allowedUse": "Published numerical fact only",
+        "usage": "The archived numerical footnote gives the original CLF site point, UTM zone 19 South, 469378 E and 6095769 N. It predates the replacement shelter."
+      },
+      {
+        "title": "Mapzen/Terrarium elevation dataset, Argentina land tiles",
+        "author": "Mapzen / Tilezen; original NASA and USGS SRTM elevation data",
+        "url": "https://github.com/tilezen/joerd/blob/master/docs/data-sources.md#what-is-sourced-at-what-zooms",
+        "rightsUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "allowedUse": "Public-domain SRTM source elevation",
+        "usage": "Review of the existing source-local heightfield assembled from attributed tiles. Delivered zoom-15 pixel spacing oversamples the nominal 30 m source terrain."
+      }
+    ]
+  }
 }

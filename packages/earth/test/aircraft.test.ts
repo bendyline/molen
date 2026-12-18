@@ -445,7 +445,7 @@ describe('earth aircraft', () => {
   });
   it('lists the flyable types in the entities pack', () => {
     const aircraft = EarthAircraft.typeIds(ENTITY_TYPES);
-    expect(aircraft).toHaveLength(54);
+    expect(aircraft).toHaveLength(55);
     expect(aircraft).toEqual(
       expect.arrayContaining([
         P51,
@@ -454,9 +454,30 @@ describe('earth aircraft', () => {
         'molen.entities.aircraft.mv_22b',
         'molen.entities.aircraft.av_8b',
         'molen.entities.aircraft.f_16b',
+        'molen.entities.aircraft.santas_sleigh',
       ]),
     );
     expect(EarthVehicles.typeIds(ENTITY_TYPES)).toContain('molen.entities.vehicle.sedan');
+  });
+
+  it('starts the sleigh in a stationary hover when launched with zero speed', () => {
+    const { aircraft, vehicles, fly } = setup();
+    const id = aircraft.spawn('molen.entities.aircraft.santas_sleigh', {
+      position: [0, 100, 0],
+      heading: 0,
+      airborne: { speed: 0 },
+    });
+    expect(aircraft.board(id)).toBe(true);
+    fly(1);
+    expect(aircraft.status()).toMatchObject({
+      airspeed: 0,
+      grounded: false,
+      stalled: false,
+      gearDown: true,
+    });
+    expect(aircraft.position).toEqual([0, 100, 0]);
+    aircraft.dispose();
+    vehicles.dispose();
   });
 
   it('starts a P-51 in flight along the requested compass heading', () => {

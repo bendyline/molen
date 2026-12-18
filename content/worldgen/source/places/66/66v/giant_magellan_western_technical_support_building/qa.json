@@ -1,43 +1,137 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.giant_magellan_western_technical_support_building",
-  "status": "completed",
-  "reviewedOn": "2026-11-03",
-  "reviewedBy": "Codex",
-  "inputHash": "sha256:24637bf6f112e4048d9052a9163910263e54a67e4c61ad59825fc5dbc11b64a8",
-  "sourceHash": "sha256:7525ba514f1679500ff892919eaff85016ec495e89b9bacd0f522937b6961a87",
-  "runtimeHash": "sha256:be84292389c596460eb85716c01e300331ca604a53dd9a2eb6d245799c94f032",
+  "inputHash": "sha256:e8ca1637980b3a6a291182162d9bbe2a69bc2889550b9d362048839dfb84bdd3",
+  "sourceHash": "sha256:08d274a74fc2bd9a8aa723f8b2e6312a550a16e957819bfbe3b88c469837e72c",
+  "runtimeHash": "sha256:ca83b6ad305345dc6a06e40a48eefe96c5dc134f34eb2803e098849525df0cdd",
+  "reviewedOn": "2026-12-17",
+  "captureReportHash": "sha256:1a6f0f0e391eaaf8f35f0238205461b0e49b0d108861c3a3e100fbbbd1cc017c",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:e0b72d607aa753611b62c6e70763348f255ed749b38236598ec3460250f9e3db",
+    "inputHash": "sha256:e8ca1637980b3a6a291182162d9bbe2a69bc2889550b9d362048839dfb84bdd3",
+    "captureReportHash": "sha256:1a6f0f0e391eaaf8f35f0238205461b0e49b0d108861c3a3e100fbbbd1cc017c",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
       "shots/turntable/angle_3.png",
+      "shots/higher-side-entrance-and-grade.png",
       "shots/whole-native-outline-estimated-modular-exterior.png",
       "shots/whole-opposite-facade-and-original-returns.png"
     ],
-    "notes": "Personally inspected all7currentportableframes. Whole original4corner body, all returns, closed walls/roof, shallow pitched roof and end closures, estimated1storeys, modular window rows, one closed entry/canopy/step and continuous retaining base. Whole front/end/opposite review poses show the source silhouette without major clipping or missing surfaces. Floor/window/finish/roof census is an original estimate, not a photographic match."
+    "inspectedFrameHashes": [
+      {
+        "path": "preview.png",
+        "hash": "sha256:b44541b2dff2356e165f453305140d1a764e93aae1094f9355189ff8aeb01d33"
+      },
+      {
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:e9bc874e69bd9a309396ae8944c5686f49171280ea143825c23e990388139ab5"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:3d90f52e901c514541d313e84d40162d63bb3ede43462d4a5a2b1fb0a57509dd"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:56509a099394123b85556e008d6c53d50f9bdf62257a5455c5cb76209f1d8b76"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:0f05160b142e2e23b3d19c6bb3334ef3800f1864111386f9dc98aae69b570544"
+      },
+      {
+        "path": "shots/higher-side-entrance-and-grade.png",
+        "hash": "sha256:39aebc201285d51c94f2212e9cd3e0a9c7539502a0aeb9d92cb52787fe41b496"
+      },
+      {
+        "path": "shots/whole-native-outline-estimated-modular-exterior.png",
+        "hash": "sha256:b44541b2dff2356e165f453305140d1a764e93aae1094f9355189ff8aeb01d33"
+      },
+      {
+        "path": "shots/whole-opposite-facade-and-original-returns.png",
+        "hash": "sha256:deb49b8b7650ab6bcb7522ba290a0d4a17aa94fdde4100b02d32bfa3136a60ce"
+      }
+    ],
+    "notes": "Opened the lit preview, four rotations and three authored portable views. The turntable faces show aligned individual panes, the closed gable ends and the new entry on a long side. Both whole views fit the compact rectangular body. The flat stage partly covers the short approach, which is visible in the ungrounded and source-terrain views. The wider reverse view was opened again after its framing change.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=giant_magellan_western_technical_support_building --reflections --antialias --fit-shadows"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:3cb74b68c1d4ac97466bbf865e21efedc97e6a3f34d3facf863ee7f15fdbd0e8",
+    "inputHash": "sha256:e8ca1637980b3a6a291182162d9bbe2a69bc2889550b9d362048839dfb84bdd3",
+    "captureReportHash": "sha256:8c835a1d6ba0db0ca9b373ac7f91b9b1551aeae4efdeb823b5e7efa6a7596772",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
       "shots/shared/angle-2.png",
       "shots/shared/angle-3.png",
+      "shots/shared/higher-side-entrance-and-grade.png",
       "shots/shared/whole-native-outline-estimated-modular-exterior.png",
       "shots/shared/whole-opposite-facade-and-original-returns.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Personally inspected all7currentshared-materialframes and flat geographic placement. Light painted panels, dark closed panes, estimated physical frames/joints, corrugated roof and concrete base retain coherent shared bindings. Source concave returns and full perimeter remain intact; no neighboring building loaded/substituted. Flat shared fixture is not a historic-ground proof."
+    "inspectedFrameHashes": [
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:a2b868b802429b6945a5578c208b83b233adaa3fa52b53fae233a41db94e98bb"
+      },
+      {
+        "path": "shots/shared/angle-1.png",
+        "hash": "sha256:f7217ba6d3d62296c745bd90265f042ac6a25f7fdf28994b593c5b2c51310084"
+      },
+      {
+        "path": "shots/shared/angle-2.png",
+        "hash": "sha256:717f74da878bee974169e664aac274659bef44f28d61a3f8a0852def9065a8c8"
+      },
+      {
+        "path": "shots/shared/angle-3.png",
+        "hash": "sha256:ad04faa84d111ca822e1c6c1775b11ec3fcca4e375c87d28cd8227960f422b5b"
+      },
+      {
+        "path": "shots/shared/higher-side-entrance-and-grade.png",
+        "hash": "sha256:11b956555101e3d6d7cbf2a366ccc6a5139081ddb4114494a89c1ec4fe760ffb"
+      },
+      {
+        "path": "shots/shared/whole-native-outline-estimated-modular-exterior.png",
+        "hash": "sha256:227a72b232f79b7ab6d377e533f5c02c19462abd54d21ef8c5a7af965f7f2581"
+      },
+      {
+        "path": "shots/shared/whole-opposite-facade-and-original-returns.png",
+        "hash": "sha256:e54febbbf467e8c279f41562e1eb2a027f30a9e9fadcb1291ce0e0bd4062c4ef"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:891e2eeaf95819efd2e2485810164c348664addb7558c6d0535674ad682f58a1"
+      }
+    ],
+    "notes": "Opened four shared-material rotations, the entrance detail, both authored whole views and the north-up plot. The canopy clears both neighboring window frames and the door retains daylight separation above the tread. The updated reverse view includes the complete concrete base. The north-up roof is aligned to the retained polygon, and targeted eviction restores the flat stage.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=giant_magellan_western_technical_support_building --reflections --adaptive-clipping --target-only --bounded-placement --viewing-date=2023-12-31",
+    "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+    "materialGraphs": {
+      "matgraph:molen.worldgen.material.metal_painted": {
+        "path": "materials/metal_painted.matgraph.json",
+        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+      },
+      "matgraph:molen.worldgen.material.metal_corrugated": {
+        "path": "materials/metal_corrugated.matgraph.json",
+        "hash": "sha256:f2d0648da95df58305679176365fd55b9656f3666312eea610394737e1c5001f"
+      },
+      "matgraph:molen.worldgen.material.concrete_plain": {
+        "path": "materials/concrete_plain.matgraph.json",
+        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
+      }
+    },
+    "placementHash": "sha256:4e9c96e69879ce277f093d8d81ef9f9b3513751563285b02ae0b681747427ce6",
+    "colorReview": {
+      "status": "passed",
+      "notes": "Light cream painted panels, gray-green corrugated roof, blue-gray glass and neutral warm-gray concrete read clearly under both lighting directions. Roughness differences remain visible in the shared shadow transitions. Palette and finish selections are generic estimates."
+    }
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:502ee5212a59bb277e1ff33b41bbcaa456c45d6a09da62868fb92d9cb537d240",
+    "inputHash": "sha256:e8ca1637980b3a6a291182162d9bbe2a69bc2889550b9d362048839dfb84bdd3",
+    "captureReportHash": "sha256:06c2c0f129e769aa9ef4cbb8d37fa2f51bac186a00daf33395f6626b0ba3fc78",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -52,6 +146,7 @@
       "medium-fi/skyline-late-economy.png",
       "medium-fi/skyline-late-high.png",
       "medium-fi/silhouette.png",
+      "medium-fi/higher-side-entrance-and-grade.png",
       "medium-fi/whole-native-outline-estimated-modular-exterior.png",
       "medium-fi/whole-opposite-facade-and-original-returns.png",
       "medium-fi/whole-support-building-skyline.png",
@@ -63,139 +158,270 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Personally inspected all23currentcontextframes: noon/late economy/high, silhouette, both whole poses, fourLODs and transitions. Whole source body/returns and closed roof retained at92/140/416/536triangles. Far window bands simplify to individual panes and physical frames/joints/mullions at nearer levels. No missing main roof/return in whole views; synthetic neighbors are context only."
+    "inspectedFrameHashes": [
+      {
+        "path": "medium-fi/street-noon-economy.png",
+        "hash": "sha256:1e6dadd0d66f7e23921b44f72a8a43172f130cebc2576b328296716b3a052aa5"
+      },
+      {
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:eddbbe6394d25e92351160a642978d869d5ec5bddd71e3496cb149c7d23d5188"
+      },
+      {
+        "path": "medium-fi/street-late-economy.png",
+        "hash": "sha256:fb9a8a66f1bdf682daf70a4b607f04f596f401115fba47e294c69e54288fad59"
+      },
+      {
+        "path": "medium-fi/street-late-high.png",
+        "hash": "sha256:c309dd783e87975cb3ec291b9c39677b3269da9c48ba2cb4896fb62be5a2f206"
+      },
+      {
+        "path": "medium-fi/block-noon-economy.png",
+        "hash": "sha256:e67bad4a47f9650c3161090dacc6309e9fd5a71f7ecdc0929c0d65041509c86d"
+      },
+      {
+        "path": "medium-fi/block-noon-high.png",
+        "hash": "sha256:9b009095e77269677b48424d5a7f54e8dc23697795db7afe08621d818a1cf2d2"
+      },
+      {
+        "path": "medium-fi/block-late-economy.png",
+        "hash": "sha256:7fcba7588e5a3ed85f4017386d005952be6ac61bbf189c5afff0e68bb5184ce7"
+      },
+      {
+        "path": "medium-fi/block-late-high.png",
+        "hash": "sha256:0d7444ad1687c83100d3230d05b6c6ae666e7c54d34bc1cf6c2547d2df51dee5"
+      },
+      {
+        "path": "medium-fi/skyline-noon-economy.png",
+        "hash": "sha256:d4172263003c0d458ca8a0923331fb3585cc469d7566861fbc900a75ff8d7131"
+      },
+      {
+        "path": "medium-fi/skyline-noon-high.png",
+        "hash": "sha256:a810be08b647767b8a809a04e64a37d198af6df613b23c9305350aab0ab5bf04"
+      },
+      {
+        "path": "medium-fi/skyline-late-economy.png",
+        "hash": "sha256:accdac3ccb6ece6389a64d32213e4b709b7c5c393bce2a42c0833947d484d9c5"
+      },
+      {
+        "path": "medium-fi/skyline-late-high.png",
+        "hash": "sha256:052279d45a73b6803d968278a2a6dfb6016683b6bca2af0d28d9bf9a7f11d1e8"
+      },
+      {
+        "path": "medium-fi/silhouette.png",
+        "hash": "sha256:56afb8c45b1cbe7a66ffb2ccabaf2655a7474fb8d31c4638790f7db02bcfafe8"
+      },
+      {
+        "path": "medium-fi/higher-side-entrance-and-grade.png",
+        "hash": "sha256:ac7f932ea29f90fe30ed641b6b20591a84250f5453b0bab2780586cb9cbe714d"
+      },
+      {
+        "path": "medium-fi/whole-native-outline-estimated-modular-exterior.png",
+        "hash": "sha256:9a026cd055e3025986c0a93741b57522a5e62a9520731e8a9b5f47091b97e81d"
+      },
+      {
+        "path": "medium-fi/whole-opposite-facade-and-original-returns.png",
+        "hash": "sha256:538260d511a1eb36e851c2c5d6328615477ffd86e72c0c6757db763d859f2598"
+      },
+      {
+        "path": "medium-fi/whole-support-building-skyline.png",
+        "hash": "sha256:ae0bc8dc0084e6d2ac3792f724a76010efc325b1fbf96e987329357de1afa163"
+      },
+      {
+        "path": "medium-fi/whole-support-building-district.png",
+        "hash": "sha256:97dad3976965b1e58a8fd1e95b1be1741f663ead8191ec089582bfcc0b17d683"
+      },
+      {
+        "path": "medium-fi/whole-support-building-street.png",
+        "hash": "sha256:37480bf2dfddaa63837579b126239f811f07774bf79592b5e900d5e9d56b4f20"
+      },
+      {
+        "path": "medium-fi/whole-support-building-closeup.png",
+        "hash": "sha256:9a026cd055e3025986c0a93741b57522a5e62a9520731e8a9b5f47091b97e81d"
+      },
+      {
+        "path": "medium-fi/transition-skyline.png",
+        "hash": "sha256:92425307e826f6c74974227334c7f8acfbe2c5622552adaa4a869b916a573d7f"
+      },
+      {
+        "path": "medium-fi/transition-district.png",
+        "hash": "sha256:9b009095e77269677b48424d5a7f54e8dc23697795db7afe08621d818a1cf2d2"
+      },
+      {
+        "path": "medium-fi/transition-street.png",
+        "hash": "sha256:4738c1a4d8df108b50132de4dfbc365dd9da057c915b4c3799424cd2d2facff4"
+      },
+      {
+        "path": "medium-fi/transition-closeup.png",
+        "hash": "sha256:a16a99022172390f7b5cad779774fee4b03f947e8bcfd56060ec9baf1d8382c7"
+      }
+    ],
+    "notes": "Opened all 24 medium-fi views. The two entry-side panes and the short return stay individual at block and skyline distances, with the canopy added at district and frames at street. The direct approach view shows both rises entering the slope. The revised reverse view preserves the full lower corner and the contrasting shallow roof.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=giant_magellan_western_technical_support_building"
   },
-  "captureReportHash": "sha256:e0b72d607aa753611b62c6e70763348f255ed749b38236598ec3460250f9e3db",
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The retained four-corner numerical footprint and one qualifying June 2023 height observation support its full outline and coarse 5 m relative height. The single-storey pitched mass, openings, canopy and new two-rise approach remain explicit estimates. The original mapped construction area establishes the broader context for the technical building."
+  },
   "geographicReview": {
     "status": "passed",
+    "inputHash": "sha256:e8ca1637980b3a6a291182162d9bbe2a69bc2889550b9d362048839dfb84bdd3",
+    "placementId": "giant.magellan.western.technical.support.building",
     "placementHash": "sha256:4e9c96e69879ce277f093d8d81ef9f9b3513751563285b02ae0b681747427ce6",
+    "viewingDate": "2023-12-31",
     "mapGeometryHash": "sha256:314d0c0d9c5d5b8e7d9e40705905ac4547ad7613bc0b48f3da278bb7e5945653",
+    "approximateGeographicPreview": true,
+    "groundContactVerified": false,
+    "notes": "The dated placement selects the intended independent building in the technical support site context. The original anchor, heading and historical 2023 interval agree with the retained footprint. The default and 2024-01-01 exclude it. Operation at the site scale is documented. The individual building function, ramp alignment and exact historical terrace remain unknown.",
     "terrain": {
       "path": "terrain-grid.json",
       "hash": "sha256:c01722de5b8bc3d428596041fb31162a033ba983db3921c086304e4e077c57f1",
       "descriptorHash": "sha256:6fcd9d36afad95d3e5974cc020e1b35f9b7eb5cf2446ac35e529b15db1aae28d",
       "heightfieldHash": "sha256:69632e364d5f1cd5366932eefb30038293b20ed08fb14682cd00c190af3e093a",
-      "sourceFieldUnchanged": true,
-      "originalSpatialFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
+      "sourcePixelGroundSpacing": 4.176310309451217,
+      "stepMeters": 2,
       "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 2,
       "datumElevationMeters": 2431.2395,
       "absoluteHeightRangeMeters": [
         2405.9701,
         2470.8068
       ],
-      "heightmapRoundTripMaxErrorMeters": 0.0005131452562636696,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
       "gradeApproximate": true,
       "verticalRegistrationVerified": false,
-      "observedSourceGrade": "Whole building, roof/returns, estimated window rows and entry remain visible on the personally inspected unchanged original hill field. Retaining base has varying exposure, especially on the downhill/end sides, and enters source ground elsewhere. Initial corner-based floor1.3533m and foundation bottom-1.9558m retained; estimated terrace, not a verified historic platform. Exact cut/fill and grade tie remain unknown. No masking, ground cutout, flattening, relocation or field/frame/floor/section refit."
-    },
-    "groundContactVerified": false,
-    "approximateGeographicPreview": true,
-    "notes": "Full original Google-via-OvertureWKB outline retained around[-70.68645775,-29.0500034], source long-edge heading2.8782356740087818radians. SS1membership inferred from original cluster and operator written relative location; no exact68/24room or operational room/function identity assigned. Own256m129x129originalfield/2rawtiles fixed before floor and sections; datum2431.2395m. Whole building, roof/returns, estimated window rows and entry remain visible on the personally inspected unchanged original hill field. Retaining base has varying exposure, especially on the downhill/end sides, and enters source ground elsewhere. Initial corner-based floor1.3533m and foundation bottom-1.9558m retained; estimated terrace, not a verified historic platform. Exact cut/fill and grade tie remain unknown. No masking, ground cutout, flattening, relocation or field/frame/floor/section refit."
-  },
-  "fidelityReview": {
-    "target": "medium-fi",
-    "status": "passed",
-    "scope": "Whole independent original 4-corner west building at the inferred GMTtechnical SS1 support site. Exact room/function/floor census and historical surface detail are estimates. Other buildings, support sites and actual summit works remain separate; no operating-enclosure or whole-project proxy.",
-    "notes": "Whole independently mapped support body with1qualified original2023numerical observations and5m learned median relative height; not a survey. 1storeys, exact function, all openings, window counts, shallow pitched roof, light modular panel/gray metal finish, minor fittings and retaining terrace are explicit estimates. Nominal3m height/10m horizontal allowances are not measured error bounds, with no Chile-specific performance claim. Other support bodies/actual summit remain separate; no unbuilt operating enclosure or whole-project proxy."
-  },
-  "imageryReview": {
-    "policy": "qualla-public-domain-imagery@1",
-    "status": "not-used",
-    "imageryUsed": false,
-    "scope": "no-reference-imagery-used",
-    "notes": "Qualla-first27candidatefamilies; one metadata conflict excluded with all appearance imagery. No photographs/figures/diagrams/plans/CAD/map images/image-derived descriptions or photographic textures adopted. Original attributed GoogleCC-BY4numerical building/relative-height data, primary operator written facts and open elevation only."
-  },
-  "primaryFactsReview": {
-    "status": "passed",
-    "method": "primary-facts-only",
-    "imageryUsed": false,
-    "evidenceHash": "sha256:62efacec9f94bb146c04f3807d34c49eaab818f639dc44128814106c8f1d0538",
-    "notes": "Whole original Google-via-Overture outline and qualified original2023learned height retained. SS1membership inferred from operator relative location and source cluster; individual function, floor/roof/facade and historic grade explicit estimates. No unbuilt operating enclosure or whole-project proxy.",
-    "inputHash": "sha256:24637bf6f112e4048d9052a9163910263e54a67e4c61ad59825fc5dbc11b64a8"
+      "observedSourceGrade": "The retained 2 m grid interpolates approximately 4.18 m source samples. Wall perimeter grade lies about -1.21 to +1.10 m relative to the local datum. Its foundation spans -1.96 to +1.35 m. The old generic threshold was about 1.88 m above the sampled edge. The new higher-side approach uses two approximately 0.178 m risers at 1.80 m width. The source-grade comparison shows both tread surfaces exposed and the solid footing supported."
+    }
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:332f476bf6ea8557a6d821b9747c5c530f1258a1d6ccb340d43cb82a7f55cd62",
+    "recipeHash": "sha256:0ef0ae502b9501a64f7b6ae89bd579f71d52e8611ea143ac6b5f48a0f6615ea5",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:1f88f0777d8801edc9a303b844654a84ee00a8060557d3caa1ec90b2635a5d9b",
-        "bytes": 12720,
-        "gzipBytes": 2716,
-        "triangles": 92,
-        "cpuBytes": 7680,
-        "gpuBytes": 7680,
+        "hash": "sha256:664eb4688c0884795e99a1c8e6858a2da2599721b44441cc157d166af048b118",
+        "bytes": 11248,
+        "gzipBytes": 2414,
+        "triangles": 76,
+        "cpuBytes": 6216,
+        "gpuBytes": 6216,
         "errorMeters": 1.2,
         "drawCalls": 4
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:a6efbd9210d8d6dd1a45a5e1ad913f2b26b75bba253b03c212c42e885219f6fe",
-        "bytes": 16688,
-        "gzipBytes": 3553,
-        "triangles": 140,
-        "cpuBytes": 11640,
-        "gpuBytes": 11640,
+        "hash": "sha256:4560abc70d28b1307fed6242745b873872b55eaf4d8bba245944fa31ec05daf3",
+        "bytes": 18248,
+        "gzipBytes": 3689,
+        "triangles": 160,
+        "cpuBytes": 13200,
+        "gpuBytes": 13200,
         "errorMeters": 0.45,
         "drawCalls": 4
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:1accd506143f11c57cfa055a668b670eb2646ed7d78f336aec86fb001e62ee20",
-        "bytes": 36860,
-        "gzipBytes": 7189,
-        "triangles": 416,
-        "cpuBytes": 31800,
-        "gpuBytes": 31800,
+        "hash": "sha256:3898a2c13df4054b093c01ec194a74bc728c8452552957e806519c054d786755",
+        "bytes": 41872,
+        "gzipBytes": 7886,
+        "triangles": 484,
+        "cpuBytes": 36816,
+        "gpuBytes": 36816,
         "errorMeters": 0.08,
         "drawCalls": 4
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:ab6448ce38555371794a2b001749056ea70a7fe8364a9bbec9b871824e092026",
-        "bytes": 46652,
-        "gzipBytes": 9024,
-        "triangles": 536,
-        "cpuBytes": 41592,
-        "gpuBytes": 41592,
+        "hash": "sha256:8e82ef1ce4b09350d7383b8a06034e3de6daec7c819aa3c4d14072df7087f306",
+        "bytes": 53688,
+        "gzipBytes": 10156,
+        "triangles": 628,
+        "cpuBytes": 48624,
+        "gpuBytes": 48624,
         "errorMeters": 0.001,
         "drawCalls": 4
       }
+    ],
+    "initialBytes": 29496
+  },
+  "geometryValidation": {
+    "status": "passed",
+    "inputHash": "sha256:e8ca1637980b3a6a291182162d9bbe2a69bc2889550b9d362048839dfb84bdd3",
+    "results": [
+      {
+        "name": "source",
+        "hash": "sha256:08d274a74fc2bd9a8aa723f8b2e6312a550a16e957819bfbe3b88c469837e72c",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": [
+          "Canonical metal_painted fallback",
+          "Canonical metal_corrugated fallback",
+          "Canonical concrete_plain fallback"
+        ]
+      },
+      {
+        "name": "import",
+        "hash": "sha256:ca83b6ad305345dc6a06e40a48eefe96c5dc134f34eb2803e098849525df0cdd",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": [
+          "Canonical metal_painted fallback",
+          "Canonical metal_corrugated fallback",
+          "Canonical concrete_plain fallback"
+        ]
+      },
+      {
+        "name": "skyline",
+        "hash": "sha256:664eb4688c0884795e99a1c8e6858a2da2599721b44441cc157d166af048b118",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": []
+      },
+      {
+        "name": "district",
+        "hash": "sha256:4560abc70d28b1307fed6242745b873872b55eaf4d8bba245944fa31ec05daf3",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": []
+      },
+      {
+        "name": "street",
+        "hash": "sha256:3898a2c13df4054b093c01ec194a74bc728c8452552957e806519c054d786755",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": []
+      },
+      {
+        "name": "closeup",
+        "hash": "sha256:8e82ef1ce4b09350d7383b8a06034e3de6daec7c819aa3c4d14072df7087f306",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": []
+      }
     ]
   },
-  "validation": {
-    "completed": true,
-    "exactSourceRegeneration": true,
-    "assetInspectVerified": true,
-    "mediumFiAudit": "passed without findings",
-    "currentFramesInspected": 37,
-    "activePlacement": "giant.magellan.western.technical.support.building",
-    "storyAnnotation": "linked-and-repeat-verified",
-    "sceneValidation": true,
-    "simulationTicks": 30,
-    "stateHash": "sha256:6067f9acd2f19c12f09b288463ba0e94a7c9e399171fafe8e5d72ef999ac1cd2",
-    "sharedCaptureScope": "whole-independent-original-4-corner-GMT-western-technical-support-building",
-    "viewingDate": "2023-12-31",
-    "historicalDatePlacementVerified": true,
-    "storySyncGroup": "giant-magellan-western-technical-support-building",
-    "storySyncChanged": 1,
-    "storyWritesThisAuthoringPass": 1,
-    "storyRepeatChanged": 0,
-    "storyIntegrityVerified": true,
-    "originalFieldViewsInspected": 1,
-    "validationGroups": 3,
-    "currentPassingMeshRays": 16,
-    "preAcceptanceDiagnosticMeshRays": 0,
-    "actualMeshRays": 16
+  "imageryReview": {
+    "policy": "qualla-public-domain-imagery@1",
+    "status": "not-used",
+    "imageryUsed": false,
+    "scope": "no-reference-imagery-used",
+    "notes": "Used original ODbL Overture building geometry, CC BY 4.0 upstream Google numerical data, the openly licensed numerical Temporal band, attributed Terrarium terrain, a retained ODbL OSM context boundary and published operator text facts. No photograph, rendered map, drawing or figure contributed."
+  },
+  "primaryFactsReview": {
+    "status": "needs-review",
+    "method": "primary-facts-only",
+    "imageryUsed": false,
+    "inputHash": "sha256:e8ca1637980b3a6a291182162d9bbe2a69bc2889550b9d362048839dfb84bdd3",
+    "evidenceHash": "sha256:58ee85d2c4aede43feabace0e27ba851abfaf27e557b5a7d31c5acc7adb33836",
+    "localSourceFacts": "passed",
+    "notes": "Decoded all four native WKB corners and reproduced the tentative 5 m estimate from the single qualifying June 2023 sample. OSM construction-area way 828285596 establishes technical support site context at the documented location. The separate Qualla archive inventory remains qualla-search-stale.",
+    "quallaInventoryStatus": {
+      "status": "needs-review",
+      "reason": "qualla-search-stale"
+    }
   },
   "limitations": [
     "Whole independent original 4-corner west building at the inferred GMTtechnical SS1 support site. Exact room/function/floor census and historical surface detail are estimates. Other buildings, support sites and actual summit works remain separate; no operating-enclosure or whole-project proxy. Full original Google-via-OvertureWKB outline fixed before own source field/floor/sections. 1 qualified original2023height observations, median5m; learned relative height, not survey. Provider score is not a probability. Every appearance image unused after Qualla-first screening.",
@@ -204,6 +430,7 @@
     "Original low/upper native corner source grade selected a first-pass floor1.3533m and foundation bottom-1.9558m before geometry. This is a nominal terrace/retaining-base reconstruction from coarse source ground, not an observed historic floor. The actual engineered cut/fill and exact ground datum are unavailable.",
     "Own original256m129x129source field and rawtiles frozen before floors/mainsections. No masking, flattening, ground cutout, render-based height change, relocation or source-field/frame refit.",
     "Other buildings, the full personnel/technical sites, actual summit construction and the unbuilt telescope/enclosure remain separate scope. This whole independent support body is not a whole-project proxy.",
-    "Approximate2023appearance based on original numerical observations and later written support-site operational status. Every source photograph/diagram/plan/map image/image-derived description unused; the one Qualla metadata conflict is excluded with all appearance references."
+    "Approximate2023appearance based on original numerical observations and later written support-site operational status. Every source photograph/diagram/plan/map image/image-derived description unused; the one Qualla metadata conflict is excluded with all appearance references.",
+    "The higher-side estimated doorway uses a solid concrete approach with two rises to the retained terrain. Exact historic access and engineered grading remain unverified."
   ]
 }

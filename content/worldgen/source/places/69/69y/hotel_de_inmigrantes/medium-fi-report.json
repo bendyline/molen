@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
-    "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d"
+    "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67"
   },
-  "sourceHash": "sha256:7678399bbe818617c62e67883bf1b8dd833aa44bf4648c26bf7f18c3391a2067",
-  "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:f960387d2b0bfbf2028e281d0b7c996343c3cae30a23994174b23cbb939fbf50",
+  "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:c1668e3aa8ea7fbdf14fcdf96bb5739213b46d1976c12ee7db265032e58342c3",
-      "bytes": 40064,
-      "gzipBytes": 11391,
-      "triangles": 446,
-      "cpuBytes": 33028,
-      "gpuBytes": 33028,
+      "hash": "sha256:3abc46e2011faa92f10d32371c150ba032b00caeb9bd28cdeecf6a1d57c31b50",
+      "bytes": 38816,
+      "gzipBytes": 11084,
+      "triangles": 430,
+      "cpuBytes": 31780,
+      "gpuBytes": 31780,
       "errorMeters": 2,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:b1a7b78eaf4848ab70e28f3e91956c2b175d571dea8df58928dd7d98e89bbd66",
-      "bytes": 199272,
-      "gzipBytes": 55124,
-      "triangles": 3022,
-      "cpuBytes": 190968,
-      "gpuBytes": 190968,
+      "hash": "sha256:9c7c54d295d202438a9ef197aabef6c67601ba14f4a53f1f06d6a89137f35a79",
+      "bytes": 189092,
+      "gzipBytes": 52455,
+      "triangles": 2862,
+      "cpuBytes": 180792,
+      "gpuBytes": 180792,
       "errorMeters": 0.8,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:710035e2c060e6a9ff7072d6542cb7afdf867d8ee3247767a08512b23d75a5a0",
-      "bytes": 375552,
-      "gzipBytes": 101610,
-      "triangles": 5319,
-      "cpuBytes": 367220,
-      "gpuBytes": 367220,
+      "hash": "sha256:7faeb1ca4deb23f468e0131028db2748fa5b9f65e5cdcc55adf05628167e1d0f",
+      "bytes": 355388,
+      "gzipBytes": 95760,
+      "triangles": 5031,
+      "cpuBytes": 347060,
+      "gpuBytes": 347060,
       "errorMeters": 0.25,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:efa7a5fce93cc707efe699d99334b5a8443340374b62e6fcdd9c36714f091347",
-      "bytes": 772712,
-      "gzipBytes": 190532,
-      "triangles": 10555,
-      "cpuBytes": 764360,
-      "gpuBytes": 764360,
+      "hash": "sha256:50d062746742046aac5b2af2520010e57f70f69dff76e0d0d0a9134e0acab654",
+      "bytes": 730084,
+      "gzipBytes": 181823,
+      "triangles": 9979,
+      "cpuBytes": 721736,
+      "gpuBytes": 721736,
       "errorMeters": 0,
       "drawCalls": 7
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:d57e7a619bb3a7129f078340cca2d139f0af105b88df32ae8e0434dd2812aab1",
+      "hash": "sha256:b4fcce1dd1a85959dd9cab2f916e7117c929ee290458e5c1211b85189bcf8f5a",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
-        "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d",
-        "lodHash": "sha256:efa7a5fce93cc707efe699d99334b5a8443340374b62e6fcdd9c36714f091347",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:50d062746742046aac5b2af2520010e57f70f69dff76e0d0d0a9134e0acab654",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 49565,
+        "triangles": 48989,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
@@ -115,12 +122,12 @@
         },
         "position": [
           48.0916,
-          37.36,
+          35.585,
           83.0392
         ],
         "lookAt": [
           0.0916,
-          22.36,
+          20.585,
           0.0392
         ],
         "graphReads": {
@@ -134,23 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:1e29068473106111824f9c0d13975982d3d4b2b6f39b3c403c0c2a47f0b9374e",
+      "hash": "sha256:95588cb1bfcf552654112d1a2d12cf629f6fa0af2a2f7e6edf911343dbde9ea3",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
-        "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d",
-        "lodHash": "sha256:efa7a5fce93cc707efe699d99334b5a8443340374b62e6fcdd9c36714f091347",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:50d062746742046aac5b2af2520010e57f70f69dff76e0d0d0a9134e0acab654",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49565,
+        "triangles": 48989,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
@@ -158,12 +173,12 @@
         },
         "position": [
           48.0916,
-          37.36,
+          35.585,
           83.0392
         ],
         "lookAt": [
           0.0916,
-          22.36,
+          20.585,
           0.0392
         ],
         "graphReads": {
@@ -177,23 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:088b00db0f3a62555d5cbdca764fb4ea9530550d1c30e66fc90020f29bbcfbf9",
+      "hash": "sha256:6673f5e2276cf11a658e725ec01d1fe225be804c97e46cf07ab82a0f1abd1e26",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
-        "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d",
-        "lodHash": "sha256:efa7a5fce93cc707efe699d99334b5a8443340374b62e6fcdd9c36714f091347",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:50d062746742046aac5b2af2520010e57f70f69dff76e0d0d0a9134e0acab654",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 49565,
+        "triangles": 48989,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
@@ -201,12 +224,12 @@
         },
         "position": [
           48.0916,
-          37.36,
+          35.585,
           83.0392
         ],
         "lookAt": [
           0.0916,
-          22.36,
+          20.585,
           0.0392
         ],
         "graphReads": {
@@ -220,23 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:0891d650794cb546328abffd6f11c439eb352f0fe7f384bbe079eb627b790a72",
+      "hash": "sha256:c32d92c34d883602d39c053bbaefdf1ee342a51127a8a872e2b02aa702c8dd59",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
-        "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d",
-        "lodHash": "sha256:efa7a5fce93cc707efe699d99334b5a8443340374b62e6fcdd9c36714f091347",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:50d062746742046aac5b2af2520010e57f70f69dff76e0d0d0a9134e0acab654",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49565,
+        "triangles": 48989,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
@@ -244,12 +275,12 @@
         },
         "position": [
           48.0916,
-          37.36,
+          35.585,
           83.0392
         ],
         "lookAt": [
           0.0916,
-          22.36,
+          20.585,
           0.0392
         ],
         "graphReads": {
@@ -263,23 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:e0df110c70ac4781454bc3ff1eeddaabb7c9e0cbd045634569cf0ba6a59a18a3",
+      "hash": "sha256:8a483f140753d33a637de1ab852cb1113965dd9f81fd6c9dcabda3a3eefd2852",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
-        "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d",
-        "lodHash": "sha256:b1a7b78eaf4848ab70e28f3e91956c2b175d571dea8df58928dd7d98e89bbd66",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:9c7c54d295d202438a9ef197aabef6c67601ba14f4a53f1f06d6a89137f35a79",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 42032,
+        "triangles": 41872,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
@@ -287,12 +326,12 @@
         },
         "position": [
           97.0916,
-          73.36,
+          71.58500000000001,
           168.0392
         ],
         "lookAt": [
           0.0916,
-          22.36,
+          20.585,
           0.0392
         ],
         "graphReads": {
@@ -306,23 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:7a9a155c68924df45ef3b257ecad7b0e6c22cdbef74e292961bdf2ecde2c05d1",
+      "hash": "sha256:6673b3dfbd164b7c0ed30cea363a564ba3fbfbe067f946e0a09500ae7203d837",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
-        "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d",
-        "lodHash": "sha256:b1a7b78eaf4848ab70e28f3e91956c2b175d571dea8df58928dd7d98e89bbd66",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:9c7c54d295d202438a9ef197aabef6c67601ba14f4a53f1f06d6a89137f35a79",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 42032,
+        "triangles": 41872,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
@@ -330,12 +377,12 @@
         },
         "position": [
           97.0916,
-          73.36,
+          71.58500000000001,
           168.0392
         ],
         "lookAt": [
           0.0916,
-          22.36,
+          20.585,
           0.0392
         ],
         "graphReads": {
@@ -349,23 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:1c8671416f6eabb514fd9f38efeb8da2c16d2751ea743244af1899b7fa450aed",
+      "hash": "sha256:0ba6694963ef112e6611709a7e3927ff55edcb5346f4197562bf6d453185f6b4",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
-        "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d",
-        "lodHash": "sha256:b1a7b78eaf4848ab70e28f3e91956c2b175d571dea8df58928dd7d98e89bbd66",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:9c7c54d295d202438a9ef197aabef6c67601ba14f4a53f1f06d6a89137f35a79",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 42032,
+        "triangles": 41872,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
@@ -373,12 +428,12 @@
         },
         "position": [
           97.0916,
-          73.36,
+          71.58500000000001,
           168.0392
         ],
         "lookAt": [
           0.0916,
-          22.36,
+          20.585,
           0.0392
         ],
         "graphReads": {
@@ -392,23 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:6efe8ab195cbf545f298e284fc4c902e4c6c85df94e4a67ee706400133f7e27d",
+      "hash": "sha256:217799eeef80f98bdb54859cafb5e773b4f19528c6203c3763b8bb2504438174",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
-        "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d",
-        "lodHash": "sha256:b1a7b78eaf4848ab70e28f3e91956c2b175d571dea8df58928dd7d98e89bbd66",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:9c7c54d295d202438a9ef197aabef6c67601ba14f4a53f1f06d6a89137f35a79",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 42032,
+        "triangles": 41872,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
@@ -416,12 +479,12 @@
         },
         "position": [
           97.0916,
-          73.36,
+          71.58500000000001,
           168.0392
         ],
         "lookAt": [
           0.0916,
-          22.36,
+          20.585,
           0.0392
         ],
         "graphReads": {
@@ -435,23 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:f6c3271deac4adb8b50b2cfdae4520c325b3db3862d4671becd216ad8792b191",
+      "hash": "sha256:b8c83aae55b682770a5878f8d283cb28dc0ee518c46dadcbd3ec5e5459da7258",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
-        "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d",
-        "lodHash": "sha256:c1668e3aa8ea7fbdf14fcdf96bb5739213b46d1976c12ee7db265032e58342c3",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:3abc46e2011faa92f10d32371c150ba032b00caeb9bd28cdeecf6a1d57c31b50",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39456,
+        "triangles": 39440,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
@@ -459,12 +530,12 @@
         },
         "position": [
           194.0916,
-          111.36,
+          109.58500000000001,
           336.0392
         ],
         "lookAt": [
           0.0916,
-          22.36,
+          20.585,
           0.0392
         ],
         "graphReads": {
@@ -478,23 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:f64fce6c804674ae7f8d8448eaf59f95330a8f506c6e22f7e32661b5c970b757",
+      "hash": "sha256:7138fd88798d1a26341ffefc1a63fce1c4819de78cc7a99da1fa7ca44dca94ea",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
-        "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d",
-        "lodHash": "sha256:c1668e3aa8ea7fbdf14fcdf96bb5739213b46d1976c12ee7db265032e58342c3",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:3abc46e2011faa92f10d32371c150ba032b00caeb9bd28cdeecf6a1d57c31b50",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39456,
+        "triangles": 39440,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
@@ -502,12 +581,12 @@
         },
         "position": [
           194.0916,
-          111.36,
+          109.58500000000001,
           336.0392
         ],
         "lookAt": [
           0.0916,
-          22.36,
+          20.585,
           0.0392
         ],
         "graphReads": {
@@ -521,23 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:38c869c97108fcbce1060d2b4ef1627e6c2d71a4f28498ee7dee0f7fef88c7a7",
+      "hash": "sha256:d741fcbfc57d1f9d46fb2ffb1c25a268b1abc783ced329d33345bd2939a1a683",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
-        "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d",
-        "lodHash": "sha256:c1668e3aa8ea7fbdf14fcdf96bb5739213b46d1976c12ee7db265032e58342c3",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:3abc46e2011faa92f10d32371c150ba032b00caeb9bd28cdeecf6a1d57c31b50",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39456,
+        "triangles": 39440,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
@@ -545,12 +632,12 @@
         },
         "position": [
           194.0916,
-          111.36,
+          109.58500000000001,
           336.0392
         ],
         "lookAt": [
           0.0916,
-          22.36,
+          20.585,
           0.0392
         ],
         "graphReads": {
@@ -564,23 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:125076e7824a4e4b93fc7bc82d49cdb7abf419c4931812bffad68f394044283a",
+      "hash": "sha256:176425c684f2aff15fc8544e52f92b328b60e5ce7020bbff6d9d7ee1f0bbd859",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
-        "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d",
-        "lodHash": "sha256:c1668e3aa8ea7fbdf14fcdf96bb5739213b46d1976c12ee7db265032e58342c3",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:3abc46e2011faa92f10d32371c150ba032b00caeb9bd28cdeecf6a1d57c31b50",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39456,
+        "triangles": 39440,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
@@ -588,12 +683,12 @@
         },
         "position": [
           194.0916,
-          111.36,
+          109.58500000000001,
           336.0392
         ],
         "lookAt": [
           0.0916,
-          22.36,
+          20.585,
           0.0392
         ],
         "graphReads": {
@@ -607,23 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:7049d75cb5fd6cf95733dcb76db8de726c667439022a7a77b5bbb78baa2fecd4",
+      "hash": "sha256:accfe89fab31bedc6666b8b6e98479e5a284830307dba21011a4cb4b3a0289df",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
-        "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d",
-        "lodHash": "sha256:c1668e3aa8ea7fbdf14fcdf96bb5739213b46d1976c12ee7db265032e58342c3",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:3abc46e2011faa92f10d32371c150ba032b00caeb9bd28cdeecf6a1d57c31b50",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33216,
+        "triangles": 33200,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
@@ -631,12 +734,12 @@
         },
         "position": [
           194.0916,
-          111.36,
+          109.58500000000001,
           336.0392
         ],
         "lookAt": [
           0.0916,
-          22.36,
+          20.585,
           0.0392
         ],
         "graphReads": {
@@ -650,23 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-four-storey-hotel-clock-crown-and-roof.png",
-      "hash": "sha256:7a96701ee88ba41aebfb8a3b3c487de9b49aa2ff7c70165e78f3af8ca51a7070",
+      "hash": "sha256:1340db2f6fc57d6ef96137d5723ec6b8f2d94431824940c3aaf4fa8c1a9c0b76",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
-        "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d",
-        "lodHash": "sha256:efa7a5fce93cc707efe699d99334b5a8443340374b62e6fcdd9c36714f091347",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:50d062746742046aac5b2af2520010e57f70f69dff76e0d0d0a9134e0acab654",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49565,
+        "triangles": 48989,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
@@ -693,23 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/central-clock-crown-arched-upper-windows-and-original-entry.png",
-      "hash": "sha256:e28b6a47b51eae606743e7997c64884d5e6700a02490493f37e21dbe97c3eb22",
+      "hash": "sha256:ad099eb6fbadc8dca27dc8de7e8e25788bb957e97c87b4aa4e2e809c115ef01e",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
-        "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d",
-        "lodHash": "sha256:efa7a5fce93cc707efe699d99334b5a8443340374b62e6fcdd9c36714f091347",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:50d062746742046aac5b2af2520010e57f70f69dff76e0d0d0a9134e0acab654",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49565,
+        "triangles": 48989,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
@@ -736,23 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-rear-end-walls-and-four-sided-roof.png",
-      "hash": "sha256:a8361ef3785b48811ef534b0b79461ca531743e009ed912ce2473e16d887a652",
+      "hash": "sha256:727b815ab623abdeacefda7cfe71320a58bd4e73b02d75dd1e78b57a300f9d6a",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
-        "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d",
-        "lodHash": "sha256:efa7a5fce93cc707efe699d99334b5a8443340374b62e6fcdd9c36714f091347",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:50d062746742046aac5b2af2520010e57f70f69dff76e0d0d0a9134e0acab654",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49565,
+        "triangles": 48989,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
@@ -779,23 +906,133 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/low-rear-plinth-and-site-grade.png",
+      "hash": "sha256:f11c5db778c6c5b33a5f373511f231d4e9963591546a8be3b70c86bc64011be4",
+      "state": {
+        "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:50d062746742046aac5b2af2520010e57f70f69dff76e0d0d0a9134e0acab654",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 48989,
+        "groundY": -12,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.height.png"
+        },
+        "position": [
+          64.07673560064862,
+          5.5,
+          41.16032014895619
+        ],
+        "lookAt": [
+          17.58120662705437,
+          2.5,
+          10.044957617472527
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/garden-approach-and-street-setback.png",
+      "hash": "sha256:b713bfc1d6488b7f8f81ea30ba187696131c4246270808d53853f08169931442",
+      "state": {
+        "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:50d062746742046aac5b2af2520010e57f70f69dff76e0d0d0a9134e0acab654",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 48921,
+        "groundY": -12,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.height.png"
+        },
+        "position": [
+          -39.051580490896455,
+          4.8,
+          -10.196767191764
+        ],
+        "lookAt": [
+          -10.198791828945966,
+          5,
+          6.401925119042317
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-immigrant-hotel-skyline.png",
-      "hash": "sha256:5034c5e7878235362952fa6c64ee5e34d2c8522f1f1f013c259397449c08df78",
+      "hash": "sha256:577256aa9c6410c8ce0c9eed15a47514d4c5e606beddd38569f9a6d7610d9d92",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
-        "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d",
-        "lodHash": "sha256:c1668e3aa8ea7fbdf14fcdf96bb5739213b46d1976c12ee7db265032e58342c3",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:3abc46e2011faa92f10d32371c150ba032b00caeb9bd28cdeecf6a1d57c31b50",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39456,
+        "triangles": 39440,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
@@ -822,23 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-immigrant-hotel-district.png",
-      "hash": "sha256:c787dcba27cc27c2266a8828443f2836dc1427107d08626a53ddd2a276bef9b3",
+      "hash": "sha256:0e3b0f1b81ec680cc18df557e743543e4de43e297f9e71128e577bee2810deef",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
-        "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d",
-        "lodHash": "sha256:b1a7b78eaf4848ab70e28f3e91956c2b175d571dea8df58928dd7d98e89bbd66",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:9c7c54d295d202438a9ef197aabef6c67601ba14f4a53f1f06d6a89137f35a79",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 42032,
+        "triangles": 41872,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
@@ -865,23 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-immigrant-hotel-street.png",
-      "hash": "sha256:cdcd0da8b2885514a8b3991388f3df338d537f34f9de4a0636c45b98917e4875",
+      "hash": "sha256:ba5f406f62e7b76d1bbb84f17b680e27d40c61123dacace33b360d1d94870bee",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
-        "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d",
-        "lodHash": "sha256:710035e2c060e6a9ff7072d6542cb7afdf867d8ee3247767a08512b23d75a5a0",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:7faeb1ca4deb23f468e0131028db2748fa5b9f65e5cdcc55adf05628167e1d0f",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44329,
+        "triangles": 44041,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
@@ -908,23 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-immigrant-hotel-closeup.png",
-      "hash": "sha256:7a96701ee88ba41aebfb8a3b3c487de9b49aa2ff7c70165e78f3af8ca51a7070",
+      "hash": "sha256:1340db2f6fc57d6ef96137d5723ec6b8f2d94431824940c3aaf4fa8c1a9c0b76",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
-        "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d",
-        "lodHash": "sha256:efa7a5fce93cc707efe699d99334b5a8443340374b62e6fcdd9c36714f091347",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:50d062746742046aac5b2af2520010e57f70f69dff76e0d0d0a9134e0acab654",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49565,
+        "triangles": 48989,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
@@ -951,23 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:8c9ab9b03f0d5f566aacd94b2ba233575e14e3da2e4066120a74605f1dc75ef2",
+      "hash": "sha256:003bd60660236a5f6877de077c336dbddefe5a6d35160c5dc1f46fa29a07426a",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
-        "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d",
-        "lodHash": "sha256:c1668e3aa8ea7fbdf14fcdf96bb5739213b46d1976c12ee7db265032e58342c3",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:3abc46e2011faa92f10d32371c150ba032b00caeb9bd28cdeecf6a1d57c31b50",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39456,
+        "triangles": 39440,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
@@ -975,12 +1244,12 @@
         },
         "position": [
           97.0916,
-          73.36,
+          71.58500000000001,
           168.0392
         ],
         "lookAt": [
           0.0916,
-          22.36,
+          20.585,
           0.0392
         ],
         "graphReads": {
@@ -994,23 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:7a9a155c68924df45ef3b257ecad7b0e6c22cdbef74e292961bdf2ecde2c05d1",
+      "hash": "sha256:6673b3dfbd164b7c0ed30cea363a564ba3fbfbe067f946e0a09500ae7203d837",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
-        "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d",
-        "lodHash": "sha256:b1a7b78eaf4848ab70e28f3e91956c2b175d571dea8df58928dd7d98e89bbd66",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:9c7c54d295d202438a9ef197aabef6c67601ba14f4a53f1f06d6a89137f35a79",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 42032,
+        "triangles": 41872,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
@@ -1018,12 +1295,12 @@
         },
         "position": [
           97.0916,
-          73.36,
+          71.58500000000001,
           168.0392
         ],
         "lookAt": [
           0.0916,
-          22.36,
+          20.585,
           0.0392
         ],
         "graphReads": {
@@ -1037,23 +1314,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:d34fc1b5b3a3058adfb762df32a1aeb81b99f9882207309a8b4cd08297684c1e",
+      "hash": "sha256:78af10e880dd3bc11899f7240763bb97e5c2bd892a5a5613b7358f4314b447c1",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
-        "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d",
-        "lodHash": "sha256:710035e2c060e6a9ff7072d6542cb7afdf867d8ee3247767a08512b23d75a5a0",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:7faeb1ca4deb23f468e0131028db2748fa5b9f65e5cdcc55adf05628167e1d0f",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44329,
+        "triangles": 44041,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
@@ -1061,12 +1346,12 @@
         },
         "position": [
           97.0916,
-          73.36,
+          71.58500000000001,
           168.0392
         ],
         "lookAt": [
           0.0916,
-          22.36,
+          20.585,
           0.0392
         ],
         "graphReads": {
@@ -1080,23 +1365,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f981aa915dafa010ffff430659a3f813a5cb275bca117cbbbe324004a20c9b31",
+      "hash": "sha256:3f8e4bff4fd3196428bb8a060742e0661b7e09f765fb2cee63abc3980e8212e9",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
-        "runtimeHash": "sha256:c0d564c36bdc96f4b5e1f82e5558852de4bb8193a0abb7ce6d36dcea5680127d",
-        "lodHash": "sha256:efa7a5fce93cc707efe699d99334b5a8443340374b62e6fcdd9c36714f091347",
+        "runtimeHash": "sha256:88d0dfa19080422caa8bec503b1f852d8173087637da65ef3d89b5c724202c67",
+        "lodHash": "sha256:50d062746742046aac5b2af2520010e57f70f69dff76e0d0d0a9134e0acab654",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 49565,
+        "triangles": 48989,
         "groundY": -12,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/69/69y/hotel_de_inmigrantes/terrain-review.terrain.json",
@@ -1104,12 +1397,12 @@
         },
         "position": [
           97.0916,
-          73.36,
+          71.58500000000001,
           168.0392
         ],
         "lookAt": [
           0.0916,
-          22.36,
+          20.585,
           0.0392
         ],
         "graphReads": {
@@ -1123,8 +1416,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0.0916,
+          9.585,
+          0.0392
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

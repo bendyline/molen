@@ -18,14 +18,18 @@
     "export": "buildMaster"
   },
   "referencePages": [
-    "https://whc.unesco.org/en/list/959/",
-    "https://www.museobaburizza.cl/museo/",
-    "https://www.openstreetmap.org/way/386734914",
     "https://commons.wikimedia.org/wiki/File:Palacio_Baburizza_(49661543898).jpg",
     "https://commons.wikimedia.org/wiki/File:Palacio_Baburizza,_Cerro_Alegre,_Valpara%C3%ADso_20201102_90.jpg",
+    "https://commons.wikimedia.org/wiki/File:Palacio_Baburizza,_en_el_paseo_Yugoslavo,_cerro_Alegre,_Valpara%C3%ADso,_Chile.jpg",
+    "https://www.bcn.cl/leychile/navegar?idNorma=1048687",
+    "https://www.museobaburizza.cl/museo/",
     "https://www.openstreetmap.org/way/334756681",
-    "https://www.archdaily.com/es/764404/palacio-baburizza",
-    "https://es.wikipedia.org/wiki/Palacio_Baburizza"
+    "https://www.openstreetmap.org/way/386734914",
+    "https://www.openstreetmap.org/way/23617688",
+    "https://www.openstreetmap.org/way/313510905",
+    "https://build.protomaps.com/20261128.pmtiles",
+    "https://sites.research.google/gr/open-buildings/",
+    "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/9864/19573.png"
   ],
   "geographicProposal": {
     "id": "palacio-baburizza-valparaiso",
@@ -38,12 +42,12 @@
     "heading": 0,
     "orientation": "fixed",
     "datum": "sea-level",
-    "elevation": 53.859,
+    "elevation": 49.5,
     "bounds": [
-      -71.629052638884,
-      -33.04048467585694,
-      -71.62863358671027,
-      -33.04021408051473
+      -71.6290494604282,
+      -33.04048450015629,
+      -71.62863497096255,
+      -33.04020968011691
     ],
     "minLevel": 14,
     "status": "source-map-preview",
@@ -106,38 +110,70 @@
           12.504295761844803
         ],
         [
-          -16.70877499173925,
-          -3.5477929428052097
+          -10.43294971060834,
+          5.35241112002102
         ],
         [
-          -5.912679933744549,
-          -12.504331025812286
+          -3.8777972379759458,
+          -0.08580264575841046
         ],
         [
-          -2.023656818754631,
-          -7.816552908525114
+          -5.638080402495193,
+          -1.8737738062143574
         ],
         [
-          3.3388772396572097,
-          -12.265359653702973
+          -11.8084183331172,
+          3.245194335856093
         ],
         [
-          7.1100511693444,
-          -7.719635418757836
+          -16.38515456086724,
+          -1.4035306813293662
         ],
         [
-          11.052046404335883,
-          -10.989950310908448
+          -6.289708301739282,
+          -9.778804185231419
+        ],
+        [
+          -4.529425137220036,
+          -7.990833024775473
+        ],
+        [
+          1.2427929929357706,
+          -12.77951738041018
+        ],
+        [
+          5.819529220685812,
+          -8.130792363224721
+        ],
+        [
+          6.0119364916910065,
+          -8.290415175079211
+        ],
+        [
+          4.744532613237148,
+          -9.577754410607492
+        ],
+        [
+          7.707604586717128,
+          -12.035945713166642
+        ],
+        [
+          8.975008465170987,
+          -10.748606477638361
+        ],
+        [
+          9.667674640789684,
+          -11.323248600314525
         ]
       ],
       "minHeight": 0.82,
       "preservePaving": true,
-      "basis": "Clip ground above the ground-floor cap only inside the building footprint, so the coarse elevation tiles never rise into it. Keep Montealegre, Paseo Yugoslavo, the garden and the funicular."
+      "basis": "Cap the ground inside the estimated structure and porch. Keep the open court, street paving, garden and funicular grade."
     },
     "source": "https://www.openstreetmap.org/way/334756681",
-    "note": "Approximate placement (2026-12-16): the model is laid out on OpenStreetMap's palace outline (way/334756681 v8) by registering the two Montealegre corners of the published restoration plan to the outline's east and south corner nodes; the anchor is the centre of the resulting footprint. The outline also covers the garden. Preserve the archived terrain and the named public approaches outside the footprint.",
+    "note": "Approximate model fit. The model height is the mean of two lower Montealegre raw DEM samples rounded to 0.1 m. The garden door is set 1.2 m above the modeled bottom of its stair. The uphill sills follow the independent Montealegre west sample, with stepped spacing. The tile resolution smooths local paving and stairs. Vertical registration is approximate.",
     "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:9d7fc05cfa6871422d6367e73b6cee672608565cc4ee7993d8bcd5c402b3ea24"
+    "mapGeometryHash": "sha256:a1e6772586528bbb08f1de9b8c37d4b3fb12ee27460337a2e28701c772202d72"
   },
   "runtimeLodOverlay": {
     "export": "buildSkyline",
@@ -312,7 +348,7 @@
     }
   },
   "mediumFiContext": {
-    "groundY": 52.81,
+    "groundY": 50.44,
     "scale": 1,
     "focus": {
       "center": [
@@ -330,16 +366,16 @@
     {
       "name": "from-paseo-yugoslavo",
       "position": [
-        -0.0162541144387518,
-        4,
-        -28.6677229127573
+        1,
+        2.6,
+        -35
       ],
       "lookAt": [
-        4.665970298731946,
-        7,
-        -8.569875413417508
+        2,
+        5.4,
+        -3
       ],
-      "fov": 54
+      "fov": 53
     },
     {
       "name": "wings-and-towers",
@@ -382,38 +418,54 @@
         -2.31434569269161
       ],
       "fov": 50
+    },
+    {
+      "name": "garden-entrance",
+      "position": [
+        3.5,
+        -1.1,
+        -26.5
+      ],
+      "lookAt": [
+        6,
+        2.4,
+        -7.1
+      ],
+      "fov": 50
     }
   ],
   "limitations": [
-    "Native map and archived PMTiles show one palace polygon that also covers the garden. The footprint and wing arrangement follow the published first-floor plan of the museum's restoration (Mario Pérez de Arce Arquitectos, \"PLPRIMERA 1:200\", ArchDaily 764404), registered to the OpenStreetMap outline by its two Montealegre corners; the order of tower, pavilion, balconies and corner oriel follows the Commons photographs and Spanish Wikipedia. Heights, window rhythm, veranda and balcony ornament, and slope transitions use exterior estimates.",
-    "Terrain comes from archived Terrarium. A cap keeps the elevation tiles below the ground floor inside the building footprint; the surrounding hillside, rail and public walkways remain in the host."
+    "The 26.12 m Montealegre wall and 10 m south return follow verified OSM corners. The Paseo parcel edge sets the 4.87° inward skew. The street house break at 17.6 m and the hall and rear setbacks use the three open roof detections as approximate controls. The high stepped roof has visible displacement, so its extents are registered against the street then rounded in a half-metre module with overhang allowance. Two street ranges share the mapped return depth. Garden ranges extend to about 16.5 and 19 m, with a simple 2.5 m court, 2.8 m link and 1.8 m porch. These depths and the unmeasured architectural details are exterior estimates from the openly licensed photographs.",
+    "The model height is the mean of two lower Montealegre raw DEM samples rounded to 0.1 m. The garden door is set 1.2 m above the modeled bottom of its stair. The uphill sills follow the independent Montealegre west sample, with stepped spacing. The tile resolution smooths local paving and stairs. Vertical registration is approximate.",
+    "The source OSM polygon includes garden grounds. Replacement selects the exact archived named shell, while the separate ground cap follows the modeled building and preserves the open court, neighboring buildings, funicular, gardens, public approaches and paving.",
+    "The former footprint had been traced from a restoration drawing with unclear reuse terms. This rebuilt footprint uses open map and rooftop data with documented photographic estimates."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -17.390092849731445,
+      -17.093486785888672,
       -9.65999984741211,
-      -12.949259757995605
+      -13.439109802246094
     ],
     "max": [
-      17.714876174926758,
+      17.58570098876953,
       20.739999771118164,
-      13.1732759475708
+      13.153717041015625
     ]
   },
   "size": [
-    35.1049690246582,
+    34.6791877746582,
     30.399999618530273,
-    26.122535705566406
+    26.59282684326172
   ],
   "mesh": {
-    "triangles": 10522,
-    "vertices": 25712,
+    "triangles": 10892,
+    "vertices": 26916,
     "materials": 7,
-    "bytes": 1056100,
-    "sha256": "sha256:d31bf25ff80db8cc383c67650b67295ad5375e51ebdb0aaa1404c2d756219f9d"
+    "bytes": 1103888,
+    "sha256": "sha256:d7ec831c1920cb7fdfcdf7d6659a1487a9d85a3a2c2edc71f82d70f1fb62193c"
   },
   "sharedSurfaces": [
     {

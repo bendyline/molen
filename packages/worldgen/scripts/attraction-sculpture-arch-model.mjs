@@ -25,15 +25,15 @@ const rise = 4.8 - halfThickness - rootY;
 const run = footZ - halfGap;
 const segments = 16;
 
-// The mill edges have an 8 mm radius. The broad faces retain the full flat of the plate.
+// A single 8 mm chamfer models each rolled edge while keeping the broad faces flat.
 function steelSection() {
   const radius = 0.008;
   const section = [];
   for (let corner = 0; corner < 4; corner++) {
     const cx = (corner === 0 || corner === 3 ? 1 : -1) * (halfWidth - radius);
     const cy = (corner < 2 ? 1 : -1) * (halfThickness - radius);
-    for (let j = 0; j <= 2; j++) {
-      const angle = ((corner + j / 2) * Math.PI) / 2;
+    for (let j = 0; j <= 1; j++) {
+      const angle = ((corner + j) * Math.PI) / 2;
       section.push([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]);
     }
   }

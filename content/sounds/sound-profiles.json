@@ -325,6 +325,18 @@
       }
     },
     {
+      "profile": "aircraft.sleigh",
+      "when": {
+        "renderable.ref": ["molen.entities.aircraft.santas_sleigh"]
+      }
+    },
+    {
+      "profile": "aircraft.sleigh",
+      "when": {
+        "ambientAgent.type": ["molen.entities.aircraft.santas_sleigh"]
+      }
+    },
+    {
       "profile": "aircraft.tiltrotor",
       "when": {
         "renderable.ref": ["molen.entities.aircraft.mv_22b"]
@@ -6082,6 +6094,25 @@
           "sound": "aircraft.wind",
           "perspective": "interior",
           "gain": 0.5,
+          "gainFrom": {
+            "signal": "aircraftState.airspeed",
+            "curve": [[20, 0], [80, 0.4], [250, 1]]
+          },
+          "pitchFrom": {
+            "signal": "aircraftState.airspeed",
+            "curve": [[40, 0.85], [300, 1.25]]
+          }
+        }
+      ]
+    },
+    "aircraft.sleigh": {
+      "description": "Wind over the open sleigh.",
+      "layers": [
+        {
+          "name": "airflow",
+          "sound": "aircraft.wind",
+          "perspective": "interior",
+          "gain": 0.7,
           "gainFrom": {
             "signal": "aircraftState.airspeed",
             "curve": [[20, 0], [80, 0.4], [250, 1]]

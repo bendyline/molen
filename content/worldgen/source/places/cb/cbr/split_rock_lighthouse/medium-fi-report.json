@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:b602e5f6efee7244e60aa8dd43964c20de42cb906f684e7c5a2bd959d30db93b",
   "runtimeHash": "sha256:1e912f514e29c55b4d1faa40f19384895d9888d1b7f4ef25ee4d57113a4e44a4",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -97,7 +104,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:20b81418880b8a3c5d9d22537026bcb93c70a72c936e521c699e76d76dff36e4",
+      "hash": "sha256:f41292efb41df09e0151985fe6e3d15f9a2ab45070cfae51fd5808f71b34341a",
       "state": {
         "assetId": "molen.worldgen.structure.split_rock_lighthouse",
         "runtimeHash": "sha256:1e912f514e29c55b4d1faa40f19384895d9888d1b7f4ef25ee4d57113a4e44a4",
@@ -133,13 +140,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.74,
+        "reviewCenter": [
+          0.465,
+          8.0546,
+          -3.9802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:0573ef4cff6cac77a7830d993515ced1105913778b600bd245316ee0b8248d4b",
+      "hash": "sha256:4f7cd6a67d5844b4409d4bbde69167f65114def1586b928e4ca38d8248515ee3",
       "state": {
         "assetId": "molen.worldgen.structure.split_rock_lighthouse",
         "runtimeHash": "sha256:1e912f514e29c55b4d1faa40f19384895d9888d1b7f4ef25ee4d57113a4e44a4",
@@ -175,13 +190,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.74,
+        "reviewCenter": [
+          0.465,
+          8.0546,
+          -3.9802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:32930c13e274d6b09206b4aecadc9f7461cd515e735a769a0a832d081cc80982",
+      "hash": "sha256:9e7b8381ad3d6ab2363ad1734aa449081f38b3be2e68e20fcac15309242e851f",
       "state": {
         "assetId": "molen.worldgen.structure.split_rock_lighthouse",
         "runtimeHash": "sha256:1e912f514e29c55b4d1faa40f19384895d9888d1b7f4ef25ee4d57113a4e44a4",
@@ -217,13 +240,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.74,
+        "reviewCenter": [
+          0.465,
+          8.0546,
+          -3.9802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:1322e6ebbce012c41eeed65742eadca83956233474576f675343f740d651558e",
+      "hash": "sha256:ab73e398caf0aa5cf6672fd1612b67808558005222e656c1ecc09aac17ea6420",
       "state": {
         "assetId": "molen.worldgen.structure.split_rock_lighthouse",
         "runtimeHash": "sha256:1e912f514e29c55b4d1faa40f19384895d9888d1b7f4ef25ee4d57113a4e44a4",
@@ -259,13 +290,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.74,
+        "reviewCenter": [
+          0.465,
+          8.0546,
+          -3.9802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:f21a635bf770010825f55353cca8804a78a42f808463bd26bcf416b7baf42452",
+      "hash": "sha256:7c5e3c377cf24238cd162f1d34d10b2c0cba44665a7465e3a53fe63bd071c8b2",
       "state": {
         "assetId": "molen.worldgen.structure.split_rock_lighthouse",
         "runtimeHash": "sha256:1e912f514e29c55b4d1faa40f19384895d9888d1b7f4ef25ee4d57113a4e44a4",
@@ -301,13 +340,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.74,
+        "reviewCenter": [
+          0.465,
+          8.0546,
+          -3.9802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:37261cfffc61d91549199cec11106264ca2db589ae1077c7eea134a3fe65c9c5",
+      "hash": "sha256:06ebd1c80609e5c6dda0db8a4b9d4ccbedc253a498cecfd3b640c05b46e83696",
       "state": {
         "assetId": "molen.worldgen.structure.split_rock_lighthouse",
         "runtimeHash": "sha256:1e912f514e29c55b4d1faa40f19384895d9888d1b7f4ef25ee4d57113a4e44a4",
@@ -343,13 +390,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.74,
+        "reviewCenter": [
+          0.465,
+          8.0546,
+          -3.9802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:348363ccff21eb79e058d7672246cfe326cb84a0425f9249b73ee688ae6f084b",
+      "hash": "sha256:32070ed8276828f2a347da5b21f3e369523b41a594206b9e51175f3ba3dfb9b7",
       "state": {
         "assetId": "molen.worldgen.structure.split_rock_lighthouse",
         "runtimeHash": "sha256:1e912f514e29c55b4d1faa40f19384895d9888d1b7f4ef25ee4d57113a4e44a4",
@@ -385,13 +440,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.74,
+        "reviewCenter": [
+          0.465,
+          8.0546,
+          -3.9802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:a17437a6a93bf86b01792241e255f4c9219ed4bfee0983486ae8b668411cb4e7",
+      "hash": "sha256:e6778c2d882f7825b3bd4fbe3561389096009dcaefd9cabfbcae60962afc2c92",
       "state": {
         "assetId": "molen.worldgen.structure.split_rock_lighthouse",
         "runtimeHash": "sha256:1e912f514e29c55b4d1faa40f19384895d9888d1b7f4ef25ee4d57113a4e44a4",
@@ -427,13 +490,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.74,
+        "reviewCenter": [
+          0.465,
+          8.0546,
+          -3.9802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:554ceec659bd770adf83cb8a66eb12d22a2a5163ecbc91e51eb9a876da340acd",
+      "hash": "sha256:14801b3f83791b578abd09bcb46f6313bdb1e7bd2c1dd54b49a37bec20b5bee6",
       "state": {
         "assetId": "molen.worldgen.structure.split_rock_lighthouse",
         "runtimeHash": "sha256:1e912f514e29c55b4d1faa40f19384895d9888d1b7f4ef25ee4d57113a4e44a4",
@@ -469,13 +540,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.74,
+        "reviewCenter": [
+          0.465,
+          8.0546,
+          -3.9802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:fc98d383ad93cfada4006168b893b3c7420f5dfdee2cc58092ab566af6305e53",
+      "hash": "sha256:8562845b52b3a1dc3084dd7cfbbfbbac52b721357493147b75d0422359e4bde8",
       "state": {
         "assetId": "molen.worldgen.structure.split_rock_lighthouse",
         "runtimeHash": "sha256:1e912f514e29c55b4d1faa40f19384895d9888d1b7f4ef25ee4d57113a4e44a4",
@@ -511,13 +590,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.74,
+        "reviewCenter": [
+          0.465,
+          8.0546,
+          -3.9802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:037fdbf424df9b7947d2b1efa070e7565849fdb0844ecc3c91197c3662e442f3",
+      "hash": "sha256:58c81849b9323ec64684af6bce261966b9241098442ad815d8e4606ef42acd02",
       "state": {
         "assetId": "molen.worldgen.structure.split_rock_lighthouse",
         "runtimeHash": "sha256:1e912f514e29c55b4d1faa40f19384895d9888d1b7f4ef25ee4d57113a4e44a4",
@@ -553,13 +640,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.74,
+        "reviewCenter": [
+          0.465,
+          8.0546,
+          -3.9802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:3ce77eb55378cc0c6cb9ce1d90e38e38690a3043e9073e136bb13093fc173b0e",
+      "hash": "sha256:ea712feba1233da26b8965bc4b19a5832448460ad4a3ee664d3ac00f25d1c491",
       "state": {
         "assetId": "molen.worldgen.structure.split_rock_lighthouse",
         "runtimeHash": "sha256:1e912f514e29c55b4d1faa40f19384895d9888d1b7f4ef25ee4d57113a4e44a4",
@@ -595,13 +690,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.74,
+        "reviewCenter": [
+          0.465,
+          8.0546,
+          -3.9802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:7e958a3379ccdad69126da65e9c34e19cdad33c65c67dd909db03984297dcf97",
+      "hash": "sha256:118df24619ee262aedb10b827645bdf2aa548024138d2ca427b000b82bb4de1a",
       "state": {
         "assetId": "molen.worldgen.structure.split_rock_lighthouse",
         "runtimeHash": "sha256:1e912f514e29c55b4d1faa40f19384895d9888d1b7f4ef25ee4d57113a4e44a4",
@@ -637,13 +740,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.74,
+        "reviewCenter": [
+          0.465,
+          8.0546,
+          -3.9802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lakeward-tower-and-cleaning-room.png",
-      "hash": "sha256:b4ab71058305857681970ee500d5b87bdcc8a62cc4b84ca2b0ffd0e853b70617",
+      "hash": "sha256:1e432bd640d13a65526be278dc58c1d88e3f6cced7699cffb8d169d557d9adef",
       "state": {
         "assetId": "molen.worldgen.structure.split_rock_lighthouse",
         "runtimeHash": "sha256:1e912f514e29c55b4d1faa40f19384895d9888d1b7f4ef25ee4d57113a4e44a4",
@@ -679,13 +790,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.74,
+        "reviewCenter": [
+          0.465,
+          8.0546,
+          -3.9802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/lantern-and-iron-gallery.png",
-      "hash": "sha256:b3f62d7f7f045cde347def06465938e1c20efc372b562ed14844cdff0b5f5c3a",
+      "hash": "sha256:b8fb742115bb15075de9d38b8f6cfafd702052747d30ad10ad9a277cc9166500",
       "state": {
         "assetId": "molen.worldgen.structure.split_rock_lighthouse",
         "runtimeHash": "sha256:1e912f514e29c55b4d1faa40f19384895d9888d1b7f4ef25ee4d57113a4e44a4",
@@ -721,13 +840,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.74,
+        "reviewCenter": [
+          0.465,
+          8.0546,
+          -3.9802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/landward-entry-and-passage.png",
-      "hash": "sha256:549855f96a0e675fef72ef5121d7f4ad2ac7d53e4a5948ff3e3f53b402a44db5",
+      "hash": "sha256:0ba6b5cf5d1d56ff44cd4391c4bf67a1b9168b866df25a5f1bd0ab014979828d",
       "state": {
         "assetId": "molen.worldgen.structure.split_rock_lighthouse",
         "runtimeHash": "sha256:1e912f514e29c55b4d1faa40f19384895d9888d1b7f4ef25ee4d57113a4e44a4",
@@ -763,13 +890,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.74,
+        "reviewCenter": [
+          0.465,
+          8.0546,
+          -3.9802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-split-rock-lighthouse-skyline.png",
-      "hash": "sha256:239c0579eb7948a185f892eadf4838a43a2e62a20316e852f0e8b286f85ece25",
+      "hash": "sha256:0a61a9dd3fb8a47c7ad27273c70e971ed8320667b80ffd7b86e00a638aa5636b",
       "state": {
         "assetId": "molen.worldgen.structure.split_rock_lighthouse",
         "runtimeHash": "sha256:1e912f514e29c55b4d1faa40f19384895d9888d1b7f4ef25ee4d57113a4e44a4",
@@ -805,13 +940,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.74,
+        "reviewCenter": [
+          0.465,
+          8.0546,
+          -3.9802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-split-rock-lighthouse-district.png",
-      "hash": "sha256:2d0b22e587f402f4f7d450d4793ee94e45e2c96a410fd3c53428a62c5b76e2d9",
+      "hash": "sha256:02fe668b50e813e6ca053cb5714121305257f8185f384210e7adc063a6650328",
       "state": {
         "assetId": "molen.worldgen.structure.split_rock_lighthouse",
         "runtimeHash": "sha256:1e912f514e29c55b4d1faa40f19384895d9888d1b7f4ef25ee4d57113a4e44a4",
@@ -847,13 +990,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.74,
+        "reviewCenter": [
+          0.465,
+          8.0546,
+          -3.9802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-split-rock-lighthouse-street.png",
-      "hash": "sha256:515e90f07b57a883ea1dd26021138b2893c69c3b6e9d6a39c479641250ceb5d8",
+      "hash": "sha256:d9d537e1ef794483a738b4356d0a189c28c8567d3a54a714dd6751a27293cbf8",
       "state": {
         "assetId": "molen.worldgen.structure.split_rock_lighthouse",
         "runtimeHash": "sha256:1e912f514e29c55b4d1faa40f19384895d9888d1b7f4ef25ee4d57113a4e44a4",
@@ -889,13 +1040,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.74,
+        "reviewCenter": [
+          0.465,
+          8.0546,
+          -3.9802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-split-rock-lighthouse-closeup.png",
-      "hash": "sha256:e326d5cb1147fa9d71cd17cb2ff04ac099ccffe15139334429f0a03eb6345eb1",
+      "hash": "sha256:5543b7ddcc7d65d550364760be01820ca236a7a64a0a22086554e8bc0ef9a6ff",
       "state": {
         "assetId": "molen.worldgen.structure.split_rock_lighthouse",
         "runtimeHash": "sha256:1e912f514e29c55b4d1faa40f19384895d9888d1b7f4ef25ee4d57113a4e44a4",
@@ -931,13 +1090,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.74,
+        "reviewCenter": [
+          0.465,
+          8.0546,
+          -3.9802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:f1281e7f1c8fef00a3a869e43ff53a22ecdb6e02bebb61a810a4bf1196514689",
+      "hash": "sha256:592eb26ae9096d05e541ffdce5d6233369ff8a2f0f6e7838c2edeeb0a8887a5a",
       "state": {
         "assetId": "molen.worldgen.structure.split_rock_lighthouse",
         "runtimeHash": "sha256:1e912f514e29c55b4d1faa40f19384895d9888d1b7f4ef25ee4d57113a4e44a4",
@@ -973,13 +1140,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.74,
+        "reviewCenter": [
+          0.465,
+          8.0546,
+          -3.9802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:37261cfffc61d91549199cec11106264ca2db589ae1077c7eea134a3fe65c9c5",
+      "hash": "sha256:06ebd1c80609e5c6dda0db8a4b9d4ccbedc253a498cecfd3b640c05b46e83696",
       "state": {
         "assetId": "molen.worldgen.structure.split_rock_lighthouse",
         "runtimeHash": "sha256:1e912f514e29c55b4d1faa40f19384895d9888d1b7f4ef25ee4d57113a4e44a4",
@@ -1015,13 +1190,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.74,
+        "reviewCenter": [
+          0.465,
+          8.0546,
+          -3.9802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:b716f1f943b0b6c2e02c8b3e72a610b8c9a4b7c0721d189c51e09236128c24e6",
+      "hash": "sha256:019cf89247961299966772a32e925f9989b71c12382eafdb18adec17bb2e0c35",
       "state": {
         "assetId": "molen.worldgen.structure.split_rock_lighthouse",
         "runtimeHash": "sha256:1e912f514e29c55b4d1faa40f19384895d9888d1b7f4ef25ee4d57113a4e44a4",
@@ -1057,13 +1240,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.74,
+        "reviewCenter": [
+          0.465,
+          8.0546,
+          -3.9802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c1332222c785f4fcfaec0edec0a1e4346f15a6b2e04a8ceeda7499cdb5378164",
+      "hash": "sha256:ded0b978afd7d4f64a7d1d1258ae51de3f09b37ceafd6e5e61404deb18fd8bf0",
       "state": {
         "assetId": "molen.worldgen.structure.split_rock_lighthouse",
         "runtimeHash": "sha256:1e912f514e29c55b4d1faa40f19384895d9888d1b7f4ef25ee4d57113a4e44a4",
@@ -1099,8 +1290,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.74,
+        "reviewCenter": [
+          0.465,
+          8.0546,
+          -3.9802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

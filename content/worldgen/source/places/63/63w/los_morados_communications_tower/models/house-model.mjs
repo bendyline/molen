@@ -175,6 +175,13 @@ export function buildHouse(o, _f, lod = 3) {
     const p = vertex(i, 0);
     box(o, 'foundation', p[0], p[2], 0.78, 0.78, P.foundationBottom, P.foundationTop);
     if (lod >= 2) box(o, 'steel', p[0], p[2], 0.4, 0.4, P.floor, P.floor + 0.07);
+    if (lod === 0) {
+      for (let band = 0; band < 7; band++) {
+        const low = (H * band) / 7;
+        const high = (H * (band + 1)) / 7;
+        strut(o, 'paint', vertex(i, low), vertex(i, high), legWidth, paint((low + high) / 2));
+      }
+    }
     for (let j = 0; j < N; j++) {
       const h = (H * j) / N,
         h2 = (H * (j + 1)) / N,
@@ -182,10 +189,11 @@ export function buildHouse(o, _f, lod = 3) {
         b = vertex(i, h2),
         c = vertex((i + 1) % 3, h),
         d = vertex((i + 1) % 3, h2);
-      strut(o, 'paint', a, b, legWidth, paint((h + h2) / 2));
+      const braceTint = paint(lod === 0 ? h : (h + h2) / 2);
+      if (lod >= 1) strut(o, 'paint', a, b, legWidth, braceTint);
       strut(o, 'paint', a, c, legWidth * 0.65, paint(h));
-      strut(o, 'paint', a, d, legWidth * 0.6, paint((h + h2) / 2));
-      if (lod >= 1) strut(o, 'paint', c, b, legWidth * 0.6, paint((h + h2) / 2));
+      strut(o, 'paint', a, d, legWidth * 0.6, braceTint);
+      if (lod >= 1) strut(o, 'paint', c, b, legWidth * 0.6, braceTint);
     }
     strut(o, 'paint', vertex(i, H), vertex((i + 1) % 3, H), legWidth, red);
   }
@@ -255,7 +263,22 @@ export function buildHouse(o, _f, lod = 3) {
     }
   }
   strut(o, 'steel', [0, top - 0.2, 0], [0, top + 0.7, 0], 0.035);
-  box(o, 'paint', 0, 0, 0.12, 0.12, top + 0.08, top + 0.21, red);
+  const beaconTint = rgb('98363a');
+  box(o, 'paint', 0, 0, 0.12, 0.12, top + 0.08, top + 0.21, beaconTint);
+  const beaconSupport = vertex(0, P.upperBeaconPlatform + 0.45);
+  const beaconMount = [beaconSupport[0] * 1.22, beaconSupport[1], beaconSupport[2] * 1.22];
+  strut(o, 'steel', beaconSupport, beaconMount, 0.045);
+  box(
+    o,
+    'paint',
+    beaconMount[0],
+    beaconMount[2],
+    0.14,
+    0.14,
+    beaconMount[1],
+    beaconMount[1] + 0.16,
+    beaconTint,
+  );
   componentEvidence.push({
     lod,
     wholeTower: true,
@@ -265,6 +288,7 @@ export function buildHouse(o, _f, lod = 3) {
     ladder: true,
     platforms: P.platforms,
     antennas: P.antennas,
+    redBeaconLocations: 2,
     notWholeObservatoryProxy: true,
   });
 }
@@ -291,7 +315,7 @@ export const houseModel = {
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-002.PROGRESS.md',
   brief:
-    'Whole independent original communications tower: three-legged steel lattice, concrete footings, ladders/platforms and complete original numerical antenna set. Original height/type/true bearings/dish diameters retained; exact lattice/brackets/platform shapes and phase carryover explicitly estimated. Every image unused.',
+    'Los Morados communications tower with a three-legged steel lattice, concrete footings, access ladder, platforms, and the documented antenna inventory. An open night photograph corroborates the taper and two red beacon levels.',
   camera,
   lookAt: look,
   portableGroundY: -0.63,
@@ -304,8 +328,8 @@ export const houseModel = {
   qaCameras: [
     {
       name: 'upper-array-and-platforms',
-      position: [8, P.floor + H - 3, 12],
-      lookAt: [0, P.floor + H - 7, 0],
+      position: [10.5, P.floor + H - 0.8, 16],
+      lookAt: [0, P.floor + H - 4.8, 0],
     },
     { name: 'lower-lattice-ladder-and-three-footings', position: [8, 6, 12], lookAt: [0, 4, 0] },
   ],
@@ -327,7 +351,10 @@ export const houseModel = {
       closeup: { export: 'houseCloseup', errorMeters: 0.001, surfaces },
     },
   },
-  limitations: P.limitations,
+  limitations: [
+    ...P.limitations.filter((note) => !note.includes('imagery') && !note.includes('photographs')),
+    'Steven Saffi’s 2015 night photo corroborates the tapered lattice and red lights at two levels. The upper service platform is a generic supporting mount for the lower red lens. No light output or operating state is modeled.',
+  ],
   sourceLicense:
-    'Original procedural geometry under repository license; numerical operator engineering tables and written specifications only. No source photograph/figure/diagram/plan used.',
+    'Original procedural geometry under the repository license. Written operator documents provide coordinates and antenna and platform dimensions. One Steven Saffi photo (CC BY-SA 2.0) informs the exterior review. See qa.json for attribution.',
 };

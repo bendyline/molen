@@ -1,10 +1,45 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.attraction_garden_shed",
-  "reviewedOn": "2026-12-01",
-  "inputHash": "sha256:ca6df7d7ce3a1f438588cdfbcd1444f136f6b3d00ec7d180498e293032ca825d",
+  "reviewedOn": "2026-12-17",
+  "inputHash": "sha256:915164e0baffcfedcf7e64b1db53e815c026673c3b30a1ef3ae2f3d24bcdc61b",
   "sourceHash": "sha256:1a3f656a59527320946b40c4c766d0be7e35a6f2c101861668423eccecd8ef42",
   "runtimeHash": "sha256:58a4b7e20bf93fc3e52219992b23be1932aafa509f73187cbe95a6d6b7b0f73b",
+  "captureReportHash": "sha256:c756e088001a26c75491884e521e3bea9a5651ac27de33387a20a5d496d1ae6b",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/eye-30m.png",
+      "shots/potting-bench.png",
+      "shots/aerial-300m.png"
+    ],
+    "notes": "All four turntables show the single-pitch roof, ramp and four-pane sash. The widened potting-bench camera shows the seedlings, bench feet and both ground pots. Side and rear views show the tools and the downpipe ending at the rain barrel.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=attraction_garden_shed --reflections --antialias --fit-shadows"
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/eye-30m.png",
+      "shots/shared/potting-bench.png",
+      "shots/shared/aerial-300m.png"
+    ],
+    "notes": "The turntable shows matching board direction and a distinct felt roof, cream trim and concrete base. The angled bench-side view shows both ground pots in full. The shared close fixture partly masks the lower pots from its bench camera, so contact was verified in the portable and medium-fi bench views.",
+    "captureReportHash": "sha256:805c7a701277026a09030ff806b991750ba02f60f97dfa26c7ddcef5e9481c5f",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=attraction_garden_shed --reflections --adaptive-clipping",
+    "colorReview": {
+      "status": "passed",
+      "notes": "Sage vertical boards and cream surround contrast with the blue ledged door and dark felt in the shared angles. The bench retains warm wood and terracotta accents. At block and skyline distance, sage wall and charcoal roof remain distinct as the bench colors recede."
+    }
+  },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
@@ -29,9 +64,14 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/garden-shed.md (Qualla) and accepted without corrections. Inspected the street, block and skyline frames at noon and late afternoon in Economy and High, the untextured silhouette, the four level transitions and the model cameras eye-30m and potting-bench. At 30 m it reads as an allotment shed: sage-green vertical boards with cream corner posts, a blue braced door, a four-pane window, a dark felt pent roof with gutter and downpipe into a green water butt, and tools on the right wall. The potting-bench camera shows the timber bench with terracotta pots and seedlings. At 300 m it is a small green box with a dark roof.",
-    "captureReportHash": "sha256:05f151308dc64fdaf4cdf898f942ad9988260b2e9803b4782d5b96178836749a",
-    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_grandstand,attraction_skate_park,attraction_garden_shed,attraction_agility_course"
+    "notes": "Street and block views in noon and afternoon Economy and High show the shed seated on its slab and the ramp reaching the terrain. The silhouette is a small single-pitch shed. The matched transitions preserve its roof and sage wall mass as the tiny bench tools and trim resolve nearer. The revised potting-bench frame shows the full bench, the slab edge and both pots at grade.",
+    "captureReportHash": "sha256:3a3e59d956fbd4d8e8839f26546adf209802903ae7bae4f1c8b2c6f9e8019262",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_garden_shed"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Original generic garden shed from the MIT-licensed attraction-garden-shed-model.mjs recipe. The 3.0 × 2.2 m body, 0.4 m eave drop and 1.8 m potting bench are design dimensions. The geometry passed unchanged after widening the QA camera to show the bench in context."
   },
   "runtimeLods": [
     {
@@ -65,16 +105,17 @@
   ],
   "geometryValidation": {
     "checks": [
-      "generate-attraction-structures.mjs --check: byte-stable regeneration",
-      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
-      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
-      "check-landmark-lods.mjs --ids=attraction_garden_shed: source, runtime and derivative hashes, bindings and layouts",
-      "check-medium-fi.mjs --ids=attraction_garden_shed --strict: no level-budget, material, draw-call or palette findings"
+      "generate-attraction-structures.mjs --ids=attraction_garden_shed --check: identical source GLB and generated definitions",
+      "validateAuthoredMesh: finite attributes, triangle area and winding",
+      "import-structure-models.mjs --ids=attraction_garden_shed: verified runtime import",
+      "check-landmark-lods.mjs --ids=attraction_garden_shed: four derivative layouts and shared material bindings",
+      "check-medium-fi.mjs --ids=attraction_garden_shed --strict: no audit findings",
+      "SHA-256 verified for the source, runtime, each detail level and every inspected image"
     ],
     "errors": []
   },
   "limitations": [
-    "Generic type study, not a replica; no interior.",
-    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+    "The door, dark panes and rain barrel are closed. Ground contact was checked on synthetic fixtures and the asset has no geographic placement.",
+    "The isolated shared close camera still obscures a portion of the pots against its flat review plane. The portable and medium-fi fixtures show both pots in full."
   ]
 }

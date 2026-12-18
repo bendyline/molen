@@ -42,7 +42,7 @@ Original deterministic geometry from `packages/worldgen/scripts/attraction-backs
 helpers in `attraction-structure-kit.mjs`; no downloaded mesh, photograph or texture. Shared
 material graphs (metal_painted, wood_plain, concrete_plain) carry the
 surfaces with metric repeat UVs and vertex tints from the palette in `spec.json`.
-6,644 source triangles, 14,712 vertices, 5 materials, 612,536 bytes. Source SHA-256: `sha256:32c39ec24be4f1004d3b255fe7c7cbeb43048b389e50581131df0fa3154d9852`.
+3,684 source triangles, 8,200 vertices, 5 materials, 342,572 bytes. Source SHA-256: `sha256:3e995fc9c52b5355c3ba7e634a22fc148510147923e57f4900f8c94cd0cc409f`.
 
 Regenerate with `node packages/worldgen/scripts/generate-attraction-structures.mjs --ids=attraction_backstop`
 (`--check` verifies the committed outputs), then import with

@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:75c8334e6a8ebf08c711f53dab8be0ae01d1340e61e1a4ec54234ab24cdbf3f3",
   "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
-  "fixtureHash": "sha256:7f6f28b6ee9789493aba2adb8000cb511b3e6e56fece1ff5db9e9b81ac411093",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -97,7 +104,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:180e368ffcc41bbf445b08d755645ffde86aa866a22a28ba0ce1edf51cd34fbc",
+      "hash": "sha256:7e925e3e95f504658b8497c304f7ba74515e40bf1f2105dcb72f6ac78fdfb976",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -134,13 +141,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:29b3b0fe2fc81a4e48c95dba3de6941c5e3a631b962a424cbfd1adc8e5831e36",
+      "hash": "sha256:fe54cc02e7009d2418bf7caba56d4e329521fb844d5b6faf1e9924a2311e9c0f",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -177,13 +192,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:e2548e53fd5f71a49ce76209a4889db614b4d01c6dc0546fbf22b3eaa6d1b596",
+      "hash": "sha256:6d4a94d549f66a229033ee0fad2c0935be74978c1ccb1dc001beddaf2a69ee57",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -220,13 +243,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:889befc15813958557ac6034650d0525fedb75ba955d0ba21d2f59a980c33461",
+      "hash": "sha256:321ada0a67b2eedaef5b149bacc3c61859409fd251cc0c8d14a52ff0b15a8688",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -263,13 +294,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:5e4bcab9aa0ddc8425466b7f73823f4c1a0a2b621c55d573e8040f96261f949e",
+      "hash": "sha256:c382e1047da365e729e7329dddbc1806673e7cbbc1abd0b964c97d7967951a3c",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -306,13 +345,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:ec4b716fd68f930a37d62a6d9d61b12965cddd0bdc1960185a147557f6688701",
+      "hash": "sha256:f7d3d0eaf9079cb2ed070a23d90971ac27c4a0c8c446b06176acf91575b51275",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -349,13 +396,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:43b9bc53d4de76a3c24d4d3b5f7099124ad99e44a7e3efc5e5a8ebddf66cc297",
+      "hash": "sha256:01244ae0627c87dde18055f565aaa30488d603a5f4b0d578387cb15c301da46d",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -392,13 +447,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:b96af06ece2b8862cdc2b4f90e992d0d0d984e02b131c17bf0e52a3cf6026c2d",
+      "hash": "sha256:b039c3bdbed676f918b3c876e8ef40deff43cc7999fbaef93128eb47ef9345e2",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -435,13 +498,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:d00789eb22f709653efaac6345baff373a913f6b532e595bbe36a24196f67262",
+      "hash": "sha256:3d8d83432afebe67dadf7ddeb1f50fdb7dbb5194020cb133ef9476d38008f288",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -478,13 +549,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:40f7dfdc7dee38d0c2c7a28fcd6dc3a032379f2cc42032ffcd51144b62957183",
+      "hash": "sha256:f9f6a2c58b91fc36650bfdfa35bfb41b75f2a7156985a6c7af240a84ee9ed5bb",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -521,13 +600,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:fc5f1a510b2a372649110d6ebfe0cb769c32a132c3661e8312361ab362ad5998",
+      "hash": "sha256:bed5ae19c520c004ddc4eb30c3bdf6c81b4ffeabf6b37db91bd5361e3ab15cbf",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -564,13 +651,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:0005f05f038dc0b15611a1f6160a700b926608754644e8a98c57765fb7ee7deb",
+      "hash": "sha256:8a124290944152390b8535ffda5908ca9faefa4fa9912262db25d40af4f2e923",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -607,13 +702,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:e51b28674cf5359e5509b3f6fe2236600fd049af493c501c8683ba1b6d60246b",
+      "hash": "sha256:37f8d3d3cfff477cf4096eb1b88486fffbaa1fc581317fe8ed622c6b518072c6",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -650,13 +753,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-tapered-lighthouse-all-bands-gallery-lantern-roof.png",
-      "hash": "sha256:83a60571e851cf510e8a71705b44012c2a67056d1cc6bf9aeca3722673f53572",
+      "hash": "sha256:4ad9af630f91852327d9c039ee6e7c57db8156da7e4c1b9adfb137d74007768f",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -693,13 +804,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-landward-back-and-recessed-entry.png",
-      "hash": "sha256:72a495fa4d9defebd799f17f581f26ff88c0d035eeac8b5895f3a545b6c2eded",
+      "hash": "sha256:ae808259dd36def8a1b05d16b5325802549e3fc279a0d2f76b8d529849937ea2",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -736,13 +855,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/glazed-sea-facing-lantern-gallery-braces-and-roof.png",
-      "hash": "sha256:537ce448eaba04c046d65dae6dffb2cc81706c2567351548de71a41118d8c0c6",
+      "hash": "sha256:89685c3ec2a4144385ba360336b3e43162982e21ca4d1df8723309f4ecf11398",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -779,13 +906,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/recessed-entry-masonry-taper-and-steps.png",
-      "hash": "sha256:e070cb8002c284f9cefb341abe36ce089a595adbc4f79303d0cf23e4ba6b1cfa",
+      "hash": "sha256:aa9fec58feb3373266ccb84d69815fb629f98a6319b9177fdfe125cc30317a6d",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -822,13 +957,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-upper-tower-belts-gallery-and-landward-lantern.png",
-      "hash": "sha256:ba197408984e125e3ed14db2f7fca175ebea5d27aa1ef6e762fe2a1ff47f3766",
+      "hash": "sha256:138e99503cec9e53c37a8fc78ca18f7d87bbb68e8500f0315f8a0d40248dc919",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -865,13 +1008,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-happisburgh-lighthouse-skyline.png",
-      "hash": "sha256:64e06e051b4d7f3e61e01bb5292a5ea258ac6a777c01957395f6a6a61dc93ccc",
+      "hash": "sha256:23530c6c025f96ee7af513c7870031a307b13cd4225b65d3b504ba6cb0870c35",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -908,13 +1059,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-happisburgh-lighthouse-district.png",
-      "hash": "sha256:33ad7b53d55ae85863cb8deb19bcb1be88d03d26e35a3b569ff1048bc04ac068",
+      "hash": "sha256:5c345601640aecdb4010ec6dff1905c4ee0ac4416d789b2900fae49dd07f038b",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -951,13 +1110,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-happisburgh-lighthouse-street.png",
-      "hash": "sha256:f95f5b3e0b011cc9077b80f79c121c85273d5e228e78092bf5ea5f9697b62510",
+      "hash": "sha256:c1c659078e1a9d554589d9511a81f8ee410465f7961daafd9fa8587cf5f01765",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -994,13 +1161,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-happisburgh-lighthouse-closeup.png",
-      "hash": "sha256:83a60571e851cf510e8a71705b44012c2a67056d1cc6bf9aeca3722673f53572",
+      "hash": "sha256:4ad9af630f91852327d9c039ee6e7c57db8156da7e4c1b9adfb137d74007768f",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -1037,13 +1212,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:7ea248ed4a3cb3583309cfa507d987d8895f9d4d83ff1964d819ec82e8140938",
+      "hash": "sha256:e2c80c042c7efee6a55abea4a90c43fbf895321717d42d2607139f17239b9654",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -1080,13 +1263,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:ec4b716fd68f930a37d62a6d9d61b12965cddd0bdc1960185a147557f6688701",
+      "hash": "sha256:f7d3d0eaf9079cb2ed070a23d90971ac27c4a0c8c446b06176acf91575b51275",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -1123,13 +1314,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:1e8337bc289388af6fd6172bbc38bf92bead6406a9ad09c5f1da37ebeac9875f",
+      "hash": "sha256:b88ab8ed8cb716f2b683499f155a08974f2c8ccb0e744c5e4788f14488f35297",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -1166,13 +1365,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:132a743f1019c8f1c83f1a639f0afdce709c570ee6e1ad67f909a27dcbe9c4f6",
+      "hash": "sha256:e7c8151515fa7d64ecd279f19eefcd7015f443a3ec2c702058bf0cf83d8ea92c",
       "state": {
         "assetId": "molen.worldgen.structure.happisburgh_lighthouse",
         "runtimeHash": "sha256:ce5dbdac73653760a9be28993112a6e2077b9b8fb19ca0034aa2862e5d83bc8d",
@@ -1209,8 +1416,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.0078,
+          11.95,
+          0.0078
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

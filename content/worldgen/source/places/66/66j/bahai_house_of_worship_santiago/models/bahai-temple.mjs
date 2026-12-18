@@ -1,54 +1,46 @@
 /** Nine independently curved cast-glass wings around an open-centered dome. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import site from '../site-controls.json' with { type: 'json' };
 
 export const surfaces = {
   podium: { graph: 'stone_ashlar', slot: 'foundation', roughness: 0.87, metallic: 0 },
   concrete: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.88, metallic: 0 },
+  bank: { graph: 'gravel', slot: 'foundation', roughness: 0.95, metallic: 0 },
   lines: { graph: 'metal_painted', slot: 'trim', roughness: 0.46, metallic: 0.27 },
   veil: {
     localRef: 'palette:#fdfcfb',
     slot: 'window',
     roughness: 0.43,
     metallic: 0,
-    alphaMode: 'BLEND',
     doubleSided: true,
-    baseColorFactor: [1, 1, 1, 0.9],
   },
   seam: {
     localRef: 'palette:#ffffff',
     slot: 'window',
     roughness: 0.3,
     metallic: 0.15,
-    alphaMode: 'BLEND',
     doubleSided: true,
-    baseColorFactor: [1, 1, 1, 0.67],
   },
 };
 const tau = 2 * Math.PI;
 const sector = tau / 9;
-const landing = 1.8;
-const pale = [0.773, 0.738, 0.64];
-const light = [0.867, 0.822, 0.714];
-const stone = [0.596, 0.548, 0.441];
-const frame = [0.601, 0.556, 0.447];
-const dark = [0.284, 0.391, 0.362];
+const landing = site.apron.deckHeightMeters;
+const pale = [0.827, 0.821, 0.778];
+const light = [0.878, 0.877, 0.847];
+const stone = [0.624, 0.597, 0.531];
+const earth = [0.536, 0.497, 0.36];
+const dark = [0.238, 0.316, 0.32];
 const tint = (c, m) => c.map((v) => v * m);
 const uv = [
   [0, 0],
   [1, 0],
   [0, 1],
 ];
+// Envelope proportions estimated from licensed side photographs, inside the 33 m OSM ring.
 const curve = [
-  [0, 14.96],
-  [0.085, 15.6],
-  [0.21, 15.5],
-  [0.37, 14.63],
-  [0.51, 13.29],
-  [0.66, 11.55],
-  [0.8, 8.38],
-  [0.9, 5.51],
-  [1, 1.91],
+  [0, 13.45], [0.11, 15.28], [0.28, 15.76], [0.44, 15.39], [0.58, 13.7],
+  [0.72, 10.99], [0.84, 7.7], [0.93, 4.58], [1, 1.21],
 ];
 
 function radius(progress) {
@@ -58,16 +50,16 @@ function radius(progress) {
     [end, r1] = curve[index];
   return r0 + ((r1 - r0) * (progress - start)) / (end - start);
 }
-function point(wing, v, t, raise = 0) {
+function point(wing, v, t, inset = 0) {
   const fold = Math.sin(Math.PI * v);
-  const swell = (0.068 * fold - 0.025 * (v - 0.5)) * (1 - 0.7 * t);
-  const r = radius(t) * (1 + swell) + raise;
-  const twist = 0.66 * Math.pow(t, 1.18);
+  const swell = (0.046 * fold - 0.018 * (v - 0.5)) * (1 - 0.62 * t);
+  const r = radius(t) * (1 + swell) + inset;
+  const twist = 0.62 * Math.pow(t, 1.17);
   const span = 0.83 + 0.088 * t;
   const theta = wing * sector + (0.5 + (v - 0.5) * span) * sector + twist;
   const edge = Math.abs(2 * v - 1);
-  const lift = 3.65 * Math.pow(1 - t, 4) * Math.pow(edge, 2.4);
-  return [r * Math.sin(theta), landing + 30 * t + lift, r * Math.cos(theta)];
+  const lift = 2.65 * Math.pow(1 - t, 4) * Math.pow(edge, 2.4);
+  return [r * Math.sin(theta), landing + 29.98 * t + lift, r * Math.cos(theta)];
 }
 function triangle(out, slot, points, color) {
   out.addTriangle(slot, 'palette:#ffffff', points, normalFor(...points), uv, color);
@@ -80,35 +72,38 @@ function face(out, slot, points, color) {
   quad(out, slot, points, normalFor(...points.slice(0, 3)), color);
 }
 
-function podium(out, tier) {
-  const n = tier === 'skyline' ? 18 : tier === 'district' ? 36 : 54;
-  const steps = tier === 'skyline' ? 3 : 5;
-  const angle = (i) => (i * tau) / n;
-  const pt = (r, y, a) => [r * Math.sin(a), y, r * Math.cos(a)];
-  for (let i = 0; i < steps; i++) {
-    const lo = (landing * i) / steps,
-      hi = (landing * (i + 1)) / steps;
-    const r = 22.5 - (3.3 * i) / steps;
-    const inside = r - 3.3 / steps;
-    for (let j = 0; j < n; j++) {
-      const a = angle(j),
-        b = angle(j + 1);
-      face(out, 'podium', [pt(r, lo, a), pt(r, lo, b), pt(r, hi, b), pt(r, hi, a)], stone);
-      face(
-        out,
-        'concrete',
-        [pt(inside, hi, a), pt(r, hi, a), pt(r, hi, b), pt(inside, hi, b)],
-        tint(pale, 0.82 + (j % 4) * 0.017),
-      );
-    }
-  }
-  const deck = Array.from({ length: n }, (_, i) => pt(19.2, landing, angle(i)));
+function terrace(out, tier) {
+  const ring = site.bank[tier];
+  const edge = landing - site.apron.stoneEdgeDepthMeters;
+  const radius = site.apron.radiusMeters;
+  const pointAt = (r, y, step) => {
+    const angle = tau * step / ring.length;
+    return [r * Math.sin(angle), y, r * Math.cos(angle)];
+  };
+  const deck = ring.map((_, step) => pointAt(radius, landing, step));
   out.addConvexPolygon('concrete', 'palette:#ffffff', deck, [0, 1, 0], (p) => [p[0], p[2]], pale);
-  const ranks = tier === 'skyline' ? 4 : 9;
-  for (let step = 0; step < ranks; step++) {
-    const z = 28.65 - (7.98 * step) / ranks;
-    const y = ((step + 1) * 0.69) / ranks;
-    box(out, 'concrete', [-4.65, 0, z - 7.98 / ranks], [4.65, y, z], stone);
+  for (const [step, [extent, height]] of ring.entries()) {
+    const next = (step + 1) % ring.length;
+    const [nextExtent, nextHeight] = ring[next];
+    const rim = pointAt(radius, edge, step);
+    const nextRim = pointAt(radius, edge, next);
+    face(out, 'podium', [rim, nextRim, deck[next], deck[step]], stone);
+    face(out, 'bank', [rim, pointAt(extent, height, step), pointAt(nextExtent, nextHeight, next), nextRim], earth);
+  }
+
+  // The native footway between the upper stair and the apron becomes a short paved grade tie.
+  // The lower landscaped stair remains host context.
+  const { upper, lower, widthMeters, lowerHeightMeters } = site.approach;
+  const run = lower.map((value, axis) => value - upper[axis]);
+  const length = Math.hypot(...run);
+  const cross = [run[1] / length, -run[0] / length];
+  const pathPoint = ([x, z], y, side) => [x + cross[0] * side * widthMeters / 2, y, z + cross[1] * side * widthMeters / 2];
+  const pathTop = [pathPoint(upper, landing, -1), pathPoint(lower, lowerHeightMeters, -1),
+    pathPoint(lower, lowerHeightMeters, 1), pathPoint(upper, landing, 1)];
+  face(out, 'concrete', pathTop, pale);
+  for (const [i, j] of [[0, 1], [1, 2], [2, 3]]) {
+    const bottom = (point) => [point[0], point[1] - 0.7, point[2]];
+    face(out, 'podium', [pathTop[i], bottom(pathTop[i]), bottom(pathTop[j]), pathTop[j]], stone);
   }
 }
 
@@ -121,7 +116,7 @@ function glassWing(out, wing, tier) {
     for (let col = 0; col < strips; col++) {
       const a = col / strips,
         b = (col + 1) / strips;
-      const tone = 0.943 + (col % 4) * 0.031 + ((col * 3 + row * 5 + wing) % 5) * 0.014;
+      const tone = 0.97 + ((col * 3 + row * 5 + wing) % 5) * 0.012;
       const color = tint(col % 4 === 1 ? light : pale, tone);
       split(
         out,
@@ -129,24 +124,11 @@ function glassWing(out, wing, tier) {
         [point(wing, a, t), point(wing, b, t), point(wing, b, next), point(wing, a, next)],
         color,
       );
-      if (tier === 'skyline' || col === 0 || row % 3 === 1) continue;
-      const f = 0.0047 + 0.0027 * (1 - t);
-      split(
-        out,
-        'lines',
-        [
-          point(wing, a - f, t, 0.027),
-          point(wing, a + f, t, 0.027),
-          point(wing, a + f, next, 0.027),
-          point(wing, a - f, next, 0.027),
-        ],
-        tint(frame, 0.94),
-      );
     }
-    const lower = point(wing, 1, t, -0.37),
-      lowerNext = point(wing + 1, 0, t, -0.37);
-    const upper = point(wing, 1, next, -0.37),
-      upperNext = point(wing + 1, 0, next, -0.37);
+    const lower = point(wing, 0.985, t, -0.105),
+      lowerNext = point(wing + 1, 0.015, t, -0.105);
+    const upper = point(wing, 0.985, next, -0.105),
+      upperNext = point(wing + 1, 0.015, next, -0.105);
     split(
       out,
       'seam',
@@ -155,13 +137,13 @@ function glassWing(out, wing, tier) {
     );
   }
   const door = (side, y) => [
-    14.65 * Math.sin((wing + 1 + 0.076 * side) * sector),
+    13.26 * Math.sin((wing + 1 + 0.076 * side) * sector),
     y,
-    14.65 * Math.cos((wing + 1 + 0.076 * side) * sector),
+    13.26 * Math.cos((wing + 1 + 0.076 * side) * sector),
   ];
   face(
     out,
-    'seam',
+    'lines',
     [door(-1, landing), door(1, landing), door(1, landing + 3.18), door(-1, landing + 3.18)],
     dark,
   );
@@ -174,21 +156,33 @@ function oculus(out, tier) {
     face(
       out,
       'lines',
-      [p(1.93, 31.79, i), p(1.93, 31.79, i + 1), p(1.25, 31.81, i + 1), p(1.25, 31.81, i)],
-      frame,
+      [p(1.32, 30.36, i), p(1.32, 30.36, i + 1), p(0.95, 30.4, i + 1), p(0.95, 30.4, i)],
+      dark,
     );
   out.addConvexPolygon(
     'seam',
     'palette:#ffffff',
-    Array.from({ length: n }, (_, i) => p(1.25, 31.5, i)),
+    Array.from({ length: n }, (_, i) => p(0.95, 30.32, i)),
     [0, 1, 0],
     (p) => [p[0], p[2]],
     dark,
   );
 }
 
+// The glazed base is recessed below the outer leaves. It follows the lower shell without
+// exposing the ground through the darker door and louver gaps.
+function glazedBase(out, tier) {
+  const divisions = tier === 'skyline' ? 18 : 54;
+  const vertex = (step, y) => [13.19 * Math.sin(tau * step / divisions), y, 13.19 * Math.cos(tau * step / divisions)];
+  for (let i = 0; i < divisions; i++) {
+    const shade = i % (divisions / 9) === 0 ? 0.74 : 0.87;
+    face(out, 'seam', [vertex(i, landing), vertex(i + 1, landing), vertex(i + 1, landing + 3.44), vertex(i, landing + 3.44)], tint(dark, shade));
+  }
+}
+
 function temple(out, tier) {
-  podium(out, tier);
+  terrace(out, tier);
+  glazedBase(out, tier);
   for (let wing = 0; wing < 9; wing++) glassWing(out, wing, tier);
   oculus(out, tier);
 }

@@ -1,0 +1,40 @@
+{
+  "format": "molen/scene@3",
+  "name": "Santa's Sleigh",
+  "seed": "sleigh",
+  "tickRate": 30,
+  "lateCommands": "rewrite",
+  "keyframeInterval": 60,
+  "prefabs": {},
+  "entities": [
+    { "id": "sleigh", "type": "molen.entities.aircraft.santas_sleigh", "components": {} },
+    {
+      "id": "snow",
+      "components": {
+        "transform": { "pos": [0, -0.1, 0], "scale": [90, 0.2, 90] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#ccdeee",
+          "shadows": { "receive": true }
+        }
+      }
+    },
+    {
+      "id": "daylight",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#eff7ff", "ground": "#a9c1db", "intensity": 1.29 },
+          "sun": { "direction": [-7, 10, 5], "color": "#fff4dc", "intensity": 2.15, "castShadow": true },
+          "background": "#97bfda",
+          "toneMapping": "neutral",
+          "exposure": 1.1,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "scripts": [],
+  "camera": { "mode": "fixed", "position": [-6.85, 4.51, 3.65], "lookAt": [0, 1.06, 1.56], "fov": 60 },
+  "physics": { "engine": "none" }
+}

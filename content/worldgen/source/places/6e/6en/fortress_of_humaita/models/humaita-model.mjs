@@ -59,7 +59,7 @@ function pose(o, center, y, heading = P.heading) {
     },
   };
 }
-function box(o, k, x, y, z, w, h, d, closed = true) {
+function box(o, k, x, y, z, w, h, d, closed = true, bottom = closed) {
   const a = x - w / 2,
     b = x + w / 2,
     f = z - d / 2,
@@ -121,6 +121,8 @@ function box(o, k, x, y, z, w, h, d, closed = true) {
       ],
       [0, 1, 0],
     );
+  }
+  if (bottom) {
     face(
       o,
       k,
@@ -241,6 +243,11 @@ const profileFull = [
     [1.5, D.parapetHeightEstimate],
     [7, 0],
   ];
+// Ground cutouts use all original plan segments. Retain their horizontal limits at
+// skyline distance and simplify the outer run's transverse profile to its base.
+function profileFarByRoute(id) {
+  return id === 'Quadrilateral' ? [profileFar[0], profileFar.at(-1)] : profileFar;
+}
 function sectionControls(line) {
   const closed =
     Math.hypot(
@@ -337,8 +344,7 @@ function casemateCurtainOpening(o) {
 }
 function earthworks(out, line, id, lod, river = false) {
   const o = casemateCurtainOpening(out);
-  const chosen = lod === 0 ? line.filter((_, i) => i % 2 === 0 || i === line.length - 1) : line,
-    controls = sectionControls(chosen),
+  const controls = sectionControls(line),
     prof = river
       ? [
           [-7, 0],
@@ -347,7 +353,7 @@ function earthworks(out, line, id, lod, river = false) {
           [8, 0],
         ]
       : lod === 0
-        ? profileFar
+        ? profileFarByRoute(id)
         : lod === 1
           ? profileMedium
           : profileFull;
@@ -512,9 +518,9 @@ function casemate(out, lod) {
     w = 16 * pitch + D.londonPierWidthEstimate,
     depth = D.londonTotalDepthEstimate,
     h = D.londonWallHeightEstimate;
-  box(o, 'brick', 0, -1, 0, w, 1, depth);
-  if (lod === 0) box(o, 'brick', 0, 0, 0, w, h, depth);
+  if (lod === 0) box(o, 'brick', 0, -1, 0, w, h + 1, depth);
   else {
+    box(o, 'brick', 0, -1, 0, w, 1, depth);
     for (let i = 0; i < 16; i++) {
       const x = -w / 2 + D.londonPierWidthEstimate + D.londonBayWidthEstimate / 2 + i * pitch;
       archWall(o, 'brick', {
@@ -700,7 +706,7 @@ function cannon(o, x, y, z, lod) {
 function platforms(out, lod) {
   for (const q of [...P.batteries, ...P.outworkSites]) {
     const o = pose(out, q.center, q.y);
-    box(o, 'earth', 0, 0, 0, q.width, 1.4, q.depth);
+    box(o, 'earth', 0, 0, 0, q.width, 1.4, q.depth, true, lod !== 0);
     if (lod >= 1) {
       box(o, 'brick', 0, 1.4, -q.depth / 2 + 0.55, q.width, 1.1, 1.1);
       if (lod >= 2)

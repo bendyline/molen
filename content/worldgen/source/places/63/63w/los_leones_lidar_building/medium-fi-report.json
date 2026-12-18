@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.los_leones_lidar_building",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.los_leones_lidar_building",
-    "runtimeHash": "sha256:d72ef289ed7d42aab9d136634ec924ed9f67f79035e0825f6e724b18776404dd"
+    "runtimeHash": "sha256:20da1c6554a19dcc9b61b60d007811595caf8c2201ab3c494befe4c62128c030"
   },
-  "sourceHash": "sha256:c2c5325adcd117061856cf5e06865b98ba5d0c750d1bb542ccc8c556b0ade897",
-  "runtimeHash": "sha256:d72ef289ed7d42aab9d136634ec924ed9f67f79035e0825f6e724b18776404dd",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:a72ebe999e22158d509c0da78978d4df05957752f6aa78e4eeec002e015f725a",
+  "runtimeHash": "sha256:20da1c6554a19dcc9b61b60d007811595caf8c2201ab3c494befe4c62128c030",
+  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:0a2c17c735d25977ce82059a5adc49d28cfdf0cdc44c710a4d6d2861fbd4e4da",
-      "bytes": 8088,
-      "gzipBytes": 1656,
-      "triangles": 36,
-      "cpuBytes": 3024,
-      "gpuBytes": 3024,
+      "hash": "sha256:11292984eaee94e64adaab8d96c36cd796334c56f055b35ee9b73427019717e3",
+      "bytes": 16224,
+      "gzipBytes": 3662,
+      "triangles": 140,
+      "cpuBytes": 11172,
+      "gpuBytes": 11172,
       "errorMeters": 0.15,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:ae362f1af9a83603d44b9599e2432c4e21de5b60e5117af65a79cfda7e253229",
-      "bytes": 15736,
-      "gzipBytes": 3461,
-      "triangles": 132,
-      "cpuBytes": 10656,
-      "gpuBytes": 10656,
+      "hash": "sha256:c121924178b0a2a1afc3cac5dc481be008c83307602587c2120135176af20fdb",
+      "bytes": 29060,
+      "gzipBytes": 6768,
+      "triangles": 304,
+      "cpuBytes": 24000,
+      "gpuBytes": 24000,
       "errorMeters": 0.08,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:5a9137f98d32356ebaa3600da9a0eaa7c9c75223259a1fdb526b9e211f2df91f",
-      "bytes": 26036,
-      "gzipBytes": 5131,
-      "triangles": 264,
-      "cpuBytes": 20952,
-      "gpuBytes": 20952,
+      "hash": "sha256:ea6c8960f481afaadfeb3524c3a3821eaf19812b0e8a243f36907908f775d24b",
+      "bytes": 45768,
+      "gzipBytes": 10122,
+      "triangles": 520,
+      "cpuBytes": 40704,
+      "gpuBytes": 40704,
       "errorMeters": 0.03,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:5a9137f98d32356ebaa3600da9a0eaa7c9c75223259a1fdb526b9e211f2df91f",
-      "bytes": 26036,
-      "gzipBytes": 5131,
-      "triangles": 264,
-      "cpuBytes": 20952,
-      "gpuBytes": 20952,
+      "hash": "sha256:ed9f9fbfbcc7377df7e90690d04f25e60fc87cf38541d0fc55af5df530b13f70",
+      "bytes": 53428,
+      "gzipBytes": 11981,
+      "triangles": 620,
+      "cpuBytes": 48360,
+      "gpuBytes": 48360,
       "errorMeters": 0.001,
       "drawCalls": 4
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:0cb024b4bc07671ebb052aa506802dcdaa13948a05de83374150f51c0edd21a0",
+      "hash": "sha256:66ee308e684192c266794baee0d903352a5a2948def0acb0dccfbc3d328cee7b",
       "state": {
         "assetId": "molen.worldgen.structure.los_leones_lidar_building",
-        "runtimeHash": "sha256:d72ef289ed7d42aab9d136634ec924ed9f67f79035e0825f6e724b18776404dd",
-        "lodHash": "sha256:5a9137f98d32356ebaa3600da9a0eaa7c9c75223259a1fdb526b9e211f2df91f",
+        "runtimeHash": "sha256:20da1c6554a19dcc9b61b60d007811595caf8c2201ab3c494befe4c62128c030",
+        "lodHash": "sha256:ed9f9fbfbcc7377df7e90690d04f25e60fc87cf38541d0fc55af5df530b13f70",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39274,
+        "triangles": 39630,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_leones_lidar_building/terrain-review.terrain.json",
@@ -115,12 +122,12 @@
         },
         "position": [
           48,
-          27.3363,
+          27.545,
           82.7688
         ],
         "lookAt": [
           0,
-          12.3363,
+          12.545,
           -0.2312
         ],
         "graphReads": {
@@ -129,28 +136,35 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.545,
+          -0.2312
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:c9e09240807843d16f9ba00e52b404cb6891af5f19e4c4a5f1babed43391f04f",
+      "hash": "sha256:ccad24e1e38681538efa4f595ac261c072f74e79c27993f22f95ccfbf1ebe2d7",
       "state": {
         "assetId": "molen.worldgen.structure.los_leones_lidar_building",
-        "runtimeHash": "sha256:d72ef289ed7d42aab9d136634ec924ed9f67f79035e0825f6e724b18776404dd",
-        "lodHash": "sha256:5a9137f98d32356ebaa3600da9a0eaa7c9c75223259a1fdb526b9e211f2df91f",
+        "runtimeHash": "sha256:20da1c6554a19dcc9b61b60d007811595caf8c2201ab3c494befe4c62128c030",
+        "lodHash": "sha256:ed9f9fbfbcc7377df7e90690d04f25e60fc87cf38541d0fc55af5df530b13f70",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39274,
+        "triangles": 39630,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_leones_lidar_building/terrain-review.terrain.json",
@@ -158,12 +172,12 @@
         },
         "position": [
           48,
-          27.3363,
+          27.545,
           82.7688
         ],
         "lookAt": [
           0,
-          12.3363,
+          12.545,
           -0.2312
         ],
         "graphReads": {
@@ -172,28 +186,35 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.545,
+          -0.2312
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:3b7f7a26b26ec4fd66af4886149e46f02ec90a7521fc56e9ca2956a62553cca5",
+      "hash": "sha256:96eabe43fd4dcba50424373dc961fc0c2a2bb42e85c66fc00fbb8c4b6bcc3a63",
       "state": {
         "assetId": "molen.worldgen.structure.los_leones_lidar_building",
-        "runtimeHash": "sha256:d72ef289ed7d42aab9d136634ec924ed9f67f79035e0825f6e724b18776404dd",
-        "lodHash": "sha256:5a9137f98d32356ebaa3600da9a0eaa7c9c75223259a1fdb526b9e211f2df91f",
+        "runtimeHash": "sha256:20da1c6554a19dcc9b61b60d007811595caf8c2201ab3c494befe4c62128c030",
+        "lodHash": "sha256:ed9f9fbfbcc7377df7e90690d04f25e60fc87cf38541d0fc55af5df530b13f70",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39274,
+        "triangles": 39630,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_leones_lidar_building/terrain-review.terrain.json",
@@ -201,12 +222,12 @@
         },
         "position": [
           48,
-          27.3363,
+          27.545,
           82.7688
         ],
         "lookAt": [
           0,
-          12.3363,
+          12.545,
           -0.2312
         ],
         "graphReads": {
@@ -215,28 +236,35 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.545,
+          -0.2312
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:35a6dbc6fc1c402b65397285be12a34ff0524ff3e130b3d1b2c03f39695b9adc",
+      "hash": "sha256:100510a771c490d30ecff2fd9bb9748ba1531b9982cac1a063175a437f961526",
       "state": {
         "assetId": "molen.worldgen.structure.los_leones_lidar_building",
-        "runtimeHash": "sha256:d72ef289ed7d42aab9d136634ec924ed9f67f79035e0825f6e724b18776404dd",
-        "lodHash": "sha256:5a9137f98d32356ebaa3600da9a0eaa7c9c75223259a1fdb526b9e211f2df91f",
+        "runtimeHash": "sha256:20da1c6554a19dcc9b61b60d007811595caf8c2201ab3c494befe4c62128c030",
+        "lodHash": "sha256:ed9f9fbfbcc7377df7e90690d04f25e60fc87cf38541d0fc55af5df530b13f70",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39274,
+        "triangles": 39630,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_leones_lidar_building/terrain-review.terrain.json",
@@ -244,12 +272,12 @@
         },
         "position": [
           48,
-          27.3363,
+          27.545,
           82.7688
         ],
         "lookAt": [
           0,
-          12.3363,
+          12.545,
           -0.2312
         ],
         "graphReads": {
@@ -258,28 +286,35 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.545,
+          -0.2312
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:72a42ccb890464a382fd43f1fd980bdb3ac82c44827e80af776e1b3746ec1b51",
+      "hash": "sha256:21292f8f1a415ab7aecfc2004d9ea6876d30e9446ff9dcecc27ab40c497076d5",
       "state": {
         "assetId": "molen.worldgen.structure.los_leones_lidar_building",
-        "runtimeHash": "sha256:d72ef289ed7d42aab9d136634ec924ed9f67f79035e0825f6e724b18776404dd",
-        "lodHash": "sha256:ae362f1af9a83603d44b9599e2432c4e21de5b60e5117af65a79cfda7e253229",
+        "runtimeHash": "sha256:20da1c6554a19dcc9b61b60d007811595caf8c2201ab3c494befe4c62128c030",
+        "lodHash": "sha256:c121924178b0a2a1afc3cac5dc481be008c83307602587c2120135176af20fdb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39142,
+        "triangles": 39314,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_leones_lidar_building/terrain-review.terrain.json",
@@ -287,12 +322,12 @@
         },
         "position": [
           97,
-          63.3363,
+          63.545,
           167.7688
         ],
         "lookAt": [
           0,
-          12.3363,
+          12.545,
           -0.2312
         ],
         "graphReads": {
@@ -301,28 +336,35 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.545,
+          -0.2312
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:f6d251a6529ce387938f199c8deb83de79b97756764ec10611eaab8a6ea88a76",
+      "hash": "sha256:5bbef051ef7d405f09add20d503d09116b1fb4fb73475673bc5df666b2af64ce",
       "state": {
         "assetId": "molen.worldgen.structure.los_leones_lidar_building",
-        "runtimeHash": "sha256:d72ef289ed7d42aab9d136634ec924ed9f67f79035e0825f6e724b18776404dd",
-        "lodHash": "sha256:ae362f1af9a83603d44b9599e2432c4e21de5b60e5117af65a79cfda7e253229",
+        "runtimeHash": "sha256:20da1c6554a19dcc9b61b60d007811595caf8c2201ab3c494befe4c62128c030",
+        "lodHash": "sha256:c121924178b0a2a1afc3cac5dc481be008c83307602587c2120135176af20fdb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39142,
+        "triangles": 39314,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_leones_lidar_building/terrain-review.terrain.json",
@@ -330,12 +372,12 @@
         },
         "position": [
           97,
-          63.3363,
+          63.545,
           167.7688
         ],
         "lookAt": [
           0,
-          12.3363,
+          12.545,
           -0.2312
         ],
         "graphReads": {
@@ -344,28 +386,35 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.545,
+          -0.2312
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:2290c6da2a3746519baa717d0cfafcc9bb93129002015cca38ad1d5ef9f857a5",
+      "hash": "sha256:95339c7a6886f18cd599fdcb1638da71ec32b0235139f33d53e93a0c89706639",
       "state": {
         "assetId": "molen.worldgen.structure.los_leones_lidar_building",
-        "runtimeHash": "sha256:d72ef289ed7d42aab9d136634ec924ed9f67f79035e0825f6e724b18776404dd",
-        "lodHash": "sha256:ae362f1af9a83603d44b9599e2432c4e21de5b60e5117af65a79cfda7e253229",
+        "runtimeHash": "sha256:20da1c6554a19dcc9b61b60d007811595caf8c2201ab3c494befe4c62128c030",
+        "lodHash": "sha256:c121924178b0a2a1afc3cac5dc481be008c83307602587c2120135176af20fdb",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39142,
+        "triangles": 39314,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_leones_lidar_building/terrain-review.terrain.json",
@@ -373,12 +422,12 @@
         },
         "position": [
           97,
-          63.3363,
+          63.545,
           167.7688
         ],
         "lookAt": [
           0,
-          12.3363,
+          12.545,
           -0.2312
         ],
         "graphReads": {
@@ -387,28 +436,35 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.545,
+          -0.2312
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:f8ce147fd5fdeb679bb68228e6b27a27343435fba53131b11c7233145382c270",
+      "hash": "sha256:0de509f78d9a1414a72a3c09bdce0621ab67ad76dc9820dee0c5352ab64c576e",
       "state": {
         "assetId": "molen.worldgen.structure.los_leones_lidar_building",
-        "runtimeHash": "sha256:d72ef289ed7d42aab9d136634ec924ed9f67f79035e0825f6e724b18776404dd",
-        "lodHash": "sha256:ae362f1af9a83603d44b9599e2432c4e21de5b60e5117af65a79cfda7e253229",
+        "runtimeHash": "sha256:20da1c6554a19dcc9b61b60d007811595caf8c2201ab3c494befe4c62128c030",
+        "lodHash": "sha256:c121924178b0a2a1afc3cac5dc481be008c83307602587c2120135176af20fdb",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39142,
+        "triangles": 39314,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_leones_lidar_building/terrain-review.terrain.json",
@@ -416,12 +472,12 @@
         },
         "position": [
           97,
-          63.3363,
+          63.545,
           167.7688
         ],
         "lookAt": [
           0,
-          12.3363,
+          12.545,
           -0.2312
         ],
         "graphReads": {
@@ -430,28 +486,35 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.545,
+          -0.2312
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:0ba971e375c3405756e220cd53e6554eca77951940677e79db898a4862de957c",
+      "hash": "sha256:be2151095df2fb23df2e89244d4ec9615264df88ad93a92614d5a8e74a22a41a",
       "state": {
         "assetId": "molen.worldgen.structure.los_leones_lidar_building",
-        "runtimeHash": "sha256:d72ef289ed7d42aab9d136634ec924ed9f67f79035e0825f6e724b18776404dd",
-        "lodHash": "sha256:0a2c17c735d25977ce82059a5adc49d28cfdf0cdc44c710a4d6d2861fbd4e4da",
+        "runtimeHash": "sha256:20da1c6554a19dcc9b61b60d007811595caf8c2201ab3c494befe4c62128c030",
+        "lodHash": "sha256:11292984eaee94e64adaab8d96c36cd796334c56f055b35ee9b73427019717e3",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39046,
+        "triangles": 39150,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_leones_lidar_building/terrain-review.terrain.json",
@@ -459,12 +522,12 @@
         },
         "position": [
           194,
-          101.3363,
+          101.545,
           335.7688
         ],
         "lookAt": [
           0,
-          12.3363,
+          12.545,
           -0.2312
         ],
         "graphReads": {
@@ -473,28 +536,35 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.545,
+          -0.2312
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:e5b08bc6a464307be6933e05e7b7d1cda3ec5cabbd3339154a5c42fffbda9e48",
+      "hash": "sha256:731c9247b448020f279347af225540ea0ecf3e74fa0b8e84eb2752f91efefbd5",
       "state": {
         "assetId": "molen.worldgen.structure.los_leones_lidar_building",
-        "runtimeHash": "sha256:d72ef289ed7d42aab9d136634ec924ed9f67f79035e0825f6e724b18776404dd",
-        "lodHash": "sha256:0a2c17c735d25977ce82059a5adc49d28cfdf0cdc44c710a4d6d2861fbd4e4da",
+        "runtimeHash": "sha256:20da1c6554a19dcc9b61b60d007811595caf8c2201ab3c494befe4c62128c030",
+        "lodHash": "sha256:11292984eaee94e64adaab8d96c36cd796334c56f055b35ee9b73427019717e3",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39046,
+        "triangles": 39150,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_leones_lidar_building/terrain-review.terrain.json",
@@ -502,12 +572,12 @@
         },
         "position": [
           194,
-          101.3363,
+          101.545,
           335.7688
         ],
         "lookAt": [
           0,
-          12.3363,
+          12.545,
           -0.2312
         ],
         "graphReads": {
@@ -516,28 +586,35 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.545,
+          -0.2312
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:2b5eb9446bbd04fb0c6a3963e4b790c06eaec20db96f32142076acf3243c323c",
+      "hash": "sha256:30cc98ec9321cc127eaa15521baa016c6775b19fa8e1b07cc230f20121866a86",
       "state": {
         "assetId": "molen.worldgen.structure.los_leones_lidar_building",
-        "runtimeHash": "sha256:d72ef289ed7d42aab9d136634ec924ed9f67f79035e0825f6e724b18776404dd",
-        "lodHash": "sha256:0a2c17c735d25977ce82059a5adc49d28cfdf0cdc44c710a4d6d2861fbd4e4da",
+        "runtimeHash": "sha256:20da1c6554a19dcc9b61b60d007811595caf8c2201ab3c494befe4c62128c030",
+        "lodHash": "sha256:11292984eaee94e64adaab8d96c36cd796334c56f055b35ee9b73427019717e3",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39046,
+        "triangles": 39150,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_leones_lidar_building/terrain-review.terrain.json",
@@ -545,12 +622,12 @@
         },
         "position": [
           194,
-          101.3363,
+          101.545,
           335.7688
         ],
         "lookAt": [
           0,
-          12.3363,
+          12.545,
           -0.2312
         ],
         "graphReads": {
@@ -559,28 +636,35 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.545,
+          -0.2312
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:48249cb968d7a07f32c95c810ddbc874b9322341b85d79d29235b079019b49b0",
+      "hash": "sha256:914162a09f9ddace5957014133d65e2e237db868351d9bb3009be2d2ac484c1a",
       "state": {
         "assetId": "molen.worldgen.structure.los_leones_lidar_building",
-        "runtimeHash": "sha256:d72ef289ed7d42aab9d136634ec924ed9f67f79035e0825f6e724b18776404dd",
-        "lodHash": "sha256:0a2c17c735d25977ce82059a5adc49d28cfdf0cdc44c710a4d6d2861fbd4e4da",
+        "runtimeHash": "sha256:20da1c6554a19dcc9b61b60d007811595caf8c2201ab3c494befe4c62128c030",
+        "lodHash": "sha256:11292984eaee94e64adaab8d96c36cd796334c56f055b35ee9b73427019717e3",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39046,
+        "triangles": 39150,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_leones_lidar_building/terrain-review.terrain.json",
@@ -588,12 +672,12 @@
         },
         "position": [
           194,
-          101.3363,
+          101.545,
           335.7688
         ],
         "lookAt": [
           0,
-          12.3363,
+          12.545,
           -0.2312
         ],
         "graphReads": {
@@ -602,28 +686,35 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.545,
+          -0.2312
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:e32e7326130836ceb56ecec974dc2e6962c5e3b7287ea26649046c083e187dae",
+      "hash": "sha256:cd3537b18e92762ad81ab31acb853cf70142377a018d5549d667076a877a2ca7",
       "state": {
         "assetId": "molen.worldgen.structure.los_leones_lidar_building",
-        "runtimeHash": "sha256:d72ef289ed7d42aab9d136634ec924ed9f67f79035e0825f6e724b18776404dd",
-        "lodHash": "sha256:0a2c17c735d25977ce82059a5adc49d28cfdf0cdc44c710a4d6d2861fbd4e4da",
+        "runtimeHash": "sha256:20da1c6554a19dcc9b61b60d007811595caf8c2201ab3c494befe4c62128c030",
+        "lodHash": "sha256:11292984eaee94e64adaab8d96c36cd796334c56f055b35ee9b73427019717e3",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 32806,
+        "triangles": 32910,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_leones_lidar_building/terrain-review.terrain.json",
@@ -631,12 +722,12 @@
         },
         "position": [
           194,
-          101.3363,
+          101.545,
           335.7688
         ],
         "lookAt": [
           0,
-          12.3363,
+          12.545,
           -0.2312
         ],
         "graphReads": {
@@ -645,28 +736,35 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.545,
+          -0.2312
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-front-body-and-base.png",
-      "hash": "sha256:70ab5d342c2ad53c562b2d74570d31a4addd4e5c8d849375720740bd595631f9",
+      "hash": "sha256:eb7ae58a306a484f295b9b1a1b228b536d610f82d4e3f965e68cfb1349f7db7e",
       "state": {
         "assetId": "molen.worldgen.structure.los_leones_lidar_building",
-        "runtimeHash": "sha256:d72ef289ed7d42aab9d136634ec924ed9f67f79035e0825f6e724b18776404dd",
-        "lodHash": "sha256:5a9137f98d32356ebaa3600da9a0eaa7c9c75223259a1fdb526b9e211f2df91f",
+        "runtimeHash": "sha256:20da1c6554a19dcc9b61b60d007811595caf8c2201ab3c494befe4c62128c030",
+        "lodHash": "sha256:ed9f9fbfbcc7377df7e90690d04f25e60fc87cf38541d0fc55af5df530b13f70",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39274,
+        "triangles": 39630,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_leones_lidar_building/terrain-review.terrain.json",
@@ -688,28 +786,35 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.545,
+          -0.2312
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-rear-entry-roof-and-side-support.png",
-      "hash": "sha256:14c30f97c013c5685748ef21da1605064da38c5a49e66adc006d8e29244bf779",
+      "hash": "sha256:856411c42486c71e26153479bfa40f06085dca2759faa0e97443a495948f05ff",
       "state": {
         "assetId": "molen.worldgen.structure.los_leones_lidar_building",
-        "runtimeHash": "sha256:d72ef289ed7d42aab9d136634ec924ed9f67f79035e0825f6e724b18776404dd",
-        "lodHash": "sha256:5a9137f98d32356ebaa3600da9a0eaa7c9c75223259a1fdb526b9e211f2df91f",
+        "runtimeHash": "sha256:20da1c6554a19dcc9b61b60d007811595caf8c2201ab3c494befe4c62128c030",
+        "lodHash": "sha256:ed9f9fbfbcc7377df7e90690d04f25e60fc87cf38541d0fc55af5df530b13f70",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39274,
+        "triangles": 39630,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_leones_lidar_building/terrain-review.terrain.json",
@@ -731,28 +836,35 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.545,
+          -0.2312
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-enclosure-skyline.png",
-      "hash": "sha256:39d67273a6df8dfd88607403f04c3d0f4889d871572f174bae9d86dca45a89e9",
+      "hash": "sha256:84743b392776ab8c054537e288fe1175c87afe3d4b00a253e3ea424edb70ac4c",
       "state": {
         "assetId": "molen.worldgen.structure.los_leones_lidar_building",
-        "runtimeHash": "sha256:d72ef289ed7d42aab9d136634ec924ed9f67f79035e0825f6e724b18776404dd",
-        "lodHash": "sha256:0a2c17c735d25977ce82059a5adc49d28cfdf0cdc44c710a4d6d2861fbd4e4da",
+        "runtimeHash": "sha256:20da1c6554a19dcc9b61b60d007811595caf8c2201ab3c494befe4c62128c030",
+        "lodHash": "sha256:11292984eaee94e64adaab8d96c36cd796334c56f055b35ee9b73427019717e3",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39046,
+        "triangles": 39150,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_leones_lidar_building/terrain-review.terrain.json",
@@ -774,28 +886,35 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.545,
+          -0.2312
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-enclosure-district.png",
-      "hash": "sha256:2ccae8dd30184cd9aba323331c139414476273582c91595bb1b14c6719459832",
+      "hash": "sha256:cb2d50e2125edf0ea879ef242c4b66d3a27744e2fa7e0f9fd6d333b2aa909234",
       "state": {
         "assetId": "molen.worldgen.structure.los_leones_lidar_building",
-        "runtimeHash": "sha256:d72ef289ed7d42aab9d136634ec924ed9f67f79035e0825f6e724b18776404dd",
-        "lodHash": "sha256:ae362f1af9a83603d44b9599e2432c4e21de5b60e5117af65a79cfda7e253229",
+        "runtimeHash": "sha256:20da1c6554a19dcc9b61b60d007811595caf8c2201ab3c494befe4c62128c030",
+        "lodHash": "sha256:c121924178b0a2a1afc3cac5dc481be008c83307602587c2120135176af20fdb",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39142,
+        "triangles": 39314,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_leones_lidar_building/terrain-review.terrain.json",
@@ -817,28 +936,35 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.545,
+          -0.2312
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-enclosure-street.png",
-      "hash": "sha256:4604e396dff308e44b932c549fae190639b69a82fed19b98064b29b3f44a1597",
+      "hash": "sha256:67a2c06ec9004289604cf734b2f68ce899dac45fa5c26fd7471f685a82ebfb32",
       "state": {
         "assetId": "molen.worldgen.structure.los_leones_lidar_building",
-        "runtimeHash": "sha256:d72ef289ed7d42aab9d136634ec924ed9f67f79035e0825f6e724b18776404dd",
-        "lodHash": "sha256:5a9137f98d32356ebaa3600da9a0eaa7c9c75223259a1fdb526b9e211f2df91f",
+        "runtimeHash": "sha256:20da1c6554a19dcc9b61b60d007811595caf8c2201ab3c494befe4c62128c030",
+        "lodHash": "sha256:ea6c8960f481afaadfeb3524c3a3821eaf19812b0e8a243f36907908f775d24b",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39274,
+        "triangles": 39530,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_leones_lidar_building/terrain-review.terrain.json",
@@ -860,28 +986,35 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.545,
+          -0.2312
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-enclosure-closeup.png",
-      "hash": "sha256:a8dcf2943748a1250dccb714bc94fae50ac20d889317279b7e89ce1fec965385",
+      "hash": "sha256:8d722083c5c03124130bea8ac3184832bea69b1fa6cd0e8cb45e3f1cbe9fbfb5",
       "state": {
         "assetId": "molen.worldgen.structure.los_leones_lidar_building",
-        "runtimeHash": "sha256:d72ef289ed7d42aab9d136634ec924ed9f67f79035e0825f6e724b18776404dd",
-        "lodHash": "sha256:5a9137f98d32356ebaa3600da9a0eaa7c9c75223259a1fdb526b9e211f2df91f",
+        "runtimeHash": "sha256:20da1c6554a19dcc9b61b60d007811595caf8c2201ab3c494befe4c62128c030",
+        "lodHash": "sha256:ed9f9fbfbcc7377df7e90690d04f25e60fc87cf38541d0fc55af5df530b13f70",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39274,
+        "triangles": 39630,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_leones_lidar_building/terrain-review.terrain.json",
@@ -903,28 +1036,35 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.545,
+          -0.2312
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:15abcbc42388b6b22d9a1161efe14da07233d8d5b0398a7d1b69d39fe82c9242",
+      "hash": "sha256:3005d142fffc989729eb015a8ecadcd93c70ae52be9b69c88919f5812d059e3e",
       "state": {
         "assetId": "molen.worldgen.structure.los_leones_lidar_building",
-        "runtimeHash": "sha256:d72ef289ed7d42aab9d136634ec924ed9f67f79035e0825f6e724b18776404dd",
-        "lodHash": "sha256:0a2c17c735d25977ce82059a5adc49d28cfdf0cdc44c710a4d6d2861fbd4e4da",
+        "runtimeHash": "sha256:20da1c6554a19dcc9b61b60d007811595caf8c2201ab3c494befe4c62128c030",
+        "lodHash": "sha256:11292984eaee94e64adaab8d96c36cd796334c56f055b35ee9b73427019717e3",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39046,
+        "triangles": 39150,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_leones_lidar_building/terrain-review.terrain.json",
@@ -932,12 +1072,12 @@
         },
         "position": [
           97,
-          63.3363,
+          63.545,
           167.7688
         ],
         "lookAt": [
           0,
-          12.3363,
+          12.545,
           -0.2312
         ],
         "graphReads": {
@@ -946,28 +1086,35 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.545,
+          -0.2312
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:f6d251a6529ce387938f199c8deb83de79b97756764ec10611eaab8a6ea88a76",
+      "hash": "sha256:5bbef051ef7d405f09add20d503d09116b1fb4fb73475673bc5df666b2af64ce",
       "state": {
         "assetId": "molen.worldgen.structure.los_leones_lidar_building",
-        "runtimeHash": "sha256:d72ef289ed7d42aab9d136634ec924ed9f67f79035e0825f6e724b18776404dd",
-        "lodHash": "sha256:ae362f1af9a83603d44b9599e2432c4e21de5b60e5117af65a79cfda7e253229",
+        "runtimeHash": "sha256:20da1c6554a19dcc9b61b60d007811595caf8c2201ab3c494befe4c62128c030",
+        "lodHash": "sha256:c121924178b0a2a1afc3cac5dc481be008c83307602587c2120135176af20fdb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39142,
+        "triangles": 39314,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_leones_lidar_building/terrain-review.terrain.json",
@@ -975,12 +1122,12 @@
         },
         "position": [
           97,
-          63.3363,
+          63.545,
           167.7688
         ],
         "lookAt": [
           0,
-          12.3363,
+          12.545,
           -0.2312
         ],
         "graphReads": {
@@ -989,28 +1136,35 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.545,
+          -0.2312
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:e455e20454687774d6e6f4b359aa0dda0c508cdf9e8dc2eaa149aed003c66bd5",
+      "hash": "sha256:534574bcc750650b8c7f062f3d5da7423df18311d9e046208dc844305b2aff3c",
       "state": {
         "assetId": "molen.worldgen.structure.los_leones_lidar_building",
-        "runtimeHash": "sha256:d72ef289ed7d42aab9d136634ec924ed9f67f79035e0825f6e724b18776404dd",
-        "lodHash": "sha256:5a9137f98d32356ebaa3600da9a0eaa7c9c75223259a1fdb526b9e211f2df91f",
+        "runtimeHash": "sha256:20da1c6554a19dcc9b61b60d007811595caf8c2201ab3c494befe4c62128c030",
+        "lodHash": "sha256:ea6c8960f481afaadfeb3524c3a3821eaf19812b0e8a243f36907908f775d24b",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39274,
+        "triangles": 39530,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_leones_lidar_building/terrain-review.terrain.json",
@@ -1018,12 +1172,12 @@
         },
         "position": [
           97,
-          63.3363,
+          63.545,
           167.7688
         ],
         "lookAt": [
           0,
-          12.3363,
+          12.545,
           -0.2312
         ],
         "graphReads": {
@@ -1032,28 +1186,35 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.545,
+          -0.2312
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:2f203236cf6674a43b2e0c48d7ae0b2c1434ef547b3ef2b7f95f02589f0e4fa1",
+      "hash": "sha256:f4a9651ecbec169c8167919a49550abceb2d47815610aad8c4dde6bc5badca39",
       "state": {
         "assetId": "molen.worldgen.structure.los_leones_lidar_building",
-        "runtimeHash": "sha256:d72ef289ed7d42aab9d136634ec924ed9f67f79035e0825f6e724b18776404dd",
-        "lodHash": "sha256:5a9137f98d32356ebaa3600da9a0eaa7c9c75223259a1fdb526b9e211f2df91f",
+        "runtimeHash": "sha256:20da1c6554a19dcc9b61b60d007811595caf8c2201ab3c494befe4c62128c030",
+        "lodHash": "sha256:ed9f9fbfbcc7377df7e90690d04f25e60fc87cf38541d0fc55af5df530b13f70",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39274,
+        "triangles": 39630,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_leones_lidar_building/terrain-review.terrain.json",
@@ -1061,12 +1222,12 @@
         },
         "position": [
           97,
-          63.3363,
+          63.545,
           167.7688
         ],
         "lookAt": [
           0,
-          12.3363,
+          12.545,
           -0.2312
         ],
         "graphReads": {
@@ -1075,13 +1236,20 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.metal_corrugated": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.545,
+          -0.2312
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

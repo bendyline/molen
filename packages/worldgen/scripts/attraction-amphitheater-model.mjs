@@ -60,8 +60,7 @@ function fanProfile(aisle, gate = false) {
       );
     } else {
       profile.push(
-        [r, y - 0.085, 'stone', c.stone],
-        [r, y, 'stone', c.coping],
+        [r, y, 'stone', c.stone],
         [r + 0.12, y, 'stone', c.coping],
         [r + 1, y, 'turf', c.grass],
       );
@@ -234,7 +233,7 @@ function auditorium(out) {
   for (let bay = 0; bay < cuts.length - 1; bay++) {
     const start = cuts[bay],
       span = cuts[bay + 1] - start;
-    const count = Math.ceil(span / 8);
+    const count = Math.ceil(span / 10);
     const profile = bay === 3 ? gate : bay % 2 ? aisle : seats;
     for (let i = 0; i < count; i++)
       fanSector(out, start + (span * i) / count, start + (span * (i + 1)) / count, profile);
@@ -253,17 +252,33 @@ function stage(out) {
   const back = stageFront - 8,
     deck = 1.1,
     tip = 10.6;
+  const rampStart = 21,
+    rampEnd = 29;
   for (let i = 0; i < 32; i++) {
     const a = back + i / 4,
       b = a + 0.25;
     const board = i % 3 === 0 ? c.board : c.timber;
     face(out, 'timber', board, [-7, deck, a], [-7, deck, b], [7, deck, b], [7, deck, a]);
-    face(out, 'stone', c.stone, [-7, footing, a], [-7, footing, b], [-7, deck, b], [-7, deck, a]);
-    const onRamp = i >= 21 && i < 29;
-    const endX = onRamp ? tip : 7,
-      endY = onRamp ? 0.035 : deck;
-    if (onRamp)
-      face(out, 'timber', board, [7, deck, a], [7, deck, b], [tip, endY, b], [tip, endY, a]);
+    if (i >= rampStart && i < rampEnd)
+      face(out, 'timber', board, [7, deck, a], [7, deck, b], [tip, 0.035, b], [tip, 0.035, a]);
+  }
+  // The wood has individual boards. The stone base only changes section at the ramp.
+  face(
+    out,
+    'stone',
+    c.stone,
+    [-7, footing, back],
+    [-7, footing, stageFront],
+    [-7, deck, stageFront],
+    [-7, deck, back],
+  );
+  for (const [start, end, endX, endY] of [
+    [0, rampStart, 7, deck],
+    [rampStart, rampEnd, tip, 0.035],
+    [rampEnd, 32, 7, deck],
+  ]) {
+    const a = back + start / 4,
+      b = back + end / 4;
     face(
       out,
       'stone',
@@ -283,7 +298,7 @@ function stage(out) {
       [-7, footing, b],
     );
   }
-  for (const i of [21, 29]) {
+  for (const i of [rampStart, rampEnd]) {
     const z = back + i / 4;
     const end = [
       [7, footing, z],
@@ -291,7 +306,7 @@ function stage(out) {
       [tip, 0.035, z],
       [tip, footing, z],
     ];
-    if (i === 29) end.reverse();
+    if (i === rampEnd) end.reverse();
     face(out, 'stone', c.stone, ...end);
   }
   face(
@@ -331,7 +346,7 @@ function stage(out) {
 // Seven fluted panels fan out from a narrower heel. Each has a raised crown and two
 // short bevels at the joint. The same grid closes the lip, heel and two exposed sides.
 const petals = 7,
-  stations = 16;
+  stations = 12;
 function shellPoint(bay, fraction, station, inside) {
   const u = (2 * (bay + fraction)) / petals - 1;
   const t = (station * Math.PI) / (2 * stations);
@@ -348,7 +363,7 @@ function shellPoint(bay, fraction, station, inside) {
 }
 
 function bandshell(out) {
-  const folds = [0, 0.065, 0.26, 0.5, 0.74, 0.935, 1];
+  const folds = [0, 0.1, 0.5, 0.9, 1];
   for (let bay = 0; bay < petals; bay++) {
     for (let j = 1; j < folds.length; j++) {
       const left = folds[j - 1],
@@ -403,7 +418,7 @@ function lighting(out) {
     const [x, y] = rail(i, false);
     tube(out, 'shell', rail(i, true), [x, y, z], 0.052, c.rig);
     // Pick the actual soffit facet above the upper chord for the drop attachment.
-    const n = 13,
+    const n = stations - 2,
       width = shellPoint(petals - 1, 1, n, true)[0];
     const panel = ((x / width + 1) * petals) / 2,
       bay = Math.floor(panel);
@@ -489,6 +504,6 @@ export const amphitheater = {
     { name: 'from-the-seats', position: [1.3, 2.8, 4.4], lookAt: [0, 3.4, -9.5] },
     { name: 'aerial-300m', position: [150, 120, 230], lookAt: [0, 2, 0], reviewLod: 'skyline' },
   ],
-  mediumFiContext: { scale: 0.35, neighborStyle: 'molen.worldgen.generic.house' },
+  mediumFiContext: { scale: 0.52, neighborStyle: 'molen.worldgen.generic.house' },
   build,
 };

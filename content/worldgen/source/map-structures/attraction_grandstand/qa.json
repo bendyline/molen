@@ -1,10 +1,45 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.attraction_grandstand",
-  "reviewedOn": "2026-12-01",
-  "inputHash": "sha256:3e4090aa955f9d682ba3425459fa0f4530daddfd42a8c1a1cec9bab18c8c8a8f",
-  "sourceHash": "sha256:49c41211ecaf1e885497e6f9d97cd929c36e8ddf3013f6647c878a8e441342dc",
-  "runtimeHash": "sha256:f60f203c2e200853a5b88d80290897e012b963afb5580ef61bd5c6ac63313db9",
+  "reviewedOn": "2026-12-17",
+  "inputHash": "sha256:f50c8a032fc0cb892bbc422d72259fceb9b19a5b54fc04eb0f4f0cc223ff89fd",
+  "sourceHash": "sha256:fb38b0ce8112a72022628830f4aeda827473166c98543c7eec3b0e712027fe9e",
+  "runtimeHash": "sha256:aff5a98d217febc5cab2d697276a270a3a869b6de1d7c0f1e86dc41d50c36981",
+  "captureReportHash": "sha256:cb79270438ea24f31b5158522f7dac14d4828f2f4d36f12457f9ef6a08ab438f",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/eye-30m.png",
+      "shots/aisle.png",
+      "shots/aerial-300m.png"
+    ],
+    "notes": "The turntables show six seat rows under the single-pitch roof and an open pitch-side face. The aisle view shows the yellow bands, continuous concrete run and pressed seat legs below the varnished benches. The canopy remains visibly corrugated from above and underneath.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=attraction_grandstand --reflections --antialias --fit-shadows"
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/eye-30m.png",
+      "shots/shared/aisle.png",
+      "shots/shared/aerial-300m.png"
+    ],
+    "notes": "The gallery angles show cream boarded exterior screens above the stepped concrete ends. The eye-30m view separates the two aisle openings and the three front rails. The aisle view resolves the timber seat edges, green supports and the roof underside.",
+    "captureReportHash": "sha256:3dc76a2d0bf9db05e1414077446de2e0c377c0ef97519122541c09bcc736d550",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=attraction_grandstand --reflections --adaptive-clipping",
+    "colorReview": {
+      "status": "passed",
+      "notes": "The shared front and aisle views show dark charcoal corrugation, club-green fascia and steel, warm timber and pale concrete. The charcoal roof retains its contrast against the pale base at block and skyline distance. Yellow bands and cream screens read under the canopy at nearer detail."
+    }
+  },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
@@ -29,53 +64,58 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/grandstand.md (Qualla) and accepted without corrections. Inspected the street, block and skyline frames at noon and late afternoon in Economy and High, the untextured silhouette, the four level transitions and the model cameras eye-30m and aisle. At 30 m it reads as a covered club stand: six concrete terraces with timber bench seats, two aisle ramps with yellow nosings, a green front rail, cream board back wall and side screens, green steel columns and a dark corrugated mono-pitch roof with a green fascia. From the aisle the board texture, benches and nosings read under the roof. At 300 m the skyline level is a long dark roof over a pale stepped front. Economy keeps every shape.",
-    "captureReportHash": "sha256:656faef6a6f46c6542a2b079144aee591e6c13d11dfed8ba13606ee8dfc0b7b5",
-    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_grandstand,attraction_skate_park,attraction_garden_shed,attraction_agility_course"
+    "notes": "The long canopy and the pale stepped front identify the stand in the untextured skyline. In noon and late-afternoon street and block views the covered seating and two aisles read with shadows disabled or enabled. The matched transition shots retain the roof edge and open front while far views naturally lose individual seat supports.",
+    "captureReportHash": "sha256:0683c4f356d0aec79bd562a5b790e2359532e07f1d5be8e01011d5a692bb474e",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_grandstand"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Original generic club grandstand from the MIT-licensed attraction-grandstand-model.mjs recipe. The six 0.8 m rows and two 1.2 m aisles are design dimensions. Two fewer pressed folds retain roof width, slope and profile, and reduce the district level from 4,004 to 4,000 triangles."
   },
   "runtimeLods": [
     {
       "name": "skyline",
       "triangles": 1000,
       "drawCalls": 1,
-      "bytes": 30852,
+      "bytes": 30644,
       "errorMeters": 0.20804283766376439
     },
     {
       "name": "district",
-      "triangles": 4004,
+      "triangles": 4000,
       "drawCalls": 5,
-      "bytes": 387704,
+      "bytes": 386672,
       "errorMeters": 0.03975682518985734
     },
     {
       "name": "street",
-      "triangles": 5972,
+      "triangles": 5908,
       "drawCalls": 5,
-      "bytes": 546704,
+      "bytes": 541328,
       "errorMeters": 0
     },
     {
       "name": "closeup",
-      "triangles": 5972,
+      "triangles": 5908,
       "drawCalls": 5,
-      "bytes": 546704,
+      "bytes": 541328,
       "errorMeters": 0
     }
   ],
   "geometryValidation": {
     "checks": [
-      "generate-attraction-structures.mjs --check: byte-stable regeneration",
-      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
-      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
-      "check-landmark-lods.mjs --ids=attraction_grandstand: source, runtime and derivative hashes, bindings and layouts",
-      "check-medium-fi.mjs --ids=attraction_grandstand --strict: no level-budget, material, draw-call or palette findings"
+      "generate-attraction-structures.mjs --ids=attraction_grandstand --check: identical source GLB and generated definitions",
+      "validateAuthoredMesh: finite attributes, triangle area and winding",
+      "import-structure-models.mjs --ids=attraction_grandstand: verified runtime import",
+      "check-landmark-lods.mjs --ids=attraction_grandstand: four derivative layouts and shared material bindings",
+      "check-medium-fi.mjs --ids=attraction_grandstand --strict: no audit findings",
+      "SHA-256 verified for the source, runtime, each detail level and every inspected image"
     ],
     "errors": []
   },
   "limitations": [
-    "Generic type study of a small community grandstand, not a replica; authored from common construction vocabulary without reference pictures.",
-    "Aisles are continuous ramps (painted nosings, no real steps) so walkers can climb them; bench seats are not individually walkable.",
-    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+    "The model provides static seating and stylistic aisle markings. Pitch, spectators and signage belong to the host.",
+    "The asset has no mapped placement. Contact was checked on the shared and medium-fi review fixtures."
   ]
 }

@@ -316,7 +316,7 @@ export const houseModel = {
   qaCameras: [
     { name: 'whole-instrument-sensor-solar-and-electronics', position: camera, lookAt: look },
     {
-      name: 'whole-opposite-tripod-grid-dish-and-anchor-stones',
+      name: 'whole-opposite-tripod-solar-rack-and-anchor-stones',
       position: [-5, 3.4, -6.5],
       lookAt: look,
     },

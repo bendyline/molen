@@ -33,6 +33,12 @@ const surfaces = {
 const R = plan.radius,
   TAU = Math.PI * 2,
   start = Math.atan2(plan.bridge.at(-1)[1], plan.bridge.at(-1)[0]) - Math.PI / 24;
+const { domeRadius, canopyEdge, domeSpring, domePeak, upperCoreTop } = plan.roofSection;
+
+function domeHeight(radius) {
+  const fraction = radius / domeRadius;
+  return domeSpring + (domePeak - domeSpring) * (1 - fraction * fraction);
+}
 function T(o, s, p, n) {
   const f = p.map((q) => q.map(Math.fround)),
     cr = cross(
@@ -189,7 +195,7 @@ function theatre(o, d) {
   const core = Array.from({ length: N }, (_, i) =>
     P((i * TAU) / N, 13.8).filter((_, k) => k !== 1),
   );
-  prism(o, 'core', core, -4.75, 8.4);
+  prism(o, 'core', core, -4.75, upperCoreTop);
   const base = Array.from({ length: N }, (_, i) =>
     P((i * TAU) / N, 14.6).filter((_, k) => k !== 1),
   );
@@ -256,28 +262,65 @@ function theatre(o, d) {
   if (d === 0) {
     for (const y of [1, 5.25, 8.6]) ringLine(o, y === 8.6 ? 'steel' : 'rail', R, y, 12, 0.09, 0);
   } else for (const y of [-0.3, 4, 8.5]) ringLine(o, 'steel', R, y, d === 1 ? 16 : N, 0.09, d);
+  const domeRings = d < 2 ? [domeRadius, domeRadius / 2] : [domeRadius, 8, 4];
   for (let i = 0; i < N; i++) {
     const a = start + (i * TAU) / N,
       b = start + ((i + 1) * TAU) / N;
     Q(
       o,
       'roof',
-      [P(a, R + 0.35, 8.6), P(b, R + 0.35, 8.6), P(b, 13.8, 9.85), P(a, 13.8, 9.85)],
+      [
+        P(a, R + 0.35, canopyEdge),
+        P(b, R + 0.35, canopyEdge),
+        P(b, domeRadius, domeSpring),
+        P(a, domeRadius, domeSpring),
+      ],
       [Math.cos((a + b) / 2), 3, Math.sin((a + b) / 2)],
     );
-    T(o, 'roof', [P(a, 13.8, 9.85), P(b, 13.8, 9.85), [0, 12.25, 0]], [0, 1, 0]);
+    for (let j = 1; j < domeRings.length; j++) {
+      const outer = domeRings[j - 1];
+      const inner = domeRings[j];
+      Q(
+        o,
+        'roof',
+        [
+          P(a, outer, domeHeight(outer)),
+          P(b, outer, domeHeight(outer)),
+          P(b, inner, domeHeight(inner)),
+          P(a, inner, domeHeight(inner)),
+        ],
+        [0, 1, 0],
+      );
+    }
+    const ringRadius = domeRings.at(-1);
+    T(
+      o,
+      'roof',
+      [
+        P(a, ringRadius, domeHeight(ringRadius)),
+        P(b, ringRadius, domeHeight(ringRadius)),
+        [0, domePeak, 0],
+      ],
+      [0, 1, 0],
+    );
   }
   if (d > 0) {
     for (let i = 0; i < 24 * (d > 2 ? 3 : d > 1 ? 2 : 1); i++) {
       const a = start + (i * TAU) / (24 * (d > 2 ? 3 : d > 1 ? 2 : 1));
-      line(o, 'steel', [P(a, R + 0.35, 8.65), P(a, 13.8, 9.9), [0, 12.29, 0]], 0.035, d);
+      line(
+        o,
+        'steel',
+        [
+          P(a, R + 0.35, canopyEdge + 0.05),
+          ...domeRings.map((radius) => P(a, radius, domeHeight(radius) + 0.04)),
+          [0, domePeak + 0.04, 0],
+        ],
+        0.035,
+        d,
+      );
     }
-    for (const [rr, y] of [
-      [13.8, 9.9],
-      [8, 10.9],
-      [3, 11.77],
-    ])
-      ringLine(o, 'steel', rr, y, d === 1 ? 12 : N, 0.035, d);
+    for (const radius of domeRings)
+      ringLine(o, 'steel', radius, domeHeight(radius) + 0.04, d === 1 ? 12 : N, 0.035, d);
   }
   // Slender entry portal sits across the same open bay as the mapped bridge.
   if (d > 0) {
@@ -391,6 +434,14 @@ function bridge(o, d) {
           tube(o, 'steel', P0(m, 1.15, z), P0(x1, 0.1, z), 0.055, d);
         } else tube(o, 'steel', P0(x0, -7.1, z), P0(x0, 1.15, z), 0.12, 0);
         if (d > 1) {
+          tube(o, 'steel', P0(x0, -4.15, z), P0(x1, -0.32, z), 0.036, d);
+          tube(o, 'steel', P0(x0, -0.32, z), P0(x1, -4.15, z), 0.036, d);
+          const segments = d === 3 ? 10 : 4;
+          const guardLoop = Array.from({ length: segments + 1 }, (_, j) => {
+            const angle = (j * TAU) / segments;
+            return P0(m + 0.42 * Math.cos(angle), 0.61 + 0.44 * Math.sin(angle), z);
+          });
+          line(o, 'steel', guardLoop, 0.037, d);
           const N = d === 3 ? 12 : 6;
           for (let j = 1; j < N; j++) {
             const x = x0 + ((x1 - x0) * j) / N;
@@ -430,8 +481,8 @@ export const wireOperaHouseModel = {
   build,
   surfaces,
   brief: plan.authoringDirection,
-  camera: [-78, 35, 116],
-  lookAt: [0, 2, 15],
+  camera: [-50, 25, 91],
+  lookAt: [0, 2, 22],
   portableGroundY: -7.6,
   mediumFiContext: { scale: 1.4, groundY: -7.6 },
   qaCameras: [

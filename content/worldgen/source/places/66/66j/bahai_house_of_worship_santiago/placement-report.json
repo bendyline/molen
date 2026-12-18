@@ -1,0 +1,84 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "candidateId": "bahai_house_of_worship_santiago",
+  "assetId": "molen.worldgen.structure.bahai_house_of_worship_santiago",
+  "placementId": "bahai.house.of.worship.santiago",
+  "placementHash": "sha256:829f2cc01fc33c3d58b72eee5960b9cdd1c3e107e90dbc3b50a3e38fc04e94af",
+  "sourceHash": "sha256:4bd28e2b5c4ef6c2ff181b32777954132472f8b8af62249e8286dc05b6ba2e4e",
+  "mapGeometryHash": "sha256:260bc332e0d2ff35a91b1344b2f2df23f80b1ed1b9e8b20f521f26893603c248",
+  "anchor": [
+    -70.51172395084485,
+    -33.4763763237037
+  ],
+  "heading": -1.9373154697137058,
+  "datum": "sea-level",
+  "elevation": 973.6,
+  "mapIdentity": {
+    "name": "Bahá’í House of Worship of South America",
+    "wikidataId": "Q42908448",
+    "featureIds": [
+      "way/268450155"
+    ]
+  },
+  "terrain": {
+    "dataset": "Mapzen Terrarium / USGS and NASA SRTM",
+    "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9965/19620.png",
+    "tileSha256": "sha256:1ffa6302f94133a5765870676e219a4992ec2a2637a3d8a7cdc0ead93ee289ff",
+    "modelElevationMeters": 973.6,
+    "rawStairCrestElevationMeters": 972.4165041846503,
+    "rawUpperApronElevationMeters": 973.9309608463645,
+    "nativeGridHash": "sha256:a49050ea68ba39bb71537fd0b4a615829ec41acbfc01e4e1b947b2d362550717",
+    "fittedGridHash": "sha256:84119ab3c2f6f8d9b689527204450ec1332e6c8e25185093247bc429a7eb4c2a",
+    "maximumGridCutMeters": 12.149251744675375,
+    "touchedGridSamples": 4914,
+    "descriptorHash": "sha256:05e007d5581aee0d4d48aa9bc20811e0b9f3c65ddfedf0d59bf2b14e682b051f",
+    "heightfieldHash": "sha256:84119ab3c2f6f8d9b689527204450ec1332e6c8e25185093247bc429a7eb4c2a"
+  },
+  "replacementTest": {
+    "removed": [
+      268450155
+    ],
+    "retainedBuildingCount": 2,
+    "retainedRoadCount": 42,
+    "basinClearance": 1.3857947042092684,
+    "mappedApproaches": [
+      495983610,
+      584802881
+    ]
+  },
+  "sourceFrames": {
+    "identity": {
+      "native": "way/268450155",
+      "archiveId": 268450155,
+      "wikidata": "Q42908448"
+    },
+    "modelExtent": [
+      [
+        -21.363794326782227,
+        21.363794326782227
+      ],
+      [
+        -1.8034957647323608,
+        30.399999618530273
+      ],
+      [
+        -21.399999618530273,
+        32.26347351074219
+      ]
+    ],
+    "placementMethod": "The exact OSM temple polygon identifies the building centre. The 291° local +Z direction follows the mapped connection above the main stair, with a ±10° modeling allowance. The near-circular shape has insufficient radial variation to independently measure the petal rotation."
+  },
+  "mediumFiTerrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:05e007d5581aee0d4d48aa9bc20811e0b9f3c65ddfedf0d59bf2b14e682b051f"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:84119ab3c2f6f8d9b689527204450ec1332e6c8e25185093247bc429a7eb4c2a"
+    }
+  },
+  "groundRestoration": true,
+  "rendererUnloadPassed": true,
+  "notes": "The published OSM way 268450155 version 11 provides the exact individual temple outline and center. Ways 584802881 and 495983610 set the northwest arrival. The source line points to approximately 291° true. The near-circular outline leaves ±10° of modeling uncertainty on rotation. The modeled grade follows the raw Terrarium samples at the two endpoints of the upper footway and an approximate excavated plateau. The real building identity is supported by licensed overhead and daylight photographs and published architectural dimensions. The current preview remains an approximation of the terrace grade. The cutout only selects the temple, and the separate ground adjustment clears all mapped basins. The native replacement fixture retained the visitor building and all surrounding paths."
+}

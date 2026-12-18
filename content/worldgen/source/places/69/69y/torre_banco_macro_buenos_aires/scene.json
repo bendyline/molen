@@ -8,17 +8,8 @@
       "id": "structure",
       "components": {
         "transform": {
-          "pos": [
-            0,
-            0,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0,
-            1
-          ]
+          "pos": [0, 0, 0],
+          "rot": [0, 0, 0, 1]
         },
         "renderable": {
           "kind": "gltf",
@@ -34,22 +25,9 @@
       "id": "ground",
       "components": {
         "transform": {
-          "pos": [
-            0,
-            -0.13,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0,
-            1
-          ],
-          "scale": [
-            440,
-            0.2,
-            360
-          ]
+          "pos": [0, -3.18, 0],
+          "rot": [0, 0, 0, 1],
+          "scale": [440, 0.2, 360]
         },
         "renderable": {
           "kind": "primitive",
@@ -71,11 +49,7 @@
             "intensity": 1.4
           },
           "sun": {
-            "direction": [
-              -8,
-              14,
-              9
-            ],
+            "direction": [-8, 14, 9],
             "color": "#fff6e7",
             "intensity": 3,
             "castShadow": true
@@ -90,19 +64,15 @@
   ],
   "camera": {
     "mode": "fixed",
-    "position": [
-      126,
-      94,
-      176
-    ],
-    "lookAt": [
-      0,
-      65,
-      0
-    ],
+    "position": [126, 94, 176],
+    "lookAt": [0, 65, 0],
     "fov": 48
   },
   "physics": {
     "engine": "none"
+  },
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
   }
 }

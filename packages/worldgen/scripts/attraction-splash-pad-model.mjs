@@ -24,7 +24,7 @@ const tau = 2 * Math.PI;
 const whiteRef = 'palette:#ffffff';
 const padY = 0.05;
 
-function pad(out) {
+function pad(out, detail = true) {
   // One continuous cross section changes colour at the pour joints and slopes into the basin.
   lathe(
     out,
@@ -45,6 +45,7 @@ function pad(out) {
     { offset: 0 },
   );
   out.addConvexPolygon('puddle', whiteRef, ring(0.03, 2, 24, 0), [0, 1, 0], () => [0, 0], c.puddle);
+  if (!detail) return;
 
   // Raised, bevelled drain casting. Narrow bars span its recessed dark throat.
   lathe(
@@ -70,14 +71,14 @@ function pad(out) {
 
 // Solid tapered streams built from horizontal sections, with independent centres for the bend.
 // Stations run from bottom to top. Elliptical sections also give the droplets a readable glint.
-function stream(out, stations, sides = 6) {
+function stream(out, stations, sides = 5) {
   const rings = stations.map(([x, y, z, rx, rz]) =>
     Array.from({ length: sides }, (_, i) => {
       const a = (-tau * i) / sides;
       return [x + rx * Math.cos(a), y, z + rz * Math.sin(a)];
     }),
   );
-  waterSheet(out, rings.reverse());
+  waterSheet(out, rings.reverse(), false);
 }
 
 function drop(out, x, y, z, radius, height) {
@@ -90,7 +91,7 @@ function drop(out, x, y, z, radius, height) {
       [0.8 * radius, y + 0.53 * height],
       [0, y + height],
     ],
-    6,
+    4,
     c.spray,
     { center: [x, z] },
   );
@@ -138,7 +139,7 @@ function jets(out) {
   }
 }
 
-function arch(out, cx, cz, heading, collar) {
+function arch(out, cx, cz, heading, collar, detail = true) {
   const at = (along, y, across = 0) => [
     cx + along * Math.cos(heading) - across * Math.sin(heading),
     y,
@@ -147,11 +148,20 @@ function arch(out, cx, cz, heading, collar) {
   const radius = 1.425,
     spring = 1.15,
     gauge = 0.075;
-  const crown = Array.from({ length: 17 }, (_, i) => {
-    const a = (Math.PI * i) / 16;
+  const segments = detail ? 16 : 10;
+  const crown = Array.from({ length: segments + 1 }, (_, i) => {
+    const a = (Math.PI * i) / segments;
     return at(-radius * Math.cos(a), spring + radius * Math.sin(a));
   });
-  tubePath(out, 'metal', [at(-radius, 0.035), ...crown, at(radius, 0.035)], gauge, c.blue, 8);
+  tubePath(
+    out,
+    'metal',
+    [at(-radius, 0.035), ...crown, at(radius, 0.035)],
+    gauge,
+    c.blue,
+    detail ? 8 : 4,
+  );
+  if (!detail) return;
   for (const side of [-radius, radius]) {
     const [x, , z] = at(side, 0);
     lathe(
@@ -246,8 +256,8 @@ function mushroom(out) {
     const station = (t, crossSection) => {
       const r = 0.974 + 0.33 * t;
       const y = 2.41 - (2.26 - (i % 3) * 0.14) * t * t;
-      return Array.from({ length: 6 }, (_, j) => {
-        const b = (-tau * j) / 6;
+      return Array.from({ length: 4 }, (_, j) => {
+        const b = (-tau * j) / 4;
         const radial = r + Math.cos(b) * 0.019;
         const lateral = Math.sin(b) * crossSection;
         return [
@@ -273,9 +283,9 @@ function mushroom(out) {
   }
 }
 
-// Horizontal rings run clockwise in plan; close the thin falling sheets at their lip and foot.
-function waterSheet(out, rows) {
-  out.addConvexPolygon('spray', whiteRef, rows[0], [0, 1, 0], () => [0, 0], c.spray);
+// Horizontal rings run clockwise in plan. Close the wide sheets at the lip and foot.
+function waterSheet(out, rows, caps = true) {
+  if (caps) out.addConvexPolygon('spray', whiteRef, rows[0], [0, 1, 0], () => [0, 0], c.spray);
   for (let j = 1; j < rows.length; j++) {
     for (let i = 0; i < rows[j].length; i++) {
       const k = (i + 1) % rows[j].length;
@@ -283,14 +293,15 @@ function waterSheet(out, rows) {
       triangle(out, 'spray', [rows[j][i], rows[j - 1][k], rows[j - 1][i]], c.spray);
     }
   }
-  out.addConvexPolygon(
-    'spray',
-    whiteRef,
-    rows.at(-1).toReversed(),
-    [0, -1, 0],
-    () => [0, 0],
-    c.spray,
-  );
+  if (caps)
+    out.addConvexPolygon(
+      'spray',
+      whiteRef,
+      rows.at(-1).toReversed(),
+      [0, -1, 0],
+      () => [0, 0],
+      c.spray,
+    );
 }
 
 const towerX = 2.94,
@@ -351,7 +362,7 @@ function towerFrame(out) {
   }
 }
 
-function bucket(out) {
+function bucket(out, detail = true) {
   // Rotate the entire pail section (including the inside and rolled rim) about its trunnions.
   const tilt = 1.35,
     sn = Math.sin(tilt),
@@ -370,7 +381,7 @@ function bucket(out) {
     [0.39, 0.65, c.yellow],
     [-0.54, 0.41, c.yellow],
   ];
-  const sides = 24;
+  const sides = detail ? 24 : 8;
   const rings = profile.map(([y, r]) => ring(y, r, sides, 0).map((p) => at(...p)));
   for (let j = 1; j < rings.length; j++) {
     for (let i = 0; i < sides; i++) {
@@ -388,6 +399,7 @@ function bucket(out) {
     c.yellow,
   );
   out.addConvexPolygon('metal', whiteRef, rings.at(-1), [sn, cs, 0], () => [0, 0], c.yellow);
+  if (!detail) return;
 
   const bail = Array.from({ length: 13 }, (_, i) => {
     const a = (Math.PI * i) / 12;
@@ -400,8 +412,8 @@ function bucket(out) {
   const rows = [0, 0.16, 0.33, 0.55, 0.78, 1].map((t) => {
     const x = lipX + t * 1.67,
       y = lipY - (lipY - 0.067) * t * t;
-    return Array.from({ length: 12 }, (_, i) => {
-      const a = (-tau * i) / 12;
+    return Array.from({ length: 8 }, (_, i) => {
+      const a = (-tau * i) / 8;
       const lateral = Math.sin(a);
       return [
         x + Math.cos(a) * (0.034 + t * 0.021) - lateral * 0.045,
@@ -431,6 +443,75 @@ function build(out) {
   towerFrame(out);
   bucket(out);
 }
+
+/** Preserve the color bands at skyline distance without the thin spray or rail details. */
+export function buildSplashPadSkyline(out) {
+  pad(out, false);
+  arch(out, -0.42, 4.14, 0.3, c.coral, false);
+  arch(out, -1.8, -4.1, -0.38, c.yellow, false);
+  const mushroomCenter = { center: [-4.55, 1.45] };
+  lathe(
+    out,
+    'metal',
+    [
+      [0.14, 0.035],
+      [0.12, 2.43],
+    ],
+    8,
+    c.yellow,
+    mushroomCenter,
+  );
+  lathe(
+    out,
+    'metal',
+    [
+      [0, 2.43],
+      [1, 2.4],
+      [1, 2.49],
+      [0.57, 2.8],
+      [0, 2.9],
+    ],
+    10,
+    c.red,
+    mushroomCenter,
+  );
+  for (const x of [towerX - halfDeck, towerX + halfDeck]) {
+    for (const z of [towerZ - halfDeck, towerZ + halfDeck]) {
+      box(out, 'metal', [x - 0.065, 0.035, z - 0.065], [x + 0.065, 4.2, z + 0.065], c.coral);
+    }
+  }
+  const front = towerZ + halfDeck;
+  const back = towerZ - halfDeck;
+  const toe = front + 3.9;
+  for (const z of [back, front]) {
+    box(
+      out,
+      'metal',
+      [towerX - halfDeck, 3.98, z - 0.1],
+      [towerX + halfDeck, 4.16, z + 0.1],
+      c.blue,
+    );
+    box(out, 'metal', [towerX - 0.16, 4.06, z - 0.085], [towerX + 0.16, 4.5, z + 0.085], c.yellow);
+  }
+  tube(out, 'metal', [towerX, 4.38, back], [towerX, 4.38, front], 0.064, c.steel, 6);
+  sweep(
+    out,
+    'metal',
+    [
+      [back, -0.015],
+      [toe, -0.015],
+      [toe, padY],
+      [front, 1.6, 'rubber', c.teal],
+      [back, 1.6, 'rubber', c.teal],
+    ],
+    towerX - halfDeck,
+    towerX + halfDeck,
+    c.blue,
+  );
+  bucket(out, false);
+}
+
+const skylineSurface = { slot: 'wall', localRef: 'palette:#ffffff', roughness: 0.85, metallic: 0 };
 
 export const splashPad = {
   id: 'attraction_splash_pad',
@@ -482,5 +563,12 @@ export const splashPad = {
     { name: 'aerial-300m', position: [150, 120, 230], lookAt: [0, 2, 0], reviewLod: 'skyline' },
   ],
   mediumFiContext: { scale: 0.35, neighborStyle: 'molen.worldgen.generic.house' },
+  runtimeLodOverlay: {
+    level: 'skyline',
+    module: 'packages/worldgen/scripts/attraction-splash-pad-model.mjs',
+    export: 'buildSplashPadSkyline',
+    errorMeters: 1.6,
+    surfaces: { rubber: skylineSurface, metal: skylineSurface, puddle: skylineSurface },
+  },
   build,
 };

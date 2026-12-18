@@ -109,10 +109,17 @@ export function buildHouse(o, _f, lod = 3) {
   face(o, 'wall', [v[0], v[1], front], [0, 0, 1]);
   face(o, 'wall', [v[2], v[3], back], [0, 0, -1]);
   // Closed entry and exterior vents are bounded estimates, without an asserted service function.
-  box(o, 'door', -1.25, zmax + 0.035, 0.98, 0.08, P.floor, P.floor + 2.15);
-  for (const x of [-1.8, -0.7]) box(o, 'trim', x, zmax + 0.055, 0.09, 0.1, P.floor, P.floor + 2.23);
-  box(o, 'trim', -1.25, zmax + 0.055, 1.2, 0.1, P.floor + 2.15, P.floor + 2.25);
-  box(o, 'foundation', -1.25, zmax + 0.42, 1.5, 0.84, -0.03, P.floor);
+  const entry = P.entryApproach;
+  const sill = entry.treads[0].topMeters;
+  box(o, 'door', entry.centerX, zmin - 0.035, 0.98, 0.08, sill, sill + 2.15);
+  for (const offset of [-0.55, 0.55])
+    box(o, 'trim', entry.centerX + offset, zmin - 0.055, 0.09, 0.1, sill, sill + 2.23);
+  box(o, 'trim', entry.centerX, zmin - 0.055, 1.2, 0.1, sill + 2.15, sill + 2.25);
+  for (const tread of entry.treads) {
+    const centre = (tread.innerMeters + tread.outerMeters) / 2;
+    box(o, 'foundation', entry.centerX, zmin - centre, entry.widthMeters,
+      tread.outerMeters - tread.innerMeters, entry.footingBottom, tread.topMeters);
+  }
   box(o, 'trim', 1.3, zmax + 0.03, 1.45, 0.08, 1.0, 2.25);
   box(o, 'door', 1.3, zmax + 0.075, 1.3, 0.06, 1.1, 2.15);
   for (const side of [-1, 1]) {
@@ -167,7 +174,7 @@ export const houseSkyline = (o, f) => buildHouse(o, f, 0),
   houseStreet = (o, f) => buildHouse(o, f, 2),
   houseCloseup = (o, f) => buildHouse(o, f, 3);
 const root = 'content/worldgen/source/places/qe/qe6/murchison_east_service_building_centre',
-  camera = [12, 9, 14],
+  camera = [12, 9, -14],
   look = [0, 1.5, 0];
 export const houseModel = {
   id: P.model,
@@ -195,8 +202,8 @@ export const houseModel = {
   },
   embeddedCanonicalGraphs: ['metal_painted', 'concrete_plain'],
   qaCameras: [
-    { name: 'whole-entry-vents-and-roof', position: [14, 6, 10], lookAt: look },
-    { name: 'rear-whole-roof-and-side-vents', position: [-13, 8, -12], lookAt: look },
+    { name: 'whole-entry-vents-and-roof', position: [13, 6, -12], lookAt: look },
+    { name: 'rear-whole-roof-and-side-vents', position: [-13, 8, 12], lookAt: look },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
     name: `whole-support-building-${reviewLod}`,

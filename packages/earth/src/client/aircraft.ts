@@ -1473,16 +1473,22 @@ export class EarthAircraft {
     if (t) this.collision.update(this.root, t.pos[0], t.pos[2], t.pos[1]);
     const state = this.world.get(id, AircraftState);
     const next = { ...this.controls };
-    const mechanisms = this.world.get(id, Aircraft)?.spec.actuators;
+    const flownSpec = this.world.get(id, Aircraft)?.spec;
+    const mechanisms = flownSpec?.actuators;
     for (const [name, presses] of Object.entries(controls.actuators ?? {})) {
       if (mechanisms?.[name] && presses % 2 === 1)
         next.actuators = { ...next.actuators, [name]: !next.actuators?.[name] };
     }
     if ((controls.engine ?? 0) % 2 === 1) next.engine = !next.engine;
     // Gear only moves in the air; flaps anywhere.
-    if ((controls.gear ?? 0) % 2 === 1 && state !== undefined && !state.grounded)
+    if (
+      !flownSpec?.guidedFlight &&
+      (controls.gear ?? 0) % 2 === 1 &&
+      state !== undefined &&
+      !state.grounded
+    )
       next.gear = !next.gear;
-    if ((controls.flaps ?? 0) % 2 === 1) next.flaps = !next.flaps;
+    if (!flownSpec?.guidedFlight && (controls.flaps ?? 0) % 2 === 1) next.flaps = !next.flaps;
     if ((controls.cyclic ?? 0) % 2 === 1) {
       const flown = this.world.get(id, Aircraft)?.spec;
       if (flown?.model === 'helicopter')
@@ -1493,7 +1499,6 @@ export class EarthAircraft {
     if (this.world.get(id, Aircraft)?.spec.poweredLift && (controls.vector ?? 0) > 0)
       next.thrustVector =
         ((Math.round((next.thrustVector ?? 0) * 4) + (controls.vector ?? 0)) % 5) / 4;
-    const flownSpec = this.world.get(id, Aircraft)?.spec;
     const lever = this.throttleRamp.step(
       next.power,
       Math.min(dt, 0.1) * POWER_RATE * controls.throttle,
@@ -1983,9 +1988,15 @@ export class EarthAircraft {
     this.world.set(id, AircraftState, state);
     this.world.set(id, AircraftInput, {
       ...IDLE_AIRCRAFT_INPUT,
-      power: airborne.power ?? (airplane ? 0.72 : 0.56),
+      power:
+        airborne.power ??
+        (spec.guidedFlight
+          ? Math.sqrt(Math.min(1, Math.max(0, speed) / spec.guidedFlight.maxSpeed))
+          : airplane
+            ? 0.72
+            : 0.56),
       engine: true,
-      gear: !airplane,
+      gear: !airplane || !!spec.guidedFlight,
       brake: false,
     });
   }

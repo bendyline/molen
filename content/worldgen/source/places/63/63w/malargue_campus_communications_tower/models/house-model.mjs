@@ -303,7 +303,7 @@ export const houseModel = {
   qaCameras: [
     {
       name: 'upper-array-and-platforms',
-      position: [8, P.floor + H - 3, 12],
+      position: [15, P.floor + H + 5, 20],
       lookAt: [0, P.floor + H - 7, 0],
     },
     { name: 'lower-lattice-ladder-and-three-footings', position: [8, 6, 12], lookAt: [0, 4, 0] },

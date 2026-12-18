@@ -181,6 +181,7 @@ export class VehicleAudio {
         }
         if (
           aircraft?.spec.model === 'airplane' &&
+          !aircraft.spec.guidedFlight &&
           airState &&
           before &&
           !before.grounded &&

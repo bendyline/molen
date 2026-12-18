@@ -9,38 +9,47 @@
     "longitude": -58.37177,
     "latitude": -34.59415
   },
-  "visualBrief": "Blue glass follows the tapering oval shaft and pinched sides. A curved white crown repeats the curve of the entrance canopy.",
+  "visualBrief": "Slate-blue glass follows the rounded, tapered shaft. The thin crown edge surrounds a warped steel screen. A swept canopy shelters the glazed lobby.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z faces toward the city and the approximate Avenida Leandro N. Alem approach, roughly west-southwest.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "origin": "Model datum at the preserved 5.95 m preview placement elevation."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 130,
-    "publishedOfficeFloors": 28,
     "architectGrossAreaSquareMeters": 53000,
-    "architectCompletion": 2019
+    "architectCompletion": 2019,
+    "publishedAboveGroundStories": 30
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original procedural exterior from a current ODbL footprint, cleared photographs and published design facts.",
   "referencePages": [
-    "https://pcparch.com/work/banco-macro",
-    "https://www.clarin.com/arq/arquitectura/ultima-obra-construida-cesar-pelli-buenos-aires_0_lvs9Vwi-.html",
-    "https://www.macro.com.ar/relaciones-inversores/documento/1517359430797/enannualreport2017.pdf#page=121",
-    "https://www.macro.com.ar/oyp/bm-reporte-integrado-.-informe-principal-final-2023.pdf#page=62",
-    "https://mapcarta.com/es/W611221580",
-    "https://whc.unesco.org/en/list/1681/maps/"
+    "https://commons.wikimedia.org/wiki/File:Torre_Macro%2C_Buenos_Aires.jpg",
+    "https://commons.wikimedia.org/wiki/File:Torre_Macro.jpg",
+    "https://commons.wikimedia.org/wiki/File:Banco_Macro.jpg",
+    "https://commons.wikimedia.org/wiki/File:Del_exterior_al_interior.jpg",
+    "https://pcparch.com/es/work/banco-macro",
+    "https://homeofbim.com/torre-banco-macro/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "active-geographic-preview",
     "anchor": [
       -58.37177,
       -34.59415
     ],
     "heading": -1.46,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/es/W611221580",
+    "elevation": 5.95,
+    "ground": "sea-level",
+    "orientationPolicy": "approximate-visualization",
+    "replaceFootprint": false,
+    "source": "https://www.openstreetmap.org/way/611221580/history/7",
     "sourceDocument": "site-reference.json",
-    "note": "The named OpenStreetMap building way gives the point. The architect’s interview identifies the flattened city-facing elevation and clear approach from Alem and Plaza San Martín. The slight rotations of the entry, rounded tower footprint and ground fit still need native verification."
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:9b65361d688e210081c5723deb304dc6822f930487ae1e0b5ee4f2f38d61fbf6",
+    "featureIds": [
+      "way/611221580"
+    ],
+    "note": "The exact current mapped shell matches the existing fixed preview. Local +Z points to the Alem-side forecourt. The original Mapzen field independently establishes approximate foundation, canopy posts and apron contact. Surveyed interior threshold heights remain unknown."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -75,6 +84,20 @@
             "slot": "window",
             "roughness": 0.27,
             "metallic": 0.19
+          },
+          "lobbyGlass": {
+            "localRef": "palette:#edf5fa",
+            "slot": "window",
+            "roughness": 0.21,
+            "metallic": 0.08,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.9,
+              0.96,
+              1,
+              0.49
+            ],
+            "doubleSided": true
           }
         }
       }
@@ -83,8 +106,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The curtain wall pinching, grille height and front canopy shapes use photographs and published design descriptions. Exact floor outlines and facade grid spacing are approximations.",
-    "The model depicts the exterior tower and entrance. Branding, internal building functions and adjacent Catalinas buildings are outside the model scope."
+    "Curtain wall spacing, tapered floor outlines and the mechanical screen layout are estimates. The entrance uses the documented curved glazing and diagonal framing. Aperture and tread dimensions are generic.",
+    "The model depicts the tower and attached entry. Interior furnishings, logos and adjacent towers are outside its scope.",
+    "The numerical relief supports the fixed exterior preview. The absolute lobby threshold and exact finish grade remain approximate."
   ],
   "qaCameras": [
     {
@@ -148,18 +172,18 @@
     "optimize": false
   },
   "size": [
-    39.36195373535156,
+    39.3666877746582,
     130,
     61.053253173828125
   ],
   "actualBounds": {
     "min": [
-      -19.813161849975586,
+      -19.817893981933594,
       0,
       -27.90325164794922
     ],
     "max": [
-      19.548791885375977,
+      19.54879379272461,
       130,
       33.150001525878906
     ]
@@ -182,10 +206,75 @@
     }
   ],
   "mesh": {
-    "triangles": 7752,
-    "vertices": 16598,
-    "materials": 4,
-    "bytes": 693324,
-    "sha256": "sha256:c1ef3488a3b5373208f382e39eed22d7dbe5114d7500ad3f542b8aa96a2b737b"
-  }
+    "triangles": 15724,
+    "vertices": 34078,
+    "materials": 5,
+    "bytes": 1418644,
+    "sha256": "sha256:d2f5f9f4c7696fb72fd5ed6aa0bdaca6bdd0e7b228b029331c46125f8d32db16"
+  },
+  "mediumFiContext": {
+    "scale": 1.68,
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaLodCameras": [
+    {
+      "name": "whole-tower-skyline",
+      "position": [
+        126,
+        94,
+        176
+      ],
+      "lookAt": [
+        0,
+        65,
+        0
+      ],
+      "reviewLod": "skyline"
+    },
+    {
+      "name": "whole-tower-district",
+      "position": [
+        126,
+        94,
+        176
+      ],
+      "lookAt": [
+        0,
+        65,
+        0
+      ],
+      "reviewLod": "district"
+    },
+    {
+      "name": "whole-tower-street",
+      "position": [
+        126,
+        94,
+        176
+      ],
+      "lookAt": [
+        0,
+        65,
+        0
+      ],
+      "reviewLod": "street"
+    },
+    {
+      "name": "whole-tower-closeup",
+      "position": [
+        126,
+        94,
+        176
+      ],
+      "lookAt": [
+        0,
+        65,
+        0
+      ],
+      "reviewLod": "closeup"
+    }
+  ]
 }

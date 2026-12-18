@@ -3337,6 +3337,15 @@ const aircraftSpecSchema = z
           'Named independent airplane engines; ids must be unique. Each power/thrust limit is per engine.',
         ),
       airplane: airplanePhysicsSchema.optional(),
+      guidedFlight: z
+        .strictObject({
+          maxSpeed: num.positive().describe('Full throttle speed in m/s.'),
+          acceleration: num.positive().describe('Speed change in m/s².'),
+          brakeDeceleration: num.positive().describe('Ground and air braking in m/s².'),
+          hoverClimb: num.positive().describe('Climb or descent speed from hover in m/s.'),
+        })
+        .optional()
+        .describe('Fictional fixed-gear airplane with powered hover in place of wing physics.'),
       helicopter: helicopterPhysicsSchema.optional(),
       gear: z
         .strictObject({
@@ -3850,7 +3859,18 @@ const aircraftSpecSchema = z
           path: ['visual', 'rotors', index, 'engine'],
           message: `Unknown engine id ${rotor.engine}.`,
         });
-    const expected = value.model === 'airplane' ? value.airplane : value.helicopter;
+    if (
+      value.guidedFlight &&
+      (value.model !== 'airplane' || value.airplane || value.poweredLift || !value.engine)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['guidedFlight'],
+        message:
+          'Guided flight requires a single engine and airplane controls without wing or powered-lift physics.',
+      });
+    const expected =
+      value.model === 'airplane' ? (value.airplane ?? value.guidedFlight) : value.helicopter;
     if (expected === undefined)
       ctx.addIssue({
         code: 'custom',

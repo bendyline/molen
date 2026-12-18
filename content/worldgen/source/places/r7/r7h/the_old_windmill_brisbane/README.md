@@ -18,4 +18,4 @@ Pale rendered mock ashlar masonry/reefing lip, closed double door and casements,
 
 Chosen street-facing entrance is an approximate visualization bearing, angular uncertainty60degrees, not a measured doorway azimuth. Original native tower/street positions remain. Fixed north/street-side approach[0,6.4] before independent64m129x129at0.5m field; provider59.8753m, full relative field[-12.3966,3.0033] retained without flattening/fitting. Exact host ground contact, threshold, steps and floors unverified; geographicpreview/replaceFootprint=false.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=the_old_windmill_brisbane`. Add `--check` to verify exact regeneration. 9540 triangles; 7 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=the_old_windmill_brisbane`. Add `--check` to verify exact regeneration. 9568 triangles; 7 materials; no embedded photographs.

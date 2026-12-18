@@ -2,9 +2,10 @@
 
 Liveries combine reusable paint regions and surface markings on one model. Cars, aircraft,
 RVs, boats, cycles and transit use the same `livery` component. The `molen.entities` content
-pack includes 560 photo-based choices across its 202 vehicle types. Each of the 54 aircraft has
+pack includes 560 photo-based choices across 202 vehicle types. Each of the 54 conventional aircraft has
 four to seven real operators' schemes (264 in all), with real military markings and civil
-operators' colors; every other vehicle has two.
+operators' colors. The other types in the livery catalog have two choices each.
+[Santa's Sleigh](aircraft.md#santas-sleigh) has a fixed red and gold finish.
 
 Browse the [visual livery gallery](livery-gallery.md) for comparisons and evidence coverage,
 or the [complete livery catalog](livery-catalog.md) for every vehicle, choice and source link.

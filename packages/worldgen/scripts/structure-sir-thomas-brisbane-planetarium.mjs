@@ -134,7 +134,7 @@ function shell(o, s, ring, lo, hi) {
         [b[0], hi, b[1]],
         [a[0], hi, a[1]],
       ],
-      [b[1] - a[1], 0, a[0] - b[0]],
+      [a[1] - b[1], 0, b[0] - a[0]],
     );
   }
   cap(o, s, ring, lo, false);

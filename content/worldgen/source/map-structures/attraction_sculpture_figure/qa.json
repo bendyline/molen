@@ -1,10 +1,45 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.attraction_sculpture_figure",
-  "reviewedOn": "2026-12-01",
-  "inputHash": "sha256:13652be219b4139b47f1f55cab49e09e1da14fdae6aa765436a43af0caf95583",
+  "reviewedOn": "2026-12-17",
+  "inputHash": "sha256:20667b49e7fd3d6ff8b540851aa7b1db5a65328b4cf4ed1d1bebcfe6a14cc550",
   "sourceHash": "sha256:aa1a344c31b51e1c0e38979adeadbb1b2d5200d495dc05af8fe279b99223bd1e",
   "runtimeHash": "sha256:a5d8ed465372eada64d6f7fde6d61f2806212efdcc367fd3f3f8c114823e7243",
+  "captureReportHash": "sha256:3c2288dbbbcc1f39dcc0031e9e08e2a7eae4f48009d3bb9e246cb08dae50423e",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/eye-30m.png",
+      "shots/seated.png",
+      "shots/aerial-300m.png"
+    ],
+    "notes": "The four turntable views show the bowed head, small hair bun and reading pose from front and profile. In seated, the casting holds a splayed book, feet rest on the slab and the bench has open seating at the left. The lit preview shows sound plinth contact.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=attraction_sculpture_figure --reflections --antialias --fit-shadows"
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/eye-30m.png",
+      "shots/shared/seated.png",
+      "shots/shared/aerial-300m.png"
+    ],
+    "notes": "Shared angle-0 and angle-3 show the bronze figure and bench on speckled grey granite. The rear angles show the two back rails and the end standards connecting to the plinth. The close seated view highlights the open book and polished seat lip. The fixture reported clean unload.",
+    "captureReportHash": "sha256:5c5c7fe5e50b34438327ea366c7c982be8c4d332c558380e9ec6d4c09b59629c",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=attraction_sculpture_figure --reflections --adaptive-clipping",
+    "colorReview": {
+      "status": "passed",
+      "notes": "Dark warm bronze with olive patina at the collar, bun and shoes. Worn gold edges on the book, knees and seat show in shared seated and angle-0 and remain subtle highlights at street distance. The light grey granite and dark casting separate at block distance. The bronze flattens to a warm silhouette at skyline distance."
+    }
+  },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
@@ -29,9 +64,14 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/sculpture-figure.md (Qualla) and accepted without corrections. Inspected every medium-fi frame and the model cameras eye-30m and seated. A larger-than-life bronze reader sits on the right half of a bronze bench with an open book, head bowed, on a pale granite base; the free left half of the seat is clear for a visitor. Smooth faceted volumes join without gaps. At block distance it reads as a figure on a bench.",
-    "captureReportHash": "sha256:c164ab04d31718c24015e318c715c79e1cbb15dc2f1b0b8f942c7f081dc863ac",
-    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_sculpture_arch,attraction_sculpture_spheres,attraction_sculpture_figure,attraction_sculpture_ribbon,attraction_sculpture_cairn,attraction_sculpture_sails"
+    "notes": "The outline retains a seated figure beside an empty span of bench across the forced levels. Street noon and late views show the plinth contacting level ground in Economy and High. The district and skyline keep the bench and body masses while the book and rail spacing shrink toward the 300 m view.",
+    "captureReportHash": "sha256:653a54d58fa801d3a320678ecef31f30f80e417609189fe96fda37cd3439fd10",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_sculpture_figure"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Original garden bronze from the repository MIT-licensed attraction-sculpture-figure-model.mjs recipe. The stylized figure leans above a 2.4 m bench on a 2.8 m granite plinth, with 0.48 m seat height and about 2.25 m crown height. Current geometry reproduces byte for byte and meets all four detail-level budgets."
   },
   "runtimeLods": [
     {
@@ -65,16 +105,17 @@
   ],
   "geometryValidation": {
     "checks": [
-      "generate-attraction-structures.mjs --check: byte-stable regeneration",
-      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
-      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
-      "check-landmark-lods.mjs --ids=attraction_sculpture_figure: source, runtime and derivative hashes, bindings and layouts",
-      "check-medium-fi.mjs --ids=attraction_sculpture_figure --strict: no level-budget, material, draw-call or palette findings"
+      "generate-attraction-structures.mjs --ids=attraction_sculpture_figure --check: identical source GLB and generated definitions",
+      "validateAuthoredMesh: finite attributes, triangle area and winding",
+      "import-structure-models.mjs --ids=attraction_sculpture_figure: verified runtime import",
+      "check-landmark-lods.mjs --ids=attraction_sculpture_figure: four derivative layouts and shared material bindings",
+      "check-medium-fi.mjs --ids=attraction_sculpture_figure --strict: no audit findings",
+      "SHA-256 verified for the source, runtime, each detail level and every inspected image"
     ],
     "errors": []
   },
   "limitations": [
-    "Original figure, not a likeness of any real person or sculpture; simplified forms, no facial detail.",
-    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+    "Static, intentionally faceted casting. The book and pose become indistinct at aerial scale.",
+    "Terrain contact was checked on a synthetic level ground fixture. Hosts provide a suitable seat approach and any interaction logic."
   ]
 }

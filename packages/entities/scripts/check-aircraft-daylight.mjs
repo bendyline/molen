@@ -113,7 +113,8 @@ export async function auditAircraftDaylight({ ids, source = true } = {}) {
 
 const describe = (s) =>
   `${String(s.length).padEnd(5)} m long, ${s.gap[0]}-${s.gap[1]} m wide, at ${JSON.stringify(s.at)}` +
-  (s.seen ? `, seen from ${s.seen} directions (${s.from.join(', ')})` : '');
+  (s.seen ? `, seen from ${s.seen} directions` : '') +
+  (s.from?.length ? ` (${s.from.join(', ')})` : '');
 
 async function main() {
   const flag = (name) =>

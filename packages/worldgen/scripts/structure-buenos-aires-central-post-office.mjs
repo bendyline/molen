@@ -324,6 +324,42 @@ const bevel = (x, z, w, depth, y) => {
     [-a, -b + r],
   ].map((p) => [x + p[0], y, z + p[1]]);
 };
+
+function glazingMullions(o, rings, centerX, centerZ, d) {
+  const color = rgb('656b69');
+  for (let side = 0; side < rings[0].length; side++) {
+    const next = (side + 1) % rings[0].length;
+    const a = rings[0][side],
+      b = rings[0][next];
+    const span = Math.hypot(b[0] - a[0], b[2] - a[2]);
+    const bays = Math.max(1, Math.round(span / (d === 3 ? 1.7 : 3.25)));
+    const point = (ring, factor) => {
+      const p = ring[side].map((value, k) => value + (ring[next][k] - value) * factor);
+      const dx = p[0] - centerX,
+        dz = p[2] - centerZ;
+      const offset = 0.055 / Math.hypot(dx, dz);
+      return [p[0] + dx * offset, p[1], p[2] + dz * offset];
+    };
+    for (let bay = 1; bay < bays; bay++) {
+      const factor = bay / bays;
+      for (let j = 1; j < rings.length; j++) {
+        if (d === 3) {
+          beam(o, 'frame', point(rings[j - 1], factor), point(rings[j], factor), 0.11, 0.09, color);
+        } else {
+          const half = 0.07 / span;
+          const p = [
+            point(rings[j - 1], factor - half),
+            point(rings[j - 1], factor + half),
+            point(rings[j], factor + half),
+            point(rings[j], factor - half),
+          ];
+          Q(o, 'frame', p, [p[0][0] - centerX, 0, p[0][2] - centerZ], color);
+        }
+      }
+    }
+  }
+}
+
 function cupola(o, x, z, w, depth, bottom, top, d, glazedCover = false) {
   const profiles = [
       [bottom, 1],
@@ -351,25 +387,15 @@ function cupola(o, x, z, w, depth, bottom, top, d, glazedCover = false) {
             C[glazedCover ? 'frame' : 'trim'],
           );
     if (glazedCover && d > 1) {
+      glazingMullions(o, rings, x, z, d);
       for (let j = 1; j < rings.length; j++) {
         for (const t of d === 3 ? [0.25, 0.5, 0.75] : [0.5]) {
           const r = rings[j].map((p, i) => p.map((v, k) => v * t + rings[j - 1][i][k] * (1 - t)));
           beamPath(o, 'frame', r.slice(0, 8), 0.08, 0.1, C.frame, true);
         }
-        if (d === 3)
-          for (let i = 0; i < 8; i++) {
-            const k = (i + 1) % 8,
-              mid = (r) => r[i].map((v, a) => (v + r[k][a]) / 2);
-            beam(o, 'frame', mid(rings[j - 1]), mid(rings[j]), 0.09, 0.1, C.frame);
-          }
       }
     }
   }
-  if (d > 1)
-    for (const sign of [-1, 1]) {
-      cylinder(o, x + sign * w * 0.315, z + depth * 0.315, 0.15, top + 0.2, top + 1.4, d, 'frame');
-      cylinder(o, x + sign * w * 0.315, z - depth * 0.315, 0.15, top + 0.2, top + 1.4, d, 'frame');
-    }
 }
 function dormer(o, f, x, d, big = false) {
   const w = big ? 4.1 : 2.5,
@@ -508,7 +534,7 @@ function build(o, _frame, d = 3) {
     49,
   );
   cupola(o, 0, southZ - 10.7, 28.3, 21.2, 49, 62, d, true);
-  dormer(o, frame([-14.5, southZ + 0.13], [14.5, southZ + 0.13]), 14.5, d, true);
+  dormer(o, frame([-14.5, southZ + 0.62], [14.5, southZ + 0.62]), 14.5, d, true);
   for (const sign of [-1, 1]) {
     const x = sign * 31.5,
       z = -0.8,
@@ -540,8 +566,9 @@ function build(o, _frame, d = 3) {
       for (let k = 0; k < n; k++) dormer(o, f, ((k + 0.5) * f.len) / n, d);
     }
     if (d > 1) {
+      block(o, 'trim', south, 14.8, -0.24, 23, 0.31, 1.9, 0);
       for (let i = 0; i < 4; i++)
-        block(o, 'trim', south, 14.8, -0.65 + i * 0.18, 23, 0.18, 1.9 - i * 0.42, 0);
+        block(o, 'trim', south, 14.8, 0.07 + i * 0.18, 23, 0.18, 1.9 - i * 0.42, 0);
       for (const x of [0, 29.6]) {
         block(o, 'trim', south, x, 38.1, 2, 1, 1.4);
         cylinder(o, ...[south.p(x, 0, 0.5)[0], south.p(x, 0, 0.5)[2]], 0.45, 39.1, 40.6, d);
@@ -566,8 +593,15 @@ export const buenosAiresCentralPostOfficeModel = {
     'Complete native postal palace envelope: arched entrances, rusticated lower stages, giant columned pavilions, cornices/recessed windows, perimeter mansard/dormers, northern corner cupolas, side cupolas and large south clock/glazed main cupola. Qualla-first exact public-domain originals and current primary operator facts; hidden roof sections and facade census approximate.',
   camera: [-134, 98, 175],
   lookAt: [0, 27, 2],
-  portableGroundY: -1.5,
-  mediumFiContext: { scale: 1.5, groundY: -1.5 },
+  portableGroundY: -0.3,
+  mediumFiContext: {
+    scale: 1.5,
+    groundY: 0,
+    terrain: {
+      descriptor: 'municipal-review.terrain.json',
+      heightmap: 'municipal-review.height.png',
+    },
+  },
   qaCameras: [
     {
       name: 'south-principal-three-bay-pavilion-and-glazed-cupola',
@@ -594,7 +628,7 @@ export const buenosAiresCentralPostOfficeModel = {
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',
   groundContactBasis:
-    'Independent raw256mfield frozen at original south dry entrance approach before geometry; street/threshold/basement elevations and native height tag scope approximate. No site slab or terrain fitting.',
+    'The existing south approach sets the relative datum. Independent Buenos Aires City contours establish approximate building perimeter and approach grade. The archived Terrarium surface remains available for comparison. Actual grade in the streamed Earth view varies with the host terrain.',
   runtimeLodOverlay: {
     module: 'packages/worldgen/scripts/structure-buenos-aires-central-post-office.mjs',
     level: 'skyline',
@@ -608,9 +642,9 @@ export const buenosAiresCentralPostOfficeModel = {
   },
   limitations: [
     'Original46-vertex named nativeway17444532/Q19960845controls full envelope, south projection, small side offsets and rounded north corners without scaling. Original south edge/bounding midpoint set heading/anchor. Approximate vertical section reaches62m main cupola; native50mheight is ambiguous and retained as original metadata, not presented as a certified full roof bound.',
-    'Exact Qualla2010ElsapucaiPD-user original inspected first; two supplemental2008south/west originals byClaudioElias have exact nativeSHA1and explicit own-workPD-self grants. Photographs establish preserved exterior/roof form, not a current unscaffolded image. Main-cupola faceted glass covering follows primary operator/city tourism restoration text. No non-PDphotograph/drawing/artwork, copied pixels or generated texture.',
+    'Elsapucai’s 2010 public-domain original and Claudio Elias’s March and April 2008 public-domain photographs establish the surviving exterior form. The operator’s written restoration account confirms the glazed cover. Lorena Cacciola’s 2015 CC BY-SA 4.0 night photograph establishes the two frame directions on the current glass. The repeated bays use original geometry and estimated spacing. The night illumination provides no daytime color control.',
     'Roof layout uses photo-controlled large south main cupola, west central pavilion and rounded north-corner forms; corresponding east/north roof details, counts/precise sections, modern glass tint/panel census and unobserved inner roof/service arrangement are bounded estimates. Main glass follows historic curved truncated roof form; no interior/concert hall/art installation or engineering survey claim.',
     'Pale Beaux-Arts facade includes true inset glazed apertures, representative arched entrances, rusticated lower stages, central columns/giant pilasters, cornice hierarchy, mansard dormers and clock dormer. Exact ornament/capital/window/baluster census and restored surface color estimated; simplified far levels retain dominant roof/pavilion arrangement and full envelope.',
-    'Fixed dry south approach and raw independent Terrarium field remain unchanged. Composite urban DEM does not certify sidewalk/basement/threshold contact.1.2mdeep base and short own entrance steps are approximate. Exclude whole plaza, street, neighboring buildings, scenery/landscape, construction scaffolds/equipment, lettering/logos, antennas, vehicles and people.',
+    'The south approach remains the geometric datum. The 1.2 m deep base and the four short treads at the principal arch thresholds are original approximate sections. The preserved historic Terrarium fixture documents the prior composite surface. The source review checks the grade separately using open Buenos Aires city contour interpolation. The context represents the building and its intrinsic threshold.',
   ],
 };

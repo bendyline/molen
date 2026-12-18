@@ -26,8 +26,12 @@ const colors = {
   iron: rgb('685f49'),
   dark: rgb('4b4c41'),
 };
-const ochre = rgb('c0a471'),
-  wood = rgb('675341');
+const wood = rgb('675341');
+const churchPlaster = rgb('f0ece0'),
+  churchOchre = rgb('ccae73'),
+  churchTimber = rgb('38322a'),
+  clockFace = rgb('302f28'),
+  medallionRim = rgb('654438');
 const {
   nativeRing: ring,
   courts,
@@ -170,81 +174,101 @@ function squareTier(o, k, x, z, layers, color = colors[k]) {
   ]);
   loft(o, k, rings, color);
 }
+function ellipse(o, k, s, x, y, width, height, depth, sides, color) {
+  const points = Array.from({ length: sides }, (_, i) => {
+    const theta = (i * 2 * Math.PI) / sides;
+    return s.point(x + width * Math.cos(theta) / 2, y + height * Math.sin(theta) / 2, depth);
+  });
+  face(o, k, points, s.normal, color);
+}
+function finial(o, x, y, z, size, lod) {
+  const sides = lod > 1 ? 10 : 6;
+  const layers = [[0, 0.4], [0.2, 0.92], [0.47, 1], [0.78, 0.78], [0.9, 0.39]];
+  const rings = layers.map(([height, radius]) => Array.from({ length: sides }, (_, i) => {
+    const theta = (i * -2 * Math.PI) / sides;
+    return [x + size * radius * Math.cos(theta), y + size * height * 2,
+      z + size * radius * Math.sin(theta)];
+  }));
+  loft(o, 'trim', rings, churchOchre);
+  face(o, 'trim', rings.at(-1), [0, 1, 0], churchOchre);
+}
 function tower(o, lod) {
   const x = (church[3][0] + church[4][0]) / 2,
     z = (church[2][1] + church[3][1]) / 2;
   const width = (church[4][0] - church[3][0]) / 2,
     depth = (church[3][1] - church[2][1]) / 2,
     front = z + depth;
-  const trimHeight = [10.1, 15.35, 20.05];
+  const trimHeight = [10.1, 15.64, 20.71];
   squareTier(o, 'wall', x, z, [
     [floor, width, depth],
     [10.18, width, depth],
-    [15.26, width - 0.19, depth - 0.1],
-    [20.08, width - 0.36, depth - 0.27],
-  ]);
+    [15.55, width - 0.19, depth - 0.1],
+    [20.77, width - 0.36, depth - 0.27],
+  ], churchPlaster);
   for (const y of trimHeight)
     squareTier(o, 'trim', x, z, [
       [y - 0.2, width + 0.12 - (y - 10) * 0.025, depth + 0.12 - (y - 10) * 0.025],
       [y + 0.14, width + 0.12 - (y - 10) * 0.025, depth + 0.12 - (y - 10) * 0.025],
-    ]);
+    ], churchOchre);
   squareTier(o, 'wall', x, z, [
-    [20.06, 2.48, 2.18],
-    [21.2, 2.34, 2.03],
-    [23.95, 0.55, 0.47],
-    [24.47, 0.16, 0.15],
-  ]);
+    [20.71, 2.55, 2.24],
+    [22.13, 2.48, 2.16],
+    [22.24, 2.49, 2.17],
+    [22.53, 2.08, 1.81],
+    [22.97, 1.76, 1.50],
+    [23.48, 1.64, 1.40],
+    [27.44, 0.40, 0.33],
+    [27.59, 0.24, 0.18],
+  ], churchPlaster);
+  squareTier(o, 'trim', x, z, [[22.08, 2.55, 2.23], [22.25, 2.55, 2.23]], churchOchre);
+  finial(o, x, 27.59, z, 0.21, lod);
   const frontSide = edge([x - width, front], [x + width, front], -1);
-  arches(o, 'trim', frontSide, width, 2.3, 1.96, 3.14, 0.075, 8);
-  arches(o, 'dark', frontSide, width, 2.44, 1.53, 2.82, 0.093, 8);
-  for (const [low, top, yz] of [
-    [11.1, 14.12, front - 0.05],
-    [16.03, 19.04, front - 0.19],
-  ]) {
-    const side = edge([x - width, yz], [x + width, yz], -1);
-    arches(o, 'trim', side, width, low - 0.13, 2.01, top - low + 0.26, 0.11, 8);
-    arches(o, 'dark', side, width, low, 1.57, top - low, 0.13, 8);
-    if (lod)
-      for (const dx of [-2.17, 2.17]) {
-        panel(o, 'trim', side, width + dx - 0.22, low - 0.29, width + dx + 0.22, top + 0.61, 0.12);
-      }
-  }
-  const points = Array.from({ length: lod > 1 ? 18 : 10 }, (_, i) => {
-    const t = (i * 2 * Math.PI) / (lod > 1 ? 18 : 10);
-    return [x + 0.54 * Math.cos(t), 18.41 + 0.54 * Math.sin(t), front + 0.021];
-  });
-  face(o, 'iron', points, [0, 0, 1]);
+  arches(o, 'trim', frontSide, width, 0.54, 2.58, 4.06, 0.045, 8, churchOchre);
+  arches(o, 'wall', frontSide, width, 0.59, 2.26, 3.79, 0.061, 8, churchPlaster);
+  arches(o, 'trim', frontSide, width, 5.58, 2.01, 3.68, 0.075, 8, churchOchre);
+  arches(o, 'dark', frontSide, width, 5.71, 1.55, 3.38, 0.093, 8, churchTimber);
+  const louver = edge([x - width, front - 0.02], [x + width, front - 0.02], -1);
+  arches(o, 'trim', louver, width, 11.03, 2.11, 3.42, 0.076, 8, churchOchre);
+  arches(o, 'dark', louver, width, 11.17, 1.67, 3.1, 0.097, 8, churchTimber);
+  const clock = edge([x - width, front - 0.11], [x + width, front - 0.11], -1);
+  arches(o, 'trim', clock, width, 16.27, 2.34, 3.56, 0.041, 8, churchOchre);
+  arches(o, 'wall', clock, width, 16.43, 2.01, 3.26, 0.061, 8, churchPlaster);
+  panel(o, 'dark', clock, width - 0.62, 16.47, width + 0.62, 18.04, 0.079, churchTimber);
+  ellipse(o, 'dark', clock, width, 18.74, 1.55, 1.55, 0.091, lod > 1 ? 18 : 10, clockFace);
   if (lod) {
-    block(o, 'trim', x - 0.02, 18.43, front + 0.024, x + 0.02, 18.76, front + 0.045);
-    block(o, 'trim', x - 0.18, 18.38, front + 0.024, x + 0.03, 18.44, front + 0.045);
+    for (const dx of [-2.17, 2.17]) {
+      panel(o, 'trim', louver, width + dx - 0.14, 10.73, width + dx + 0.14, 14.96, 0.075, churchOchre);
+      panel(o, 'trim', clock, width + dx - 0.14, 15.98, width + dx + 0.14, 20.12, 0.075, churchOchre);
+    }
+    panel(o, 'trim', clock, width - 0.026, 18.71, width + 0.026, 19.22, 0.104, churchPlaster);
+    panel(o, 'trim', clock, width - 0.33, 18.70, width + 0.028, 18.77, 0.104, churchPlaster);
   }
-  block(o, 'iron', x - 0.031, 24.46, z - 0.03, x + 0.031, bellTowerTop, z + 0.03);
-  block(o, 'iron', x - 0.24, 24.7, z - 0.03, x + 0.24, 24.77, z + 0.03);
+  block(o, 'iron', x - 0.037, 27.96, z - 0.032, x + 0.037, bellTowerTop, z + 0.032, clockFace);
+  block(o, 'iron', x - 0.25, 28.27, z - 0.032, x + 0.25, 28.34, z + 0.032, clockFace);
 }
 function nave(o, lod) {
-  const x0 = church[0][0],
-    x1 = church[6][0],
+  const x0 = church[4][0],
+    x1 = church[5][0],
     back = church[0][1],
     front = (church[4][1] + church[5][1]) / 2;
   const center = (x0 + x1) / 2,
     ridge = 13.4;
   wallBand(o, 'base', church, foundationBottom, floor);
-  wallBand(o, 'wall', church, floor, churchEave);
+  wallBand(o, 'wall', church, floor, churchEave, false, churchPlaster);
   const a = [x0, churchEave, front],
     b = [x1, churchEave, front],
-    c = [x1, churchEave, back],
-    d = [x0, churchEave, back];
+    c = [church[6][0], churchEave, back],
+    d = [church[0][0], churchEave, back];
   const p = [center, ridge, front + 0.09],
-    q = [center, ridge, back];
+    q = [(c[0] + d[0]) / 2, ridge, back];
   face(o, 'roof', [a, d, q, p], [0, 1, 0]);
   face(o, 'roof', [b, p, q, c], [0, 1, 0]);
-  face(o, 'wall', [a, b, p], [0, 0, 1]);
-  face(o, 'wall', [c, d, q], [0, 0, -1]);
+  face(o, 'wall', [a, b, p], [0, 0, 1], churchPlaster);
+  face(o, 'wall', [c, d, q], [0, 0, -1], churchPlaster);
   const s = edge([x0, front], [x1, front], -1);
   const w = s.length;
-  panel(o, 'trim', s, 0, 4.71, w, 5.02, 0.1, ochre);
-  panel(o, 'trim', s, 0, churchEave - 0.33, w, churchEave + 0.035, 0.18, ochre);
-  panel(o, 'trim', s, 0, 0.38, w, 0.71, 0.09);
+  panel(o, 'trim', s, 0, 4.71, w, 5.02, 0.1, churchOchre);
+  panel(o, 'trim', s, 0, churchEave - 0.33, w, churchEave + 0.035, 0.18, churchOchre);
   const apex = [center, ridge, front + 0.15];
   for (const [start, end] of [
     [a, apex],
@@ -252,39 +276,45 @@ function nave(o, lod) {
   ]) {
     const u = [start[0], start[1] + 0.04, front + 0.17],
       t = [end[0], end[1] + 0.04, front + 0.17];
-    face(o, 'trim', [u, t, [t[0], t[1] - 0.25, t[2]], [u[0], u[1] - 0.25, u[2]]], [0, 0, 1], ochre);
+    face(o, 'trim', [u, t, [t[0], t[1] - 0.25, t[2]], [u[0], u[1] - 0.25, u[2]]], [0, 0, 1], churchOchre);
   }
-  for (const t of [0.17, 0.5, 0.83]) {
+  // Approximate the shallow photographed thresholds with the frozen approach grades.
+  for (const [t, threshold, doorHalf, doorTop] of [
+    [0.17, 0.16, 0.92, 3.36],
+    [0.50, -0.07, 1.21, 3.73],
+    [0.83, -0.30, 0.92, 3.36],
+  ]) {
     const u = w * t;
-    arches(o, 'trim', s, u, 0.62, 3.27, 3.96, 0.035, 8);
-    arches(o, 'wall', s, u, 0.66, 3.02, 3.72, 0.048, 8);
-    panel(o, 'dark', s, u - 1.09, 0.66, u + 1.09, 3.38, 0.063, wood);
-    arches(o, 'trim', s, u, 5.66, 2.42, 3.51, 0.073, 8);
-    arches(o, 'dark', s, u, 5.79, 1.71, 3.18, 0.091, 8);
+    arches(o, 'trim', s, u, threshold, 3.40, 4.55 - threshold, 0.035, 8, churchOchre);
+    arches(o, 'wall', s, u, threshold, 3.08, 4.34 - threshold, 0.048, 8, churchPlaster);
+    panel(o, 'dark', s, u - doorHalf, threshold, u + doorHalf, doorTop, 0.063, churchTimber);
+    arches(o, 'trim', s, u, 5.66, 2.37, 3.51, 0.073, 8, churchOchre);
+    arches(o, 'dark', s, u, 5.79, 1.71, 3.18, 0.091, 8, churchTimber);
     if (lod) {
-      panel(o, 'iron', s, u - 0.03, 0.66, u + 0.03, 3.38, 0.079);
+      panel(o, 'iron', s, u - 0.021, threshold, u + 0.021, doorTop, 0.079, clockFace);
       panel(o, 'trim', s, u - 0.037, 5.79, u + 0.037, 8.5, 0.104);
     }
   }
   for (const t of [0.02, 0.334, 0.666, 0.98]) {
     const u = w * t;
-    panel(o, 'trim', s, u - 0.24, 0.71, u + 0.24, churchEave - 0.35, 0.11, ochre);
+    panel(o, 'trim', s, u - 0.24, 0.38, u + 0.24, churchEave - 0.35, 0.11, churchOchre);
     if (lod) panel(o, 'trim', s, u - 0.35, churchEave - 0.77, u + 0.35, churchEave - 0.43, 0.14);
   }
-  const badge = Array.from({ length: lod > 1 ? 16 : 8 }, (_, i) => {
-    const t = (i * 2 * Math.PI) / (lod > 1 ? 16 : 8);
-    return [center + Math.cos(t) * 0.72, 11.24 + Math.sin(t) * 0.81, front + 0.046];
-  });
-  face(o, 'iron', badge, [0, 0, 1]);
-  block(o, 'iron', center - 0.035, ridge, front + 0.06, center + 0.035, ridge + 0.81, front + 0.12);
+  const ovalSides = lod > 1 ? 16 : 8;
+  ellipse(o, 'dark', s, w / 2, 11.44, 1.64, 2.01, 0.105, ovalSides, medallionRim);
+  ellipse(o, 'wall', s, w / 2, 11.44, 1.25, 1.63, 0.116, ovalSides, rgb('b9b4a5'));
+  panel(o, 'wall', s, w / 2 - 0.063, 10.87, w / 2 + 0.063, 12.02, 0.129, churchPlaster);
+  panel(o, 'wall', s, w / 2 - 0.38, 11.49, w / 2 + 0.38, 11.62, 0.129, churchPlaster);
+  finial(o, center, ridge, front + 0.09, 0.14, lod);
+  block(o, 'iron', center - 0.035, ridge + 0.24, front + 0.06, center + 0.035, ridge + 1.2, front + 0.12);
   block(
     o,
     'iron',
     center - 0.25,
-    ridge + 0.49,
+    ridge + 0.80,
     front + 0.06,
     center + 0.25,
-    ridge + 0.56,
+    ridge + 0.87,
     front + 0.12,
   );
   if (lod) {
@@ -362,8 +392,8 @@ export const houseModel = {
   qaCameras: [
     {
       name: 'east-church-front-and-south-bell-tower',
-      position: [-49, 9, 93],
-      lookAt: [-46, 10, 54],
+      position: [-49, 9, 100],
+      lookAt: [-46, 13.5, 54],
     },
     { name: 'four-convent-courtyards', position: [77, 92, 12], lookAt: [0, 4, 0] },
   ],

@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
       "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
       "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -83,12 +90,12 @@
   ],
   "terrainFixture": {},
   "fixtureEntities": [],
-  "context": "Synthetic procedural neighbors at review Y=0; not evidence of geographic fit.",
+  "context": "Synthetic procedural neighbors at review Y=-0.025; not evidence of geographic fit.",
   "status": "captures-pending-inspection",
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:4e0a45fec1e9819f162067cdb545afb6a74b1d29efb4ae67a34018e39a8a81e1",
+      "hash": "sha256:6afd7e8a435694e1e5b5d61352dd387b721014052c4c0564f96aff24d221c050",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_swimming_pool",
         "runtimeHash": "sha256:db487f24499707a082d3da023efc6e9b89bf3bef88b5ee6b88f4b7a26fe00ba1",
@@ -98,17 +105,17 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 16354,
-        "groundY": 0,
+        "triangles": 16368,
+        "groundY": -0.025,
         "terrainFixture": null,
         "position": [
-          16.799999999999997,
-          9.1,
-          29.049999999999997
+          29.759999999999998,
+          16.12,
+          51.46
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          6.82,
           0
         ],
         "graphReads": {
@@ -122,7 +129,7 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.62,
         "reviewCenter": [
           0,
           0,
@@ -132,12 +139,23 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "none"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:dad4f42f3b587cf27755c3118ec470127e0f3f5f942be6cd4d4f04b6b7cae106",
+      "hash": "sha256:93c8643612d3852118f4971637995694047171efbe5414fa49107e1528039007",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_swimming_pool",
         "runtimeHash": "sha256:db487f24499707a082d3da023efc6e9b89bf3bef88b5ee6b88f4b7a26fe00ba1",
@@ -147,17 +165,17 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 16354,
-        "groundY": 0,
+        "triangles": 16368,
+        "groundY": -0.025,
         "terrainFixture": null,
         "position": [
-          16.799999999999997,
-          9.1,
-          29.049999999999997
+          29.759999999999998,
+          16.12,
+          51.46
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          6.82,
           0
         ],
         "graphReads": {
@@ -171,7 +189,7 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.62,
         "reviewCenter": [
           0,
           0,
@@ -181,12 +199,23 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "none"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:ff5add2b2c447690aa13da6c304bc3676544bd6505e7eb87fa13e8b49fd47523",
+      "hash": "sha256:ae8a3c391d5dd13f9154d4988010791bf5266341edf8f4e70c9455b57aa4c6f2",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_swimming_pool",
         "runtimeHash": "sha256:db487f24499707a082d3da023efc6e9b89bf3bef88b5ee6b88f4b7a26fe00ba1",
@@ -196,17 +225,17 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 16354,
-        "groundY": 0,
+        "triangles": 16368,
+        "groundY": -0.025,
         "terrainFixture": null,
         "position": [
-          16.799999999999997,
-          9.1,
-          29.049999999999997
+          29.759999999999998,
+          16.12,
+          51.46
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          6.82,
           0
         ],
         "graphReads": {
@@ -220,7 +249,7 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.62,
         "reviewCenter": [
           0,
           0,
@@ -230,12 +259,23 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "none"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:c206bb6e197c5c9b7f8389f9940a0ad0b951f2d66d9543ee4f4a95497340fc5b",
+      "hash": "sha256:73c6cd1809b4ee1101d7b62ea7cd5e6cb422e9775b7feee54391d86a121296da",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_swimming_pool",
         "runtimeHash": "sha256:db487f24499707a082d3da023efc6e9b89bf3bef88b5ee6b88f4b7a26fe00ba1",
@@ -245,17 +285,17 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 16354,
-        "groundY": 0,
+        "triangles": 16368,
+        "groundY": -0.025,
         "terrainFixture": null,
         "position": [
-          16.799999999999997,
-          9.1,
-          29.049999999999997
+          29.759999999999998,
+          16.12,
+          51.46
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          6.82,
           0
         ],
         "graphReads": {
@@ -269,7 +309,7 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.62,
         "reviewCenter": [
           0,
           0,
@@ -279,12 +319,23 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "none"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:26b8ffb2faa46133c9d6df24dc1d33c7c977affc44e3bf0679401d7ffd46e5e5",
+      "hash": "sha256:53a0da55bee20d7a9d4eb9fbfc1aa308ee4282972f89679bfb1f6295426b962b",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_swimming_pool",
         "runtimeHash": "sha256:db487f24499707a082d3da023efc6e9b89bf3bef88b5ee6b88f4b7a26fe00ba1",
@@ -294,17 +345,17 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 11499,
-        "groundY": 0,
+        "triangles": 11513,
+        "groundY": -0.025,
         "terrainFixture": null,
         "position": [
-          33.949999999999996,
-          21.7,
-          58.8
+          60.14,
+          38.44,
+          104.16
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          6.82,
           0
         ],
         "graphReads": {
@@ -318,7 +369,7 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.62,
         "reviewCenter": [
           0,
           0,
@@ -328,12 +379,23 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "none"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:e3b52b3eb7233785f024cc543a8455aa9592659ab2fe897a23e4e663738b23e2",
+      "hash": "sha256:bc67c68716247a578f72147e5f9e3b115c8618e158ed3c79ecbb7581fccfd961",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_swimming_pool",
         "runtimeHash": "sha256:db487f24499707a082d3da023efc6e9b89bf3bef88b5ee6b88f4b7a26fe00ba1",
@@ -343,17 +405,17 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 11499,
-        "groundY": 0,
+        "triangles": 11513,
+        "groundY": -0.025,
         "terrainFixture": null,
         "position": [
-          33.949999999999996,
-          21.7,
-          58.8
+          60.14,
+          38.44,
+          104.16
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          6.82,
           0
         ],
         "graphReads": {
@@ -367,7 +429,7 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.62,
         "reviewCenter": [
           0,
           0,
@@ -377,12 +439,23 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "none"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:f2b80ae2c0b65c0ea650e5ab4c10cd064ea8ceb079ff462ad92f76ae551a6879",
+      "hash": "sha256:2da2dd61e3786cb1374c9ec0768d5ca5444831482668b37a28177156cbf46673",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_swimming_pool",
         "runtimeHash": "sha256:db487f24499707a082d3da023efc6e9b89bf3bef88b5ee6b88f4b7a26fe00ba1",
@@ -392,17 +465,17 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 11499,
-        "groundY": 0,
+        "triangles": 11513,
+        "groundY": -0.025,
         "terrainFixture": null,
         "position": [
-          33.949999999999996,
-          21.7,
-          58.8
+          60.14,
+          38.44,
+          104.16
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          6.82,
           0
         ],
         "graphReads": {
@@ -416,7 +489,7 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.62,
         "reviewCenter": [
           0,
           0,
@@ -426,12 +499,23 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "none"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:df6a09a7e73a2862a5246b3bec80f30f19ba664473e2125a4aa955107d394c0f",
+      "hash": "sha256:26e05b7ee9feff57d3272558a361ebbec6c1d822da1dff94f18af2879f687a07",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_swimming_pool",
         "runtimeHash": "sha256:db487f24499707a082d3da023efc6e9b89bf3bef88b5ee6b88f4b7a26fe00ba1",
@@ -441,17 +525,17 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 11499,
-        "groundY": 0,
+        "triangles": 11513,
+        "groundY": -0.025,
         "terrainFixture": null,
         "position": [
-          33.949999999999996,
-          21.7,
-          58.8
+          60.14,
+          38.44,
+          104.16
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          6.82,
           0
         ],
         "graphReads": {
@@ -465,7 +549,7 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.62,
         "reviewCenter": [
           0,
           0,
@@ -475,12 +559,23 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "none"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:24099dadb23a3b0636bd969e4dd12a0dcc2cc7d1b699030b7c7368c15c4c7bd0",
+      "hash": "sha256:c1e3b4fba0b1b442b00892dd9452b777646806e6394026bd16eee8d8ba69460e",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_swimming_pool",
         "runtimeHash": "sha256:db487f24499707a082d3da023efc6e9b89bf3bef88b5ee6b88f4b7a26fe00ba1",
@@ -490,17 +585,17 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 8656,
-        "groundY": 0,
+        "triangles": 8670,
+        "groundY": -0.025,
         "terrainFixture": null,
         "position": [
-          67.89999999999999,
-          35,
-          117.6
+          120.28,
+          62,
+          208.32
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          6.82,
           0
         ],
         "graphReads": {
@@ -514,7 +609,7 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.62,
         "reviewCenter": [
           0,
           0,
@@ -524,12 +619,23 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "none"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:67f43b12073f9f996d84298547266279d42629c3d5ba88c70c396d72f27493c3",
+      "hash": "sha256:695571b7eeb1505a80bd7a91198ca52ad0a0e7bcf7c3dc8e9479f75ac2f297bf",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_swimming_pool",
         "runtimeHash": "sha256:db487f24499707a082d3da023efc6e9b89bf3bef88b5ee6b88f4b7a26fe00ba1",
@@ -539,17 +645,17 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 8656,
-        "groundY": 0,
+        "triangles": 8670,
+        "groundY": -0.025,
         "terrainFixture": null,
         "position": [
-          67.89999999999999,
-          35,
-          117.6
+          120.28,
+          62,
+          208.32
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          6.82,
           0
         ],
         "graphReads": {
@@ -563,7 +669,7 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.62,
         "reviewCenter": [
           0,
           0,
@@ -573,12 +679,23 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "none"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:5e007e50bc35bad52973debc230cf6ba3a7d4351ddff0f3ecab4e2bad75a972d",
+      "hash": "sha256:2976501204d57b5c503a71db390f2af53114eaa4641db04285fbc8c09d92b9d8",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_swimming_pool",
         "runtimeHash": "sha256:db487f24499707a082d3da023efc6e9b89bf3bef88b5ee6b88f4b7a26fe00ba1",
@@ -588,17 +705,17 @@
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 8656,
-        "groundY": 0,
+        "triangles": 8670,
+        "groundY": -0.025,
         "terrainFixture": null,
         "position": [
-          67.89999999999999,
-          35,
-          117.6
+          120.28,
+          62,
+          208.32
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          6.82,
           0
         ],
         "graphReads": {
@@ -612,7 +729,7 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.62,
         "reviewCenter": [
           0,
           0,
@@ -622,12 +739,23 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "none"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:681f67a04be88cb9ae8d47f51fd0382d70e0ae0c1fba691bab1f27ae0aea431f",
+      "hash": "sha256:390a88fc7ab8a465be3e0c86bcbd895ac104bace10d49246caa6c31133ad05ac",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_swimming_pool",
         "runtimeHash": "sha256:db487f24499707a082d3da023efc6e9b89bf3bef88b5ee6b88f4b7a26fe00ba1",
@@ -637,17 +765,17 @@
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 8656,
-        "groundY": 0,
+        "triangles": 8670,
+        "groundY": -0.025,
         "terrainFixture": null,
         "position": [
-          67.89999999999999,
-          35,
-          117.6
+          120.28,
+          62,
+          208.32
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          6.82,
           0
         ],
         "graphReads": {
@@ -661,7 +789,7 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.62,
         "reviewCenter": [
           0,
           0,
@@ -671,12 +799,23 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "none"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:cb5c4adf8e68cac78855e353864f1d2b35c37e583bd8c633e386d30d8ddb75cc",
+      "hash": "sha256:1a66b372be1f1d7acea6edd85bf59036d28f0dd20e5c8213f657bb7727aa7267",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_swimming_pool",
         "runtimeHash": "sha256:db487f24499707a082d3da023efc6e9b89bf3bef88b5ee6b88f4b7a26fe00ba1",
@@ -686,17 +825,17 @@
         "time": "noon",
         "mode": "economy",
         "drawCalls": 2,
-        "triangles": 1002,
-        "groundY": 0,
+        "triangles": 1016,
+        "groundY": -0.025,
         "terrainFixture": null,
         "position": [
-          67.89999999999999,
-          35,
-          117.6
+          120.28,
+          62,
+          208.32
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          6.82,
           0
         ],
         "graphReads": {
@@ -710,7 +849,7 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.62,
         "reviewCenter": [
           0,
           0,
@@ -720,12 +859,23 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "none"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/eye-30m.png",
-      "hash": "sha256:25e1eae6e76ba34717f45ea39f18363bfb33b866523ecde0a22a9025812a492f",
+      "hash": "sha256:5fef06b646d17934b9f78fa2872b83fe1249bd11ef65ad491b2a73f83b575fd1",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_swimming_pool",
         "runtimeHash": "sha256:db487f24499707a082d3da023efc6e9b89bf3bef88b5ee6b88f4b7a26fe00ba1",
@@ -735,8 +885,8 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 16354,
-        "groundY": 0,
+        "triangles": 16368,
+        "groundY": -0.025,
         "terrainFixture": null,
         "position": [
           43,
@@ -759,7 +909,7 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.62,
         "reviewCenter": [
           0,
           0,
@@ -769,12 +919,23 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "none"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/poolside.png",
-      "hash": "sha256:59cb7ceb94725a10e904bb494b83474dc65e3f5f26c9c7f7db50e46615a4c483",
+      "hash": "sha256:408552c9e15d347b0aa0dc30e525fc510a3dc1b44fafefa06fb0ea3b5c2f716e",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_swimming_pool",
         "runtimeHash": "sha256:db487f24499707a082d3da023efc6e9b89bf3bef88b5ee6b88f4b7a26fe00ba1",
@@ -784,8 +945,8 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 16354,
-        "groundY": 0,
+        "triangles": 16368,
+        "groundY": -0.025,
         "terrainFixture": null,
         "position": [
           8.8,
@@ -808,7 +969,7 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.62,
         "reviewCenter": [
           0,
           0,
@@ -818,12 +979,23 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "none"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/aerial-300m.png",
-      "hash": "sha256:5873499bd34f10e6a7abfd4acd8b0295709c61c616ad5be5233d97a0a3a931dc",
+      "hash": "sha256:a1a380e194f210e735b712f83c32ec4580074fc9c7fa30d7b233c68ed6a35e20",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_swimming_pool",
         "runtimeHash": "sha256:db487f24499707a082d3da023efc6e9b89bf3bef88b5ee6b88f4b7a26fe00ba1",
@@ -833,8 +1005,8 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 8656,
-        "groundY": 0,
+        "triangles": 8670,
+        "groundY": -0.025,
         "terrainFixture": null,
         "position": [
           150,
@@ -857,7 +1029,7 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.62,
         "reviewCenter": [
           0,
           0,
@@ -867,12 +1039,23 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "none"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:2413f173a339bcef8c95c70e23320cc4c97cec1bc17229a8e9289f3f8ec84525",
+      "hash": "sha256:35bed993530f136bb7a902989479010213eba8bc484860e427c205026376219a",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_swimming_pool",
         "runtimeHash": "sha256:db487f24499707a082d3da023efc6e9b89bf3bef88b5ee6b88f4b7a26fe00ba1",
@@ -882,17 +1065,17 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 8656,
-        "groundY": 0,
+        "triangles": 8670,
+        "groundY": -0.025,
         "terrainFixture": null,
         "position": [
-          33.949999999999996,
-          21.7,
-          58.8
+          60.14,
+          38.44,
+          104.16
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          6.82,
           0
         ],
         "graphReads": {
@@ -906,7 +1089,7 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.62,
         "reviewCenter": [
           0,
           0,
@@ -916,12 +1099,23 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "none"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:e3b52b3eb7233785f024cc543a8455aa9592659ab2fe897a23e4e663738b23e2",
+      "hash": "sha256:bc67c68716247a578f72147e5f9e3b115c8618e158ed3c79ecbb7581fccfd961",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_swimming_pool",
         "runtimeHash": "sha256:db487f24499707a082d3da023efc6e9b89bf3bef88b5ee6b88f4b7a26fe00ba1",
@@ -931,17 +1125,17 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 11499,
-        "groundY": 0,
+        "triangles": 11513,
+        "groundY": -0.025,
         "terrainFixture": null,
         "position": [
-          33.949999999999996,
-          21.7,
-          58.8
+          60.14,
+          38.44,
+          104.16
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          6.82,
           0
         ],
         "graphReads": {
@@ -955,7 +1149,7 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.62,
         "reviewCenter": [
           0,
           0,
@@ -965,12 +1159,23 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "none"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:4254b44cceb451f560ac6df72555d3181b0940915f402c33b76b2648216a0a0f",
+      "hash": "sha256:8a3552e97cea4baa45ec03b31b4da7ab99cb08040ab07624e6c5c97008d62f7c",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_swimming_pool",
         "runtimeHash": "sha256:db487f24499707a082d3da023efc6e9b89bf3bef88b5ee6b88f4b7a26fe00ba1",
@@ -980,17 +1185,17 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 16354,
-        "groundY": 0,
+        "triangles": 16368,
+        "groundY": -0.025,
         "terrainFixture": null,
         "position": [
-          33.949999999999996,
-          21.7,
-          58.8
+          60.14,
+          38.44,
+          104.16
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          6.82,
           0
         ],
         "graphReads": {
@@ -1004,7 +1209,7 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.62,
         "reviewCenter": [
           0,
           0,
@@ -1014,12 +1219,23 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "none"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:1497abb6f045d2b71a46590703c6538c534eceeaef562314a276e4c4a627f16d",
+      "hash": "sha256:2b661f35c678504fc3c46a992fbf8717185127e46bc55acb0dbc4400d82cc5ae",
       "state": {
         "assetId": "molen.worldgen.structure.attraction_swimming_pool",
         "runtimeHash": "sha256:db487f24499707a082d3da023efc6e9b89bf3bef88b5ee6b88f4b7a26fe00ba1",
@@ -1029,17 +1245,17 @@
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 16354,
-        "groundY": 0,
+        "triangles": 16368,
+        "groundY": -0.025,
         "terrainFixture": null,
         "position": [
-          33.949999999999996,
-          21.7,
-          58.8
+          60.14,
+          38.44,
+          104.16
         ],
         "lookAt": [
           0,
-          3.8499999999999996,
+          6.82,
           0
         ],
         "graphReads": {
@@ -1053,7 +1269,7 @@
           "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.generic.house",
-        "contextScale": 0.35,
+        "contextScale": 0.62,
         "reviewCenter": [
           0,
           0,
@@ -1063,7 +1279,18 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "none"
+        "reflections": "none",
+        "groundOpening": {
+          "points": 8,
+          "outlines": 2,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 18,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
       }
     }
   ],

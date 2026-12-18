@@ -2,14 +2,50 @@
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
   "status": "completed",
-  "reviewedOn": "2026-11-01",
-  "reviewedBy": "Codex",
-  "inputHash": "sha256:845a2b7965a141c9151c42c3c515efa88e828c91eb2e3c132cf8dcfda495b903",
-  "sourceHash": "sha256:5837ec9500a060a8b522eb4995e1d6c65508cf7d27ef21479a2aaf0f557e7f8a",
-  "runtimeHash": "sha256:d1b98e488ef36c775cf08ba65c4b7bb26c1c9c26f925600f7689bd7e886d4271",
+  "reviewedOn": "2026-12-18",
+  "reviewedBy": "OpenAI Codex",
+  "inputHash": "sha256:4e69692d1432fd839798f5ac9c597cc829b725ba3f662749d9885bbea8cc167d",
+  "sourceHash": "sha256:2c07fde9c2fec9f7e916a5c771a9adb3b2ce4960528c5d477da5e4388f51a7de",
+  "runtimeHash": "sha256:9a3966d80d4cb1e20923bd786a0e21604862a3a4f47e6d6b2cfe53a4208b4c62",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:af9a51a7910f2ab0792edf681a8b2c8dd9e8b86aa301faf6885d1826f789b132",
+    "inputHash": "sha256:4e69692d1432fd839798f5ac9c597cc829b725ba3f662749d9885bbea8cc167d",
+    "notes": "Inspected the preview, four turntable views and three authored cameras. The shallow roof, dark guard and tall corner openings read across the four-corner model.",
+    "captureReportHash": "sha256:661f707ccc5441294026d7c86a80e7eac198cb1389459b14a61aa97bab006c4b",
+    "inspectedFrameHashes": [
+      {
+        "path": "preview.png",
+        "hash": "sha256:0801d17f7e1e4c85e86238a6de42f22020f1b9178f3bb704206d39c544dfc293"
+      },
+      {
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:d354ce1412b309279198ef82b57146be489bdeb114bfcc952f77978742046aa1"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:8a23ddd5c85a9573caad54706df93abb6cc60a419f8382c8eb4fe58900b36aa0"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:d3b51d17fd406b868d1e5b405ca6dc54abfaab3569f24ac4192e332cdcef4a57"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:57cd5e643ea555cb1139e59a73b65e5c2be44e48f014b51bbec07065f2121adc"
+      },
+      {
+        "path": "shots/whole-c6-south-side-front-and-roof.png",
+        "hash": "sha256:1f60d20cff49f038ff71bd9a2c5ac96c9efb3bbb41d5b4942ede06ede84b2824"
+      },
+      {
+        "path": "shots/c6-south-roof-deck-and-entrance.png",
+        "hash": "sha256:bdfbe5d62aea42d1aefcab8b5e6d5bac95cb8ebe62cc0752b7bb4f42368a1d84"
+      },
+      {
+        "path": "shots/whole-estimated-opposite-side-and-rear.png",
+        "hash": "sha256:ad6499ad890dff6bc1c634b0b3957158fffcadb744ac99a888fbcd4bb6bc3252"
+      }
+    ],
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -17,27 +53,187 @@
       "shots/turntable/angle_2.png",
       "shots/turntable/angle_3.png",
       "shots/whole-c6-south-side-front-and-roof.png",
+      "shots/c6-south-roof-deck-and-entrance.png",
       "shots/whole-estimated-opposite-side-and-rear.png"
-    ],
-    "notes": "Personally inspected all7 current portable frames. Whole original four-control 19.28x41.44m southern C6body, full gray pitched roof/ridge/base/all walls/two gables. Weathered stucco/concrete pilasters/eight estimated longwall bays/six windows/two rollers eachside, broad closed northern gableentry and plain smaller rear serviceentry. Higher detail has mullions/flutes/frames/gutters/corrugation. No B7oval/C7raisedpanel. Isolated scene shows above-floor body, raw turntables expose estimated closing skirt."
+    ]
   },
   "sharedSurfaceReview": {
+    "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+    "materialGraphs": {
+      "matgraph:molen.worldgen.material.stucco": {
+        "path": "materials/stucco.matgraph.json",
+        "hash": "sha256:d96343590b745615051aa42e86e1117bce5a4b4f7607fa129a99d6b1bece8119"
+      },
+      "matgraph:molen.worldgen.material.metal_corrugated": {
+        "path": "materials/metal_corrugated.matgraph.json",
+        "hash": "sha256:f2d0648da95df58305679176365fd55b9656f3666312eea610394737e1c5001f"
+      },
+      "matgraph:molen.worldgen.material.brick": {
+        "path": "materials/brick.matgraph.json",
+        "hash": "sha256:0d83da52c63819c2636fa92d7942aaf998d11bcda0dc871ba475d82ab852cd1f"
+      },
+      "matgraph:molen.worldgen.material.metal_painted": {
+        "path": "materials/metal_painted.matgraph.json",
+        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+      },
+      "matgraph:molen.worldgen.material.concrete_plain": {
+        "path": "materials/concrete_plain.matgraph.json",
+        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
+      }
+    },
+    "placementHash": "sha256:fd0270bcda8bfc4c53c0088b2558b6236d14926b9222612b5be12e9f571bc8d9",
     "status": "passed",
-    "captureReportHash": "sha256:19496a5892e47ffa991b1a622a725d84d97de9e0f3254cdd30936ab6d5a4afdd",
+    "inputHash": "sha256:4e69692d1432fd839798f5ac9c597cc829b725ba3f662749d9885bbea8cc167d",
+    "notes": "Inspected four angle views, three authored cameras and the north-up footprint overlay. Pale gray-beige stucco and concrete, small red brick accents and dark painted frames are consistent with both open photographs. The renderer released the model geometry and restored the test ground after unloading.",
+    "captureReportHash": "sha256:77ac1ff4ea1cee6bf0bc06c79e7989682d5e447b4e429f6a49a2952e304e969d",
+    "inspectedFrameHashes": [
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:6acadb94796b124005d3dccc154cd77feb67161d1ec6ae43efe837509d6a710c"
+      },
+      {
+        "path": "shots/shared/angle-1.png",
+        "hash": "sha256:51399c7b37ede376f91bc112a81079dc8da5977c3e1a5e13875ca475f81f2d7c"
+      },
+      {
+        "path": "shots/shared/angle-2.png",
+        "hash": "sha256:cdae83f3df32853b81df7bac16a75e36ba14d17d9bcff60f0e8e3f20fe446eaf"
+      },
+      {
+        "path": "shots/shared/angle-3.png",
+        "hash": "sha256:a74e0b44fe7313134fe4c27cd8dc6dbd3cb6038f3d5716c0eafa4046129500c2"
+      },
+      {
+        "path": "shots/shared/whole-c6-south-side-front-and-roof.png",
+        "hash": "sha256:420c9172629ee0918a7c692024c515e5cf5cb5222c0e2d13943c9a3416ddc67f"
+      },
+      {
+        "path": "shots/shared/c6-south-roof-deck-and-entrance.png",
+        "hash": "sha256:10bf77e8af76de3af97014de3c112a3b144206befb9b9baec5b5098d315fb231"
+      },
+      {
+        "path": "shots/shared/whole-estimated-opposite-side-and-rear.png",
+        "hash": "sha256:c654489db3fbb070eac760359e8e9488ee59a30fd012514274b4ba233a06bae9"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:72637f787e00f580f3891f0f23e4cb17d2310dbcad9fe9e7ce96a1182dfb8fc5"
+      }
+    ],
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
       "shots/shared/angle-2.png",
       "shots/shared/angle-3.png",
       "shots/shared/whole-c6-south-side-front-and-roof.png",
+      "shots/shared/c6-south-roof-deck-and-entrance.png",
       "shots/shared/whole-estimated-opposite-side-and-rear.png",
       "shots/shared/placement.png"
-    ],
-    "notes": "Personally inspected all7 current shared-material frames including four-control north-up footprint overlay. Stucco/concrete/corrugated metal/painted metal/brick correctly bind, five materials. Signed native axes retained, whole southern C6body/roof/gables/framing/closed entries readable. Flat preview distinct from original field."
+    ]
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:4f790a58bdb0e0a1a967baea6c2b62b8348369c203c04947d4002de325c18f08",
+    "inputHash": "sha256:4e69692d1432fd839798f5ac9c597cc829b725ba3f662749d9885bbea8cc167d",
+    "notes": "Inspected the noon and afternoon street, block and skyline views at both quality settings, silhouette, three authored cameras, and four isolated and four transition levels. The silhouette and shallow roof remain legible at skyline distance. At closer distances the guards and large bays distinguish the two documented walls.",
+    "captureReportHash": "sha256:71569f036a926cbcfcf480b440453dd3639c9d26bb5cd9bd533ec52be13f1162",
+    "inspectedFrameHashes": [
+      {
+        "path": "medium-fi/street-noon-economy.png",
+        "hash": "sha256:784c0875497427df86848c4e826ffd5a97be7dfc737fc759d5d5d658503cff0e"
+      },
+      {
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:0c3ffccf95fe77e7a6134f655ca39acbe3a03c7c6d1dfe865944f41a61adb569"
+      },
+      {
+        "path": "medium-fi/street-late-economy.png",
+        "hash": "sha256:af9262ac50f00e498836dc2d90f1b6df584669a1e3c2a36049ff1639d855adba"
+      },
+      {
+        "path": "medium-fi/street-late-high.png",
+        "hash": "sha256:29a976efeebd2432c55069fabb1b22131d5506ebc66467ff4e426bdcfbd62721"
+      },
+      {
+        "path": "medium-fi/block-noon-economy.png",
+        "hash": "sha256:c4532b027977c3a2489a4dd50a3c4d7d549e7d0d149de9c52c2cbf7bf446b7a9"
+      },
+      {
+        "path": "medium-fi/block-noon-high.png",
+        "hash": "sha256:a8bbef0020bb48d826ace2d6f8905493de09052c549e003815769bf0afe0478d"
+      },
+      {
+        "path": "medium-fi/block-late-economy.png",
+        "hash": "sha256:9c299b5703143687effe239e8946b68ce680a80279cf5ad5f16a0cf5ad8d47e6"
+      },
+      {
+        "path": "medium-fi/block-late-high.png",
+        "hash": "sha256:b35f5c630b4513dd9a1d71baca516a43f3a263aa0bc31ba4346a5be35f2fe34d"
+      },
+      {
+        "path": "medium-fi/skyline-noon-economy.png",
+        "hash": "sha256:a3652d4f2f81ea4e4320371b37a2de6833e85ef2064ef1b988a718153786f520"
+      },
+      {
+        "path": "medium-fi/skyline-noon-high.png",
+        "hash": "sha256:c8ec1cb9d945bf08272ca34b390e972888376454381e14bf37dafa7325ec76d1"
+      },
+      {
+        "path": "medium-fi/skyline-late-economy.png",
+        "hash": "sha256:a2e8fbd79c0f8c4a70a492a05e93f2e384f284a05f921a211c3ebf2829ac4a1f"
+      },
+      {
+        "path": "medium-fi/skyline-late-high.png",
+        "hash": "sha256:0d33cabee5654336eaec45a18a029a4e079c4d2a17509ea57e606753b08b45e5"
+      },
+      {
+        "path": "medium-fi/silhouette.png",
+        "hash": "sha256:e542fe66330bbf130f3b975878f793831050667bf2e547ce4168e342f49d71a1"
+      },
+      {
+        "path": "medium-fi/whole-c6-south-side-front-and-roof.png",
+        "hash": "sha256:cd8baed3368a324c60280a1c5ed74451f7f305800d87bd635d36697e3d3f4e66"
+      },
+      {
+        "path": "medium-fi/c6-south-roof-deck-and-entrance.png",
+        "hash": "sha256:08f38fa6570af5a0cac7782cf64dae97f7755c25a9cc48d7d2b316ba47e89c45"
+      },
+      {
+        "path": "medium-fi/whole-estimated-opposite-side-and-rear.png",
+        "hash": "sha256:361917186626e0cab10aaa7f3ad3f77f956618aa90bf947f6a0a520849220a18"
+      },
+      {
+        "path": "medium-fi/whole-c6south-warehouse-skyline.png",
+        "hash": "sha256:5bd054f93cea96ec4020e7e50efa9d164815ebf901a0243bfd30ac91ab85f476"
+      },
+      {
+        "path": "medium-fi/whole-c6south-warehouse-district.png",
+        "hash": "sha256:113b9e444d2698b3fec43fad804dbbf0ce0293f77b27bddadb26d0d3a5412172"
+      },
+      {
+        "path": "medium-fi/whole-c6south-warehouse-street.png",
+        "hash": "sha256:7d49a102773812d6a3524bd29d2a0770696d5a92cd9b56aba506d5d298a1c91c"
+      },
+      {
+        "path": "medium-fi/whole-c6south-warehouse-closeup.png",
+        "hash": "sha256:5e35955c221e3d8ce400d73c1c9126b90759143408dd92264ef88949892a2de6"
+      },
+      {
+        "path": "medium-fi/transition-skyline.png",
+        "hash": "sha256:462169ff9a5f56a3c4edce45db0337339d8fb3a8266f14fc7b02b4d705f00025"
+      },
+      {
+        "path": "medium-fi/transition-district.png",
+        "hash": "sha256:a8bbef0020bb48d826ace2d6f8905493de09052c549e003815769bf0afe0478d"
+      },
+      {
+        "path": "medium-fi/transition-street.png",
+        "hash": "sha256:0c462810843d7f2ea93f3f2317f4a316f16da181de52257ad152163de1dddcda"
+      },
+      {
+        "path": "medium-fi/transition-closeup.png",
+        "hash": "sha256:6a9831a983cd8b116e8d81ef21acc5a2511825e576fe98fef6d83d894380a605"
+      }
+    ],
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -53,6 +249,7 @@
       "medium-fi/skyline-late-high.png",
       "medium-fi/silhouette.png",
       "medium-fi/whole-c6-south-side-front-and-roof.png",
+      "medium-fi/c6-south-roof-deck-and-entrance.png",
       "medium-fi/whole-estimated-opposite-side-and-rear.png",
       "medium-fi/whole-c6south-warehouse-skyline.png",
       "medium-fi/whole-c6south-warehouse-district.png",
@@ -62,13 +259,12 @@
       "medium-fi/transition-district.png",
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
-    ],
-    "notes": "Personally inspected all23 current medium-fi frames: street/block/skyline/noon/late/economy/high/silhouette/two whole intended views/four LODs/transitions. Full body/roof/gables/base/pilasters/window-roller panels/closed entries retained at 450/1590/1678/3982triangles. Finer frames/mullions/flutes/gutters/corrugation simplify with distance. Default whole views readable; synthetic neighbors context only, original northern grade burial and southern skirt exposure recorded."
+    ]
   },
-  "captureReportHash": "sha256:af9a51a7910f2ab0792edf681a8b2c8dd9e8b86aa301faf6885d1826f789b132",
+  "captureReportHash": "sha256:661f707ccc5441294026d7c86a80e7eac198cb1389459b14a61aa97bab006c4b",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:d2babd96fa6b7b57af0895b8d96a9aa00e39b88483194af7760425f7df34bcf5",
+    "status": "pending",
+    "placementHash": "sha256:fd0270bcda8bfc4c53c0088b2558b6236d14926b9222612b5be12e9f571bc8d9",
     "mapGeometryHash": "sha256:54dd480a3967386996b9e9206ecb06e990ba1e4ab034195dde64656f7b8c46af",
     "terrain": {
       "path": "terrain-grid.json",
@@ -77,7 +273,7 @@
       "heightfieldHash": "sha256:c85f7ab600cb4e7513fa150244162e730ae75b458ce3da82579a64b96aff6f3b",
       "sourceFieldUnchanged": true,
       "originalFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
+      "floorsAndMainSectionsUnchanged": false,
       "originalHeightValues": 16641,
       "independentSpanMeters": 256,
       "rawTiles": 1,
@@ -91,17 +287,143 @@
       "groundCutoutApplied": false,
       "gradeApproximate": true,
       "verticalRegistrationVerified": false,
-      "observedSourceGrade": "Original unmasked field personally inspected. Whole southern C6body/full roof/gables/framing/window-roller arrangement remain readable. Original rough grade covers northern lowerwall/thresholds/window bottoms (corner up to+1.51784m versus floor.25m), while estimated closing skirt is exposed toward lower southern end (corners around-1.88729m). Exact historic vertical tie unsurveyed; no field/frame/floor/roof refit or terrain masking/flattening. Isolated scene shows above-floor exterior separately; raw turntables expose the estimated buried extension."
+      "observedSourceGrade": "The original Terrarium grid is unchanged. Extending the support 0.35 m closes the visible gap within the existing footprint. The independent government bare-earth grid is broadly level near the front. A high north-eastern view confirms the separate warehouses and the preserved path.",
+      "floorUnchanged": true,
+      "roofSectionRevised": true,
+      "foundationExtensionMeters": 0.35
     },
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Independent original southern C6way394378147/refC6, all four native controls retained, body19.28x41.44m. Completed northern C6way203315649 separate. Anchor[120.2848786,22.61859245] heading-0.4479104042247177 fixed before independent256m129x129field/16641heights/one rawtile/datum5.11m. Floor.25/base-2.15/eave6.45/ridge10.65 chosen once after original field/before geometry. Native current plan approximately registers2015appearance, no photographed C6front/threshold tie claimed. Original unmasked field personally inspected. Whole southern C6body/full roof/gables/framing/window-roller arrangement remain readable. Original rough grade covers northern lowerwall/thresholds/window bottoms (corner up to+1.51784m versus floor.25m), while estimated closing skirt is exposed toward lower southern end (corners around-1.88729m). Exact historic vertical tie unsurveyed; no field/frame/floor/roof refit or terrain masking/flattening. Isolated scene shows above-floor exterior separately; raw turntables expose the estimated buried extension."
+    "notes": "The exact outline and removal of its matching vector proxy were confirmed. The native sill is 2.474 to 2.801 m above the rendered cover across the waterfront approach. The photographs support paving at the entrance. The original Terrarium grid and the 20 m bare-earth comparison cannot fix the finished level.",
+    "inputHash": "sha256:4e69692d1432fd839798f5ac9c597cc829b725ba3f662749d9885bbea8cc167d",
+    "placementId": "dayi-c6-south-warehouse",
+    "captureReportHash": "sha256:77ac1ff4ea1cee6bf0bc06c79e7989682d5e447b4e429f6a49a2952e304e969d",
+    "openMap": {
+      "way": 394378147,
+      "version": 3,
+      "source": "https://www.openstreetmap.org/way/394378147",
+      "licence": "ODbL 1.0",
+      "hash": "sha256:05bdf27edf4ca0e81b1d5f031f90b0311187f69689b3552f82774fe7e8607bb2"
+    },
+    "nativeEvidence": {
+      "runtimePlacement": "sha256:caf34a2dd5a9f1bd09114ece497c7bebdc7551d452376993c675c7c33b5ac448",
+      "captureHash": "sha256:b7e370c8a8dce5153580bbfaaccf109328d0a6ad90f27d4b39ab94bdd3cba028",
+      "previousSupportCapture": "sha256:a207253690a0e2c10c9e4d64ef8c008b67af063f2244cbf0e06a18ddc888fd4f",
+      "openTerrainComparisonHash": "sha256:cf9244e8ddc85942d752ae52c4c03290594ed0f2eab91e74dec2f3a4c9f2fdc0",
+      "frameHashes": [
+        {
+          "name": "c6-and-neighboring-dayi-warehouses",
+          "imageHash": "sha256:a1b59b6db9c350e23710b7f4a11ea65f3db02b78a6de1c1b7237fdae99823fc7"
+        },
+        {
+          "name": "c6-sidewalk-and-front-entrance",
+          "imageHash": "sha256:ec129ba59bd8ea688c667363a77ecc65cb0d5efeae7efbc59b278214ddc42056"
+        },
+        {
+          "name": "warehouse-from-north-east",
+          "imageHash": "sha256:68396b7d187fec19ed6e6cf338ce549378b602eede54bb660216415c76e61631"
+        }
+      ],
+      "removedBuilding": 35184766466979,
+      "gradeProbes": [
+        {
+          "x": 0,
+          "z": 20,
+          "lon": 120.28479430712042,
+          "lat": 22.618430508814164,
+          "height": 2.781889213747418,
+          "landCover": 2.883462701455869,
+          "model": 11.687773704528809,
+          "sill": 5.357773854633324,
+          "stepMeters": 2.474311153177455
+        },
+        {
+          "x": 2,
+          "z": 20,
+          "lon": 120.2848118505762,
+          "lat": 22.61842272785158,
+          "height": 2.7102156268643354,
+          "landCover": 2.855103833914768,
+          "model": 11.687773704528809,
+          "sill": 5.357773854633324,
+          "stepMeters": 2.502670020718556
+        },
+        {
+          "x": 0,
+          "z": 22,
+          "lon": 120.28478587783245,
+          "lat": 22.61841431468508,
+          "height": 2.6861030176871097,
+          "landCover": 2.784036265893974,
+          "model": null,
+          "sill": 5.357773854633324,
+          "stepMeters": 2.57373758873935
+        },
+        {
+          "x": 2,
+          "z": 22,
+          "lon": 120.28480342128827,
+          "lat": 22.61840653372159,
+          "height": 2.624315485142591,
+          "landCover": 2.7556773984565552,
+          "model": null,
+          "sill": 5.357773854633324,
+          "stepMeters": 2.6020964561767688
+        },
+        {
+          "x": 0,
+          "z": 24,
+          "lon": 120.2847774485445,
+          "lat": 22.618398120554097,
+          "height": 2.597845781794578,
+          "landCover": 2.684609830403474,
+          "model": null,
+          "sill": 5.357773854633324,
+          "stepMeters": 2.67316402422985
+        },
+        {
+          "x": 2,
+          "z": 24,
+          "lon": 120.2847949920003,
+          "lat": 22.618390339589695,
+          "height": 2.5375262434269414,
+          "landCover": 2.6562509629496844,
+          "model": null,
+          "sill": 5.357773854633324,
+          "stepMeters": 2.7015228916836396
+        },
+        {
+          "x": 0,
+          "z": 26,
+          "lon": 120.28476901925656,
+          "lat": 22.618381926421208,
+          "height": 2.523011488038311,
+          "landCover": 2.5851833949291176,
+          "model": null,
+          "sill": 5.357773854633324,
+          "stepMeters": 2.7725904597042064
+        },
+        {
+          "x": 2,
+          "z": 26,
+          "lon": 120.28478656271236,
+          "lat": 22.6183741454559,
+          "height": 2.4551857228167404,
+          "landCover": 2.55682452757776,
+          "model": null,
+          "sill": 5.357773854633324,
+          "stepMeters": 2.800949327055564
+        }
+      ]
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",
     "status": "passed",
-    "scope": "Whole independent original southern Dayi C6 warehouse394378147/refC6, all four native outside corners/full walls/base/both gables/full pitched roof. Separate completed northern C6way203315649 and C7/C8 southern bodies excluded. Cleared2015 C5overview is general local warehouse family only, all southern C6elevations/sections/census estimated.",
-    "notes": "Whole independent original southern Dayi C6 warehouse394378147/refC6, all four native outside corners/full walls/base/both gables/full pitched roof. Separate completed northern C6way203315649 and C7/C8 southern bodies excluded. Cleared2015 C5overview is general local warehouse family only, all southern C6elevations/sections/census estimated. Independent original southern Dayi C6way394378147/refC6, all four native outside controls; northern C6way203315649 separate. Native C7South/C8South establish row context. Already-cleared2015 C5warehouse overview53500205916 provides only general Pier2warehouse stucco/concrete/gable-roof/window/roller family; all C6south elevations/height/pitch/census/hidden sides estimated. Original0to1shortedge defines+Xwidth and signed+Zridge south; current native plan approximately registers2015appearance without survey. Full original independent four-control southern C6warehouse, all walls/base/both gables/full gray pitched roof; northern C6way203315649 completed separately. Exact cleared2015 C5overview53500205916 supplies general Pier2warehouse stucco/concrete/gray roof/window/roller construction family only; all C6south elevations/sections/census estimated, no direct C6label or facade photograph claim. Floor.25/foundation-2.15/eave6.45/ridge10.65 selected once after original independent field and before geometry. Heights6.2/10.4m above floor have2m uncertainty. Original corner grades-1.88729..+1.51784m, below-grade closing skirt estimated rather than surveyed basement. Historical vertical tie unsurveyed; no field/frame/floor/roof refit, flattening or masking. Eight estimated longwall bays/six window panels/two rollers eachside, broad closed northern gableentry4.7mwide/plain smaller rear serviceentry/concrete framing/brick base patches. Precise height/pitch/gray covering/.35moverhang/main-front designation/pilaster dimensions/hidden walls/opening census are2m component estimates. No B7oval/C7raisedpanel or protected graphics copied. Original independent256m129x129field/16641heights/1rawtile/datum5.11m frozen before geometry; isolated flat review shows above-floor exterior, raw turntables expose estimated buried extension, separate original unmasked field unchanged. Qualla-first38families/zero conflicts already screened. Same exact cleared2015 photographer53500205916/NSID137596559@N07 CC0 original, primary dual creator/native owner/license9/exact original URL/dimensions/bytes bound. Original already personally inspected; no new rights query/download. Signs/posters/art/people/vehicles/photo textures unused. All four LODs retain whole native southern C6body/roof/ridge/base/all walls/gables/pilasters/window-roller panels/closed entrances; finer frames/mullions/flutes/gutters/corrugation simplify with distance. One independent physical warehouse, whole Pier2ensemble unfinished."
+    "scope": "Complete approximate C6 South exterior with low concrete roof, two observed rooftop guard runs, distinct short face and two tall western corner bays.",
+    "notes": "The independent four-corner source frame is unchanged. The two open photographs support the flat concrete roof, historic guard character, pale walls with red brick, tall corner bays and short-face entrance. Roof guard dimensions, hidden sides, exact finishes and the 2015 appearance remain approximate.",
+    "inputHash": "sha256:4e69692d1432fd839798f5ac9c597cc829b725ba3f662749d9885bbea8cc167d",
+    "referenceObservationsHash": "sha256:1615c279bd50fb8da5c3e5d5ee94c4f7f6cd349af460db2c2910ec6df5515d01"
   },
   "imageryReview": {
     "policy": "qualla-public-domain-imagery@1",
@@ -120,86 +442,117 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:01ed5b9043f0e79bca443e33d0fe6f9db59a347a39d1b0264ee1c863a17ff555",
+    "recipeHash": "sha256:f22e244f0e58ca7cae36ec9c0361085f1dce49bf0afa650031d7e5f78a7c9e60",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:c7ffb59dab3c3c419ed2f64f98e95f64d10fb9d9b054aa1bbf596c0a1214b47a",
-        "bytes": 42148,
-        "gzipBytes": 7449,
-        "triangles": 450,
-        "cpuBytes": 37116,
-        "gpuBytes": 37116,
+        "hash": "sha256:7e1d8f93dfade470e8f8d53b6b890f2f898ea398c5b9361647e7ca1996b84814",
+        "bytes": 60516,
+        "gzipBytes": 9877,
+        "triangles": 682,
+        "cpuBytes": 54348,
+        "gpuBytes": 54348,
         "errorMeters": 0.3,
-        "drawCalls": 4
+        "drawCalls": 5
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:151566ea3c2bf4f31ced7707a8e6b1f98c793000b47f8c76dacab52bd9786195",
-        "bytes": 135268,
-        "gzipBytes": 21662,
-        "triangles": 1590,
-        "cpuBytes": 130212,
-        "gpuBytes": 130212,
+        "hash": "sha256:a766572c0f7c1aa56a3a20a72c707f75213a200d8a8528196404372ac5093693",
+        "bytes": 158544,
+        "gzipBytes": 24813,
+        "triangles": 1882,
+        "cpuBytes": 152340,
+        "gpuBytes": 152340,
         "errorMeters": 0.2,
-        "drawCalls": 4
+        "drawCalls": 5
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:77d5e5aa3ed5bd3f4e4a64c95b0f835d1bbd40dc1e0915ad0f7b6f52c6cdd40c",
-        "bytes": 143296,
-        "gzipBytes": 22642,
-        "triangles": 1678,
-        "cpuBytes": 137076,
-        "gpuBytes": 137076,
+        "hash": "sha256:fbaf0ee6f024913a5a6e36177af31962d19ca59a10e73427467ace4920a478b0",
+        "bytes": 165576,
+        "gzipBytes": 25957,
+        "triangles": 1972,
+        "cpuBytes": 159360,
+        "gpuBytes": 159360,
         "errorMeters": 0.06,
         "drawCalls": 5
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:92b654a6a9c4d9a3c0fe0de0420de34bc27a1201d2d14ff64cc4e3b652212d0e",
-        "bytes": 323052,
-        "gzipBytes": 41101,
-        "triangles": 3982,
-        "cpuBytes": 316788,
-        "gpuBytes": 316788,
+        "hash": "sha256:c6d5cdd4c0f6231ae27303ea7a1035d8f63f40e515fb0594975ccf8638401a1c",
+        "bytes": 243268,
+        "gzipBytes": 36193,
+        "triangles": 2968,
+        "cpuBytes": 237048,
+        "gpuBytes": 237048,
         "errorMeters": 0.01,
         "drawCalls": 5
       }
-    ]
+    ],
+    "khronosValidated": true
   },
   "validation": {
     "completed": true,
     "exactSourceRegeneration": true,
     "assetInspectVerified": true,
     "mediumFiAudit": "passed without findings",
-    "currentFramesInspected": 37,
+    "currentFramesInspected": 40,
     "activePlacement": "dayi-c6-south-warehouse",
     "storyAnnotation": "linked-and-repeat-verified",
     "sceneValidation": true,
     "simulationTicks": 30,
-    "stateHash": "sha256:267ad88fa92be0f683e4883b45263d00df741b8695aa97ab7d486428c683a70b",
-    "sharedCaptureScope": "Whole independent southern C6warehouse only. Northern C6and all accepted neighboring warehouses preserved; parent Pier2unfinished.",
+    "stateHash": "sha256:00b402161f7201e3553b41c987b7191254d4a34315b25d32edc51d961472e0b1",
+    "sharedCaptureScope": "Independent Dayi C6 South exterior, exact map frame, and shared-material unload behavior.",
     "viewingDate": "2015-11-29",
     "historicalDatePlacementVerified": true,
     "storySyncGroup": "dayi-c6-south",
     "storySyncChanged": 1,
     "storyRepeatChanged": 0,
     "storyIntegrityVerified": true,
-    "originalFieldViewsInspected": 1
+    "originalFieldViewsInspected": 1,
+    "roofRayCount": 720,
+    "wallRayCount": 48,
+    "railRayCount": 16
   },
   "limitations": [
-    "Whole independent original southern Dayi C6 warehouse394378147/refC6, all four native outside corners/full walls/base/both gables/full pitched roof. Separate completed northern C6way203315649 and C7/C8 southern bodies excluded. Cleared2015 C5overview is general local warehouse family only, all southern C6elevations/sections/census estimated.",
-    "Independent original southern Dayi C6way394378147/refC6, all four native outside controls; northern C6way203315649 separate. Native C7South/C8South establish row context. Already-cleared2015 C5warehouse overview53500205916 provides only general Pier2warehouse stucco/concrete/gable-roof/window/roller family; all C6south elevations/height/pitch/census/hidden sides estimated. Original0to1shortedge defines+Xwidth and signed+Zridge south; current native plan approximately registers2015appearance without survey.",
-    "Full original independent four-control southern C6warehouse, all walls/base/both gables/full gray pitched roof; northern C6way203315649 completed separately. Exact cleared2015 C5overview53500205916 supplies general Pier2warehouse stucco/concrete/gray roof/window/roller construction family only; all C6south elevations/sections/census estimated, no direct C6label or facade photograph claim.",
-    "Floor.25/foundation-2.15/eave6.45/ridge10.65 selected once after original independent field and before geometry. Heights6.2/10.4m above floor have2m uncertainty. Original corner grades-1.88729..+1.51784m, below-grade closing skirt estimated rather than surveyed basement. Historical vertical tie unsurveyed; no field/frame/floor/roof refit, flattening or masking.",
-    "Eight estimated longwall bays/six window panels/two rollers eachside, broad closed northern gableentry4.7mwide/plain smaller rear serviceentry/concrete framing/brick base patches. Precise height/pitch/gray covering/.35moverhang/main-front designation/pilaster dimensions/hidden walls/opening census are2m component estimates. No B7oval/C7raisedpanel or protected graphics copied.",
-    "Original independent256m129x129field/16641heights/1rawtile/datum5.11m frozen before geometry; isolated flat review shows above-floor exterior, raw turntables expose estimated buried extension, separate original unmasked field unchanged.",
-    "Qualla-first38families/zero conflicts already screened. Same exact cleared2015 photographer53500205916/NSID137596559@N07 CC0 original, primary dual creator/native owner/license9/exact original URL/dimensions/bytes bound. Original already personally inspected; no new rights query/download. Signs/posters/art/people/vehicles/photo textures unused.",
-    "All four LODs retain whole native southern C6body/roof/ridge/base/all walls/gables/pilasters/window-roller panels/closed entrances; finer frames/mullions/flutes/gutters/corrugation simplify with distance. One independent physical warehouse, whole Pier2ensemble unfinished."
-  ]
+    "The independent four-corner source frame is unchanged. The two open photographs support the flat concrete roof, historic guard character, pale walls with red brick, tall corner bays and short-face entrance. Roof guard dimensions, hidden sides, exact finishes and the 2015 appearance remain approximate.",
+    "The geographic review is pending on the finished terrain and sill tie at the short waterfront entrance."
+  ],
+  "appearanceSources": {
+    "dateRead": "2026-12-17",
+    "sources": [
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Dayi_Warehouses,_Pier-2_Art_Center,_Yancheng_District,_Kaohsiung_City,_Taiwan.JPG",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Dayi_Warehouses,_Pier-2_Art_Center,_Yancheng_District,_Kaohsiung_City,_Taiwan.JPG",
+        "credit": "SSR2000, 31 December 2013",
+        "license": "Creative Commons Attribution-ShareAlike 3.0 Unported",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "dateRead": "2026-12-17",
+        "hash": "sha256:05e928e49272191c227c3ba2faa3c5990c3c68bd9c611d2196e24a684358369a",
+        "observation": "The weathered C6 short face near the waterfront has a straight concrete cornice and dark rooftop guard wrapping two visible sides. Two tall narrow bays flank a low solid door under a small cover. The window edges show dark and reddish frame materials. Paving meets the base and threshold."
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:ArtCo-C6_Bldg,_Kaohsiung,_Jan_2025.jpg",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/7/7a/ArtCo-C6_Bldg,_Kaohsiung,_Jan_2025.jpg",
+        "credit": "Ralff Nestor Nacor, 4 January 2025",
+        "license": "Creative Commons Attribution-ShareAlike 4.0 International",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "dateRead": "2026-12-17",
+        "hash": "sha256:cce34378916890078b831550dcdc1f3c9ba7b87066421393e5929339a034a167",
+        "observation": "The same warehouse corner shows both façades. The long street face includes two tall framed openings close to the corner. The left of those is glazed and the nearer opening contains a lower entry and dark upper pane. Gray-beige wall fabric and exposed red brick remain clear. The newer roof protection and decorations differ from the earlier image. The modeled guard follows the 2013 view."
+      },
+      {
+        "page": "https://dining.artouch.com/artcoc6/",
+        "credit": "Artco Food",
+        "dateRead": "2026-12-17",
+        "use": "Published address",
+        "observation": "The restaurant publishes its address at C6-11, No. 2 Dayi Street. The corresponding south body carries the address tag in the open map. The northern body remains distinct."
+      }
+    ],
+    "note": "The 2013 and 2025 photographs represent different fit-outs. The original C5 photograph remains neighboring CC0 context."
+  }
 }

@@ -1,18 +1,18 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.eden_hotel",
-  "inputHash": "sha256:9f067d0039efe1b4b7b1c31aade1ed04ee0d727ed10eae0f4b38af021671babe",
-  "sourceHash": "sha256:806c0bbfa6091a87a021e255be7acca20de94ff3fdac308918865ada24f5ba86",
-  "runtimeHash": "sha256:c38258c890d76d0dba3d36d0761008038e98a31086cfd5b187a18b1fedb5737e",
+  "inputHash": "sha256:f4aa3b927741939eb4484898fee71757885b2380824101c4eda037503360163b",
+  "sourceHash": "sha256:218655e969fd93435f26ca0bc96e77d66d509131cdc024c0fc2c821382e9eb87",
+  "runtimeHash": "sha256:da8d2c2e4c217804b68cca9378417f08f32c0198fe56e5dd98a7af908d7fe9af",
   "reviewGroundY": null,
-  "fixtureHash": "sha256:0b7e9bf619455ee90988d3cd937060fae8fce2babe9ac0299152445b8568f406",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:fa23ee6e6a3df792e89b7638a8ff06712df473f5874c379d166577e0352004e3",
   "footprintLabel": "Actual10-corner main/8-corner adjacent northern gallery envelopes; interior court/architectural sections estimated",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
-  "placementHash": "sha256:f6a11f7df8e602facebe57a620ec1a2c501f1cd0fc5817952c2b37641a3a40d0",
+  "placementHash": "sha256:9d96dc178a9a5775e1a97e00d6c740795df5222d8d6955801397065e0b3b0daf",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.stucco": {
       "path": "materials/stucco.matgraph.json",
@@ -30,7 +30,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:f7d865b78d1a08bc7f9b16cd12655cd9cdc416ac22095820183053a6ecd0ec13",
+      "hash": "sha256:a7a75f6c52c8c41b4b649be11c986f5d9c0cead6782cdfa9341a0fb63351c01c",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -40,39 +40,51 @@
         "mode": "geographic-flat-terrain",
         "placementId": "eden-hotel",
         "position": [
+          -60.56409552227706,
           0,
-          0,
-          0
+          -81.30528015084565
         ],
-        "heading": 1.665480504965103,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 16015,
+        "triangles": 15855,
         "bounds": {
           "min": [
-            -29.418168734508477,
+            -24.296292330138385,
             -0.30000001192092896,
-            -65.41877169941267
+            -63.996331633999944
           ],
           "max": [
-            36.38268223812021,
+            30.62156579364091,
             18,
-            30.696004651215276
+            29.864794312044978
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -24.29629199966773,
+            -0.30000001192092896,
+            -63.99633235156013
+          ],
+          "max": [
+            30.621565724212438,
+            18,
+            29.864792904894614
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "7186b795-5883-4c60-8728-0f0fdc4c8c61",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "751f9329-8ed0-4d24-8a70-753eecb7f050",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9c68d956-fe12-4d42-bc49-e51592876057"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "6fdd1b7c-afbc-40cb-8e1a-db000cff62dd",
+          "worldgen:matgraph:molen.worldgen.material.clay_fired": "38ad6ede-f9db-4ffb-ac07-c08970f44380",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "4c41fa47-ad7e-4c90-8d93-72e0d74d5577"
         },
         "loads": [
           "molen.worldgen.structure.eden_hotel"
         ],
         "selectionBounds": [
-          -64.46889173973946,
-          -31.09291085660581,
-          -64.46620626026056,
-          -31.090611169478553
+          -64.4681843267019,
+          -31.092180484879307,
+          -64.46684158696245,
+          -31.0910306394343
         ],
         "terrainSamples": [
           {
@@ -96,12 +108,12 @@
           "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 7,
-        "renderedTriangles": 16017
+        "renderedTriangles": 15857
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:ea3fbde1ddb03e96e1bae5c3d31f73f6fea2b56625bf670c1e8d4b73372a8aa9",
+      "hash": "sha256:6f0d3737eefa529ca41f21cedc8e7eb3b2959e7319cacee440a8bde1af47c37c",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -111,39 +123,51 @@
         "mode": "geographic-flat-terrain",
         "placementId": "eden-hotel",
         "position": [
+          -60.56409552227706,
           0,
-          0,
-          0
+          -81.30528015084565
         ],
-        "heading": 1.665480504965103,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 16015,
+        "triangles": 15855,
         "bounds": {
           "min": [
-            -29.418168734508477,
+            -24.296292330138385,
             -0.30000001192092896,
-            -65.41877169941267
+            -63.996331633999944
           ],
           "max": [
-            36.38268223812021,
+            30.62156579364091,
             18,
-            30.696004651215276
+            29.864794312044978
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -24.29629199966773,
+            -0.30000001192092896,
+            -63.99633235156013
+          ],
+          "max": [
+            30.621565724212438,
+            18,
+            29.864792904894614
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "7186b795-5883-4c60-8728-0f0fdc4c8c61",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "751f9329-8ed0-4d24-8a70-753eecb7f050",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9c68d956-fe12-4d42-bc49-e51592876057"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "6fdd1b7c-afbc-40cb-8e1a-db000cff62dd",
+          "worldgen:matgraph:molen.worldgen.material.clay_fired": "38ad6ede-f9db-4ffb-ac07-c08970f44380",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "4c41fa47-ad7e-4c90-8d93-72e0d74d5577"
         },
         "loads": [
           "molen.worldgen.structure.eden_hotel"
         ],
         "selectionBounds": [
-          -64.46889173973946,
-          -31.09291085660581,
-          -64.46620626026056,
-          -31.090611169478553
+          -64.4681843267019,
+          -31.092180484879307,
+          -64.46684158696245,
+          -31.0910306394343
         ],
         "terrainSamples": [
           {
@@ -167,12 +191,12 @@
           "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 7,
-        "renderedTriangles": 16017
+        "renderedTriangles": 15857
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:8bbb2c9f6624633fb1be84011d80f25a4cf5eb1cbea0306e44fc137b9ad25eab",
+      "hash": "sha256:cc4e0ec8f71f7891579542ea7764bc2b027a7f3b497fdfd705e16fdc4cb4b52c",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -182,39 +206,51 @@
         "mode": "geographic-flat-terrain",
         "placementId": "eden-hotel",
         "position": [
+          -60.56409552227706,
           0,
-          0,
-          0
+          -81.30528015084565
         ],
-        "heading": 1.665480504965103,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 16015,
+        "triangles": 15855,
         "bounds": {
           "min": [
-            -29.418168734508477,
+            -24.296292330138385,
             -0.30000001192092896,
-            -65.41877169941267
+            -63.996331633999944
           ],
           "max": [
-            36.38268223812021,
+            30.62156579364091,
             18,
-            30.696004651215276
+            29.864794312044978
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -24.29629199966773,
+            -0.30000001192092896,
+            -63.99633235156013
+          ],
+          "max": [
+            30.621565724212438,
+            18,
+            29.864792904894614
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "7186b795-5883-4c60-8728-0f0fdc4c8c61",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "751f9329-8ed0-4d24-8a70-753eecb7f050",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9c68d956-fe12-4d42-bc49-e51592876057"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "6fdd1b7c-afbc-40cb-8e1a-db000cff62dd",
+          "worldgen:matgraph:molen.worldgen.material.clay_fired": "38ad6ede-f9db-4ffb-ac07-c08970f44380",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "4c41fa47-ad7e-4c90-8d93-72e0d74d5577"
         },
         "loads": [
           "molen.worldgen.structure.eden_hotel"
         ],
         "selectionBounds": [
-          -64.46889173973946,
-          -31.09291085660581,
-          -64.46620626026056,
-          -31.090611169478553
+          -64.4681843267019,
+          -31.092180484879307,
+          -64.46684158696245,
+          -31.0910306394343
         ],
         "terrainSamples": [
           {
@@ -238,12 +274,12 @@
           "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 7,
-        "renderedTriangles": 16017
+        "renderedTriangles": 15857
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:7dff1e852a9d3337758183d5766223ffdc4b302bf23de8845bd85689d9e4b1f9",
+      "hash": "sha256:0ed97075c2d61a27e879b18373bf11021d5f978994808f7a8f0b8049fb40762f",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -253,39 +289,51 @@
         "mode": "geographic-flat-terrain",
         "placementId": "eden-hotel",
         "position": [
+          -60.56409552227706,
           0,
-          0,
-          0
+          -81.30528015084565
         ],
-        "heading": 1.665480504965103,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 16015,
+        "triangles": 15855,
         "bounds": {
           "min": [
-            -29.418168734508477,
+            -24.296292330138385,
             -0.30000001192092896,
-            -65.41877169941267
+            -63.996331633999944
           ],
           "max": [
-            36.38268223812021,
+            30.62156579364091,
             18,
-            30.696004651215276
+            29.864794312044978
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -24.29629199966773,
+            -0.30000001192092896,
+            -63.99633235156013
+          ],
+          "max": [
+            30.621565724212438,
+            18,
+            29.864792904894614
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "7186b795-5883-4c60-8728-0f0fdc4c8c61",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "751f9329-8ed0-4d24-8a70-753eecb7f050",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9c68d956-fe12-4d42-bc49-e51592876057"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "6fdd1b7c-afbc-40cb-8e1a-db000cff62dd",
+          "worldgen:matgraph:molen.worldgen.material.clay_fired": "38ad6ede-f9db-4ffb-ac07-c08970f44380",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "4c41fa47-ad7e-4c90-8d93-72e0d74d5577"
         },
         "loads": [
           "molen.worldgen.structure.eden_hotel"
         ],
         "selectionBounds": [
-          -64.46889173973946,
-          -31.09291085660581,
-          -64.46620626026056,
-          -31.090611169478553
+          -64.4681843267019,
+          -31.092180484879307,
+          -64.46684158696245,
+          -31.0910306394343
         ],
         "terrainSamples": [
           {
@@ -309,12 +357,12 @@
           "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 7,
-        "renderedTriangles": 16017
+        "renderedTriangles": 15857
       }
     },
     {
       "path": "shots/shared/whole-west-twin-oculus-towers-open-verandas-and-glazed-winter-garden.png",
-      "hash": "sha256:c774b67c3b1095ce987e0388869958b09ef40c3cc9b8426816d1f20ebc5ae09c",
+      "hash": "sha256:9b62718389cd42bc7c239122eca138a3e2e5bd53465ade07aa23cb1c359f02b3",
       "camera": {
         "name": "whole-west-twin-oculus-towers-open-verandas-and-glazed-winter-garden",
         "position": [
@@ -333,39 +381,51 @@
         "mode": "geographic-flat-terrain",
         "placementId": "eden-hotel",
         "position": [
+          -60.56409552227706,
           0,
-          0,
-          0
+          -81.30528015084565
         ],
-        "heading": 1.665480504965103,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 16015,
+        "triangles": 15855,
         "bounds": {
           "min": [
-            -29.418168734508477,
+            -24.296292330138385,
             -0.30000001192092896,
-            -65.41877169941267
+            -63.996331633999944
           ],
           "max": [
-            36.38268223812021,
+            30.62156579364091,
             18,
-            30.696004651215276
+            29.864794312044978
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -24.29629199966773,
+            -0.30000001192092896,
+            -63.99633235156013
+          ],
+          "max": [
+            30.621565724212438,
+            18,
+            29.864792904894614
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "7186b795-5883-4c60-8728-0f0fdc4c8c61",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "751f9329-8ed0-4d24-8a70-753eecb7f050",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9c68d956-fe12-4d42-bc49-e51592876057"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "6fdd1b7c-afbc-40cb-8e1a-db000cff62dd",
+          "worldgen:matgraph:molen.worldgen.material.clay_fired": "38ad6ede-f9db-4ffb-ac07-c08970f44380",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "4c41fa47-ad7e-4c90-8d93-72e0d74d5577"
         },
         "loads": [
           "molen.worldgen.structure.eden_hotel"
         ],
         "selectionBounds": [
-          -64.46889173973946,
-          -31.09291085660581,
-          -64.46620626026056,
-          -31.090611169478553
+          -64.4681843267019,
+          -31.092180484879307,
+          -64.46684158696245,
+          -31.0910306394343
         ],
         "terrainSamples": [
           {
@@ -389,12 +449,12 @@
           "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 7,
-        "renderedTriangles": 16017
+        "renderedTriangles": 15857
       }
     },
     {
       "path": "shots/shared/whole-rear-room-wings-roofs-and-northern-l-gallery.png",
-      "hash": "sha256:45527c531529664c4fad8e65c56e00c035c56b40526c1f46c14d536bfc9d3b59",
+      "hash": "sha256:08820719d4a0d1ca04e02fd0d533e20c797fa1d76b0e76123046954bece471d1",
       "camera": {
         "name": "whole-rear-room-wings-roofs-and-northern-l-gallery",
         "position": [
@@ -413,39 +473,51 @@
         "mode": "geographic-flat-terrain",
         "placementId": "eden-hotel",
         "position": [
+          -60.56409552227706,
           0,
-          0,
-          0
+          -81.30528015084565
         ],
-        "heading": 1.665480504965103,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 16015,
+        "triangles": 15855,
         "bounds": {
           "min": [
-            -29.418168734508477,
+            -24.296292330138385,
             -0.30000001192092896,
-            -65.41877169941267
+            -63.996331633999944
           ],
           "max": [
-            36.38268223812021,
+            30.62156579364091,
             18,
-            30.696004651215276
+            29.864794312044978
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -24.29629199966773,
+            -0.30000001192092896,
+            -63.99633235156013
+          ],
+          "max": [
+            30.621565724212438,
+            18,
+            29.864792904894614
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "7186b795-5883-4c60-8728-0f0fdc4c8c61",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "751f9329-8ed0-4d24-8a70-753eecb7f050",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9c68d956-fe12-4d42-bc49-e51592876057"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "6fdd1b7c-afbc-40cb-8e1a-db000cff62dd",
+          "worldgen:matgraph:molen.worldgen.material.clay_fired": "38ad6ede-f9db-4ffb-ac07-c08970f44380",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "4c41fa47-ad7e-4c90-8d93-72e0d74d5577"
         },
         "loads": [
           "molen.worldgen.structure.eden_hotel"
         ],
         "selectionBounds": [
-          -64.46889173973946,
-          -31.09291085660581,
-          -64.46620626026056,
-          -31.090611169478553
+          -64.4681843267019,
+          -31.092180484879307,
+          -64.46684158696245,
+          -31.0910306394343
         ],
         "terrainSamples": [
           {
@@ -469,12 +541,12 @@
           "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 7,
-        "renderedTriangles": 16017
+        "renderedTriangles": 15857
       }
     },
     {
       "path": "shots/shared/west-elevation-raised-stair-twelve-risers-towers-and-pediment.png",
-      "hash": "sha256:34a4ccf7243576649b27a96ba46bd76253a1d026c8c5b54d165b41e6c7272792",
+      "hash": "sha256:61522c34090676a961bf9f37c9444e87977798ef9104fe506f5cac0a499592de",
       "camera": {
         "name": "west-elevation-raised-stair-twelve-risers-towers-and-pediment",
         "position": [
@@ -493,39 +565,51 @@
         "mode": "geographic-flat-terrain",
         "placementId": "eden-hotel",
         "position": [
+          -60.56409552227706,
           0,
-          0,
-          0
+          -81.30528015084565
         ],
-        "heading": 1.665480504965103,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 16015,
+        "triangles": 15855,
         "bounds": {
           "min": [
-            -29.418168734508477,
+            -24.296292330138385,
             -0.30000001192092896,
-            -65.41877169941267
+            -63.996331633999944
           ],
           "max": [
-            36.38268223812021,
+            30.62156579364091,
             18,
-            30.696004651215276
+            29.864794312044978
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -24.29629199966773,
+            -0.30000001192092896,
+            -63.99633235156013
+          ],
+          "max": [
+            30.621565724212438,
+            18,
+            29.864792904894614
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "7186b795-5883-4c60-8728-0f0fdc4c8c61",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "751f9329-8ed0-4d24-8a70-753eecb7f050",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9c68d956-fe12-4d42-bc49-e51592876057"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "6fdd1b7c-afbc-40cb-8e1a-db000cff62dd",
+          "worldgen:matgraph:molen.worldgen.material.clay_fired": "38ad6ede-f9db-4ffb-ac07-c08970f44380",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "4c41fa47-ad7e-4c90-8d93-72e0d74d5577"
         },
         "loads": [
           "molen.worldgen.structure.eden_hotel"
         ],
         "selectionBounds": [
-          -64.46889173973946,
-          -31.09291085660581,
-          -64.46620626026056,
-          -31.090611169478553
+          -64.4681843267019,
+          -31.092180484879307,
+          -64.46684158696245,
+          -31.0910306394343
         ],
         "terrainSamples": [
           {
@@ -549,12 +633,12 @@
           "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 7,
-        "renderedTriangles": 16017
+        "renderedTriangles": 15857
       }
     },
     {
       "path": "shots/shared/southern-tower-real-oculus-recessed-windows-and-tiled-hip.png",
-      "hash": "sha256:2a8435c7bc26c5f3c41a3ad2ee5471c077cd7d397c5b8e7923590020557b92e5",
+      "hash": "sha256:1645f15c496857b0543398660f56e16871cec486ae3a9d3e231db918c861b71d",
       "camera": {
         "name": "southern-tower-real-oculus-recessed-windows-and-tiled-hip",
         "position": [
@@ -573,39 +657,51 @@
         "mode": "geographic-flat-terrain",
         "placementId": "eden-hotel",
         "position": [
+          -60.56409552227706,
           0,
-          0,
-          0
+          -81.30528015084565
         ],
-        "heading": 1.665480504965103,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 16015,
+        "triangles": 15855,
         "bounds": {
           "min": [
-            -29.418168734508477,
+            -24.296292330138385,
             -0.30000001192092896,
-            -65.41877169941267
+            -63.996331633999944
           ],
           "max": [
-            36.38268223812021,
+            30.62156579364091,
             18,
-            30.696004651215276
+            29.864794312044978
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -24.29629199966773,
+            -0.30000001192092896,
+            -63.99633235156013
+          ],
+          "max": [
+            30.621565724212438,
+            18,
+            29.864792904894614
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "7186b795-5883-4c60-8728-0f0fdc4c8c61",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "751f9329-8ed0-4d24-8a70-753eecb7f050",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9c68d956-fe12-4d42-bc49-e51592876057"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "6fdd1b7c-afbc-40cb-8e1a-db000cff62dd",
+          "worldgen:matgraph:molen.worldgen.material.clay_fired": "38ad6ede-f9db-4ffb-ac07-c08970f44380",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "4c41fa47-ad7e-4c90-8d93-72e0d74d5577"
         },
         "loads": [
           "molen.worldgen.structure.eden_hotel"
         ],
         "selectionBounds": [
-          -64.46889173973946,
-          -31.09291085660581,
-          -64.46620626026056,
-          -31.090611169478553
+          -64.4681843267019,
+          -31.092180484879307,
+          -64.46684158696245,
+          -31.0910306394343
         ],
         "terrainSamples": [
           {
@@ -629,12 +725,12 @@
           "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 7,
-        "renderedTriangles": 16017
+        "renderedTriangles": 15857
       }
     },
     {
       "path": "shots/shared/open-upper-and-lower-verandas-columns-and-baluster-spaces.png",
-      "hash": "sha256:bc064ae006cd30fc597142c7af8c92d60a389b2366a20279606db2dfb46848bf",
+      "hash": "sha256:5418ee507df75bbf00bc956f17e7de2d7299affbf9c447184ea8dc33439b83d2",
       "camera": {
         "name": "open-upper-and-lower-verandas-columns-and-baluster-spaces",
         "position": [
@@ -653,39 +749,51 @@
         "mode": "geographic-flat-terrain",
         "placementId": "eden-hotel",
         "position": [
+          -60.56409552227706,
           0,
-          0,
-          0
+          -81.30528015084565
         ],
-        "heading": 1.665480504965103,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 16015,
+        "triangles": 15855,
         "bounds": {
           "min": [
-            -29.418168734508477,
+            -24.296292330138385,
             -0.30000001192092896,
-            -65.41877169941267
+            -63.996331633999944
           ],
           "max": [
-            36.38268223812021,
+            30.62156579364091,
             18,
-            30.696004651215276
+            29.864794312044978
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -24.29629199966773,
+            -0.30000001192092896,
+            -63.99633235156013
+          ],
+          "max": [
+            30.621565724212438,
+            18,
+            29.864792904894614
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "7186b795-5883-4c60-8728-0f0fdc4c8c61",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "751f9329-8ed0-4d24-8a70-753eecb7f050",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9c68d956-fe12-4d42-bc49-e51592876057"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "6fdd1b7c-afbc-40cb-8e1a-db000cff62dd",
+          "worldgen:matgraph:molen.worldgen.material.clay_fired": "38ad6ede-f9db-4ffb-ac07-c08970f44380",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "4c41fa47-ad7e-4c90-8d93-72e0d74d5577"
         },
         "loads": [
           "molen.worldgen.structure.eden_hotel"
         ],
         "selectionBounds": [
-          -64.46889173973946,
-          -31.09291085660581,
-          -64.46620626026056,
-          -31.090611169478553
+          -64.4681843267019,
+          -31.092180484879307,
+          -64.46684158696245,
+          -31.0910306394343
         ],
         "terrainSamples": [
           {
@@ -709,12 +817,12 @@
           "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 7,
-        "renderedTriangles": 16017
+        "renderedTriangles": 15857
       }
     },
     {
       "path": "shots/shared/winter-garden-grid-glazing-central-upper-bays-and-bounded-pediment.png",
-      "hash": "sha256:987f6de21dd07a3c50d09c5d664f4e79d8d2b69e55e0cc2cc182b9a6c5977f3d",
+      "hash": "sha256:a8f036086135b27bde9fe71ed9bb8821463ea318b6d54b3c3605b99529ba2560",
       "camera": {
         "name": "winter-garden-grid-glazing-central-upper-bays-and-bounded-pediment",
         "position": [
@@ -733,39 +841,51 @@
         "mode": "geographic-flat-terrain",
         "placementId": "eden-hotel",
         "position": [
+          -60.56409552227706,
           0,
-          0,
-          0
+          -81.30528015084565
         ],
-        "heading": 1.665480504965103,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 16015,
+        "triangles": 15855,
         "bounds": {
           "min": [
-            -29.418168734508477,
+            -24.296292330138385,
             -0.30000001192092896,
-            -65.41877169941267
+            -63.996331633999944
           ],
           "max": [
-            36.38268223812021,
+            30.62156579364091,
             18,
-            30.696004651215276
+            29.864794312044978
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -24.29629199966773,
+            -0.30000001192092896,
+            -63.99633235156013
+          ],
+          "max": [
+            30.621565724212438,
+            18,
+            29.864792904894614
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "7186b795-5883-4c60-8728-0f0fdc4c8c61",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "751f9329-8ed0-4d24-8a70-753eecb7f050",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9c68d956-fe12-4d42-bc49-e51592876057"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "6fdd1b7c-afbc-40cb-8e1a-db000cff62dd",
+          "worldgen:matgraph:molen.worldgen.material.clay_fired": "38ad6ede-f9db-4ffb-ac07-c08970f44380",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "4c41fa47-ad7e-4c90-8d93-72e0d74d5577"
         },
         "loads": [
           "molen.worldgen.structure.eden_hotel"
         ],
         "selectionBounds": [
-          -64.46889173973946,
-          -31.09291085660581,
-          -64.46620626026056,
-          -31.090611169478553
+          -64.4681843267019,
+          -31.092180484879307,
+          -64.46684158696245,
+          -31.0910306394343
         ],
         "terrainSamples": [
           {
@@ -789,12 +909,12 @@
           "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 7,
-        "renderedTriangles": 16017
+        "renderedTriangles": 15857
       }
     },
     {
       "path": "shots/shared/whole-open-northern-courtyard-stage-steps-and-long-gallery.png",
-      "hash": "sha256:42bceb2e780559974bbe2961e212d0c86b45c610fde73a3ca2fc08beb0cae4e5",
+      "hash": "sha256:744a19c10280fd8f3f9d95e928dae6ada4288218f8eee340cd3b847f937ac956",
       "camera": {
         "name": "whole-open-northern-courtyard-stage-steps-and-long-gallery",
         "position": [
@@ -813,39 +933,51 @@
         "mode": "geographic-flat-terrain",
         "placementId": "eden-hotel",
         "position": [
+          -60.56409552227706,
           0,
-          0,
-          0
+          -81.30528015084565
         ],
-        "heading": 1.665480504965103,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 16015,
+        "triangles": 15855,
         "bounds": {
           "min": [
-            -29.418168734508477,
+            -24.296292330138385,
             -0.30000001192092896,
-            -65.41877169941267
+            -63.996331633999944
           ],
           "max": [
-            36.38268223812021,
+            30.62156579364091,
             18,
-            30.696004651215276
+            29.864794312044978
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -24.29629199966773,
+            -0.30000001192092896,
+            -63.99633235156013
+          ],
+          "max": [
+            30.621565724212438,
+            18,
+            29.864792904894614
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "7186b795-5883-4c60-8728-0f0fdc4c8c61",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "751f9329-8ed0-4d24-8a70-753eecb7f050",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9c68d956-fe12-4d42-bc49-e51592876057"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "6fdd1b7c-afbc-40cb-8e1a-db000cff62dd",
+          "worldgen:matgraph:molen.worldgen.material.clay_fired": "38ad6ede-f9db-4ffb-ac07-c08970f44380",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "4c41fa47-ad7e-4c90-8d93-72e0d74d5577"
         },
         "loads": [
           "molen.worldgen.structure.eden_hotel"
         ],
         "selectionBounds": [
-          -64.46889173973946,
-          -31.09291085660581,
-          -64.46620626026056,
-          -31.090611169478553
+          -64.4681843267019,
+          -31.092180484879307,
+          -64.46684158696245,
+          -31.0910306394343
         ],
         "terrainSamples": [
           {
@@ -869,12 +1001,12 @@
           "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 7,
-        "renderedTriangles": 16017
+        "renderedTriangles": 15857
       }
     },
     {
       "path": "shots/shared/curved-outdoor-stage-wall-open-balustrade-and-six-step-run.png",
-      "hash": "sha256:b424a0b8c73acf9d41d49e36758e387d0793a3b2fa755d498bf835fa71fb63f3",
+      "hash": "sha256:42eea57a26b3ae83eb7e33097e17f06ac820b6115e4f4b94c66d1e255671f01b",
       "camera": {
         "name": "curved-outdoor-stage-wall-open-balustrade-and-six-step-run",
         "position": [
@@ -893,39 +1025,51 @@
         "mode": "geographic-flat-terrain",
         "placementId": "eden-hotel",
         "position": [
+          -60.56409552227706,
           0,
-          0,
-          0
+          -81.30528015084565
         ],
-        "heading": 1.665480504965103,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 16015,
+        "triangles": 15855,
         "bounds": {
           "min": [
-            -29.418168734508477,
+            -24.296292330138385,
             -0.30000001192092896,
-            -65.41877169941267
+            -63.996331633999944
           ],
           "max": [
-            36.38268223812021,
+            30.62156579364091,
             18,
-            30.696004651215276
+            29.864794312044978
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -24.29629199966773,
+            -0.30000001192092896,
+            -63.99633235156013
+          ],
+          "max": [
+            30.621565724212438,
+            18,
+            29.864792904894614
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "7186b795-5883-4c60-8728-0f0fdc4c8c61",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "751f9329-8ed0-4d24-8a70-753eecb7f050",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9c68d956-fe12-4d42-bc49-e51592876057"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "6fdd1b7c-afbc-40cb-8e1a-db000cff62dd",
+          "worldgen:matgraph:molen.worldgen.material.clay_fired": "38ad6ede-f9db-4ffb-ac07-c08970f44380",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "4c41fa47-ad7e-4c90-8d93-72e0d74d5577"
         },
         "loads": [
           "molen.worldgen.structure.eden_hotel"
         ],
         "selectionBounds": [
-          -64.46889173973946,
-          -31.09291085660581,
-          -64.46620626026056,
-          -31.090611169478553
+          -64.4681843267019,
+          -31.092180484879307,
+          -64.46684158696245,
+          -31.0910306394343
         ],
         "terrainSamples": [
           {
@@ -949,12 +1093,12 @@
           "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 7,
-        "renderedTriangles": 16017
+        "renderedTriangles": 15857
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:11307b54ddef28cfcd8b8dd339a7f328590bb6049c5b397ca60ddddbc7ee8bae",
+      "hash": "sha256:e7b7ac47d536b150964fd5ecd2d64060d7bcd77ee145461600d0f755dad501e1",
       "camera": {
         "name": "placement",
         "placement": true
@@ -964,39 +1108,51 @@
         "mode": "geographic-flat-terrain",
         "placementId": "eden-hotel",
         "position": [
+          -60.56409552227706,
           0,
-          0,
-          0
+          -81.30528015084565
         ],
-        "heading": 1.665480504965103,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 16015,
+        "triangles": 15855,
         "bounds": {
           "min": [
-            -29.418168734508477,
+            -24.296292330138385,
             -0.30000001192092896,
-            -65.41877169941267
+            -63.996331633999944
           ],
           "max": [
-            36.38268223812021,
+            30.62156579364091,
             18,
-            30.696004651215276
+            29.864794312044978
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -24.29629199966773,
+            -0.30000001192092896,
+            -63.99633235156013
+          ],
+          "max": [
+            30.621565724212438,
+            18,
+            29.864792904894614
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stucco": "7186b795-5883-4c60-8728-0f0fdc4c8c61",
-          "worldgen:matgraph:molen.worldgen.material.clay_fired": "751f9329-8ed0-4d24-8a70-753eecb7f050",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "9c68d956-fe12-4d42-bc49-e51592876057"
+          "worldgen:matgraph:molen.worldgen.material.stucco": "6fdd1b7c-afbc-40cb-8e1a-db000cff62dd",
+          "worldgen:matgraph:molen.worldgen.material.clay_fired": "38ad6ede-f9db-4ffb-ac07-c08970f44380",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "4c41fa47-ad7e-4c90-8d93-72e0d74d5577"
         },
         "loads": [
           "molen.worldgen.structure.eden_hotel"
         ],
         "selectionBounds": [
-          -64.46889173973946,
-          -31.09291085660581,
-          -64.46620626026056,
-          -31.090611169478553
+          -64.4681843267019,
+          -31.092180484879307,
+          -64.46684158696245,
+          -31.0910306394343
         ],
         "terrainSamples": [
           {
@@ -1020,7 +1176,7 @@
           "molen.worldgen.material.stone_ashlar": 1
         },
         "draws": 8,
-        "renderedTriangles": 16017
+        "renderedTriangles": 15857
       }
     }
   ],

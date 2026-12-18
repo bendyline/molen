@@ -1,6 +1,6 @@
 # Malargüe campus east service building
 
-Whole original independent campus building/all original outline corners, full exterior walls/roof/base and estimated closed entries/facade windows. Written role/address facts and numerical outline only; exact vertical sections, roof and finish estimated. All photographs/figures/plans and image-derived descriptions unused.
+One-story east outbuilding on the Malargüe campus. The OSM footprint fixes the plan. Roof, wall finish and closed openings follow generic service-building proportions.
 
 ![Molen preview](preview.png)
 
@@ -8,16 +8,10 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 - [Pierre Auger Observatory](https://qualla.com/pierre-auger-observatory/)
 
-Whole independent native building/all original corners/full exterior body/roof/base and estimated closed entrances/windows. These two original four-corner service buildings are separate from main office, rear assembly building and campus tower. Descriptive site association only; exact internal function unverified. Exact height/roof profile/vertical section/finish/facade openings unestablished and estimated; original2011map geometry approximates2018phase. Every photograph/diagram/plan/image-derived description unused; whole observatory unfinished.
+OpenStreetMap contributors (ODbL) record all four exterior corners in way 313007097 v1 of 2014-11-15. The building lies east of the confirmed main office and rear assembly hall. The service role is descriptive.
 
-Entire original mapped building/all exterior walls/full roof/base retained. Vertical dimensions/roof profile/window-door arrangement/material colours are unsurveyed medium-fi estimates, height/component uncertainty2.5m. Service building flat/shallow roof estimated3.2m; exact roof profile/finish and internal function unestablished. No interior floor plan or detailed photographic reconstruction claimed.
+The 3.2 m flat roof, pale neutral walls, metal trim and dark closed openings are generic estimates for a one-story outbuilding. The windows use 1.4 m sills to clear the upper terrain along the modeled walls. The entrance sits at 88 percent of the first long edge, where the retained terrain approaches the model floor.
 
-Independent256m129x129field/16641heights/1rawtiles/datum1418.0317m fixed before floor.25m/foundation-.6..+.25m/sections. Original source grade/contact approximate. No field/frame/floor/mainsection cut/mask/flatten/refetch/reframe/refit.
+The foundation extends to -1.5 m in model coordinates, below the lowest perimeter sample near -1.31 m. The 2 m review height grid interpolates coarser Terrarium source data. The placement datum and terrain stay fixed, and the ground fit remains approximate.
 
-Published Qualla corpus first27families/0conflicts, no qualifying architectural public-domain photograph adopted. All photographs/figures/diagrams/plans/image-derived web descriptions unused; only written primary role/address facts and original numerical footprint. Roof/façade not reverse-engineered from unapproved photography.
-
-Whole original four-corner building east/southeast of the confirmed main/assembly campus complex; service-building association is geographical/descriptive, exact interior function unverified. No generic observatory centroid placement.
-
-Parent observatory unfinished; adjacent campus tower/main/assembly/utility structures separate, no standalone wing used as whole observatory.
-
-Build: `node content/worldgen/source/places/63/63w/malargue_campus_east_service_building/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 698 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/63/63w/malargue_campus_east_service_building/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 648 triangles; 4 materials; no embedded photographs.

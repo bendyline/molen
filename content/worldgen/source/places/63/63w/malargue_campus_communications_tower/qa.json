@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.malargue_campus_communications_tower",
-  "status": "completed",
-  "reviewedOn": "2026-11-01",
-  "reviewedBy": "Codex",
-  "inputHash": "sha256:35ede075fe5f770206fa2d050c32eea91bfefa1301177765f9c9410ffc06997a",
+  "inputHash": "sha256:4886607002d907066d30bff75052ff8757a93532c52e093d66436b689d40b97b",
   "sourceHash": "sha256:f31db4fc4ff8eba0661681e5ff33bff5bdb873fb51632ed01bfe73555076ed24",
   "runtimeHash": "sha256:7ca29e1edc1898356fe636ddb58b3f6141899d13dfd223d92ee7c40c7d22981d",
+  "reviewedOn": "2026-12-17",
+  "captureReportHash": "sha256:4014cfc8f6ec069182dd51cb3f9f526a588bfe9cb827b4253d5d30ec1ff76183",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:71229d8f48168d632b35c4392a5c650fc219cb2277c1fc80dc5e5bf8f8a9ef6c",
+    "inputHash": "sha256:4886607002d907066d30bff75052ff8757a93532c52e093d66436b689d40b97b",
+    "captureReportHash": "sha256:4014cfc8f6ec069182dd51cb3f9f526a588bfe9cb827b4253d5d30ec1ff76183",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -19,11 +19,43 @@
       "shots/upper-array-and-platforms.png",
       "shots/lower-lattice-ladder-and-three-footings.png"
     ],
-    "notes": "Personally inspected all7 current portable frames, including four complete turntables plus upper-array and lower-footing details. Whole three-legged lattice, complete full-height mast, original 3antennas/ladder/platforms/three concrete footings retained. Red-white framing and neutral antennas readable. Detail cameras crop portions intentionally; complete turntables establish full model. Exact lattice/brackets/paint/platform profiles remain estimates."
+    "inspectedFrameHashes": [
+      {
+        "path": "preview.png",
+        "hash": "sha256:f896d19815424ee46e60657e2d4d7f806079bca2cb01f6461925aca9d5a58d35"
+      },
+      {
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:d2828d741c5333c7e66b26f80f10e67b1cef4ac8f2bb65b74ef37d1f81503ee5"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:bb543cf110f85d49185bb52bf9973f530feb8c56055b959119af7943007d8c26"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:d598500d77ed69728e42c456044ed6c736d4be80ccc5b75acfd8646fc116cc6d"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:73b599517fdf4e333837cd36e5ade6a9fb84380989f83682235eeabd10414709"
+      },
+      {
+        "path": "shots/upper-array-and-platforms.png",
+        "hash": "sha256:64a8137c34914930533899ae2512d170a181b3d159210f463e3be1f396ec564f"
+      },
+      {
+        "path": "shots/lower-lattice-ladder-and-three-footings.png",
+        "hash": "sha256:8ef8f6a621faee139da1eea60571ab9ff24b1c1d757c881e638fc923fe3ec177"
+      }
+    ],
+    "notes": "The seven current views show the whole taper and triangular base. The upper detail now includes the summit mast, visible dish and platform braces. The lower detail shows the steel ladder and all three concrete pads.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=malargue_campus_communications_tower --reflections --antialias --fit-shadows"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:8385fb27d37e4072c0ca27fdb889c2811ad24ecfeda9e1cebf38cc4141401b5a",
+    "inputHash": "sha256:4886607002d907066d30bff75052ff8757a93532c52e093d66436b689d40b97b",
+    "captureReportHash": "sha256:4442d5074558b0b5e7689ac6f7ef14055ac6a711f1d82d8660ccadf4b533e3ad",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -33,11 +65,72 @@
       "shots/shared/lower-lattice-ladder-and-three-footings.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Personally inspected all7 current shared-material frames including north-up original tower point/derived equipment review envelope. Whole tower/antenna array/lattice/footings match original point and north-east axes. Painted steel, gray antennas, brushed supports and concrete bindings work. Derived8m review square is not surveyed footing outline. Upper/lower details crop the opposite end as expected; shared whole turntables show complete asset."
+    "inspectedFrameHashes": [
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:766e53055648f687ace8803405cbd8ab6b628d6ae856f2950cf85873a54b34a8"
+      },
+      {
+        "path": "shots/shared/angle-1.png",
+        "hash": "sha256:8897d5b2db828c44f16afb2b6427f4b6985c5baab8ef8eaa76027b905d357036"
+      },
+      {
+        "path": "shots/shared/angle-2.png",
+        "hash": "sha256:46cc5ada919706b32b9c29edc9d3de2c955cb86e7151f3ed57ef7ef4c1f6fcbb"
+      },
+      {
+        "path": "shots/shared/angle-3.png",
+        "hash": "sha256:fd0400edfc5d7197b0e3ae4f3e3d72576f2f776c5da0d232e65a422a4d9aaf79"
+      },
+      {
+        "path": "shots/shared/upper-array-and-platforms.png",
+        "hash": "sha256:74a0bbaf84c14830885215289df85d37e6446d83afdbcd9a968156c1d33a4bf0"
+      },
+      {
+        "path": "shots/shared/lower-lattice-ladder-and-three-footings.png",
+        "hash": "sha256:a46911cd15230df405b9cd437d6a7627dddb75837e116410efb9b138c5df04d2"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:ddf708a2e3d6d77a938fb1d712871b5f36653a19976d38ff5dd2491e55b226e2"
+      }
+    ],
+    "notes": "Four live turns preserve the open braced lattice and reveal the dish projections from different sides. The summit detail shows the red-painted crown and pale gray hardware with space above the mast. The lower view shows the ladder and its three surrounding supports. The north-up view centers the triangular tower within the generic 8 m review envelope, and the target unloads cleanly.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=malargue_campus_communications_tower --reflections --adaptive-clipping --target-only --bounded-placement",
+    "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+    "materialGraphs": {
+      "matgraph:molen.worldgen.material.metal_painted": {
+        "path": "materials/metal_painted.matgraph.json",
+        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+      },
+      "matgraph:molen.worldgen.material.metal_stainless_beadblasted": {
+        "path": "materials/metal_stainless_beadblasted.matgraph.json",
+        "hash": "sha256:49b7f5eb3d09b1b8c460f88ecf491ed3884e60717beee0ab540fe78800054aff"
+      },
+      "matgraph:molen.worldgen.material.concrete_plain": {
+        "path": "materials/concrete_plain.matgraph.json",
+        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
+      }
+    },
+    "placementHash": "sha256:506c6dc7a156819a48debd4615a25157e3d7df23822c8d3d5896a403b79628d2",
+    "colorReview": {
+      "status": "passed",
+      "notes": "Lorenzo Caccianiga’s 2013 CC BY-SA 3.0 campus photograph shows red and white banding above the trees and light gray equipment. The shared crown and detail views reproduce that contrast. The entire tower uses a repeated paint rule, with the lower paint sequence and exact shade estimated.",
+      "sources": [
+        {
+          "author": "Lorenzo Caccianiga",
+          "title": "CDAS building.JPG",
+          "date": "2013-02-26",
+          "license": "CC BY-SA 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:CDAS_building.JPG"
+        }
+      ]
+    }
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:5a60098a5e193eed439f42ba4ae49133feb465d114426d21debe10c268dd72b0",
+    "inputHash": "sha256:4886607002d907066d30bff75052ff8757a93532c52e093d66436b689d40b97b",
+    "captureReportHash": "sha256:d0d8e0ef9994d9864f1d3e896b1f4df0b1292c6abe7dbd0602a11a4ab1bbb8fe",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -63,65 +156,139 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Personally inspected all23 current medium-fi frames across noon/late economy/high street/block/skyline, silhouette, details, four authored LODs and transitions. Whole full-height three-leg support structure and every original antenna retained at896/3664/6140/6468triangles. Skyline simplifies crossbraces, ladder rungs/cages/brackets and dish curvature; closeup retains these. Very thin lattice naturally fades in skyline; synthetic houses are capture context only. Some detail views and Coihueco authored LOD framing crop the very top; complete turntables and mesh checks establish full top/antennas."
+    "inspectedFrameHashes": [
+      {
+        "path": "medium-fi/street-noon-economy.png",
+        "hash": "sha256:e61b1c76b77db5ac80f4585c3f9d6b1a87d9b82e178b24828ef2b9a2c39b0e3d"
+      },
+      {
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:bb543fd78480f979b84dba3e72f7998358c75b3eed2e0bcdcbc4dc29f045da34"
+      },
+      {
+        "path": "medium-fi/street-late-economy.png",
+        "hash": "sha256:097bd7dc70c1cfbd379c6e7f7226b9b802eccaf574c887cc85bdf898f107de69"
+      },
+      {
+        "path": "medium-fi/street-late-high.png",
+        "hash": "sha256:fbacbbc8f7ec02a1e4010755322d54f6a986ba7f869a5eab9aec011ad53ec534"
+      },
+      {
+        "path": "medium-fi/block-noon-economy.png",
+        "hash": "sha256:5fa74bbe28f77f357964b96471dd402c6518ecd563ccc6a763c3f36e8dd05a6e"
+      },
+      {
+        "path": "medium-fi/block-noon-high.png",
+        "hash": "sha256:3bb3f916bde1bd65726ef0924a765873799e73502b73952287023e9272079f95"
+      },
+      {
+        "path": "medium-fi/block-late-economy.png",
+        "hash": "sha256:9e404cbd5386070077b411e09e26751b2c2b8bed44576dd2be84ee4fd76dbea0"
+      },
+      {
+        "path": "medium-fi/block-late-high.png",
+        "hash": "sha256:6b1af7d8444f150fe11e65f7f2b49101c097d50c964972150713077929caa8f1"
+      },
+      {
+        "path": "medium-fi/skyline-noon-economy.png",
+        "hash": "sha256:7773a0e5c879ac04154e470012f65146ef31a7be675962ef3af1d7b3be523dec"
+      },
+      {
+        "path": "medium-fi/skyline-noon-high.png",
+        "hash": "sha256:b9de23ca28af35243f54d90615fe449e24060bde93ec30f6b9f07cc4a868dffe"
+      },
+      {
+        "path": "medium-fi/skyline-late-economy.png",
+        "hash": "sha256:176177ba6b0a1d4d6da74116b844ef6bfcd4e9ea2c6d3fd1cf57c2f555f0352c"
+      },
+      {
+        "path": "medium-fi/skyline-late-high.png",
+        "hash": "sha256:e554d9660a911aa873de5d6e81ce21e033fee2b5c46f6590670c4218c9deca37"
+      },
+      {
+        "path": "medium-fi/silhouette.png",
+        "hash": "sha256:474aa917ad7b73407defbd8f37b8495f73129ef23093da1dece19a88ef6ae5dd"
+      },
+      {
+        "path": "medium-fi/upper-array-and-platforms.png",
+        "hash": "sha256:e27dc95fd7b77167c4e81766826c7557d2b65aa949aa4864ce8bbf94a5569ce4"
+      },
+      {
+        "path": "medium-fi/lower-lattice-ladder-and-three-footings.png",
+        "hash": "sha256:a607ba94f8d605d1bab771e281fdc7de6cca0345b2150fd9ed63f08a7e67937b"
+      },
+      {
+        "path": "medium-fi/whole-tower-skyline.png",
+        "hash": "sha256:0b2e38c993845b8dc0075eab4f740131d6734c7b6b9eebeaf39e766926b72a21"
+      },
+      {
+        "path": "medium-fi/whole-tower-district.png",
+        "hash": "sha256:af282f534fda9bb29f8c96cc45e63a80f409d75e4aa20c9363678831d564c987"
+      },
+      {
+        "path": "medium-fi/whole-tower-street.png",
+        "hash": "sha256:69c7ab5de782dcb40fba026dc243d0610fbf13a43a63577d81b0a4b9d4ee35e8"
+      },
+      {
+        "path": "medium-fi/whole-tower-closeup.png",
+        "hash": "sha256:af9874794b51f937f84b93b438314fbd8a47fc46ed745e50ad9bf57f38bb5205"
+      },
+      {
+        "path": "medium-fi/transition-skyline.png",
+        "hash": "sha256:6761acc67aa9a5b09e38e0296d0faa3b641d51bc0372b929beab9b4c076ceb98"
+      },
+      {
+        "path": "medium-fi/transition-district.png",
+        "hash": "sha256:3bb3f916bde1bd65726ef0924a765873799e73502b73952287023e9272079f95"
+      },
+      {
+        "path": "medium-fi/transition-street.png",
+        "hash": "sha256:dab57ac0ae5abdd56abcb3d42b9e5594fcc7e238f9c485e24e37d026ae7b69fa"
+      },
+      {
+        "path": "medium-fi/transition-closeup.png",
+        "hash": "sha256:134c836e7a1e3be992ddf5cb2cbfec4986e7a288aa6dc835c10ce42191119a3a"
+      }
+    ],
+    "notes": "Inspected all 23 current source-terrain, lighting, distance, silhouette and transition frames. The full vertical taper survives skyline and economy rendering. The closer levels retain more cross-bracing, ladders and platform detail. The lower detail resolves all three footings with varying exposure on the retained slope.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=malargue_campus_communications_tower"
   },
-  "captureReportHash": "sha256:71229d8f48168d632b35c4392a5c650fc219cb2277c1fc80dc5e5bf8f8a9ef6c",
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The model represents the documented 50 m campus tower and the three antenna types in the 2005 inventory. True dish bearings, diameters and nominal center heights follow the published numerical table. Member thickness, bracket placement, platform shapes, and hardware continuity through 2018 are estimates."
+  },
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:7ea02b794c524f177bc2e48135cdc8961b40c7e1c87f18cb6a7624442688944d",
+    "inputHash": "sha256:4886607002d907066d30bff75052ff8757a93532c52e093d66436b689d40b97b",
+    "placementId": "malargue-campus-communications-tower",
+    "placementHash": "sha256:506c6dc7a156819a48debd4615a25157e3d7df23822c8d3d5896a403b79628d2",
     "mapGeometryHash": "sha256:7dfb6e06fb0d7adbd4dfa4062446d867c7760248b1bb4003467f93eb64b4512e",
     "terrain": {
       "path": "terrain-grid.json",
       "hash": "sha256:909c8b0f3cc37da122886c090be71630cb13416d397c8e18ff28fcbbe27035e1",
       "descriptorHash": "sha256:1ff1c3a5a059a688df9ae93f322afaa2f36e16aede8e7198a8e56e507f3e158f",
       "heightfieldHash": "sha256:07ac519a1835a18c05cc30d5f08aed774361ee8e1d826fca1f1ea56cfa26f168",
-      "sourceFieldUnchanged": true,
-      "originalFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
+      "sourcePixelGroundSpacing": 3.8910562242401947,
+      "stepMeters": 2,
       "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 1,
-      "datumElevationMeters": 1416.1382,
       "absoluteHeightRangeMeters": [
         1403.0733,
         1423.3768
       ],
-      "heightmapRoundTripMaxErrorMeters": 0.000168500328072696,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "originalFieldCaptureScope": "lower-lattice-and-three-footings-camera",
-      "groundCutoutApplied": false,
+      "datumElevationMeters": 1416.1382,
       "gradeApproximate": true,
       "verticalRegistrationVerified": false,
-      "observedSourceGrade": "Original source grade meets or partly obscures the lower footing edges with variable exposure among the three supports. Lower lattice/footings remain visible; exact grade contact unsurveyed."
+      "observedSourceGrade": "All three pads make contact in the lower-lattice terrain frame, with the south pad partly covered on its upslope edge. Samples at their corners run approximately 0.14 m below to 0.26 m above the local datum, within the modeled -0.60 m to +0.30 m footings. The 2 m fixture interpolates the coarser open Terrarium grid."
     },
+    "boundedTransformMaxErrorMeters": 0.0000036954879760742188,
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Original operator2005 WGS84UTM19South point 446984,6075407 fixes independent anchor and north-east body frame. Independent256m129x129field/16641heights/1rawtiles/datum1416.1382m fixed before floor.3m/footings-.6..+.3m/body sections. Personally inspected original unmasked field at three footings/lower lattice. Original source grade meets or partly obscures the lower footing edges with variable exposure among the three supports. Lower lattice/footings remain visible; exact grade contact unsurveyed. No field/frame/floor/mainsection cut/mask/flatten/refetch/reframe/refit. Document absolute site altitudes not used to fit DEM. Source grade/vertical registration approximate."
-  },
-  "fidelityReview": {
-    "target": "medium-fi",
-    "status": "passed",
-    "scope": "whole-independent-malargue-campus-communications-tower-original2005inventory-approximate2018",
-    "notes": "Whole independent Malargüe campus communications tower, all-height triangular open lattice/three legs/three concrete footings/protected safety ladder/cable route/platforms and complete original equipment inventory. Actual2005antenna centre heights/true bearings/dish diameters retained; original written tower specifications support steel three-sided self-support structures/platforms/ladders/red-white scheme at the later FD towers. Exact member widths/taper/platform forms/brackets/paint stripe intervals/mounting offsets estimated. Panel2.575x.267x.132m manufacturer dimensions are a stated variant approximation. Published 50m tower height retained. 2015paper confirms five-tower network;2005equipment carryover into2018 not independently surveyed. No hidden electronics/ancillary shelter census claimed; whole observatory remains unfinished."
-  },
-  "imageryReview": {
-    "policy": "qualla-public-domain-imagery@1",
-    "status": "not-used",
-    "imageryUsed": false,
-    "scope": "no-reference-imagery-used",
-    "notes": "Qualla first27families/0conflicts already screened; all source photographs/figures/diagrams/plans unused, questionable image skipped. Only original engineering numerical records and written specification/manufacturer facts adopted. Original public engineering text recovered over publicHTTP after expired HTTPS certificate; originalPDF/text hashes retained, no imagery input."
-  },
-  "primaryFactsReview": {
-    "status": "passed",
-    "method": "primary-facts-only",
-    "imageryUsed": false,
-    "evidenceHash": "sha256:58709ab9e8902e4ff1d077543890ce493a1a5befaa1304a4cb76fea54be0765c",
-    "notes": "Whole independently named tower and original equipment inventory. Engineering numerical positions/heights/true bearings/dish diameters bound. Lattice widths/brackets/platform shapes/phase carryover explicit estimates; all imagery unused.",
-    "inputHash": "sha256:35ede075fe5f770206fa2d050c32eea91bfefa1301177765f9c9410ffc06997a"
+    "notes": "Verified the operator’s numerical WGS84 UTM zone 19S point 446984, 6075407 against the placement transform and the independently retained terrain datum. The north-up shared view shows the east-facing side inside a generic placement-check square. Its outline represents review bounds, while each of the three pads follows the modeled triangular base. The preview position and renderer unload were verified."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:a554f883115d671edf62041be280a515cdfd725531c5d4c903a9ddde2833d499",
+    "recipeHash": "sha256:44ec0d60da979a2e36b5f820fc5190f1dd8805c9da49ff1b77fceb259cc3ada7",
     "levels": [
       {
         "name": "skyline",
@@ -171,27 +338,83 @@
         "errorMeters": 0.001,
         "drawCalls": 4
       }
+    ],
+    "initialBytes": 363608
+  },
+  "geometryValidation": {
+    "status": "passed",
+    "inputHash": "sha256:4886607002d907066d30bff75052ff8757a93532c52e093d66436b689d40b97b",
+    "results": [
+      {
+        "name": "source",
+        "hash": "sha256:f31db4fc4ff8eba0661681e5ff33bff5bdb873fb51632ed01bfe73555076ed24",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": [
+          "Canonical metal_painted fallback",
+          "Canonical metal_stainless_beadblasted fallback",
+          "Canonical concrete_plain fallback"
+        ]
+      },
+      {
+        "name": "import",
+        "hash": "sha256:7ca29e1edc1898356fe636ddb58b3f6141899d13dfd223d92ee7c40c7d22981d",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": [
+          "Canonical metal_painted fallback",
+          "Canonical metal_stainless_beadblasted fallback",
+          "Canonical concrete_plain fallback"
+        ]
+      },
+      {
+        "name": "skyline",
+        "hash": "sha256:09cd25a964664d0fe49bfb8ccc3d271689a1c3328513f07b68e8129e6f352788",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": []
+      },
+      {
+        "name": "district",
+        "hash": "sha256:b33062e8ae1a161bbbe383325ba9ba516c935975d345b1ee4c6fb1588287284d",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": []
+      },
+      {
+        "name": "street",
+        "hash": "sha256:8537cbc76127d8764c13b194a00122946c5f7889b06e7ef9217be3b3a25f67c5",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": []
+      },
+      {
+        "name": "closeup",
+        "hash": "sha256:b2cc60a1498f75abbcea8bf0cde7af077df8cca454e6b9607be4888c48b79736",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": []
+      }
     ]
   },
-  "validation": {
-    "completed": true,
-    "exactSourceRegeneration": true,
-    "assetInspectVerified": true,
-    "mediumFiAudit": "passed without findings",
-    "currentFramesInspected": 37,
-    "activePlacement": "malargue-campus-communications-tower",
-    "storyAnnotation": "linked-and-repeat-verified",
-    "sceneValidation": true,
-    "simulationTicks": 30,
-    "stateHash": "sha256:5113b8b72f57acf49718ea3a59f0d4046fcd650026e475d561b5755fad2c1acf",
-    "sharedCaptureScope": "Whole independent Malargüe campus communications tower including complete mast/lattice/three footings/ladder/platforms/all 3original antennas. Other observatory buildings and ancillary communications shelters remain separate; parent unfinished.",
-    "viewingDate": "2018-08-31",
-    "historicalDatePlacementVerified": true,
-    "storySyncGroup": "auger-five-towers",
-    "storySyncChanged": 1,
-    "storyRepeatChanged": 0,
-    "storyIntegrityVerified": true,
-    "originalFieldViewsInspected": 1
+  "imageryReview": {
+    "policy": "qualla-public-domain-imagery@1",
+    "status": "not-used",
+    "imageryUsed": false,
+    "scope": "no-imagery-used-for-model-construction",
+    "notes": "The tower construction uses published written and numerical facts and original procedural materials. The separately attributed, openly licensed campus photograph was used only to check the visible paint contrast. The older Qualla reference inventory remains pending."
+  },
+  "primaryFactsReview": {
+    "status": "pending",
+    "method": "primary-facts-only",
+    "imageryUsed": false,
+    "evidenceHash": "sha256:58709ab9e8902e4ff1d077543890ce493a1a5befaa1304a4cb76fea54be0765c",
+    "notes": "The original tower table, source extracts and model-specific checklist match. The historical Qualla search had 27 families and cannot be independently repeated from the current companion checkout.",
+    "inputHash": "sha256:4886607002d907066d30bff75052ff8757a93532c52e093d66436b689d40b97b",
+    "quallaInventoryStatus": {
+      "status": "needs-review",
+      "reason": "qualla-search-stale"
+    }
   },
   "limitations": [
     "Whole independent communications tower with three support legs/all-height lattice/antenna set/ladder/platforms/concrete footings. Five-tower network confirmed in2015 operator paper; antenna layout from2005 technical inventory approximates2018 phase, unchanged hardware not independently established. Exact base width/taper/member sizes/platform shape/brackets/ground contact estimated. All photographs/figures/diagrams/plans unused. Ancillary communications shelter is a separate physical structure, not silently claimed included; whole observatory unfinished.",

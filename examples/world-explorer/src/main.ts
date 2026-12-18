@@ -193,7 +193,7 @@ import { syntheticFeatureTile, syntheticLandcoverTile } from './synthetic-footpr
 import { ExplorerTrains, isTrainRequest, TRAIN_HELP, TRAIN_RIDE_HELP } from './trains.js';
 import { collisionObstruction, WalkCamera } from './walk-camera.js';
 import { createWeatherControls } from './weather-controls.js';
-import { AIRCRAFT_HELP, aircraftBlocks, Livery, WorldAircraft } from './world-aircraft.js';
+import { aircraftBlocks, Livery, WorldAircraft } from './world-aircraft.js';
 import { PARACHUTE_HELP, WorldParachute } from './world-parachute.js';
 
 const DEMO_LEVEL = 13;
@@ -2855,7 +2855,7 @@ async function main(): Promise<void> {
       vehicles.lookPitch = 0;
       const trainHelp = flight.mountedKind ? undefined : explorerTrains.boarded();
       help.textContent = flight.mountedKind
-        ? AIRCRAFT_HELP
+        ? flight.help
         : trainHelp !== undefined
           ? trainHelp
           : vehicles.mountedId && vehicles.isBoat(vehicles.mountedId)
@@ -4144,6 +4144,7 @@ async function main(): Promise<void> {
           : !flight.state.grounded
             ? 'airborne'
             : flight.mountedKind !== 'oh6' &&
+                !flight.guidedFlight &&
                 flight.state.airspeed >= (flight.mountedKind === 'airliner' ? 65 : 42)
               ? 'rotation'
               : 'grounded';

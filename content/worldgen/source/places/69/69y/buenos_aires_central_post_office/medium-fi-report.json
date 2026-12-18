@@ -4,50 +4,59 @@
   "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
-    "runtimeHash": "sha256:ad5c57b0e51bf910d37065250ea5ab6db5c53a315752af633af0a0d4a270b936"
+    "runtimeHash": "sha256:23522a6d958851d12e52beb39bea66dfc710ea07efc9af0fa8144f31b693611b"
   },
-  "sourceHash": "sha256:17a406cc2044c33abaa907851a53fd1445ef2d6245dcacf062a3d07af3dcde6f",
-  "runtimeHash": "sha256:ad5c57b0e51bf910d37065250ea5ab6db5c53a315752af633af0a0d4a270b936",
-  "fixtureHash": "sha256:10fa6f88913799edc5a4d6d7a36839b9bbc033d413db70980003ffd0559addc5",
+  "sourceHash": "sha256:a51e7d9e0475aeb7f479c74aa38ceccf781097d45310a10f5354c5f4ec7da2a3",
+  "runtimeHash": "sha256:23522a6d958851d12e52beb39bea66dfc710ea07efc9af0fa8144f31b693611b",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:bbade2731b33263ddb9569bd02a1d15fd4d0c889a3928a51d83d64f93a9a7867",
-      "bytes": 84344,
-      "gzipBytes": 21700,
+      "hash": "sha256:c24e8d48ac9b67c080354ca58033636032b24cd498ff01e0a9868fdc8c31fa92",
+      "bytes": 87716,
+      "gzipBytes": 25005,
       "triangles": 945,
-      "cpuBytes": 82928,
-      "gpuBytes": 82928,
+      "cpuBytes": 81776,
+      "gpuBytes": 81776,
       "errorMeters": 2.2,
-      "drawCalls": 1
+      "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:af7bc084c87960ae598fc775f0eefad9169561ebe439f230ebba9e70a09413a7",
+      "hash": "sha256:ed4fd61adf781e9651b11f0025488cd234314125ffb02439e448c83aa93af3b2",
       "bytes": 362404,
-      "gzipBytes": 84925,
+      "gzipBytes": 84904,
       "triangles": 3973,
       "cpuBytes": 355220,
       "gpuBytes": 355220,
@@ -57,57 +66,69 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:030707d9b25245e6d518a9506a3aa049a58289c716f4ffe9e737d86186439c69",
-      "bytes": 1332520,
-      "gzipBytes": 284429,
-      "triangles": 14953,
-      "cpuBytes": 1325276,
-      "gpuBytes": 1325276,
+      "hash": "sha256:0bc4430bf2f9b1811d1292a313eb9b2f3a103e120608cd8e9958cc881fef839c",
+      "bytes": 1293256,
+      "gzipBytes": 281828,
+      "triangles": 14427,
+      "cpuBytes": 1286012,
+      "gpuBytes": 1286012,
       "errorMeters": 0.4,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:6f64f0fd7565ed934f754d5d8003db4b2d996fc499038bc140ce163ec91a4c4e",
-      "bytes": 6161944,
-      "gzipBytes": 1120910,
-      "triangles": 51322,
-      "cpuBytes": 6158640,
-      "gpuBytes": 6158640,
+      "hash": "sha256:5d5f8c0dd53976e969df01bedbd4c0369050b74c6dd2fefa6d323efa978fb056",
+      "bytes": 6173700,
+      "gzipBytes": 1134436,
+      "triangles": 51420,
+      "cpuBytes": 6170400,
+      "gpuBytes": 6170400,
       "errorMeters": 0,
       "drawCalls": 6
     }
   ],
-  "terrainFixture": {},
+  "terrainFixture": {
+    "descriptor": {
+      "path": "municipal-review.terrain.json",
+      "hash": "sha256:fd30c9ce37d2b0dcf1f8dbc551f35be3f5ec175c05cf4fbc09407528d1103c30"
+    },
+    "heightmap": {
+      "path": "municipal-review.height.png",
+      "hash": "sha256:a0c53dbf7e73acdb0460cd2889e49d44eedaf59f40cfda5c727799adb0793137"
+    }
+  },
   "fixtureEntities": [],
-  "context": "Synthetic procedural neighbors at review Y=-1.5; not evidence of geographic fit.",
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
   "status": "captures-pending-inspection",
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:dad7a3e2dd3964800ca7cab9657d5d85629054012f706e4b2dc28bf5d1a02214",
+      "hash": "sha256:91e814da5bcfddb0646e488d1e04929e3db652d4f4d8e936fa70656921ac2e42",
       "state": {
         "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
-        "runtimeHash": "sha256:ad5c57b0e51bf910d37065250ea5ab6db5c53a315752af633af0a0d4a270b936",
-        "lodHash": "sha256:6f64f0fd7565ed934f754d5d8003db4b2d996fc499038bc140ce163ec91a4c4e",
+        "runtimeHash": "sha256:23522a6d958851d12e52beb39bea66dfc710ea07efc9af0fa8144f31b693611b",
+        "lodHash": "sha256:5d5f8c0dd53976e969df01bedbd4c0369050b74c6dd2fefa6d323efa978fb056",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 57564,
-        "groundY": -1.5,
-        "terrainFixture": null,
+        "drawCalls": 12,
+        "triangles": 90430,
+        "groundY": -1,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.height.png"
+        },
         "position": [
-          72,
-          39,
-          124.5
+          71.8,
+          69.535,
+          125.6858
         ],
         "lookAt": [
-          0,
-          16.5,
-          0
+          -0.2,
+          47.035,
+          1.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -115,39 +136,50 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2,
+          30.535,
+          1.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:d4e58fc6ea35d66c7f5d81c5236b2db4e1ffbdf9049b4c506a0734fff517f731",
+      "hash": "sha256:4ca72fb144b50917d5d8e222568b50f1a92a7585bbddfdfaa065a168c4f0e35a",
       "state": {
         "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
-        "runtimeHash": "sha256:ad5c57b0e51bf910d37065250ea5ab6db5c53a315752af633af0a0d4a270b936",
-        "lodHash": "sha256:6f64f0fd7565ed934f754d5d8003db4b2d996fc499038bc140ce163ec91a4c4e",
+        "runtimeHash": "sha256:23522a6d958851d12e52beb39bea66dfc710ea07efc9af0fa8144f31b693611b",
+        "lodHash": "sha256:5d5f8c0dd53976e969df01bedbd4c0369050b74c6dd2fefa6d323efa978fb056",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 57564,
-        "groundY": -1.5,
-        "terrainFixture": null,
+        "drawCalls": 12,
+        "triangles": 90430,
+        "groundY": -1,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.height.png"
+        },
         "position": [
-          72,
-          39,
-          124.5
+          71.8,
+          69.535,
+          125.6858
         ],
         "lookAt": [
-          0,
-          16.5,
-          0
+          -0.2,
+          47.035,
+          1.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -155,39 +187,50 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2,
+          30.535,
+          1.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:6f0917a630aee39e2c1760f5c52697c81070774cebc1cb1f60604b79c41dff6c",
+      "hash": "sha256:c0574508001f23d9b8ce666f03f64710f8172369514911eb19a9942d4079a545",
       "state": {
         "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
-        "runtimeHash": "sha256:ad5c57b0e51bf910d37065250ea5ab6db5c53a315752af633af0a0d4a270b936",
-        "lodHash": "sha256:6f64f0fd7565ed934f754d5d8003db4b2d996fc499038bc140ce163ec91a4c4e",
+        "runtimeHash": "sha256:23522a6d958851d12e52beb39bea66dfc710ea07efc9af0fa8144f31b693611b",
+        "lodHash": "sha256:5d5f8c0dd53976e969df01bedbd4c0369050b74c6dd2fefa6d323efa978fb056",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 57564,
-        "groundY": -1.5,
-        "terrainFixture": null,
+        "drawCalls": 12,
+        "triangles": 90430,
+        "groundY": -1,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.height.png"
+        },
         "position": [
-          72,
-          39,
-          124.5
+          71.8,
+          69.535,
+          125.6858
         ],
         "lookAt": [
-          0,
-          16.5,
-          0
+          -0.2,
+          47.035,
+          1.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -195,39 +238,50 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2,
+          30.535,
+          1.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:99f3908e06df50d8b2d4e8dfae511fd9aa003292d446fe95aa5f48bdbec630cb",
+      "hash": "sha256:f384ecabb1bc0c61141822cfb4c17aac66c80a798b9e6cbdea3e8144dedb5d4f",
       "state": {
         "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
-        "runtimeHash": "sha256:ad5c57b0e51bf910d37065250ea5ab6db5c53a315752af633af0a0d4a270b936",
-        "lodHash": "sha256:6f64f0fd7565ed934f754d5d8003db4b2d996fc499038bc140ce163ec91a4c4e",
+        "runtimeHash": "sha256:23522a6d958851d12e52beb39bea66dfc710ea07efc9af0fa8144f31b693611b",
+        "lodHash": "sha256:5d5f8c0dd53976e969df01bedbd4c0369050b74c6dd2fefa6d323efa978fb056",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 57564,
-        "groundY": -1.5,
-        "terrainFixture": null,
+        "drawCalls": 12,
+        "triangles": 90430,
+        "groundY": -1,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.height.png"
+        },
         "position": [
-          72,
-          39,
-          124.5
+          71.8,
+          69.535,
+          125.6858
         ],
         "lookAt": [
-          0,
-          16.5,
-          0
+          -0.2,
+          47.035,
+          1.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -235,39 +289,50 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2,
+          30.535,
+          1.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:1b4c006f706fb23f31c6d6fb3c087adcb871b01de863073ad12aa59789ef4433",
+      "hash": "sha256:a3fb93d2e074a5ec2c022b41bf37398a78e309a402722e339687c21dea293c01",
       "state": {
         "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
-        "runtimeHash": "sha256:ad5c57b0e51bf910d37065250ea5ab6db5c53a315752af633af0a0d4a270b936",
-        "lodHash": "sha256:af7bc084c87960ae598fc775f0eefad9169561ebe439f230ebba9e70a09413a7",
+        "runtimeHash": "sha256:23522a6d958851d12e52beb39bea66dfc710ea07efc9af0fa8144f31b693611b",
+        "lodHash": "sha256:ed4fd61adf781e9651b11f0025488cd234314125ffb02439e448c83aa93af3b2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 10215,
-        "groundY": -1.5,
-        "terrainFixture": null,
+        "drawCalls": 12,
+        "triangles": 42983,
+        "groundY": -1,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.height.png"
+        },
         "position": [
-          145.5,
-          93,
-          252
+          145.3,
+          123.535,
+          253.1858
         ],
         "lookAt": [
-          0,
-          16.5,
-          0
+          -0.2,
+          47.035,
+          1.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -275,39 +340,50 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2,
+          30.535,
+          1.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:c3104de5d80088cd92d606d5ef2c07cd504e979865badc36dfee1fd06a2bb2f7",
+      "hash": "sha256:79fea3fbe0b411a343663e846963f58e26de762d575ce79a0ee97b084963308b",
       "state": {
         "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
-        "runtimeHash": "sha256:ad5c57b0e51bf910d37065250ea5ab6db5c53a315752af633af0a0d4a270b936",
-        "lodHash": "sha256:af7bc084c87960ae598fc775f0eefad9169561ebe439f230ebba9e70a09413a7",
+        "runtimeHash": "sha256:23522a6d958851d12e52beb39bea66dfc710ea07efc9af0fa8144f31b693611b",
+        "lodHash": "sha256:ed4fd61adf781e9651b11f0025488cd234314125ffb02439e448c83aa93af3b2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 10215,
-        "groundY": -1.5,
-        "terrainFixture": null,
+        "drawCalls": 12,
+        "triangles": 42983,
+        "groundY": -1,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.height.png"
+        },
         "position": [
-          145.5,
-          93,
-          252
+          145.3,
+          123.535,
+          253.1858
         ],
         "lookAt": [
-          0,
-          16.5,
-          0
+          -0.2,
+          47.035,
+          1.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -315,39 +391,50 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2,
+          30.535,
+          1.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:6299aa077d180aed7b79354ed95086c4f194d072879773701f6276e806bb0fbc",
+      "hash": "sha256:a2950ff7bfd1fb1f070f533d727ec5bb16a99db2fd9f464f7507bc1eb3d3c97e",
       "state": {
         "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
-        "runtimeHash": "sha256:ad5c57b0e51bf910d37065250ea5ab6db5c53a315752af633af0a0d4a270b936",
-        "lodHash": "sha256:af7bc084c87960ae598fc775f0eefad9169561ebe439f230ebba9e70a09413a7",
+        "runtimeHash": "sha256:23522a6d958851d12e52beb39bea66dfc710ea07efc9af0fa8144f31b693611b",
+        "lodHash": "sha256:ed4fd61adf781e9651b11f0025488cd234314125ffb02439e448c83aa93af3b2",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 10215,
-        "groundY": -1.5,
-        "terrainFixture": null,
+        "drawCalls": 12,
+        "triangles": 42983,
+        "groundY": -1,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.height.png"
+        },
         "position": [
-          145.5,
-          93,
-          252
+          145.3,
+          123.535,
+          253.1858
         ],
         "lookAt": [
-          0,
-          16.5,
-          0
+          -0.2,
+          47.035,
+          1.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -355,39 +442,50 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2,
+          30.535,
+          1.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:3fcfee20d8068422bd7b843f3ae6071fa65916c3e7ba4d9940afbc6fbff5da2e",
+      "hash": "sha256:0988ac5776ecfa8ac7a33a8ae20e6e8158fcfc50c994483c1503fa7286382267",
       "state": {
         "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
-        "runtimeHash": "sha256:ad5c57b0e51bf910d37065250ea5ab6db5c53a315752af633af0a0d4a270b936",
-        "lodHash": "sha256:af7bc084c87960ae598fc775f0eefad9169561ebe439f230ebba9e70a09413a7",
+        "runtimeHash": "sha256:23522a6d958851d12e52beb39bea66dfc710ea07efc9af0fa8144f31b693611b",
+        "lodHash": "sha256:ed4fd61adf781e9651b11f0025488cd234314125ffb02439e448c83aa93af3b2",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 10215,
-        "groundY": -1.5,
-        "terrainFixture": null,
+        "drawCalls": 12,
+        "triangles": 42983,
+        "groundY": -1,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.height.png"
+        },
         "position": [
-          145.5,
-          93,
-          252
+          145.3,
+          123.535,
+          253.1858
         ],
         "lookAt": [
-          0,
-          16.5,
-          0
+          -0.2,
+          47.035,
+          1.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -395,39 +493,50 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2,
+          30.535,
+          1.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:d0c1c909ee94028cd69beaa24e75b92c107fd6637d808facd1dd807c673de505",
+      "hash": "sha256:80451132c82ba30eb7e60820929d79cbc7baa03fd05716184180846b9ae84b9a",
       "state": {
         "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
-        "runtimeHash": "sha256:ad5c57b0e51bf910d37065250ea5ab6db5c53a315752af633af0a0d4a270b936",
-        "lodHash": "sha256:bbade2731b33263ddb9569bd02a1d15fd4d0c889a3928a51d83d64f93a9a7867",
+        "runtimeHash": "sha256:23522a6d958851d12e52beb39bea66dfc710ea07efc9af0fa8144f31b693611b",
+        "lodHash": "sha256:c24e8d48ac9b67c080354ca58033636032b24cd498ff01e0a9868fdc8c31fa92",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 6,
-        "triangles": 7187,
-        "groundY": -1.5,
-        "terrainFixture": null,
+        "drawCalls": 11,
+        "triangles": 39955,
+        "groundY": -1,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.height.png"
+        },
         "position": [
-          291,
-          150,
-          504
+          290.8,
+          180.535,
+          505.1858
         ],
         "lookAt": [
-          0,
-          16.5,
-          0
+          -0.2,
+          47.035,
+          1.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -435,39 +544,50 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2,
+          30.535,
+          1.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ab6a3e74e05cb27cd7b15551399594e58b6c14419003276b8883f715b43ed715",
+      "hash": "sha256:d7584b013f2c4e22b6166858a6d22f8f0fbd96fa0bde9febc1f17f0996c38d1e",
       "state": {
         "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
-        "runtimeHash": "sha256:ad5c57b0e51bf910d37065250ea5ab6db5c53a315752af633af0a0d4a270b936",
-        "lodHash": "sha256:bbade2731b33263ddb9569bd02a1d15fd4d0c889a3928a51d83d64f93a9a7867",
+        "runtimeHash": "sha256:23522a6d958851d12e52beb39bea66dfc710ea07efc9af0fa8144f31b693611b",
+        "lodHash": "sha256:c24e8d48ac9b67c080354ca58033636032b24cd498ff01e0a9868fdc8c31fa92",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 6,
-        "triangles": 7187,
-        "groundY": -1.5,
-        "terrainFixture": null,
+        "drawCalls": 11,
+        "triangles": 39955,
+        "groundY": -1,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.height.png"
+        },
         "position": [
-          291,
-          150,
-          504
+          290.8,
+          180.535,
+          505.1858
         ],
         "lookAt": [
-          0,
-          16.5,
-          0
+          -0.2,
+          47.035,
+          1.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -475,39 +595,50 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2,
+          30.535,
+          1.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:dc86f086129bc9a1c94f1549bf4ff2f459efe5bf372d40a8b42627e23ee09135",
+      "hash": "sha256:23bb4a63ee68304364e2453abf19a10e61e43e9bb6ae4b81f20ad8dd9e252f20",
       "state": {
         "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
-        "runtimeHash": "sha256:ad5c57b0e51bf910d37065250ea5ab6db5c53a315752af633af0a0d4a270b936",
-        "lodHash": "sha256:bbade2731b33263ddb9569bd02a1d15fd4d0c889a3928a51d83d64f93a9a7867",
+        "runtimeHash": "sha256:23522a6d958851d12e52beb39bea66dfc710ea07efc9af0fa8144f31b693611b",
+        "lodHash": "sha256:c24e8d48ac9b67c080354ca58033636032b24cd498ff01e0a9868fdc8c31fa92",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 6,
-        "triangles": 7187,
-        "groundY": -1.5,
-        "terrainFixture": null,
+        "drawCalls": 11,
+        "triangles": 39955,
+        "groundY": -1,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.height.png"
+        },
         "position": [
-          291,
-          150,
-          504
+          290.8,
+          180.535,
+          505.1858
         ],
         "lookAt": [
-          0,
-          16.5,
-          0
+          -0.2,
+          47.035,
+          1.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -515,39 +646,50 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2,
+          30.535,
+          1.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:4031dcd0a33dd9b8754666198f1f58fccc9130b01afc3a36e968969f1efdd5cd",
+      "hash": "sha256:49e683bef648c5ab97e507798442c02cd762486007aa309af02e7b46250fda54",
       "state": {
         "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
-        "runtimeHash": "sha256:ad5c57b0e51bf910d37065250ea5ab6db5c53a315752af633af0a0d4a270b936",
-        "lodHash": "sha256:bbade2731b33263ddb9569bd02a1d15fd4d0c889a3928a51d83d64f93a9a7867",
+        "runtimeHash": "sha256:23522a6d958851d12e52beb39bea66dfc710ea07efc9af0fa8144f31b693611b",
+        "lodHash": "sha256:c24e8d48ac9b67c080354ca58033636032b24cd498ff01e0a9868fdc8c31fa92",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 6,
-        "triangles": 7187,
-        "groundY": -1.5,
-        "terrainFixture": null,
+        "drawCalls": 11,
+        "triangles": 39955,
+        "groundY": -1,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.height.png"
+        },
         "position": [
-          291,
-          150,
-          504
+          290.8,
+          180.535,
+          505.1858
         ],
         "lookAt": [
-          0,
-          16.5,
-          0
+          -0.2,
+          47.035,
+          1.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -555,39 +697,50 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2,
+          30.535,
+          1.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:fba5f084ecca97b564a08a402e7cf8fea9521528f92517d9ffeda74e763d8b7d",
+      "hash": "sha256:38b6c2c5c1cf843e9cbcf9da0cf74b45773ef657a260bfee1dfbe3230061aa89",
       "state": {
         "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
-        "runtimeHash": "sha256:ad5c57b0e51bf910d37065250ea5ab6db5c53a315752af633af0a0d4a270b936",
-        "lodHash": "sha256:bbade2731b33263ddb9569bd02a1d15fd4d0c889a3928a51d83d64f93a9a7867",
+        "runtimeHash": "sha256:23522a6d958851d12e52beb39bea66dfc710ea07efc9af0fa8144f31b693611b",
+        "lodHash": "sha256:c24e8d48ac9b67c080354ca58033636032b24cd498ff01e0a9868fdc8c31fa92",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 2,
-        "triangles": 947,
-        "groundY": -1.5,
-        "terrainFixture": null,
+        "drawCalls": 7,
+        "triangles": 33715,
+        "groundY": -1,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.height.png"
+        },
         "position": [
-          291,
-          150,
-          504
+          290.8,
+          180.535,
+          505.1858
         ],
         "lookAt": [
-          0,
-          16.5,
-          0
+          -0.2,
+          47.035,
+          1.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -595,30 +748,41 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2,
+          30.535,
+          1.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-principal-three-bay-pavilion-and-glazed-cupola.png",
-      "hash": "sha256:b88c0d08b6b931c1ccbd0186b3b1e5ef625e3805e980e34d046c26c0a4f20b5f",
+      "hash": "sha256:502c7dfb20937f14a2eaa6737187e7b612b56d3a5ad1c1ca198b6138e326e5ca",
       "state": {
         "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
-        "runtimeHash": "sha256:ad5c57b0e51bf910d37065250ea5ab6db5c53a315752af633af0a0d4a270b936",
-        "lodHash": "sha256:6f64f0fd7565ed934f754d5d8003db4b2d996fc499038bc140ce163ec91a4c4e",
+        "runtimeHash": "sha256:23522a6d958851d12e52beb39bea66dfc710ea07efc9af0fa8144f31b693611b",
+        "lodHash": "sha256:5d5f8c0dd53976e969df01bedbd4c0369050b74c6dd2fefa6d323efa978fb056",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 57564,
-        "groundY": -1.5,
-        "terrainFixture": null,
+        "drawCalls": 12,
+        "triangles": 90430,
+        "groundY": -1,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.height.png"
+        },
         "position": [
           -8,
           42,
@@ -635,30 +799,41 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2,
+          30.535,
+          1.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/arched-entry-recesses-rustication-and-colossal-columns.png",
-      "hash": "sha256:5dbd4d167a77775d6da2e739b3d61a0ca1bfdb9442f65dfe98ae97ceb2f30883",
+      "hash": "sha256:f22a32dd8a65b311ab30d8926a1e2b996434fe2c375a0f4867c0e9f1d9971954",
       "state": {
         "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
-        "runtimeHash": "sha256:ad5c57b0e51bf910d37065250ea5ab6db5c53a315752af633af0a0d4a270b936",
-        "lodHash": "sha256:6f64f0fd7565ed934f754d5d8003db4b2d996fc499038bc140ce163ec91a4c4e",
+        "runtimeHash": "sha256:23522a6d958851d12e52beb39bea66dfc710ea07efc9af0fa8144f31b693611b",
+        "lodHash": "sha256:5d5f8c0dd53976e969df01bedbd4c0369050b74c6dd2fefa6d323efa978fb056",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 57564,
-        "groundY": -1.5,
-        "terrainFixture": null,
+        "drawCalls": 12,
+        "triangles": 90430,
+        "groundY": -1,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.height.png"
+        },
         "position": [
           -25,
           18,
@@ -675,30 +850,41 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2,
+          30.535,
+          1.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-long-facade-side-cupola-and-north-corner.png",
-      "hash": "sha256:4b9e4862899d190999981d253d9f74d0f549dfaea2afcafb963116681f412e5b",
+      "hash": "sha256:8000fecc067a457514ba21468b7bca5adac0dda73f1dcc7321b1cd2cf3014a1a",
       "state": {
         "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
-        "runtimeHash": "sha256:ad5c57b0e51bf910d37065250ea5ab6db5c53a315752af633af0a0d4a270b936",
-        "lodHash": "sha256:6f64f0fd7565ed934f754d5d8003db4b2d996fc499038bc140ce163ec91a4c4e",
+        "runtimeHash": "sha256:23522a6d958851d12e52beb39bea66dfc710ea07efc9af0fa8144f31b693611b",
+        "lodHash": "sha256:5d5f8c0dd53976e969df01bedbd4c0369050b74c6dd2fefa6d323efa978fb056",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 57564,
-        "groundY": -1.5,
-        "terrainFixture": null,
+        "drawCalls": 12,
+        "triangles": 90430,
+        "groundY": -1,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.height.png"
+        },
         "position": [
           -127,
           62,
@@ -715,30 +901,41 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2,
+          30.535,
+          1.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/complete-roof-layout-low-inner-roof-and-clock-dormer.png",
-      "hash": "sha256:015ecc8f8ba88bf38580924ec29addf5cf9324a9c34c0ccc54ac18259607390e",
+      "hash": "sha256:fc156fb9926bb50dd65a7f33ee1a12c5302d7f32b1ef8e28136ccdd9375e43ac",
       "state": {
         "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
-        "runtimeHash": "sha256:ad5c57b0e51bf910d37065250ea5ab6db5c53a315752af633af0a0d4a270b936",
-        "lodHash": "sha256:6f64f0fd7565ed934f754d5d8003db4b2d996fc499038bc140ce163ec91a4c4e",
+        "runtimeHash": "sha256:23522a6d958851d12e52beb39bea66dfc710ea07efc9af0fa8144f31b693611b",
+        "lodHash": "sha256:5d5f8c0dd53976e969df01bedbd4c0369050b74c6dd2fefa6d323efa978fb056",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 57564,
-        "groundY": -1.5,
-        "terrainFixture": null,
+        "drawCalls": 12,
+        "triangles": 90430,
+        "groundY": -1,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.height.png"
+        },
         "position": [
           99,
           116,
@@ -755,39 +952,50 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2,
+          30.535,
+          1.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:afc882a687a56b9c95f17bf398ed00b524d769bd85d962ed6adbad1f3ffa394f",
+      "hash": "sha256:bf652df9f83c0846a9e6c4b73b638dba38c1aeea7766931e2ccb3b46a947ef36",
       "state": {
         "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
-        "runtimeHash": "sha256:ad5c57b0e51bf910d37065250ea5ab6db5c53a315752af633af0a0d4a270b936",
-        "lodHash": "sha256:bbade2731b33263ddb9569bd02a1d15fd4d0c889a3928a51d83d64f93a9a7867",
+        "runtimeHash": "sha256:23522a6d958851d12e52beb39bea66dfc710ea07efc9af0fa8144f31b693611b",
+        "lodHash": "sha256:c24e8d48ac9b67c080354ca58033636032b24cd498ff01e0a9868fdc8c31fa92",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 6,
-        "triangles": 7187,
-        "groundY": -1.5,
-        "terrainFixture": null,
+        "drawCalls": 11,
+        "triangles": 39955,
+        "groundY": -1,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.height.png"
+        },
         "position": [
-          145.5,
-          93,
-          252
+          145.3,
+          123.535,
+          253.1858
         ],
         "lookAt": [
-          0,
-          16.5,
-          0
+          -0.2,
+          47.035,
+          1.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -795,39 +1003,50 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2,
+          30.535,
+          1.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:c3104de5d80088cd92d606d5ef2c07cd504e979865badc36dfee1fd06a2bb2f7",
+      "hash": "sha256:79fea3fbe0b411a343663e846963f58e26de762d575ce79a0ee97b084963308b",
       "state": {
         "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
-        "runtimeHash": "sha256:ad5c57b0e51bf910d37065250ea5ab6db5c53a315752af633af0a0d4a270b936",
-        "lodHash": "sha256:af7bc084c87960ae598fc775f0eefad9169561ebe439f230ebba9e70a09413a7",
+        "runtimeHash": "sha256:23522a6d958851d12e52beb39bea66dfc710ea07efc9af0fa8144f31b693611b",
+        "lodHash": "sha256:ed4fd61adf781e9651b11f0025488cd234314125ffb02439e448c83aa93af3b2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 10215,
-        "groundY": -1.5,
-        "terrainFixture": null,
+        "drawCalls": 12,
+        "triangles": 42983,
+        "groundY": -1,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.height.png"
+        },
         "position": [
-          145.5,
-          93,
-          252
+          145.3,
+          123.535,
+          253.1858
         ],
         "lookAt": [
-          0,
-          16.5,
-          0
+          -0.2,
+          47.035,
+          1.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -835,39 +1054,50 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2,
+          30.535,
+          1.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:60d21a8e48cb83f2614c0c069b2a57c51128104caec1516592d71d3e7e952569",
+      "hash": "sha256:b31f0c3741e88c6c8623adb5e60af9e609a17170eb04bc41924afb12d81f5d4b",
       "state": {
         "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
-        "runtimeHash": "sha256:ad5c57b0e51bf910d37065250ea5ab6db5c53a315752af633af0a0d4a270b936",
-        "lodHash": "sha256:030707d9b25245e6d518a9506a3aa049a58289c716f4ffe9e737d86186439c69",
+        "runtimeHash": "sha256:23522a6d958851d12e52beb39bea66dfc710ea07efc9af0fa8144f31b693611b",
+        "lodHash": "sha256:0bc4430bf2f9b1811d1292a313eb9b2f3a103e120608cd8e9958cc881fef839c",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 21195,
-        "groundY": -1.5,
-        "terrainFixture": null,
+        "drawCalls": 12,
+        "triangles": 53437,
+        "groundY": -1,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.height.png"
+        },
         "position": [
-          145.5,
-          93,
-          252
+          145.3,
+          123.535,
+          253.1858
         ],
         "lookAt": [
-          0,
-          16.5,
-          0
+          -0.2,
+          47.035,
+          1.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -875,39 +1105,50 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2,
+          30.535,
+          1.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:e65ed61d86b1ca91b41e4fe6d886f13ddeb4aac66e4c96389cd351359308e777",
+      "hash": "sha256:ecb6ccc25e64041661c3c2f60b0a46323732d6eb78ded44deb1c496c893b1dbc",
       "state": {
         "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
-        "runtimeHash": "sha256:ad5c57b0e51bf910d37065250ea5ab6db5c53a315752af633af0a0d4a270b936",
-        "lodHash": "sha256:6f64f0fd7565ed934f754d5d8003db4b2d996fc499038bc140ce163ec91a4c4e",
+        "runtimeHash": "sha256:23522a6d958851d12e52beb39bea66dfc710ea07efc9af0fa8144f31b693611b",
+        "lodHash": "sha256:5d5f8c0dd53976e969df01bedbd4c0369050b74c6dd2fefa6d323efa978fb056",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 57564,
-        "groundY": -1.5,
-        "terrainFixture": null,
+        "drawCalls": 12,
+        "triangles": 90430,
+        "groundY": -1,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/69/69y/buenos_aires_central_post_office/municipal-review.height.png"
+        },
         "position": [
-          145.5,
-          93,
-          252
+          145.3,
+          123.535,
+          253.1858
         ],
         "lookAt": [
-          0,
-          16.5,
-          0
+          -0.2,
+          47.035,
+          1.1858
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -915,11 +1156,19 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.5,
+        "reviewCenter": [
+          -0.2,
+          30.535,
+          1.1858
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

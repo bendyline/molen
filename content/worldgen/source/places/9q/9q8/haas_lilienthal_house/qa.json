@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.haas_lilienthal_house",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-11-10",
   "reviewedBy": "Codex",
   "inputHash": "sha256:56fe4080372067fe24911db5a06e272a70bf887fc25393feda629981a56565e5",
@@ -24,7 +24,10 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:2325329dccef5e736900fd3dbd911eab7caa817e0bae4003222bac47f2cb4ba6",
+    "reviewedOn": "2026-12-17",
+    "inputHash": "sha256:56fe4080372067fe24911db5a06e272a70bf887fc25393feda629981a56565e5",
+    "captureReportHash": "sha256:58acbb6e1dd456868996ae5600dd7ca3a9a529db94be2db04a4e758ea3309644",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=haas_lilienthal_house --force --reflections --adaptive-clipping --target-only --bounded-placement",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +38,41 @@
       "shots/shared/rear-guest-wing-and-roof-plan.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Inspected eight dated shared-surface views. The lap siding, shingles, brick, stone and pale trim remain distinct. The bounded dated placement and unload passed."
+    "inspectedFrameHashes": [
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:6edb8399eba9eca0169e4d09999f55395d7c4436a69598a312e3d1deaeb93ecb"
+      },
+      {
+        "path": "shots/shared/angle-1.png",
+        "hash": "sha256:fac9d4685571d228ef90cee799151401f3004393671f9c37775f0d280933fa83"
+      },
+      {
+        "path": "shots/shared/angle-2.png",
+        "hash": "sha256:9dbeb7bd094b46bbd02c4bbb4a71d9e0af8dffe8da0b1e4667245fef879199f8"
+      },
+      {
+        "path": "shots/shared/angle-3.png",
+        "hash": "sha256:414963b97a28c0e39fedd24a7f70007d76d445a79083e1217d92ce28b56351e6"
+      },
+      {
+        "path": "shots/shared/franklin-porch-stairs-and-turret.png",
+        "hash": "sha256:d6753936ea0dd2d2a191d14a3b3c8ac6dc1506dc8516fa51521285b22e894f5e"
+      },
+      {
+        "path": "shots/shared/south-gables-and-chimney.png",
+        "hash": "sha256:713956c29e7ce4530bb899dbdd3c30b34fd307b12ffb5ce06ccf3e3ddc995ccd"
+      },
+      {
+        "path": "shots/shared/rear-guest-wing-and-roof-plan.png",
+        "hash": "sha256:4196d88434e259d3c62037451da7a7fb00631b3bce48222b7c111772da630792"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:25366e75bd820f6f6b071f64b640cd930b54177d483da138c457a6ce88a8a43c"
+      }
+    ],
+    "notes": "Eight current frames verify placement transforms on the flat fixture and shared material rendering, loading and unload. The mapped roof outline and rear wing remain aligned. The entry extends beyond the house footprint. Native terrain and approach evidence govern the separate geographic assessment."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -70,8 +107,8 @@
   },
   "captureReportHash": "sha256:1d89461daed49349beb61fc979101c30ee38cedd031783121889f88821242eee",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:201bbb1b92f8d88e915910e9ba8056807a8e5154e30a0ca775e20eada25f0fef",
+    "status": "pending",
+    "placementHash": "sha256:2b6f3b75bb243148fc66d961ebded0bd488789f9b425a1b08e3e4e701eee5dec",
     "mapGeometryHash": "sha256:a34107305d8ea19b20bc3b8be02b33445027fdf21a760e1417aa3e28b723ce26",
     "terrain": {
       "path": "terrain-grid.json",
@@ -90,17 +127,195 @@
       "originalUnmaskedFieldPersonallyInspected": true,
       "groundCutoutApplied": false,
       "gradeApproximate": true,
-      "verticalRegistrationVerified": false
+      "verticalRegistrationVerified": false,
+      "originalFieldUnchanged": true,
+      "verifiedSamples": 16641,
+      "maximumNativeResamplingErrorMeters": 0.00004999970212793414,
+      "maximumPngEncodingErrorMeters": 0.0003057984283216797,
+      "independentGradeSource": {
+        "dataset": "2023 USGS Lidar DEM: San Francisco, CA",
+        "metadataUrl": "https://www.fisheries.noaa.gov/inport/item/73506/full-list",
+        "sourceUrl": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/CA_SanFrancisco_B23/CA_SanFrancisco_1_B23/TIFF/USGS_OPR_CA_SanFrancisco_B23_05000285.tif",
+        "sourceDigest": "sha256:c1f5e58c4ae7b2873567a356d3631dadf6b90f20a882526a454a8d0f6702e644",
+        "datumMetersNAVD88": 70.34483451490149,
+        "horizontalCrs": "EPSG:7131",
+        "verticalCrs": "EPSG:5703",
+        "pixelSpacingMeters": 0.25,
+        "sampling": "Bilinear interpolation among exact 0.25 m pixel centers. Each surface is compared relative to the same mapped approach reference."
+      },
+      "groundSourceStationComparisons": [
+        {
+          "label": "review datum",
+          "local": [
+            -0.2,
+            21.1
+          ],
+          "coordinate": [
+            -122.42467380706368,
+            37.79333624957015
+          ],
+          "terrainMeters": 70.35738961870969,
+          "terrainRelativeMeters": -0.000010381290309169344,
+          "lidarMetersNAVD88": 70.34483451490149,
+          "lidarRelativeMeters": 0
+        },
+        {
+          "label": "lower toe",
+          "local": [
+            -0.79,
+            23.16
+          ],
+          "coordinate": [
+            -122.42464962261883,
+            37.79333394762911
+          ],
+          "terrainMeters": 70.39934001220871,
+          "terrainRelativeMeters": 0.041940012208712574,
+          "lidarMetersNAVD88": 70.47413011982904,
+          "lidarRelativeMeters": 0.12929560492754888
+        },
+        {
+          "label": "lower stair attachment",
+          "local": [
+            -0.79,
+            20.52
+          ],
+          "coordinate": [
+            -122.42467925478056,
+            37.79333019113251
+          ],
+          "terrainMeters": 70.37873029671758,
+          "terrainRelativeMeters": 0.021330296717579245,
+          "lidarMetersNAVD88": 70.3304072770799,
+          "lidarRelativeMeters": -0.014427237821593053
+        },
+        {
+          "label": "upper stair toe",
+          "local": [
+            5.11,
+            20.47
+          ],
+          "coordinate": [
+            -122.42469043978836,
+            37.793382451437765
+          ],
+          "terrainMeters": 70.19408008052073,
+          "terrainRelativeMeters": -0.16331991947926383,
+          "lidarMetersNAVD88": 70.15826347391504,
+          "lidarRelativeMeters": -0.1865710409864505
+        },
+        {
+          "label": "upper porch attachment",
+          "local": [
+            5.11,
+            15.95
+          ],
+          "coordinate": [
+            -122.42474117364102,
+            37.793376019864375
+          ],
+          "terrainMeters": 70.51779431643334,
+          "terrainRelativeMeters": 0.16039431643334012,
+          "lidarMetersNAVD88": 70.28473828974393,
+          "lidarRelativeMeters": -0.060096225157565186
+        },
+        {
+          "label": "nearest mapped sidewalk",
+          "local": [
+            -0.7402546274598478,
+            16.80769256465206
+          ],
+          "coordinate": [
+            -122.42472101242024,
+            37.793325350061444
+          ],
+          "terrainMeters": 70.59275616772389,
+          "terrainRelativeMeters": 0.2353561677238929,
+          "lidarMetersNAVD88": 70.4618863718614,
+          "lidarRelativeMeters": 0.11705185695990394
+        },
+        {
+          "label": "Franklin Street centerline",
+          "local": [
+            -0.7902781449199452,
+            24.85274595930486
+          ],
+          "coordinate": [
+            -122.42463062222328,
+            37.793336353796185
+          ],
+          "terrainMeters": 70.42770277292519,
+          "terrainRelativeMeters": 0.0703027729251886,
+          "lidarMetersNAVD88": 70.52914224122384,
+          "lidarRelativeMeters": 0.18430772632234493
+        }
+      ],
+      "terrainAtTrialToe": {
+        "label": "trial lower toe",
+        "local": [
+          -0.79,
+          16.72
+        ],
+        "coordinate": [
+          -122.42472190713455,
+          37.793324784053745
+        ],
+        "terrainMeters": 70.61096160179552,
+        "terrainRelativeMeters": 0.2535616017955249,
+        "lidarMetersNAVD88": 70.46523060250827,
+        "lidarRelativeMeters": 0.12039608760677822,
+        "approximateHostRelativeMeters": -0.30377696182959824,
+        "approximateHostMinusLidarMeters": -0.42417304943637646
+      }
     },
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Named way 256993595 fixes the house and wing. Franklin Street controls the orientation. The original unmasked terrain shows both stair runs meeting the approach without an opening. Thresholds and vertical placement are approximate."
+    "notes": "The current historical-form preview retains the mapped house and rear-wing outline. The one generic building mask matches the OpenStreetMap way and leaves 16 adjacent buildings intact. The present stair ends in the carriageway of Franklin Street. The original terrain and independent quarter-meter elevation data agree closely at that misplaced toe. A lateral scratch trial clears the carriageway, but federal survey photographs establish two Franklin-facing flights. The current doorway depth and rendered sidewalk do not support approving this trial. The dated model photographs also precede the November 2015 repaint.",
+    "reviewedOn": "2026-12-17",
+    "reviewedBy": "OpenAI Codex",
+    "appearanceEra": {
+      "status": "pending",
+      "modelDate": "2015-05-23",
+      "exteriorPaintPhaseOneCompletion": "2015-11-18",
+      "notes": "The published restoration date follows the May 2015 reference photographs. Later written restoration records document a different paint campaign. The 2015 model requires a separate current-looking appearance review before reuse as the present-day exterior."
+    },
+    "sources": "reference-rights/placement-review.md",
+    "checks": {
+      "bodyAndRearWingHorizontalRegistration": "passed",
+      "individualDuplicateSuppression": "passed",
+      "franklinStairAndSidewalkConnection": "pending",
+      "nearSidewalk": "way/1578470270 v4",
+      "currentLowerToeMetersFromSidewalkCenterline": 6.352502212141753,
+      "currentLowerToeMetersFromRoadCenterline": 1.6927459821566617,
+      "approximateDoorDepthFromSidewalkMeters": 3.437692564652062,
+      "trialLowerToeMetersFromRoadCenterline": 8.13274595930486,
+      "trialDisposition": "scratch-only; lateral run conflicts with exact HABS views of both Franklin-facing flights",
+      "sourceTileSha256": "sha256:382d3f6c59292c277a759eb3d6b55457614c3c13d8956fb4cc65dba854beddd7",
+      "nativeViews": [
+        {
+          "name": "franklin-approach-and-turret",
+          "currentHash": "sha256:fb3e0a6cf68cf4bcaffe904479fce4d16c74021f7db2319924da5d20b3ea0453",
+          "rejectedTrialHash": "sha256:fc5c45b8be422a2d4c5dd7bd627420caee2a8067f6865a76c26b3c5858928114"
+        },
+        {
+          "name": "at-street-and-stair-toe",
+          "currentHash": "sha256:5de1ccf7dc3399148a34cee47ec40f2f1a07f40ac5b7081a0444cb2ca2b491fd",
+          "rejectedTrialHash": "sha256:14006f0e9f018768951a29d58a55e00466baa67efa2568b63936a4037074acbd"
+        },
+        {
+          "name": "oblique-stair-and-road-profile",
+          "currentHash": "sha256:6cf67b21bc94831464221749b7f4d54481b43987ce8f8356a95cde71c0b989e0",
+          "rejectedTrialHash": "sha256:2c332e0a3b32bff068a80116cfe35f1340c5bcfc184cbbf5170e6766be8f48fc"
+        }
+      ]
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",
-    "status": "passed",
+    "status": "pending",
     "scope": "The Haas-Lilienthal House exterior at 2007 Franklin Street in San Francisco as photographed in May 2015. Includes the 1886 main residence, pointed southeast turret, stair and covered entry, multiple gables, and the attached 1929 rear guest and garage wing. Interiors and neighboring buildings are outside the reconstruction.",
-    "notes": "Two exact 2015 Qualla photos establish the south and southeast exterior. The original federal east-front photograph supports the recessed balcony, porch and stair form. The two stair runs have the HABS eight- and ten-riser counts. Rear façades, heights and ornament are estimated."
+    "notes": "Two exact 2015 Qualla photos establish the south and southeast exterior. The original federal east-front photograph supports the recessed balcony, porch and stair form. The two stair runs have the HABS eight- and ten-riser counts. Rear façades, heights and ornament are estimated. Current placement frames and three additional original federal southeast photographs reopen the 2015 stair assessment. Both historic flights face Franklin Street. The present lower run reaches the road, the upper flight is spread too far outward, and the intermediate landing needs reconstruction. The documented entry scope and dated palette remain May 2015.",
+    "recheckedOn": "2026-12-17"
   },
   "imageryReview": {
     "policy": "qualla-public-domain-imagery@1",

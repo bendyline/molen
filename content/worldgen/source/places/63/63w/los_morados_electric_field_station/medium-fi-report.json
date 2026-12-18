@@ -8,7 +8,7 @@
   },
   "sourceHash": "sha256:9137bbe7d7b14f2e832c18e5cd72a251e638223f36f53049ba5694789a705449",
   "runtimeHash": "sha256:790ef7fa963a5e085d66064a25647fe0ea378f9bc41cab8f1103b06b6f80a02d",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,12 +42,12 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:425e27e4c094df1c95f08eed90893b96c2cbb003349d2ee75b15dfaaf67ce0ae",
-      "bytes": 29840,
-      "gzipBytes": 5952,
-      "triangles": 312,
-      "cpuBytes": 24768,
-      "gpuBytes": 24768,
+      "hash": "sha256:a1f1ddc1f620278cedae1cbfe95a560e042823528de9cd723eb7eb90538363ed",
+      "bytes": 56920,
+      "gzipBytes": 11672,
+      "triangles": 660,
+      "cpuBytes": 51840,
+      "gpuBytes": 51840,
       "errorMeters": 0.15,
       "drawCalls": 4
     },
@@ -97,7 +104,7 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:c979ab311e1e1aa100e72974ac324b9d8d9148205b089107daf4cc5ecd391413",
+      "hash": "sha256:4ddbffda17bcafb09ac8f045a3a109ed81896d243b10b4c8afb9c01b5a1e962a",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_electric_field_station",
         "runtimeHash": "sha256:790ef7fa963a5e085d66064a25647fe0ea378f9bc41cab8f1103b06b6f80a02d",
@@ -133,13 +140,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:0f8fb1178f8b4fdfaee2dc8b3b51845cdc13a60221a8be87c30cae378f64408e",
+      "hash": "sha256:4a30b6b20662c404b43e8432d3ecd1bfc10ee0e6d571225a4171732c3841ad8e",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_electric_field_station",
         "runtimeHash": "sha256:790ef7fa963a5e085d66064a25647fe0ea378f9bc41cab8f1103b06b6f80a02d",
@@ -175,13 +190,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:a2af4b957d48f5827a59571ae2f745af273709b8e55652159c9891ab4328421a",
+      "hash": "sha256:b311ae8f24079ce781427bf185c210cd99a36acb95c1f079ecb84bf4601b90de",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_electric_field_station",
         "runtimeHash": "sha256:790ef7fa963a5e085d66064a25647fe0ea378f9bc41cab8f1103b06b6f80a02d",
@@ -217,13 +240,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:0adfbc7e12d1993e8fd74cc3c97517567f24a222a0d64ac4262579dde035b24f",
+      "hash": "sha256:ba9adaf25d58cfd24d2dc654d4d8b26cf46e51eef1f33059f2ba9c107594995d",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_electric_field_station",
         "runtimeHash": "sha256:790ef7fa963a5e085d66064a25647fe0ea378f9bc41cab8f1103b06b6f80a02d",
@@ -259,13 +290,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:2dad8c65335e8880ebc63e06ff053b25432a7081460d0b642965948aaafd1650",
+      "hash": "sha256:8c4f92b2cd26efa82ed58408d7075c8d39e4ad8b519bc84b40a5e686e545a002",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_electric_field_station",
         "runtimeHash": "sha256:790ef7fa963a5e085d66064a25647fe0ea378f9bc41cab8f1103b06b6f80a02d",
@@ -301,13 +340,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:6917385b7b92712de6c29be269794dde944cf36ad9d9d2e40cc36f1bf3d45d8a",
+      "hash": "sha256:6c92a82eddf86b7e64a97d1b34b5dc79ac451ebe8aff41ca403d416733518281",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_electric_field_station",
         "runtimeHash": "sha256:790ef7fa963a5e085d66064a25647fe0ea378f9bc41cab8f1103b06b6f80a02d",
@@ -343,13 +390,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:e913299b1cf4897fce57251c81906e3f9291345af4798435d162303ef875f6da",
+      "hash": "sha256:0407ba92e262fc068bd83fc9a86be7f275547e08af3938123bd5c79e1fac02cc",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_electric_field_station",
         "runtimeHash": "sha256:790ef7fa963a5e085d66064a25647fe0ea378f9bc41cab8f1103b06b6f80a02d",
@@ -385,13 +440,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:8c9efb2d682adc7e2c46a2d83787a40fa7c48db73aa57a9a976a979ead0baac1",
+      "hash": "sha256:4df6a8d0b72aa139df598e531bec34ec5f17b9166c0e0b50e4e59922bcd69db5",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_electric_field_station",
         "runtimeHash": "sha256:790ef7fa963a5e085d66064a25647fe0ea378f9bc41cab8f1103b06b6f80a02d",
@@ -427,23 +490,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:f2651fe8e260a2fa8794c01c1de87845b6141a0abbcf804ea174fe256c51d7f9",
+      "hash": "sha256:45a86e8a57d0620f8428384e0dbbdb8477fc433834ae240a575df33ba211f75a",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_electric_field_station",
         "runtimeHash": "sha256:790ef7fa963a5e085d66064a25647fe0ea378f9bc41cab8f1103b06b6f80a02d",
-        "lodHash": "sha256:425e27e4c094df1c95f08eed90893b96c2cbb003349d2ee75b15dfaaf67ce0ae",
+        "lodHash": "sha256:a1f1ddc1f620278cedae1cbfe95a560e042823528de9cd723eb7eb90538363ed",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39322,
+        "triangles": 39670,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_electric_field_station/terrain-review.terrain.json",
@@ -469,23 +540,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:0f5c2d7c5f224c8aa90d3c8e5aedeb7637ed24a18c4ba2ec70b58a083eb880e7",
+      "hash": "sha256:7a2a2903af4da257a0991040345546a123cfe11899ccaa2360b9f6bf9bc59184",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_electric_field_station",
         "runtimeHash": "sha256:790ef7fa963a5e085d66064a25647fe0ea378f9bc41cab8f1103b06b6f80a02d",
-        "lodHash": "sha256:425e27e4c094df1c95f08eed90893b96c2cbb003349d2ee75b15dfaaf67ce0ae",
+        "lodHash": "sha256:a1f1ddc1f620278cedae1cbfe95a560e042823528de9cd723eb7eb90538363ed",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39322,
+        "triangles": 39670,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_electric_field_station/terrain-review.terrain.json",
@@ -511,23 +590,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:374ee08ac6f5a0e514da8799cad1b34b17cc8d03b5b35369dbfc22ad9793ff5f",
+      "hash": "sha256:f6f26f88a4d155a0f9804f6fd3ded4e974a513eb8727fd83f2fcb8ad226a325b",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_electric_field_station",
         "runtimeHash": "sha256:790ef7fa963a5e085d66064a25647fe0ea378f9bc41cab8f1103b06b6f80a02d",
-        "lodHash": "sha256:425e27e4c094df1c95f08eed90893b96c2cbb003349d2ee75b15dfaaf67ce0ae",
+        "lodHash": "sha256:a1f1ddc1f620278cedae1cbfe95a560e042823528de9cd723eb7eb90538363ed",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39322,
+        "triangles": 39670,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_electric_field_station/terrain-review.terrain.json",
@@ -553,23 +640,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:1eedc7dd81edadec67e08c26f045b0aa744b5bb3708a5545b59f74c1f3b73561",
+      "hash": "sha256:5f3b59a1fe22935b2c04dca283fcf17450256480621a35faeb7ce4c37ba0bb00",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_electric_field_station",
         "runtimeHash": "sha256:790ef7fa963a5e085d66064a25647fe0ea378f9bc41cab8f1103b06b6f80a02d",
-        "lodHash": "sha256:425e27e4c094df1c95f08eed90893b96c2cbb003349d2ee75b15dfaaf67ce0ae",
+        "lodHash": "sha256:a1f1ddc1f620278cedae1cbfe95a560e042823528de9cd723eb7eb90538363ed",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39322,
+        "triangles": 39670,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_electric_field_station/terrain-review.terrain.json",
@@ -595,23 +690,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:500044f9b21e05d890971a4383a49a582d773a44e944062a46ecfba814f0430a",
+      "hash": "sha256:f9b01f46b0b0dacc0054651e1bcd44a0df01fc7a6ff156f027362c22158a0c1a",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_electric_field_station",
         "runtimeHash": "sha256:790ef7fa963a5e085d66064a25647fe0ea378f9bc41cab8f1103b06b6f80a02d",
-        "lodHash": "sha256:425e27e4c094df1c95f08eed90893b96c2cbb003349d2ee75b15dfaaf67ce0ae",
+        "lodHash": "sha256:a1f1ddc1f620278cedae1cbfe95a560e042823528de9cd723eb7eb90538363ed",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33082,
+        "triangles": 33430,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_electric_field_station/terrain-review.terrain.json",
@@ -637,13 +740,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-instrument-sensor-solar-and-electronics.png",
-      "hash": "sha256:3e3c5b39abcca50b88d2e85e33df168217d6f454e13e4c663734b5a33e5ff961",
+      "hash": "sha256:64f9c22e32b4ae52004df0b1e90ae0a12af40498795a0a24b9c6dd428eaf9a47",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_electric_field_station",
         "runtimeHash": "sha256:790ef7fa963a5e085d66064a25647fe0ea378f9bc41cab8f1103b06b6f80a02d",
@@ -679,13 +790,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-opposite-tripod-grid-dish-and-anchor-stones.png",
-      "hash": "sha256:ecd9bc3d54cdd836ad525f516a59e7a3338a955f3dea0aefb71dc8a5d91a83bd",
+      "hash": "sha256:413a0e01603e689a9fc7a5065bbe69ca565a201a1bdb5a107a642ff5698fbd0c",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_electric_field_station",
         "runtimeHash": "sha256:790ef7fa963a5e085d66064a25647fe0ea378f9bc41cab8f1103b06b6f80a02d",
@@ -721,23 +840,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-electric-field-station-skyline.png",
-      "hash": "sha256:cc6c63b31d96173bc53b5a3715cc30a75578887c162883a33f4087e2db047135",
+      "hash": "sha256:dad0af82b6534684ee72462a17aa56c627ebcda8b20d3cc37813e261fd1e92c0",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_electric_field_station",
         "runtimeHash": "sha256:790ef7fa963a5e085d66064a25647fe0ea378f9bc41cab8f1103b06b6f80a02d",
-        "lodHash": "sha256:425e27e4c094df1c95f08eed90893b96c2cbb003349d2ee75b15dfaaf67ce0ae",
+        "lodHash": "sha256:a1f1ddc1f620278cedae1cbfe95a560e042823528de9cd723eb7eb90538363ed",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39322,
+        "triangles": 39670,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_electric_field_station/terrain-review.terrain.json",
@@ -763,13 +890,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-electric-field-station-district.png",
-      "hash": "sha256:8e63a100097c88f36a64d613a6fafeaa272db3bb59cb01899d1adc5610f25b39",
+      "hash": "sha256:39aa50328f4bc60372497bf8d4303a62f1509d969884ebfd3fb57a9c83c8f7ed",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_electric_field_station",
         "runtimeHash": "sha256:790ef7fa963a5e085d66064a25647fe0ea378f9bc41cab8f1103b06b6f80a02d",
@@ -805,13 +940,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-electric-field-station-street.png",
-      "hash": "sha256:e0c4116d59ee8e085fca9b9f6e23ad91dfe839a2e56b48f58ea8a23f9523625b",
+      "hash": "sha256:178c77d5504e0d939d8ed1e063f9aed22c63f61f2ac8ddd06a24c72fd2097a65",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_electric_field_station",
         "runtimeHash": "sha256:790ef7fa963a5e085d66064a25647fe0ea378f9bc41cab8f1103b06b6f80a02d",
@@ -847,13 +990,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-electric-field-station-closeup.png",
-      "hash": "sha256:3e3c5b39abcca50b88d2e85e33df168217d6f454e13e4c663734b5a33e5ff961",
+      "hash": "sha256:64f9c22e32b4ae52004df0b1e90ae0a12af40498795a0a24b9c6dd428eaf9a47",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_electric_field_station",
         "runtimeHash": "sha256:790ef7fa963a5e085d66064a25647fe0ea378f9bc41cab8f1103b06b6f80a02d",
@@ -889,23 +1040,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:76d3bc9d67b0a62973bb151ddba1a1436bfabc7158e400ba2c926024730c3605",
+      "hash": "sha256:10022de97fd31559bd7257aa55eed996aeb080744b224d48e6dcef36db14cf3b",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_electric_field_station",
         "runtimeHash": "sha256:790ef7fa963a5e085d66064a25647fe0ea378f9bc41cab8f1103b06b6f80a02d",
-        "lodHash": "sha256:425e27e4c094df1c95f08eed90893b96c2cbb003349d2ee75b15dfaaf67ce0ae",
+        "lodHash": "sha256:a1f1ddc1f620278cedae1cbfe95a560e042823528de9cd723eb7eb90538363ed",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39322,
+        "triangles": 39670,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/63/63w/los_morados_electric_field_station/terrain-review.terrain.json",
@@ -931,13 +1090,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:6917385b7b92712de6c29be269794dde944cf36ad9d9d2e40cc36f1bf3d45d8a",
+      "hash": "sha256:6c92a82eddf86b7e64a97d1b34b5dc79ac451ebe8aff41ca403d416733518281",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_electric_field_station",
         "runtimeHash": "sha256:790ef7fa963a5e085d66064a25647fe0ea378f9bc41cab8f1103b06b6f80a02d",
@@ -973,13 +1140,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:9e747fd67fc5ad32a84cc0f1be2d3801859c6f3ecfab3498ddd452647f4650c1",
+      "hash": "sha256:962e6dedc2ff36802801b0d80527a389ba8d7b3ad3931eda586a43b8844f9102",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_electric_field_station",
         "runtimeHash": "sha256:790ef7fa963a5e085d66064a25647fe0ea378f9bc41cab8f1103b06b6f80a02d",
@@ -1015,13 +1190,21 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:26a14b5928ea31786c6feb2f0f5f5fe0050072740c98ede7c911c8e696e9dc15",
+      "hash": "sha256:cc07a5364048e255ef7e4aa39022fb0584202a9bec8d08d35236a2127316d10a",
       "state": {
         "assetId": "molen.worldgen.structure.los_morados_electric_field_station",
         "runtimeHash": "sha256:790ef7fa963a5e085d66064a25647fe0ea378f9bc41cab8f1103b06b6f80a02d",
@@ -1057,6 +1240,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.12,
+        "reviewCenter": [
+          0.2838,
+          0.9445,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

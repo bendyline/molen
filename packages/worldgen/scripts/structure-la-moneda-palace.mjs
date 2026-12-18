@@ -23,15 +23,15 @@ const dir = new URL(
   C = {
     wall: rgb('d9d6c9'),
     trim: rgb('e4e1d5'),
-    roof: rgb('8b6e5b'),
+    roof: rgb('909693'),
     base: rgb('acaaa0'),
     glass: rgb('526775'),
-    door: rgb('444e50'),
+    door: rgb('373b38'),
   },
   surfaces = {
     wall: { slot: 'wall', graph: 'stucco', roughness: 0.95, metallic: 0 },
     trim: { slot: 'trim', graph: 'stucco', roughness: 0.94, metallic: 0 },
-    roof: { slot: 'roof', graph: 'clay_fired', roughness: 0.96, metallic: 0 },
+    roof: { slot: 'roof', graph: 'metal_standing_seam', roughness: 0.83, metallic: 0.2 },
     base: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.97, metallic: 0 },
     glass: { slot: 'window', localRef: 'palette:#fffffe', roughness: 0.4, metallic: 0.14 },
     door: { slot: 'door', graph: 'metal_painted', roughness: 0.87, metallic: 0.2 },
@@ -498,6 +498,51 @@ function tunnels(o, d) {
     }
   }
 }
+function northPediment(o, d) {
+  // The archway sets the center. The photo fixes the silhouette, with width and depth estimated.
+  const [x, z] = A.doors[0].local,
+    near = z + 0.06,
+    far = z + 3.25,
+    half = 6.6,
+    spring = A.balustradeTop - 0.65,
+    ridge = A.finialTop + 0.65,
+    crest = (depth) => [
+      [x - half, spring, depth],
+      [x, ridge, depth],
+      [x + half, spring, depth],
+    ];
+  box(
+    o,
+    'wall',
+    x,
+    A.corniceTop - 0.12,
+    (near + far) / 2,
+    2 * half,
+    spring - A.corniceTop + 0.12,
+    far - near,
+  );
+  const front = crest(near),
+    back = crest(far);
+  T(o, 'trim', front, [0, 0, -1]);
+  T(o, 'wall', back, [0, 0, 1]);
+  Q(o, 'roof', [front[0], front[1], back[1], back[0]], [-1, 1, 0]);
+  Q(o, 'roof', [front[1], front[2], back[2], back[1]], [1, 1, 0]);
+  if (d > 0) {
+    const trimZ = near - 0.05,
+      lower = [
+        [x - half, spring, trimZ],
+        [x, ridge, trimZ],
+        [x + half, spring, trimZ],
+      ];
+    for (const [a, b] of [
+      [lower[0], lower[1]],
+      [lower[1], lower[2]],
+      [lower[2], lower[0]],
+    ]) {
+      Q(o, 'trim', [a, b, [b[0], b[1] - 0.15, trimZ], [a[0], a[1] - 0.15, trimZ]], [0, 0, -1]);
+    }
+  }
+}
 function build(o, _f, d = 3) {
   const tol = [1.5, 0.65, 0.08, 0][d],
     P = small(outer, tol),
@@ -511,6 +556,7 @@ function build(o, _f, d = 3) {
   surface(o, 'base', D, F - 0.08);
   for (const h of H) flat(o, 'base', h, A.courtyardFloorY);
   rails(o, outer, d);
+  northPediment(o, d);
   tunnels(o, d);
 }
 export const monedaSkyline = (o, f) => build(o, f, 0),
@@ -574,7 +620,7 @@ export const laMonedaPalaceModel = {
   },
   limitations: [
     'Whole surviving palace uses actual207-unique-vertex outer native envelope/four true open inner courts, all exterior/court wings, two-storey north and three-storey south rhythm, repeated native pilaster projections/belts/cornice/pierced roof balustrade/original vase finials and three covered axial passages from six actual entrance nodes. No facade-only or closed full-block substitute.',
-    'Exact640x480 cleared Qualla TomasVivanco2007 own/PD-self facade original individually inspected/nativeSHA1matched; primary government/2022 original architectural study text only. No attribution-only/uncertain imagery, protected figure/plan/photo-gallery pixels, generated bitmap/borrowed mesh or licensing-policy changes. Foreground event and neighboring buildings excluded.',
+    'The historical Qualla review records the public-domain Tomas Vivanco facade photo. The current exterior correction uses the commercially reusable 2010 north-front panorama and 2006 oblique exterior in architectural-facts.json. No reference textures or copied meshes. Foreground events and neighboring buildings are outside the model.',
     'Body/cornice/parapet/finial sections, low hidden hipped roof ridges/materials, facade window/rail/vase census, courtyard-side details and portal/vault widths/heights are bounded original medium-fi estimates. Current hidden maintenance details/precise private rooms/structural survey not claimed. Actual native door positions and four courtyard voids retained; no public-gallery/room interior reconstruction.',
     'Original400m/16641-value independent urban field/two raw tiles/PNG frozen before floor/geometry, unchanged. Floor+.05 independent; building/urban source artifacts may disagree with threshold/court/foundation levels. Default isolated/shared-flat appearance and separate unchanged source-field evidence; exact host contact unverified/replacementfalse. No terrain fitting/flattening/reacquisition, full-plaza floor, independent monuments/61mflagpole/underground cultural center/city/trees/events/people/text.',
   ],

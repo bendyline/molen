@@ -10,10 +10,10 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 Whole surviving palace uses actual207-unique-vertex outer native envelope/four true open inner courts, all exterior/court wings, two-storey north and three-storey south rhythm, repeated native pilaster projections/belts/cornice/pierced roof balustrade/original vase finials and three covered axial passages from six actual entrance nodes. No facade-only or closed full-block substitute.
 
-Exact640x480 cleared Qualla TomasVivanco2007 own/PD-self facade original individually inspected/nativeSHA1matched; primary government/2022 original architectural study text only. No attribution-only/uncertain imagery, protected figure/plan/photo-gallery pixels, generated bitmap/borrowed mesh or licensing-policy changes. Foreground event and neighboring buildings excluded.
+The historical Qualla review records the public-domain Tomas Vivanco facade photo. The current exterior correction uses the commercially reusable 2010 north-front panorama and 2006 oblique exterior in architectural-facts.json. No reference textures or copied meshes. Foreground events and neighboring buildings are outside the model.
 
 Body/cornice/parapet/finial sections, low hidden hipped roof ridges/materials, facade window/rail/vase census, courtyard-side details and portal/vault widths/heights are bounded original medium-fi estimates. Current hidden maintenance details/precise private rooms/structural survey not claimed. Actual native door positions and four courtyard voids retained; no public-gallery/room interior reconstruction.
 
 Original400m/16641-value independent urban field/two raw tiles/PNG frozen before floor/geometry, unchanged. Floor+.05 independent; building/urban source artifacts may disagree with threshold/court/foundation levels. Default isolated/shared-flat appearance and separate unchanged source-field evidence; exact host contact unverified/replacementfalse. No terrain fitting/flattening/reacquisition, full-plaza floor, independent monuments/61mflagpole/underground cultural center/city/trees/events/people/text.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=la_moneda_palace`. Add `--check` to verify exact regeneration. 55771 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=la_moneda_palace`. Add `--check` to verify exact regeneration. 55795 triangles; 6 materials; no embedded photographs.

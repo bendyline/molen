@@ -1,6 +1,6 @@
 # Coihueco communications tower
 
-Whole independent original communications tower: three-legged steel lattice, concrete footings, ladders/platforms and complete original numerical antenna set. Original height/type/true bearings/dish diameters retained; exact lattice/brackets/platform shapes and phase carryover explicitly estimated. Every image unused.
+Independent communications tower with three steel lattice legs, concrete footings, a west-side ladder, east-face work platforms and the complete numerical antenna set. Geometry follows written specifications and numerical tables. Lattice taper, bracket profiles and antenna configuration in later years are estimates.
 
 ![Molen preview](preview.png)
 
@@ -20,4 +20,4 @@ Independent256m129x129field/16641heights/1rawtiles/datum1689.3473m frozen before
 
 All Qualla imagery first screened27families/0conflicts; every photograph/figure/diagram/plan unused, questionable source skipped. Original written engineering facts and numerical table coordinates only. Separate ancillary shelter/cablebridge footprints remain a separate task; this asset is whole tower, not whole observatory.
 
-Build: `node content/worldgen/source/places/63/63y/coihueco_communications_tower/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 3556 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/63/63y/coihueco_communications_tower/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 3920 triangles; 4 materials; no embedded photographs.

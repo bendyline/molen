@@ -2,14 +2,15 @@
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.auger_surface_detector",
   "status": "completed",
-  "reviewedOn": "2026-11-01",
+  "reviewedOn": "2026-12-17",
   "reviewedBy": "Codex",
-  "inputHash": "sha256:0791d6c6c283854b2f6330666d9583d5c410bf72961f8376b491823f7bbebc25",
-  "sourceHash": "sha256:a5f8236da206ba4367da3567f093ff6f12d03c12a5281aa93dd2bb784d5ac83b",
-  "runtimeHash": "sha256:7b4974255aae602b3d359e3a7d893b8f91ce315b4ce64e46b43ec313c0de5e6c",
+  "inputHash": "sha256:f82b0bb39007cc748e078ee097803ca38c5656dfd9d2ec46d8dc05c679cd4662",
+  "sourceHash": "sha256:c7f7e98209ff88f56482ae7c61b40080ab4d25cdc41997c9502a418acabb98a4",
+  "runtimeHash": "sha256:92143841c7a5437c532ea432c1b1c24167c4b0e76915dd9d3ac088cb04dc2c0a",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:ec16ff337814e16a706854e760f1c68b483de082f8ebb23c5959433d07f3d5f5",
+    "inputHash": "sha256:f82b0bb39007cc748e078ee097803ca38c5656dfd9d2ec46d8dc05c679cd4662",
+    "captureReportHash": "sha256:949ea98d092f32fc1d50c3c9b9d8371e0cf7227070fb14442b77800f448eb928",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -19,11 +20,43 @@
       "shots/three-hatches-electronics-cover-and-battery.png",
       "shots/solar-panels-mast-and-tank.png"
     ],
-    "notes": "Personally inspected all7 current portable frames. Whole beige cylindrical tank/curved shoulder/top,3raised hatches/aluminium electronics cover,2separate inclined panels/brackets, mast/radio/GPS, battery box and base present. Fullturntables show entire equipment; close views show top hatches/panel cells. No source photographs used. Exact component proportions/finish are explicit engineering estimates."
+    "inspectedFrameHashes": [
+      {
+        "path": "preview.png",
+        "hash": "sha256:d3083af820bc093cee1ce2ec218a252a341f974a33a0e5b338de8c43773ae238"
+      },
+      {
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:01b72af05396bc5e28d5413525ccb581656cb88312bf216f3db654e114827758"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:47df8f3e6cb195cb6343769e3de8ca8283ba71d80e3f01e79659a2f855cf3c72"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:7d33c7d0b621db0cc90261d45559c2e13331355377b35f4dec871f4568ce87a9"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:193d542ae9cf0b733d544a8e7003d753fe568ef6cd72aef0da9e62f88a07c56a"
+      },
+      {
+        "path": "shots/three-hatches-electronics-cover-and-battery.png",
+        "hash": "sha256:0ccd610e694f0e8f027193f400b9b79481ea0f827c4ab346b48fc66f7e97eac3"
+      },
+      {
+        "path": "shots/solar-panels-mast-and-tank.png",
+        "hash": "sha256:c8a69a066a8fa82ec5a94dd6bd9e0fc89b301cdf5965c7190867cb545c9bfa9e"
+      }
+    ],
+    "notes": "Inspected all seven current frames. The three raised hatch locations, aluminum electronics dome, south-side battery case, full mast and two separate north-facing panels read across the turntable and widened detail cameras. Both panel faces are clear of the repaired brace geometry.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=auger_surface_detector --reflections --antialias --fit-shadows"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:efdf4ad6a5c7cc01d9518de6db1d08e960c29895c9dd0b078cfdc95af165f4b3",
+    "inputHash": "sha256:f82b0bb39007cc748e078ee097803ca38c5656dfd9d2ec46d8dc05c679cd4662",
+    "captureReportHash": "sha256:df3fdde945fa0fcd89d67c54b0b4e13b4a34bc51b896719702a5f9d781d0c10e",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -33,11 +66,59 @@
       "shots/shared/solar-panels-mast-and-tank.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Personally inspected all7 current shared frames including reference station placement overlay. Beige shell and metallic cover/support material bindings work;2panels remain dark blue. Entire detector hardware visible in whole angles; close details intentionally crop mast tip/base. North-up derived diameter circle matches station101 origin. Flat host not surveyed ground proof."
+    "inspectedFrameHashes": [
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:0b2b6a038c279b9d79c70e0655308982b3e3be8e8a0669ea712c0b2978f54db3"
+      },
+      {
+        "path": "shots/shared/angle-1.png",
+        "hash": "sha256:621dfd1bc16725c7cb3beb5f6f5284f74939686cf742ad4048e6e5ceb77ea4d5"
+      },
+      {
+        "path": "shots/shared/angle-2.png",
+        "hash": "sha256:068d1d1ef4712b4430a7299a717cb8ace4b5ce3036a852499189effbfa7bd022"
+      },
+      {
+        "path": "shots/shared/angle-3.png",
+        "hash": "sha256:9e0cbf50ba0b68babde97163c796f329aeddfcceca62d85063d7dce9258a07f8"
+      },
+      {
+        "path": "shots/shared/three-hatches-electronics-cover-and-battery.png",
+        "hash": "sha256:9caeb6a39ceb713598155ff77241c655b1a78cc35889f64138a423e56413d612"
+      },
+      {
+        "path": "shots/shared/solar-panels-mast-and-tank.png",
+        "hash": "sha256:02b19ef1010b65cac69bcd68d1630c48064727c14d578a3136e84978ebfc3adf"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:ace1a0e5ee55e539a473425205e03525cb32172f2c94290451c315982e926304"
+      }
+    ],
+    "notes": "Inspected all seven frames, including station 101's bounded preview. The pale tank shoulder and shallow inset base are continuous, the battery case reads in the rear detail, and the full mast and both blue glazed panels fit in the panel-facing detail. The braces remain below the panels, with about 8.3 cm minimum clearance to the front plane at every detail level.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=auger_surface_detector --reflections --adaptive-clipping --target-only --bounded-placement",
+    "materialGraphs": {
+      "matgraph:molen.worldgen.material.metal_painted": {
+        "path": "materials/metal_painted.matgraph.json",
+        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+      },
+      "matgraph:molen.worldgen.material.metal_stainless_beadblasted": {
+        "path": "materials/metal_stainless_beadblasted.matgraph.json",
+        "hash": "sha256:49b7f5eb3d09b1b8c460f88ecf491ed3884e60717beee0ab540fe78800054aff"
+      }
+    },
+    "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+    "placementHash": "sha256:00a43ede49956af403b93cbf82dba7a2f39a9e3bbad0c7931ddd94881a0f27ea",
+    "colorReview": {
+      "status": "passed",
+      "notes": "The warm buff tank, charcoal-blue panel faces and gray metallic mounting hardware agree broadly with the detector family in Winchen's 2011 and Schulz's 2024 open photographs. Darker steel in the direct-light context remains distinguishable from the pale shoulder. Both photographs support a family palette with station-specific surfaces and weathering left approximate."
+    }
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:49ce4d03e0e9ad5fca9dc57c30196b99aeace30128746e1592605874edf48286",
+    "inputHash": "sha256:f82b0bb39007cc748e078ee097803ca38c5656dfd9d2ec46d8dc05c679cd4662",
+    "captureReportHash": "sha256:b0d7ca5fa2d83c109ccd6c282611e6c7c0e2eeb3bb2962f07a3c4019b1561e25",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -63,133 +144,265 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Personally inspected all23 current medium-fi frames: noon/late/economy/high at street/block/skyline, silhouette,2details,4authoredLOD views and transitions. Whole shell/three hatches/cover/two panels/mast/battery survive all four levels700/1052/1668/2304triangles. Individual lug/cell/radio rods reduce with distance. Small tank appropriately tiny in district/skyline context; full-LOD close views provide geometry detail. Synthetic neighboring houses are only capture context."
+    "inspectedFrameHashes": [
+      {
+        "path": "medium-fi/street-noon-economy.png",
+        "hash": "sha256:0e22d60f1b7ed522b013bc3766ea3fecf18adfc26598120192b87426f771cb6e"
+      },
+      {
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:325b985f490b4b4d6e1bac333d60e5bbaccc36aabe58939630252228da4867a8"
+      },
+      {
+        "path": "medium-fi/street-late-economy.png",
+        "hash": "sha256:f55fd8e071f8fdd53cb1661693b78149c5c96927b9d84fe4d0e0060b7223d5e6"
+      },
+      {
+        "path": "medium-fi/street-late-high.png",
+        "hash": "sha256:5a290e4219143fe2a39e38764519a8da5cb2cd42680cb200d26977240bddede3"
+      },
+      {
+        "path": "medium-fi/block-noon-economy.png",
+        "hash": "sha256:7394231544bcf0a4e97d8172d9285f12592d6503fc8c120662977a912a5a77ce"
+      },
+      {
+        "path": "medium-fi/block-noon-high.png",
+        "hash": "sha256:8c2c3f3201ad649eea347b7bfef2c37b20fd7df7f59c46f7c749eade944a9bf6"
+      },
+      {
+        "path": "medium-fi/block-late-economy.png",
+        "hash": "sha256:9722aaf9b3eb961ebe051dcc998fb599b0b1347718ea5289b542bafcf0be33aa"
+      },
+      {
+        "path": "medium-fi/block-late-high.png",
+        "hash": "sha256:6aee0f0dd29aa6190c3669d82d1a0741069aa762b8e490c40f19fac07991ff7d"
+      },
+      {
+        "path": "medium-fi/skyline-noon-economy.png",
+        "hash": "sha256:c724b968a8a6bf8c02a6919094eabc09a6e407510aa0d302fe18d33a1b25be3c"
+      },
+      {
+        "path": "medium-fi/skyline-noon-high.png",
+        "hash": "sha256:bcc3edeea081eda25a876288f5f7ff7215de1d94560681393c7c0051233ea08b"
+      },
+      {
+        "path": "medium-fi/skyline-late-economy.png",
+        "hash": "sha256:aa9ac00992cb9ed8b35fef71a35e87ccfeab6d558d82678ad77e3ff46b3954ee"
+      },
+      {
+        "path": "medium-fi/skyline-late-high.png",
+        "hash": "sha256:856d2e03e6354c0c18178750b47a73aa4f26e5fd2b03238301322d5003652d3b"
+      },
+      {
+        "path": "medium-fi/silhouette.png",
+        "hash": "sha256:4a07dc034d389cce99eb309bba2835818186b3bc317b46e0676ffb83ecf10c0f"
+      },
+      {
+        "path": "medium-fi/three-hatches-electronics-cover-and-battery.png",
+        "hash": "sha256:3bc35661b2e1b4a2b5272e288fbc6f4669b9682e0ebb5c4b2e8876c7877a0160"
+      },
+      {
+        "path": "medium-fi/solar-panels-mast-and-tank.png",
+        "hash": "sha256:ff9feda931bdb307507b10e3bb242f0393cb8a7d11b33e38eb6147a3af011ba5"
+      },
+      {
+        "path": "medium-fi/whole-detector-skyline.png",
+        "hash": "sha256:8c0b88daace74186b581ffd15e50e6a017b3d47c77de48d7e7612d4c105b3d22"
+      },
+      {
+        "path": "medium-fi/whole-detector-district.png",
+        "hash": "sha256:a5a8d6c04bdc2c83e0a455ffa82456ca3dba43f157b30adfffb94b10fe4b4fa7"
+      },
+      {
+        "path": "medium-fi/whole-detector-street.png",
+        "hash": "sha256:fc89d2d6a2c4320d9aebc67eaccd1f07e0673463909899fafa9acfb39687a761"
+      },
+      {
+        "path": "medium-fi/whole-detector-closeup.png",
+        "hash": "sha256:12fc582dbc335a327e306044a037911f574fc38c2da2b25d0b39aa7f1ad85673"
+      },
+      {
+        "path": "medium-fi/transition-skyline.png",
+        "hash": "sha256:2897645ec34436a963391dfc49aaa5741f5e24082e24640782080c5040ac61d2"
+      },
+      {
+        "path": "medium-fi/transition-district.png",
+        "hash": "sha256:8c2c3f3201ad649eea347b7bfef2c37b20fd7df7f59c46f7c749eade944a9bf6"
+      },
+      {
+        "path": "medium-fi/transition-street.png",
+        "hash": "sha256:22599afa6e1fcd4140a34f6133e62d3ecd00f62d7eb26b771575931fdba5741c"
+      },
+      {
+        "path": "medium-fi/transition-closeup.png",
+        "hash": "sha256:575b47ab1972dd6fa4fcb420ccddeed11835384ec52bf669b2a4e020058bc06c"
+      }
+    ],
+    "notes": "Inspected all 23 context frames, covering noon and late lighting, economy and high, silhouette, both named detail angles, four whole-equipment detail levels and their transitions. The simplified skyline still reads as a low faceted cylinder with a slim mast, rack and battery case. The close views retain three hatch forms and both unobstructed panels.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=auger_surface_detector"
   },
-  "captureReportHash": "sha256:ec16ff337814e16a706854e760f1c68b483de082f8ebb23c5959433d07f3d5f5",
+  "captureReportHash": "sha256:949ea98d092f32fc1d50c3c9b9d8371e0cf7227070fb14442b77800f448eb928",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:ad6e5b79af2af299c11af5601b07d0b1af6ca364c3d73c4c522d20846291ec99",
+    "inputHash": "sha256:f82b0bb39007cc748e078ee097803ca38c5656dfd9d2ec46d8dc05c679cd4662",
+    "placementId": "auger-surface-detector",
+    "placementHash": "sha256:00a43ede49956af403b93cbf82dba7a2f39a9e3bbad0c7931ddd94881a0f27ea",
+    "placementStatus": "preview",
     "mapGeometryHash": "sha256:2b47bca61007ee61c9418828333dc868b18e49a3ca8b2bf4affc911db45782b3",
+    "placementFrame": {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:ace1a0e5ee55e539a473425205e03525cb32172f2c94290451c315982e926304"
+    },
+    "boundedTransformMaxErrorMeters": 0.0000018104910850524902,
+    "matchingInventoryPositions": 1638,
     "terrain": {
       "path": "terrain-grid.json",
       "hash": "sha256:57192093d5ff35db63f0aa04bb6b2620d45dce047a07b9f1105b051b83e2ae77",
       "descriptorHash": "sha256:c44ecd62134fc469f793cc8ac18df61abc8fceacf0ba3b8530d3120d1a82a2ee",
       "heightfieldHash": "sha256:60dd3549676ab78b8470a730377a1273d0d525116a19907a2f29aff4254f3ce5",
-      "sourceFieldUnchanged": true,
-      "originalFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 2,
       "datumElevationMeters": 1376.3824,
-      "absoluteHeightRangeMeters": [
-        1372.8427,
-        1378.2142
-      ],
-      "heightmapRoundTripMaxErrorMeters": 0.00006126937864792126,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
+      "deliveredTilePixelSpacingMeters": 3.898165918949848,
+      "rawTiles": 2,
+      "rawTilesVerified": 0,
       "gradeApproximate": true,
-      "verticalRegistrationVerified": false
+      "verticalRegistrationVerified": false,
+      "observedSourceGrade": "The inset base now closes at nominal Y=0, consistent with the published method of placing the tank on prepared ground. The heightfield center matches the retained datum and the immediately adjacent 2 m grid samples differ by up to about 0.19 m. The panel-facing view still exposes a slim edge above locally lower uneven terrain, and the opposite side blends into the grade. The source-local heightfield is unmodified and does not establish per-station ground contact. Raw source tile copies were unavailable here."
     },
+    "groundLifecycle": {
+      "applicable": false,
+      "unchanged": true
+    },
+    "rendererUnloadPassed": true,
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Original operator station101 point/3.6m derived circle frozen before independent256m129x129field/16641heights/2rawtiles. Datum1376.3824m/range1372.8427..1378.2142m, bodybottom.1/bodytop1.65/mast4.1 chosen once afterward. Personally inspected unmasked originalfield detail: body/hatches/panels/battery visible, local ground contact approximate; masttip outside detail frame but present in full frames. No original field/frame/floor/section cut/mask/flatten/refetch/reframe/refit. Operator tabulated altitude1403.75m not used to alter provider terrain. All1638 dated event-active original numeric IDs/converted coordinates verified as separate placements, not exhaustive physical inventory."
+    "notes": "The undated bounded renderer places representative detector 101 on the original converted operator reference point. All 1,638 unique IDs and two-dimensional placement anchors match the retained 2018-08-31 event-active records, with the existing transforms preserved. The tank circle derives from the written diameter. Actual historical deployment dates, individual hardware or orientation and pad geometry can vary. Ground state and renderer unload passed."
   },
   "fidelityReview": {
     "target": "medium-fi",
     "status": "passed",
     "scope": "whole-preupgrade-auger-WCD3.6m-tank-three-hatches-electronics-two-panels-mast-battery-operator-instances-2018",
-    "notes": "Whole pre-upgrade3.6m water-Cherenkov surface detector with all externally described hardware. Published1.2m water depth distinguished from nominal estimated1.55m exterior bounded by1.6m transport limit. Hatches1.2m radial placement and2solar panels/6lifting+4support lugs from written specifications; exact heights/mast/panel/box/casing/bearings/finish estimated. No functional internals/current individual equipment survey. Parent observatory still unfinished."
+    "notes": "The 3.6 m pre-upgrade common detector keeps the complete shell, shoulder, hatch set, electronics cover, two panels, slim radio/GPS mast and south-side battery box. After review, the mast braces were lowered beneath the panels and an inset underside closes the body at nominal grade within the existing width. Later equipment pictured in 2024 lies outside this pre-upgrade scope."
   },
   "imageryReview": {
-    "policy": "qualla-public-domain-imagery@1",
-    "status": "not-used",
-    "imageryUsed": false,
-    "scope": "no-reference-imagery-used",
-    "notes": "Qualla first27families/0conflicts. Every photo/figure/plan/diagram unused; questionable PD-self tank photograph skipped without source questions or metadata repair. Original operator numerical coordinates and2015written engineering facts only. No imagery licensing changed or imagery approved."
+    "status": "compared-open-reference",
+    "imageryUsed": true,
+    "geometryAuthoredFromImagery": false,
+    "notes": "Visually compared Tobias Winchen's 2011 CC BY-SA 3.0 period photograph and Tobias Schulz's November 2024 CC BY-SA 4.0 Los Leones photograph. The 2011 view shows a slim straight mast and inclined solar equipment on a pale tank. The 2024 close tank includes a later circular antenna assembly. Neither image identifies station 101, and the photographs supplied no geometry, textures or exact component measurements."
   },
   "primaryFactsReview": {
     "status": "passed",
     "method": "primary-facts-only",
     "imageryUsed": false,
-    "evidenceHash": "sha256:981ea2209156b781f64de19be58f1b46627f99ef399c59fb31f94eb65a69e634",
+    "evidenceHash": "sha256:3037c23e6ba14bbfaf52f545029ed390d028523625c9600648f99c329b269677",
     "notes": "Whole pre-upgrade detector assembly and1638 dated event-active operator instances. Not exhaustive physical census; whole observatory remains unfinished. All imagery unused; component dimensions/orientation/grade estimates explicit.",
-    "inputHash": "sha256:0791d6c6c283854b2f6330666d9583d5c410bf72961f8376b491823f7bbebc25"
+    "inputHash": "sha256:f82b0bb39007cc748e078ee097803ca38c5656dfd9d2ec46d8dc05c679cd4662"
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:a7022eaa3003613dc22a123c9202bb51e196f4b2299b3e7f8f2110a5005d8e3b",
+    "recipeHash": "sha256:e52f7343fcfa649feb767d24c264e8cc5450f63608ee3409a3f61afa1a184126",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:7f3dbbae2508c2207627d74a0e95933b92805088a7b7948a00aac7e170d0c5ff",
-        "bytes": 57192,
-        "gzipBytes": 11759,
-        "triangles": 700,
-        "cpuBytes": 53376,
-        "gpuBytes": 53376,
+        "hash": "sha256:4475a43d01bd20a425b52db7e4364e64a68d918bb660f5ccf3360a13be60d0fe",
+        "bytes": 59048,
+        "gzipBytes": 12062,
+        "triangles": 724,
+        "cpuBytes": 55248,
+        "gpuBytes": 55248,
         "errorMeters": 0.15,
         "drawCalls": 3
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:21bbcf7703536fbe09f8e1d83c13b8fdb65c45ecf319d37c54e7d2a804248cbd",
-        "bytes": 83680,
-        "gzipBytes": 16703,
-        "triangles": 1052,
-        "cpuBytes": 79860,
-        "gpuBytes": 79860,
+        "hash": "sha256:08f9eb6cca485bbe071b36516bbb0d321987bce244d78ce4f42d599f141c086a",
+        "bytes": 87408,
+        "gzipBytes": 17275,
+        "triangles": 1100,
+        "cpuBytes": 83604,
+        "gpuBytes": 83604,
         "errorMeters": 0.08,
         "drawCalls": 3
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:ac5361047a69c46174367315bcd184e64ef3116e7844c1f0a389392a12dbebbd",
-        "bytes": 128036,
-        "gzipBytes": 25328,
-        "triangles": 1668,
-        "cpuBytes": 124200,
-        "gpuBytes": 124200,
+        "hash": "sha256:9541278cf7279c7f30e504eb3cbcc06195d264f71eb39e2c30fc168866f41c7c",
+        "bytes": 134256,
+        "gzipBytes": 26570,
+        "triangles": 1748,
+        "cpuBytes": 130440,
+        "gpuBytes": 130440,
         "errorMeters": 0.03,
         "drawCalls": 3
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:4ff0a170ecc5c918f27cc868fe53cb4f6128fc9c86f666e53f3f33e02d07fad4",
-        "bytes": 171816,
-        "gzipBytes": 34753,
-        "triangles": 2304,
-        "cpuBytes": 167976,
-        "gpuBytes": 167976,
+        "hash": "sha256:f82603975c83f915a5e9dd0e045bae6fe64ddc2cc8cb332f1e20635b3cd7adde",
+        "bytes": 181784,
+        "gzipBytes": 36943,
+        "triangles": 2432,
+        "cpuBytes": 177960,
+        "gpuBytes": 177960,
         "errorMeters": 0.001,
         "drawCalls": 3
       }
     ]
   },
   "validation": {
-    "completed": true,
     "exactSourceRegeneration": true,
-    "assetInspectVerified": true,
+    "runtimeImportVerified": true,
     "mediumFiAudit": "passed without findings",
-    "currentFramesInspected": 37,
     "activePlacement": "auger-surface-detector",
-    "storyAnnotation": "linked-and-repeat-verified",
-    "sceneValidation": true,
-    "simulationTicks": 30,
-    "stateHash": "sha256:4c0e8dcfee95158476dbd09a59ae4ab8b58fe1df6c1e6ff5147211da7a193820",
-    "sharedCaptureScope": "One full reusable detector asset;1638 individual operator station placements selected by2018-08-31 event-active records. Whole observatory collection remains unfinished; individual fluorescence/HEAT buildings still required.",
-    "viewingDate": "2018-08-31",
-    "historicalDatePlacementVerified": true,
-    "storySyncGroup": "auger-surface-detector",
-    "storySyncChanged": 1,
-    "storyRepeatChanged": 0,
-    "storyIntegrityVerified": true,
-    "originalFieldViewsInspected": 1
+    "portableReplayStateHash": "sha256:4c0e8dcfee95158476dbd09a59ae4ab8b58fe1df6c1e6ff5147211da7a193820",
+    "currentFramesInspected": 37,
+    "geometry": [
+      {
+        "name": "source",
+        "hash": "sha256:c7f7e98209ff88f56482ae7c61b40080ab4d25cdc41997c9502a418acabb98a4",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 2
+      },
+      {
+        "name": "import",
+        "hash": "sha256:92143841c7a5437c532ea432c1b1c24167c4b0e76915dd9d3ac088cb04dc2c0a",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 2
+      },
+      {
+        "name": "skyline",
+        "hash": "sha256:4475a43d01bd20a425b52db7e4364e64a68d918bb660f5ccf3360a13be60d0fe",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      },
+      {
+        "name": "district",
+        "hash": "sha256:08f9eb6cca485bbe071b36516bbb0d321987bce244d78ce4f42d599f141c086a",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      },
+      {
+        "name": "street",
+        "hash": "sha256:9541278cf7279c7f30e504eb3cbcc06195d264f71eb39e2c30fc168866f41c7c",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      },
+      {
+        "name": "closeup",
+        "hash": "sha256:f82603975c83f915a5e9dd0e045bae6fe64ddc2cc8cb332f1e20635b3cd7adde",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedImages": 0
+      }
+    ],
+    "sourceGeometryReviewHash": "sha256:9045707a23b4431c0d2e1b4cd3a6277594315b38602897e75f6bcb71cb96736c"
   },
   "limitations": [
     "Whole pre-upgrade3.6m rotomolded tank with curved shoulder/top, three raised service hatches, aluminium electronics cover, two solar panels/brackets, mast/radio/GPS, shaded battery box/conduit and lifting/support lugs. Dimensions of small components/pose/orientation estimates. All imagery unused. This equipment asset cannot complete the whole observatory collection.",
@@ -197,6 +410,53 @@
     "Original reference station101 UTM coordinate retained and converted WGS84/UTM19South. Independent256m129x129field16641heights/2rawtiles, datum1376.3824m/range1372.8427..1378.2142m frozen before floor/sections/geometry. Bottom.1m/bodytop1.65m/masttop4.1m fixed once afterward; no field/floor/section refit or surveyed ground claim. Operator station altitude1403.75m is NOT used to refit provider terrain.",
     "1638 event-active station records on2018-08-31 retained as distinct actual operator IDs/coordinates. First/last event times are not installation/removal dates, nominal1660 census is not fabricated. Not claimed exhaustive physical installation inventory; no per-station equipment variant/orientation survey. Parent remains unfinished until FD houses/HEAT/other intrinsic scope resolved.",
     "One equipment asset with independent geographic instances, no composite array GLB or centroid placement. Pre-upgrade common equipment, no later scintillator/radio upgrade silently added. Original maps and paper figures unused; written facts only.",
-    "Four detail levels retain full shell/hatches/electronics cover/two panels/mast/battery box; curvature, solar cell grooves, aerial rods/lugs simplify at distance. Illustrative assembly orientation estimated, no functional detector/RFI behavior or internal water/PMT electronics simulation."
-  ]
+    "Four detail levels retain full shell/hatches/electronics cover/two panels/mast/battery box; curvature, solar cell grooves, aerial rods/lugs simplify at distance. Illustrative assembly orientation estimated, no functional detector/RFI behavior or internal water/PMT electronics simulation.",
+    "Grounding was corrected locally with an estimated inset base reaching nominal grade. The original shell dimensions above the contact geometry, one representative model, the archived terrain and all instance transforms remain in scope. Actual terrain contact and variant remain approximate for each station."
+  ],
+  "sourceReview": {
+    "reviewedOn": "2026-12-17",
+    "references": [
+      {
+        "title": "Pierre Auger Observatory Open Data, release 3 auxiliary station inventory",
+        "author": "Pierre Auger Collaboration",
+        "url": "https://opendata.auger.org/data.php/catalog/catalog/releases/3/auxiliary/about.php",
+        "allowedUse": "CC BY-SA 4.0, release DOI 10.5281/zenodo.10488964",
+        "rightsUrl": "https://publikationen.bibliothek.kit.edu/1000169474",
+        "usage": "Numerical station positions and event-active records. Event timestamps describe released data coverage."
+      },
+      {
+        "title": "The Surface Detector System of the Pierre Auger Observatory",
+        "author": "I. Allekotte et al., Pierre Auger Collaboration",
+        "url": "https://arxiv.org/abs/0712.2832",
+        "allowedUse": "Published numerical and written deployment facts only",
+        "usage": "Sections 7.2 and 7.3 describe placing the tank on prepared ground leveled to within 3 cm, orienting the solar panel north and installing the battery case on the south side. This supports closing the modeled base at nominal ground grade."
+      },
+      {
+        "title": "Pierre Auger Observatory Detector Components",
+        "author": "Tobias Winchen",
+        "date": "2011-03-09",
+        "url": "https://commons.wikimedia.org/wiki/File:PierreAugerObservatory_DetectorComponents.jpg",
+        "rightsUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "allowedUse": "CC BY-SA 3.0",
+        "usage": "Direct visual comparison of a period tank with the pre-upgrade equipment family. The sandy shell, rounded shoulders, slim mast and angled solar hardware establish the family palette and broad form."
+      },
+      {
+        "title": "View of the Pierre Auger Observatory near Cerro Los Leones",
+        "author": "Tobias Schulz",
+        "date": "2024-11-12",
+        "url": "https://commons.wikimedia.org/wiki/File:PierreAugerObservaty-LosLeones-DS-FD-LIDAR.jpg",
+        "rightsUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "allowedUse": "CC BY-SA 4.0",
+        "usage": "Direct visual family comparison. The pale buff cylinder, dark solar face and light frame remain recognizable. The prominent circular antenna frame is a later photographed configuration; station 101 identification is unsupported."
+      },
+      {
+        "title": "Mapzen/Terrarium elevation dataset, Argentina land tiles",
+        "author": "Mapzen / Tilezen; original NASA and USGS SRTM elevation data",
+        "url": "https://github.com/tilezen/joerd/blob/master/docs/data-sources.md#what-is-sourced-at-what-zooms",
+        "rightsUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "allowedUse": "Public-domain SRTM source elevation",
+        "usage": "Review of the existing source-local heightfield assembled from attributed tiles. Delivered zoom-15 pixel spacing oversamples the nominal 30 m source terrain."
+      }
+    ]
+  }
 }

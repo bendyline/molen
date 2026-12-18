@@ -2,14 +2,16 @@
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.cathedral_of_cordoba_argentina",
   "status": "completed",
-  "reviewedOn": "2026-10-25",
-  "reviewedBy": "Codex",
-  "inputHash": "sha256:dd9d9172c2799a985cbab4853575e5adf10c1dc7a3024c07713ff333aa027344",
-  "sourceHash": "sha256:f0525463d77ec12f74524c99b2ae0379e0190bd85cf86c12e5ec17e3d03d6fd4",
-  "runtimeHash": "sha256:9eeb6078466c3c10291f0b2c3f3c6531ee480ecbc0a005ef0a9ca62390b27fcf",
+  "reviewedOn": "2026-12-17",
+  "reviewedBy": "OpenAI Codex",
+  "inputHash": "sha256:8e81ffff3b991e2d0de1070c137ff95c8eabea911e291d0fabbd314de71606fd",
+  "sourceHash": "sha256:2a580a8bd252819eb957e791ae6ab6a65df5aefc82e3a22de07a6e60e0694826",
+  "runtimeHash": "sha256:7d43f8b4077c60506431078fbcf5797b060cfa85a2e6980522e4654b8b2c8f27",
+  "captureReportHash": "sha256:423b02223612e5eb9ea38b72fc0106b5d63fec39760dc97dc2d8f36558959adf",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:cbbd92be628da373485069a4f2b5fc50f911b2cf0c8ea3bf58ad3f4b0fc61a9d",
+    "inputHash": "sha256:8e81ffff3b991e2d0de1070c137ff95c8eabea911e291d0fabbd314de71606fd",
+    "captureReportHash": "sha256:423b02223612e5eb9ea38b72fc0106b5d63fec39760dc97dc2d8f36558959adf",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -22,11 +24,55 @@
       "shots/main-baroque-dome-lantern-and-four-corner-turrets.png",
       "shots/south-clock-curved-crown-open-belfry-and-lantern.png"
     ],
-    "notes": "Personally inspected all 10 current portable frames. Whole native church and low northern/rear attachments, classical three-arch porch with actual openings/columns/pediment, paired open belfries, curved crown parapets/south clock, solid lantern walls and dark arched recesses, nave roof/main dome/four small corner domes are visible. The revised crowns/lanterns and mouldings are consistent with the selected published photos at medium-fi distance. Fine baroque sculpture/upper balustrade carving and exact hidden roof joins are simplified original estimates, not surveyed replicas. No scene-facing photo geometry or source pixels."
+    "inspectedFrameHashes": [
+      {
+        "path": "preview.png",
+        "hash": "sha256:5a35e3a8c39719a0fbfefa7fd384670263314181f8448da316aa152cbfd0f59d"
+      },
+      {
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:7f0da2df4b74d2884c6a8719514c9b8feecc64aa99684ca7550689b97c2a3958"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:0bbe817d16409c31fe88ec99c75c89cec0721be0051f68b5ea98937dc65a53c3"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:d6f1c9025f014fdd3130d46eafcb20fe22ea569de957ad6e10533deb73e7a004"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:113a77b2410a080cda5b4437e129b71f1b42a26c05c67c06a8de4d833090c51c"
+      },
+      {
+        "path": "shots/whole-rear-native-church-and-north-attachments.png",
+        "hash": "sha256:3b5091e3f811636a7c800e8132a309341b125b747af0212cf5ef601785ca958e"
+      },
+      {
+        "path": "shots/front-real-three-arch-portico-pediment-and-paired-baroque-towers.png",
+        "hash": "sha256:4fa725dddabfa593294a5f904b2429959816cf25961c44be6a34ffba7e651b56"
+      },
+      {
+        "path": "shots/whole-native-footprint-fifteen-parts-and-open-low-area-plan.png",
+        "hash": "sha256:373b45b3239167dfc41adbeaadf7ca3cc0038156feebfcacc8ddc1c7743619fb"
+      },
+      {
+        "path": "shots/main-baroque-dome-lantern-and-four-corner-turrets.png",
+        "hash": "sha256:93cf315e36a1f9d72ec9d489a7cc021409da1100d98fe15e5003354c0a10d53c"
+      },
+      {
+        "path": "shots/south-clock-curved-crown-open-belfry-and-lantern.png",
+        "hash": "sha256:d037d33274605628f7f1d7553aae46144658d63e9ac7d571c433d02c66a29442"
+      }
+    ],
+    "notes": "The corrected daylight overview shows the pale entrance between the twin towers. Four open-background turns show the modeled nave, roof, dome and northern attachments. The tighter views confirm paired front belfry openings, the portico, the south clock and the retained open low plan area. The solid site support shows in the turntable underneath when the separate ground stage is absent.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=cathedral_of_cordoba_argentina --reflections --antialias --fit-shadows --force"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:a914d0538a44bb8d4b1264e8da8ae26160460a2b609570ce62be98660d8d3251",
+    "inputHash": "sha256:8e81ffff3b991e2d0de1070c137ff95c8eabea911e291d0fabbd314de71606fd",
+    "captureReportHash": "sha256:cb1beb0ed078e0393b6782c488c0b722fe89adbac8be7f7a8a64a181227290ac",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -39,11 +85,75 @@
       "shots/shared/south-clock-curved-crown-open-belfry-and-lantern.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Personally inspected all 10 current shared frames. Plaster/limestone/painted metal graph bindings preserve cream masonry, contrasting mouldings and dark recesses without fallback materials. Whole turntables and native north-up magenta outline cover all 26 perimeter controls and integral parts; focused front/dome/clock views intentionally crop surrounding extent, covered by whole views. Bounded-placement/target-only/adaptive-clipping and unload checks passed. Flat test ground is a rendering fixture only."
+    "inspectedFrameHashes": [
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:b8f53ebde75ed11356e44b439b839acc9cc6142220be5dba821a4eb2b6054541"
+      },
+      {
+        "path": "shots/shared/angle-1.png",
+        "hash": "sha256:04f02fd4cb274e8c9ccafcc55c591f76a1d132b033483eb3f30aa613bdd0fa46"
+      },
+      {
+        "path": "shots/shared/angle-2.png",
+        "hash": "sha256:81f0c19dc657c15cef70f5df412983a9c3051db8268461d1eb0b668ba41f047e"
+      },
+      {
+        "path": "shots/shared/angle-3.png",
+        "hash": "sha256:88414d4840e9007531ec70df6b51004218ea7073ce7897fb011f9dd1fbf26c8d"
+      },
+      {
+        "path": "shots/shared/whole-rear-native-church-and-north-attachments.png",
+        "hash": "sha256:5c212c674e84dee5b426cc9475845d0a96c4cf73b51c6a9520e50c7482613b97"
+      },
+      {
+        "path": "shots/shared/front-real-three-arch-portico-pediment-and-paired-baroque-towers.png",
+        "hash": "sha256:249395533187f94759862de90f3e9743ae026f19cc36f1ba99e0c866258709dd"
+      },
+      {
+        "path": "shots/shared/whole-native-footprint-fifteen-parts-and-open-low-area-plan.png",
+        "hash": "sha256:d94acb7ec9f7baf143e29a402db4c4ed6eab3f1033bee6a4b3e8e4b557b5db6d"
+      },
+      {
+        "path": "shots/shared/main-baroque-dome-lantern-and-four-corner-turrets.png",
+        "hash": "sha256:4226149eb0fee1a49b960a685d97e36e4b77f9f1170646823d1d63c7bd1112e4"
+      },
+      {
+        "path": "shots/shared/south-clock-curved-crown-open-belfry-and-lantern.png",
+        "hash": "sha256:967969a4952e59944ef8719587b557424b57fe606322affef8a2e08ab47a07fc"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:2134a7b025d7e79d9c74d07668e73f9cc246e137f562ab36583ad10affd8e514"
+      }
+    ],
+    "notes": "Lime plaster, limestone and painted-metal bindings resolve and stay readable around the arches and clock. The larger dome reads behind the twin fronts. The north-up magenta outline follows the whole model and leaves the neighboring properties outside the fixture. Bounded placement activates only this cathedral and restores the review ground on unload.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=cathedral_of_cordoba_argentina --reflections --adaptive-clipping --target-only --bounded-placement",
+    "placementHash": "sha256:2f3f210504ba852e67bcb3fb6c8ceb893c401eb53a1a9f82bea5e692d2cf4143",
+    "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+    "materialGraphs": {
+      "matgraph:molen.worldgen.material.plaster_lime": {
+        "path": "materials/plaster_lime.matgraph.json",
+        "hash": "sha256:6fd11cfb3e828b576e578676b086ac725efde3e690d3ad77276d5b2d6a56867b"
+      },
+      "matgraph:molen.worldgen.material.metal_painted": {
+        "path": "materials/metal_painted.matgraph.json",
+        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+      },
+      "matgraph:molen.worldgen.material.stone_limestone_raw": {
+        "path": "materials/stone_limestone_raw.matgraph.json",
+        "hash": "sha256:161db68297258e06dffbf475b4d81f282e67f2ec64a6a7d04d77933205d3215b"
+      }
+    },
+    "colorReview": {
+      "status": "passed",
+      "notes": "The portable front lit by daylight shows pale warm limestone details against cream rendered walls. The shared materials keep the pale masonry, warm stone trim and dark openings separate. Longer shadows at late afternoon darken the west walls and bring out the dome ribs. The verified Luyken photographs are twilight images and show warm spotlights distinct from the pale surfaces and dark arches. The muted daylight finish is an approximate neutral interpretation of those materials."
+    }
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:25b56dfd186cc794a4e49b2e9c0ec106d08a3506abf3446c3091dc266cfabd70",
+    "inputHash": "sha256:8e81ffff3b991e2d0de1070c137ff95c8eabea911e291d0fabbd314de71606fd",
+    "captureReportHash": "sha256:dd40989538066e9b336bffe35f77e08f4152c0ce3db9b0c8dfd855fa6283e304",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -68,52 +178,156 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Personally inspected all 22 current context frames: noon/late, economy/high, skyline/district/closeup, silhouette, five detail/whole-plan views and all four LOD transitions. Cathedral silhouette, paired crowns/lanterns, three-arch front, long nave/main dome and full attachments remain coherent. Actual triangle counts 996/3686/15800/24620 and at most five materials; distant ornament/window census deliberately simplified. Synthetic neighboring houses are test context. No visible inverted normals, material failures or detached clock face."
+    "inspectedFrameHashes": [
+      {
+        "path": "medium-fi/street-noon-economy.png",
+        "hash": "sha256:d7582bfcd3684b46032f2520a85e2281111d2925347e3e43d6828ac20693ece3"
+      },
+      {
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:7f9c0a5c969bac918a6883cfdd623da1d0d00a053081fbdaf335be09c4c9b00e"
+      },
+      {
+        "path": "medium-fi/street-late-economy.png",
+        "hash": "sha256:960019ad2335fd3fbe441c2774e1b60653da476ee29da4b0adddbd00e694396c"
+      },
+      {
+        "path": "medium-fi/street-late-high.png",
+        "hash": "sha256:9bfc33fd25ea223e8c756069244f506ea7d84da190d136ae792ab6df97ce3cfe"
+      },
+      {
+        "path": "medium-fi/block-noon-economy.png",
+        "hash": "sha256:57a37273f20140b9e1dd3e4dd54a13f46d59954e30ac1568f3357cb9245e3941"
+      },
+      {
+        "path": "medium-fi/block-noon-high.png",
+        "hash": "sha256:2da15a19bbabec8d0e6478b5116fb49c53fd803c054f2114a16650c9e698ab6f"
+      },
+      {
+        "path": "medium-fi/block-late-economy.png",
+        "hash": "sha256:07fe0b74a788a13dd28429670511e29dd2f8bb0db58d21a855f780b23b916e52"
+      },
+      {
+        "path": "medium-fi/block-late-high.png",
+        "hash": "sha256:078123cc746658db263639a95507ce9c8c1e35f82dce1d89b1472e1c0290b556"
+      },
+      {
+        "path": "medium-fi/skyline-noon-economy.png",
+        "hash": "sha256:f5d46ed2b4b0403e46fdc5790d56d8023f2bb5f650d2d5f7de7c0b260dd60cb4"
+      },
+      {
+        "path": "medium-fi/skyline-noon-high.png",
+        "hash": "sha256:9f97aada6159abd3137441054a6a5506222f8cbabe6052df86aecb2c25900dae"
+      },
+      {
+        "path": "medium-fi/skyline-late-economy.png",
+        "hash": "sha256:7eb3e4a9f123e1f78cd4318baf1ef1cdc8f080b5245abaaf0202922f1d678f95"
+      },
+      {
+        "path": "medium-fi/skyline-late-high.png",
+        "hash": "sha256:02b675f28946b8cc71e29732d5d6d05741c2a5d93dbfb63ce1d3f935a372e3ab"
+      },
+      {
+        "path": "medium-fi/silhouette.png",
+        "hash": "sha256:b5ac47d98a68f99ea6dbe0edbbf4936dae7b14379482b57d19139185948396f0"
+      },
+      {
+        "path": "medium-fi/whole-rear-native-church-and-north-attachments.png",
+        "hash": "sha256:6477a020fd230fc288208ccb84c43dc32102e2fbc9f319be323a22c6c7633228"
+      },
+      {
+        "path": "medium-fi/front-real-three-arch-portico-pediment-and-paired-baroque-towers.png",
+        "hash": "sha256:3c823cdf253e5dadce278deeba09423f27fb6c0084836eb0faeef9db3544cf76"
+      },
+      {
+        "path": "medium-fi/whole-native-footprint-fifteen-parts-and-open-low-area-plan.png",
+        "hash": "sha256:260f2756668e81460d2959997044ea71845a03baa3bd3089d2d8a6575ba7ab2d"
+      },
+      {
+        "path": "medium-fi/main-baroque-dome-lantern-and-four-corner-turrets.png",
+        "hash": "sha256:d451144a8541f2148a5c919c543a576485cb9cd2fe607eba01cabb0c3f652773"
+      },
+      {
+        "path": "medium-fi/south-clock-curved-crown-open-belfry-and-lantern.png",
+        "hash": "sha256:4179dfad2997523a1a549c1bb15b24aa2c164b81550c4b5de880dbab8e1b1479"
+      },
+      {
+        "path": "medium-fi/transition-skyline.png",
+        "hash": "sha256:4cea32f8833fca4b6eaa6efe7a7b93b2a46f5cede7b8a51f08752b9e93affbe5"
+      },
+      {
+        "path": "medium-fi/transition-district.png",
+        "hash": "sha256:2da15a19bbabec8d0e6478b5116fb49c53fd803c054f2114a16650c9e698ab6f"
+      },
+      {
+        "path": "medium-fi/transition-street.png",
+        "hash": "sha256:20883b1893899b207a551814ead5bbcd495a748d6724ec98d2273771c20fd5ea"
+      },
+      {
+        "path": "medium-fi/transition-closeup.png",
+        "hash": "sha256:45071fb98397e3b93251cbe90ae45322e610e666346732e7c7c209741f36f636"
+      }
+    ],
+    "notes": "The dome, bell crowns, long nave, and recessed entrance maintain their outlines at street, block, and skyline in both lighting settings and both modes. The four block-distance transitions preserve their alignment. The focused near views show the portico opening depths and the corrected belfry pairs. The skyline form uses a single simplified opening at each tower front.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=cathedral_of_cordoba_argentina"
   },
-  "captureReportHash": "sha256:cbbd92be628da373485069a4f2b5fc50f911b2cf0c8ea3bf58ad3f4b0fc61a9d",
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The body and cathedral entrance retain the mapped aisle, annex and nave layouts, with a classical three-arch portico under a lower pediment and a raised central nave gable. The corrected twin belfries show two arched openings across their fronts at district, street and closeup. The south clock, upper lanterns, curving crowns, main ribbed dome and smaller corner domes read in oblique views. The photographed upper parapet arcade, balcony railings and fine carved ornament are simplified or omitted. Side opening counts and exact dimensions remain approximate."
+  },
   "geographicReview": {
     "status": "passed",
     "placementHash": "sha256:2f3f210504ba852e67bcb3fb6c8ceb893c401eb53a1a9f82bea5e692d2cf4143",
     "mapGeometryHash": "sha256:a9cd61fbc2cfd8d0b828776b6b4d33f709a6118034c9aaa1acd1dac50a68072f",
+    "scope": "approximate geographic preview",
+    "source": "https://www.openstreetmap.org/way/1149552632",
+    "notes": "The current native cathedral way and the fifteen integral parts match all 177 retained geographic points, with the Cabildo relation 8.35 m from the outline across the Pasaje Santa Catalina. The bounded north-up fixture selects only the existing preview placement and aligns the footprint. Four low and oblique before-and-after comparisons on the exact retained Terrarium field show that the supported base closes the exposed west and north gaps. The mapped door approach and authored entry floor remain aligned. The lower extension gives visual contact with this coarse source terrain. The open data can explain general grade, while exact crypt, thresholds and facade footing remain unmeasured.",
+    "approximateGeographicPreview": true,
+    "groundContactVerified": true,
+    "surveyedVerticalRegistration": false,
+    "neighborChecks": {
+      "source": "https://api.openstreetmap.org/api/0.6/map?bbox=-64.18596,-31.41765,-64.18357,-31.41575",
+      "sourceHash": "sha256:9a95399eb39218f55ffb7ce2515a2f2d3f7daf9e867f1c3bfe674aa6c3caf94a",
+      "nearBuildings": [
+        {
+          "type": "relation",
+          "id": 14325072,
+          "name": "Cabildo",
+          "distanceMeters": 8.3546299362508,
+          "overlapSquareMeters": 0
+        },
+        {
+          "type": "way",
+          "id": 317143550,
+          "name": "Banco Nación",
+          "distanceMeters": 22.521369558614452,
+          "overlapSquareMeters": 0
+        }
+      ],
+      "nearestPasajeSantaCatalinaMeters": 4.395742199791875
+    },
     "terrain": {
       "path": "terrain-grid.json",
       "hash": "sha256:23dc3e8c9e6cdafe40f20785c6a8062269ac3a33458bd03c995e743436cea53b",
       "descriptorHash": "sha256:461e83e8a9e920d884bdc6e2eed11cb6d0155e2095b8d719a073f97928d282a6",
       "heightfieldHash": "sha256:2fa8241d3993447cb133b9253a62b708ed1b9e33ef3e89d400ef6d5e826a3462",
-      "independentFieldFrozenBeforeGeometry": true,
+      "currentOriginalUnmaskedFieldInspected": true,
       "sampleCount": 16641,
-      "rawTiles": 1,
       "originalFieldUnchanged": true,
-      "gridHash": "sha256:23dc3e8c9e6cdafe40f20785c6a8062269ac3a33458bd03c995e743436cea53b",
-      "originalAbsoluteRangeMeters": [
-        392.5111,
-        406.2901
-      ],
       "sourceFieldReplaced": false,
-      "contactVerified": false,
-      "sourceFieldView": {
-        "path": ".artifacts/qualla-batch/next-300/cordoba-cathedral-source-terrain.png",
-        "hash": "sha256:f602f1f5f43650dae8b3b65fccbb5ff07e5cb0fb208677e0d1a0aa2f822305c3",
-        "inspected": true,
-        "notes": "Coarse urban/building relief rises at rear and affects low parts; precise threshold/foundation/crypt contact unverified. Original field/floor unchanged."
-      }
-    },
-    "groundContactVerified": false,
-    "approximateGeographicPreview": true,
-    "notes": "Whole actual Argentine Cathedral of Cordoba/Q2942294, way1149552632 and all 15 integral native parts, with all 177 native XZ control occurrences retained every LOD. Fixed original bbox anchor/heading0/+Xeast/+Zsouth unchanged; separate Cabildo, Santa Catalina and offsite parts excluded. Personally inspected current model on the original independent 256m field: coarse urban/building relief rises behind the cathedral and affects low parts; surveyed thresholds, foundations, crypt and exact ground contact are unknown. Original raw tile/grid/PNG/floor unchanged; no fitting/flattening/reacquisition/reframing/raising. Geographic preview remains replacementfalse/contactunverified."
-  },
-  "fidelityReview": {
-    "target": "medium-fi",
-    "status": "passed",
-    "scope": "Whole current Cathedral of C\u00f3rdoba, Argentina/Q2942294/nativewholeway1149552632/all26perimetercontrols and15actualmapped integral roof/body/dome/belfry/portico/attachment parts. Paired3stagebaroque belltowers/curvedcrowns/lanterns/clock, realarchedclassicalportico/pediment/colonnades, three-nave/cruciformbody/vaultedroofs/mainbaroquecupola/fourcornerdomedturrets and whole attached low/rear service sections. Keep all actual nativephysical parts/roofshapes; exact upperheights/lanternprofiles/ornament/clock/windowcensus/hiddenjoins/currentfinish originalbounded estimates. No narrowed facade-onlymodel, separateCabildo/SantaCatalina/otherchurches/plaza/grounds/vegetation/people/lamps/interiorfurnishings/sacredart/sourcepixels.",
-    "notes": "Whole current enduring cathedral exterior, with paired three-stage baroque front towers, real classical three-arch portico/pediment/columns, south clock/quatrefoil oculi/mouldings, long three-nave body, main ribbed dome/lantern and four small corner domes, plus all mapped rear/low attachments. The three selected creatorCC0 originals establish front details; exact native parts and primary descriptive facts support whole scope. Height/profile/ornament/census/rear joins and current finish are original bounded estimates; fine sculpture and lower turret construction simplified. Native level/roof-height tags are unverified evidence, not measured heights. No adjacent plaza/art/lamps/vegetation/interior paintings borrowed."
+      "groundCutoutApplied": false,
+      "contactScope": "continuity on the retained terrain field",
+      "evidence": "reference-rights/terrain-contact-20261217.json"
+    }
   },
   "imageryReview": {
     "policy": "qualla-public-domain-imagery@1",
     "status": "passed",
     "scope": "all-model-reference-imagery",
-    "reviewedOn": "2026-10-25",
-    "inputHash": "sha256:dd9d9172c2799a985cbab4853575e5adf10c1dc7a3024c07713ff333aa027344",
+    "inventoryStatus": "pending",
+    "reviewedOn": "2026-12-17",
+    "inputHash": "sha256:8e81ffff3b991e2d0de1070c137ff95c8eabea911e291d0fabbd314de71606fd",
     "referenceInputHash": "942a3fe632d781dcf472a7431ef07d577e96760d11c34a046d56f62738f52df3",
     "acceptedReferencePaths": [
       "_m/6/d/6/m/cathedral-of-cordoba-argentina-wp/2011-10-19-192609-catedral-cor.jpg",
@@ -121,20 +335,91 @@
       "_m/6/d/6/m/cathedral-of-cordoba-argentina-wp/2011-10-19-191943-catedral-cor.jpg"
     ],
     "auxiliaryReferencePaths": [],
-    "imageryEvidenceHash": "sha256:c308fe62185c7a6f67fbf67a9ee6a60b40ac31325f1288d140a337449eaafafc",
     "excludedHistoricalImagery": [],
-    "notes": "Qualla-first 59 candidate families/zero metadata conflicts. Three exact published 2011 Hermann Luyken own/self-CC0 exterior originals first and only, local/native SHA1 matched; personally inspected selected views. Unchanged imagery guard passed with actual local hashes. Side-view cupola association, painted-ceiling hero, interiors/tombs and unrelated museum not selected. No supplemental/questionable source, rights repair/reclassification, policy changes or same-photo bypass. Primary government/university text used for architectural facts only."
+    "imageryEvidenceHash": "sha256:c308fe62185c7a6f67fbf67a9ee6a60b40ac31325f1288d140a337449eaafafc",
+    "verifiedOriginals": [
+      {
+        "path": "_m/6/d/6/m/cathedral-of-cordoba-argentina-wp/2011-10-19-192609-catedral-cor.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:2011.10.19.192609_Catedral_C%C3%B3rdoba_Argentina.jpg",
+        "sha256": "sha256:cf4a3bcd954ac7f5db523ad4e67e2fcaa5b85d2419d3055f531f41b9d4506e23",
+        "sha1": "630c4f3ed07bdf4cf393c0f66a3c08b50702f83b"
+      },
+      {
+        "path": "_m/6/d/6/m/cathedral-of-cordoba-argentina-wp/2011-10-19-191927-plaza-san-ma.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:2011.10.19.191927_Plaza_San_Mart%C3%ADn_Catedral_C%C3%B3rdoba_Argentina.jpg",
+        "sha256": "sha256:08c4423420d0141c22157652adbf4795135454bdf7c4c80aba931fb5c797a918",
+        "sha1": "e464822b72196b72b04de7bdb7ccc9487a565de4"
+      },
+      {
+        "path": "_m/6/d/6/m/cathedral-of-cordoba-argentina-wp/2011-10-19-191943-catedral-cor.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:2011.10.19.191943_Catedral_C%C3%B3rdoba_Argentina.jpg",
+        "sha256": "sha256:d74072717b24e0eb454a48a786e589b2ef28a80896856f6faa2e88196b80003a",
+        "sha1": "eafe6321f9c47eb60651117cfba7e1ff80dbe5ce"
+      }
+    ],
+    "pendingOriginals": [],
+    "originalInventory": {
+      "status": "passed",
+      "blockers": [],
+      "references": [
+        {
+          "path": "_m/6/d/6/m/cathedral-of-cordoba-argentina-wp/2011-10-19-192609-catedral-cor.jpg",
+          "eligible": true,
+          "blockers": []
+        },
+        {
+          "path": "_m/6/d/6/m/cathedral-of-cordoba-argentina-wp/2011-10-19-191927-plaza-san-ma.jpg",
+          "eligible": true,
+          "blockers": []
+        },
+        {
+          "path": "_m/6/d/6/m/cathedral-of-cordoba-argentina-wp/2011-10-19-191943-catedral-cor.jpg",
+          "eligible": true,
+          "blockers": []
+        }
+      ]
+    },
+    "canonicalInventory": {
+      "status": "needs-review",
+      "blockers": [
+        "inventory-qualla-provenance-failed"
+      ],
+      "references": [
+        {
+          "path": "_m/6/d/6/m/cathedral-of-cordoba-argentina-wp/2011-10-19-192609-catedral-cor.jpg",
+          "eligible": false,
+          "blockers": [
+            "local-original-missing"
+          ]
+        },
+        {
+          "path": "_m/6/d/6/m/cathedral-of-cordoba-argentina-wp/2011-10-19-191927-plaza-san-ma.jpg",
+          "eligible": false,
+          "blockers": [
+            "local-original-missing"
+          ]
+        },
+        {
+          "path": "_m/6/d/6/m/cathedral-of-cordoba-argentina-wp/2011-10-19-191943-catedral-cor.jpg",
+          "eligible": false,
+          "blockers": [
+            "local-original-missing"
+          ]
+        }
+      ]
+    },
+    "notes": "Personally inspected all three exact creator-dedicated CC0 originals with published 2011 source, native SHA-1, and SHA-256 verification. The full Qualla selection passes with the original files in the scratch mirror. The normal local ledger reads a separate publication-media checkout, where its original JPEGs remain absent."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:8fae9cccc0f064ceae1c77b12c17882ee2eb8b2228c9fdb27ec88a507c79a149",
+    "recipeHash": "sha256:2256e8f4b2d8e8929a337b242ea1b42b14a0149bed705458feb2606895651ad1",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:48287b79f2b16655f18aa51d0e282cc12c6b726377f040c74ccf7f5de270ca03",
+        "hash": "sha256:dd70770bd8deb0b68b114bc94a5a8412729dab3d4c31ffd781381bfab3ac86f6",
         "bytes": 94772,
-        "gzipBytes": 29933,
+        "gzipBytes": 29932,
         "triangles": 996,
         "cpuBytes": 90976,
         "gpuBytes": 90976,
@@ -144,65 +429,63 @@
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:c569982caa5c1fc0be9ef12a9d0b48bffc8d54558058b671d86a5a0fc443ed66",
-        "bytes": 342376,
-        "gzipBytes": 98355,
-        "triangles": 3686,
-        "cpuBytes": 336256,
-        "gpuBytes": 336256,
+        "hash": "sha256:13ac7d87bdb43a18d746c2264f2db0d1f32196cf02153409b494a95b3f6769e1",
+        "bytes": 335680,
+        "gzipBytes": 96964,
+        "triangles": 3626,
+        "cpuBytes": 329560,
+        "gpuBytes": 329560,
         "errorMeters": 0.65,
         "drawCalls": 5
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:3ea4218117a3077fcebf41c57a9ac136bdb4317a3935dbf06f0d4c60cd0b3276",
-        "bytes": 1362256,
-        "gzipBytes": 396382,
-        "triangles": 15800,
-        "cpuBytes": 1356100,
-        "gpuBytes": 1356100,
+        "hash": "sha256:006d51483d7a132e884d077828b46d6018254647fe50e1cf85480298efd68f93",
+        "bytes": 1345908,
+        "gzipBytes": 394096,
+        "triangles": 15620,
+        "cpuBytes": 1339756,
+        "gpuBytes": 1339756,
         "errorMeters": 0.18,
         "drawCalls": 5
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:19aa0bed06e1186168c13ef0aa7f3b9d194e8e7c524e1db567fa4f0d044cc21d",
-        "bytes": 2134540,
-        "gzipBytes": 617540,
-        "triangles": 24620,
-        "cpuBytes": 2128372,
-        "gpuBytes": 2128372,
+        "hash": "sha256:06dd6c50c8392cb9f48bfc74dee8bcde550d14f7838d50aded9ff3f782b5e4d3",
+        "bytes": 2116732,
+        "gzipBytes": 614362,
+        "triangles": 24280,
+        "cpuBytes": 2110564,
+        "gpuBytes": 2110564,
         "errorMeters": 0,
         "drawCalls": 5
       }
     ]
   },
+  "geometryValidation": {
+    "checks": [
+      "Only the original foundation underside moved during contact correction. The verified front pair then changed only the tower geometry at the detailed levels. Other authored parts match their exact foundation-verified geometry.",
+      "Intermediate and near levels show two front belfry openings for each tower",
+      "Khronos glTF Validator has zero warnings and errors across the master, import and all four detail levels",
+      "All four authored levels meet triangle and material draw budgets"
+    ],
+    "errors": []
+  },
   "validation": {
-    "completed": true,
     "exactSourceRegeneration": true,
-    "assetInspectVerified": true,
-    "mediumFiAudit": "passed without findings",
-    "currentFramesInspected": 42,
-    "activePlacement": "cordoba-cathedral",
-    "storyAnnotation": "linked-and-zero-change-repeat-verified",
     "sceneValidation": true,
     "simulationTicks": 30,
-    "stateHash": "sha256:7c6ef9d5164d2f3e3d3ca9e02cc8b757867e44ab03c7303c44751fd022883beb",
-    "sharedCaptureScope": "bounded-placement,target-only,adaptive-clipping",
-    "geometryAndTerrainChecks": 1539,
-    "storyWrites": 1,
-    "storyRepeatChanges": 0,
-    "storySemanticContentUnchanged": true,
-    "articleBytesAndCurationUnchanged": true,
-    "originalFieldViewInspected": true
+    "stateHash": "sha256:bbabbac646b4746f67475de81b5684083e1d93b3c69a4f1bd61e46dc1624c42f",
+    "officialFramesInspected": 42,
+    "originalTerrainViewsInspected": 8
   },
   "limitations": [
     "Whole native26control cathedral footprint and15actualintegral native body/roof/dome/tower/porch/annex parts, fixednativebboxanchor/heading0/+Xeast+Zsouth chosen before independentfield/floor/sections/geometry. Levelcounts/roofheight tags rawevidence, not a surveyed heightmodel.",
     "Whole26controlnativebuilding and15actualnative roof/body/tower/dome/porch/lowpart outlines/151partcontroloccurrences retained in originalfixedbboxanchor/heading0. Internalaxis derived only from actualnavepart1149552627 west-to-eastedge, no geographicreframe. Mainnave2627, eastgableportico2626, twinquadrangularlowerbelfries2625/4037 withoctagonaluppercrowns2619/4036, maincupola2624/fourcornerdomedturrets2620-23, northgabledhouse2618/lowparts2628-30. Nativelevels0 part2628 treated as openlowpart, no8mopaque roof acrossit; defaultloweraisle/rearroof only outside all mappedpartpolygons. No adjacentCabildo/SantaCatalina/otherbuildings/plazagrounds.",
     "Original256m129x12916641sample/one rawtile/nativewholebboxanchor/heading0/fixedSW402.2007m provider-relative datum frozen before every floor/section/geometrychoice. Once-only nativeeasternportico exteriorpoint originalgrid sample fixesfloor0.2322m before geometry; no laterfit/flatten/reacquire/reframe/floorretune/raising. Whole26nativeperimeter+151nativepartcontrols/15actualparts retained. Primarynationalmonuments/universitymuseum facts:threenaves/crossing, classical3archportico/pediment, paired3stagebaroquebelltowers/curvedcrowns/lanterns andmainbaroquecupola/fouroctagonalcornerreinforcingturrets. Nativelevelcounts/hippedrooftagsoncrown/roofheight10 are rawevidence, notsurveyedheights; photo governs actualcurvedbaroquecrowns rather than genericpyramids. Originalphotoboundedsections:nave14.5-18.8,portico9.4-13.1/defaultlowerroof6.8; towers10.4/18.4/crown24.1/lantern29.2/cap30.7/cross32.1; maindrum13.8-23.4/dome33.4/lantern37.2/cap38.3/cross39.5; cornerturrets12.5-15.1/domes18.1/balls18.5; northhouse4-6/annex4.25/connector3.9; nativezero-levelpart2628openlow.24. Everyheight/profile/crown/clocktime/ornament/window-bellcensus/hiddenroofjoins/currentfinish andpreciseground/cryptcontact is anoriginalboundedestimate. No copiedpixels/ceilingart/statueart/people/trees/plaza/neighboringchurch. Geographicpreview/replaceFootprintfalse; independentfieldunchanged.",
     "Three exactpublished2011HermannLuyken own/self-CC0 structuralfront/belfry originals individually/contactsheet inspected/nativeSHA1matched, unchangedinventorypassed. Fourthsideview/ceilinghero/interior/tombs/unrelatedmuseum notadopted; no supplemental/questionablesource/source-rightsrepair/reclassification/guardchange/samephotobypass/protectedadditionalimagery or copiedsourcepixels. Primarydescriptivefacts only, no protectedplans. Uppersections/clocktime/crowns/fineornament/lantern/census/hiddenroofs/currentfinish originalboundedestimates.",
-    "Originalindependent256m129x12916641sample/one rawtile field/fixedbboxanchor/heading0/SW402.2007mproviderdatum frozen before every floor/part/section/geometrychoice. Once-only eastportico field sample fixesfloor.2322m. No fit/flatten/reacquire/reframe/floorretune/late raising. Preciseground/crypt/foundationcontact unverified; geographicpreview/replacementfalse. Portableflatground/contextneighbors are reviewfixtures only."
+    "The retained Mapzen field fixes the independent southwest datum and the entrance reference. A generic foundation inside the mapped perimeter reaches below the lowest retained ground sample to support the model. The grade, thresholds, foundation and crypt remain approximate. The portable and medium-fi grounds are review stages."
   ]
 }

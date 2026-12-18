@@ -6505,6 +6505,39 @@ Required: `kind`, `spec`
           ],
           "additionalProperties": false
         },
+        "guidedFlight": {
+          "description": "Fictional fixed-gear airplane with powered hover in place of wing physics.",
+          "type": "object",
+          "properties": {
+            "maxSpeed": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Full throttle speed in m/s."
+            },
+            "acceleration": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Speed change in m/s²."
+            },
+            "brakeDeceleration": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Ground and air braking in m/s²."
+            },
+            "hoverClimb": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Climb or descent speed from hover in m/s."
+            }
+          },
+          "required": [
+            "maxSpeed",
+            "acceleration",
+            "brakeDeceleration",
+            "hoverClimb"
+          ],
+          "additionalProperties": false
+        },
         "helicopter": {
           "description": "External helicopter setting.",
           "type": "object",

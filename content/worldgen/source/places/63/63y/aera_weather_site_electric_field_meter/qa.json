@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.aera_weather_site_electric_field_meter",
-  "status": "completed",
-  "reviewedOn": "2026-11-02",
-  "reviewedBy": "Codex",
-  "inputHash": "sha256:1eecabd96a7518a9b142422cf1cc31ab780494dce79a687e4886dcb18d597c6a",
+  "inputHash": "sha256:b79e77e92aaca0708b02cb6656303425130486d8889b8efe2b3be9a79e40723c",
   "sourceHash": "sha256:d348f4663ffed1853298981a3475dc4cd00d96c61c9841dda532649c7edbfac5",
   "runtimeHash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
+  "reviewedOn": "2026-12-17",
+  "captureReportHash": "sha256:e562a7b44ce84d805aab8990c2c15dfd76b481603682038feabbfb7aa76b90e4",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:7e16e3e931476bf1328780c01b6a3c1dc0e0167e8388fa4a5088402f86a34742",
+    "inputHash": "sha256:b79e77e92aaca0708b02cb6656303425130486d8889b8efe2b3be9a79e40723c",
+    "captureReportHash": "sha256:e562a7b44ce84d805aab8990c2c15dfd76b481603682038feabbfb7aa76b90e4",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -19,11 +19,43 @@
       "shots/whole-older-electric-field-meter-and-estimated-support.png",
       "shots/whole-meter-opposite-face-and-estimated-grounding.png"
     ],
-    "notes": "Personally inspected all7currentportableframes: complete closed sensor casing, downward plate, bracket, mast, estimated3leg stand/footplates/anchors and earth-rod connection. Entire opposite sides visible, no clipped sensor or inverted/open faces. Vertical sensor-body pose and support are explicit schematic estimates, not a photographic match."
+    "inspectedFrameHashes": [
+      {
+        "path": "preview.png",
+        "hash": "sha256:79e811c6002eb90de06efde461fa1326942675e9262506e70216414b55a022ea"
+      },
+      {
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:de3c12c6a2e6431645b232af395ecdeee5c1b4e7b8445362ff75ee2b8559cbb7"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:5e6ea1d5490a2139cdfea584ec285412e900ea698adbea9e3a77d4f37e48830c"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:0825474a4984e02051d417ed580f1ac4d7da6545cec61073cea4995537d03d8d"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:9d556c8826d272342a4306e8bc67cf4ff76ced02aef575d5e5471a39106bd214"
+      },
+      {
+        "path": "shots/whole-older-electric-field-meter-and-estimated-support.png",
+        "hash": "sha256:79e811c6002eb90de06efde461fa1326942675e9262506e70216414b55a022ea"
+      },
+      {
+        "path": "shots/whole-meter-opposite-face-and-estimated-grounding.png",
+        "hash": "sha256:b1f1886438860dcdfd2e8e3257fe8121babad6a037e07a684774bc9ee70fff4f"
+      }
+    ],
+    "notes": "Opened the lit preview, four turntables and both detail views. The narrow mast, three-legged stand, distinct casing and underside sensor face remain visible. The ungrounded turntables show all three square foundations and the small grounding lead. The fixture preview reads as a stand-alone instrument.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=aera_weather_site_electric_field_meter --reflections --antialias --fit-shadows"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:06ae2687dc3ee12b70bcedb446fd2454a93052d908b194f11b28db95a12b8fff",
+    "inputHash": "sha256:b79e77e92aaca0708b02cb6656303425130486d8889b8efe2b3be9a79e40723c",
+    "captureReportHash": "sha256:6fec0241183e58224d2ec9314877665d13f6161732036d5b03612801736ebe83",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -33,11 +65,63 @@
       "shots/shared/whole-meter-opposite-face-and-estimated-grounding.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Personally inspected all7currentshared-materialframes and geographic-flat-terrain placement. Light painted sensor casing and dark metal support remain distinct and coherent under shared materials. Small fittings simplify appropriately. The2x2m envelope is labeled authored, not native/surveyed. Flat review is not historical-ground evidence."
+    "inspectedFrameHashes": [
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:fbbcde6a73a89ab86479ea4c1a4896ad62764608b2708b09a09eafc421cafc0f"
+      },
+      {
+        "path": "shots/shared/angle-1.png",
+        "hash": "sha256:0a04d4f9e490ec555a0da0cfecea1d17846301e8bea4ad26fa157ea58ee170cf"
+      },
+      {
+        "path": "shots/shared/angle-2.png",
+        "hash": "sha256:2ff93a4ffc45f08e686af3c8c32b25a77c4e356b435d3ff324e61271eba3e58b"
+      },
+      {
+        "path": "shots/shared/angle-3.png",
+        "hash": "sha256:1ce740143af70865f9fc7f04d65b53682b1dba86bde49fc8a67546b1235aa0c8"
+      },
+      {
+        "path": "shots/shared/whole-older-electric-field-meter-and-estimated-support.png",
+        "hash": "sha256:510101c1b6572be2894992234d04e0833b4f8d9de5bb6b7a25de2999b4a2a493"
+      },
+      {
+        "path": "shots/shared/whole-meter-opposite-face-and-estimated-grounding.png",
+        "hash": "sha256:3caa02e8e2e752b66c0ff09ff3253b8e81e6e000a00d5d4acc2d7d2de54b977b"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:77ae806b769e42fb965cbab887523c8885c05a3ae81625697f5e7e51b2903994"
+      }
+    ],
+    "notes": "Opened four rotations, both meter obliques and the dated north-up plan. The pale casing and dark mast remain visible in each view. Two flat-stage rotations obscure the shallow foundation tops in both clipping modes and with wider framing. The raw model, the model-specific obliques and the separate source-grade closeups show the feet. Each shared frame submits the complete 588-triangle model and all three canonical surfaces. The target unload released all model geometry and preserved the flat ground.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=aera_weather_site_electric_field_meter --reflections --adaptive-clipping --target-only --bounded-placement --viewing-date=2023-11-30",
+    "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+    "materialGraphs": {
+      "matgraph:molen.worldgen.material.metal_painted": {
+        "path": "materials/metal_painted.matgraph.json",
+        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+      },
+      "matgraph:molen.worldgen.material.metal_stainless_beadblasted": {
+        "path": "materials/metal_stainless_beadblasted.matgraph.json",
+        "hash": "sha256:49b7f5eb3d09b1b8c460f88ecf491ed3884e60717beee0ab540fe78800054aff"
+      },
+      "matgraph:molen.worldgen.material.concrete_plain": {
+        "path": "materials/concrete_plain.matgraph.json",
+        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
+      }
+    },
+    "placementHash": "sha256:57e302a83ab7e35ee389a0aff34d676f2c3ef8a669cbffa6338e3fe76f6825a0",
+    "colorReview": {
+      "status": "passed",
+      "notes": "The two daylight rigs distinguish the pale silver-gray body, cool dark steel supports and muted gray-tan footings. The procedural colors and finish are generic estimates. The written sources supply instrument identity and dimensions without a verified field palette."
+    }
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:0b6b2c339dd368276a2889744ca0adbd23edf50fee2b65acfb2dfb93ea6f19cd",
+    "inputHash": "sha256:b79e77e92aaca0708b02cb6656303425130486d8889b8efe2b3be9a79e40723c",
+    "captureReportHash": "sha256:3364e7f385f0f157990a2b5ec5fb89fb676cd77eeba687154c52a5f157a021e1",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -63,64 +147,139 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Personally inspected all23currentcontextframes: noon/late economy/high, silhouette, both whole-meter poses, fourLODlevels and transitions. Whole sensor and stand retained at192/316/484/588triangles. Minor cable/bolts/vents reduce with distance. Neighbor houses are synthetic context only."
+    "inspectedFrameHashes": [
+      {
+        "path": "medium-fi/street-noon-economy.png",
+        "hash": "sha256:c674ade70dc83c0a6a70aad8d2b49e7dc59dd1b1f14e390d802740e91da6220c"
+      },
+      {
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:fd7455416c36c8560e3c197ca3df21d4779d6b292a64463836cbdf99a834f0c4"
+      },
+      {
+        "path": "medium-fi/street-late-economy.png",
+        "hash": "sha256:711e65818444f8e1ba59832e1ddde063f243d84a1c30864cbe6dc571e89b187a"
+      },
+      {
+        "path": "medium-fi/street-late-high.png",
+        "hash": "sha256:790fbe65a5c4b92569325520f55052e009a00e02439f494085c4ba6601c797fe"
+      },
+      {
+        "path": "medium-fi/block-noon-economy.png",
+        "hash": "sha256:801bf95e189172bb7086eabf0286bcc6c26b66231e2bafcdf91643181211e642"
+      },
+      {
+        "path": "medium-fi/block-noon-high.png",
+        "hash": "sha256:e480e0f56403389704c346c13723accbcee713f265f2ca80d55a181c221f6cd7"
+      },
+      {
+        "path": "medium-fi/block-late-economy.png",
+        "hash": "sha256:f098f94462c53b5fb4ba4719835125784d48e4db5ea652c52d76424e2945e45c"
+      },
+      {
+        "path": "medium-fi/block-late-high.png",
+        "hash": "sha256:2c30992c7d277ccc2a6911a870ad4865e04c1662eb5c923d16ff6b20684e6e0a"
+      },
+      {
+        "path": "medium-fi/skyline-noon-economy.png",
+        "hash": "sha256:92f0746fca7f33ebac9fc26d208bbc2886ae6597c90047cd8b768788da07cf27"
+      },
+      {
+        "path": "medium-fi/skyline-noon-high.png",
+        "hash": "sha256:02d21d72ad3d4bb2114aaa481ff29d3bc7bc37de901b9f100cdcfd62c2e5a486"
+      },
+      {
+        "path": "medium-fi/skyline-late-economy.png",
+        "hash": "sha256:dc706a06bb89ee540a2e8209f4695b67be22b27a1b85e3a83fd4928b7f4362ac"
+      },
+      {
+        "path": "medium-fi/skyline-late-high.png",
+        "hash": "sha256:8ddcfde0b0fc6c7620104e1407eafe2fdb639acfef9a51c4fbc57c3c4c7da108"
+      },
+      {
+        "path": "medium-fi/silhouette.png",
+        "hash": "sha256:1a88bc708b95f09cd3af456b0a27917728d789008cd156fccf169711a69e2e20"
+      },
+      {
+        "path": "medium-fi/whole-older-electric-field-meter-and-estimated-support.png",
+        "hash": "sha256:ac8d2142f9eef34d029beca1a81dd16045f9dbcf4f537b47ef6b539a9f8dace7"
+      },
+      {
+        "path": "medium-fi/whole-meter-opposite-face-and-estimated-grounding.png",
+        "hash": "sha256:dac936f392e19a31776b3514db7320570ce6f02f336437894df7d00d9e28a8a4"
+      },
+      {
+        "path": "medium-fi/whole-older-electric-field-meter-skyline.png",
+        "hash": "sha256:d1deee0a83979042e170cbb57b44d0164e3a532d072e791e7d8d07eccf4cd9aa"
+      },
+      {
+        "path": "medium-fi/whole-older-electric-field-meter-district.png",
+        "hash": "sha256:052f89a2b3678d38423ab22ead25aa80fdd4c9af0c3c65909cb9f1634f7dd52e"
+      },
+      {
+        "path": "medium-fi/whole-older-electric-field-meter-street.png",
+        "hash": "sha256:759632dfacbe1d5b5dd9fbdc6a82aa66b43b7ccb0b989a756dbb958927b19082"
+      },
+      {
+        "path": "medium-fi/whole-older-electric-field-meter-closeup.png",
+        "hash": "sha256:ac8d2142f9eef34d029beca1a81dd16045f9dbcf4f537b47ef6b539a9f8dace7"
+      },
+      {
+        "path": "medium-fi/transition-skyline.png",
+        "hash": "sha256:4dba92ce9547517c6b6d16e0fe11bd1003afb2bf27fddbb0ca8ac85d0b61847b"
+      },
+      {
+        "path": "medium-fi/transition-district.png",
+        "hash": "sha256:e480e0f56403389704c346c13723accbcee713f265f2ca80d55a181c221f6cd7"
+      },
+      {
+        "path": "medium-fi/transition-street.png",
+        "hash": "sha256:0fc372f54d2911b2616e67a0021bfa11f19d338888a6b3cd9ff2ae310ee4998a"
+      },
+      {
+        "path": "medium-fi/transition-closeup.png",
+        "hash": "sha256:127e0510a838662c37e20e8dc72b9e88878e035e451b2f3901073389e942b19a"
+      }
+    ],
+    "notes": "Opened all 23 medium-fi frames. The meter body, mast and three-leg silhouette remain in all four detail tiers, with the extra braces and cable visible closer in. At normal skyline distance the stand becomes a few fine pixels. The matched block transitions, noon and late-afternoon profile and source-grade views retain consistent scale and contact.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=aera_weather_site_electric_field_meter"
   },
-  "captureReportHash": "sha256:7e16e3e931476bf1328780c01b6a3c1dc0e0167e8388fa4a5088402f86a34742",
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Büsken’s Table 4.2 records the AERAWS Campbell CS110 as serial 1061, with a 1.75 m sensor-face height. The manufacturer provides the nominal 0.152 by 0.152 by 0.432 m case dimensions. The upright arrangement, 0.65 m-radius tripod, grounding path, fasteners, bracket and colors are schematic equipment details. The bundle represents one instrument at the older weather site."
+  },
   "geographicReview": {
     "status": "passed",
+    "inputHash": "sha256:b79e77e92aaca0708b02cb6656303425130486d8889b8efe2b3be9a79e40723c",
+    "placementId": "aera.weather.site.electric.field.meter",
     "placementHash": "sha256:57e302a83ab7e35ee389a0aff34d676f2c3ef8a669cbffa6338e3fe76f6825a0",
     "mapGeometryHash": "sha256:fe9c7aace3b0b9464fc481847bb9aa86f71ac08805f912cb4849ab24a48abf7d",
+    "viewingDate": "2023-11-30",
     "terrain": {
       "path": "terrain-grid.json",
       "hash": "sha256:08f72d1b03f786a748f7e8356279481571dfb87d547f43a4b4f7baaccfeda146",
       "descriptorHash": "sha256:6275541ab1188382788eabef05a7a9cd9909c1f954b2d4f5c51c6284e4e4469f",
       "heightfieldHash": "sha256:3a0e10d0376f6027aa1d0f39ee8bea354bbc04f9514ffc5a72e909d56e20730a",
-      "sourceFieldUnchanged": true,
-      "originalSpatialFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
+      "sourcePixelGroundSpacing": 3.9081152661858907,
+      "stepMeters": 0.5,
       "originalHeightValues": 16641,
-      "independentSpanMeters": 64,
-      "rawTiles": 1,
-      "datumElevationMeters": 1549.9901,
       "absoluteHeightRangeMeters": [
         1548.3484,
         1550.1901
       ],
-      "heightmapRoundTripMaxErrorMeters": 0.00003060379026464943,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
+      "datumElevationMeters": 1549.9901,
       "gradeApproximate": true,
       "verticalRegistrationVerified": false,
-      "observedSourceGrade": "Original unchanged field leaves the complete meter, estimated stand and ground connections visible. Low support-pad portions and the rod are partly buried as intended; historic grading and exact vertical registration remain unverified. No source-height modification, cutout, mask, flattening or frame/floor/section fit."
+      "observedSourceGrade": "The stable local Terrarium fixture samples near level under the three feet, about -0.005 to +0.008 m. Each pad spans -0.20 to +0.015 m around nominal grade. Two supplemental source-terrain angles show the footplates and grounding lead seated on the fixture. The 0.5 m grid interpolates source pixels around 3.91 m and provides approximate grade."
     },
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Published original2025Table4.2AERAWS point[-69.54908,-35.10924], CS110serial1061 and1.75m sensor-face height retained. Rounded point and unspecified geographical datum use nominal10m uncertainty; yaw/support offsets estimated. Own64m129x129originalsourcefield and original15/10053/19800tile fixed before floor/sections; datum1549.9901m. Original unmasked field personally inspected. Original unchanged field leaves the complete meter, estimated stand and ground connections visible. Low support-pad portions and the rod are partly buried as intended; historic grading and exact vertical registration remain unverified. No source-height modification, cutout, mask, flattening or frame/floor/section fit."
-  },
-  "fidelityReview": {
-    "target": "medium-fi",
-    "status": "passed",
-    "scope": "Whole independently identifiedCS110serial1061 at AERAWS, with an explicitly estimated support and ground anchoring. Other weather sensors, power/radio apparatus and fence remain separate unresolved equipment; this is not the whole weather station or observatory.",
-    "notes": "Whole independently named older CS110meter with its estimated support. Manufacturer nominal0.152x0.152x0.432m envelope retained in an explicitly estimated vertical pose; support dimensions/type/numberoflegs/footings, brackets, wiring, colors, grounding pose and orientation are schematic. The newer CM106BEtripod/100Wsolar/radiodish layout was not copied. Other weather sensors, power/radio equipment and fence remain separate unresolved scope. This meter does not stand for the entire weather station/AERA/observatory."
-  },
-  "imageryReview": {
-    "policy": "qualla-public-domain-imagery@1",
-    "status": "not-used",
-    "imageryUsed": false,
-    "scope": "no-reference-imagery-used",
-    "notes": "Qualla-first27currentcandidatefamilies/0conflicts. Every source image, figure, diagram, plan and image-derived description unused. Primary written/numerical station record, manufacturer written dimensions and attributed original elevation only. Manufacturer documents hosted by government remain third-party photographs and were skipped as appearance sources."
-  },
-  "primaryFactsReview": {
-    "status": "passed",
-    "method": "primary-facts-only",
-    "imageryUsed": false,
-    "evidenceHash": "sha256:5b3537093767e32f666f60c7c15adfc1639a96dd68b770857054b537e9f6519c",
-    "notes": "Independently identified CS110 serial1061 at the published AERAWS point and1.75m sensor height. Older support is explicitly estimated; not a copy of the new CM106BE network and not the entire weather station or observatory.",
-    "inputHash": "sha256:1eecabd96a7518a9b142422cf1cc31ab780494dce79a687e4886dcb18d597c6a"
+    "notes": "The dated runtime placement selects aera.weather.site.electric.field.meter on 2023-11-30, and the default present-day view excludes it. The anchor is the separately published rounded AERAWS instrument point. The plan checks the runtime anchor and heading against the retained coordinate and schematic equipment envelope. Orientation, local vertical registration and actual tripod footprint are estimates."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:0486b19ce0322b11a10643ad14d62660b5d911df8709aa7c5c5573c1e79148ab",
+    "recipeHash": "sha256:51c159f1a313ead2cc116fc6c92d3e1014ad75546e2dbc8b61fd68a52d7b323e",
     "levels": [
       {
         "name": "skyline",
@@ -170,30 +329,83 @@
         "errorMeters": 0.001,
         "drawCalls": 4
       }
+    ],
+    "initialBytes": 50320
+  },
+  "geometryValidation": {
+    "status": "passed",
+    "inputHash": "sha256:b79e77e92aaca0708b02cb6656303425130486d8889b8efe2b3be9a79e40723c",
+    "results": [
+      {
+        "name": "source",
+        "hash": "sha256:d348f4663ffed1853298981a3475dc4cd00d96c61c9841dda532649c7edbfac5",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": [
+          "Canonical metal_painted fallback",
+          "Canonical metal_stainless_beadblasted fallback",
+          "Canonical concrete_plain fallback"
+        ]
+      },
+      {
+        "name": "import",
+        "hash": "sha256:ef853d8c67bf8889579e235f3c4205c94b5a62427e92e28cccb22c38ecac96ae",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": [
+          "Canonical metal_painted fallback",
+          "Canonical metal_stainless_beadblasted fallback",
+          "Canonical concrete_plain fallback"
+        ]
+      },
+      {
+        "name": "skyline",
+        "hash": "sha256:22c1fdbb5b0bcfbfc9a58687f58c91ccfaa7ca8b2afb8c764cdb33ef854194cf",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": []
+      },
+      {
+        "name": "district",
+        "hash": "sha256:6d591122583a5c847f6ae29e1b33fdd71957d85a22e3c531fe49ea4b04011306",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": []
+      },
+      {
+        "name": "street",
+        "hash": "sha256:6b623d039f28b8499e3288c0da97354de5ac2c24747967cd768fb52dacfb1f52",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": []
+      },
+      {
+        "name": "closeup",
+        "hash": "sha256:113c57a86759b8dfc963a7ca9082b54f5bdc34b9a7855849d2bb91c8dd7d9495",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": []
+      }
     ]
   },
-  "validation": {
-    "completed": true,
-    "exactSourceRegeneration": true,
-    "assetInspectVerified": true,
-    "mediumFiAudit": "passed without findings",
-    "currentFramesInspected": 37,
-    "activePlacement": "aera.weather.site.electric.field.meter",
-    "storyAnnotation": "linked-and-repeat-verified",
-    "sceneValidation": true,
-    "simulationTicks": 30,
-    "stateHash": "sha256:0b92b7b0f64bad2990890b987aa6ea14be557699202861b0da1b65fccba65821",
-    "sharedCaptureScope": "whole-independent-AERAWS-CS110-serial1061-with-estimated-support",
-    "viewingDate": "2023-11-30",
-    "historicalDatePlacementVerified": true,
-    "storySyncGroup": "aera-weather-site-electric-field-meter",
-    "storySyncChanged": 1,
-    "storyWritesThisAuthoringPass": 1,
-    "storyRepeatChanged": 0,
-    "storyIntegrityVerified": true,
-    "originalFieldViewsInspected": 1,
-    "validationGroups": 3,
-    "actualMeshRays": 16
+  "imageryReview": {
+    "policy": "qualla-public-domain-imagery@1",
+    "status": "not-used",
+    "imageryUsed": false,
+    "scope": "no-reference-imagery-used",
+    "notes": "Used the openly accessible numerical instrument and location records, written manufacturer dimensions and attributed Terrarium heights. No reference picture, figure, patent drawing, plan or imagery contributed to the review."
+  },
+  "primaryFactsReview": {
+    "status": "needs-review",
+    "method": "primary-facts-only",
+    "imageryUsed": false,
+    "evidenceHash": "sha256:169adc904b13746a3063e4b3acb35b53971638f26e642607e85c92ee3dd015e2",
+    "inputHash": "sha256:b79e77e92aaca0708b02cb6656303425130486d8889b8efe2b3be9a79e40723c",
+    "notes": "Checked Max Büsken’s published AERAWS CS110 serial, rounded location and nominal sensor-face height, and checked Campbell Scientific’s written envelope dimensions. The tripod and sensor pose are original estimates. The saved Qualla inventory comparison separately reports qualla-search-stale against the local companion checkout.",
+    "quallaInventoryStatus": {
+      "status": "needs-review",
+      "reason": "qualla-search-stale"
+    }
   },
   "limitations": [
     "Whole independently identifiedCS110serial1061 at AERAWS, with an explicitly estimated support and ground anchoring. Other weather sensors, power/radio apparatus and fence remain separate unresolved equipment; this is not the whole weather station or observatory. Original published point fixed before acquiring its own source field and selecting floor/sections. Sensor face1.75m and overall manufacturer dimensions retained. All source photographs/figures/diagrams/plans unused.",

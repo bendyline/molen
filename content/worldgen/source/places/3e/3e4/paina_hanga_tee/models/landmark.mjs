@@ -5,9 +5,10 @@ export const surfaces = {
   basalt: { slot: 'wall', graph: 'stone_basalt_raw', roughness: 0.99 },
 };
 
-const { grades, ring } = site;
-const colors = ['675f50', '756e60', '867c6a', '514f46', '6c6851', '7e7969'].map(rgb);
+const { grades } = site;
+const colors = ['504b42', '60584e', '6e6457', '484640', '655f54'].map(rgb);
 const tau = 2 * Math.PI;
+const burialDepth = 0.1;
 const mix = (a, b, t) => a + (b - a) * t;
 const colorAt = (color, shade) => color.map((channel) => channel * shade);
 
@@ -25,7 +26,6 @@ function sample(x, z) {
 
 function stone(out, stone, level) {
   const { x, z, across, along, height, yaw, seed } = stone;
-  const bottom = sample(x, z) - 0.068;
   const n = [4, 5, 7, 9][level];
   const profile =
     level < 2
@@ -46,12 +46,15 @@ function stone(out, stone, level) {
     Array.from({ length: n }, (_, index) => {
       const a = (-tau * index) / n + seed * 1.67;
       const irregular = 1 + 0.18 * Math.sin(seed * 2.53 + index * 2.91 + row * 1.37);
-      const v = radius * irregular * Math.cos(a) * along + elevation * along * 0.18;
+      const v = radius * irregular * Math.cos(a) * along + elevation * along * 0.13;
       const u = radius * irregular * Math.sin(a) * across;
+      const vertexX = x + v * ux - u * uz;
+      const vertexZ = z + v * uz + u * ux;
+      const crest = elevation * height + 0.075 * height * Math.sin(seed * 1.41 + index * 2.88);
       return [
-        x + v * ux - u * uz,
-        bottom + (height + 0.068) * (elevation + 0.087 * Math.sin(seed * 1.41 + index * 2.88)),
-        z + v * uz + u * ux,
+        vertexX,
+        sample(vertexX, vertexZ) + crest - (1 - elevation) * burialDepth,
+        vertexZ,
       ];
     }),
   );
@@ -81,46 +84,27 @@ function stone(out, stone, level) {
   }
 }
 
-const segments = ring.map(([x, z], i) => {
-  const [nx, nz] = ring[(i + 1) % ring.length];
-  return { x, z, dx: nx - x, dz: nz - z, length: Math.hypot(nx - x, nz - z) };
-});
-const circumference = segments.reduce((total, segment) => total + segment.length, 0);
-const count = 37;
+// The park operator describes a ten-meter circle. Approximate its stonework from that diameter.
+const ringRadius = 5;
+const count = 34;
 const rim = Array.from({ length: count }, (_, i) => {
-  let distance = ((i + 0.19 + 0.27 * Math.sin(i * 5.713)) * circumference) / count;
-  const edge = segments.find(({ length }) => {
-    if (distance <= length) return true;
-    distance -= length;
-    return false;
-  });
-  const { x, z, dx, dz, length } = edge;
-  const t = distance / length;
-  const step = 0.1 * Math.sin(i * 4.188);
-  const rhythm = 0.5 + 0.5 * Math.sin(i * 2.833 + 2.015);
-  const buried = [4, 9, 18, 27, 28, 32].includes(i);
+  const angle = (tau * (i + 0.16 * Math.sin(i * 3.43))) / count;
+  const radius = ringRadius - 0.23 + 0.13 * Math.sin(i * 2.07);
+  const width = 0.5 + 0.5 * Math.sin(i * 2.83 + 0.93);
+  const relief = 0.5 + 0.5 * Math.sin(i * 4.18 + 1.87);
   return {
-    x: x + dx * t - (step * dz) / length,
-    z: z + dz * t + (step * dx) / length,
-    yaw: Math.atan2(dz, dx) + 0.41 * Math.cos(i * 5.791),
-    along: 0.26 + 0.3 * rhythm,
-    across: 0.18 + 0.19 * rhythm,
-    height: buried ? 0.045 + 0.05 * rhythm : 0.098 + 0.248 * rhythm,
-    seed: i,
+    x: radius * Math.cos(angle),
+    z: radius * Math.sin(angle),
+    yaw: angle + Math.PI * 0.5 + 0.45 * Math.cos(i * 1.87),
+    along: 0.28 + 0.22 * width,
+    across: 0.16 + 0.12 * width,
+    height: 0.135 + 0.145 * relief,
+    seed: i + 71,
   };
 });
-// Two smaller interior stones (seen in ground photographs) at a generic spot: 0.8 m apart at the ring centre.
-const interior = [
-  { x: -0.4, z: 0, yaw: 0.23, along: 0.36, across: 0.25, height: 0.44, seed: 44 },
-  { x: 0.4, z: 0, yaw: 0.48, along: 0.28, across: 0.25, height: 0.19, seed: 49 },
-];
 
 function build(out, level) {
-  for (const block of rim) {
-    if (level === 0 && block.height < 0.085) continue;
-    stone(out, block, level);
-  }
-  for (const block of interior) stone(out, block, level);
+  for (const block of rim) stone(out, block, level);
 }
 
 export const buildSkyline = (out) => build(out, 0);

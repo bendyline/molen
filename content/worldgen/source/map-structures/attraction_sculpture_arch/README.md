@@ -42,7 +42,7 @@ Original deterministic geometry from `packages/worldgen/scripts/attraction-sculp
 helpers in `attraction-structure-kit.mjs`; no downloaded mesh, photograph or texture. Shared
 material graphs (concrete_plain) carry the
 surfaces with metric repeat UVs and vertex tints from the palette in `spec.json`.
-1,266 source triangles, 2,696 vertices, 3 materials, 114,492 bytes. Source SHA-256: `sha256:0057389d0e83a406ea74e95e0b98fd4f2101d1094d99bd78ab1efccb9839379a`.
+994 source triangles, 2,168 vertices, 3 materials, 92,220 bytes. Source SHA-256: `sha256:890ddb6227aadae9cc6faa8895a8b328493024535ee39335c7ac556903ded691`.
 
 Regenerate with `node packages/worldgen/scripts/generate-attraction-structures.mjs --ids=attraction_sculpture_arch`
 (`--check` verifies the committed outputs), then import with

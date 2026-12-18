@@ -1,17 +1,18 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.brisbane_synagogue",
-  "inputHash": "sha256:ee73aa804abc3b0025c9b3afca5c735067dbdfaa5cbcdb2538c6931632c32972",
-  "sourceHash": "sha256:5ef553f85c36646282213e63e9c206d6baed59dd96c11c37595e30dc76a57085",
-  "runtimeHash": "sha256:8b041dd3410988e70a43bd44ace04da3b65f5cf5a4b61bc014a8d3ca0906b396",
+  "inputHash": "sha256:2bc32024d974a6a84a795dcf5739fbad1046e0af056f1d1dea7006b8f7bd3a2d",
+  "sourceHash": "sha256:82cbb6111d8f52a9670a2a5e22dbf3c297693b66a5ff12ce6a39a49f8610ffc5",
+  "runtimeHash": "sha256:165a330e0af43013945e59f60c04d63f6f91b3a5353d5ef2210ead88c563d76b",
   "reviewGroundY": -0.16,
-  "fixtureHash": "sha256:7602608105f3d55798b8e573ee16fbb6b58dd3c8834f0a9e3ba65a3b00360afa",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:80e8776ad4fb58ade44269aef802dbfcef313f54de136e20919ffb6a2f6fbcad",
   "footprintLabel": "Whole synagogue original six-vertex outline/rear jog and original southeast facade",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
   "targetOnly": true,
-  "placementHash": "sha256:3058d319fd1dc826f7cb476a8c96ae68ef19ea094f72322749aa63a83f9fc646",
+  "placementHash": "sha256:e39cf24fbcf126af6ab1ee4a685eb8cf1f3ed6eec31bfa7fa604ae2b3385fda8",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.plaster_lime": {
       "path": "materials/plaster_lime.matgraph.json",
@@ -37,7 +38,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:69be0e46e2466809dd2df2f0ded660b8278a4a9c46e9a879c4d7f6d3db00b13f",
+      "hash": "sha256:535ea82d30a6f7bcc93379f91c24b549156fe97182a85ff25cdb409a16620566",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -47,41 +48,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "brisbane-synagogue",
         "position": [
+          -63.05726030655205,
           0,
-          0,
-          0
+          -60.13852466037497
         ],
-        "heading": 0.694563611421631,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 12348,
+        "triangles": 12552,
         "bounds": {
           "min": [
-            -12.377786777774002,
-            -0.11999999731779099,
-            -10.020874329367015
+            -12.313936026766896,
+            -4.729000091552734,
+            -8.719117769505829
           ],
           "max": [
-            14.263219262912397,
-            15.300000190734863,
-            17.743839521192488
+            13.815176216885448,
+            10.690999984741211,
+            17.203592649195343
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -12.313934723004696,
+            -4.728999997317791,
+            -8.719117000236594
+          ],
+          "max": [
+            13.8151763037075,
+            10.691000190734863,
+            17.203592384559492
           ]
         },
         "reviewGroundY": -0.16,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "0dd93aad-36e2-46b5-ac72-328fe284e5db",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "3b8a605e-dc3d-49c2-9d04-00caec09e10c",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "c4852fb4-39e4-422c-bc2c-aa4d3ee908fe",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "75377bd7-a451-4497-8afc-a9743a1f860f",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "13555f85-b62c-42ec-8f5b-9cfd2f9352b6"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1868d150-2c9c-41a1-ad22-de5cd904ada2",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "5da06d65-3dba-4f55-8761-4e1ffdb1d068",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "12f02277-caa1-44d5-8bd4-48688f986e6c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "a7dc8873-441e-48b3-ac41-fad31883c83d",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b593819e-4b96-4021-93cc-346ee825ef32"
         },
         "loads": [
           "molen.worldgen.structure.brisbane_synagogue"
         ],
         "selectionBounds": [
-          153.025647601573,
-          -27.47443297089756,
-          153.02823959842695,
-          -27.47213328377033
+          153.02630514601432,
+          -27.473892741652037,
+          153.02760114444126,
+          -27.47274289845035
         ],
         "terrainSamples": [
           {
@@ -107,12 +120,12 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 12350
+        "renderedTriangles": 12554
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:d0608f0f3715f1e04ed40c0fab9dfc5cb5c1808a0e947027105e9c153e03111a",
+      "hash": "sha256:75f81d6a04ca0740cf067c4dde99148ec804b05a972f7f9877bb972de96ee4c2",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -122,41 +135,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "brisbane-synagogue",
         "position": [
+          -63.05726030655205,
           0,
-          0,
-          0
+          -60.13852466037497
         ],
-        "heading": 0.694563611421631,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 12348,
+        "triangles": 12552,
         "bounds": {
           "min": [
-            -12.377786777774002,
-            -0.11999999731779099,
-            -10.020874329367015
+            -12.313936026766896,
+            -4.729000091552734,
+            -8.719117769505829
           ],
           "max": [
-            14.263219262912397,
-            15.300000190734863,
-            17.743839521192488
+            13.815176216885448,
+            10.690999984741211,
+            17.203592649195343
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -12.313934723004696,
+            -4.728999997317791,
+            -8.719117000236594
+          ],
+          "max": [
+            13.8151763037075,
+            10.691000190734863,
+            17.203592384559492
           ]
         },
         "reviewGroundY": -0.16,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "0dd93aad-36e2-46b5-ac72-328fe284e5db",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "3b8a605e-dc3d-49c2-9d04-00caec09e10c",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "c4852fb4-39e4-422c-bc2c-aa4d3ee908fe",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "75377bd7-a451-4497-8afc-a9743a1f860f",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "13555f85-b62c-42ec-8f5b-9cfd2f9352b6"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1868d150-2c9c-41a1-ad22-de5cd904ada2",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "5da06d65-3dba-4f55-8761-4e1ffdb1d068",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "12f02277-caa1-44d5-8bd4-48688f986e6c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "a7dc8873-441e-48b3-ac41-fad31883c83d",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b593819e-4b96-4021-93cc-346ee825ef32"
         },
         "loads": [
           "molen.worldgen.structure.brisbane_synagogue"
         ],
         "selectionBounds": [
-          153.025647601573,
-          -27.47443297089756,
-          153.02823959842695,
-          -27.47213328377033
+          153.02630514601432,
+          -27.473892741652037,
+          153.02760114444126,
+          -27.47274289845035
         ],
         "terrainSamples": [
           {
@@ -182,12 +207,12 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 12350
+        "renderedTriangles": 12554
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:1b3b9681bb8583bafe0fcb08422423de4dc345756f51186a2b39182fb05653c1",
+      "hash": "sha256:0b08c7257b5a40ba3bcadcaf1375e7e42a1dd2ce5234a7c22e65fef8dfaf2127",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -197,41 +222,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "brisbane-synagogue",
         "position": [
+          -63.05726030655205,
           0,
-          0,
-          0
+          -60.13852466037497
         ],
-        "heading": 0.694563611421631,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 12348,
+        "triangles": 12552,
         "bounds": {
           "min": [
-            -12.377786777774002,
-            -0.11999999731779099,
-            -10.020874329367015
+            -12.313936026766896,
+            -4.729000091552734,
+            -8.719117769505829
           ],
           "max": [
-            14.263219262912397,
-            15.300000190734863,
-            17.743839521192488
+            13.815176216885448,
+            10.690999984741211,
+            17.203592649195343
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -12.313934723004696,
+            -4.728999997317791,
+            -8.719117000236594
+          ],
+          "max": [
+            13.8151763037075,
+            10.691000190734863,
+            17.203592384559492
           ]
         },
         "reviewGroundY": -0.16,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "0dd93aad-36e2-46b5-ac72-328fe284e5db",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "3b8a605e-dc3d-49c2-9d04-00caec09e10c",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "c4852fb4-39e4-422c-bc2c-aa4d3ee908fe",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "75377bd7-a451-4497-8afc-a9743a1f860f",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "13555f85-b62c-42ec-8f5b-9cfd2f9352b6"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1868d150-2c9c-41a1-ad22-de5cd904ada2",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "5da06d65-3dba-4f55-8761-4e1ffdb1d068",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "12f02277-caa1-44d5-8bd4-48688f986e6c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "a7dc8873-441e-48b3-ac41-fad31883c83d",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b593819e-4b96-4021-93cc-346ee825ef32"
         },
         "loads": [
           "molen.worldgen.structure.brisbane_synagogue"
         ],
         "selectionBounds": [
-          153.025647601573,
-          -27.47443297089756,
-          153.02823959842695,
-          -27.47213328377033
+          153.02630514601432,
+          -27.473892741652037,
+          153.02760114444126,
+          -27.47274289845035
         ],
         "terrainSamples": [
           {
@@ -257,12 +294,12 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 12350
+        "renderedTriangles": 12554
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:efe6abd780ae48ad12c5dbf99bf1e09648edb4384c7acaabadcd1ae09cfa8d9d",
+      "hash": "sha256:dda1784b574eeb4f2416858ca323c43efbe20e8ae454d603020adf80e0070d6f",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -272,41 +309,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "brisbane-synagogue",
         "position": [
+          -63.05726030655205,
           0,
-          0,
-          0
+          -60.13852466037497
         ],
-        "heading": 0.694563611421631,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 12348,
+        "triangles": 12552,
         "bounds": {
           "min": [
-            -12.377786777774002,
-            -0.11999999731779099,
-            -10.020874329367015
+            -12.313936026766896,
+            -4.729000091552734,
+            -8.719117769505829
           ],
           "max": [
-            14.263219262912397,
-            15.300000190734863,
-            17.743839521192488
+            13.815176216885448,
+            10.690999984741211,
+            17.203592649195343
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -12.313934723004696,
+            -4.728999997317791,
+            -8.719117000236594
+          ],
+          "max": [
+            13.8151763037075,
+            10.691000190734863,
+            17.203592384559492
           ]
         },
         "reviewGroundY": -0.16,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "0dd93aad-36e2-46b5-ac72-328fe284e5db",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "3b8a605e-dc3d-49c2-9d04-00caec09e10c",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "c4852fb4-39e4-422c-bc2c-aa4d3ee908fe",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "75377bd7-a451-4497-8afc-a9743a1f860f",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "13555f85-b62c-42ec-8f5b-9cfd2f9352b6"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1868d150-2c9c-41a1-ad22-de5cd904ada2",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "5da06d65-3dba-4f55-8761-4e1ffdb1d068",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "12f02277-caa1-44d5-8bd4-48688f986e6c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "a7dc8873-441e-48b3-ac41-fad31883c83d",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b593819e-4b96-4021-93cc-346ee825ef32"
         },
         "loads": [
           "molen.worldgen.structure.brisbane_synagogue"
         ],
         "selectionBounds": [
-          153.025647601573,
-          -27.47443297089756,
-          153.02823959842695,
-          -27.47213328377033
+          153.02630514601432,
+          -27.473892741652037,
+          153.02760114444126,
+          -27.47274289845035
         ],
         "terrainSamples": [
           {
@@ -332,12 +381,12 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 12350
+        "renderedTriangles": 12554
       }
     },
     {
       "path": "shots/shared/whole-six-vertex-synagogue-nave-aisles-and-twin-spires.png",
-      "hash": "sha256:542bc920c2af49b8070f12362b2cd66b5c51f99e20985d1aacf7ed998d662a38",
+      "hash": "sha256:357406272212c37b0ed1d6160c0b9385b51a45e8b53fc220065de5ec38f448e4",
       "camera": {
         "name": "whole-six-vertex-synagogue-nave-aisles-and-twin-spires",
         "position": [
@@ -356,41 +405,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "brisbane-synagogue",
         "position": [
+          -63.05726030655205,
           0,
-          0,
-          0
+          -60.13852466037497
         ],
-        "heading": 0.694563611421631,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 12348,
+        "triangles": 12552,
         "bounds": {
           "min": [
-            -12.377786777774002,
-            -0.11999999731779099,
-            -10.020874329367015
+            -12.313936026766896,
+            -4.729000091552734,
+            -8.719117769505829
           ],
           "max": [
-            14.263219262912397,
-            15.300000190734863,
-            17.743839521192488
+            13.815176216885448,
+            10.690999984741211,
+            17.203592649195343
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -12.313934723004696,
+            -4.728999997317791,
+            -8.719117000236594
+          ],
+          "max": [
+            13.8151763037075,
+            10.691000190734863,
+            17.203592384559492
           ]
         },
         "reviewGroundY": -0.16,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "0dd93aad-36e2-46b5-ac72-328fe284e5db",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "3b8a605e-dc3d-49c2-9d04-00caec09e10c",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "c4852fb4-39e4-422c-bc2c-aa4d3ee908fe",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "75377bd7-a451-4497-8afc-a9743a1f860f",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "13555f85-b62c-42ec-8f5b-9cfd2f9352b6"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1868d150-2c9c-41a1-ad22-de5cd904ada2",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "5da06d65-3dba-4f55-8761-4e1ffdb1d068",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "12f02277-caa1-44d5-8bd4-48688f986e6c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "a7dc8873-441e-48b3-ac41-fad31883c83d",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b593819e-4b96-4021-93cc-346ee825ef32"
         },
         "loads": [
           "molen.worldgen.structure.brisbane_synagogue"
         ],
         "selectionBounds": [
-          153.025647601573,
-          -27.47443297089756,
-          153.02823959842695,
-          -27.47213328377033
+          153.02630514601432,
+          -27.473892741652037,
+          153.02760114444126,
+          -27.47274289845035
         ],
         "terrainSamples": [
           {
@@ -416,12 +477,12 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 12350
+        "renderedTriangles": 12554
       }
     },
     {
       "path": "shots/shared/main-rose-geometric-tracery-concentric-arch-and-entry.png",
-      "hash": "sha256:d74606a653bb89fa28cc5e6c5fa91ba06ac1cb1a50a7e5efb70836429001a3b7",
+      "hash": "sha256:a273b6ea5e85d65e205aece1432eae5f709053c44318ee5d9fcb7b6a58003698",
       "camera": {
         "name": "main-rose-geometric-tracery-concentric-arch-and-entry",
         "position": [
@@ -440,41 +501,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "brisbane-synagogue",
         "position": [
+          -63.05726030655205,
           0,
-          0,
-          0
+          -60.13852466037497
         ],
-        "heading": 0.694563611421631,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 12348,
+        "triangles": 12552,
         "bounds": {
           "min": [
-            -12.377786777774002,
-            -0.11999999731779099,
-            -10.020874329367015
+            -12.313936026766896,
+            -4.729000091552734,
+            -8.719117769505829
           ],
           "max": [
-            14.263219262912397,
-            15.300000190734863,
-            17.743839521192488
+            13.815176216885448,
+            10.690999984741211,
+            17.203592649195343
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -12.313934723004696,
+            -4.728999997317791,
+            -8.719117000236594
+          ],
+          "max": [
+            13.8151763037075,
+            10.691000190734863,
+            17.203592384559492
           ]
         },
         "reviewGroundY": -0.16,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "0dd93aad-36e2-46b5-ac72-328fe284e5db",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "3b8a605e-dc3d-49c2-9d04-00caec09e10c",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "c4852fb4-39e4-422c-bc2c-aa4d3ee908fe",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "75377bd7-a451-4497-8afc-a9743a1f860f",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "13555f85-b62c-42ec-8f5b-9cfd2f9352b6"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1868d150-2c9c-41a1-ad22-de5cd904ada2",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "5da06d65-3dba-4f55-8761-4e1ffdb1d068",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "12f02277-caa1-44d5-8bd4-48688f986e6c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "a7dc8873-441e-48b3-ac41-fad31883c83d",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b593819e-4b96-4021-93cc-346ee825ef32"
         },
         "loads": [
           "molen.worldgen.structure.brisbane_synagogue"
         ],
         "selectionBounds": [
-          153.025647601573,
-          -27.47443297089756,
-          153.02823959842695,
-          -27.47213328377033
+          153.02630514601432,
+          -27.473892741652037,
+          153.02760114444126,
+          -27.47274289845035
         ],
         "terrainSamples": [
           {
@@ -500,12 +573,12 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 12350
+        "renderedTriangles": 12554
       }
     },
     {
       "path": "shots/shared/open-octagonal-tower-arcades-and-pointed-spires.png",
-      "hash": "sha256:beee67b8c094f8600d8ba09c55ae93b5d6fa2def5aec3811d4f73fd0d33b9bd8",
+      "hash": "sha256:45856808a4adfd8e846f7c2901ad1908b788fad93ad554150aba0cc57077e5c0",
       "camera": {
         "name": "open-octagonal-tower-arcades-and-pointed-spires",
         "position": [
@@ -524,41 +597,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "brisbane-synagogue",
         "position": [
+          -63.05726030655205,
           0,
-          0,
-          0
+          -60.13852466037497
         ],
-        "heading": 0.694563611421631,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 12348,
+        "triangles": 12552,
         "bounds": {
           "min": [
-            -12.377786777774002,
-            -0.11999999731779099,
-            -10.020874329367015
+            -12.313936026766896,
+            -4.729000091552734,
+            -8.719117769505829
           ],
           "max": [
-            14.263219262912397,
-            15.300000190734863,
-            17.743839521192488
+            13.815176216885448,
+            10.690999984741211,
+            17.203592649195343
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -12.313934723004696,
+            -4.728999997317791,
+            -8.719117000236594
+          ],
+          "max": [
+            13.8151763037075,
+            10.691000190734863,
+            17.203592384559492
           ]
         },
         "reviewGroundY": -0.16,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "0dd93aad-36e2-46b5-ac72-328fe284e5db",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "3b8a605e-dc3d-49c2-9d04-00caec09e10c",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "c4852fb4-39e4-422c-bc2c-aa4d3ee908fe",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "75377bd7-a451-4497-8afc-a9743a1f860f",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "13555f85-b62c-42ec-8f5b-9cfd2f9352b6"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1868d150-2c9c-41a1-ad22-de5cd904ada2",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "5da06d65-3dba-4f55-8761-4e1ffdb1d068",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "12f02277-caa1-44d5-8bd4-48688f986e6c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "a7dc8873-441e-48b3-ac41-fad31883c83d",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b593819e-4b96-4021-93cc-346ee825ef32"
         },
         "loads": [
           "molen.worldgen.structure.brisbane_synagogue"
         ],
         "selectionBounds": [
-          153.025647601573,
-          -27.47443297089756,
-          153.02823959842695,
-          -27.47213328377033
+          153.02630514601432,
+          -27.473892741652037,
+          153.02760114444126,
+          -27.47274289845035
         ],
         "terrainSamples": [
           {
@@ -584,12 +669,12 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 12350
+        "renderedTriangles": 12554
       }
     },
     {
       "path": "shots/shared/whole-estimated-rear-roofs-and-original-small-jog.png",
-      "hash": "sha256:e059c351f8ab363e0de61bd60388bad8512bb8c72a969368320b31508f205e99",
+      "hash": "sha256:5d90a2884411aaeb341127940834fe90d2de58209fe6bae89001e6bb825fbe88",
       "camera": {
         "name": "whole-estimated-rear-roofs-and-original-small-jog",
         "position": [
@@ -608,41 +693,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "brisbane-synagogue",
         "position": [
+          -63.05726030655205,
           0,
-          0,
-          0
+          -60.13852466037497
         ],
-        "heading": 0.694563611421631,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 12348,
+        "triangles": 12552,
         "bounds": {
           "min": [
-            -12.377786777774002,
-            -0.11999999731779099,
-            -10.020874329367015
+            -12.313936026766896,
+            -4.729000091552734,
+            -8.719117769505829
           ],
           "max": [
-            14.263219262912397,
-            15.300000190734863,
-            17.743839521192488
+            13.815176216885448,
+            10.690999984741211,
+            17.203592649195343
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -12.313934723004696,
+            -4.728999997317791,
+            -8.719117000236594
+          ],
+          "max": [
+            13.8151763037075,
+            10.691000190734863,
+            17.203592384559492
           ]
         },
         "reviewGroundY": -0.16,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "0dd93aad-36e2-46b5-ac72-328fe284e5db",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "3b8a605e-dc3d-49c2-9d04-00caec09e10c",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "c4852fb4-39e4-422c-bc2c-aa4d3ee908fe",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "75377bd7-a451-4497-8afc-a9743a1f860f",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "13555f85-b62c-42ec-8f5b-9cfd2f9352b6"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1868d150-2c9c-41a1-ad22-de5cd904ada2",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "5da06d65-3dba-4f55-8761-4e1ffdb1d068",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "12f02277-caa1-44d5-8bd4-48688f986e6c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "a7dc8873-441e-48b3-ac41-fad31883c83d",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b593819e-4b96-4021-93cc-346ee825ef32"
         },
         "loads": [
           "molen.worldgen.structure.brisbane_synagogue"
         ],
         "selectionBounds": [
-          153.025647601573,
-          -27.47443297089756,
-          153.02823959842695,
-          -27.47213328377033
+          153.02630514601432,
+          -27.473892741652037,
+          153.02760114444126,
+          -27.47274289845035
         ],
         "terrainSamples": [
           {
@@ -668,12 +765,12 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 12350
+        "renderedTriangles": 12554
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:243b5eef14171dd59e4ce3423c39a5ffb6edfec2027e1ec1d89ac598b5dbd125",
+      "hash": "sha256:e6d0d2e217965707a5033aee6f7d690ae63303e55f342d36d39dca37b575088c",
       "camera": {
         "name": "placement",
         "placement": true
@@ -683,41 +780,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "brisbane-synagogue",
         "position": [
+          -63.05726030655205,
           0,
-          0,
-          0
+          -60.13852466037497
         ],
-        "heading": 0.694563611421631,
+        "heading": 0,
         "meshes": 6,
-        "triangles": 12348,
+        "triangles": 12552,
         "bounds": {
           "min": [
-            -12.377786777774002,
-            -0.11999999731779099,
-            -10.020874329367015
+            -12.313936026766896,
+            -4.729000091552734,
+            -8.719117769505829
           ],
           "max": [
-            14.263219262912397,
-            15.300000190734863,
-            17.743839521192488
+            13.815176216885448,
+            10.690999984741211,
+            17.203592649195343
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -12.313934723004696,
+            -4.728999997317791,
+            -8.719117000236594
+          ],
+          "max": [
+            13.8151763037075,
+            10.691000190734863,
+            17.203592384559492
           ]
         },
         "reviewGroundY": -0.16,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "0dd93aad-36e2-46b5-ac72-328fe284e5db",
-          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "3b8a605e-dc3d-49c2-9d04-00caec09e10c",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "c4852fb4-39e4-422c-bc2c-aa4d3ee908fe",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "75377bd7-a451-4497-8afc-a9743a1f860f",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "13555f85-b62c-42ec-8f5b-9cfd2f9352b6"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "1868d150-2c9c-41a1-ad22-de5cd904ada2",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "5da06d65-3dba-4f55-8761-4e1ffdb1d068",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "12f02277-caa1-44d5-8bd4-48688f986e6c",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "a7dc8873-441e-48b3-ac41-fad31883c83d",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b593819e-4b96-4021-93cc-346ee825ef32"
         },
         "loads": [
           "molen.worldgen.structure.brisbane_synagogue"
         ],
         "selectionBounds": [
-          153.025647601573,
-          -27.47443297089756,
-          153.02823959842695,
-          -27.47213328377033
+          153.02630514601432,
+          -27.473892741652037,
+          153.02760114444126,
+          -27.47274289845035
         ],
         "terrainSamples": [
           {
@@ -743,7 +852,7 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 8,
-        "renderedTriangles": 12350
+        "renderedTriangles": 12554
       }
     }
   ],

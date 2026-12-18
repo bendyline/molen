@@ -1,23 +1,21 @@
 # Malargüe campus main building
 
-Whole original independent campus building/all original outline corners, full exterior walls/roof/base and estimated closed entries/facade windows. Written role/address facts and numerical outline only; exact vertical sections, roof and finish estimated. All photographs/figures/plans and image-derived descriptions unused.
+Main office and visitor center of the Pierre Auger Observatory in Malargüe. The mapped plan and an open exterior photograph establish the principal massing, white glazed wing and peach entrance with circular glazing.
 
 ![Molen preview](preview.png)
 
 Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.json](qa.json) and the [completion ledger](../../../../qualla-structures/batches/qualla-002.PROGRESS.md).
 
-- [Pierre Auger Observatory](https://qualla.com/pierre-auger-observatory/)
+[Photo attribution and observations](reference-rights/office-facade.json) · [Model and placement review](qa.json)
 
-Whole independent native building/all original corners/full exterior body/roof/base and estimated closed entrances/windows. Main includes curved multi-corner office outline, north wing and narrow connecting projection; assembly separate whole large rear building. Exact height/roof profile/vertical section/finish/facade openings unestablished and estimated; original2011map geometry approximates2018phase. Every photograph/diagram/plan/image-derived description unused; whole observatory unfinished.
+The nineteen exterior corners match OpenStreetMap way 88327479 v7 (2023-08-18), with the latest retained node edits on 2014-11-15. The main office and public visitor center occupy the same mapped building.
 
-Entire original mapped building/all exterior walls/full roof/base retained. Vertical dimensions/roof profile/window-door arrangement/material colours are unsurveyed medium-fi estimates, height/component uncertainty2.5m. Main office roof estimated4.5m; assembly roof estimated5.5m eave/7.8m ridge. No interior floor plan or detailed photographic reconstruction claimed.
+Roberto Fiadone’s public-domain exterior photograph from February 2007 supports the white wing with horizontal window bands, the peach office walls and circular glazing, the shallow roof, and the pale entry canopy. Exact sections and the assignment of facade details to OSM wall segments are approximate.
 
-Independent256m129x129field/16641heights/1rawtiles/datum1415.3101m fixed before floor.25m/foundation-.6..+.25m/sections. Original source grade/contact approximate. No field/frame/floor/mainsection cut/mask/flatten/refetch/reframe/refit.
+The peach office uses 4.7 m eaves and a 5.6 m shallow ridge. The pale wing uses 4.05 m eaves and a 4.7 m ridge. A 3.75 m canopy sits within the mapped projection. These are geometric estimates derived from the contrast in the source photograph and the mapped plan.
 
-Published Qualla corpus first27families/0conflicts, no qualifying architectural public-domain photograph adopted. All photographs/figures/diagrams/plans/image-derived web descriptions unused; only written primary role/address facts and original numerical footprint. Roof/façade not reverse-engineered from unapproved photography.
+The complete exterior outline and foundation support the mapped footprint. Window proportions away from the photographed facade and the ground-contact height are approximate. The 2 m review grid interpolates coarser Terrarium source data.
 
-Native exact named address304AvSanMartinNorte identifies main office/control/visitor-centre building; all19nativeoutlinecorners, curved office chain/north wing/narrow connecting projection retained. Exact external sections and finish unestablished.
+The adjacent assembly and service buildings, communications tower, site artwork and vegetation have their own placements or are outside this model.
 
-Parent observatory unfinished; adjacent campus tower/main/assembly/utility structures separate, no standalone wing used as whole observatory.
-
-Build: `node content/worldgen/source/places/63/63w/malargue_campus_main_building/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 1998 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/63/63w/malargue_campus_main_building/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 296 triangles; 4 materials; no embedded photographs.

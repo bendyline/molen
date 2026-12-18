@@ -42,7 +42,7 @@ Original deterministic geometry from `packages/worldgen/scripts/attraction-splas
 helpers in `attraction-structure-kit.mjs`; no downloaded mesh, photograph or texture. Shared
 material graphs (metal_painted) carry the
 surfaces with metric repeat UVs and vertex tints from the palette in `spec.json`.
-6,846 source triangles, 17,014 vertices, 4 materials, 697,268 bytes. Source SHA-256: `sha256:2d5dc376279ae2e15f3309d20216e32997c0a4c536b772f30f41a8a53370cf5f`.
+5,938 source triangles, 14,878 vertices, 4 materials, 609,476 bytes. Source SHA-256: `sha256:3c3a5871e52927772368eeb0d6a4f1c01552914e05b2fe424fa3fef8d44360c8`.
 
 Regenerate with `node packages/worldgen/scripts/generate-attraction-structures.mjs --ids=attraction_splash_pad`
 (`--check` verifies the committed outputs), then import with

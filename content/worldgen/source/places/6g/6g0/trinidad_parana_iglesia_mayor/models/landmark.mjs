@@ -38,12 +38,12 @@ const mix = (a, b, t) => a.map((c, i) => lerp(c, b[i], t));
 const variation = (i) => ((i * 29 + (i % 7) * 13) % 37) / 36;
 
 const dark = rgb('5f554a');
-const brown = rgb('816650');
-const stone = rgb('9b8c78');
+const brown = rgb('836854');
+const stone = rgb('988f82');
 const dust = rgb('a78b70');
 const ochre = rgb('b7906b');
-const rust = rgb('985f48');
-const faded = rgb('a77359');
+const rust = rgb('a36a51');
+const faded = rgb('ae795e');
 const brickDark = rgb('79503c');
 const moss = rgb('666951');
 const clay = rgb('9e5543');
@@ -268,11 +268,15 @@ function naveWalls(out, level) {
       const [u, v] = row[i];
       const top = height[i] - 0.22,
         b = base[i],
-        a = 1.11 + variation(i) * 0.18;
+        a = 1.56 + variation(i) * 0.21;
+      if (level === 0) {
+        prism(out, 'stone', rect(u - a, u + a, v - 1.06, v + 1.07), b, top, mix(dark, stone, 0.28));
+        continue;
+      }
       prism(
         out,
         'stone',
-        rect(u - a, u + a, v - 0.83, v + 0.85),
+        rect(u - a, u + a, v - 1.06, v + 1.07),
         b,
         b + 0.55,
         mix(dark, stone, 0.28),
@@ -281,11 +285,11 @@ function naveWalls(out, level) {
         out,
         'rubble',
         [
-          [u - 0.84, v - 0.7],
-          [u + 0.82, v - 0.72],
-          [u + 0.72, v + 0.63],
-          [u + 0.35, v + 0.77],
-          [u - 0.86, v + 0.65],
+          [u - 1.3, v - 0.91],
+          [u + 1.29, v - 0.94],
+          [u + 1.17, v + 0.79],
+          [u + 0.48, v + 0.99],
+          [u - 1.33, v + 0.85],
         ],
         b + 0.53,
         top,
@@ -309,10 +313,10 @@ function naveWalls(out, level) {
       }
     }
   }
-  // Low remnants of the front threshold flank a gap at the visitor path.
-  for (const [a, b, grade] of [
-    [-16.49, -4.1, -1.61],
-    [2.09, 17.46, -1.14],
+  // Low side foundations back onto taller fragments on both sides of the open entrance.
+  for (const [a, b, grade, inner, seed] of [
+    [-16.49, -4.1, -1.61, -4.1, 41],
+    [2.09, 17.46, -1.14, 2.09, 53],
   ]) {
     const f = face([-39.5, b], [-39.1, a]);
     brokenWall(
@@ -322,11 +326,27 @@ function naveWalls(out, level) {
       [grade + 0.51, grade + 0.7],
       1.61,
       level,
-      41,
+      seed,
       1,
     );
     if (level > 0)
       fbox(out, 'stone', f, 0.1, f.length - 0.03, grade + 0.05, grade + 0.23, -0.92, -0.64, dust);
+    const outer = lerp(inner, inner === a ? b : a, 0.64);
+    const fragment = face([-37.55, inner], [-37.28, outer]);
+    const exterior = -Math.sign(fragment.normal[0] * axis[0] + fragment.normal[1] * axis[1]);
+    brokenWall(out, fragment, [grade - 0.43, grade - 0.38], [grade + 3.42, grade + 2.8],
+      1.55, level, seed + 4, exterior, 'brick');
+    if (level > 1) {
+      const center = fragment.length * 0.59;
+      const lip = 1.08;
+      for (let step = 0; step < 8; step++) {
+        const p = Math.PI * (1.15 + 0.70 * step / 8);
+        const q = Math.PI * (1.15 + 0.70 * (step + 1) / 8);
+        const rim = (theta, radius) => [center + radius * Math.cos(theta), grade + 3.35 + radius * Math.sin(theta)];
+        const ring = [rim(p, lip), rim(q, lip), rim(q, lip + 0.12), rim(p, lip + 0.12)];
+        panel(out, 'relief', fragment, exterior < 0 ? ring : ring.toReversed(), exterior * 0.79, stone);
+      }
+    }
   }
 }
 
@@ -465,9 +485,9 @@ function chancel(out, level) {
     blind,
     {
       middle: blind.length * 0.5,
-      half: 2.19,
-      spring: 3.68,
-      top: 6.24,
+      half: 2.34,
+      spring: 5.04,
+      top: 8.22,
       base,
       width: d,
       archColor: rust,
@@ -566,6 +586,70 @@ function chancel(out, level) {
   }
   const eastEdge = [eastBack[0] + 0.012, eastBack[1] - 0.008];
   brokenWall(out, face([38.367, -18.836], eastEdge), [-2.64, -2.49], [1.75, 2.65], 1.24, level, 57, 1);
+
+  // The exterior rear wall retains its pitched stone outline and a high open window.
+  const rear = 39.5;
+  const wall = face([rear, westBack[1]], [rear, eastBack[1]]);
+  const peak = wall.length / 2;
+  const halfWindow = 0.76;
+  const lowWindow = 6.38;
+  const highWindow = 8.59;
+  const bottom = -2.43;
+  const depth = 1.22;
+  const eave = 6.26;
+  const ridge = 9.65;
+  const elevationAt = (x) => ridge - (ridge - eave) * Math.abs(x - peak) / peak;
+  const outerTop = elevationAt(peak - halfWindow);
+  const entryLeft = 4.05;
+  const entryRight = 5.12;
+  const entryHead = 0.32;
+  for (const [start, end, y0, y1, a0, a1] of [
+    [0, entryLeft, bottom, bottom, eave, elevationAt(entryLeft)],
+    [entryLeft, entryRight, entryHead, entryHead, elevationAt(entryLeft), elevationAt(entryRight)],
+    [entryRight, peak - halfWindow, bottom, bottom, elevationAt(entryRight), outerTop],
+    [peak + halfWindow, wall.length, bottom, bottom, outerTop, eave],
+    [peak - halfWindow, peak + halfWindow, bottom, bottom, lowWindow, lowWindow],
+    [peak - halfWindow, peak, highWindow, highWindow, outerTop, ridge],
+    [peak, peak + halfWindow, highWindow, highWindow, ridge, outerTop],
+  ]) {
+    wallSection(out, 'brick', wall, start, end, y0, y1, a0, a1, depth, faded);
+  }
+  for (const [left, right, head] of [
+    [entryLeft, entryRight, entryHead],
+    [peak - halfWindow, peak + halfWindow, highWindow],
+  ]) {
+    quad4(out, 'stone',
+      wall.P(left, head, -depth / 2),
+      wall.P(right, head, -depth / 2),
+      wall.P(right, head, depth / 2),
+      wall.P(left, head, depth / 2),
+      stone);
+  }
+  if (level) {
+    const sideDepth = depth / 2 + 0.035;
+    for (let i = 0; i < 10; i++) {
+      const start = (i * wall.length) / 10;
+      const end = ((i + 1) * wall.length) / 10;
+      panel(out, 'stone', wall, [
+        [start, elevationAt(start)], [end, elevationAt(end)],
+        [end, elevationAt(end) - 0.18], [start, elevationAt(start) - 0.21],
+      ].toReversed(), sideDepth, mix(dark, stone, 0.27 + variation(i) * 0.32));
+    }
+  }
+  if (level > 1) {
+    for (const x of [1.95, 5.94, 9.80]) {
+      const inner = roundArch(1.10, 8).map(([u,y]) => [x + u, 0.61 + y]);
+      const outer = roundArch(1.23, 8).map(([u,y]) => [x + u, 0.61 + y]);
+      for (let i = 1; i < inner.length; i++) {
+        panel(out, 'relief', wall, [inner[i-1], inner[i], outer[i], outer[i-1]], depth / 2 + 0.025,
+          mix(dark, stone, 0.39 + 0.41 * variation(i)));
+      }
+    }
+  }
+  for (const [u, v] of [westBack, eastBack]) {
+    const join = face([u - 0.11, v], [rear + 0.03, v]);
+    wallSection(out, 'brick', join, 0, join.length, bottom, bottom, eave, eave, 1.18, rust);
+  }
 }
 
 function sacristy(out, level) {
@@ -577,17 +661,21 @@ function sacristy(out, level) {
     [(d[0] + c[0]) * 0.5, (d[1] + c[1]) * 0.5],
   ];
   const h = 3.49,
-    y = 4.86,
+    y = 4.24,
     tileColor = clay;
   const rearMid = end.length * 0.65;
   fbox(out, 'brick', side, 0, side.length, -2.27, h, -0.72, 0, brickDark);
-  fbox(out, 'brick', face(b, c), 0, face(b, c).length, -2.35, h, -0.72, 0, faded);
+  // The chancel's carved portal already pierces the shared room wall.
+  const continuation = face(traces.sanctuaryCorners[3], c);
+  fbox(out, 'brick', continuation, 0, continuation.length, -2.35, h, -0.72, 0, faded);
   fbox(out, 'brick', end, 0, rearMid - 0.58, -2.4, h, -0.72, 0, brickDark);
   fbox(out, 'brick', end, rearMid + 0.58, end.length, -2.4, h, -0.72, 0, brickDark);
   fbox(out, 'brick', end, rearMid - 0.58, rearMid + 0.58, 0.91, h, -0.72, 0, brickDark, {
     bottom: true,
   });
   fbox(out, 'brick', face(a, b), 0, face(a, b).length, -2.14, h, -0.59, 0, rust);
+  fbox(out, 'stone', side, 0, side.length, h - 0.035, h + 0.22, -0.79, 0.075, brown);
+  fbox(out, 'stone', end, 0, end.length, h - 0.035, h + 0.20, -0.79, 0.075, brown);
   const at = (uv, i) => W(uv[0], i, uv[1]);
   function roof(a, b, peakA, peakB) {
     const P = at(a, h),
@@ -624,42 +712,44 @@ function sacristy(out, level) {
 
 function navePaving(out, level) {
   if (!level) return;
-  // The exposed pale flagstones border the separate visitor route.
-  // Elevations follow the grade samples recorded across each side of the nave.
+  // The two floor sections leave a clear channel for the documented visitor route.
+  // Each row gives its longitudinal station, the west paving edge beside
+  // the route, and open terrain samples at the four floor edges.
   const rows = [
-    [-38, -1.48, -1.21, -0.77, -0.51],
-    [-30, -1.08, -0.53, -0.18, -0.03],
-    [-21, -0.96, -0.36, -0.03, 0.09],
-    [-10, -0.94, -0.3, 0.01, 0.04],
-    [0, -0.77, -0.15, 0.13, 0.06],
-    [12, -0.76, -0.42, -0.22, -0.23],
-    [22, -1.17, -1.12, -1.0, -0.82],
-    [29, -1.62, -1.66, -1.55, -1.28],
-  ];
-  const across = [
-    [-13, -3.2],
-    [4.0, 14],
+    [-38, -0.75, -1.505, -1.362, -0.942, -0.432],
+    [-30.1, -0.85, -1.089, -0.853, -0.405, -0.031],
+    [-28.7, -3.8, -1.053, -0.81, -0.488, 0.015],
+    [-21, -4.45, -0.961, -0.715, -0.427, 0.094],
+    [-10, -4.72, -0.94, -0.68, -0.39, 0.039],
+    [-5.6, -4.8, -0.875, -0.609, -0.32, 0.045],
+    [-4, -3.38, -0.847, -0.58, -0.211, 0.053],
+    [4.8, -3.38, -0.714, -0.488, -0.172, 0.027],
+    [6.4, -4.65, -0.71, -0.502, -0.262, -0.002],
+    [12, -5, -0.759, -0.625, -0.477, -0.226],
+    [19, -5.3, -1.011, -0.968, -0.915, -0.627],
+    [22, -5.5, -1.173, -1.166, -1.145, -0.824],
+    [29, -5.5, -1.617, -1.656, -1.669, -1.285],
   ];
   for (let s = 0; s < 2; s++) {
-    const [left, right] = across[s];
     for (let band = 1; band < rows.length; band++) {
       const row0 = rows[band - 1],
         row1 = rows[band];
       const from = row0[0],
         to = row1[0];
-      const n = level === 1 ? 1 : Math.ceil((to - from) / 1.54);
-      const courses = level === 1 ? 1 : 5;
+      const n = level === 1 ? 1 : Math.ceil((to - from) / 1.32);
+      const strip = s === 0 ? [[-13, -9.1], [-13, -9.1]] : [[row0[1], 14], [row1[1], 14]];
+      const courses = level === 1 ? 1 : Math.ceil((strip[0][1] - strip[0][0]) / (level > 2 ? 0.92 : 1.55));
       const slab = (i, j) => {
         const t = i / n,
           q = j / courses;
         return W(
           lerp(from, to, t),
           lerp(
-            lerp(row0[1 + 2 * s], row0[2 + 2 * s], q),
-            lerp(row1[1 + 2 * s], row1[2 + 2 * s], q),
+            lerp(row0[2 + 2 * s], row0[3 + 2 * s], q),
+            lerp(row1[2 + 2 * s], row1[3 + 2 * s], q),
             t,
           ) + 0.075,
-          lerp(left, right, q),
+          lerp(lerp(...strip[0], q), lerp(...strip[1], q), t),
         );
       };
       for (let i = 0; i < n; i++)

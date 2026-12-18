@@ -10,6 +10,7 @@ const dir = new URL(
     import.meta.url,
   ),
   p = JSON.parse(fs.readFileSync(new URL('plan-controls.json', dir))),
+  terrain = JSON.parse(fs.readFileSync(new URL('terrain-grid.json', dir))),
   A = p.parameters.architecturalSections,
   c = Math.cos(A.workingHeading),
   s = Math.sin(A.workingHeading),
@@ -160,6 +161,88 @@ const F = p.parameters.floorY,
   plan = (id) => ring(feature(`way/${id}`).outline).map(local),
   point = (id) => local(feature(`node/${id}`).outline[0]),
   center = (P) => P.reduce((a, q) => [a[0] + q[0] / P.length, a[1] + q[1] / P.length], [0, 0]);
+
+function grade([x, z]) {
+  const [east, , south] = world([x, 0, z]);
+  const u = (east - terrain.origin[0]) / terrain.stepMeters;
+  const v = (south - terrain.origin[1]) / terrain.stepMeters;
+  const i = Math.floor(u),
+    j = Math.floor(v);
+  const at = (dx, dz) => terrain.heightsMeters[j + dz][i + dx] - terrain.modelDatumElevationMeters;
+  const a = u - i,
+    b = v - j;
+  return (at(0, 0) * (1 - a) + at(1, 0) * a) * (1 - b) + (at(0, 1) * (1 - a) + at(1, 1) * a) * b;
+}
+
+function splitLine(P, spacing) {
+  const line = [P[0]];
+  for (let i = 1; i < P.length; i++) {
+    const a = P[i - 1],
+      b = P[i];
+    const steps = Math.max(1, Math.ceil(Math.hypot(...sub(b, a)) / spacing));
+    for (let j = 1; j <= steps; j++) line.push(a.map((x, k) => x + ((b[k] - x) * j) / steps));
+  }
+  return line;
+}
+
+function level(P) {
+  const border = splitLine([...P, P[0]], terrain.stepMeters / 2);
+  const c = center(P);
+  const heights = border.flatMap((q) => splitLine([c, q], terrain.stepMeters / 2).map(grade));
+  return Math.max(...heights) + 0.08;
+}
+
+function raised(out, height) {
+  return {
+    addTriangle(slot, ref, q, normal, uv, color) {
+      out.addTriangle(
+        slot,
+        ref,
+        q.map(([x, y, z]) => [x, Math.fround(y + height), z]),
+        normal,
+        uv,
+        color,
+      );
+    },
+  };
+}
+
+function draped(out, margin) {
+  return {
+    addTriangle(slot, ref, q, _normal, uv, color) {
+      const p = q.map(([x, y, z]) => [x, Math.fround(y + grade(local([x, z])) + margin), z]);
+      out.addTriangle(slot, ref, p, normalFor(...p), uv, color);
+    },
+  };
+}
+
+// The archived elevation grid stays independent. Extend only each footprint's visible base.
+function footing(o, P, top, d, col = C.stone) {
+  if (d === 0) return;
+  for (const f of faces(P)) {
+    const points = splitLine([f.a, f.b], terrain.stepMeters / 2);
+    for (let i = 1; i < points.length; i++) {
+      const [a, b] = [points[i - 1], points[i]];
+      Q(
+        o,
+        'stone',
+        [
+          [a[0], grade(a) - 0.1, a[1]],
+          [b[0], grade(b) - 0.1, b[1]],
+          [b[0], top, b[1]],
+          [a[0], top, a[1]],
+        ],
+        f.n,
+        col,
+      );
+    }
+  }
+}
+
+function seated(o, P, bottom, d, height = level(P) - bottom) {
+  footing(o, P, height + bottom, d);
+  return raised(o, height);
+}
 function box(o, k, x, y, z, w, h, l, col = C[k]) {
   prism(
     o,
@@ -377,9 +460,10 @@ function window(o, f, h, d) {
       );
   }
 }
-function buildings(o, d) {
+function buildings(out, d) {
   for (const [id, h] of Object.entries(A.serviceHeights)) {
     const P = plan(+id);
+    const o = seated(out, P, A.baseY, d);
     for (const f of faces(P)) {
       const count = d === 0 ? 1 : Math.max(1, Math.round(f.w / 3.5)),
         H = [];
@@ -402,7 +486,12 @@ function buildings(o, d) {
     flat(o, 'wall', P, A.baseY, C.wall, true);
     roofGable(o, P, F + h, A.serviceRoofRise, d);
   }
+  shelter(out, d);
+  tower(out, d);
+}
+function shelter(out, d) {
   const P = plan(1211121812);
+  const o = seated(out, P, F, d);
   if (d > 0) flat(o, 'stone', P, F);
   for (const q of P) beam(o, 'metal', [q[0], F, q[1]], [q[0], F + A.shelterEaves, q[1]], 0.055, d);
   roofGable(o, P, F + A.shelterEaves, A.shelterRoofRise, d, C.roof, true);
@@ -411,8 +500,11 @@ function buildings(o, d) {
     box(o, 'wood', c[0], F, c[1], 1.2, 0.85, 2.5);
     box(o, 'glass', c[0], F + 0.85, c[1], 1.3, 0.05, 2.6);
   }
+}
+function tower(out, d) {
   const R = plan(1205370100),
     c = center(R);
+  const o = seated(out, R, A.baseY, d);
   for (const f of faces(R)) {
     const H =
       d > 0
@@ -470,7 +562,10 @@ const PV = plan(1205370102),
   PW = Math.hypot(...sub(PV[1], pa)),
   PL = Math.hypot(...sub(PV[3], pa)),
   pav = (x, y, z) => [pa[0] + u[0] * x + v[0] * z, y, pa[1] + u[1] * x + v[1] * z];
-function pavilion(o, d) {
+function pavilion(out, d) {
+  const rise = level(PV) - F;
+  const o = raised(out, rise);
+  const masonry = rgb('b4ac9d');
   const B = A.pavilion,
     x0 = B.sideSetback,
     x1 = PW - B.sideSetback,
@@ -527,15 +622,21 @@ function pavilion(o, d) {
     [1.1, z1 + 0.6],
     [PW - 1.1, z1 + 0.6],
   ]) {
-    const foot = pav(x, F, z);
+    const foot = pav(x, 0, z);
+    foot[1] = grade([foot[0], foot[2]]) + 0.05 - rise;
     beam(o, 'metal', foot, peak, 0.105, d, C.roof);
-    if (d > 0) beam(o, 'metal', pav(x < PW / 2 ? 0 : PW, F, z), peak, 0.022, d);
+    if (d > 0) {
+      const stay = pav(x < PW / 2 ? 0 : PW, 0, z);
+      stay[1] = grade([stay[0], stay[2]]) + 0.02 - rise;
+      beam(o, 'metal', stay, peak, 0.022, d);
+    }
   }
   if (d > 1) {
     for (let k = 0; k < 4; k++) {
       let prev;
       for (let i = 0; i <= R; i++) {
         const q = surface(k, 0, i / R);
+        q[1] -= B.skinThickness + 0.025;
         if (prev) beam(o, 'metal', prev, q, 0.018, d);
         prev = q;
       }
@@ -550,20 +651,23 @@ function pavilion(o, d) {
     const a = pav(xx, 0, zz);
     return [a[0], a[2]];
   });
+  footing(out, stage, F - 0.05 + rise, d, rgb('8f7560'));
   prism(o, 'wall', stage, F - 0.05, F + B.stageTop, rgb('8f7560'));
   for (const x of [B.flankingPierOffset, PW - B.flankingPierOffset]) {
     const z = B.frontSetback - 2.2,
       heights = d === 0 ? [0.53, 1] : [0.4, 0.64, 1, 0.55],
-      pitch = 0.38;
+      pitch = d === 0 ? 0.86 : 0.56,
+      halfWidth = d === 0 ? 0.4 : 0.27;
     for (let j = 0; j < heights.length; j++) {
       const xx = x + (j - (heights.length - 1) / 2) * pitch,
         P = [
-          pav(xx - 0.145, 0, z - 0.3),
-          pav(xx + 0.145, 0, z - 0.3),
-          pav(xx + 0.145, 0, z + 0.3),
-          pav(xx - 0.145, 0, z + 0.3),
+          pav(xx - halfWidth, 0, z - 0.3),
+          pav(xx + halfWidth, 0, z - 0.3),
+          pav(xx + halfWidth, 0, z + 0.3),
+          pav(xx - halfWidth, 0, z + 0.3),
         ].map((q) => [q[0], q[2]]);
-      prism(o, 'stone', P, F, F + B.flankingPierHeight * heights[j]);
+      const bottom = Math.min(...P.map(grade)) - 0.1 - rise;
+      prism(o, 'stone', P, bottom, F + B.flankingPierHeight * heights[j], masonry);
       if (j === 2 && d > 0) {
         const face = faces(P).find((f) => f.n[0] * v[0] + f.n[2] * v[1] < -0.8),
           H = F + B.flankingPierHeight;
@@ -577,13 +681,13 @@ function pavilion(o, d) {
         }
         if (d > 1) {
           const Pbase = [
-            pav(xx - 0.17, 0, z - 0.33),
-            pav(xx + 0.17, 0, z - 0.33),
-            pav(xx + 0.17, 0, z + 0.33),
-            pav(xx - 0.17, 0, z + 0.33),
+            pav(xx - halfWidth - 0.005, 0, z - 0.33),
+            pav(xx + halfWidth + 0.005, 0, z - 0.33),
+            pav(xx + halfWidth + 0.005, 0, z + 0.33),
+            pav(xx - halfWidth - 0.005, 0, z + 0.33),
           ].map((q) => [q[0], q[2]]);
           for (let y = F + 0.4; y < F + B.flankingPierHeight * heights[j]; y += 0.55)
-            prism(o, 'stone', Pbase, y, y + 0.035);
+            prism(o, 'stone', Pbase, y, y + 0.035, masonry);
         }
       }
     }
@@ -593,9 +697,12 @@ function sparse(P, n) {
   if (P.length <= n) return P;
   return Array.from({ length: n }, (_, i) => P[Math.floor((i * P.length) / n)]);
 }
-function basin(o, P, rim, bottom, width, d, spout = false) {
+function basin(out, P, rim, bottom, width, d, spout = false) {
+  const rise = level(P) - bottom;
   P = sparse(P, d === 0 ? 6 : P.length);
-  const I = outlineRing(o, 'stone', P, width, F - 0.035, rim, d);
+  const base = Math.min(F - 0.035, Math.min(...P.map(grade)) - 0.07 - rise);
+  const o = raised(out, rise);
+  const I = outlineRing(o, 'stone', P, width, base, rim, d);
   flat(o, 'stone', I, bottom, rgb('aaa79b'));
   if (d > 1) {
     const Cc = center(I);
@@ -620,7 +727,7 @@ function basin(o, P, rim, bottom, width, d, spout = false) {
           [c[0], bottom + 0.6, c[1]],
         ],
         [R[i][0] - c[0], 0.4, R[i][1] - c[1]],
-        rgb('ac8c7f'),
+        rgb('906a58'),
       );
     }
   }
@@ -639,10 +746,12 @@ function fountains(o, d) {
     basin(o, P, 0.26, 0.065, 0.14, d, d > 0);
   }
 }
-function paths(o, d) {
+function paths(out, d) {
+  const o = draped(out, 0.035);
+  const spacing = [Infinity, 8, 4.5, 2.75][d];
   const brick = rgb('9b9076');
   for (const f of p.features.filter((f) => f.tags?.highway === 'footway')) {
-    const P = f.outline.map(local);
+    const P = splitLine(f.outline.map(local), spacing);
     if (d === 0) {
       for (let i = 0; i < P.length - 1; i++) {
         const a = P[i],
@@ -697,7 +806,7 @@ function paths(o, d) {
       wallLine(
         o,
         'stone',
-        [point(i / (d === 1 ? 2 : 4), 0), point(i / (d === 1 ? 2 : 4), 1)],
+        splitLine([point(i / (d === 1 ? 2 : 4), 0), point(i / (d === 1 ? 2 : 4), 1)], spacing),
         A.courtGridWidth,
         A.baseY,
         A.pathTop + 0.01,
@@ -709,7 +818,7 @@ function paths(o, d) {
         wallLine(
           o,
           'stone',
-          [point(0, j / 5), point(1, j / 5)],
+          splitLine([point(0, j / 5), point(1, j / 5)], spacing),
           A.courtGridWidth,
           A.baseY,
           A.pathTop + 0.01,
@@ -720,13 +829,14 @@ function paths(o, d) {
   const rose = plan(1205370101);
   outlineRing(o, 'stone', sparse(rose, d === 0 ? 6 : rose.length), 0.16, 0.05, 0.18, d);
   for (const f of p.features.filter((f) => f.tags?.highway === 'steps')) {
-    const P = f.outline.map(local),
+    const P = f.outline.map(local).sort((a, b) => grade(a) - grade(b)),
       a = P[0],
-      b = P[1],
+      b = P.at(-1),
       v = sub(b, a),
       L = Math.hypot(...v),
       n = [v[1] / L, -v[0] / L],
-      N = d === 0 ? 2 : 6;
+      N = d === 0 ? 2 : 6,
+      rise = Math.max(A.roseTerraceTop - 0.05, grade(b) - grade(a));
     for (let i = 0; i < N; i++) {
       const t0 = i / N,
         t1 = (i + 1) / N,
@@ -738,7 +848,13 @@ function paths(o, d) {
           hi.map((x, k) => x - n[k] * 0.65),
           lo.map((x, k) => x - n[k] * 0.65),
         ];
-      prism(o, 'stone', P, 0.025, 0.05 + (A.roseTerraceTop - 0.05) * t1);
+      prism(
+        out,
+        'stone',
+        P,
+        Math.min(...P.map(grade)) - 0.08,
+        Math.max(...P.map(grade), grade(a) + rise * t1) + 0.05,
+      );
     }
   }
 }
@@ -774,7 +890,7 @@ function fence(o, P, d, gate = false) {
     }
   }
 }
-function memorials(o, d) {
+function memorials(out, d) {
   const c = point(11170906082),
     B = A.memorialWall,
     u = [Math.SQRT1_2, Math.SQRT1_2],
@@ -785,8 +901,19 @@ function memorials(o, d) {
       c[1] + u[1] * t + n[1] * B.curve * (t / (B.width / 2)) * (t / (B.width / 2)),
     ],
     P = Array.from({ length: N + 1 }, (_, i) => curve(-B.width / 2 + (B.width * i) / N));
-  wallLine(o, 'stone', P, B.thickness + 0.25, F - 0.08, F + B.plinth, d);
-  wallLine(o, 'stone', P, B.thickness, F + B.plinth, F + B.height, d);
+  const rise = Math.max(...P.map(grade)) + 0.045 - F;
+  const o = raised(out, rise);
+  wallLine(
+    out,
+    'stone',
+    P,
+    B.thickness + 0.25,
+    (q) => grade(q) - 0.14,
+    F + rise + B.plinth,
+    d,
+    rgb('777777'),
+  );
+  wallLine(o, 'stone', P, B.thickness, F + B.plinth, F + B.height, d, rgb('656b6e'));
   const count = d === 0 ? 3 : B.plaques;
   for (let j = 0; j < count; j++) {
     const a = curve(-B.width / 2 + (B.width * (j + 0.07)) / count),
@@ -812,9 +939,9 @@ function memorials(o, d) {
           [R[0][0], F + 2.1, R[0][1]],
         ],
         [nn[0], 0, nn[1]],
-        rgb('6c706b'),
+        rgb('6c6b66'),
       );
-    else prism(o, 'glass', R, F + 0.54, F + 2.1, rgb('6c706b'));
+    else prism(o, 'glass', R, F + 0.54, F + 2.1, rgb('6c6b66'));
   }
   if (d > 1)
     for (let i = 0; i < N; i++) {
@@ -830,21 +957,26 @@ function memorials(o, d) {
           w = L * 0.85,
           dep = B.thickness / 2 + 0.018,
           Qp = [-1, 1].map((sg) => mid.map((x, k) => x + (sg * u[k] * w) / 2 + nn[k] * dep));
-        wallLine(o, 'stone', Qp, 0.025, y, y + 0.035, d, rgb('aaa99c'));
+        wallLine(o, 'stone', Qp, 0.025, y, y + 0.035, d, rgb('797c7b'));
       }
     }
+  groundMemorials(out, d);
+}
+function groundMemorials(out, d) {
+  const o = draped(out, 0.02);
   const s = point(11221386298),
     S = A.solidarityWall,
     R = Array.from({ length: [3, 5, 9, 14][d] }, (_, i) => {
       const t = -1 + (2 * i) / ([3, 5, 9, 14][d] - 1);
       return [s[0] + 1.2 * (1 - Math.cos(t)), s[1] + S.radius * Math.sin(t)];
     });
-  wallLine(o, 'stone', R, S.width, F, F + S.height, d);
+  wallLine(o, 'stone', R, S.width, A.baseY, F + S.height, d);
   wallLine(o, 'stone', R, S.width + 0.1, F + S.height - 0.1, F + S.height, d, rgb('ada99b'));
   for (const f of p.features.filter(
     (f) => f.tags?.barrier === 'wall' || f.tags?.barrier === 'retaining_wall',
   )) {
-    const P = f.outline.map(local),
+    const edges = f.outline.map(local);
+    const P = d === 0 ? edges : splitLine(edges, d === 1 ? 10 : 4),
       boundary = f.tags.barrier === 'wall',
       h = boundary ? A.boundaryHeight : 0.55;
     wallLine(
@@ -863,12 +995,13 @@ function memorials(o, d) {
   const old = point(11221386261),
     v0 = [0.905, -0.425],
     P0 = [-1, 1].map((sg) => old.map((x, k) => x + sg * 1.8 * v0[k]));
-  for (const a of P0) box(o, 'stone', a[0], F, a[1], 0.3, 2.2, 0.3);
-  fence(o, P0, d, true);
-  if (d > 0) wallLine(o, 'metal', P0, 0.035, F + 0.2, F + 1.65, d, rgb('53625b'));
+  const gate = raised(out, Math.max(...P0.map(grade)) - F);
+  for (const a of P0) box(gate, 'stone', a[0], F - 0.13, a[1], 0.3, 2.33, 0.3);
+  fence(gate, P0, d, true);
+  if (d > 0) wallLine(gate, 'metal', P0, 0.035, F + 0.2, F + 1.65, d, rgb('53625b'));
   const entry = feature('way/1211121813').outline.map(local);
   for (const a of [entry[0], entry.at(-1)]) {
-    box(o, 'stone', a[0], F, a[1], 0.34, 2.35, 0.34);
+    box(o, 'stone', a[0], F - 0.15, a[1], 0.34, 2.5, 0.34);
     const inward = [0, 2.3],
       b = a.map((x, k) => x + inward[k]);
     fence(o, [a, b], d, true);
@@ -885,7 +1018,11 @@ export const grimaldiSkyline = (o, f) => build(o, f, 0),
   grimaldiDistrict = (o, f) => build(o, f, 1),
   grimaldiStreet = (o, f) => build(o, f, 2),
   grimaldiCloseup = (o, f) => build(o, f, 3);
-const camera = (name, pos, look) => ({ name, position: world(pos), lookAt: world(look) });
+const camera = (name, pos, look) => ({
+  name,
+  position: world([pos[0], pos[1] + 3.8, pos[2]]),
+  lookAt: world([look[0], look[1] + 3.8, look[2]]),
+});
 export const villaGrimaldiModel = {
   id: 'villa_grimaldi',
   key: 'villa_grimaldi',
@@ -897,14 +1034,14 @@ export const villaGrimaldiModel = {
   build,
   surfaces,
   brief: p.authoringDirection,
-  camera: world([-135, 115, -160]),
-  lookAt: world([0, 3, 0]),
-  portableGroundY: -0.24,
-  mediumFiContext: { scale: 1.15, groundY: -0.2 },
+  camera: world([-135, 118.8, -160]),
+  lookAt: world([0, 6.8, 0]),
+  mediumFiContext: { scale: 1.15 },
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',
-  groundContactBasis: p.sectionBasis,
+  groundContactBasis:
+    'The original archived 400 m terrain grid supplies local footing levels. Level each building and basin against its own footprint samples, extend its walls or footing to the preserved grade, and follow the terrain on paths and low boundary walls. Preserve the geographic datum, open courts and independent terrain. The elevations are approximate terrain contacts rather than surveyed thresholds.',
   qaCameras: [
     camera(
       'whole-current-memory-park-open-courts-and-all-native-components',
@@ -944,6 +1081,6 @@ export const villaGrimaldiModel = {
     'Whole current memory-park architectural ensemble/Q2301496 uses actual7-corner open siteway111293916, five native building/roof footprints including reconstructed timber tower/SalaMemoria/service buildings/display shelter, separate Teatro por la Vida tensile pavilion/open underside/A-frame/stays/tall flanking stepped piers/platform, actual pool/fountain/court/wall/gate/retaining and bounded path/stair controls. No destroyed original villa presented as surviving, facade-only panel or whole-site solid slab.',
     'Exact cleared Qualla LionHirth2006 Own/PD-self2048x1536 wall original plus three exact same-creatorPD court/garden/pavilion originals individually inspected/nativeSHA1matched. Primary owner/CMN text only resolves demolition and tower reconstruction/restoration; no protected gallery/plan pixels. Abstract plaque/neutral pier tile/basin divisions only; no copied names/lettering/portraits/pictorial mosaic/murals/independent sculpture/photo textures/borrowed meshes/generated bitmaps/policy-verifier changes.',
     'Cleared photographs are partial2006 views and do not show current tower/modern service rear roofs or2019 tower changes. Tower height/cap/lookout/board census, service gables/window rhythm/current finishes, tensile roof extent/shape/supports/stepped pier/terrace and wall/plaques/fountain/bench sections are bounded original medium-fi estimates using actual native component plans and primary text; no as-built/private or torture interior reconstruction claimed. Pool/fountain dry linings remain visible in genuine open bowls above appearance-stage height; vertical excavation/water state/thresholds estimated.',
-    'Original400m/129x129/16641-value independent field/two raw tiles/PNG frozen before geometry/floor/component choices unchanged. Independent flat appearance floors/paths/component levels; source urban relief may bury/raise structures or disagree with foundations/terraces. Separate unchanged original-field evidence; exact source/host terrain contact unresolved/replacementfalse. No source flattening/fitting/reacquisition, full-site floor/vegetation/neighborhood/people/vehicles/private rooms.',
+    'The original 400 m grid, raw-tile references, heightfield and fixed exterior datum remain unchanged. Level building, canopy and basin components are assigned separate footing elevations above the sampled grade. The narrow paths and retaining lines follow the terrain. Actual thresholds and foundation sections remain approximate at the source elevation resolution. The park remains open between its distinct architectural elements.',
   ],
 };

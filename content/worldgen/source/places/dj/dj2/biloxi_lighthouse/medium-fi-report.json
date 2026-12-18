@@ -4,77 +4,86 @@
   "assetId": "molen.worldgen.structure.biloxi_lighthouse",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.biloxi_lighthouse",
-    "runtimeHash": "sha256:c37bb83db9b97a486f1a2880fec808f2fd8732d49572758a3b0c0220fa41f3b2"
+    "runtimeHash": "sha256:5813132364edcc9ad08a80c5eff103da77849df8eec5261e840be751eea3c0fc"
   },
-  "sourceHash": "sha256:182bc01b6a3341d661e44fe8494f3bebebd6ed0b49d4e2f9429ebe7b24933e00",
-  "runtimeHash": "sha256:c37bb83db9b97a486f1a2880fec808f2fd8732d49572758a3b0c0220fa41f3b2",
-  "fixtureHash": "sha256:10fa6f88913799edc5a4d6d7a36839b9bbc033d413db70980003ffd0559addc5",
+  "sourceHash": "sha256:10ca71c2396d52ad0a4024b4a43eee8419d71f1ddf03e653a3f3b13f0ca5a873",
+  "runtimeHash": "sha256:5813132364edcc9ad08a80c5eff103da77849df8eec5261e840be751eea3c0fc",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:219ebcc62808c16e6635f92ffb092fc8f4cdd0864f83f5fd5fe6f324c88a4612",
-      "bytes": 72120,
-      "gzipBytes": 12815,
-      "triangles": 968,
-      "cpuBytes": 70752,
-      "gpuBytes": 70752,
+      "hash": "sha256:8715deb035fd53742d6641e7662aabb0edd790a006ff214329e1686224e6455a",
+      "bytes": 70388,
+      "gzipBytes": 12383,
+      "triangles": 976,
+      "cpuBytes": 65472,
+      "gpuBytes": 65472,
       "errorMeters": 0.35,
-      "drawCalls": 1
+      "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:77ca38ee959039b3af7eb3cb076075c28e15b591a028ee98af4fae78448d0a7c",
-      "bytes": 173260,
-      "gzipBytes": 27853,
-      "triangles": 2516,
-      "cpuBytes": 168312,
-      "gpuBytes": 168312,
+      "hash": "sha256:ae11937fa0caacc09367db1686da9b3d7030efe1d729b1b01fbe8ff4326c769d",
+      "bytes": 173888,
+      "gzipBytes": 27982,
+      "triangles": 2524,
+      "cpuBytes": 168936,
+      "gpuBytes": 168936,
       "errorMeters": 0.15,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:338d7e1d345bb7361df165ef6da7f4810f6da9efcbe10989c7844081f58719df",
-      "bytes": 290508,
-      "gzipBytes": 46845,
-      "triangles": 4260,
-      "cpuBytes": 285552,
-      "gpuBytes": 285552,
+      "hash": "sha256:18ff287283a39c5bb6416b43cdea44a285cf274fcccde5badf2e8dead946489d",
+      "bytes": 289572,
+      "gzipBytes": 46745,
+      "triangles": 4248,
+      "cpuBytes": 284616,
+      "gpuBytes": 284616,
       "errorMeters": 0.06,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:99d4035f22049dba719a3373b5b7f627f6c0d20f3c5b04fd79f34e593d39523f",
-      "bytes": 761440,
-      "gzipBytes": 112254,
-      "triangles": 6324,
-      "cpuBytes": 758880,
-      "gpuBytes": 758880,
+      "hash": "sha256:544facec4b673bb54de7985028dd528683b424c65a1a5f19281c74a3e1f072ac",
+      "bytes": 760000,
+      "gzipBytes": 112050,
+      "triangles": 6312,
+      "cpuBytes": 757440,
+      "gpuBytes": 757440,
       "errorMeters": 0,
       "drawCalls": 4
     }
@@ -95,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:9d9cbe2215b6ba009d697521a69bbe86e9a906f4baa36864cca6218d84d47a28",
+      "hash": "sha256:60e27baf4f7428bbfaed6221d957da90eabba6f43aefdf2955a7a7de48d7601c",
       "state": {
         "assetId": "molen.worldgen.structure.biloxi_lighthouse",
-        "runtimeHash": "sha256:c37bb83db9b97a486f1a2880fec808f2fd8732d49572758a3b0c0220fa41f3b2",
-        "lodHash": "sha256:99d4035f22049dba719a3373b5b7f627f6c0d20f3c5b04fd79f34e593d39523f",
+        "runtimeHash": "sha256:5813132364edcc9ad08a80c5eff103da77849df8eec5261e840be751eea3c0fc",
+        "lodHash": "sha256:544facec4b673bb54de7985028dd528683b424c65a1a5f19281c74a3e1f072ac",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 20758,
+        "triangles": 20746,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dj2/biloxi_lighthouse/terrain-review.terrain.json",
@@ -130,23 +139,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9.675,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:18c7fa14b8b9d2429ed6d4065c12e8d4d9b42933cb27c6ee9d76a4d1eacd0afd",
+      "hash": "sha256:986f1cbbbbff8cdf9fc18db374100304501fa4080696d0d89064fd37f6d6dde5",
       "state": {
         "assetId": "molen.worldgen.structure.biloxi_lighthouse",
-        "runtimeHash": "sha256:c37bb83db9b97a486f1a2880fec808f2fd8732d49572758a3b0c0220fa41f3b2",
-        "lodHash": "sha256:99d4035f22049dba719a3373b5b7f627f6c0d20f3c5b04fd79f34e593d39523f",
+        "runtimeHash": "sha256:5813132364edcc9ad08a80c5eff103da77849df8eec5261e840be751eea3c0fc",
+        "lodHash": "sha256:544facec4b673bb54de7985028dd528683b424c65a1a5f19281c74a3e1f072ac",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20758,
+        "triangles": 20746,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dj2/biloxi_lighthouse/terrain-review.terrain.json",
@@ -171,23 +188,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9.675,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:a66f6c551fcfb23fdcc44eb8784b5423dddf1fe8809f2ca6e8e472066e613053",
+      "hash": "sha256:f053a3437bcea6959b31fa5cdab926efb01988954ec546ae6c9dd19c8105b597",
       "state": {
         "assetId": "molen.worldgen.structure.biloxi_lighthouse",
-        "runtimeHash": "sha256:c37bb83db9b97a486f1a2880fec808f2fd8732d49572758a3b0c0220fa41f3b2",
-        "lodHash": "sha256:99d4035f22049dba719a3373b5b7f627f6c0d20f3c5b04fd79f34e593d39523f",
+        "runtimeHash": "sha256:5813132364edcc9ad08a80c5eff103da77849df8eec5261e840be751eea3c0fc",
+        "lodHash": "sha256:544facec4b673bb54de7985028dd528683b424c65a1a5f19281c74a3e1f072ac",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 20758,
+        "triangles": 20746,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dj2/biloxi_lighthouse/terrain-review.terrain.json",
@@ -212,23 +237,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9.675,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:1a742bdc052523f17d89ecfd624488cc1376501238ac03a97897325ba6e25284",
+      "hash": "sha256:5e71265b25d13f7c6d3b35f5f9fdd84ea694838f554379f20ac446e66b0dc46a",
       "state": {
         "assetId": "molen.worldgen.structure.biloxi_lighthouse",
-        "runtimeHash": "sha256:c37bb83db9b97a486f1a2880fec808f2fd8732d49572758a3b0c0220fa41f3b2",
-        "lodHash": "sha256:99d4035f22049dba719a3373b5b7f627f6c0d20f3c5b04fd79f34e593d39523f",
+        "runtimeHash": "sha256:5813132364edcc9ad08a80c5eff103da77849df8eec5261e840be751eea3c0fc",
+        "lodHash": "sha256:544facec4b673bb54de7985028dd528683b424c65a1a5f19281c74a3e1f072ac",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20758,
+        "triangles": 20746,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dj2/biloxi_lighthouse/terrain-review.terrain.json",
@@ -253,23 +286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9.675,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:4ead30e18192b683168fdf2fd308a3ff594f8cf1ffed5ddeb39fd1953706d321",
+      "hash": "sha256:6680d936cac75de14177f206c81e744e2bf0ae8cb3918deaa23605e1cea91219",
       "state": {
         "assetId": "molen.worldgen.structure.biloxi_lighthouse",
-        "runtimeHash": "sha256:c37bb83db9b97a486f1a2880fec808f2fd8732d49572758a3b0c0220fa41f3b2",
-        "lodHash": "sha256:77ca38ee959039b3af7eb3cb076075c28e15b591a028ee98af4fae78448d0a7c",
+        "runtimeHash": "sha256:5813132364edcc9ad08a80c5eff103da77849df8eec5261e840be751eea3c0fc",
+        "lodHash": "sha256:ae11937fa0caacc09367db1686da9b3d7030efe1d729b1b01fbe8ff4326c769d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 16950,
+        "triangles": 16958,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dj2/biloxi_lighthouse/terrain-review.terrain.json",
@@ -294,23 +335,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9.675,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:cebe5ef531f70a70fb6b17eeb641d5c8576e52f73794dd00a26c34de2e5e80f9",
+      "hash": "sha256:6ec59441568ecbf52723f3986583be8feedc03ee9bac921f37864ec3ee02e70b",
       "state": {
         "assetId": "molen.worldgen.structure.biloxi_lighthouse",
-        "runtimeHash": "sha256:c37bb83db9b97a486f1a2880fec808f2fd8732d49572758a3b0c0220fa41f3b2",
-        "lodHash": "sha256:77ca38ee959039b3af7eb3cb076075c28e15b591a028ee98af4fae78448d0a7c",
+        "runtimeHash": "sha256:5813132364edcc9ad08a80c5eff103da77849df8eec5261e840be751eea3c0fc",
+        "lodHash": "sha256:ae11937fa0caacc09367db1686da9b3d7030efe1d729b1b01fbe8ff4326c769d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 16950,
+        "triangles": 16958,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dj2/biloxi_lighthouse/terrain-review.terrain.json",
@@ -335,23 +384,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9.675,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:1b57ae06a1c7725ce930ec3a90a49b874fac6b78e3ad28402cd3676ff3ece630",
+      "hash": "sha256:6266b2a5e7ee4046149754b2b1947bf96e1797e994a9c4892ae8c482724f513c",
       "state": {
         "assetId": "molen.worldgen.structure.biloxi_lighthouse",
-        "runtimeHash": "sha256:c37bb83db9b97a486f1a2880fec808f2fd8732d49572758a3b0c0220fa41f3b2",
-        "lodHash": "sha256:77ca38ee959039b3af7eb3cb076075c28e15b591a028ee98af4fae78448d0a7c",
+        "runtimeHash": "sha256:5813132364edcc9ad08a80c5eff103da77849df8eec5261e840be751eea3c0fc",
+        "lodHash": "sha256:ae11937fa0caacc09367db1686da9b3d7030efe1d729b1b01fbe8ff4326c769d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 16950,
+        "triangles": 16958,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dj2/biloxi_lighthouse/terrain-review.terrain.json",
@@ -376,23 +433,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9.675,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:4556ad3814331b7174120cd7db80c45f74c8e30163ce12d861d3aa5111de749e",
+      "hash": "sha256:ee3b7239c8252d758e45b8db8240d9bb936ea344a48c5e417be0bc7990c8ecd1",
       "state": {
         "assetId": "molen.worldgen.structure.biloxi_lighthouse",
-        "runtimeHash": "sha256:c37bb83db9b97a486f1a2880fec808f2fd8732d49572758a3b0c0220fa41f3b2",
-        "lodHash": "sha256:77ca38ee959039b3af7eb3cb076075c28e15b591a028ee98af4fae78448d0a7c",
+        "runtimeHash": "sha256:5813132364edcc9ad08a80c5eff103da77849df8eec5261e840be751eea3c0fc",
+        "lodHash": "sha256:ae11937fa0caacc09367db1686da9b3d7030efe1d729b1b01fbe8ff4326c769d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 16950,
+        "triangles": 16958,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dj2/biloxi_lighthouse/terrain-review.terrain.json",
@@ -417,23 +482,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9.675,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:8b383ba35054ad5a7f59618e1f75133f6bc977fe4a5912a95a920745d441c868",
+      "hash": "sha256:d8635a50c08320072ff752a081f70e04caa112c0b2d18e26454a2febbac292f4",
       "state": {
         "assetId": "molen.worldgen.structure.biloxi_lighthouse",
-        "runtimeHash": "sha256:c37bb83db9b97a486f1a2880fec808f2fd8732d49572758a3b0c0220fa41f3b2",
-        "lodHash": "sha256:219ebcc62808c16e6635f92ffb092fc8f4cdd0864f83f5fd5fe6f324c88a4612",
+        "runtimeHash": "sha256:5813132364edcc9ad08a80c5eff103da77849df8eec5261e840be751eea3c0fc",
+        "lodHash": "sha256:8715deb035fd53742d6641e7662aabb0edd790a006ff214329e1686224e6455a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 7,
-        "triangles": 15402,
+        "drawCalls": 10,
+        "triangles": 15410,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dj2/biloxi_lighthouse/terrain-review.terrain.json",
@@ -458,23 +531,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9.675,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:7bc59a821d020a5912be0f76232c37a75b4607c2e4738a2bfd4617d9f50b02d8",
+      "hash": "sha256:0525cd6ef0399ff3debfa7738d8592ab4d4d70fd6dbf1984de6b2285327c72b0",
       "state": {
         "assetId": "molen.worldgen.structure.biloxi_lighthouse",
-        "runtimeHash": "sha256:c37bb83db9b97a486f1a2880fec808f2fd8732d49572758a3b0c0220fa41f3b2",
-        "lodHash": "sha256:219ebcc62808c16e6635f92ffb092fc8f4cdd0864f83f5fd5fe6f324c88a4612",
+        "runtimeHash": "sha256:5813132364edcc9ad08a80c5eff103da77849df8eec5261e840be751eea3c0fc",
+        "lodHash": "sha256:8715deb035fd53742d6641e7662aabb0edd790a006ff214329e1686224e6455a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 15402,
+        "drawCalls": 10,
+        "triangles": 15410,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dj2/biloxi_lighthouse/terrain-review.terrain.json",
@@ -499,23 +580,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9.675,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:f008ddc8fadc32c26c363c19fa26b434e232e0f01b64e5c2e5c8d6004bf916c9",
+      "hash": "sha256:a6417df0976a4d35dde51f64fb4ac2b31e3b9a8254c882f8b37051edf40a52c7",
       "state": {
         "assetId": "molen.worldgen.structure.biloxi_lighthouse",
-        "runtimeHash": "sha256:c37bb83db9b97a486f1a2880fec808f2fd8732d49572758a3b0c0220fa41f3b2",
-        "lodHash": "sha256:219ebcc62808c16e6635f92ffb092fc8f4cdd0864f83f5fd5fe6f324c88a4612",
+        "runtimeHash": "sha256:5813132364edcc9ad08a80c5eff103da77849df8eec5261e840be751eea3c0fc",
+        "lodHash": "sha256:8715deb035fd53742d6641e7662aabb0edd790a006ff214329e1686224e6455a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 7,
-        "triangles": 15402,
+        "drawCalls": 10,
+        "triangles": 15410,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dj2/biloxi_lighthouse/terrain-review.terrain.json",
@@ -540,23 +629,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9.675,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:babaa57b996a6f9453e5d4288adcde7df20174af4bd4cca0c4d08d1ec360d982",
+      "hash": "sha256:a091a2dd68f26fa247c95acf76b63c585281d59965821a514577ad7cbacff196",
       "state": {
         "assetId": "molen.worldgen.structure.biloxi_lighthouse",
-        "runtimeHash": "sha256:c37bb83db9b97a486f1a2880fec808f2fd8732d49572758a3b0c0220fa41f3b2",
-        "lodHash": "sha256:219ebcc62808c16e6635f92ffb092fc8f4cdd0864f83f5fd5fe6f324c88a4612",
+        "runtimeHash": "sha256:5813132364edcc9ad08a80c5eff103da77849df8eec5261e840be751eea3c0fc",
+        "lodHash": "sha256:8715deb035fd53742d6641e7662aabb0edd790a006ff214329e1686224e6455a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 15402,
+        "drawCalls": 10,
+        "triangles": 15410,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dj2/biloxi_lighthouse/terrain-review.terrain.json",
@@ -581,23 +678,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9.675,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:e8d78acfbf3e4050476bdd0ef587335987930c94a5ec98d0201b25117492f76e",
+      "hash": "sha256:df4b1b1efbcf1cec91ff77cd96e45a7c32093a6fecebcbe1aaab31dadbb86e17",
       "state": {
         "assetId": "molen.worldgen.structure.biloxi_lighthouse",
-        "runtimeHash": "sha256:c37bb83db9b97a486f1a2880fec808f2fd8732d49572758a3b0c0220fa41f3b2",
-        "lodHash": "sha256:219ebcc62808c16e6635f92ffb092fc8f4cdd0864f83f5fd5fe6f324c88a4612",
+        "runtimeHash": "sha256:5813132364edcc9ad08a80c5eff103da77849df8eec5261e840be751eea3c0fc",
+        "lodHash": "sha256:8715deb035fd53742d6641e7662aabb0edd790a006ff214329e1686224e6455a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 3,
-        "triangles": 9162,
+        "drawCalls": 6,
+        "triangles": 9170,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dj2/biloxi_lighthouse/terrain-review.terrain.json",
@@ -622,23 +727,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9.675,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/door-and-iron-seams.png",
-      "hash": "sha256:a37f1d317c76ecdc1ab63a05463e549da2b8f4c7a1b948e3bd65a7c895c5555f",
+      "hash": "sha256:08e01e906cfb9d431535e7f0ec9bcb83c803e20cb48e529ce4ce78e69f31958d",
       "state": {
         "assetId": "molen.worldgen.structure.biloxi_lighthouse",
-        "runtimeHash": "sha256:c37bb83db9b97a486f1a2880fec808f2fd8732d49572758a3b0c0220fa41f3b2",
-        "lodHash": "sha256:99d4035f22049dba719a3373b5b7f627f6c0d20f3c5b04fd79f34e593d39523f",
+        "runtimeHash": "sha256:5813132364edcc9ad08a80c5eff103da77849df8eec5261e840be751eea3c0fc",
+        "lodHash": "sha256:544facec4b673bb54de7985028dd528683b424c65a1a5f19281c74a3e1f072ac",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20758,
+        "triangles": 20746,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dj2/biloxi_lighthouse/terrain-review.terrain.json",
@@ -663,23 +776,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9.675,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gallery-and-lantern.png",
-      "hash": "sha256:f400129f7bcc7b54849a5ec6b58fadb3df5cac2c23253fa2333ca62b79e98b6e",
+      "hash": "sha256:294cd9fa66e4c35e5bc0ee3b5c7548f4a9d4b105b76e633adb5b471c67d23e2e",
       "state": {
         "assetId": "molen.worldgen.structure.biloxi_lighthouse",
-        "runtimeHash": "sha256:c37bb83db9b97a486f1a2880fec808f2fd8732d49572758a3b0c0220fa41f3b2",
-        "lodHash": "sha256:99d4035f22049dba719a3373b5b7f627f6c0d20f3c5b04fd79f34e593d39523f",
+        "runtimeHash": "sha256:5813132364edcc9ad08a80c5eff103da77849df8eec5261e840be751eea3c0fc",
+        "lodHash": "sha256:544facec4b673bb54de7985028dd528683b424c65a1a5f19281c74a3e1f072ac",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20758,
+        "triangles": 20746,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dj2/biloxi_lighthouse/terrain-review.terrain.json",
@@ -704,23 +825,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9.675,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:08940438653b5016e9a5d7a5b9fa08f3ebb66c6a67a9d3f3821d99b97f70d0c0",
+      "hash": "sha256:d8fad089b16cbf7295fc8ec82863e5d3788033c6d2c893d1573cb1f2c869016e",
       "state": {
         "assetId": "molen.worldgen.structure.biloxi_lighthouse",
-        "runtimeHash": "sha256:c37bb83db9b97a486f1a2880fec808f2fd8732d49572758a3b0c0220fa41f3b2",
-        "lodHash": "sha256:219ebcc62808c16e6635f92ffb092fc8f4cdd0864f83f5fd5fe6f324c88a4612",
+        "runtimeHash": "sha256:5813132364edcc9ad08a80c5eff103da77849df8eec5261e840be751eea3c0fc",
+        "lodHash": "sha256:8715deb035fd53742d6641e7662aabb0edd790a006ff214329e1686224e6455a",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 15402,
+        "drawCalls": 10,
+        "triangles": 15410,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dj2/biloxi_lighthouse/terrain-review.terrain.json",
@@ -745,23 +874,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9.675,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:cebe5ef531f70a70fb6b17eeb641d5c8576e52f73794dd00a26c34de2e5e80f9",
+      "hash": "sha256:6ec59441568ecbf52723f3986583be8feedc03ee9bac921f37864ec3ee02e70b",
       "state": {
         "assetId": "molen.worldgen.structure.biloxi_lighthouse",
-        "runtimeHash": "sha256:c37bb83db9b97a486f1a2880fec808f2fd8732d49572758a3b0c0220fa41f3b2",
-        "lodHash": "sha256:77ca38ee959039b3af7eb3cb076075c28e15b591a028ee98af4fae78448d0a7c",
+        "runtimeHash": "sha256:5813132364edcc9ad08a80c5eff103da77849df8eec5261e840be751eea3c0fc",
+        "lodHash": "sha256:ae11937fa0caacc09367db1686da9b3d7030efe1d729b1b01fbe8ff4326c769d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 16950,
+        "triangles": 16958,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dj2/biloxi_lighthouse/terrain-review.terrain.json",
@@ -786,23 +923,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9.675,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:0712e399d746f14945652ed10c2cc9e82a265f1bd8195a7d6b19f7492f7efe65",
+      "hash": "sha256:fb049fca93b1daf066763e48c987a3396479590c2b73a0a3bcaac50577b47852",
       "state": {
         "assetId": "molen.worldgen.structure.biloxi_lighthouse",
-        "runtimeHash": "sha256:c37bb83db9b97a486f1a2880fec808f2fd8732d49572758a3b0c0220fa41f3b2",
-        "lodHash": "sha256:338d7e1d345bb7361df165ef6da7f4810f6da9efcbe10989c7844081f58719df",
+        "runtimeHash": "sha256:5813132364edcc9ad08a80c5eff103da77849df8eec5261e840be751eea3c0fc",
+        "lodHash": "sha256:18ff287283a39c5bb6416b43cdea44a285cf274fcccde5badf2e8dead946489d",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 18694,
+        "triangles": 18682,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dj2/biloxi_lighthouse/terrain-review.terrain.json",
@@ -827,23 +972,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9.675,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:69f447f0123eae09011378b4653c0b4fdf19d60ca0694812f02feacef94f5488",
+      "hash": "sha256:07f59e0af3f8c6e677ad0b019bf72f070b089af2cace40fb060ae9bb5ccdad5a",
       "state": {
         "assetId": "molen.worldgen.structure.biloxi_lighthouse",
-        "runtimeHash": "sha256:c37bb83db9b97a486f1a2880fec808f2fd8732d49572758a3b0c0220fa41f3b2",
-        "lodHash": "sha256:99d4035f22049dba719a3373b5b7f627f6c0d20f3c5b04fd79f34e593d39523f",
+        "runtimeHash": "sha256:5813132364edcc9ad08a80c5eff103da77849df8eec5261e840be751eea3c0fc",
+        "lodHash": "sha256:544facec4b673bb54de7985028dd528683b424c65a1a5f19281c74a3e1f072ac",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20758,
+        "triangles": 20746,
         "groundY": -2,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dj/dj2/biloxi_lighthouse/terrain-review.terrain.json",
@@ -868,6 +1021,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          9.675,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

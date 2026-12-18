@@ -1,182 +1,151 @@
 {
   "status": "passed",
-  "checks": 5,
-  "validationGroups": [
-    "whole-original-original-corner-roof-own-field-frame-floor-main-sections-frozen",
-    "whole-closed-hall-roof-allwalls-base-two-entries-louver-recesses-four-LODs",
-    "actual-source-runtime-positions-hashes",
-    "twenty-bounded-frontface-roof-foundation-and-three-exterior-wall-rays",
-    "full-original-roof-numerical-height-controls-with-four-negative-mutations"
-  ],
-  "sourceHash": "sha256:1dbd5774a9eb7f26a4926dfbe1000e59855a04afeadf3f1a62da865c7dc3a129",
-  "originalHeightValues": 16641,
-  "pngRoundTripMaxErrorMeters": 0.00013020391464024783,
-  "originalFieldFrameFloorsAndMainSectionsUnchanged": true,
-  "actualGeometryRays": [
-    {
-      "lod": 0,
-      "id": "whole-roof-interior",
-      "distance": 34,
-      "frontFaceCulling": true
+  "scope": "Exact numerical footprint, physically closed inclined roof and foundation, independent unmodified terrain and review-source licensing.",
+  "sourceHash": "sha256:d85bb76a1f89a791ba9165bfa3ddbeb6db8f476e3d4cd1f0a5f980b6c9f95bef",
+  "map": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-10-21.0/theme=buildings/type=building/part-00067-1181d434-c3af-5678-9485-b9d3425e9dc0-c000.zstd.parquet",
+  "gersId": "eb8e1216-ac91-4fdc-a5e8-2911f4f6734c",
+  "sourceWkbLocalProjectionResidualMeters": 1.0048591735576161e-14,
+  "floorAndTerrain": {
+    "rawTile": {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/11081/19581.png",
+      "sha256": "sha256:24de7b474a7a09cd738fef918401c81584ad81376df40648704420898757f782",
+      "zoom": 15,
+      "x": 11081,
+      "y": 19581,
+      "path": "terrain-sources/terrarium-15-11081-19581.png"
     },
-    {
-      "lod": 0,
-      "id": "whole-foundation-underside",
-      "distance": 8.799999952316284,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 0,
-      "id": "original-exterior-wall-0",
-      "distance": 5.000000292312752,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 0,
-      "id": "original-exterior-wall-1",
-      "distance": 5.000000137612675,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 0,
-      "id": "original-exterior-wall-2",
-      "distance": 5.000000187677129,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 1,
-      "id": "whole-roof-interior",
-      "distance": 34,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 1,
-      "id": "whole-foundation-underside",
-      "distance": 8.799999952316284,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 1,
-      "id": "original-exterior-wall-0",
-      "distance": 5.000000292312752,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 1,
-      "id": "original-exterior-wall-1",
-      "distance": 5.000000137612675,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 1,
-      "id": "original-exterior-wall-2",
-      "distance": 5.000000187677129,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 2,
-      "id": "whole-roof-interior",
-      "distance": 34,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 2,
-      "id": "whole-foundation-underside",
-      "distance": 8.799999952316284,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 2,
-      "id": "original-exterior-wall-0",
-      "distance": 5.000000292312752,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 2,
-      "id": "original-exterior-wall-1",
-      "distance": 4.99999979473068,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 2,
-      "id": "original-exterior-wall-2",
-      "distance": 5.000000188579847,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 3,
-      "id": "whole-roof-interior",
-      "distance": 34,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 3,
-      "id": "whole-foundation-underside",
-      "distance": 8.799999952316284,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 3,
-      "id": "original-exterior-wall-0",
-      "distance": 5.000000292312752,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 3,
-      "id": "original-exterior-wall-1",
-      "distance": 4.99999979473068,
-      "frontFaceCulling": true
-    },
-    {
-      "lod": 3,
-      "id": "original-exterior-wall-2",
-      "distance": 5.000000188579847,
-      "frontFaceCulling": true
-    }
-  ],
-  "lods": [
-    {
-      "level": "skyline",
-      "triangles": 156,
-      "wholeNativeBlockRoofBaseAndClosedEntryRetained": true,
-      "originalCornersRetained": 8,
-      "actualRuntimeGeometryMatched": true,
-      "physicalRecesses": 0
-    },
-    {
-      "level": "district",
-      "triangles": 792,
-      "wholeNativeBlockRoofBaseAndClosedEntryRetained": true,
-      "originalCornersRetained": 8,
-      "actualRuntimeGeometryMatched": true,
-      "physicalRecesses": 0
-    },
-    {
-      "level": "street",
-      "triangles": 2282,
-      "wholeNativeBlockRoofBaseAndClosedEntryRetained": true,
-      "originalCornersRetained": 8,
-      "actualRuntimeGeometryMatched": true,
-      "physicalRecesses": 13
-    },
-    {
-      "level": "closeup",
-      "triangles": 2678,
-      "wholeNativeBlockRoofBaseAndClosedEntryRetained": true,
-      "originalCornersRetained": 8,
-      "actualRuntimeGeometryMatched": true,
-      "physicalRecesses": 13
-    }
-  ],
-  "numericalEvidence": {
-    "status": "passed",
-    "originalRecordHash": "sha256:4ee44cab8e91b750bff26f4520cd5e70bf326385e96ddecb8b5643e2e4e8c077",
-    "gersId": "eb8e1216-ac91-4fdc-a5e8-2911f4f6734c",
-    "originalCorners": 8,
-    "heightMedian": 16,
-    "selectedHeightObservations": 107,
-    "factory": "way/119015899",
-    "appearance": "Previously cleared three federal originals supply factory context only; hall-specific facade and roof section estimated."
+    "placementModelDatum": 19.6589,
+    "rawAnchorMeters": 19.658913219491154,
+    "originalGridSamples": 16641,
+    "maxFrozenGridErrorMeters": 0.00012584966637163575,
+    "maxTerrainPNGErrorMeters": 0.00012996108949536733,
+    "originalRimSamples": 481,
+    "rimLocalGradeRange": [-1.8798084288400538, 0.8344513298941045],
+    "lowestRimPoint": [31.644670069044754, 17.00565367366041],
+    "foundationBottom": -2,
+    "floor": 0.25,
+    "estimatedEntryEdge": 0,
+    "serviceApproach": [
+      {
+        "distanceFromWallMeters": 0,
+        "minimumLocalY": -0.3832308833567417,
+        "maximumLocalY": -0.09512915458399718
+      },
+      {
+        "distanceFromWallMeters": 0.25,
+        "minimumLocalY": -0.387567104849591,
+        "maximumLocalY": -0.09946537619326179
+      },
+      {
+        "distanceFromWallMeters": 0.5,
+        "minimumLocalY": -0.3919033264588556,
+        "maximumLocalY": -0.10380159768611108
+      },
+      {
+        "distanceFromWallMeters": 1,
+        "minimumLocalY": -0.4005757694445542,
+        "maximumLocalY": -0.11247404067180966
+      },
+      {
+        "distanceFromWallMeters": 2,
+        "minimumLocalY": -0.4179206555323667,
+        "maximumLocalY": -0.12981892675962214
+      }
+    ],
+    "personnelApproach": [
+      {
+        "distanceFromWallMeters": 0,
+        "minimumLocalY": -0.8063314315710208,
+        "maximumLocalY": -0.7343059995524577
+      },
+      {
+        "distanceFromWallMeters": 0.25,
+        "minimumLocalY": -0.8106676531802854,
+        "maximumLocalY": -0.738642221045307
+      },
+      {
+        "distanceFromWallMeters": 0.5,
+        "minimumLocalY": -0.8150038746731347,
+        "maximumLocalY": -0.7429784425381563
+      },
+      {
+        "distanceFromWallMeters": 1,
+        "minimumLocalY": -0.8236763176588333,
+        "maximumLocalY": -0.7516508856402702
+      },
+      {
+        "distanceFromWallMeters": 2,
+        "minimumLocalY": -0.8408611068131044,
+        "maximumLocalY": -0.7689957716116673
+      }
+    ],
+    "foundationBurialMarginMeters": 0.12019157115994616
   },
-  "negativeProvenanceCases": 4
+  "roofFit": {
+    "sourceODbL": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/95a54_2023_06_30/tile_EsiPDABwYnU.tif",
+    "sourceYear": 2023,
+    "sampleCount": 107,
+    "confidenceThreshold": 0.7,
+    "lowConfidenceOrZeroExcluded": 21,
+    "sourceUtm": "WGS84 / UTM 21S (EPSG:32721)",
+    "method": "The retained numerical samples are transformed with an independently computed UTM Jacobian at the signed WGS84 center. Ordinary least squares fits relative roof heights against local X and Z. The unchanged modeled floor level of +0.25 m is added to the fitted center height.",
+    "historicalMedianHeightMeters": 16,
+    "rmseMeters": {
+      "singlePlane": 0.832067047272559,
+      "inheritedThreeBands": 1.9821045173645635,
+      "singleFlatMean": 3.6332008593778307
+    },
+    "roofPlane": {
+      "atModelCenter": 16.25802613871927,
+      "risePerMeterX": -0.20755075709800044,
+      "risePerMeterZ": -0.15474621748078263
+    },
+    "lidThicknessMeters": 0.18,
+    "baseFloorMeters": 0.25,
+    "roofCornerHeightsMeters": [
+      24.872020439635577, 20.133340957473763, 20.375634010864335, 19.84820116242723,
+      7.058590325985472, 11.829552402954864, 12.725432353141876, 13.221437457350348
+    ],
+    "minRoofCornerMeters": 7.058590325985472,
+    "maxRoofCornerMeters": 24.872020439635577,
+    "pitchDegrees": 14.514595266590197,
+    "uncertainty": "The residual compares representations of the same source observations. The numerical provider does not survey this roof. Local height uncertainty remains at least four metres and horizontal uncertainty at least five metres."
+  },
+  "orthophoto": {
+    "document": "reference-rights/ide-uy-orthophoto.json",
+    "sheet": "IMGCN_2019_P19C5_Remesa_04",
+    "license": "Licencia de DAG de Uruguay",
+    "metadata": "https://visualizador.ide.uy/geonetwork/srv/spa/catalog.search#/metadata/61ae16d8-25f7-d340-9910-77dfd64d256b"
+  },
+  "lodSurfaceChecks": [
+    {
+      "name": "skyline",
+      "triangles": 120,
+      "roofAndUndersideProbesPerSurface": 7,
+      "wallProbes": 8,
+      "largestRoofProbeResidualMeters": 1.6243145140037996e-7
+    },
+    {
+      "name": "district",
+      "triangles": 756,
+      "roofAndUndersideProbesPerSurface": 7,
+      "wallProbes": 8,
+      "largestRoofProbeResidualMeters": 1.6243145140037996e-7
+    },
+    {
+      "name": "street",
+      "triangles": 2242,
+      "roofAndUndersideProbesPerSurface": 7,
+      "wallProbes": 8,
+      "largestRoofProbeResidualMeters": 1.6243145140037996e-7
+    },
+    {
+      "name": "closeup",
+      "triangles": 2638,
+      "roofAndUndersideProbesPerSurface": 7,
+      "wallProbes": 8,
+      "largestRoofProbeResidualMeters": 1.6243145140037996e-7
+    }
+  ],
+  "limitations": "Roof and foundation checks validate the authored geometry against the independently acquired open elevation and plan observations. Approximate roof heights, closed-entry dimensions and unmeasured facade details are visual estimates."
 }

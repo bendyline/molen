@@ -14,8 +14,8 @@ Quantized native551.25m² polygon and generic15m map height retained as map fact
 
 Rounded corner shoulders, terrace/elevator-house/shrine positions, upper/rear fenestration and fine artwork are conservative estimates; interior and neighboring buildings excluded.
 
-Third-party published NLSC-claimed20mDTM preserved before geometry; original official raster/private conversion unavailable.1m interpolation is not1m accuracy. Compatible source preview only; another host DEM needs contact review.
+Review terrain comes from Taiwan’s openly licensed MOI 20 m bare-earth DEM. It supports general relief and foundation contact. Finished paving and the native Earth host require separate verification.
 
-Original photo pixels are not model textures; all shared materials use ordinary catalog graphs. No generic footprint replacement or whole-site terrain pad.
+Original photo pixels are not model textures; all shared materials use ordinary catalog graphs. The five-corner footprint masks only the duplicate map building. Native terrain remains untouched.
 
 Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=hayashi_department_store`. Add `--check` to verify exact regeneration. 15924 triangles; 6 materials; no embedded photographs.

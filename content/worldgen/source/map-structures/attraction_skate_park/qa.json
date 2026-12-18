@@ -1,10 +1,45 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.attraction_skate_park",
-  "reviewedOn": "2026-12-01",
-  "inputHash": "sha256:da587041d347696ce0962f9af675c0ba9fe46017ab5b7cd3bb026e862f9675d7",
-  "sourceHash": "sha256:3aad69c8663c882fa73d12121ce8a7ddb8cbdc91411f61fd892aa424d7741a13",
-  "runtimeHash": "sha256:de6f27098675fbd2d52d837106242a6450818724e12514ab35a4e4fbda98d4be",
+  "reviewedOn": "2026-12-17",
+  "inputHash": "sha256:07ae2e87d1791cd28f5876e7173584e892341b9b979e51ed20e2ce8041cf72f3",
+  "sourceHash": "sha256:962ac02c6506f798a082475697d418a1af19f7a33e159a0f40e20a9cea1f8570",
+  "runtimeHash": "sha256:f253125123a3ae60a5eb2e75c1da0a838b3d72c43cf9953002768174c9181eca",
+  "captureReportHash": "sha256:4b3c507287794570b7bf7d552a48e3bee6e30fd989b3279df411145606e9b75d",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/eye-30m.png",
+      "shots/half-pipe.png",
+      "shots/aerial-300m.png"
+    ],
+    "notes": "The preview and four turntables show the quarter pipe, double mini ramp, access banks, funbox, ledge and low rail. The half-pipe view shows two clean transitions meeting their flat bottom with continuous coping. The front view confirms the approach meets the surrounding level plane.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=attraction_skate_park --reflections --antialias --fit-shadows"
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/eye-30m.png",
+      "shots/shared/half-pipe.png",
+      "shots/shared/aerial-300m.png"
+    ],
+    "notes": "The shared views preserve the fine pale concrete joints, gunmetal coping and railing, and yellow stripes on the funbox and ledge. The untextured ramp top retains the intended concrete contrast. The shared views show closed ends and both access banks, and the capture reports clean unload.",
+    "captureReportHash": "sha256:25a80fbfe8e1023d57fc53e1fabadf7ae8678b357759aac2550b5248fd9292aa",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=attraction_skate_park --reflections --adaptive-clipping",
+    "colorReview": {
+      "status": "passed",
+      "notes": "The original pale grey slab, slightly darker concrete sides, grey granite, dark metal coping and yellow striping are distinct at street distance in the shared views. The block and skyline keep the pale slab and the dark ramp and funbox profiles. The tiny yellow markings and drain apertures soften at skyline distance."
+    }
+  },
   "mediumFiReview": {
     "status": "passed",
     "inspectedFrames": [
@@ -29,53 +64,58 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/skate-park.md (Qualla) with one correction round (contrast between riding surfaces and slab, raised yellow edge stripes, planter soil bands). Inspected the street, block and skyline frames at noon and late afternoon in Economy and High, the untextured silhouette, the four level transitions and the model cameras eye-30m and half-pipe. At 30 m it reads as a poured-concrete skate plaza: a 12 m mini ramp with steel coping along the back, a funbox with a ledge, a quarter pipe, a bank to ledge, a flat rail and planter kerbs. The half-pipe camera shows smooth faceted transitions and coping on the lip. From the block and skyline it is a pale slab with darker ramps; at 300 m it is a flat pale patch, as a real skate park is.",
-    "captureReportHash": "sha256:6270252f0d99872a2b700e12d2c6a4cdf94af9c65f2201864ce404141e68279e",
-    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_grandstand,attraction_skate_park,attraction_garden_shed,attraction_agility_course"
+    "notes": "The original automatic district derivative showed diagonal shading across the supposedly flat slab. Simplifying the recessed drain geometry allows the district to keep the full 3548-triangle mesh, eliminating the artifact in its transition view. A wider context spacing reveals the quarter pipe and both side kerbs. Site shape and obstacle arrangement remain legible at street, block and skyline in both rendering modes and times.",
+    "captureReportHash": "sha256:a3b47cbed540ffbdaea0f7c1c00cfddd55093cc694198cfa36a0c24cf551fb47",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_skate_park"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Original MIT-licensed 30 by 22 m skate plaza. The 12 m double-ended mini ramp, the quarter pipe, street banks, grind rail and planted edges are generic authored dimensions. Square-beveled covers retain ten recessed slots in each of the four corner drains while preserving the full ramp and slab profiles."
   },
   "runtimeLods": [
     {
       "name": "skyline",
       "triangles": 1000,
       "drawCalls": 1,
-      "bytes": 31508,
-      "errorMeters": 0.15058223982889837
+      "bytes": 34116,
+      "errorMeters": 0.15367562776048369
     },
     {
       "name": "district",
-      "triangles": 3998,
+      "triangles": 3548,
       "drawCalls": 4,
-      "bytes": 259932,
-      "errorMeters": 0.030770390843014882
+      "bytes": 305320,
+      "errorMeters": 0
     },
     {
       "name": "street",
-      "triangles": 4508,
+      "triangles": 3548,
       "drawCalls": 4,
-      "bytes": 385964,
+      "bytes": 305320,
       "errorMeters": 0
     },
     {
       "name": "closeup",
-      "triangles": 4508,
+      "triangles": 3548,
       "drawCalls": 4,
-      "bytes": 385964,
+      "bytes": 305320,
       "errorMeters": 0
     }
   ],
   "geometryValidation": {
     "checks": [
-      "generate-attraction-structures.mjs --check: byte-stable regeneration",
-      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
-      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
-      "check-landmark-lods.mjs --ids=attraction_skate_park: source, runtime and derivative hashes, bindings and layouts",
-      "check-medium-fi.mjs --ids=attraction_skate_park --strict: no level-budget, material, draw-call or palette findings"
+      "generate-attraction-structures.mjs --ids=attraction_skate_park --check: identical source GLB and generated definitions",
+      "validateAuthoredMesh: finite attributes, triangle area and winding",
+      "import-structure-models.mjs --ids=attraction_skate_park: verified runtime import",
+      "check-landmark-lods.mjs --ids=attraction_skate_park: four derivative layouts and shared material bindings",
+      "check-medium-fi.mjs --ids=attraction_skate_park --strict: no audit findings",
+      "SHA-256 verified for the source, runtime, each detail level and every inspected image"
     ],
     "errors": []
   },
   "limitations": [
-    "Generic type study, not a replica; built up from a level slab (no sunken bowl).",
-    "Transitions are faceted (12 to 16 segments) and steeper than 50 degrees near their tops, where walkers meet them as walls; banks and deck ramps are walkable.",
-    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+    "The ramp transitions use faceted geometry. The host supplies skater motion and rideable collision.",
+    "Ground fit was checked on level fixtures. There is no geographic placement."
   ]
 }

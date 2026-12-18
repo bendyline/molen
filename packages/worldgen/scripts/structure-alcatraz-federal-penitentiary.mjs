@@ -17,8 +17,7 @@ const concrete = rgb('ccc6b6'),
 const dark = rgb('536568'),
   iron = rgb('697471'),
   roof = rgb('b9b9ad');
-const solar = rgb('273f53'),
-  rust = rgb('936b55');
+const solar = rgb('273f53');
 const ring = (r) => r.slice(0, -1).map((p) => p.slice());
 const outer = ring(frame.geometry.outline);
 const tint = (c, f) => c.map((v) => Math.min(1, v * f));
@@ -512,43 +511,6 @@ function solarRoof(o, r, y, d, monitors = []) {
       }
     }
 }
-function cylinder(o, x, z, radius, lo, hi, d) {
-  const count = d < 2 ? 8 : d === 2 ? 16 : 32;
-  const r = Array.from({ length: count }, (_, i) => [
-    x + radius * Math.cos((2 * Math.PI * i) / count),
-    z + radius * Math.sin((2 * Math.PI * i) / count),
-  ]);
-  prism(o, 'iron', r, lo, hi, tint(rust, 0.87));
-  for (let i = 0; i < count; i++)
-    tri(
-      o,
-      'iron',
-      [
-        [r[i][0] * 1 + 0.1 * (r[i][0] - x), hi, r[i][1] + 0.1 * (r[i][1] - z)],
-        [
-          r[(i + 1) % count][0] + 0.1 * (r[(i + 1) % count][0] - x),
-          hi,
-          r[(i + 1) % count][1] + 0.1 * (r[(i + 1) % count][1] - z),
-        ],
-        [x, hi + 1.2, z],
-      ],
-      rust,
-      [0, 1, 0],
-    );
-  if (d >= 2)
-    for (const y of [lo + 0.45, hi - 0.35])
-      for (let i = 0; i < count; i++)
-        bar(
-          o,
-          'iron',
-          [r[i][0], y, r[i][1]],
-          [r[(i + 1) % count][0], y, r[(i + 1) % count][1]],
-          0.06,
-          0.06,
-          iron,
-        );
-}
-
 export function alcatrazFederalPenitentiary(o, _frame = frame, d = 3) {
   // Foundation depth is an explicit hidden work envelope, not a fitted terrain replacement.
   prism(o, 'foundation', outer, -8.2, -0.3, footing);
@@ -562,14 +524,18 @@ export function alcatrazFederalPenitentiary(o, _frame = frame, d = 3) {
     cap(o, 'roof', r, y - 0.65, roof);
   // Visible roof-height transitions at the internal interfaces, above the lower roofs only.
   const main = parts[0];
+  const mainWinding = area(main) > 0 ? 1 : -1;
   for (const [a, b, lo, hi] of [
     [main[0], main[1], 13.75, 17.2],
     [main[4], main[5], 15.75, 17.2],
   ]) {
     const f = faceSpace(a, b);
-    quad(o, 'concrete', [f.p(0, lo), f.p(f.length, lo), f.p(f.length, hi), f.p(0, hi)], concrete);
+    quad(o, 'concrete', [f.p(0, lo), f.p(f.length, lo), f.p(f.length, hi), f.p(0, hi)], concrete, [
+      mainWinding * f.u[2],
+      0,
+      -mainWinding * f.u[0],
+    ]);
   }
-  cylinder(o, -24.4, -57.7, 4.4, 16.6, 20.0, d);
   const monitors = [
     [-16.0, -44.0, -4.0, 2.5],
     [-4.0, -61.0, -4.0, 2.6],
@@ -619,7 +585,7 @@ export const alcatrazFederalPenitentiaryModel = {
   cell: '9q/9q8',
   title: 'Alcatraz Federal Penitentiary',
   brief:
-    'Native principal prison exterior with staggered cellhouse wings, attached dining/kitchen and lower southeast administration frontage; nine-bay central arched entrance, two tiers of large recessed metal-grid windows over smaller base lights, plain concrete pilasters, rusticated lower walls, stepped cornices/parapets and narrow roof rods. Three long gabled glazed roof monitors, later solar-panel rows and an integral weathered cylindrical roof cistern with shallow conical cover. Short front entry apron and steps; separate lighthouse, detached cistern terrace, island guard towers/barracks and ruins excluded.',
+    'Native principal prison exterior with staggered cellhouse wings, attached dining/kitchen and lower southeast administration frontage; nine-bay central arched entrance, two tiers of large recessed metal-grid windows over smaller base lights, plain concrete pilasters, rusticated lower walls, stepped cornices/parapets and narrow roof rods. Low gabled glazed roof monitors and later solar-panel rows on the shallow concrete roof. Short front entry apron and steps; separate lighthouse, detached cistern terrace, island guard towers/barracks and ruins excluded.',
   camera: [125, 95, 145],
   lookAt: [-5, 7, -45],
   portableGroundY: -0.15,
@@ -661,8 +627,8 @@ export const alcatrazFederalPenitentiaryModel = {
     },
   },
   limitations: [
-    'Plan is native map geometry with a documented sub-decimetre dining-junction seam. Heights, floors, window sizes, roof monitors, solar-panel layout and roof cistern proportions are photographic estimates, not measured survey elevations.',
-    'Later solar array is represented from the inspected official DOE roof photo; module count and maintenance/replacement state are not certified. Fine weathering, armorial relief and inscriptions are generalized.',
+    'Plan is native map geometry with a documented sub-decimetre dining-junction seam. Heights, floors, window sizes, roof monitors and solar-panel layout are open-reference estimates; the source map measures the footprint only.',
+    'Public USDA NAIP supports the dark PV bands and service strips. The pre-solar tank is omitted from the surviving roof silhouette documented by the June 2022 south view. Exact module count, phased maintenance and small roof fixtures are generalized.',
     'Main prison exterior only. Cell interiors, subterranean Citadel, recreation yard/guard houses, separate front vaulted cistern terrace, lighthouse and island-wide ruins/barracks remain outside scope. No navigable collision or architectural conservation claim.',
     'Original USGS field remains unchanged. One-metre source and sampling do not certify ground classification at paving/hidden foundations or default coarse Earth terrain compatibility.',
   ],

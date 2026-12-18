@@ -304,7 +304,9 @@ function masonry(o, d) {
           panel(o, 'render', rect((a + b) / 2, y, b - a, 0.012), [], f, 0.007, rgb('b7b5a8'));
       }
   }
-  cap(o, 'render', ring, 0, false);
+  // Carry the existing base below the local low edge while keeping the entrance sill.
+  loft(o, 'render', ring, ring, -0.24, 0);
+  cap(o, 'render', ring, -0.24, false);
   cap(
     o,
     'render',

@@ -744,23 +744,26 @@ function belfry(o, baseId, crownId, lod) {
   const r = ring(baseId),
     rr = area(r) > 0 ? r : r.slice().reverse(),
     b = bounds(r),
-    c = mean(r);
+    c = mean(r),
+    frontU = b.X;
   nativeSolid(o, baseId, 0, A.towerEave, lod);
   for (let i = 0; i < rr.length; i++) {
     const a = rr[i],
       b = rr[(i + 1) % rr.length],
       L = Math.hypot(...sub(b, a)),
-      hs = [];
-    if (lod > 0 || Math.min(a[0], b[0]) > bounds(r).X - 0.1)
-      for (let j = 0; j < (lod === 0 ? 1 : 3); j++)
-        hs.push({
-          center: (L * (j + 1)) / ((lod === 0 ? 1 : 3) + 1),
-          radius: lod === 0 ? 0.8 : 0.57,
-          bottom: 11.15,
-          spring: 15.0,
-          arch: true,
-          role: 'true-open-belfry-arch',
-        });
+      front = Math.min(a[0], b[0]) > frontU - 0.1;
+    // The published front photographs show a pair of openings per tower.
+    // A short return in the mapped north ring has no room for a full bay.
+    const count = lod === 0 ? Number(front) : front ? 2 : L >= 3 ? 3 : 0;
+    const radius = lod === 0 ? 0.8 : front ? 0.7 : 0.57;
+    const hs = Array.from({ length: count }, (_, j) => ({
+      center: (L * (j + 1)) / (count + 1),
+      radius,
+      bottom: 11.15,
+      spring: 15,
+      arch: true,
+      role: 'true-open-belfry-arch',
+    }));
     wall(o, 'wall', a, b, 0.45, A.belfryBase, A.belfryTop, hs, lod, C.wall, false);
     if (lod >= 1) {
       for (const y of lod === 1 ? [A.belfryTop] : [A.towerEave, A.belfryTop])
@@ -1101,7 +1104,7 @@ export const cordobaCathedralModel = {
   groundContactBasis: p.sectionBasis,
   brief:
     'Whole current Argentine Cathedral of Córdoba, exact26controlnativefootprint/15actualnativeparts/151partcontrols. Fullthreenavebody/rear/lowaisles/northernattachments/openzero-levelpart, actual3archclassicalportico/pediment/colonnades, twinopenbaroquebelfries/curvedcrowns/lanterns/southclock, mainbaroquedome/drum/lantern/cross/fourcornerturrets. Three exactpublishedHermannLuyken creatorCC0 front/belfry references first/only, no copiedphotopixels/sacredart. Wholemappedparts retained, levelcounts/hippedcrown tags notcertifiedsurvey; uppersections/profiles/heights/ornament/window-bellcensus/hiddenjoins/currentfinish/exactgroundcryptcontact originalestimates. Geographicpreview/replacementfalse.',
-  camera: [105, F + 65, 95],
+  camera: [82, F + 48, 55],
   lookAt: [0, F + 13, 0],
   portableGroundY: F - 0.23,
   sunDirection: [8, 14, 9],
@@ -1151,6 +1154,6 @@ export const cordobaCathedralModel = {
     p.nativePlanInterpretation,
     p.sectionBasis,
     'Three exactpublished2011HermannLuyken own/self-CC0 structuralfront/belfry originals individually/contactsheet inspected/nativeSHA1matched, unchangedinventorypassed. Fourthsideview/ceilinghero/interior/tombs/unrelatedmuseum notadopted; no supplemental/questionablesource/source-rightsrepair/reclassification/guardchange/samephotobypass/protectedadditionalimagery or copiedsourcepixels. Primarydescriptivefacts only, no protectedplans. Uppersections/clocktime/crowns/fineornament/lantern/census/hiddenroofs/currentfinish originalboundedestimates.',
-    'Originalindependent256m129x12916641sample/one rawtile field/fixedbboxanchor/heading0/SW402.2007mproviderdatum frozen before every floor/part/section/geometrychoice. Once-only eastportico field sample fixesfloor.2322m. No fit/flatten/reacquire/reframe/floorretune/late raising. Preciseground/crypt/foundationcontact unverified; geographicpreview/replacementfalse. Portableflatground/contextneighbors are reviewfixtures only.',
+    'The retained Mapzen field fixes the independent southwest datum and the entrance reference. A generic foundation inside the mapped perimeter reaches below the lowest retained ground sample to support the model. The grade, thresholds, foundation and crypt remain approximate. The portable and medium-fi grounds are review stages.',
   ],
 };

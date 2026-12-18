@@ -1,0 +1,50 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.entities.aircraft.santas_sleigh",
+  "kind": "aircraft",
+  "title": "Santa's Sleigh",
+  "order": 54,
+  "files": {
+    "definitions": [
+      "entity.types.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.entities.aircraft.santas_sleigh",
+        "output": "assets/molen/entities/aircraft/santas_sleigh/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:142e97ce1e65da35e3dbeb9c5525eeb44eaf165c712591c7d45c40c4b3e8ff13"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "sleigh",
+        "path": "models/sleigh.mjs"
+      },
+      {
+        "id": "santa",
+        "path": "models/santa.mjs"
+      },
+      {
+        "id": "team",
+        "path": "models/team.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "preview.png"
+    ]
+  }
+}

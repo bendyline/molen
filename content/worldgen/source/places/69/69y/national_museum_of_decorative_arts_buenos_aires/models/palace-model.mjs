@@ -26,14 +26,16 @@ const surfaces = {
 };
 const palette = Object.fromEntries(
   Object.entries({
-    wall: 'd2c9b5',
-    trim: 'ddd3bd',
-    base: 'b0a491',
+    wall: 'd3cdbe',
+    trim: 'ded8ca',
+    base: 'aaa495',
     accent: 'bdb097',
     roof: '515254',
     pane: '747b79',
     shadow: '343935',
-    sash: 'b8b4a1',
+    sash: 'c0bcad',
+    shutter: 'c6c5b9',
+    shutterSlat: 'a7a79d',
     iron: '484945',
   }).map(([key, hex]) => [key, rgb(hex)]),
 );
@@ -182,10 +184,12 @@ function bays(side, count, width, left = 0, span = side.length) {
   }));
 }
 
-function windowBand(out, side, openings, bottom, top, lod, arch = false, base = false) {
+function windowBand(out, side, openings, bottom, top, lod, allArched = false, base = false) {
   let cursor = 0;
   const wallColor = base ? palette.base : palette.wall;
-  for (const { u, w, sill, head } of openings) {
+  for (const { u, w, sill, head, arched = allArched, shuttered = false } of openings) {
+    const arch = arched;
+    const openingColor = base ? palette.shadow : shuttered ? palette.shutter : palette.pane;
     const left = u - w / 2,
       right = u + w / 2;
     panel(out, 'wall', side, cursor, left, bottom, top, 0, wallColor);
@@ -223,17 +227,7 @@ function windowBand(out, side, openings, bottom, top, lod, arch = false, base = 
       [0, 1, 0],
       palette.accent,
     );
-    panel(
-      out,
-      'pane',
-      side,
-      left,
-      right,
-      sill,
-      shoulder,
-      reveal,
-      base ? palette.shadow : palette.pane,
-    );
+    panel(out, 'pane', side, left, right, sill, shoulder, reveal, openingColor);
     if (arch) {
       const segments = [6, 8, 10, 12][lod];
       const inner = (t) => [u - (w / 2) * Math.cos(t), shoulder + w * 0.44 * Math.sin(t)];
@@ -264,7 +258,15 @@ function windowBand(out, side, openings, bottom, top, lod, arch = false, base = 
         const fill = [point(ax, shoulder, reveal), point(bx, shoulder, reveal), ...top];
         if (i === 0) fill.pop();
         if (i === segments - 1) fill.splice(1, 1);
-        face(out, 'pane', fill, normal, palette.pane);
+        face(out, 'pane', fill, normal, openingColor);
+        // Carry each exposed arch segment back to the recessed infill.
+        face(
+          out,
+          'trim',
+          [point(ax, ay), point(bx, by), point(bx, by, reveal), point(ax, ay, reveal)],
+          [0, -1, 0],
+          palette.accent,
+        );
         face(
           out,
           'trim',
@@ -291,23 +293,42 @@ function windowBand(out, side, openings, bottom, top, lod, arch = false, base = 
     panel(out, 'trim', side, right, right + 0.16, sill, shoulder, 0.07);
     ledge(out, side, left - 0.24, right + 0.24, sill - 0.16, sill, 0.16);
     if (lod >= 1 && !base) {
-      const divisions = lod === 3 ? [-0.28, 0, 0.28] : [0];
+      const divisions = lod === 3 && !shuttered ? [-0.28, 0, 0.28] : [0];
       for (const part of divisions) {
         const x = u + part * w;
         panel(out, 'pane', side, x - 0.025, x + 0.025, sill, shoulder, -0.155, palette.sash);
       }
-      const crossbar = arch ? shoulder - 0.03 : sill + (head - sill) * 0.68;
-      panel(
-        out,
-        'pane',
-        side,
-        left,
-        right,
-        crossbar - 0.028,
-        crossbar + 0.028,
-        -0.152,
-        palette.sash,
-      );
+      if (!shuttered) {
+        const crossbar = arch ? shoulder - 0.03 : sill + (head - sill) * 0.68;
+        panel(
+          out,
+          'pane',
+          side,
+          left,
+          right,
+          crossbar - 0.028,
+          crossbar + 0.028,
+          -0.152,
+          palette.sash,
+        );
+      }
+    }
+    if (shuttered && lod === 3) {
+      const horizontalDivisions = 9;
+      for (let row = 1; row < horizontalDivisions; row++) {
+        const y = sill + ((shoulder - sill) * row) / horizontalDivisions;
+        panel(
+          out,
+          'pane',
+          side,
+          left + 0.035,
+          right - 0.035,
+          y - 0.016,
+          y + 0.016,
+          reveal + 0.012,
+          palette.shutterSlat,
+        );
+      }
     }
     cursor = right;
   }
@@ -315,17 +336,17 @@ function windowBand(out, side, openings, bottom, top, lod, arch = false, base = 
 }
 
 const elevations = [
-  { start: 0, end: 1, lower: 5 },
+  { start: 0, end: 1, lower: 5, character: 'garden' },
   { start: 1, end: 2, lower: 2 },
   { start: 2, end: 3 },
-  { start: 3, end: 4, lower: 5, character: 'garden' },
+  { start: 3, end: 4, lower: 3 },
   { start: 4, end: 5 },
   { start: 5, end: 6, lower: 2 },
-  { start: 6, end: 7, lower: 2 },
+  { start: 6, end: 7, lower: 2, character: 'portico-flank' },
   { start: 7, end: 21, lower: 1, character: 'portico' },
   { start: 21, end: 22 },
-  { start: 22, end: 23, lower: 1 },
-  { start: 23, end: 24, lower: 1 },
+  { start: 22, end: 23, lower: 1, character: 'portico-flank' },
+  { start: 23, end: 24, lower: 1, character: 'portico-flank' },
   { start: 24, end: 25 },
   { start: 25, end: 0, lower: 9, character: 'avenue' },
 ];
@@ -340,16 +361,17 @@ function distantElevation(out, side, definition, lod, windows) {
   for (const b of windows) {
     const u = b.u,
       w = b.w / 2;
-    if (garden || definition.character === 'portico') {
+    const openingColor = b.shuttered ? palette.shutter : palette.pane;
+    if (garden || definition.character === 'portico' || b.arched) {
       const shoulder = 4.85;
       const arch = [point(u - w, 0.32, 0.02), point(u + w, 0.32, 0.02)];
       for (let i = 0; i <= 4; i++) {
         const angle = (i * Math.PI) / 4;
         arch.push(point(u + w * Math.cos(angle), shoulder + w * Math.sin(angle), 0.02));
       }
-      face(out, 'pane', arch, side.normal);
-    } else panel(out, 'pane', side, u - w, u + w, 0.85, 5.73, 0.02);
-    panel(out, 'pane', side, u - w * 0.86, u + w * 0.86, 7.15, 11, 0.02);
+      face(out, 'pane', arch, side.normal, openingColor);
+    } else panel(out, 'pane', side, u - w, u + w, 0.85, 5.73, 0.02, openingColor);
+    panel(out, 'pane', side, u - w * 0.86, u + w * 0.86, 7.15, 11, 0.02, openingColor);
     if (lod === 1) {
       ledge(out, side, u - w - 0.21, u + w + 0.21, 0.67, 0.85, 0.16);
       ledge(out, side, u - w, u + w, 6.98, 7.15, 0.16);
@@ -359,11 +381,11 @@ function distantElevation(out, side, definition, lod, windows) {
   panel(out, 'trim', side, 0, length, 6.19, 6.34, 0.035);
   ledge(out, side, 0, length, wallTop, roofSpring, 0.5);
   if (garden || avenue) {
-    const piers = garden
-      ? [0.45, ...windows.slice(1).map((b, i) => (b.u + windows[i].u) / 2), length - 0.45]
-      : [12.63, 17.37, 22.27, 27.05];
+    const piers = garden ? gardenPilasterCenters(windows) : [12.63, 17.37, 22.27, 27.05];
     for (const u of piers) {
-      if (lod === 1) {
+      if (garden) {
+        gardenPilaster(out, side, u, lod);
+      } else if (lod === 1) {
         const [x, , z] = point(u, 0, 0.13);
         B(out, 'trim', x, 0.07, z, 0.59, 11.86, 0.59, palette.trim);
         B(out, 'trim', x, 11.93, z, 0.83, 0.44, 0.83, palette.trim);
@@ -382,15 +404,15 @@ function decorateElevation(out, side, definition, lod) {
   const baseline = principalThreshold - 0.25;
   const streetBays = avenue
     ? [
-        ...bays(side, 3, 1.55, 0.5, 11.4),
-        ...bays(side, 3, 2.35, 12.6, 14.5),
-        ...bays(side, 3, 1.55, 28, length - 28.5),
+        ...bays(side, 3, 1.55, 0.5, 11.4).map((b) => ({ ...b, shuttered: true })),
+        ...bays(side, 3, 2.35, 12.6, 14.5).map((b) => ({ ...b, arched: true })),
+        ...bays(side, 3, 1.55, 28, length - 28.5).map((b) => ({ ...b, shuttered: true })),
       ]
     : bays(
         side,
         count,
-        garden ? 2.03 : entrance ? 2.55 : Math.min(1.8, (length / (count + 1)) * 0.66),
-      );
+        garden ? 2.95 : entrance ? 2.55 : Math.min(1.8, (length / (count + 1)) * 0.66),
+      ).map((b) => ({ ...b, shuttered: garden || character === 'portico-flank' }));
   if (lod < 2) {
     distantElevation(out, side, definition, lod, streetBays);
     return;
@@ -400,12 +422,26 @@ function decorateElevation(out, side, definition, lod) {
     sill: garden || entrance ? principalThreshold : 0.85,
     head: entrance ? 5.15 : 5.73,
   }));
-  const upper = streetBays.map((b) => ({ ...b, w: b.w * 0.88, sill: 7.15, head: 11.0 }));
+  const upper = streetBays.map((b) => ({
+    ...b,
+    arched: false,
+    shuttered: b.shuttered || entrance,
+    w: b.w * 0.88,
+    sill: 7.15,
+    head: 11.0,
+  }));
   const basement = entrance
     ? []
     : streetBays
         .filter((_, i) => i % (avenue || garden ? 1 : 2) === 0)
-        .map((b) => ({ ...b, w: Math.min(b.w, 1.1), sill: -2.74, head: -1.72 }));
+        .map((b) => ({
+          ...b,
+          arched: false,
+          shuttered: false,
+          w: Math.min(b.w, 1.1),
+          sill: -2.74,
+          head: -1.72,
+        }));
   windowBand(out, side, basement, foundationBottom, baseline, lod, false, true);
   windowBand(out, side, lower, baseline, 6.43, lod, garden || entrance);
   windowBand(out, side, upper, 6.43, wallTop, lod);
@@ -421,18 +457,53 @@ function decorateElevation(out, side, definition, lod) {
     ledge(out, side, 0, length, a, b, depth, tone);
   }
   if (garden || avenue) {
-    const giant = garden
-      ? [0.45, ...streetBays.slice(1).map((b, i) => (b.u + streetBays[i].u) / 2), length - 0.45]
-      : [12.63, 17.37, 22.27, 27.05];
+    const giant = garden ? gardenPilasterCenters(streetBays) : [12.63, 17.37, 22.27, 27.05];
     for (const u of giant) {
-      const [x, , z] = point(u, 0, 0.13);
-      column(out, x, z, baseline, 12.37, garden ? 0.38 : 0.42, lod, 'giant');
+      if (garden) {
+        gardenPilaster(out, side, u, lod);
+      } else {
+        const [x, , z] = point(u, 0, 0.13);
+        column(out, x, z, baseline, 12.37, 0.42, lod, 'giant');
+      }
     }
     if (avenue) pediment(out, side, 11.75, 27.95, roofSpring - 0.05, 2.56, lod);
   }
   if (lod === 3) {
     for (let u = 0.37; u < length - 0.25; u += 0.64) {
       ledge(out, side, u - 0.09, u + 0.09, 12.36, 12.52, 0.32, palette.accent);
+    }
+  }
+}
+
+function gardenPilasterCenters(windows) {
+  return windows.slice(1).map((bay, index) => (bay.u + windows[index].u) / 2);
+}
+
+function gardenPilaster(out, side, u, lod) {
+  if (lod === 0) {
+    panel(out, 'trim', side, u - 0.4, u + 0.4, 0.07, 12.37, 0.055);
+    return;
+  }
+  for (const [width, bottom, top, depth] of [
+    [1.04, 0.07, 0.52, 0.32],
+    [0.78, 0.52, 11.67, 0.23],
+    [1.03, 11.67, 12.35, 0.32],
+  ]) {
+    ledge(out, side, u - width / 2, u + width / 2, bottom, top, depth);
+  }
+  if (lod === 3) {
+    for (const offset of [-0.27, -0.135, 0, 0.135, 0.27]) {
+      panel(
+        out,
+        'trim',
+        side,
+        u + offset - 0.017,
+        u + offset + 0.017,
+        0.56,
+        11.58,
+        0.233,
+        palette.accent,
+      );
     }
   }
 }
@@ -542,9 +613,47 @@ function mainRoof(out, lod) {
     if (lod >= 1) B(out, 'trim', x, roofTop + h - 0.45, z, w + 0.22, 0.16, d + 0.22, palette.trim);
   }
   if (lod >= 1) {
-    for (const x of [-11.2, -7.4, -3.8, 14.3, 18.3, 22.3]) {
-      B(out, 'roof', x, 13.91, 11.18, 1.82, 0.66, 1.27, palette.roof);
-      B(out, 'pane', x, 14.03, 11.83, 1.03, 0.44, 0.08, palette.shadow);
+    for (const x of [-8.9, -3.8, 15.4, 20.55]) {
+      const rise = 0.61,
+        radius = 0.74,
+        base = 14.22,
+        front = 11.61,
+        rear = 10.55;
+      B(out, 'roof', x, 13.81, 11.06, 1.48, 0.45, 1.13, palette.roof);
+      B(out, 'pane', x, 13.95, front, 1.08, 0.27, 0.06, palette.shadow);
+      const segments = lod === 1 ? 4 : 8;
+      const section = (t, z, inner = false) => [
+        x + (radius - (inner ? 0.11 : 0)) * Math.cos(t),
+        base + (rise - (inner ? 0.105 : 0)) * Math.sin(t),
+        z,
+      ];
+      for (let i = 0; i < segments; i++) {
+        const a = (Math.PI * i) / segments,
+          b = (Math.PI * (i + 1)) / segments;
+        const first = section(a, front),
+          next = section(b, front);
+        const frontInner = section(a, front, true),
+          nextInner = section(b, front, true);
+        face(
+          out,
+          'roof',
+          [first, next, section(b, rear), section(a, rear)],
+          [Math.cos((a + b) / 2), 1, 0],
+          palette.roof,
+        );
+        face(out, 'trim', [first, next, nextInner, frontInner], [0, 0, 1], palette.accent);
+        face(
+          out,
+          'pane',
+          [
+            [x, base, front - 0.018],
+            section(a, front - 0.018, true),
+            section(b, front - 0.018, true),
+          ],
+          [0, 0, 1],
+          palette.shadow,
+        );
+      }
     }
   }
 }
@@ -666,62 +775,117 @@ function porch(out, lod) {
   }
 }
 
-function gardenTerrace(out, lod) {
-  const z = -14.84,
-    mid = 4.74,
-    lower = -2.18,
-    floor = principalThreshold;
-  B(
-    out,
+function gardenTerrace(out, side, lod) {
+  const { length, point } = side;
+  const mid = length / 2;
+  const halfWidth = length / 2 - 0.52;
+  const floor = principalThreshold;
+  const lower = -2.18;
+  const stairDepth = 3.1;
+  const centerHalfWidth = 2.03;
+  const run = 4.64;
+  const planPoint = (u, depth) => {
+    const [x, , z] = point(u, 0, depth);
+    return [x, z];
+  };
+  const stone = (left, right, near, far, bottom, top, slot = 'trim', color = palette[slot]) => {
+    const ring = [
+      planPoint(left, near),
+      planPoint(right, near),
+      planPoint(right, far),
+      planPoint(left, far),
+    ];
+    solid(out, slot, ring, bottom, top, color);
+  };
+  stone(
+    mid - halfWidth,
+    mid + halfWidth,
+    -0.06,
+    3.08,
+    foundationBottom + 0.02,
+    lod === 0 ? lower + 0.14 : lower,
     'wall',
-    mid,
-    foundationBottom + 0.08,
-    z - 1.62,
-    18.05,
-    lower - foundationBottom + 0.08,
-    3.28,
     palette.base,
   );
-  B(out, 'trim', mid, lower, z - 1.63, 18.2, 0.18, 3.3, palette.trim);
-  B(out, 'wall', mid, lower + 0.17, z - 0.65, 18.12, floor - lower - 0.2, 1.32, palette.wall);
-  B(out, 'trim', mid, floor - 0.11, z - 0.67, 18.22, 0.14, 1.36, palette.trim);
-  const steps = [3, 8, 12, 12][lod];
+  if (lod > 0) stone(mid - halfWidth, mid + halfWidth, -0.06, 3.12, lower, lower + 0.14);
+  stone(mid - halfWidth, mid + halfWidth, -0.06, 1.27, lower + 0.14, floor - 0.12, 'wall');
+  stone(mid - halfWidth, mid + halfWidth, -0.06, 1.29, floor - 0.12, floor);
+  if (lod > 0) {
+    stone(mid - 2.06, mid + 2.06, 3.09, 3.47, lower - 0.16, lower + 0.03);
+    stone(mid - 2.14, mid + 2.14, 3.09, 3.81, lower - 0.32, lower - 0.13);
+    const windowFace = {
+      point: (u, y, d = 0) => point(u, y, 1.27 + d),
+      normal: side.normal,
+    };
+    panel(
+      out,
+      'trim',
+      windowFace,
+      mid - 0.78,
+      mid + 0.78,
+      lower + 0.2,
+      lower + 0.92,
+      0.025,
+      palette.accent,
+    );
+    for (const [left, right] of [
+      [mid - 0.69, mid - 0.055],
+      [mid + 0.055, mid + 0.69],
+    ]) {
+      panel(
+        out,
+        'pane',
+        windowFace,
+        left,
+        right,
+        lower + 0.27,
+        lower + 0.83,
+        0.028,
+        palette.shadow,
+      );
+    }
+  }
+  const stairCount = [3, 8, 12, 12][lod];
+  const upperEnds = [];
   for (const sign of [-1, 1]) {
-    const start = mid + sign * 1.65;
-    const run = 4.12;
-    for (let j = 0; j < steps; j++) {
-      const y = lower + 0.19 + ((floor - lower - 0.19) * (j + 1)) / steps;
-      B(
-        out,
-        'trim',
-        start + (sign * (j + 0.5) * run) / steps,
-        lower + 0.14,
-        z - 2.06,
-        run / steps + 0.001,
-        y - lower - 0.14,
-        1.83,
-        palette.trim,
-      );
+    const start = mid + sign * centerHalfWidth;
+    const end = start + sign * run;
+    const outer = mid + sign * halfWidth;
+    const [wingStart, wingEnd] = [Math.min(end, outer), Math.max(end, outer)];
+    upperEnds.push(end);
+    stone(
+      wingStart,
+      wingEnd,
+      1.21,
+      stairDepth,
+      lower + 0.13,
+      lod === 0 ? floor : floor - 0.12,
+      'wall',
+    );
+    if (lod > 0) stone(wingStart, wingEnd, 1.21, stairDepth + 0.025, floor - 0.12, floor);
+    for (let j = 0; j < stairCount; j++) {
+      const a = start + (sign * run * j) / stairCount;
+      const b = start + (sign * run * (j + 1)) / stairCount;
+      const height = lower + 0.14 + ((floor - lower - 0.14) * (j + 1)) / stairCount;
+      stone(Math.min(a, b), Math.max(a, b), 1.21, stairDepth, lower + 0.13, height);
     }
-    const rail = edge([start, z - 3.05], [start + sign * run, z - 3.05]);
-    const [a, b] = [rail.point(0, lower + 0.82), rail.point(run, floor + 0.7)];
-    beam(out, 'trim', a, b, 0.18, 0.24, palette.trim);
-    const count = lod === 0 ? 0 : 7;
-    for (const { u } of bays(rail, count, 0)) {
-      const y = lower + 0.19 + ((floor - lower - 0.19) * u) / run;
-      const [x, , pz] = rail.point(u, y);
-      B(out, 'trim', x, y, pz, 0.15, 0.58, 0.19, palette.trim);
+    const [a, b] = [point(start, lower + 0.81, stairDepth), point(end, floor + 0.72, stairDepth)];
+    beam(out, 'trim', a, b, 0.16, 0.23, palette.trim);
+    const posts = lod === 0 ? 0 : lod === 1 ? 4 : 7;
+    for (let j = 1; j <= posts; j++) {
+      const fraction = j / (posts + 1);
+      const u = start + sign * run * fraction;
+      const y = lower + 0.14 + (floor - lower - 0.14) * fraction;
+      stone(u - 0.063, u + 0.063, stairDepth - 0.087, stairDepth + 0.087, y, y + 0.64);
     }
-    const end = mid + sign * 8.85;
-    if (lod > 0)
-      balusters(
-        out,
-        edge([start + sign * run, z - 2.94], [end, z - 2.94]),
-        0,
-        Math.abs(end - start - sign * run),
-        lower + 0.18,
-        lod,
-      );
+    if (lod > 0) {
+      const wing = edge(planPoint(wingStart, stairDepth), planPoint(wingEnd, stairDepth));
+      balusters(out, wing, 0.15, wing.length - 0.15, floor, lod);
+    }
+  }
+  if (lod > 0) {
+    const central = edge(planPoint(upperEnds[0], 1.24), planPoint(upperEnds[1], 1.24));
+    balusters(out, central, 0.16, central.length - 0.16, floor, lod);
   }
 }
 
@@ -736,7 +900,7 @@ function buildPalace(out, _frame, lod = 3) {
   }
   mainRoof(out, lod);
   porch(out, lod);
-  gardenTerrace(out, lod);
+  gardenTerrace(out, edge(outline[0], outline[1]), lod);
 }
 export const palaceSkyline = (out, frame) => buildPalace(out, frame, 0);
 export const palaceDistrict = (out, frame) => buildPalace(out, frame, 1);
@@ -777,7 +941,8 @@ export const palaceModel = {
   ],
   qaCameras: [
     { name: 'avenue-pediment-and-palace', position: [-28, 18, 50], lookAt: [0, 6.1, 3] },
-    { name: 'garden-order-and-stairs', position: [15, 9.7, -45], lookAt: [4.5, 5.4, -12] },
+    { name: 'garden-order-and-stairs', position: [56, 6.4, -5.4], lookAt: [26, 4.9, -2.8] },
+    { name: 'plain-rear-service-flank', position: [8, 10, -44], lookAt: [4.5, 5.4, -14] },
     { name: 'open-circular-portico', position: [-45, 6.9, -8], lookAt: [-23.9, 4.7, -2.7] },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
@@ -798,7 +963,10 @@ export const palaceModel = {
       closeup: { export: 'palaceCloseup', errorMeters: 0.027, surfaces },
     },
   },
-  limitations: plan.limitations,
+  limitations: [
+    ...plan.limitations,
+    'The garden elevation is placed on the northwest end facing the mapped formal garden. The open terrain establishes the portico datum, while the exact garden path elevation remains pending. The current placement is an undated preview of the documented exterior.',
+  ],
   sourceLicense:
     'Original deterministic geometry under the repository license. The cited Qualla photograph originals are public domain by their authors. OpenStreetMap contributors supply the mapped perimeter under ODbL.',
 };

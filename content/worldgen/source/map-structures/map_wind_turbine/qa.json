@@ -1,11 +1,18 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.map_wind_turbine",
-  "inputHash": "sha256:bf123a9e6de4ff0d5c17bafae3937f603aebb794efa37a8e3256ec2bcfdddb9d",
-  "captureReportHash": "sha256:004032595952a7b6fa4f88680e03a61ab852a7ff5142e9324919a86b324bdb1f",
+  "status": "completed",
+  "reviewedOn": "2026-12-17",
+  "reviewedBy": "OpenAI Codex",
+  "inputHash": "sha256:e633738ebe76a78a6e35a37aadec3485e54d52c1fbb1f3072eeae8f1a0743f9c",
+  "sourceHash": "sha256:d8375efc487cabe01390b9607ea1ddb4bac9726c4856769f842021d41a393917",
+  "runtimeHash": "sha256:afb547bd69192b9bdc3d04ca7a7db450c22ed4a491d4e70ed9e7b5f362b1fc80",
+  "captureReportHash": "sha256:2e1b26646f6ee0d81f53817983bd99b688269505074616cc6dae520f209734f5",
   "visualReview": {
     "status": "passed",
-    "scope": "Static exterior geometry at all eight source captures, plus actual GLB placement and shared-surface rendering in the map integration fixture.",
+    "inputHash": "sha256:e633738ebe76a78a6e35a37aadec3485e54d52c1fbb1f3072eeae8f1a0743f9c",
+    "captureReportHash": "sha256:2e1b26646f6ee0d81f53817983bd99b688269505074616cc6dae520f209734f5",
+    "notes": "I opened all eight portable views. Front and back silhouettes retain the three tapered blades and the side views show a coherent tube, spinner and nacelle. The enlarged assembly shows rounded blade roots and a thin service rail. The tower view shows the entry handle and three steps joined to the pale circular plinth. The preview and distant view contain the ground shadow and the complete rotor and tower.",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -16,73 +23,397 @@
       "shots/near-tower.png",
       "shots/far-silhouette.png"
     ],
-    "notes": "Inspected all four sides, tower base/door, nacelle, rotor roots and far silhouette. The standalone source views use portable PBR fallback materials; shared painted metal and concrete were inspected in the additional runtime map views."
-  },
-  "geographicReview": {
-    "status": "not-applicable",
-    "notes": "Reusable category model with +Z front and Y=0 base. The synthetic semantic tile confirms mapped position, supplied heading and terrain contact. Real-site identity, height and orientation still depend on map evidence; this model has no unique geographic anchor."
-  },
-  "fidelityReview": {
-    "target": "maximum",
-    "status": "pending",
-    "notes": "The blade exterior uses an approximate symmetric airfoil section and reference planform, not the full aerodynamic airfoil data. The rotor is static, with no drivetrain internals or structural/collision certification. Declared size is the swept envelope, larger than the static three-blade AABB. Close blade roots retain approximate profile transitions. This review does not certify maximum fidelity."
+    "inspectedFrameHashes": [
+      {
+        "path": "preview.png",
+        "hash": "sha256:f7a3f268e1f6a0b47d10ae0e742572d0bed0a09693da0bc24c7e59395099e45b"
+      },
+      {
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:0d89e07a4cf060aa722cbc43ca69119716160671a7b167352d9b62e702d4516a"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:4d80e66d8710526b1e00fa4e20e183b3d81137c582db56ed25f7206e3edc9c8e"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:e4ee5c63e30bfcb94931840513cde001b55b4b88d84af6e2d99846133cdf73c4"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:1ebfd1033533f750a72ef3944b31be3a53436adb34d971eef150bad3091b742d"
+      },
+      {
+        "path": "shots/near-nacelle.png",
+        "hash": "sha256:42c07d9f253e260d050f9ba525382d4628ba4ab841fa3a5dda2c4ce17a3a16fc"
+      },
+      {
+        "path": "shots/near-tower.png",
+        "hash": "sha256:1264560d9d39f00ea0f36791f7fd3149ce64a56abd4cf203b904f40c01064716"
+      },
+      {
+        "path": "shots/far-silhouette.png",
+        "hash": "sha256:704f07e8abd702efab44bcdb66cda15290837b5f2756502e201fae44fc8de13b"
+      }
+    ]
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "capturePath": "examples/world-explorer/captures/map-structures/capture.json",
-    "captureHash": "sha256:3b98766aaf3cca05eea8ebb19fb98b8626581caf1d0ebee4a6a47960960da259",
-    "materialGraphs": {
-      "molen.worldgen.material.metal_painted": {
-        "path": "content/worldgen/materials/metal_painted.matgraph.json",
-        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+    "inputHash": "sha256:e633738ebe76a78a6e35a37aadec3485e54d52c1fbb1f3072eeae8f1a0743f9c",
+    "captureReportHash": "sha256:81ee727f90f5868535900e71d735b651aead3a225a90f64a6ba3463e1933a019",
+    "notes": "I opened all seven shared-material views. Sunward and shaded angles keep the tower distinct from the nacelle and rotor. The close nacelle shows rounded blade roots, a dark platform and thin rails. The plinth and three treads visibly meet the tower and ground in the base closeup. The distant rotor outline remains legible on both sides of the horizon. The capture reports three resolved shared surfaces and successful disposal.",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/near-nacelle.png",
+      "shots/shared/near-tower.png",
+      "shots/shared/far-silhouette.png"
+    ],
+    "inspectedFrameHashes": [
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:f151112a8ff5efc5b267d1f0675ddbbac5205cb4d313a439ce40defc476bb75e"
       },
-      "molen.worldgen.material.concrete_plain": {
-        "path": "content/worldgen/materials/concrete_plain.matgraph.json",
-        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
+      {
+        "path": "shots/shared/angle-1.png",
+        "hash": "sha256:4134fec672d75ef85d5b4d2e26bada8250b5e86873e4cbb5b0059ac475efec70"
+      },
+      {
+        "path": "shots/shared/angle-2.png",
+        "hash": "sha256:f8792e63fd1280f539bff60dcf3628c2ede91a789e9e0f9bd66335049994c72b"
+      },
+      {
+        "path": "shots/shared/angle-3.png",
+        "hash": "sha256:5089a67a00cd9fbeee69b9c3861b261a64bb0b4fc28d86b956fecfa3598f02e4"
+      },
+      {
+        "path": "shots/shared/near-nacelle.png",
+        "hash": "sha256:018a22af936f4201798cd44d47f24d3f21c063c15bb6c6ba07ba02b59e10af79"
+      },
+      {
+        "path": "shots/shared/near-tower.png",
+        "hash": "sha256:0fafb1fcad1210bfe40bb00554f3dfe5cfef4559af3a5772ab70d952266c8efe"
+      },
+      {
+        "path": "shots/shared/far-silhouette.png",
+        "hash": "sha256:85e2357e1aee389df8ac718d7c0fb2a676dcbb8fbac00df84646d9f9b25063aa"
       }
-    },
+    ],
+    "colorReview": {
+      "status": "passed",
+      "referenceDocument": "reference-observations.json",
+      "referenceDocumentHash": "sha256:0ccc8c24bab17fc64a85b54de7b2660b681d0a6d8fb37b0bb931c3d8bb605eb8",
+      "notes": "The pale painted tower, blades, spinner and nacelle in the reviewed renders agree with the daylight assemblies observed in Davagh's CC0 REpower 5M and public-domain Vestas V90 photographs. Rounded pale collars, darker underside fittings and a fine rear rail remain legible in the near views. The shared render shifts from pale ivory in sunlight to a cooler gray in shade. The closeup plinth uses muted plain concrete and the model carries no site or manufacturer markings."
+    }
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inputHash": "sha256:e633738ebe76a78a6e35a37aadec3485e54d52c1fbb1f3072eeae8f1a0743f9c",
+    "captureReportHash": "sha256:b2b3c0ce959ed86017aa0ebad9136480aac27e636e12fcf7c47add2888cc5532",
+    "notes": "I opened all twenty context frames. The matched economy and high captures retain a complete three-blade silhouette and seated tower in noon and late light from street, block and skyline. High mode shows the changing length of the ground shadow. The four fixed-camera detail tiers keep the hub at the same height and the same three blade outlines, with modest simplification around the distant nacelle. The model's muted finish and dark service fittings read in the two near frames. Context uses synthetic terrain and buildings.",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/near-nacelle.png",
+      "medium-fi/near-tower.png",
+      "medium-fi/far-silhouette.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "inspectedFrameHashes": [
+      {
+        "path": "medium-fi/street-noon-economy.png",
+        "hash": "sha256:9dcb9a118ab846e60311b947fc70fa2ed2aa8f77d867fe061272c3fdf3428f81"
+      },
+      {
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:82353dc43ce63abf349f5247646cb45ba12ac715c2e4db7f61de45bc59da8bdf"
+      },
+      {
+        "path": "medium-fi/street-late-economy.png",
+        "hash": "sha256:e812a7e253f5611086fb24ca1b757c9060ca504165531537c4121b8c882b3d48"
+      },
+      {
+        "path": "medium-fi/street-late-high.png",
+        "hash": "sha256:b207ec59bdef385d12dacf552147a20866fc04f55540672668d890e2133eca02"
+      },
+      {
+        "path": "medium-fi/block-noon-economy.png",
+        "hash": "sha256:886c483906c97a712b71076598693076e67489ae37d69d2413724640bab56835"
+      },
+      {
+        "path": "medium-fi/block-noon-high.png",
+        "hash": "sha256:118c6f6b595d2b7ac000fa89352c94b879be584777e1527bdbc00ecea5c2d4ff"
+      },
+      {
+        "path": "medium-fi/block-late-economy.png",
+        "hash": "sha256:1ede089ed79607229f97e1e009bec5ec6b10b21df782b77d9194f5296cb0709d"
+      },
+      {
+        "path": "medium-fi/block-late-high.png",
+        "hash": "sha256:f18a71d8d05696be29f37fa723b35c2727fab55b8f932cd10a345ac2093af8d5"
+      },
+      {
+        "path": "medium-fi/skyline-noon-economy.png",
+        "hash": "sha256:52311e9679b0da3e9fc74b0970ef4b945f3a8bed2432d4a45071e108be91bf44"
+      },
+      {
+        "path": "medium-fi/skyline-noon-high.png",
+        "hash": "sha256:fd26bf8ff97daea444d3f5ab532eb395979aef66bb850c758fb62f96bcf41dd9"
+      },
+      {
+        "path": "medium-fi/skyline-late-economy.png",
+        "hash": "sha256:c38f9d2b7c06d46f3907ab3c638710ae257a76ddd0c3138d08685ce664157111"
+      },
+      {
+        "path": "medium-fi/skyline-late-high.png",
+        "hash": "sha256:4c0b74c8a431069faf29c0ad1724786300eed88b440d1860abb03d25f8ab5c8d"
+      },
+      {
+        "path": "medium-fi/silhouette.png",
+        "hash": "sha256:2c3b4928df695891995fc60f97419111f1f8e90ac5929112609e0e30065bb86c"
+      },
+      {
+        "path": "medium-fi/near-nacelle.png",
+        "hash": "sha256:9d6a149d3b1ec3ba295e7b2402253234ce5c000eadb0e587a6074445362d41b8"
+      },
+      {
+        "path": "medium-fi/near-tower.png",
+        "hash": "sha256:43b55a257341290ded74994ea812222a1bb63d18b4c9b00903d39bbcab6dcca9"
+      },
+      {
+        "path": "medium-fi/far-silhouette.png",
+        "hash": "sha256:b9e69ee277817df40fb5738d7a9cc24c5f33fed8f222b0d3fdcbcc8afd65ca24"
+      },
+      {
+        "path": "medium-fi/transition-skyline.png",
+        "hash": "sha256:39b7d90719e19029d70d203ab2bb256a372ce21f8719500e711a201e7b2c6afb"
+      },
+      {
+        "path": "medium-fi/transition-district.png",
+        "hash": "sha256:118c6f6b595d2b7ac000fa89352c94b879be584777e1527bdbc00ecea5c2d4ff"
+      },
+      {
+        "path": "medium-fi/transition-street.png",
+        "hash": "sha256:cef373d8b01530bc3fbb42e245ddee0fd76b4e5578f7495bec42901a61cfb16e"
+      },
+      {
+        "path": "medium-fi/transition-closeup.png",
+        "hash": "sha256:1e6ba49c909fc8335c678cbebe93a93e315eb3c73ac2c92f12255f6757f58490"
+      }
+    ]
+  },
+  "geographicReview": {
+    "status": "not-applicable",
+    "notes": "This reusable category uses a synthetic terrain datum. The current category heading and placement were verified through the normal Earth path."
+  },
+  "mapIntegration": {
+    "status": "passed",
+    "captureReportHash": "sha256:7c83952663e3d02421bf67b6461fb977a593c2c9e9a60bb41ee9587c016d628f",
     "inspectedFrames": [
       {
         "name": "overview",
-        "path": "examples/world-explorer/captures/map-structures/overview.png",
-        "hash": "sha256:9cd993d53d20ed0ea052247d5a1cabb28065a823982a15c66f71f9bcccbde99c"
-      },
-      {
-        "name": "windmill",
-        "path": "examples/world-explorer/captures/map-structures/windmill.png",
-        "hash": "sha256:4c8e8f1813218278cacc8903baabfb45364ad9e6800891db59c2c35e0260c956"
-      },
-      {
-        "name": "mill-materials",
-        "path": "examples/world-explorer/captures/map-structures/mill-materials.png",
-        "hash": "sha256:9219d112cb0878db59cb3c7fbd3ba152e5cda01c4d5619e907e4acb5514f24cf"
-      },
-      {
-        "name": "mill-gallery",
-        "path": "examples/world-explorer/captures/map-structures/mill-gallery.png",
-        "hash": "sha256:47374dff9777affe32a7a66237424628cb59bb5c4ba548dad35b73301b99d736"
+        "hash": "sha256:d6c8c0ffc4349b6f50d4967e9eca9b0e248e4f61be1651ac94109622ca38a6db"
       },
       {
         "name": "turbine",
-        "path": "examples/world-explorer/captures/map-structures/turbine.png",
-        "hash": "sha256:ad18b11f72121da79546d487bbf6f6b0f5d88cbd22f9dd048ccc9b3bc48a6002"
+        "hash": "sha256:616df82a12ce72ad080ccee9d736d78e9fcf50d05dabe1b2ca0995f68831149c"
       },
       {
         "name": "turbine-base",
-        "path": "examples/world-explorer/captures/map-structures/turbine-base.png",
-        "hash": "sha256:8ec78ea1f49d9362c08d9ca50b96db4104418d7c7600615844dd2de31f847589"
+        "hash": "sha256:f4de16ed153f2ae65a28d1fe0b752b5b89474e3e6ddc22ecee033e6e87f6894e"
       },
       {
         "name": "turbine-nacelle",
-        "path": "examples/world-explorer/captures/map-structures/turbine-nacelle.png",
-        "hash": "sha256:b2621da9220409928e051302cd0c5d0817bf2e44579fcf41d038eba6876b026a"
+        "hash": "sha256:567e0d12c1a2d5545f429717dd4ce68aa60e34bee4a94ae9c6b19520dd149f4c"
       },
       {
         "name": "missing-tags",
-        "path": "examples/world-explorer/captures/map-structures/missing-tags.png",
-        "hash": "sha256:be9e028830382e57e901e9158fe2cbd5a3752dfafc224e44a32ff66fab3d22cc"
+        "hash": "sha256:400d53d0078670a56b9b6990a42f3d4cf3ea97ed755e677687d6694c58ea4dd4"
       }
     ],
-    "notes": "Reviewed painted-metal tower, door, nacelle and blades plus concrete footing at close range. Metric-repeat UVs resolve canonical graphs with vertex-color tint; no per-model image copies. The fixture proves one graph read per surface and the same painted-metal texture object across both GLBs. A fixture sun bias adjustment reduced self-shadow banding before the final captures; minor shadow-map aliasing remains at small fittings."
-  }
+    "notes": "The overview contains two mapped structures and an ordinary building. Individual turbine views show the mapped -60 degree direction, a flat-seated concrete pad, a three-step approach to the entry and a closed nacelle with a dark maintenance platform and rails. Placement telemetry places the base on the y=0 test terrain and counts 24,400 visible turbine triangles. Removing the category tags produces two ordinary buildings and zero authored structures."
+  },
+  "operatingReview": {
+    "status": "passed",
+    "inputHash": "sha256:e633738ebe76a78a6e35a37aadec3485e54d52c1fbb1f3072eeae8f1a0743f9c",
+    "runtimeHash": "sha256:afb547bd69192b9bdc3d04ca7a7db450c22ed4a491d4e70ed9e7b5f362b1fc80",
+    "captureReportHash": "sha256:65c8a53820c04d87e83bd6f80f8a1426563fc04dcb02fd76fcbbeb6c281b3748",
+    "phaseChecksHash": "sha256:502f342e4d85434821d8953eb83a1d29d932ec7b47da8751871df65b872fcff1",
+    "geographicRoutingHash": "sha256:86fcb1b140e31213da0d8a59904abee87d995718330ef0823d21240666c68a34",
+    "profileReportHash": "sha256:e35a0fc4ff5384ffe82f177fbcb5b03460644e5cbcb56a77d8318f5edac53b11",
+    "inspectionCutawayHash": "sha256:708d340b618fc91710987741059dd1496bbcd34d514f5ea67230361d21f0cf4d",
+    "ratedRotorRpm": 12.1,
+    "cycleSeconds": 29.75206611570248,
+    "sampledBladeClearance": {
+      "phases": 1440,
+      "pointsPerPhase": 6776,
+      "towerGap": 1.2368524687703042,
+      "noseGap": 0.2355054552367628,
+      "sleeveGap": 0.3018900582314381
+    },
+    "inspectedFrames": [
+      {
+        "name": "whole-rest",
+        "hash": "sha256:68ec7d73ea39dfdb7c5cdd56e0ec73fc2a309ff528d2f0820d905a974ae44da2"
+      },
+      {
+        "name": "whole-quarter-turn",
+        "hash": "sha256:f551c3ed7b3ca228ddd0d24ffdd98d71bc686c8e2ff2d9a33d89bb3635911f38"
+      },
+      {
+        "name": "whole-half-turn",
+        "hash": "sha256:7a9bc03d745311ca976e1d27585979501a848c7eaf3e2120f6488905db8fa9a1"
+      },
+      {
+        "name": "shaft-nose",
+        "hash": "sha256:2bc9b7dd7dc2b2fd534b38badc3778ce751d935a5a98386a3fd3e25810488611"
+      },
+      {
+        "name": "base-and-entry",
+        "hash": "sha256:3da31d09e1c2cc530f3520cee8e9a6d50e6b65518b5d95be87bcdd50c9c4d8e8"
+      },
+      {
+        "name": "gearbox-cutaway",
+        "hash": "sha256:b6613f0153db8f1244f205c529a5a34f65e217bc5ee93a4e8e3b709c15becdb4"
+      },
+      {
+        "name": "gearbox-cutaway-turned",
+        "hash": "sha256:33069367677c34ec7894fc6772bbbaceb8b3915f6719c9fc3895554ecaf03f68"
+      },
+      {
+        "name": "gearbox-oblique",
+        "hash": "sha256:1ebc36e66630fd1b9ad8654d5d1e8562222fcf13efb4cf566e826450cab18955"
+      }
+    ],
+    "notes": "The exterior phases show changing blade and spinner positions while the tower, door and plinth hold still. At the half-turn a descending blade projects across the tower in the camera view. The digital sweep measured 1.237 m of tower clearance, 0.236 m at the narrowed nose and 0.302 m at the shaft sleeve. The close shaft and base frames show the spinner/collar separation and all three joined treads. Two cutaway phases and an oblique view expose the ring assemblies, planetary carriers, parallel shaft stage, brake, steel bearing supports and generator, with discernible changes in tooth and carrier poses. The separate operating probe loaded two independent, phase-matched placements in both normal Earth paths, including streamed detail promotion and replay."
+  },
+  "fidelityReview": {
+    "target": "maximum",
+    "status": "passed",
+    "notes": "The generic 5 MW model has a 90 m hub and 126 m rotor, three closed tapered blades, a circular service foundation, a tubular tower and an assembled nacelle and rotor. Seven source blade sections matched their normalized thickness targets within 0.002 of chord. The model carries a representative three-stage drive and runs a rigid animation at 12.1 rpm. Its tower, nacelle and rotor are present at all four detail levels. The operating review documents the service details and separate cutaway."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:5b08343ba003cec6d054e19b8677ae532c6fafefa4e1eed6a5a8f4c66d6d23ed",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:466bb8c804347ec5490fa2633db1221a21f6875f7de1ba26c18ccd3c7d8742d6",
+        "bytes": 77832,
+        "gzipBytes": 24308,
+        "triangles": 808,
+        "drawCalls": 3,
+        "cpuBytes": 85304,
+        "gpuBytes": 85304,
+        "errorMeters": 2.2
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:574b42296fdb297bedac94c7cb1a98bc5776b391430d07b0712210995b499ee8",
+        "bytes": 183120,
+        "gzipBytes": 55427,
+        "triangles": 2052,
+        "drawCalls": 4,
+        "cpuBytes": 203968,
+        "gpuBytes": 203968,
+        "errorMeters": 1.4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:5e91f3c068c7bf55bf06ab8b997587e503c932eecfd03120100d4b062583c0dd",
+        "bytes": 1202124,
+        "gzipBytes": 313128,
+        "triangles": 13692,
+        "drawCalls": 4,
+        "cpuBytes": 1358796,
+        "gpuBytes": 1358796,
+        "errorMeters": 0.47
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:d8375efc487cabe01390b9607ea1ddb4bac9726c4856769f842021d41a393917",
+        "bytes": 2074776,
+        "gzipBytes": 533464,
+        "triangles": 24400,
+        "drawCalls": 4,
+        "cpuBytes": 2359908,
+        "gpuBytes": 2359908,
+        "errorMeters": 0.02
+      }
+    ]
+  },
+  "validation": {
+    "exactSourceRegeneration": true,
+    "gltf": [
+      {
+        "name": "source",
+        "hash": "sha256:d8375efc487cabe01390b9607ea1ddb4bac9726c4856769f842021d41a393917",
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "name": "runtime",
+        "hash": "sha256:afb547bd69192b9bdc3d04ca7a7db450c22ed4a491d4e70ed9e7b5f362b1fc80",
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "name": "skyline",
+        "hash": "sha256:466bb8c804347ec5490fa2633db1221a21f6875f7de1ba26c18ccd3c7d8742d6",
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "name": "district",
+        "hash": "sha256:574b42296fdb297bedac94c7cb1a98bc5776b391430d07b0712210995b499ee8",
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "name": "street",
+        "hash": "sha256:5e91f3c068c7bf55bf06ab8b997587e503c932eecfd03120100d4b062583c0dd",
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "name": "closeup",
+        "hash": "sha256:d8375efc487cabe01390b9607ea1ddb4bac9726c4856769f842021d41a393917",
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "name": "inspection-cutaway",
+        "hash": "sha256:708d340b618fc91710987741059dd1496bbcd34d514f5ea67230361d21f0cf4d",
+        "errors": 0,
+        "warnings": 0
+      }
+    ],
+    "currentFramesInspected": 48
+  },
+  "limitations": [
+    "The turbine is a generic 5 MW reference archetype. The entry hardware, foundation, service fittings and equipment housing use representative authored dimensions.",
+    "Blade sections use original analytic profiles fitted to published scalar dimensions. The gearbox topology and overall ratio follow published design facts. Individual stage geometry, detailed gear ratios, mounts and cover are representative.",
+    "Operating motion is a timed rigid loop at rated speed, with illustrative yaw, a stationary walkable base and a separate inspection cutaway. The measured digital clearances are limited to the sampled rigid geometry and animation. The review covers a reusable category on test terrain."
+  ]
 }

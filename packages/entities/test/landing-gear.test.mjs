@@ -266,7 +266,7 @@ it.each(slugs)('%s: gear poses are finite and reversible on the imported model',
   const fixed =
     a.spec.model === 'helicopter'
       ? a.spec.helicopter.fixedGear !== false
-      : !!a.spec.airplane.fixedGear;
+      : !!a.spec.guidedFlight || !!a.spec.airplane.fixedGear;
   if (fixed) expect(expected.get(0)).toEqual(expected.get(1));
   else {
     expect(nodes.length).toBeGreaterThan(0);

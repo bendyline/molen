@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.aera_log_periodic_station",
-  "status": "completed",
-  "reviewedOn": "2026-11-03",
-  "reviewedBy": "Codex",
-  "inputHash": "sha256:28cb3447e4803209d534a33fdf2e727763e37c1238692c3fd78215a71eec95d6",
-  "sourceHash": "sha256:7514708969ab1e8317ec234a6ed2c3d8a3113f3d613e9dcd0d17c445230bf120",
-  "runtimeHash": "sha256:d2d25e205eba076fc44f2978c852d9b1d4b43a3da038273a1633ba6871c530d4",
+  "inputHash": "sha256:4e3c763734adf1d43f626475ab3b399e39a7ad0220f2ec931d7ba8377e40c5fd",
+  "sourceHash": "sha256:bb75d85614f137f4621fc3b15ad8e93014fce563683273a97353a5f7cbba4fb3",
+  "runtimeHash": "sha256:56286a811810c1ac982554d8c8023d625f846b70b3d7f8912e0c79fc17b0c250",
+  "reviewedOn": "2026-12-17",
+  "captureReportHash": "sha256:f3cf3253445a1a8386145d68507830f0d68d1a6a2beb47277674d96f95a413d6",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:cb163c980aec5443703c0441a33752175cbd7880ca08c4d5154b255af9b8a880",
+    "inputHash": "sha256:4e3c763734adf1d43f626475ab3b399e39a7ad0220f2ec931d7ba8377e40c5fd",
+    "captureReportHash": "sha256:f3cf3253445a1a8386145d68507830f0d68d1a6a2beb47277674d96f95a413d6",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -19,11 +19,43 @@
       "shots/whole-two-polarization-antenna-and-station-hardware.png",
       "shots/opposite-antenna-solar-panel-electronics-and-fence.png"
     ],
-    "notes": "Personally inspected all seven current portable views: complete two-polarization log-periodic wire harps, mast and guy wires, feed, electronics box, GPS/communication stubs, solar panel and four-post protective fence. Opposite views retain complete hardware; no open/inverted major faces or clipped antenna."
+    "inspectedFrameHashes": [
+      {
+        "path": "preview.png",
+        "hash": "sha256:672ff0d1b147fda90d2bee9c29636dde9580c2c8f13f9b128fab02920a70c384"
+      },
+      {
+        "path": "shots/turntable/angle_0.png",
+        "hash": "sha256:5011b3ab74673b6b400cac9ebc48e86a735f30fc1a9e337384aebe47709a29ab"
+      },
+      {
+        "path": "shots/turntable/angle_1.png",
+        "hash": "sha256:69bd8002affe1663c2d6273206185a22eab0063d3fa22e9d507c515ac6da9821"
+      },
+      {
+        "path": "shots/turntable/angle_2.png",
+        "hash": "sha256:9dabf3d3c2d36e8010caa2f7e0cc3327a2a1a3ce1fb8cc9d88552d1fa9c9440b"
+      },
+      {
+        "path": "shots/turntable/angle_3.png",
+        "hash": "sha256:41eb6a3521ba2bb816c0e31966ef2fe353e4f37417f69fed2d2f2f6db5d543ce"
+      },
+      {
+        "path": "shots/whole-two-polarization-antenna-and-station-hardware.png",
+        "hash": "sha256:770721c34500b6c59e73125b925617db6f71b5d35553c52813bcb1d2f7b93d5b"
+      },
+      {
+        "path": "shots/opposite-antenna-solar-panel-electronics-and-fence.png",
+        "hash": "sha256:1bea8dd6a91ec65b283d105c1d823708f5769094b81a72051557c21fe9cdc6ea"
+      }
+    ],
+    "notes": "Opened the lit preview, four turntable angles and both widened equipment obliques. The orthogonal rows taper toward the top feed. The near and far views preserve the pale braces, center mast, guy lines, cabinet plinth, solar panel and fence. The reverse view exposes the dark blue panel face.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=aera_log_periodic_station --reflections --antialias --fit-shadows"
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:4c4242db495b977447ad11372acb77c577e9e746812c80357b013af650b06e95",
+    "inputHash": "sha256:4e3c763734adf1d43f626475ab3b399e39a7ad0220f2ec931d7ba8377e40c5fd",
+    "captureReportHash": "sha256:3ce747c5747478fbceae44e8aa95e97c91c52e5dadf09bed39d21bdb434bd37a",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -33,11 +65,63 @@
       "shots/shared/opposite-antenna-solar-panel-electronics-and-fence.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Personally inspected all seven current shared-material views. Dark rods/mast/fence, pale supports/electronics and blue solar face remain coherent. Geographic flat-ground view binds the canonical estimated placement; it does not establish an actual station GPS point."
+    "inspectedFrameHashes": [
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:5884ea5312fd0a9a8b9f12e205586063b4c1f606f47ccf4ade5ea1a713f20e97"
+      },
+      {
+        "path": "shots/shared/angle-1.png",
+        "hash": "sha256:c04e183a3755276ea75d1e618310b23a3a565d9ebfef5659e3ec8646e50ab41f"
+      },
+      {
+        "path": "shots/shared/angle-2.png",
+        "hash": "sha256:51009fe82a973ef788d2ac9e66e44f29e376732ffab8f4b0ad5039c3dacaa358"
+      },
+      {
+        "path": "shots/shared/angle-3.png",
+        "hash": "sha256:6c032f4ff34402f0cd21d53ca1868113d34b132bcdc9c1a3bd00a7938c52afee"
+      },
+      {
+        "path": "shots/shared/whole-two-polarization-antenna-and-station-hardware.png",
+        "hash": "sha256:77b214979ca7faf1c26eb8453850f9da9387c5d7742e2bc5ab0343215adf9394"
+      },
+      {
+        "path": "shots/shared/opposite-antenna-solar-panel-electronics-and-fence.png",
+        "hash": "sha256:478c321c73474f1e69649c50024f85b6678914d448083368557859b45cd30974"
+      },
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:eaf546d6d16f897ae2cfffec7063a8318a35a997dd4d2a33a42830f7de5e1f74"
+      }
+    ],
+    "notes": "Opened four rotations, the two equipment obliques and the north-up placement shot. The widened camera poses and padded rotations show the feed and complete fence corners in the same frame. The three canonical surface graphs resolve across the light brace, dark mast and pale slab faces. The plan aligns the perimeter and center feed with the illustrative outline, and the evicted instance released its geometry while preserving the ground.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=aera_log_periodic_station --reflections --adaptive-clipping --target-only --bounded-placement --turntable-padding=1.26",
+    "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+    "materialGraphs": {
+      "matgraph:molen.worldgen.material.metal_painted": {
+        "path": "materials/metal_painted.matgraph.json",
+        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+      },
+      "matgraph:molen.worldgen.material.metal_stainless": {
+        "path": "materials/metal_stainless.matgraph.json",
+        "hash": "sha256:6804ba9953e040491f85ca3df60c3bbd8fa467d732f00a28612b60e0e04a88f3"
+      },
+      "matgraph:molen.worldgen.material.concrete_plain": {
+        "path": "materials/concrete_plain.matgraph.json",
+        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
+      }
+    },
+    "placementHash": "sha256:2d7220b994427115d7ed8676906d5e3a7824703bc6c1097f60be63cdfdbf20ec",
+    "colorReview": {
+      "status": "passed",
+      "notes": "Pale metal braces, a darker mast and wires, neutral pale cabinet, restrained gray-brown pads and a deep blue solar panel separate the working parts in both daylight rigs. Model colors are generic procedural choices. The Auger publication establishes form and lengths by written dimensions, with no color calibration or reference imagery used."
+    }
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:b5c43fcac35a273121466184cda00d8b318e8638ddee6c694b49f07a00de6b5f",
+    "inputHash": "sha256:4e3c763734adf1d43f626475ab3b399e39a7ad0220f2ec931d7ba8377e40c5fd",
+    "captureReportHash": "sha256:8ad927efb722935da4937265e2445e2e6a9297215e2e4057a588b98943050616",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -63,135 +147,272 @@
       "medium-fi/transition-street.png",
       "medium-fi/transition-closeup.png"
     ],
-    "notes": "Personally inspected all23 current medium-fi frames including whole-station views, four LODs, transitions, noon/late and economy/high. Whole antenna, service equipment and fence retained at 656/680/752/784 triangles; small wire/guy and panel detail simplifies with distance. Synthetic neighbor buildings are review context only."
+    "inspectedFrameHashes": [
+      {
+        "path": "medium-fi/street-noon-economy.png",
+        "hash": "sha256:bece911317b65ceedf275fa0b5ba1300ea15421009e4380a4207347e5bf4d25f"
+      },
+      {
+        "path": "medium-fi/street-noon-high.png",
+        "hash": "sha256:95cefe1ed870e1149da9595e9c457baf50148322316f78ba9707229ed2d02649"
+      },
+      {
+        "path": "medium-fi/street-late-economy.png",
+        "hash": "sha256:3fcf10ba28613f571647eb80570557a1c67a5d716225456c9b39969af7f450d6"
+      },
+      {
+        "path": "medium-fi/street-late-high.png",
+        "hash": "sha256:b8a3d7c8c0a253db6f43c895c6cbb9dfc35261769150d0a51e3d62ff985e1d04"
+      },
+      {
+        "path": "medium-fi/block-noon-economy.png",
+        "hash": "sha256:6677d3a2b662111daeb296113eea115227391dd6e673398407f0ff138dc83772"
+      },
+      {
+        "path": "medium-fi/block-noon-high.png",
+        "hash": "sha256:70d48cc397877bbd359319b3a8000d9dd730e0c3010ab8a9f77e7409f96daad5"
+      },
+      {
+        "path": "medium-fi/block-late-economy.png",
+        "hash": "sha256:e4d9e2f7a21f0d1fc0b11a159c62c00cfe4e884ab3c5b9c36facfcd837f4ab64"
+      },
+      {
+        "path": "medium-fi/block-late-high.png",
+        "hash": "sha256:595ef14b344aa8b382de108634baacacbd4f293a67bb99683934b105c19f6456"
+      },
+      {
+        "path": "medium-fi/skyline-noon-economy.png",
+        "hash": "sha256:b383619f82c3509008982daa78c11d3b931d9f8a6a199efa3b6ec80ae5d07e51"
+      },
+      {
+        "path": "medium-fi/skyline-noon-high.png",
+        "hash": "sha256:149ef09cc53112eb9555dd9c7a62054f7b742101686eed5237f10e18b5072c37"
+      },
+      {
+        "path": "medium-fi/skyline-late-economy.png",
+        "hash": "sha256:e7eb8a2d6dcefd7cc2f0e676d08906e4b488efb17d7f64f6128ce0823259f5ab"
+      },
+      {
+        "path": "medium-fi/skyline-late-high.png",
+        "hash": "sha256:468d6e319da7d0f1f80eb791a49db7a8edb0588c50c0b824231649a092ef65fb"
+      },
+      {
+        "path": "medium-fi/silhouette.png",
+        "hash": "sha256:cc895c04e536e32e67831f2e93ea379934c355cc4057b84f805ab402fac48ccb"
+      },
+      {
+        "path": "medium-fi/whole-two-polarization-antenna-and-station-hardware.png",
+        "hash": "sha256:a86bcf6ae0506605b182dcb9622d79a52c7888c0d8cb8a18b18ec949dbdace50"
+      },
+      {
+        "path": "medium-fi/opposite-antenna-solar-panel-electronics-and-fence.png",
+        "hash": "sha256:67a0998b4b40470b0474b9b0b2c042b05ec6e53810832441c09dfd2ae0393ef1"
+      },
+      {
+        "path": "medium-fi/whole-radio-station-skyline.png",
+        "hash": "sha256:c5eee2f5894196fbe43a99fa7305b07c54d2e02ecb5ec55d3b244938e6721083"
+      },
+      {
+        "path": "medium-fi/whole-radio-station-district.png",
+        "hash": "sha256:a7b9292ec36609e64459343a2cdffacdb3e67a7cb5af4cc2e59a2047b65d06d6"
+      },
+      {
+        "path": "medium-fi/whole-radio-station-street.png",
+        "hash": "sha256:dfd30d1cfe969b99508742486da4680b6f9a29262804b9364c4f0d69327d153a"
+      },
+      {
+        "path": "medium-fi/whole-radio-station-closeup.png",
+        "hash": "sha256:d6b7c17f4bd4c460a664a155bdf9bc2a4315473eb725c09a52f07c548f02f26d"
+      },
+      {
+        "path": "medium-fi/transition-skyline.png",
+        "hash": "sha256:9dc9d897f3a8bfda7807a6aaeffb8d2e32beb1b537ce67c499d5565acdcb5202"
+      },
+      {
+        "path": "medium-fi/transition-district.png",
+        "hash": "sha256:70d48cc397877bbd359319b3a8000d9dd730e0c3010ab8a9f77e7409f96daad5"
+      },
+      {
+        "path": "medium-fi/transition-street.png",
+        "hash": "sha256:d4960720af3d53912aaa0594f2624c98c642a9503b9d03adfa51548fe8c79f1d"
+      },
+      {
+        "path": "medium-fi/transition-closeup.png",
+        "hash": "sha256:88f44523def6d87e2cf33e5e3804aafcb66ce3c75a70bb2c97f8a35321d44051"
+      }
+    ],
+    "notes": "Opened 23 medium-fi views. The taper, fence and service hardware remain coherent across the four close tier views and all matched block transitions. The station keeps its narrow silhouette at street and block distance and becomes very small at skyline distance. Both noon and late-afternoon scenes keep its relationship to the independent local grade. The nearby buildings and context are illustrative fixtures.",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=aera_log_periodic_station"
   },
-  "captureReportHash": "sha256:cb163c980aec5443703c0441a33752175cbd7880ca08c4d5154b255af9b8a880",
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The Auger Collaboration calibration paper gives nine dipoles per polarization, with lengths from 1.47 to 4.25 m. The revised original geometry uses two sets of nine tapered rods, interpolates their lengths geometrically within the published limits and spaces their heights evenly in the nominal 3.5 m envelope. Holt’s thesis provides the approximately 4.5 m feed and written hardware roles. The fence, service equipment, structural supports and display wire width are approximate."
+  },
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:ed28946c9488ee0449b4a177e90ea9655cb20f52b32b898850f9003206ba808e",
+    "inputHash": "sha256:4e3c763734adf1d43f626475ab3b399e39a7ad0220f2ec931d7ba8377e40c5fd",
+    "placementId": "aera-log-periodic-station",
+    "placementHash": "sha256:2d7220b994427115d7ed8676906d5e3a7824703bc6c1097f60be63cdfdbf20ec",
     "mapGeometryHash": "sha256:6affc20563a0fdec4d36d028152899b73f090b41cd7e6aeb26170ae127f13711",
+    "representativeOfEstimatedPlacements": 24,
     "terrain": {
       "path": "terrain-grid.json",
       "hash": "sha256:c2658e9b34229d8c6dd94146c4fac3e884e9dd55336903e71eddfcb8b8857dd4",
       "descriptorHash": "sha256:d3d110500f7b71de38df5342780579c1331e54cd3ba1c6f821d8ce857797522f",
       "heightfieldHash": "sha256:4df155e916c9593b0a7183bcef316079054ada4edf5229996686431ea53dbbb3",
-      "sourceFieldUnchanged": true,
-      "originalSpatialFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
+      "sourcePixelGroundSpacing": 3.9082604620435353,
+      "stepMeters": 2,
       "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 1,
-      "datumElevationMeters": 1548.7829,
       "absoluteHeightRangeMeters": [
         1546.027,
         1553.1727
       ],
-      "heightmapRoundTripMaxErrorMeters": 0.0000689231872001983,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
+      "datumElevationMeters": 1548.7829,
       "gradeApproximate": true,
       "verticalRegistrationVerified": false,
-      "observedSourceGrade": "Complete hardware visible on original modest relief. Small pad/post bottoms intersect coarse source ground; no engineered local grading or surveyed ground tie claimed."
+      "observedSourceGrade": "The northwest footprint has sampled terrain at about -0.35 to -0.33 m. The deeper -0.45 m base reaches the open Terrarium fixture, and the near view shows the exposed low-corner foundation. The opposite southeast pad is buried by grade of about +0.35 to +0.37 m. All four guy ends are below the sampled terrain, and the new cabinet and panel pads ground the service hardware. The 2 m grid interpolates source pixels around 3.91 m."
     },
+    "boundedTransformMaxErrorMeters": 6.346963346004486e-7,
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "First anonymous layout point was selected before its own original256m129x129 terrain field and body geometry. Personally inspected the original unmasked field: whole antenna and solar/electronics equipment remain visible with modest local slope; small pad/post bottoms intersect coarse ground. Exact point, azimuth, engineered grade and vertical registration are estimates. No ground masking, flattening, field or floor/section fitting."
-  },
-  "fidelityReview": {
-    "target": "medium-fi",
-    "status": "passed",
-    "scope": "Whole lpda radio station: documented orthogonal antenna geometry, mast, electronics, GPS/communications, solar power and cattle fence. Source dimensions retained. Number of dipole elements, rod profiles/visibility thickness, hardware dimensions/arrangement, materials/finish and station positions are original estimates. Known AERAWS point anchors an explicitly estimated anonymous layout; no claimed actual radio GPS/table, WCD substitution or private-data reconstruction.",
-    "notes": "Published4x4x3.5m antenna envelope and approximately4.5m feed retained; eight dipoles per polarization and side/guy details estimated.Whole autonomous station includes service mast, electronics, GPS/radio, solar power and cattle fence. Hardware dimensions, finishes and azimuth are original estimates. 24 anonymous placements use published phase counts/spacings around known AERAWS context; exact station coordinates/boundaries are unverified. Main-family scope is149 stations; remaining/experimental station variants and exhaustive minor apparatus census are not claimed.2018 design interpretation does not certify current survival or exact equipment state."
-  },
-  "imageryReview": {
-    "policy": "qualla-public-domain-imagery@1",
-    "status": "not-used",
-    "imageryUsed": false,
-    "scope": "no-reference-imagery-used",
-    "notes": "Started with the27 current Qualla candidate families; one metadata conflict retained and unused. All appearance images, diagrams, plans and image-derived descriptions unused. Primary Holt2018 written dimensions/counts and known written AERAWS context plus original terrain only."
-  },
-  "primaryFactsReview": {
-    "status": "passed",
-    "method": "primary-facts-only",
-    "imageryUsed": false,
-    "evidenceHash": "sha256:7069a41c27cc2da55b9c0c88909bffccc5f23e391a054d23472bf651fc3ad667",
-    "notes": "Primary Holt2018station text supplies exact nominal antenna dimensions/feed heights and orthogonal polarization/hardware roles. Rod visibility sections, element count, service hardware, yaw, colors and anonymous phase-based layout are original estimates; no actual radio-stationGPS, WCD substitution, source image/plot tracing or complete experimental-type census claimed.",
-    "inputHash": "sha256:28cb3447e4803209d534a33fdf2e727763e37c1238692c3fd78215a71eec95d6"
+    "notes": "The real runtime placement resolves only the selected representative LPDA in the cropped review tile. Its anchor, heading, terrain datum and source fence outline match the retained proposal. The 24 anonymous coordinates follow the documented phase spacing from the weather-site numerical reference as an original illustrative layout. No individual station footprints or surveyed registrations were established."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:2280b271c125806452f6ceb3e36ebda0557a1af63ee2d43db417b6435c4b5fc2",
+    "recipeHash": "sha256:d7e423c1f91b455b8ac0ad65767aa12886a844aca5d4b17316ea9375418b32f6",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:affd6dbed56ba566343eec036e67baca0cf57d501869cae7a8e85a8f36485488",
-        "bytes": 57908,
-        "gzipBytes": 8781,
-        "triangles": 656,
-        "cpuBytes": 51744,
-        "gpuBytes": 51744,
+        "hash": "sha256:710ea60c2b80c1a73546c07369cc7e5010dee5ae17601999d2bb96c7e70fdf52",
+        "bytes": 62792,
+        "gzipBytes": 9493,
+        "triangles": 716,
+        "cpuBytes": 56640,
+        "gpuBytes": 56640,
         "errorMeters": 0.08,
         "drawCalls": 5
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:d6d8ddd737c0648a8ee465e4f52938996de3a87d95c17598d2a9220dbe38f591",
-        "bytes": 59384,
-        "gzipBytes": 9288,
-        "triangles": 680,
-        "cpuBytes": 53220,
-        "gpuBytes": 53220,
+        "hash": "sha256:930bcfce4a84ddd7405aa9720b9040104f465e46ff947bbe80188266e3213ab0",
+        "bytes": 64268,
+        "gzipBytes": 10013,
+        "triangles": 740,
+        "cpuBytes": 58116,
+        "gpuBytes": 58116,
         "errorMeters": 0.04,
         "drawCalls": 5
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:7e8969072a49e89e926a7f27bd8457fcb38672fed8d2a2a3b10af99856ea15aa",
-        "bytes": 64624,
-        "gzipBytes": 10396,
-        "triangles": 752,
-        "cpuBytes": 58476,
-        "gpuBytes": 58476,
+        "hash": "sha256:dcbd1d05a50944cfb0cace2a0ffc70631053ea7badfbcc7fa8e803ff27e9cd6e",
+        "bytes": 69516,
+        "gzipBytes": 11133,
+        "triangles": 812,
+        "cpuBytes": 63372,
+        "gpuBytes": 63372,
         "errorMeters": 0.02,
         "drawCalls": 5
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:84d955f7155dae92d7b9051ce0d9454cd5cbb8f1adfaa7cb3d57d156b02eceee",
-        "bytes": 66580,
-        "gzipBytes": 10687,
-        "triangles": 784,
-        "cpuBytes": 60432,
-        "gpuBytes": 60432,
+        "hash": "sha256:da6533996b5bbc290e08e04c1536f3bbccba1bb309261777963ec41fff8622fc",
+        "bytes": 71472,
+        "gzipBytes": 11413,
+        "triangles": 844,
+        "cpuBytes": 65328,
+        "gpuBytes": 65328,
         "errorMeters": 0.01,
         "drawCalls": 5
       }
+    ],
+    "initialBytes": 127060
+  },
+  "geometryValidation": {
+    "status": "passed",
+    "inputHash": "sha256:4e3c763734adf1d43f626475ab3b399e39a7ad0220f2ec931d7ba8377e40c5fd",
+    "results": [
+      {
+        "name": "source",
+        "hash": "sha256:bb75d85614f137f4621fc3b15ad8e93014fce563683273a97353a5f7cbba4fb3",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": [
+          "Canonical metal_stainless fallback",
+          "Canonical metal_painted fallback",
+          "Canonical concrete_plain fallback"
+        ]
+      },
+      {
+        "name": "import",
+        "hash": "sha256:56286a811810c1ac982554d8c8023d625f846b70b3d7f8912e0c79fc17b0c250",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": [
+          "Canonical metal_stainless fallback",
+          "Canonical metal_painted fallback",
+          "Canonical concrete_plain fallback"
+        ]
+      },
+      {
+        "name": "skyline",
+        "hash": "sha256:710ea60c2b80c1a73546c07369cc7e5010dee5ae17601999d2bb96c7e70fdf52",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": []
+      },
+      {
+        "name": "district",
+        "hash": "sha256:930bcfce4a84ddd7405aa9720b9040104f465e46ff947bbe80188266e3213ab0",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": []
+      },
+      {
+        "name": "street",
+        "hash": "sha256:dcbd1d05a50944cfb0cace2a0ffc70631053ea7badfbcc7fa8e803ff27e9cd6e",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": []
+      },
+      {
+        "name": "closeup",
+        "hash": "sha256:da6533996b5bbc290e08e04c1536f3bbccba1bb309261777963ec41fff8622fc",
+        "errors": 0,
+        "warnings": 0,
+        "embeddedProceduralFallbacks": []
+      }
     ]
   },
-  "validation": {
-    "completed": true,
-    "exactSourceRegeneration": true,
-    "assetInspectVerified": true,
-    "mediumFiAudit": "passed without findings",
-    "currentFramesInspected": 37,
-    "activePlacement": "aera-log-periodic-station",
-    "storyAnnotation": "bounded-sync-follows",
-    "sceneValidation": true,
-    "simulationTicks": 30,
-    "stateHash": "sha256:1388b39fbd9dd5af12e2ed310aa3149936388f2dfdc2c4011974f509fb774728",
-    "sharedCaptureScope": "whole-independent-AERA-lpda-station-with-estimated-service-hardware-and-array-positions",
-    "viewingDate": "2018-04-20",
-    "historicalDatePlacementVerified": true
+  "imageryReview": {
+    "policy": "qualla-public-domain-imagery@1",
+    "status": "not-used",
+    "imageryUsed": false,
+    "scope": "no-reference-imagery-used",
+    "notes": "Checked freely accessible written dimensions and hardware facts plus the attributed Terrarium terrain. No external picture, plot, aerial, map imagery or technical drawing contributed to the visual review."
+  },
+  "primaryFactsReview": {
+    "status": "needs-review",
+    "method": "primary-facts-only",
+    "imageryUsed": false,
+    "evidenceHash": "sha256:d6f29fc6d1255356b8a489cf009b9c2a0940ab085c10de9df03cd21ca6568513",
+    "inputHash": "sha256:4e3c763734adf1d43f626475ab3b399e39a7ad0220f2ec931d7ba8377e40c5fd",
+    "notes": "The Pierre Auger Collaboration’s 2017 LPDA calibration paper supplies the corrected element count and length extrema. Holt’s 2018 KIT thesis supplies nominal feed, array-phase spacing and hardware roles. The separate saved Qualla inventory comparison reports qualla-search-stale against the local companion checkout.",
+    "quallaInventoryStatus": {
+      "status": "needs-review",
+      "reason": "qualla-search-stale"
+    }
   },
   "limitations": [
-    "Whole lpda radio station: documented orthogonal antenna geometry, mast, electronics, GPS/communications, solar power and cattle fence. Source dimensions retained. Number of dipole elements, rod profiles/visibility thickness, hardware dimensions/arrangement, materials/finish and station positions are original estimates. Known AERAWS point anchors an explicitly estimated anonymous layout; no claimed actual radio GPS/table, WCD substitution or private-data reconstruction.",
-    "Primary Holt2018station text supplies LPDA4x4x3.5m antenna and electric footpoint around4.5m, butterfly2x2x1m and centre around1.6m, two perpendicular polarizations and6mm aluminum butterfly rods. Each autonomous station has metal pole, local electronics, GPS timing, solar power, communications and animal fence. Eight LPDA elements per polarization, exact wire/strut profiles, visibility rod thickness, box/panel/fence dimensions and layout, support/footings, colors and precise2018condition are original estimates.",
-    "Known AERAWSweather point anchors an explicitly estimated anonymous main-family layout:24LPDAs,100phaseIIand25phaseIIIbutterfly stations. Original actual stationGPS/names are not available or claimed. Source153total includes additional experimental designs; four minor research stations and exact experimental-type census remain outside bounded main-family scope. Documented144/250/375/750mspacings guide an original illustrative layout, not a traced17km²survey polygon. No private XML, WCD coordinate substitution or source figure tracing.",
-    "Own independent256m129x129field is sampled before floor0.08m/padbottom-0.2m and all hardware sections. First estimated anonymous slot remains fixed. Original ground/frame/floor/sections retained without mask, flattening or height fitting. Source relief and exact local ground ties are provider-relative approximations.",
-    "Four levels retain the full antenna family, both polarization planes, mast/feed, power box/solar panel, GPS/communication stub and protective fence. Source6mm butterfly rods are represented by0.018m rectangular wire profiles for readable medium-fi geometry; this is an explicit thin-feature exaggeration, not a measured rod section. Nearby levels add panel-cell boundaries, mast curvature and small feed details. All photographs, diagrams, plots and artwork unused."
+    "The Pierre Auger Collaboration gives nine dipoles per polarization, with element lengths of 1.47 to 4.25 m. The model interpolates the intervening lengths geometrically and uses even height spacing with the nominal 3.5 m envelope and 4.5 m feed height from Holt’s thesis. The open Terrarium review fixture reaches about -0.35 m beside the representative northwest fence post. The mast and fence blocks extend to -0.45 m to meet the retained grade. The ground and the 24 illustrative placement coordinates retain their own controls.",
+    "The 5.2 m fence plan, service box, equipment placement, colors, display wire thickness, terrain contact and absolute yaw are generic estimates.",
+    "The service box and panel supports use small embedded concrete pads. The guy ends extend below the terrain fixture.",
+    "The 24 anonymous station positions follow the documented phase spacing and retained weather-site reference. They represent a procedural layout without known station coordinates or exact historical hardware condition.",
+    "The 2 m terrain fixture interpolates coarser Mapzen Terrarium elevation data for the representative model location."
   ]
 }

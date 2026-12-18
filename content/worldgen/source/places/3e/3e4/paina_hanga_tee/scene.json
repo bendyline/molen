@@ -3,17 +3,47 @@
   "name": "Paina Stone Circle at Hanga Te’e",
   "seed": "paina_hanga_tee",
   "tickRate": 30,
-  "physics": { "engine": "none" },
-  "camera": { "mode": "fixed", "position": [2.12, 5.2, -14], "lookAt": [0, 0.11, 0.16], "fov": 54 },
+  "physics": {
+    "engine": "none"
+  },
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      1.6,
+      7.6,
+      -12
+    ],
+    "lookAt": [
+      0,
+      0.1,
+      0
+    ],
+    "fov": 45
+  },
   "entities": [
     {
       "id": "structure",
       "components": {
-        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
         "renderable": {
           "kind": "gltf",
           "ref": "molen.worldgen.structure.paina_hanga_tee",
-          "shadows": { "cast": true, "receive": true }
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
         }
       }
     },
@@ -21,9 +51,17 @@
       "id": "environment",
       "components": {
         "environment": {
-          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "ambient": {
+            "sky": "#dce5ed",
+            "ground": "#6c7473",
+            "intensity": 1.15
+          },
           "sun": {
-            "direction": [-0.67, 0.73, -0.22],
+            "direction": [
+              -0.67,
+              0.73,
+              -0.22
+            ],
             "color": "#fff1d3",
             "intensity": 2.2,
             "castShadow": true

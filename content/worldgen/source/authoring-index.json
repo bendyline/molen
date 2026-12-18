@@ -65500,7 +65500,6 @@
         "packages/worldgen/scripts/format-json.mjs",
         "packages/worldgen/scripts/install-deterministic-math.mjs",
         "packages/worldgen/scripts/joined-path.mjs",
-        "packages/worldgen/scripts/landmark-model-helpers.mjs",
         "packages/worldgen/scripts/standard-materials.mjs",
         "packages/worldgen/scripts/structure-collections.mjs",
         "packages/worldgen/scripts/structure-identity.mjs",
@@ -81178,17 +81177,28 @@
         "packages/worldgen/scripts/generate-map-structures.mjs"
       ],
       "implementation": [
+        "content/worldgen/source/map-structures/map_smock_windmill/models/map-smock-windmill-drivetrain.mjs",
+        "content/worldgen/source/map-structures/map_smock_windmill/models/map-smock-windmill-interior.mjs",
+        "content/worldgen/source/map-structures/map_smock_windmill/models/map-smock-windmill-model.mjs",
+        "packages/tooling/scripts/operating-structure-glb.mjs",
+        "packages/worldgen/scripts/architectural-surface-authoring.mjs",
         "packages/worldgen/scripts/authored-structure-mesh.mjs",
         "packages/worldgen/scripts/deterministic-math.mjs",
         "packages/worldgen/scripts/deterministic-pow.mjs",
+        "packages/worldgen/scripts/evidence-text-hash.mjs",
         "packages/worldgen/scripts/format-json.mjs",
         "packages/worldgen/scripts/generate-map-structures.mjs",
         "packages/worldgen/scripts/install-deterministic-math.mjs",
         "packages/worldgen/scripts/joined-path.mjs",
+        "packages/worldgen/scripts/map-smock-windmill-operating.mjs",
         "packages/worldgen/scripts/map-structure-models.mjs",
+        "packages/worldgen/scripts/map-wind-turbine-operating.mjs",
         "packages/worldgen/scripts/standard-materials.mjs",
         "packages/worldgen/scripts/structure-asset-paths.mjs",
+        "packages/worldgen/scripts/structure-collections.mjs",
+        "packages/worldgen/scripts/structure-identity.mjs",
         "packages/worldgen/scripts/structure-mesh.mjs",
+        "packages/worldgen/scripts/structure-model-files.mjs",
         "packages/worldgen/scripts/structure-source-paths.mjs"
       ]
     },
@@ -133826,7 +133836,7 @@
           "assetId": "molen.worldgen.structure.aera_butterfly_station",
           "output": "assets/places/63/63y/aera_butterfly_station/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:eba9a884e1861add880ebc5b1860a5ee83fbeac6015c79ffc8b3e2ee9e70efcd"
+          "sha256": "sha256:779582151180879bacd43d0559c637a0cbdae635eb5029922f3371d795d5ad14"
         }
       ],
       "generatorCandidates": [
@@ -133848,7 +133858,7 @@
           "assetId": "molen.worldgen.structure.aera_central_radio_station",
           "output": "assets/places/63/63y/aera_central_radio_station/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:46ff55e13f2f1fadcb5da65fc2fcb73251246fea64b30552b500c04431ba46b9"
+          "sha256": "sha256:6b6e1573a8b924bc2f423b4f173e9e680914ace025f466a653660d268e67bd30"
         }
       ],
       "generatorCandidates": [
@@ -133870,7 +133880,7 @@
           "assetId": "molen.worldgen.structure.aera_log_periodic_station",
           "output": "assets/places/63/63y/aera_log_periodic_station/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:7514708969ab1e8317ec234a6ed2c3d8a3113f3d613e9dcd0d17c445230bf120"
+          "sha256": "sha256:bb75d85614f137f4621fc3b15ad8e93014fce563683273a97353a5f7cbba4fb3"
         }
       ],
       "generatorCandidates": [
@@ -135622,7 +135632,7 @@
           "assetId": "molen.worldgen.structure.ahu_hanga_tee",
           "output": "assets/places/3e/3e4/ahu_hanga_tee/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:76a5231d17a5815666c624aed00ae97391db6209de88d5c3e67bed86ef8a4789"
+          "sha256": "sha256:d89363be12703d60d416d3469167100d1e705c7c532a4da22398f6872c5ef4b9"
         }
       ],
       "generatorCandidates": [
@@ -137458,7 +137468,7 @@
           "assetId": "molen.worldgen.structure.alcatraz_federal_penitentiary",
           "output": "assets/places/9q/9q8/alcatraz_federal_penitentiary/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:3fd9e58e459cd9853a9b5a010bc16487405877c378910e70de1d883f30c8e558"
+          "sha256": "sha256:5c969e2eefa4e1c050e733d5479c1360398c2402be309eacc89b488f56e7b480"
         }
       ],
       "generatorCandidates": [
@@ -137972,7 +137982,7 @@
           "assetId": "molen.worldgen.structure.allan_cunningham_monument",
           "output": "assets/places/r7/r7h/allan_cunningham_monument/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:bdee6b8aed15e9383c4c86c8295297a7d694b8206fa88161a9e0d61f80d76535"
+          "sha256": "sha256:8f05f08a02b901a7d6198f7ece74f35480426f8cb3f131fb3f35e041c0234517"
         }
       ],
       "generatorCandidates": [
@@ -138460,7 +138470,7 @@
           "assetId": "molen.worldgen.structure.alvear_tower_puerto_madero",
           "output": "assets/places/69/69y/alvear_tower_puerto_madero/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:89bb797be672deea086d557208e13db74a0546613cdcd33d5101f23f56682124"
+          "sha256": "sha256:79c4731701b94e409f10068fc32daa8974db2555e2e6e0767be761950080e613"
         }
       ],
       "generatorCandidates": [
@@ -139106,7 +139116,7 @@
           "assetId": "molen.worldgen.structure.andenes_lighthouse",
           "output": "assets/places/uk/uk7/andenes_lighthouse/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:73c9eaa78fbe4278c74f7a4aa177c8cccb73145a8c52a5c4599386221a2505ea"
+          "sha256": "sha256:1b9734af9df19e5af8e8d1d57d721a1f42bf4c9d59988b312257760a1abd3a36"
         }
       ],
       "generatorCandidates": [
@@ -142787,7 +142797,7 @@
           "assetId": "molen.worldgen.structure.attraction_agility_course",
           "output": "assets/reusable/map-structures/attraction_agility_course/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:0fb4fe06f9cf2b94bb568b5aec7e66c680050a23b4867a1d3fed85088cb9fd56"
+          "sha256": "sha256:49968cd7d582295af689b87258151742e41d9f95af0d1efc0e56328febb104d9"
         }
       ],
       "generatorCandidates": [
@@ -142808,7 +142818,7 @@
           "assetId": "molen.worldgen.structure.attraction_amphitheater",
           "output": "assets/reusable/map-structures/attraction_amphitheater/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:88c23fa166e0a12eec9837470d5a39bf8127e3603fdbf7a350e4685031a0a2d5"
+          "sha256": "sha256:c60210d35aaa141935d96bad1a4ae0ebb156b7a4f9e6e19c5c10b5b7d61a02e1"
         }
       ],
       "generatorCandidates": [
@@ -142829,7 +142839,7 @@
           "assetId": "molen.worldgen.structure.attraction_backstop",
           "output": "assets/reusable/map-structures/attraction_backstop/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:32c39ec24be4f1004d3b255fe7c7cbeb43048b389e50581131df0fa3154d9852"
+          "sha256": "sha256:3e995fc9c52b5355c3ba7e634a22fc148510147923e57f4900f8c94cd0cc409f"
         }
       ],
       "generatorCandidates": [
@@ -142850,11 +142860,12 @@
           "assetId": "molen.worldgen.structure.attraction_balloon_base",
           "output": "assets/reusable/map-structures/attraction_balloon_base/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:c4349ea97a1eeef7a7450a7fca62aee0af461b9c08033ea3b67a9aab254acd18"
+          "sha256": "sha256:49d23223d8c9b5ecafd20ca2c6203b65be6a29d702cf08e6adf6d993bec509d5"
         }
       ],
       "generatorCandidates": [
-        "worldgen-attraction-structures"
+        "worldgen-attraction-structures",
+        "worldgen-runtime-lods"
       ],
       "recipes": [
         "packages/worldgen/scripts/attraction-balloon-base-model.mjs"
@@ -142892,7 +142903,7 @@
           "assetId": "molen.worldgen.structure.attraction_conservatory",
           "output": "assets/reusable/map-structures/attraction_conservatory/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:b3ca50fdd74e6ed727355c4e43b63bded18a59321f5810596535e1e722c75a55"
+          "sha256": "sha256:1f5a39aa5ad78ec7f76aaca56f88ec5bef44b9666c94d06fec1ed9e8f1da96f9"
         }
       ],
       "generatorCandidates": [
@@ -142913,7 +142924,7 @@
           "assetId": "molen.worldgen.structure.attraction_farm_barn",
           "output": "assets/reusable/map-structures/attraction_farm_barn/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:02b42edff5d2ee482a850742ce9c39e53449bd18774fd2ba88f41364efeec052"
+          "sha256": "sha256:2f90aa8b8b73b182bf2555d14c6492639db3b414aa29d6b4eb96056f4ff0c358"
         }
       ],
       "generatorCandidates": [
@@ -142976,7 +142987,7 @@
           "assetId": "molen.worldgen.structure.attraction_grandstand",
           "output": "assets/reusable/map-structures/attraction_grandstand/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:49c41211ecaf1e885497e6f9d97cd929c36e8ddf3013f6647c878a8e441342dc"
+          "sha256": "sha256:fb38b0ce8112a72022628830f4aeda827473166c98543c7eec3b0e712027fe9e"
         }
       ],
       "generatorCandidates": [
@@ -142997,7 +143008,7 @@
           "assetId": "molen.worldgen.structure.attraction_mini_golf",
           "output": "assets/reusable/map-structures/attraction_mini_golf/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:e15070d034243ef0e3a7abfd7a659b5fb2e4471554357be6c4a9a55daec4df58"
+          "sha256": "sha256:b362582d6cc60726a81f85fa66a6a4605d9fb6c340531c9e0a4fa4560c9f379e"
         }
       ],
       "generatorCandidates": [
@@ -143018,7 +143029,7 @@
           "assetId": "molen.worldgen.structure.attraction_miniature_railway",
           "output": "assets/reusable/map-structures/attraction_miniature_railway/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:aaa3311adea558c878aacdd522c836da27747230c2cc739897a24ba61dd41c44"
+          "sha256": "sha256:b4ab5111c8d738a8841a7210a0bb937c882d444758e4ff8de9f6dee5a1418569"
         }
       ],
       "generatorCandidates": [
@@ -143043,7 +143054,8 @@
         }
       ],
       "generatorCandidates": [
-        "worldgen-attraction-structures"
+        "worldgen-attraction-structures",
+        "worldgen-runtime-lods"
       ],
       "recipes": [
         "packages/worldgen/scripts/attraction-museum-model.mjs"
@@ -143081,7 +143093,7 @@
           "assetId": "molen.worldgen.structure.attraction_sculpture_arch",
           "output": "assets/reusable/map-structures/attraction_sculpture_arch/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:0057389d0e83a406ea74e95e0b98fd4f2101d1094d99bd78ab1efccb9839379a"
+          "sha256": "sha256:890ddb6227aadae9cc6faa8895a8b328493024535ee39335c7ac556903ded691"
         }
       ],
       "generatorCandidates": [
@@ -143102,7 +143114,7 @@
           "assetId": "molen.worldgen.structure.attraction_sculpture_cairn",
           "output": "assets/reusable/map-structures/attraction_sculpture_cairn/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:f93a825ecddbb548e663beb971aa8dcb12c3b8c6d0b9af96f4c6d5a1cc708311"
+          "sha256": "sha256:f5069a78ba2f5c2323899e62a7b70bf03cc3316d87acd5285efab5552510cd73"
         }
       ],
       "generatorCandidates": [
@@ -143144,7 +143156,7 @@
           "assetId": "molen.worldgen.structure.attraction_sculpture_ribbon",
           "output": "assets/reusable/map-structures/attraction_sculpture_ribbon/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:273b3a01bee25affea3618e0f5699461e9663813a1aa7ba0597e3a13091d29e9"
+          "sha256": "sha256:48f8705df3e5917c9139a053b485933d0735d5f6aeaea9d6bd4230a96c83a310"
         }
       ],
       "generatorCandidates": [
@@ -143165,7 +143177,7 @@
           "assetId": "molen.worldgen.structure.attraction_sculpture_sails",
           "output": "assets/reusable/map-structures/attraction_sculpture_sails/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:1172b155813cddecfbdaa0f339c5e22f4fd85e22af781eb9f0b568a3a6f7c645"
+          "sha256": "sha256:929704f5d6bd3628b09f039f8d517aaa59e49bde808a655c4800760d7eda5800"
         }
       ],
       "generatorCandidates": [
@@ -143186,7 +143198,7 @@
           "assetId": "molen.worldgen.structure.attraction_sculpture_spheres",
           "output": "assets/reusable/map-structures/attraction_sculpture_spheres/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:b55265661813d8dcd7bd33dfdb34b48e93428f9157f6ff46a13ff6856bccad80"
+          "sha256": "sha256:8626b49976f4568c87567e9ef1d07be018d7852d863a95ec3702b0785b1cddc8"
         }
       ],
       "generatorCandidates": [
@@ -143207,7 +143219,7 @@
           "assetId": "molen.worldgen.structure.attraction_skate_park",
           "output": "assets/reusable/map-structures/attraction_skate_park/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:3aad69c8663c882fa73d12121ce8a7ddb8cbdc91411f61fd892aa424d7741a13"
+          "sha256": "sha256:962ac02c6506f798a082475697d418a1af19f7a33e159a0f40e20a9cea1f8570"
         }
       ],
       "generatorCandidates": [
@@ -143228,11 +143240,12 @@
           "assetId": "molen.worldgen.structure.attraction_splash_pad",
           "output": "assets/reusable/map-structures/attraction_splash_pad/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:2d5dc376279ae2e15f3309d20216e32997c0a4c536b772f30f41a8a53370cf5f"
+          "sha256": "sha256:3c3a5871e52927772368eeb0d6a4f1c01552914e05b2fe424fa3fef8d44360c8"
         }
       ],
       "generatorCandidates": [
-        "worldgen-attraction-structures"
+        "worldgen-attraction-structures",
+        "worldgen-runtime-lods"
       ],
       "recipes": [
         "packages/worldgen/scripts/attraction-splash-pad-model.mjs"
@@ -143274,7 +143287,8 @@
         }
       ],
       "generatorCandidates": [
-        "worldgen-attraction-structures"
+        "worldgen-attraction-structures",
+        "worldgen-runtime-lods"
       ],
       "recipes": [
         "packages/worldgen/scripts/attraction-water-park-model.mjs"
@@ -143564,7 +143578,7 @@
           "assetId": "molen.worldgen.structure.auger_central_laser_shelter",
           "output": "assets/places/63/63w/auger_central_laser_shelter/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:ff603387c9761710baafebcb268ced74948eaac3b0ce3ca1ff336cccc6bf5908"
+          "sha256": "sha256:6ac881ded1eaf3c5f389e2850f6aaf0adac24fff76206d14604d76a520a3fd32"
         }
       ],
       "generatorCandidates": [
@@ -143586,7 +143600,7 @@
           "assetId": "molen.worldgen.structure.auger_surface_detector",
           "output": "assets/places/63/63w/auger_surface_detector/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:a5f8236da206ba4367da3567f093ff6f12d03c12a5281aa93dd2bb784d5ac83b"
+          "sha256": "sha256:c7f7e98209ff88f56482ae7c61b40080ab4d25cdc41997c9502a418acabb98a4"
         }
       ],
       "generatorCandidates": [
@@ -145581,7 +145595,7 @@
           "assetId": "molen.worldgen.structure.bahai_house_of_worship_santiago",
           "output": "assets/places/66/66j/bahai_house_of_worship_santiago/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:d70c464ce939cd3c37d09467bea9867dd382d4213ddda5ae3cccce2eb00bb81c"
+          "sha256": "sha256:4bd28e2b5c4ef6c2ff181b32777954132472f8b8af62249e8286dc05b6ba2e4e"
         }
       ],
       "generatorCandidates": [
@@ -148111,7 +148125,7 @@
           "assetId": "molen.worldgen.structure.basilica_of_the_eternal_father_trindade",
           "output": "assets/places/6v/6vh/basilica_of_the_eternal_father_trindade/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:e245e0e2fec3c90783ba33a23eb64e73d3a81090797004095ff7c15e57997173"
+          "sha256": "sha256:972dfc2c7617cd6d05241494792b8d3dfaf7086540494bb5e29b288dde869376"
         }
       ],
       "generatorCandidates": [
@@ -151090,7 +151104,7 @@
           "assetId": "molen.worldgen.structure.biloxi_lighthouse",
           "output": "assets/places/dj/dj2/biloxi_lighthouse/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:182bc01b6a3341d661e44fe8494f3bebebd6ed0b49d4e2f9429ebe7b24933e00"
+          "sha256": "sha256:10ca71c2396d52ad0a4024b4a43eee8419d71f1ddf03e653a3f3b13f0ca5a873"
         }
       ],
       "generatorCandidates": [
@@ -153081,7 +153095,7 @@
           "assetId": "molen.worldgen.structure.brasilia_tv_tower",
           "output": "assets/places/6v/6vj/brasilia_tv_tower/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:cc0aed29c6684da9e08ac844030a5831219035f5d4948cf65e3eb9c19f76366e"
+          "sha256": "sha256:004c4b23c3430b9094e050b5d2be23ea272eac1cc4237dc61fed2f3caed0b937"
         }
       ],
       "generatorCandidates": [
@@ -153417,7 +153431,7 @@
           "assetId": "molen.worldgen.structure.brisbane_synagogue",
           "output": "assets/places/r7/r7h/brisbane_synagogue/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:5ef553f85c36646282213e63e9c206d6baed59dd96c11c37595e30dc76a57085"
+          "sha256": "sha256:82cbb6111d8f52a9670a2a5e22dbf3c297693b66a5ff12ce6a39a49f8610ffc5"
         }
       ],
       "generatorCandidates": [
@@ -153439,7 +153453,7 @@
           "assetId": "molen.worldgen.structure.bristol_hotel_mar_del_plata",
           "output": "assets/places/69/69p/bristol_hotel_mar_del_plata/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:cfadc40db403030374ad277658276766f022457a60c729340a9c530e8cbf24cb"
+          "sha256": "sha256:19efaac8c738bc083476f3d99185ec37a368c053d3e47a7ab1865039c5f9a595"
         }
       ],
       "generatorCandidates": [
@@ -154155,7 +154169,7 @@
           "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
           "output": "assets/places/69/69y/buenos_aires_central_post_office/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:54659c7cd055b80dcb7c7a3abf1bc041babb690c869d9d2e3ca46ed4a5bb2c8e"
+          "sha256": "sha256:a51e7d9e0475aeb7f479c74aa38ceccf781097d45310a10f5354c5f4ec7da2a3"
         }
       ],
       "generatorCandidates": [
@@ -157452,7 +157466,7 @@
           "assetId": "molen.worldgen.structure.casa_de_la_independencia_museum",
           "output": "assets/places/6e/6ex/casa_de_la_independencia_museum/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:f6207e3d8f389a0096a65f7b4a398361ddc243fa19c3ded61a73514cfd341f9a"
+          "sha256": "sha256:f1dfad8b4e4e05515d7aebba4394836fe689f1f15803a3556b9834a6afdc86db"
         }
       ],
       "generatorCandidates": [
@@ -158872,7 +158886,7 @@
           "assetId": "molen.worldgen.structure.cathedral_of_cordoba_argentina",
           "output": "assets/places/6d/6d6/cathedral_of_cordoba_argentina/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:f0525463d77ec12f74524c99b2ae0379e0190bd85cf86c12e5ec17e3d03d6fd4"
+          "sha256": "sha256:2a580a8bd252819eb957e791ae6ab6a65df5aefc82e3a22de07a6e60e0694826"
         }
       ],
       "generatorCandidates": [
@@ -159785,7 +159799,7 @@
           "assetId": "molen.worldgen.structure.centro_cultural_gabriela_mistral",
           "output": "assets/places/66/66j/centro_cultural_gabriela_mistral/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:cd8dbb85a132bc5a24cf81cac7cefec3f7b700ef3aed20a05077ff4d41a87182"
+          "sha256": "sha256:054bdf8d50c70aa47e878c022d6b6c9bfcce19480a510b534eb64bc19b7c5a19"
         }
       ],
       "generatorCandidates": [
@@ -165544,7 +165558,7 @@
           "assetId": "molen.worldgen.structure.coihueco_communications_tower",
           "output": "assets/places/63/63y/coihueco_communications_tower/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:2319da095d813aae9186cf364ae44fc6a178661a6a560e78889908809a8fcdaf"
+          "sha256": "sha256:3daac4fee8fab67effd5a8ad8c60da53705cd4bf3bed5acb238c3ded3a31c69d"
         }
       ],
       "generatorCandidates": [
@@ -165566,7 +165580,7 @@
           "assetId": "molen.worldgen.structure.coihueco_electric_field_station",
           "output": "assets/places/63/63y/coihueco_electric_field_station/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:322debaa1871888d72ed68ba2826a5c4264905b6bd8f70b2d1e98387086825c3"
+          "sha256": "sha256:413e40349b1f763e3bc42d356750f47962aa46f9dd5f2c6c5e7a76932cb13be7"
         }
       ],
       "generatorCandidates": [
@@ -165588,7 +165602,7 @@
           "assetId": "molen.worldgen.structure.coihueco_fluorescence_building",
           "output": "assets/places/63/63y/coihueco_fluorescence_building/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:cfa0fdaf9c14faba5d8b476a27907735713a7460ff40408fdd0d0b2612b69218"
+          "sha256": "sha256:457cf15b3c1e7f5c204378bb40e3c1ec29843b08cba60373980b22a8baa9173f"
         }
       ],
       "generatorCandidates": [
@@ -165610,7 +165624,7 @@
           "assetId": "molen.worldgen.structure.coihueco_heat_service_container",
           "output": "assets/places/63/63y/coihueco_heat_service_container/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:9c02dcebf96e8bc5921a8a6ba07bcde0ce7fe606b44e6f27bcce9abfbc09586b"
+          "sha256": "sha256:f54f7d9f21c9a83afc0ed13e24038e7d78bfcd8b60ecd27b57d47e89b5d2b6cd"
         }
       ],
       "generatorCandidates": [
@@ -165632,7 +165646,7 @@
           "assetId": "molen.worldgen.structure.coihueco_heat_telescope_1",
           "output": "assets/places/63/63y/coihueco_heat_telescope_1/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:ec29209eab8f26503d77a0283d4d7bec12a22e75b447e84a6c401cf8b60ce519"
+          "sha256": "sha256:38441ca17ba1b6f2aa11353fe15caa5c91f7dba2f2e88a8da0494c6cae5ab9e8"
         }
       ],
       "generatorCandidates": [
@@ -165654,7 +165668,7 @@
           "assetId": "molen.worldgen.structure.coihueco_heat_telescope_2",
           "output": "assets/places/63/63y/coihueco_heat_telescope_2/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:0a73a2144fc040d0a56afb4863670ecf39ae1b9003e88549fb2d9b227cec3ffc"
+          "sha256": "sha256:b8c8f110c8b11669c40a5e67da3930574efd613cd62635bad23921255ab349c0"
         }
       ],
       "generatorCandidates": [
@@ -165676,7 +165690,7 @@
           "assetId": "molen.worldgen.structure.coihueco_heat_telescope_3",
           "output": "assets/places/63/63y/coihueco_heat_telescope_3/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:5111c2c87ff3b5bcac3e3b279c226b408728d1c8f8a19e299722bfe69672b9f9"
+          "sha256": "sha256:1af4805a0cdc1cc4b10c782486ca4b5ec466cc5498179400dbcd8abbc59c4bdf"
         }
       ],
       "generatorCandidates": [
@@ -167180,7 +167194,7 @@
           "assetId": "molen.worldgen.structure.cromer_lighthouse",
           "output": "assets/places/u1/u12/cromer_lighthouse/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:dcf0dade92aa38344504b3999c24eb89a0a98cbfae228b8d5af6f323c1f9f8b1"
+          "sha256": "sha256:d4762d4a55814cb892d91aa1fcbbec4191f851e946786296a8d72d1c88992ec7"
         }
       ],
       "generatorCandidates": [
@@ -169498,7 +169512,7 @@
           "assetId": "molen.worldgen.structure.dayi_c10_warehouse",
           "output": "assets/places/ws/wsj/dayi_c10_warehouse/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:5bb8cae980501309e665dc4f09b4d54e197629df70a6b0c44cf0ec4282560077"
+          "sha256": "sha256:92e0c886349c2e2918469cdba5da011ae8e20acde06a91a2347150810d3ce94a"
         }
       ],
       "generatorCandidates": [
@@ -169520,7 +169534,7 @@
           "assetId": "molen.worldgen.structure.dayi_c11_warehouse",
           "output": "assets/places/ws/wsj/dayi_c11_warehouse/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:3868f69b9b0d8683e72ea20c808177a418082391134e7d27067927844278ed14"
+          "sha256": "sha256:4b13df7c4c8ba7a9a3314a40548978dce838e73c9f4410ce83d35cd9e57b495f"
         }
       ],
       "generatorCandidates": [
@@ -169564,7 +169578,7 @@
           "assetId": "molen.worldgen.structure.dayi_c6_south_warehouse",
           "output": "assets/places/ws/wsj/dayi_c6_south_warehouse/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:5837ec9500a060a8b522eb4995e1d6c65508cf7d27ef21479a2aaf0f557e7f8a"
+          "sha256": "sha256:2c07fde9c2fec9f7e916a5c771a9adb3b2ce4960528c5d477da5e4388f51a7de"
         }
       ],
       "generatorCandidates": [
@@ -169696,7 +169710,7 @@
           "assetId": "molen.worldgen.structure.dayi_c9_south_warehouse",
           "output": "assets/places/ws/wsj/dayi_c9_south_warehouse/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:acffb64b2333a7e94660975494b578a199ef591b89b7db41f700cad3ec629692"
+          "sha256": "sha256:e2ea5c05aae9ab836ff4f07784b8063c95bb693148fc0f7f603602c19fa8b202"
         }
       ],
       "generatorCandidates": [
@@ -173728,7 +173742,7 @@
           "assetId": "molen.worldgen.structure.eden_hotel",
           "output": "assets/places/6d/6d6/eden_hotel/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:806c0bbfa6091a87a021e255be7acca20de94ff3fdac308918865ada24f5ba86"
+          "sha256": "sha256:218655e969fd93435f26ca0bc96e77d66d509131cdc024c0fc2c821382e9eb87"
         }
       ],
       "generatorCandidates": [
@@ -176913,7 +176927,7 @@
           "assetId": "molen.worldgen.structure.esma_museum_and_site_of_memory",
           "output": "assets/places/69/69y/esma_museum_and_site_of_memory/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:24471a15d545cdec494045572444fb1a72b1ac0a0e34db13351cd1e3f9b6a06a"
+          "sha256": "sha256:1b727a7b4160bf5a03fc95d4f0f847a2aba9d824091f95a6b20d55b7c4e36ad1"
         }
       ],
       "generatorCandidates": [
@@ -181279,7 +181293,7 @@
           "assetId": "molen.worldgen.structure.fray_bentos_mill_central_east_hall",
           "output": "assets/places/6d/6dn/fray_bentos_mill_central_east_hall/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:1dbd5774a9eb7f26a4926dfbe1000e59855a04afeadf3f1a62da865c7dc3a129"
+          "sha256": "sha256:d85bb76a1f89a791ba9165bfa3ddbeb6db8f476e3d4cd1f0a5f980b6c9f95bef"
         }
       ],
       "generatorCandidates": [
@@ -181301,7 +181315,7 @@
           "assetId": "molen.worldgen.structure.fray_bentos_mill_central_hall",
           "output": "assets/places/6d/6dn/fray_bentos_mill_central_hall/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:0b1a85acda56df781e18e22f6c37ceaa269b10b59a6d05596dff6f3e08a0f3dd"
+          "sha256": "sha256:b991169fbeb1d9e329a161263f7b549480e7ef7ef972482e5e48da3f9d0bc12f"
         }
       ],
       "generatorCandidates": [
@@ -183151,7 +183165,7 @@
           "assetId": "molen.worldgen.structure.galileo_galilei_planetarium",
           "output": "assets/places/69/69y/galileo_galilei_planetarium/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:726a40efcb7a9d542ad537b419f0ab5e32be469fac9fcc4b47d5103753cefa88"
+          "sha256": "sha256:6187bbdfd5b4eb4053f20f4d6a3cd2c0af5cea80f17fa9dc97aafb1bf740121a"
         }
       ],
       "generatorCandidates": [
@@ -184594,7 +184608,7 @@
           "assetId": "molen.worldgen.structure.giant_magellan_central_support_building",
           "output": "assets/places/66/66v/giant_magellan_central_support_building/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:8359ad2265b887badd9d1400201e82fd8c7a9776cbd97ea77b66eb792662af05"
+          "sha256": "sha256:91b5c6b28255ca2ae19a0c1d5e268ef8e691b30739c21da0ffc2158da952feda"
         }
       ],
       "generatorCandidates": [
@@ -184616,7 +184630,7 @@
           "assetId": "molen.worldgen.structure.giant_magellan_central_technical_support_building",
           "output": "assets/places/66/66v/giant_magellan_central_technical_support_building/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:8a9ca251d4ba45c71f60f3e71723a71b8dd8d7f7707defbff70adf1be2f2bc3b"
+          "sha256": "sha256:53ad6dd4cf3c60387863bc8683c0c5d4dfcea5a125b5694d7ac0a042d49bcda6"
         }
       ],
       "generatorCandidates": [
@@ -184638,7 +184652,7 @@
           "assetId": "molen.worldgen.structure.giant_magellan_eastern_summit_support_building",
           "output": "assets/places/66/66v/giant_magellan_eastern_summit_support_building/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:4c18ff1c73549b7e5f2be0ff806d8e49da78b32d0a38d7cb46bff438418c9a2c"
+          "sha256": "sha256:75f922acf9f591d293ef102f9737e079adbae01f8d7d8c27d9c7696419e8df75"
         }
       ],
       "generatorCandidates": [
@@ -184660,7 +184674,7 @@
           "assetId": "molen.worldgen.structure.giant_magellan_eastern_support_building",
           "output": "assets/places/66/66v/giant_magellan_eastern_support_building/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:66ad5d0fecf6c49e46cf0f851f3f35d89100125a6ea5e708aa44ca954d2bc0f1"
+          "sha256": "sha256:3ffb559fbe1c8b9f8b7629bbf169997c13c275805bab2aeceeb755edcc330de6"
         }
       ],
       "generatorCandidates": [
@@ -184682,7 +184696,7 @@
           "assetId": "molen.worldgen.structure.giant_magellan_eastern_technical_support_building",
           "output": "assets/places/66/66v/giant_magellan_eastern_technical_support_building/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:cd41fa0dc4b1ba52adf51e7c294541f1e078a75e5bbf158f3aea5ae21a0925fa"
+          "sha256": "sha256:ba5bfb3d22be4062450ed7e9b84ef59744786f986532fed8683e7409db29c9f4"
         }
       ],
       "generatorCandidates": [
@@ -184704,7 +184718,7 @@
           "assetId": "molen.worldgen.structure.giant_magellan_northern_support_building",
           "output": "assets/places/66/66v/giant_magellan_northern_support_building/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:d7b961da10c3c1a142d6bb3766285ed76516ea1a67c773b77a7119de77293699"
+          "sha256": "sha256:dad4a038e894256d68d5f68de4e7b143d9a116a7367b347351c62475b575a5b0"
         }
       ],
       "generatorCandidates": [
@@ -184726,7 +184740,7 @@
           "assetId": "molen.worldgen.structure.giant_magellan_northwestern_support_building",
           "output": "assets/places/66/66v/giant_magellan_northwestern_support_building/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:cd3c889d0643c7085c1bd84d2069f8e0b722f45ca81a539d4f59ba04b67b9175"
+          "sha256": "sha256:5fa28d3f2d9f2b9147cd6291dcebafab55d4d78e45d48c24d30691f332ff4a0f"
         }
       ],
       "generatorCandidates": [
@@ -184748,7 +184762,7 @@
           "assetId": "molen.worldgen.structure.giant_magellan_outer_western_support_building",
           "output": "assets/places/66/66v/giant_magellan_outer_western_support_building/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:5fc82c4ba4ee652b872a0e87b31704c7d5b0bb31aff5b59cc93538735bd7e3fe"
+          "sha256": "sha256:29755c5969d5ffbc2b4d66869f375d4d60d0ca8e0dd2dce8caf01e8156762863"
         }
       ],
       "generatorCandidates": [
@@ -184770,7 +184784,7 @@
           "assetId": "molen.worldgen.structure.giant_magellan_southern_support_building",
           "output": "assets/places/66/66v/giant_magellan_southern_support_building/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:369bfd2f97ad709d470fe68cd4c81a51bb4a9c7a55d225c434f06e347a483160"
+          "sha256": "sha256:5224ba6e73f65ce9ffd7c2648c245792dcc22ac673504c7b32619a4478c4d7d6"
         }
       ],
       "generatorCandidates": [
@@ -184814,7 +184828,7 @@
           "assetId": "molen.worldgen.structure.giant_magellan_western_support_building",
           "output": "assets/places/66/66v/giant_magellan_western_support_building/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:f70bb9ec056f740ba5b8bab5988d5bd2c7fdab5f8fead509a06c11dda5ee4cf3"
+          "sha256": "sha256:434831eaf6d67dd53abafb78a2843432c7827652e5be8af5d24d92b2dc160545"
         }
       ],
       "generatorCandidates": [
@@ -184836,7 +184850,7 @@
           "assetId": "molen.worldgen.structure.giant_magellan_western_technical_support_building",
           "output": "assets/places/66/66v/giant_magellan_western_technical_support_building/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:7525ba514f1679500ff892919eaff85016ec495e89b9bacd0f522937b6961a87"
+          "sha256": "sha256:08d274a74fc2bd9a8aa723f8b2e6312a550a16e957819bfbe3b88c469837e72c"
         }
       ],
       "generatorCandidates": [
@@ -190241,7 +190255,7 @@
           "assetId": "molen.worldgen.structure.hawk_hill_battery_commander_station",
           "output": "assets/places/9q/9q8/hawk_hill_battery_commander_station/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:3675cb9cb191c9c114d17a2ce861c38e9f254edb2af733dfb158d95051e337e4"
+          "sha256": "sha256:0ec6f0e57b0a6a7b4a6676b7c97f5f313c7e8b12b59fecfa29fa3e2cefdb0e0b"
         }
       ],
       "generatorCandidates": [
@@ -190263,7 +190277,7 @@
           "assetId": "molen.worldgen.structure.hawk_hill_elevated_radar_platform",
           "output": "assets/places/9q/9q8/hawk_hill_elevated_radar_platform/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:81854495a10f3aa76254d0b2c5d11995353a3043282fd2aba5b1c0d6f502d2f2"
+          "sha256": "sha256:4a7076edf4349be4b23f77aae6a67a2de0e638eab5779cb6dbc4f77990a597e4"
         }
       ],
       "generatorCandidates": [
@@ -190285,7 +190299,7 @@
           "assetId": "molen.worldgen.structure.hawk_hill_northern_concrete_platform",
           "output": "assets/places/9q/9q8/hawk_hill_northern_concrete_platform/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:a110cfbb26cfa5905bf40fcb1f0a6d2d30bef6b014d06ed55f419da26a0a5fde"
+          "sha256": "sha256:be95541a1260679d5c09577140cc551d0094205f05de57563a8341bc611db001"
         }
       ],
       "generatorCandidates": [
@@ -190307,7 +190321,7 @@
           "assetId": "molen.worldgen.structure.hayashi_department_store",
           "output": "assets/places/ws/wsj/hayashi_department_store/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:7a12113b7d827820b633587fd3371c5b1a19d04150b2e8c02d2878b066f46984"
+          "sha256": "sha256:ca94628c7d242e0f426d3cbd83407675301010c3118861f172ca63f17a556ceb"
         }
       ],
       "generatorCandidates": [
@@ -191177,7 +191191,7 @@
           "assetId": "molen.worldgen.structure.hereford_inlet_lighthouse",
           "output": "assets/places/dq/dqf/hereford_inlet_lighthouse/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:79526a837a587ae427a55b8d7f4e665947b6af648d5fa0bc2cad8fcfef61ac20"
+          "sha256": "sha256:457a3bca66e86ecefc88a85ef933b0aa1ca5e14b4220169fefd89c857fa83f1c"
         }
       ],
       "generatorCandidates": [
@@ -193416,7 +193430,7 @@
           "assetId": "molen.worldgen.structure.hotel_de_inmigrantes",
           "output": "assets/places/69/69y/hotel_de_inmigrantes/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:7678399bbe818617c62e67883bf1b8dd833aa44bf4648c26bf7f18c3391a2067"
+          "sha256": "sha256:f960387d2b0bfbf2028e281d0b7c996343c3cae30a23994174b23cbb939fbf50"
         }
       ],
       "generatorCandidates": [
@@ -196828,7 +196842,7 @@
           "assetId": "molen.worldgen.structure.james_clerk_maxwell_telescope",
           "output": "assets/places/8e/8e9/james_clerk_maxwell_telescope/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:4b2bb7e1dc1024d61bc5bd705f27365f753fb5b0e9f0d6170c23c7ce6786ac2b"
+          "sha256": "sha256:c81a2834df78162e18b10c77ea2773a4a547273c0932396787b064de7275b615"
         }
       ],
       "generatorCandidates": [
@@ -197688,7 +197702,7 @@
           "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
           "output": "assets/places/6g/6g0/jesus_de_tavarangue_unfinished_church/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:b50ba9a6c331dbe4a1d26601f4a09ea8f442fc2dc2339719d60fc765604c6135"
+          "sha256": "sha256:31ac45b34dd0bf4a28fa8746b23598a7f0e9a8cd8d77ef1a39a82befc58a2f82"
         }
       ],
       "generatorCandidates": [
@@ -204745,7 +204759,7 @@
           "assetId": "molen.worldgen.structure.la_moneda_palace",
           "output": "assets/places/66/66j/la_moneda_palace/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:cea78a306be4b013fa741997fcc01a87a6b6a7051941a40524faf4dc01fbe917"
+          "sha256": "sha256:6bddad7c904bd7d356356fd359925d1aa212f38ab2df525f8608dd67c09031b6"
         }
       ],
       "generatorCandidates": [
@@ -205543,7 +205557,7 @@
           "assetId": "molen.worldgen.structure.larco_museum",
           "output": "assets/places/6m/6mc/larco_museum/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:160ded0f9769ff5b534d7f1de49b6d01f686e2f57a3dcc739d7d1b2b5fc5c4a3"
+          "sha256": "sha256:7c5d11bbcc55c12801089f9e12937b712a5525ba308fcd586723f67fa8da0fb9"
         }
       ],
       "generatorCandidates": [
@@ -205588,7 +205602,7 @@
           "assetId": "molen.worldgen.structure.las_campanas_observatory",
           "output": "assets/places/66/66v/las_campanas_observatory/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:ddaf2c1715075d75ff25f8dbd3016d3cb36dda12d85f3e726a60b8f0e8082e44"
+          "sha256": "sha256:1deafb287ef7d470fb0c726e82f19b705f837cb4f588e04c9c28d0eae595d540"
         }
       ],
       "generatorCandidates": [
@@ -205654,7 +205668,7 @@
           "assetId": "molen.worldgen.structure.las_raices_tunnel",
           "output": "assets/places/63/63j/las_raices_tunnel/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:13fd94b55c717acf868dd0b1489bba6a7684a9267127c90e0a6498556ad413cc"
+          "sha256": "sha256:f94b0d163851cb27fd12aad7b1436cfdfd774b090e8e7db3c45e6655b6c25c0f"
         }
       ],
       "generatorCandidates": [
@@ -207261,7 +207275,7 @@
           "assetId": "molen.worldgen.structure.lima_art_museum",
           "output": "assets/places/6m/6mc/lima_art_museum/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:6e91727131fc7ffbde0b77ffe1ead1737e5c5925b5017f61077813b95bde2c5e"
+          "sha256": "sha256:7e5660e67017e341635e689d121879a59193f93129e8a2fc2e7752b4b15c68a0"
         }
       ],
       "generatorCandidates": [
@@ -207572,7 +207586,7 @@
           "assetId": "molen.worldgen.structure.litoral_central_block_1_eastern_roof_sections",
           "output": "assets/places/6p/6px/litoral_central_block_1_eastern_roof_sections/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:ff1e357402ffddc0b6e31db46cc8cc33ad1d19269b4d4e97b5927413cdd3dea3"
+          "sha256": "sha256:4672e846afbc05cc7fe12faef71437747fe62051d1498a0b2ca5ebd2e3701781"
         }
       ],
       "generatorCandidates": [
@@ -211780,7 +211794,7 @@
           "assetId": "molen.worldgen.structure.loma_amarilla_fluorescence_building",
           "output": "assets/places/63/63y/loma_amarilla_fluorescence_building/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:6a7d1fabc44da46741f23382ac0cf63ce0d13118beededc138956ef8fad78387"
+          "sha256": "sha256:c5033a30eb3a44d1fe76502f9415727278ffe3fcd98ecafcdd177ab22bf048c1"
         }
       ],
       "generatorCandidates": [
@@ -212127,7 +212141,7 @@
           "assetId": "molen.worldgen.structure.los_leones_communications_tower",
           "output": "assets/places/63/63w/los_leones_communications_tower/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:6ca672363e24dc35fe50cdf6808819432272d72279e3562ccb17421ffeb20fc2"
+          "sha256": "sha256:38652ad15fde0ca1cad8a588739529f11ec025abb1d9a7487b3b5b51b80a63ee"
         }
       ],
       "generatorCandidates": [
@@ -212149,7 +212163,7 @@
           "assetId": "molen.worldgen.structure.los_leones_electric_field_station",
           "output": "assets/places/63/63w/los_leones_electric_field_station/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:cadb7e02ef87c4dc806855b1311d575e081b5920dcaa52fcba4c16f9946c51db"
+          "sha256": "sha256:e1d2cdf681b69db90461252d067c709d1480b6bc7a5b2c1d712f43fa52034501"
         }
       ],
       "generatorCandidates": [
@@ -212171,7 +212185,7 @@
           "assetId": "molen.worldgen.structure.los_leones_fluorescence_building",
           "output": "assets/places/63/63w/los_leones_fluorescence_building/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:b9a58158fa33293bbed66e8d820ad80a8c8efe0d5d1379a79f1fde1c34641de4"
+          "sha256": "sha256:c51b17a018c0b86366b8e3778704f31fd738647bd4eb264fd5bac460e7b19e07"
         }
       ],
       "generatorCandidates": [
@@ -212193,7 +212207,7 @@
           "assetId": "molen.worldgen.structure.los_leones_lidar_building",
           "output": "assets/places/63/63w/los_leones_lidar_building/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:c2c5325adcd117061856cf5e06865b98ba5d0c750d1bb542ccc8c556b0ade897"
+          "sha256": "sha256:a72ebe999e22158d509c0da78978d4df05957752f6aa78e4eeec002e015f725a"
         }
       ],
       "generatorCandidates": [
@@ -212215,7 +212229,7 @@
           "assetId": "molen.worldgen.structure.los_morados_communications_tower",
           "output": "assets/places/63/63w/los_morados_communications_tower/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:2084d41e0f30893ebcb7c942da7569d4560cadbb3c1fe016555ead483573704e"
+          "sha256": "sha256:2f24aaab75d74f911b1dd6ae523a4ab276e750da8b8626e5fe1bcaf3ae4af6e7"
         }
       ],
       "generatorCandidates": [
@@ -212259,7 +212273,7 @@
           "assetId": "molen.worldgen.structure.los_morados_fluorescence_building",
           "output": "assets/places/63/63w/los_morados_fluorescence_building/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:394c760107e645e24a7f2a8bb89163a38cd682863b904b43bc232f5425f7fb9a"
+          "sha256": "sha256:18e1d8148b75b17931af153bf142d17f022cccb91ca499e688f9a5751b5af86f"
         }
       ],
       "generatorCandidates": [
@@ -213857,7 +213871,7 @@
           "assetId": "molen.worldgen.structure.malargue_campus_east_service_building",
           "output": "assets/places/63/63w/malargue_campus_east_service_building/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:f6d0a08f89e28204ec8cb57c88a09706fcc32cd96f378ee0fd23b96c26df8295"
+          "sha256": "sha256:103a8c2977856889a8d26ac2baa3040fe1268b6072e3fb214a5c22f63f83bf60"
         }
       ],
       "generatorCandidates": [
@@ -213879,7 +213893,7 @@
           "assetId": "molen.worldgen.structure.malargue_campus_main_building",
           "output": "assets/places/63/63w/malargue_campus_main_building/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:f7cf988e5f91e63baf358b40ec13770516d7fea828f9beee09c7338a63ce8bbc"
+          "sha256": "sha256:de4b1a0a3de4e67c659b6c4f5cb074c687faef74fe6dcb5f5ea183ba0a3e9521"
         }
       ],
       "generatorCandidates": [
@@ -214538,14 +214552,14 @@
           "assetId": "molen.worldgen.structure.map_smock_windmill",
           "output": "assets/reusable/map-structures/map_smock_windmill/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:2b3179965cc3b66a6bb337915e467d42e8c1f8cfa35f8b1c7cdd973e7ff5944f"
+          "sha256": "sha256:6e17d42cf8b9449fe68d4a4d26872a1ee07baee0ed9687ebbb292c45827b63a6"
         }
       ],
       "generatorCandidates": [
         "worldgen-map-structures"
       ],
       "recipes": [
-        "packages/worldgen/scripts/generate-map-structures.mjs",
+        "packages/worldgen/scripts/map-smock-windmill-operating.mjs",
         "packages/worldgen/scripts/map-structure-models.mjs"
       ]
     },
@@ -214560,15 +214574,15 @@
           "assetId": "molen.worldgen.structure.map_wind_turbine",
           "output": "assets/reusable/map-structures/map_wind_turbine/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:180d669e177cc032b301b356e3149d22f9480b1565a0c77da79010fc1a7da1d1"
+          "sha256": "sha256:d8375efc487cabe01390b9607ea1ddb4bac9726c4856769f842021d41a393917"
         }
       ],
       "generatorCandidates": [
         "worldgen-map-structures"
       ],
       "recipes": [
-        "packages/worldgen/scripts/generate-map-structures.mjs",
-        "packages/worldgen/scripts/map-structure-models.mjs"
+        "packages/worldgen/scripts/map-structure-models.mjs",
+        "packages/worldgen/scripts/map-wind-turbine-operating.mjs"
       ]
     },
     {
@@ -215025,7 +215039,7 @@
           "assetId": "molen.worldgen.structure.marquis_of_sobremonte_provincial_historical_museum",
           "output": "assets/places/6d/6d6/marquis_of_sobremonte_provincial_historical_museum/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:b1d68cefe750fc7d641333daf238fffcc1e4453a2dbbe930e27d0b023170f01c"
+          "sha256": "sha256:5c8478a2f40e42b2e85710078eb2a8090ee350092ff47d17325ef898fd75c739"
         }
       ],
       "generatorCandidates": [
@@ -221781,7 +221795,7 @@
           "assetId": "molen.worldgen.structure.municipal_theatre_of_santiago",
           "output": "assets/places/66/66j/municipal_theatre_of_santiago/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:5cd049e40f9008ee2a37e7e50588e03190ec6fa669fe27ed894b008dda79aa12"
+          "sha256": "sha256:f2889891bfec195c1221e91b78fbea08907720cdcaf7ebce980bf47a5281705c"
         }
       ],
       "generatorCandidates": [
@@ -221981,7 +221995,7 @@
           "assetId": "molen.worldgen.structure.murchison_east_service_building_centre",
           "output": "assets/places/qe/qe6/murchison_east_service_building_centre/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:b761caf29ae26000230b50a307a92c14b85c315b23f7368677bb675126985cca"
+          "sha256": "sha256:62fb9354e1f4865f358d26bbadc93090b9a7a522d2486a5efc019bd15e02984c"
         }
       ],
       "generatorCandidates": [
@@ -222003,7 +222017,7 @@
           "assetId": "molen.worldgen.structure.murchison_east_service_building_north",
           "output": "assets/places/qe/qe6/murchison_east_service_building_north/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:212f01fdf5f00a369027489291fecad4e6b6b1592d7b3bd5536b0d74406e04f7"
+          "sha256": "sha256:7b98c4ba0a1d6ad8c29fd043edb79f6dfd0d9ca48456015a469ab59a99200832"
         }
       ],
       "generatorCandidates": [
@@ -222069,7 +222083,7 @@
           "assetId": "molen.worldgen.structure.murchison_mwa_central_service_building",
           "output": "assets/places/qe/qe6/murchison_mwa_central_service_building/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:1ef2bcc1322ca6e5e54154dc3259e85bc1f699c09cc93a1e1736677fa49e42db"
+          "sha256": "sha256:a3c54f3ab29ebbf7deb1faba90f2e5724a1a37937d8226b5f75ff0408ef8cb8b"
         }
       ],
       "generatorCandidates": [
@@ -222091,7 +222105,7 @@
           "assetId": "molen.worldgen.structure.murchison_mwa_east_service_building_south",
           "output": "assets/places/qe/qe6/murchison_mwa_east_service_building_south/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:b42f29f67481b9cdf5ee7a7f9f762489a0efdb3514d10daca91f239c14e87767"
+          "sha256": "sha256:f6531761389a478b0f0bdc7b7993bf756d5c7effa5c7d4a7052ee8f8d99d9394"
         }
       ],
       "generatorCandidates": [
@@ -222135,7 +222149,7 @@
           "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_centre",
           "output": "assets/places/qe/qe6/murchison_mwa_west_service_building_centre/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:585368fe2c4327e8df2c921484606c05ffa9c50abb519fa00b273afa533104a8"
+          "sha256": "sha256:cafbbd664dc15dad94f8f3c013a18e52490882dea4f140b46354771c15724bfb"
         }
       ],
       "generatorCandidates": [
@@ -222157,7 +222171,7 @@
           "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_north",
           "output": "assets/places/qe/qe6/murchison_mwa_west_service_building_north/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:a635fa68e2fedd4a5347a8619e87c039792a77d5ed11684b6873e5a6b4c3be4c"
+          "sha256": "sha256:84b06c6a78098be73182ac6c9004c8c76f04d717b853224d000d1349053b5881"
         }
       ],
       "generatorCandidates": [
@@ -222179,7 +222193,7 @@
           "assetId": "molen.worldgen.structure.murchison_mwa_west_service_building_south",
           "output": "assets/places/qe/qe6/murchison_mwa_west_service_building_south/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:86b6e609800bdf26e409934749f9a1c27a92463ce17fe4e492012a23a19f2dd4"
+          "sha256": "sha256:555696e8eba90e9ba3e8e7ba56f23f0b380a330f1c13d3702f4f836348d42354"
         }
       ],
       "generatorCandidates": [
@@ -222245,7 +222259,7 @@
           "assetId": "molen.worldgen.structure.murchison_south_service_building",
           "output": "assets/places/qe/qe6/murchison_south_service_building/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:1180a163a893c9c48057d4c950fd54b6a7bd20ab195dd9245e7b0e6a00170030"
+          "sha256": "sha256:45ae1f7586f863007f9ae1a3e989bf5076c41cd87401086faf050863861a7b07"
         }
       ],
       "generatorCandidates": [
@@ -222681,7 +222695,7 @@
           "assetId": "molen.worldgen.structure.museo_fortabat_buenos_aires",
           "output": "assets/places/69/69y/museo_fortabat_buenos_aires/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:50c8238d344a139a35381da4b06ce10055471fcdd41215fc723a9b0a2916e036"
+          "sha256": "sha256:3295c9e69112f5880f234542ba7c936ace98c8b046228eb76da8df53411572fa"
         }
       ],
       "generatorCandidates": [
@@ -224919,7 +224933,7 @@
           "assetId": "molen.worldgen.structure.national_flag_memorial",
           "output": "assets/places/6d/6dh/national_flag_memorial/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:e5dd1c944ca29de9bb37acc48722837fb33d8619b568e488b80ca7af5562826b"
+          "sha256": "sha256:110383548e721362b0354e8c43432187dfcb924c63aeec9749827ff8f0d28d2a"
         }
       ],
       "generatorCandidates": [
@@ -225372,7 +225386,7 @@
           "assetId": "molen.worldgen.structure.national_museum_of_decorative_arts_buenos_aires",
           "output": "assets/places/69/69y/national_museum_of_decorative_arts_buenos_aires/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:e64d303fd77499d74b773ea378c96f1de5d050278022e232cd7fdbfeefae64f9"
+          "sha256": "sha256:af90ca69b182878d35c4c6c653fe28e4c15cff4b0679e59b04834b8d790247b8"
         }
       ],
       "generatorCandidates": [
@@ -225636,7 +225650,7 @@
           "assetId": "molen.worldgen.structure.national_museum_of_taiwan_literature",
           "output": "assets/places/ws/wsj/national_museum_of_taiwan_literature/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:348f00ce03428c5fed09f446979a70ffb230b3f1d51b697eae3d2f4e5bc3025a"
+          "sha256": "sha256:0949f5325013af6e02a7ae0932dae056475878a8f527590a41080bd4c228a69e"
         }
       ],
       "generatorCandidates": [
@@ -229517,7 +229531,7 @@
           "assetId": "molen.worldgen.structure.old_point_loma_lighthouse",
           "output": "assets/places/9m/9mu/old_point_loma_lighthouse/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:a9ac72f6dd1e1aada049d4efc21c522f4318944b791fb7b8f5d5b95649e3d3cb"
+          "sha256": "sha256:1a11a4d8c4a83e97f4abaaed4cea84301ae1495c64cfd236df9f4880b01cbb12"
         }
       ],
       "generatorCandidates": [
@@ -233158,7 +233172,7 @@
           "assetId": "molen.worldgen.structure.paina_hanga_tee",
           "output": "assets/places/3e/3e4/paina_hanga_tee/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:71df4467141c5018bd7b85b8b18bfcf099e68bbd77fdb5de22a6c05690ffaa40"
+          "sha256": "sha256:e9a24f3eab61e321b443241df6e20946e749a7aa21d0ab569a82a5ef405666f1"
         }
       ],
       "generatorCandidates": [
@@ -233770,7 +233784,7 @@
           "assetId": "molen.worldgen.structure.palacio_baburizza_valparaiso",
           "output": "assets/places/66/66j/palacio_baburizza_valparaiso/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:d31bf25ff80db8cc383c67650b67295ad5375e51ebdb0aaa1404c2d756219f9d"
+          "sha256": "sha256:d7ec831c1920cb7fdfcdf7d6659a1487a9d85a3a2c2edc71f82d70f1fb62193c"
         }
       ],
       "generatorCandidates": [
@@ -240318,7 +240332,7 @@
           "assetId": "molen.worldgen.structure.puente_de_la_mujer",
           "output": "assets/places/69/69y/puente_de_la_mujer/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:ff68198d28b154ddffd4fc711c7aae48e504d7327c57664cf9b000480c41f21b"
+          "sha256": "sha256:1b6e6687f007e0ac8338c4e9115e01ed70a322401c679b761fb1fe50575bba81"
         }
       ],
       "generatorCandidates": [
@@ -249189,7 +249203,7 @@
           "assetId": "molen.worldgen.structure.san_carlos_convent",
           "output": "assets/places/6d/6dh/san_carlos_convent/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:e2c23f9d178d5b1eb7a41a08332e0eb8347f99187f8badb73b8cf7561768331f"
+          "sha256": "sha256:9ea6156a2f7071458629a5142b0073af181870c3e969028cc07f91fe95db2f04"
         }
       ],
       "generatorCandidates": [
@@ -249465,7 +249479,7 @@
           "assetId": "molen.worldgen.structure.san_ignacio_mini_church",
           "output": "assets/places/6g/6g0/san_ignacio_mini_church/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:b64ac9bdbd08e8e92fe59d94a18f216da9107baaadffacbb5b5ebeff4a00b974"
+          "sha256": "sha256:df088efbacf5db0411e1b8fcf941284d1b0fccf92106e3bc3d6c5bbf65a8da71"
         }
       ],
       "generatorCandidates": [
@@ -256208,7 +256222,7 @@
           "assetId": "molen.worldgen.structure.sir_thomas_brisbane_planetarium",
           "output": "assets/places/r7/r7h/sir_thomas_brisbane_planetarium/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:6e2d20a68cafa1af40781d29dace1b6b0a44da2bfbb1cc089743c4af6ab1abd4"
+          "sha256": "sha256:91603aa5d415b824e41e1b5e25b093f35ba8d5c3d47822fc907a29a698747bfc"
         }
       ],
       "generatorCandidates": [
@@ -267807,7 +267821,7 @@
           "assetId": "molen.worldgen.structure.the_old_windmill_brisbane",
           "output": "assets/places/r7/r7h/the_old_windmill_brisbane/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:cc1b95f64289ac0817bae775b45f40eeb1f999a8f6ca08090f49574d6b41001f"
+          "sha256": "sha256:0fbc8c6d7df2b3af1856c044413c3bdc7e44af525e61648666f764f17d020ab7"
         }
       ],
       "generatorCandidates": [
@@ -268759,7 +268773,7 @@
           "assetId": "molen.worldgen.structure.titanium_la_portada",
           "output": "assets/places/66/66j/titanium_la_portada/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:4bf8b85638e18bb170301e1bcae6ebed53cffcb3903f1686d4e064572b75254e"
+          "sha256": "sha256:56a2139c6ee0067904cb852ca9e11fb472c34defebe802dcfe65c9708ca02fca"
         }
       ],
       "generatorCandidates": [
@@ -269685,7 +269699,7 @@
           "assetId": "molen.worldgen.structure.torre_banco_macro_buenos_aires",
           "output": "assets/places/69/69y/torre_banco_macro_buenos_aires/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:c1ef3488a3b5373208f382e39eed22d7dbe5114d7500ad3f542b8aa96a2b737b"
+          "sha256": "sha256:d2f5f9f4c7696fb72fd5ed6aa0bdaca6bdd0e7b228b029331c46125f8d32db16"
         }
       ],
       "generatorCandidates": [
@@ -270317,7 +270331,7 @@
           "assetId": "molen.worldgen.structure.torre_telefonica_santiago",
           "output": "assets/places/66/66j/torre_telefonica_santiago/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:e982d20ba8d0ebeb6e7270be4b337f49e6c538f2a55e513a13bceadd9c977909"
+          "sha256": "sha256:f7817e8dd124d88a4de723cf327c3b224291cd9d896a51cef8261a6cbec4479a"
         }
       ],
       "generatorCandidates": [
@@ -270360,7 +270374,7 @@
           "assetId": "molen.worldgen.structure.torre_ypf_puerto_madero",
           "output": "assets/places/69/69y/torre_ypf_puerto_madero/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:8c828b2eed0f2a5bb38de03dabcb78059ef7f2afd6217a70229f61c444ceadf9"
+          "sha256": "sha256:183bba1d9465b7fa6f58e28fc1cb1c94c9cec0d87a76bae4aab12384c4d2b274"
         }
       ],
       "generatorCandidates": [
@@ -271308,7 +271322,7 @@
           "assetId": "molen.worldgen.structure.trinidad_parana_iglesia_mayor",
           "output": "assets/places/6g/6g0/trinidad_parana_iglesia_mayor/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:9043f012369e27c4d2c2d6171ea6f86893b6dec0e46b3c3398eb02670d1d2796"
+          "sha256": "sha256:cc432c8d552c5a5f70f72cb93672e9ab0403bb1eec1b86dba9624aea4e81c6a6"
         }
       ],
       "generatorCandidates": [
@@ -275657,7 +275671,7 @@
           "assetId": "molen.worldgen.structure.villa_grimaldi",
           "output": "assets/places/66/66j/villa_grimaldi/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:0c64c4e384f97779d297b29e5218c3ea936b9b7c5c2a685b2a7c4f5c443ef569"
+          "sha256": "sha256:5f9989ea2ef193c036baa867a28ff3ce198900f446ed506acb4a32d3f979d740"
         }
       ],
       "generatorCandidates": [
@@ -278807,7 +278821,7 @@
           "assetId": "molen.worldgen.structure.wire_opera_house",
           "output": "assets/places/6g/6gk/wire_opera_house/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:b7f872143b1a97e6ed1602b29e85463e5aaf72cacd3901df2f8119d669a2ff6e"
+          "sha256": "sha256:768f3aa8d347f9cb63b87cc6bca27feffb6d432f675acded8f29b3cdd90aea51"
         }
       ],
       "generatorCandidates": [

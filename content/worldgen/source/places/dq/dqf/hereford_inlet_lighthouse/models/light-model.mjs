@@ -20,8 +20,9 @@ const [house, tower] = frame.geometry.polygons;
 const { foundationBottom, deck, mainEaves, mainRidge, towerTop } = plan.section;
 const surfaces = {
   siding: { slot: 'wall', graph: 'wood_weatherboard', roughness: 0.9, metallic: 0 },
+  towerSiding: { slot: 'wall', graph: 'wood_vertical', roughness: 0.9, metallic: 0 },
   brick: { slot: 'foundation', graph: 'brick', roughness: 0.92, metallic: 0 },
-  roof: { slot: 'roof', graph: 'slate', roughness: 0.89, metallic: 0 },
+  roof: { slot: 'roof', graph: 'shingle_cedar', roughness: 0.96, metallic: 0 },
   trim: { slot: 'trim', graph: 'metal_painted', roughness: 0.82, metallic: 0 },
   window: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.41, metallic: 0.03 },
 };
@@ -138,9 +139,9 @@ function frameWindow(out, f, x, y, w, h, lod, door = false) {
   }
 }
 
-function wallVolume(out, ring, base, eaves, windows, lod) {
+function wallVolume(out, ring, base, eaves, windows, lod, siding = 'siding') {
   for (const [i, f] of sides(ring).entries()) {
-    panel(out, 'siding', f, 0, f.span, base, eaves);
+    panel(out, siding, f, 0, f.span, base, eaves, 0, tone.siding);
     panel(out, 'trim', f, 0, f.span, base, base + 0.16, 0.038, tone.pale);
     panel(out, 'trim', f, 0, f.span, eaves - 0.12, eaves, 0.042, tone.shade);
     for (const [t, y, w, h, door] of windows[i] ?? [])
@@ -216,10 +217,12 @@ function gableRoof(out, [x0, x1, z0, z1], eave, ridge, lod, accent = false) {
   }
 }
 
-function chimney(out, x, z, y, h) {
+function chimney(out, x, z, y, h, lod) {
   B(out, 'brick', x, y, z, 0.65, h, 0.66, tone.brick);
-  B(out, 'brick', x, y + h - 0.19, z, 0.77, 0.15, 0.78, tone.brick);
-  B(out, 'roof', x, y + h - 0.035, z, 0.71, 0.08, 0.72, tone.roofEdge);
+  if (lod) {
+    B(out, 'brick', x, y + h - 0.19, z, 0.77, 0.15, 0.78, tone.brick);
+    B(out, 'trim', x, y + h - 0.035, z, 0.71, 0.08, 0.72, tone.roofEdge);
+  }
 }
 
 function residence(out, lod) {
@@ -246,7 +249,7 @@ function residence(out, lod) {
       [0.69, 4.32, 0.8, 1.47],
     ],
     [
-      [0.27, 1.66, 0.86, 1.58],
+      [0.242, deck, 0.86, 2.02, true],
       [0.72, 1.61, 0.8, 1.7],
       [0.27, 4.33, 0.8, 1.46],
       [0.73, 4.33, 0.8, 1.46],
@@ -260,12 +263,14 @@ function residence(out, lod) {
     rect(...wing),
     deck,
     3.98,
-    [[[0.47, 1.71, 0.8, 1.6]], [[0.45, 1.25, 0.86, 2.0, true]], [], [[0.44, 1.52, 0.77, 1.62]]],
+    [[[0.47, 1.71, 0.8, 1.6]], [[0.744, deck, 0.86, 2.0, true]], [], [[0.44, 1.52, 0.77, 1.62]]],
     lod,
   );
   gableRoof(out, wing, 3.98, 5.62, lod, true);
-  chimney(out, -5.21, 4.62, 4.49, 2.62);
-  chimney(out, 3.08, -4.95, 6.36, 2.45);
+  // The front chimney is exposed down the wing gable. Two shorter stacks clear the main ridge.
+  chimney(out, -4.44, 6.78, foundationBottom, 9.65, lod);
+  chimney(out, -0.1, 3.53, 8.6, 1.45, lod);
+  chimney(out, -0.1, -4.93, 8.6, 1.38, lod);
 }
 
 function rail(out, a, b, lod) {
@@ -312,18 +317,26 @@ function porch(out, [x0, x1, z0, z1], sign, lod) {
     back = sign > 0 ? z0 : z1;
   const top = 3.73,
     outer = top - 0.31;
-  face(
-    out,
-    'roof',
-    [
-      [x0 - 0.14, outer, front + sign * 0.19],
-      [x1 + 0.14, outer, front + sign * 0.19],
-      [x1 + 0.14, top, back - sign * 0.09],
-      [x0 - 0.14, top, back - sign * 0.09],
-    ],
-    [0, 1, 0],
-    tone.roof,
-  );
+  // The garden gable has an open upper balcony continuing the lower roof.
+  const balcony = sign < 0;
+  const balconyStart = -1.17;
+  const roofEnd = balcony ? balconyStart : x1 + 0.14;
+  const upper = [
+    [x0 - 0.14, outer, front + sign * 0.19],
+    [roofEnd, outer, front + sign * 0.19],
+    [roofEnd, top, back - sign * 0.09],
+    [x0 - 0.14, top, back - sign * 0.09],
+  ];
+  face(out, 'roof', upper, [0, 1, 0], tone.roof);
+  if (lod) {
+    const underside = upper.map(([x, y, z]) => [x, y - 0.1, z]);
+    face(out, 'trim', underside, [0, -1, 0], tone.shade);
+    const outward = [[0, 0, sign], [1, 0, 0], [0, 0, -sign], [-1, 0, 0]];
+    for (const [index, point] of upper.entries()) {
+      const next = (index + 1) % upper.length;
+      face(out, 'trim', [point, upper[next], underside[next], underside[index]], outward[index], tone.pale);
+    }
+  }
   const width = x1 - x0,
     bays = 3,
     stairX = sign > 0 ? x0 + width * 0.5 : x0 + width * 0.76;
@@ -350,6 +363,21 @@ function porch(out, [x0, x1, z0, z1], sign, lod) {
   ])
     rail(out, [a, deck + 0.8, front], [b, deck + 0.8, front], lod);
   stairs(out, stairX, front, sign, pathW, lod);
+  if (balcony) {
+    const floor = outer + 0.08;
+    B(out, 'trim', (balconyStart + x1) / 2, outer - 0.13, (front + back) / 2,
+      x1 - balconyStart, 0.21, back - front, tone.pale);
+    if (lod === 0) {
+      beam(out, 'trim', [balconyStart, floor + 0.7, front], [x1, floor + 0.7, front],
+        0.082, 0.105, tone.pale);
+    } else {
+      rail(out, [balconyStart, floor + 0.7, front], [x1, floor + 0.7, front], lod);
+      for (const x of [balconyStart, x1]) {
+        rail(out, [x, floor + 0.7, front], [x, floor + 0.7, back], Math.max(1, lod - 1));
+        B(out, 'trim', x, deck, front, 0.14, outer - deck, 0.14, tone.pale);
+      }
+    }
+  }
 }
 
 function lightTower(out, lod) {
@@ -370,6 +398,7 @@ function lightTower(out, lod) {
       [0.5, 11.27, 0.84, 1.1],
     ]),
     lod,
+    'towerSiding',
   );
   const deckRing = scaled(1.075);
   for (const f of sides(deckRing)) {
@@ -381,7 +410,25 @@ function lightTower(out, lod) {
         B(out, 'trim', x, 12.48, z, 0.13, 0.34, 0.135, tone.pale);
       }
   }
-  cap(out, 'roof', deckRing, 13.25, tone.roofEdge);
+  cap(out, 'trim', deckRing, 13.25, tone.roofEdge);
+  // The 2023 exterior photographs show an open, pale gallery above the tower cornice.
+  const gallery = scaled(1.047);
+  const top = 13.99;
+  const bottom = 13.34;
+  const balusters = [0, 3, 6, 10][lod];
+  for (const [index, a] of gallery.entries()) {
+    const b = gallery[(index + 1) % gallery.length];
+    beam(out, 'trim', [a[0], top, a[1]], [b[0], top, b[1]], 0.082, 0.105, tone.pale);
+    if (lod)
+      beam(out, 'trim', [a[0], bottom, a[1]], [b[0], bottom, b[1]], 0.066, 0.075, tone.pale);
+    B(out, 'trim', a[0], 13.25, a[1], 0.11, top - 13.25, 0.11, tone.pale);
+    for (let i = 1; i <= balusters; i++) {
+      const t = i / (balusters + 1);
+      const x = a[0] + t * (b[0] - a[0]);
+      const z = a[1] + t * (b[1] - a[1]);
+      B(out, 'trim', x, bottom, z, 0.055, top - bottom, 0.055, tone.pale);
+    }
+  }
   const n = 8,
     r = 0.86;
   const lantern = (i, y, radius = r) => [
@@ -402,7 +449,7 @@ function lightTower(out, lod) {
     );
     face(
       out,
-      'roof',
+      'trim',
       [
         lantern(i, 14.36, r + 0.14),
         lantern(j, 14.36, r + 0.14),
@@ -410,14 +457,14 @@ function lightTower(out, lod) {
         lantern(i, 14.82, 0.29),
       ],
       [0, 1, 0],
-      tone.roofEdge,
+      tone.dark,
     );
     face(
       out,
-      'roof',
+      'trim',
       [lantern(i, 14.82, 0.29), lantern(j, 14.82, 0.29), [center[0], towerTop, center[1]]],
       [0, 1, 0],
-      tone.roofEdge,
+      tone.dark,
     );
     if (lod) beam(out, 'trim', lantern(i, 13.25), lantern(i, 14.38), 0.055, 0.058, tone.dark);
   }
@@ -466,7 +513,7 @@ export const lightModel = {
     groundY: 0,
     terrain: { descriptor: 'terrain-review.terrain.json', heightmap: 'terrain-review.height.png' },
   },
-  embeddedCanonicalGraphs: ['wood_weatherboard', 'brick', 'slate', 'metal_painted'],
+  embeddedCanonicalGraphs: ['wood_weatherboard', 'wood_vertical', 'brick', 'shingle_cedar', 'metal_painted'],
   qaCameras: [
     { name: 'keeper-house-and-lantern-tower', position: [-20, 9.4, 25], lookAt: [-0.6, 6.2, 1] },
     { name: 'front-porch-and-stair-rail', position: [11, 4.8, 20], lookAt: [1, 3.1, 7.6] },
