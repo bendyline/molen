@@ -1,3 +1,20 @@
+## @bendyline/molen-worldgen [0.0.27](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen@0.0.26...@bendyline/molen-worldgen@0.0.27) (2026-12-19)
+
+### Bug Fixes
+
+* Add forward-compatible pack content loading ([ed277b4](https://github.com/bendyline/molen/commit/ed277b409a50454bda9e3000c0f306960a6c74e1))
+* Content fixes and updates ([014094a](https://github.com/bendyline/molen/commit/014094abb32fc3f25149ecd6aaa1b258f58970d1))
+* Content updates ([35edfe9](https://github.com/bendyline/molen/commit/35edfe94e1991f6e8f7551460c9c6cc5ad79b669))
+* More model updates ([637c8c7](https://github.com/bendyline/molen/commit/637c8c79164b83cb8f31b5f253d65305569eb34f))
+
+
+### Dependencies
+
+* **@bendyline/molen-kernel:** upgraded to 0.0.20
+* **@bendyline/molen-materials:** upgraded to 0.0.19
+* **@bendyline/molen-schema:** upgraded to 0.0.18
+* **@bendyline/molen-client:** upgraded to 0.0.27
+
 ## @bendyline/molen-worldgen [0.0.26](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen@0.0.25...@bendyline/molen-worldgen@0.0.26) (2026-12-17)
 
 ### Bug Fixes

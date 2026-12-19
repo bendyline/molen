@@ -1,3 +1,19 @@
+## @bendyline/molen-ambient [0.0.29](https://github.com/bendyline/molen/compare/@bendyline/molen-ambient@0.0.28...@bendyline/molen-ambient@0.0.29) (2026-12-19)
+
+### Bug Fixes
+
+* Add forward-compatible pack content loading ([ed277b4](https://github.com/bendyline/molen/commit/ed277b409a50454bda9e3000c0f306960a6c74e1))
+* Content fixes and updates ([014094a](https://github.com/bendyline/molen/commit/014094abb32fc3f25149ecd6aaa1b258f58970d1))
+
+
+### Dependencies
+
+* **@bendyline/molen-figures:** upgraded to 0.0.27
+* **@bendyline/molen-kernel:** upgraded to 0.0.20
+* **@bendyline/molen-schema:** upgraded to 0.0.18
+* **@bendyline/molen-terrain:** upgraded to 0.0.28
+* **@bendyline/molen-client:** upgraded to 0.0.27
+
 ## @bendyline/molen-ambient [0.0.28](https://github.com/bendyline/molen/compare/@bendyline/molen-ambient@0.0.27...@bendyline/molen-ambient@0.0.28) (2026-12-17)
 
 

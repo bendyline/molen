@@ -1,3 +1,14 @@
+## @bendyline/molen-materials [0.0.19](https://github.com/bendyline/molen/compare/@bendyline/molen-materials@0.0.18...@bendyline/molen-materials@0.0.19) (2026-12-19)
+
+### Bug Fixes
+
+* Add forward-compatible pack content loading ([ed277b4](https://github.com/bendyline/molen/commit/ed277b409a50454bda9e3000c0f306960a6c74e1))
+
+
+### Dependencies
+
+* **@bendyline/molen-schema:** upgraded to 0.0.18
+
 ## @bendyline/molen-materials [0.0.18](https://github.com/bendyline/molen/compare/@bendyline/molen-materials@0.0.17...@bendyline/molen-materials@0.0.18) (2026-12-17)
 
 

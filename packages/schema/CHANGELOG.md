@@ -1,3 +1,10 @@
+## @bendyline/molen-schema [0.0.18](https://github.com/bendyline/molen/compare/@bendyline/molen-schema@0.0.17...@bendyline/molen-schema@0.0.18) (2026-12-19)
+
+### Bug Fixes
+
+* Add forward-compatible pack content loading ([ed277b4](https://github.com/bendyline/molen/commit/ed277b409a50454bda9e3000c0f306960a6c74e1))
+* Content updates ([35edfe9](https://github.com/bendyline/molen/commit/35edfe94e1991f6e8f7551460c9c6cc5ad79b669))
+
 ## @bendyline/molen-schema [0.0.17](https://github.com/bendyline/molen/compare/@bendyline/molen-schema@0.0.16...@bendyline/molen-schema@0.0.17) (2026-12-17)
 
 ### Bug Fixes
