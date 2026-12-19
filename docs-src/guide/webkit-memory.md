@@ -118,7 +118,7 @@ options win over its defaults.
 | --- | --- | --- | --- |
 | Workers | One per role (six roles) | Every role in one worker, when the host offers `workers.shared` | Generation runs on one thread |
 | `memoryBudget` | 192 to 2,048 MiB by device | 128 MiB | Less ground kept out of sight |
-| `maxQualityLevel` | 3 (Balanced) | 2 (Medium) | — |
+| `maxQualityLevel` | 4 (High) on a desktop, 3 (Balanced) on touch | 2 (Medium) | — |
 | Tile and layer loads in flight | 12 and 24 | 4 and 6 | Slower arrival |
 | Queued and reserved bytes | No additional throttle | Layer starts taper to one per lane at the smaller of 4 MiB and one sixteenth of the budget | Running jobs can exceed this threshold |
 | Future terrain | Route and track predictions have separate limits | 4 to 16 tiles shared, route first. Hidden forecasts yield the last quarter of the resident byte limit to view changes | A turn can require fresh work |
@@ -138,6 +138,53 @@ options win over its defaults.
 | Sun shadow map reserved at mount (WebGPU) | 4,096², at Balanced and above | 2,048² (32 MiB), Medium's | Kept for good: no finer shadows than it, whatever quality is set later |
 | `releaseUploadedGeometry` | Off | On (WebGL) | A lost graphics context is rebuilt, not restored |
 | Page work per frame (`earthLowMemoryAdmission`) | 2 to 4 ms, and 8 ms with 16 MiB while a view arrives | 12% of the frame: 2 ms at 60 frames a second, to 6 ms at 20 | Slower arrival |
+
+### A view at rest sharpens into what is left
+
+The lowest level bounds its ground by a count, 16 tiles, and walking and driving need it that low:
+their own street refines to the finest level, and 16 tiles of a city fill a phone's budget. An
+orbiting view from a kilometer or two up spends the same 16 on ground a level or two coarser, so
+Seattle was a blur of streets in 21 MiB of the 64 that Qualla gives a phone.
+
+`createEarthRestDetail` (`packages/earth/src/client/rest-detail.ts`) lets such a view have more: 20
+tiles and then 24, refined to 7 pixels of error rather than 10. In the low-memory profile only, at
+the lowest level of `'auto'`, it takes a step when
+
+- the view orbits, is on show (not covered by its host, not playing a staged sequence) and has no
+  mode to enter;
+- the camera has been still, with nothing loading, for 0.7 s;
+- what is on show is under 55% of `memoryBudget`.
+
+So the first picture comes as soon as it did, and the ground nearest the camera sharpens after it.
+A step is given up as soon as what is on show passes the budget, moving or not, and is not tried
+again until the camera is three orbit ranges away. Leaving orbit gives up both. A fixed quality
+never moves.
+
+In desktop WebKit with a phone's screen and the low-memory profile, on a 64 MiB budget:
+
+| Orbiting, at rest | Curtain up | Ground on show (MiB) | WebGL (MiB) |
+| --- | --- | --- | --- |
+| Seattle | 8.7 s, with or without | 21 to 24, then 33, then 44 about 20 s in | 43, then 72 |
+| Lisbon | 8.7 s | 33, then 36 | 56 |
+| Rome | 8.7 s | 28, then 48 | 85 |
+| Prague | — | 35, then 43 | 73 |
+| Sydney, Tokyo, Boston | 11.6 s (Tokyo) | 35 to 41, no step | 60 to 76 |
+| London, Paris, Manhattan | — | 46 to 57, no step | 80 to 90 |
+| Hong Kong | — | 76 to 97, no step | 103 to 137 |
+
+One step added up to 80%. With the limit at 60% Sydney took a step at 37 MiB, passed the budget and
+gave it back, so the city sharpened and then blurred again.
+
+The page itself measured 850 to 1,000 MB over Seattle either way, and three camera tours with the
+rule (medians 928 to 1,442 MB) and three without (878 to 1,467) cannot be told apart: one run
+differs from the next by more than the rule adds. A tour hardly rests, and had the same ground on show.
+From a sharpened Seattle, flying went back to 17 to 34 MiB of ground and walking to its usual 75.
+None of this has been measured on a phone yet.
+
+Both limits have to move: 24 tiles at 10 pixels, or 16 at 5, select the same ground as before,
+because a tenth of the count (three at least) is held back from new refinements. A fixed 24 tiles at
+7 pixels for every view was tried and dropped: it took a flight over Seattle from 39 to 96 MiB of
+ground and an orbit over Tokyo from 41 to 88, and kept the curtain down for 3 to 11 seconds longer.
 
 ### Recovering detail without reloading a tile
 

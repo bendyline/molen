@@ -5705,6 +5705,187 @@ describe('terrain work at speed', () => {
   });
 });
 
+describe('focus: finishing the ground around the camera first', () => {
+  const NEAR = ['2/0/0', '2/0/1', '2/1/0', '2/1/1'];
+
+  /** Sixteen finest tiles, four of them within 3 units of the camera; buildings wait to be told. */
+  function rig(
+    options: Partial<Parameters<typeof createTerrainPyramidStream>[2]> = {},
+    load?: (address: TerrainPyramidTileAddress) => Promise<Heightfield>,
+    focus: { radius: number } | null = { radius: 3 },
+  ) {
+    const d = descriptor();
+    const buildings = new Map<string, (object: THREE.Object3D | undefined) => void>();
+    const covers: string[] = [];
+    const stream = createTerrainPyramidStream(
+      d,
+      { load: load ?? (async (address) => flatTile(d, address)) },
+      {
+        initialView: VIEW,
+        maxScreenSpaceError: 1,
+        viewDistance: 100,
+        maxSelectedTiles: 32,
+        maxResidentTiles: 64,
+        maxConcurrentLoads: 32,
+        maxConcurrentLayerLoads: 32,
+        independentLayers: ['classification'],
+        ...(focus === null ? {} : { focus }),
+        layers: [
+          {
+            id: 'cover',
+            category: 'classification',
+            async createTile({ address }) {
+              covers.push(terrainPyramidTileKey(address));
+              return new THREE.Group();
+            },
+          },
+          {
+            id: 'buildings',
+            category: 'human-feature',
+            createTile: ({ address }) =>
+              new Promise<THREE.Object3D | undefined>((resolve) =>
+                buildings.set(terrainPyramidTileKey(address), resolve),
+              ),
+          },
+        ],
+        ...options,
+      },
+    );
+    return { stream, buildings, covers };
+  }
+
+  it('starts distant buildings only once those around the camera are done, and colors the distance meanwhile', async () => {
+    const { stream, buildings, covers } = rig();
+    try {
+      await expect.poll(() => [...buildings.keys()].sort()).toEqual(NEAR);
+      // Land cover, an independent layer, is built for everything selected, and no stand-in.
+      await expect.poll(() => covers.length).toBe(16);
+      expect(covers.every((key) => key.startsWith('2/'))).toBe(true);
+      let idle = false;
+      void stream.whenIdle().then(() => {
+        idle = true;
+      });
+      for (const key of NEAR.slice(1)) buildings.get(key)?.(new THREE.Group());
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      expect(buildings.size).toBe(4);
+      expect(stream.viewCoverage([3])[0]).toMatchObject({ tiles: 4, complete: 3 });
+      buildings.get('2/0/0')?.(new THREE.Group());
+      // The rest follows with the focus still set, and the view is idle only after it.
+      await expect.poll(() => buildings.size).toBe(16);
+      expect(stream.viewCoverage([3])[0]).toMatchObject({ tiles: 4, complete: 4 });
+      expect(idle).toBe(false);
+      for (const resolve of buildings.values()) resolve(new THREE.Group());
+      await stream.whenIdle();
+      expect(stream.viewCoverage([3]).every((band) => band.complete === band.tiles)).toBe(true);
+    } finally {
+      stream.dispose();
+    }
+  });
+
+  it('shows finished ground while a distant tile still has no heights', async () => {
+    const d = descriptor();
+    // Neither the far tile nor any level between it and the root, which then stands in for it.
+    const late = (address: TerrainPyramidTileAddress): Promise<Heightfield> =>
+      address.level === 1 || (address.level === 2 && address.x === 3 && address.z === 3)
+        ? new Promise(() => {})
+        : Promise.resolve(flatTile(d, address));
+    for (const focus of [{ radius: 3 }, null]) {
+      const { stream, buildings } = rig({}, late, focus);
+      try {
+        await expect.poll(() => NEAR.every((key) => buildings.has(key))).toBe(true);
+        for (const key of NEAR) buildings.get(key)?.(new THREE.Group());
+        const near = () => stream.viewCoverage([3])[0]?.complete;
+        if (focus !== null) await expect.poll(near).toBe(4);
+        else {
+          // On show, the ancestor standing in for the missing tile keeps covering the others.
+          await new Promise((resolve) => setTimeout(resolve, 20));
+          expect(near()).toBe(0);
+        }
+      } finally {
+        stream.dispose();
+      }
+    }
+  });
+
+  it('does not wait for a layer that fails', async () => {
+    const { stream, buildings } = rig({
+      maxRetries: 0,
+      failedRetryDelayMs: 60_000,
+      onError: () => {},
+    });
+    try {
+      await expect.poll(() => buildings.size).toBe(4);
+      for (const key of NEAR.slice(1)) buildings.get(key)?.(new THREE.Group());
+      buildings.get('2/0/0')?.({
+        get traverse(): never {
+          throw new Error('broken tile');
+        },
+      } as unknown as THREE.Object3D);
+      await expect.poll(() => buildings.size).toBe(16);
+    } finally {
+      stream.dispose();
+    }
+  });
+
+  it('fills the whole view again when cleared, and refuses a radius that is not one', async () => {
+    const { stream, buildings } = rig();
+    try {
+      await expect.poll(() => buildings.size).toBe(4);
+      stream.setFocus(undefined);
+      await expect.poll(() => buildings.size).toBe(16);
+      expect(() => stream.setFocus({ radius: 0 })).toThrow(/focus radius/);
+      expect(() => rig({}, undefined, { radius: Number.NaN })).toThrow(/focus radius/);
+    } finally {
+      stream.dispose();
+    }
+  });
+
+  it('chooses tiles for where the camera is, not for how it got there', async () => {
+    const d = descriptor({ rootSize: 4096, maxLevel: 6 });
+    const view = (x: number, y: number) => ({
+      position: [x, y, 2048] as [number, number, number],
+      verticalFov: Math.PI / 3,
+      viewportHeight: 800,
+    });
+    const settings = {
+      maxScreenSpaceError: 8,
+      viewDistance: 6_000,
+      maxSelectedTiles: 24,
+      hysteresis: 0.25,
+      refinementReserve: 0.1,
+    };
+    let now = 0;
+    const chosen = (focus: { radius: number } | undefined): string[] => {
+      const stream = createTerrainPyramidStream(
+        d,
+        { load: () => new Promise(() => {}) },
+        {
+          ...settings,
+          initialView: view(1248, 900),
+          maxResidentTiles: 256,
+          maxConcurrentLoads: 4,
+          now: () => now,
+          ...(focus ? { focus } : {}),
+        },
+      );
+      // A camera being put in place: a quick slide, read as travel.
+      for (let x = 1348; x <= 2048; x += 100) {
+        now += 100;
+        stream.update(view(x, 900));
+      }
+      const { selected, speedLevel } = stream.stats();
+      const coverage = stream.viewCoverage([600])[0]?.tiles;
+      stream.dispose();
+      return [String(selected), String(speedLevel), String(coverage)];
+    };
+    const fresh = selectTerrainPyramidTiles(d, view(2048, 900), settings).tiles;
+    const focused = chosen({ radius: 600 });
+    expect(focused[0]).toBe(String(fresh.length));
+    expect(focused[1]).toBe('6');
+    expect(chosen(undefined)[1]).not.toBe('6');
+  });
+});
+
 describe('refreshing resident layers', () => {
   // The root and its four children. A descent leaves the children on screen with the root
   // resident behind them, hidden: both states a refresh has to deal with.

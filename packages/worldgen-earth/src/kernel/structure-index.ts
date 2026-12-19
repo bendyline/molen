@@ -5,7 +5,11 @@ import {
   type ModelNight,
   matchesWhen,
 } from '@bendyline/molen-worldgen/kernel';
-import { MAX_STRUCTURE_GROUND_OUTLINES, validGroundOutline } from './ground-cutout';
+import {
+  MAX_STRUCTURE_GROUND_OUTLINES,
+  MAX_STRUCTURE_NEIGHBOR_AREAS,
+  validGroundOutline,
+} from './ground-cutout';
 import { projectWgs84 } from './projection';
 import { createRegionResolver, regionStyleRules } from './region';
 import type { RegionAtlasDoc } from './region-atlas-types';
@@ -113,6 +117,18 @@ export interface StructurePlacement {
     minimumCoverage?: number;
     basis?: string;
   };
+  /**
+   * Storeys (and use) of the mapped buildings round this landmark that the map does not measure,
+   * by area in native model X/Z metres. Measured buildings keep their own.
+   */
+  neighborBuildings?: {
+    outline: [number, number][];
+    /** Storeys of a building mostly in this area that the map gives no height or storeys. */
+    levels?: number;
+    /** Its use, in the map's own terms (`house`, `temple`), where the map gives none. */
+    use?: string;
+    basis?: string;
+  }[];
   /** Exact map transportation IDs that run at grade through an authored structure. */
   surfacePassageIds?: number[];
   /** Replace only native water in these model-local X/Z polygons while the model is resident. */
@@ -436,6 +452,26 @@ export function createStructureIndex(doc: StructureCatalogDoc): StructureIndex {
             ))))
     )
       throw new Error(`invalid ground cutout ${entry.id}`);
+    if (
+      entry.neighborBuildings !== undefined &&
+      (!entry.bounds ||
+        !Array.isArray(entry.neighborBuildings) ||
+        entry.neighborBuildings.length < 1 ||
+        entry.neighborBuildings.length > MAX_STRUCTURE_NEIGHBOR_AREAS ||
+        entry.neighborBuildings.some(
+          (area) =>
+            (evidence && !area.basis?.trim()) ||
+            (area.levels === undefined && area.use === undefined) ||
+            (area.levels !== undefined &&
+              (!Number.isInteger(area.levels) || area.levels < 1 || area.levels > 200)) ||
+            (area.use !== undefined && !/^[a-z][a-z0-9_]{0,39}$/.test(area.use)) ||
+            area.outline.length < 3 ||
+            area.outline.length > 512 ||
+            area.outline.some((p) => p.length !== 2 || p.some((v) => !Number.isFinite(v))) ||
+            !validGroundOutline(area.outline),
+        ))
+    )
+      throw new Error(`invalid neighbor buildings ${entry.id}`);
     if (
       entry.buildingCutout &&
       (!entry.bounds ||

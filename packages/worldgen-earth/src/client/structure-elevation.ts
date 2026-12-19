@@ -2,6 +2,20 @@ import type { TerrainPyramidTileLayerContext } from '@bendyline/molen-terrain/cl
 import { wgs84ToWorld, worldToWgs84 } from '@bendyline/molen-terrain/kernel';
 import type { StructurePlacement } from '../kernel/structure-index';
 
+/**
+ * The level a tile counts as when a placement's `minLevel` is read: its own, and one more on the
+ * pyramid's finest level. A model authored for a pyramid one level deeper than the package's is then
+ * drawn on the finest tiles there are; without it, a package that ends at 15 never drew the 1,730
+ * landmarks that ask for 16. Only one level: a coarse package's wide tiles must not take on every
+ * close-range model in a city.
+ */
+export function structureLevel(
+  context: Pick<TerrainPyramidTileLayerContext, 'address' | 'pyramid'>,
+): number {
+  const { level } = context.address;
+  return level >= context.pyramid.maxLevel ? level + 1 : level;
+}
+
 /** Heights use the same metres and vertical reference as the host's terrain geometry. */
 export type StructureTerrainSampler = (
   coordinate: readonly [longitude: number, latitude: number],
@@ -56,9 +70,13 @@ export async function resolveStructureElevation(
       // Every clipped piece uses the same source grid, regardless of its own tile or level.
       height = await context.sampleSourceHeight?.(x, z);
     } else {
-      if (x < ox || z < oz || x > ox + context.tileSize || z > oz + context.tileSize)
-        return undefined;
-      height = context.heightfield.sampleHeight(x, z);
+      // A reference in a neighboring tile is read from the source, as an extended placement's is.
+      // Left out, the landmark was drawn on coarse tiles and vanished on the fine ones nearby
+      // (Windsor Castle, Angkor Wat), where the point and the model fall on two sides of an edge.
+      height =
+        x < ox || z < oz || x > ox + context.tileSize || z > oz + context.tileSize
+          ? await context.sampleSourceHeight?.(x, z)
+          : context.heightfield.sampleHeight(x, z);
     }
   }
   if (context.signal.aborted || height === undefined) return undefined;

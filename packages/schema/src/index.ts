@@ -321,6 +321,11 @@ export type {
   TypesDoc,
   Vec3,
 } from './types';
+export {
+  parseIgnoringUnknownKeys,
+  removeUnknownKeys,
+  safeParseIgnoringUnknownKeys,
+} from './unknown-keys';
 export type { VehicleInteriorBinding, VehicleInteriorSpec } from './vehicle-interior';
 export { vehicleInteriorSchema } from './vehicle-interior';
 export type {

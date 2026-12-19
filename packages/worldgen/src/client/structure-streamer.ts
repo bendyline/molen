@@ -827,6 +827,17 @@ export class StructureLodStreamer implements StructureModelSource {
     this.pump();
   }
 
+  /**
+   * Models loading or waiting to load within `radius` of the view. A host lifting a cover waits
+   * for these; `stats` counts every load, down to a chapel across the city.
+   */
+  pendingNear(radius: number): number {
+    let pending = 0;
+    for (const { slot } of this.requests.values()) if (this.distance(slot) < radius) pending++;
+    for (const { slot } of this.queue) if (this.distance(slot) < radius) pending++;
+    return pending;
+  }
+
   stats(): StructureStreamingStats {
     const reserved = this.reservations();
     const levels: Record<string, number> = {};

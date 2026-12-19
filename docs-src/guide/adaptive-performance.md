@@ -26,7 +26,10 @@ stream's `thrashedTiles`) are what turning over one place does, three full turns
 Seattle rebuilt two fifths of their tiles that way with the near ground at its selected detail
 throughout, and a level given up for it took the city off the screen to save worker time.
 `upgradeWorkFraction` (default 0.9) is the share of the target that measured frame work must
-stay under before a step up.
+stay under before a step up. A host whose next level costs far more than the one it leaves can
+name what it expects (`upgradeCost` in each sample, multiples of the measured CPU and GPU work):
+the step is then predicted rather than probed. It needs both measurements, and each, multiplied,
+must fit that share.
 While content streams, slow frames lower detail only when the measured CPU/GPU frame work is itself
 heavy: streaming work runs outside the frame, and a lower tier would restart it. After a memory
 step, the controller lets that step's lower-detail replacements load (up to the recovery delay)
@@ -62,16 +65,33 @@ So neither moves once it is under way.
 Medium at 4 GiB, otherwise Balanced) and keeps that tier: no frame rate lowers it, nothing about
 the stream does, and nothing raises it. A device the guess is wrong for has the quality menu: a
 manual preset is a tier by choice, and choosing Auto again makes the guess afresh. High is a
-manual preset (Ultra, whose view alone holds most of the terrain cache, is reached only with
-`?tier=5`); `?tier=N` holds one tier outright.
+manual preset, the High tier (Ultra, whose view alone holds most of the terrain cache, is reached
+only with `?tier=5`); `?tier=N` holds one tier outright.
 
 **The Earth view** (`quality: 'auto'`) starts at the same guess, no higher than
-`maxQualityLevel` (default 3, Balanced), and calibrates at the beginning: for the first seconds
+`maxQualityLevel` (default 4, High; 3, Balanced, on a touch device and 2, Medium, in the low-memory
+profile), and calibrates at the beginning: for the first seconds
 after its first view has settled it runs the controller with its quick recovery and cooldown
 (`EARTH_CALIBRATION_QUALITY`: down after 2.5 s of overload, not one burst of streaming as a
 takeoff reveals the view), so a slow device settles on what it can draw. Once a level has held for
 `EARTH_QUALITY_CALIBRATION_MS` (12 s) that is the level for the session, and the controller is not
 asked again (`stats().qualityCalibrating` turns false). `setQuality('auto')` starts over.
+
+**High has to be earned.** A desktop starts at Balanced, and the step from there doubles the pixels
+of a large screen and builds every town tile again at the high preset, so it is predicted
+(`earthUpgradeCost`): the main thread's work and the GPU's, each times what High is expected to cost
+on this screen, must fit 15 ms for `EARTH_UPGRADE_DELAY_MS` (5 s). Probed the way smaller steps are,
+an integrated graphics chip using 14 of its 16.7 ms would climb, fail and rebuild the town twice in
+front of the viewer. Without GPU timing (WebKit, Firefox) there is nothing to predict from and Auto
+stays at Balanced, as it does where High's ground would not fit the memory budget. Auto never
+chooses Ultra.
+
+The frames right after the step are its rebuild, not its cost: the controller counts them as settling
+until the stream is idle (30 s at most). Judged by them, a card with room for High went up, down six
+seconds later and up again.
+
+Until December 2026 Auto stopped at Balanced everywhere, and the fixed `'high'` was the Ultra tier
+at the device's own ratio, so a fast desktop card had a choice between too little and too much.
 
 Calibration moves two levels differently. The level the view is *drawn* at
 (`stats().qualityLevel`: resolution, shadows, clouds, ambient life, how soon a model hands over
@@ -115,8 +135,13 @@ ultrawide displays. CPU caches and resident geometry have separate limits:
 | Low | 700,000 | 7 px | 24 | 144 MiB | 32 MiB |
 | Medium | 1,100,000 | 5 px | 40 | 208 MiB | 48 MiB |
 | Balanced | 1,800,000 | 3.5 px | 64 | 288 MiB | 64 MiB |
-| High | 2,800,000 | 2.4 px | 96 | 400 MiB | 96 MiB |
+| High | 3,700,000 | 2.4 px | 96 | 400 MiB | 96 MiB |
 | Ultra | 4,000,000 | 1.75 px | 128 | 544 MiB | 128 MiB |
+
+Earth view's fixed `'high'` is the High row: its ground, clouds, traffic and lamps, and at most its
+pixels (2560 x 1440: a 1440p screen at its own ratio, a 4K one at two thirds). `'ultra'` is the Ultra
+row with finer models, at every pixel of the device. `'balanced'` and `'economy'` stream their
+terrain presets within High's pixel limit, so no lower choice draws more pixels than a higher one.
 
 Those are each tier's own limits. Hosts pass them through `earthTerrainBudget` and
 `earthWorldgenCacheBytes`, which raise the resident limits to the device's memory budget and the

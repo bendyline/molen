@@ -1,5 +1,6 @@
 import { hashJson } from '@bendyline/molen-kernel/determinism';
 import type { JsonValue } from '@bendyline/molen-schema';
+import { parseIgnoringUnknownKeys } from '@bendyline/molen-schema';
 import { landmarkCatalogSchema, landmarkSchema } from './landmark-docs';
 import type {
   LandmarkCatalogDoc,
@@ -32,7 +33,7 @@ export interface LandmarkLibrary {
 
 /** Validate landmark documents and derive what the generators read from them. */
 export function createLandmarkLibrary(docs: LandmarkDocs): LandmarkLibrary {
-  const catalog = landmarkCatalogSchema.parse(docs.catalog);
+  const catalog = parseIgnoringUnknownKeys(landmarkCatalogSchema, docs.catalog);
   for (const key of Object.keys(docs.models)) {
     if (!Object.hasOwn(catalog.models, key)) {
       throw new Error(`landmark model "${key}" is not listed in the landmark catalog`);
@@ -44,7 +45,7 @@ export function createLandmarkLibrary(docs: LandmarkDocs): LandmarkLibrary {
       throw new Error(`the landmark catalog lists "${key}" but no document was given for it`);
     }
     const raw = docs.models[key];
-    const doc = landmarkSchema.parse(raw);
+    const doc = parseIgnoringUnknownKeys(landmarkSchema, raw);
     if (doc.id !== key) throw new Error(`landmark catalog key ${key} does not match ${doc.id}`);
     if (doc.generator === 'sign' && !key.startsWith('sign.')) {
       throw new Error(`sign model id must start with sign.: ${key}`);

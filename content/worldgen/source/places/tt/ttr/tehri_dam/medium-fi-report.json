@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.tehri_dam",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.tehri_dam",
-    "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12"
+    "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d"
   },
-  "sourceHash": "sha256:f869d82a7ed4dcc935c51f22aabdb0e066018181e18e15b7ddb524f7e6f19f05",
-  "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:5bfb3570cadf4cf22661dd7e2c3751973de0d737f8694e30b8304aa8e70ceb9d",
+  "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:0a8405d02884e227bfa60b894794dd5715a9c641fb81c14617c573e94a640508",
-      "bytes": 79356,
-      "gzipBytes": 17844,
+      "hash": "sha256:4534b6c5264848e58b603f15cd1cbf3ca7979b033e479cfd32bafa3f29c15329",
+      "bytes": 79208,
+      "gzipBytes": 17774,
       "triangles": 966,
-      "cpuBytes": 73224,
-      "gpuBytes": 73224,
+      "cpuBytes": 73080,
+      "gpuBytes": 73080,
       "errorMeters": 1.5,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:55f212cd4e6186cd141bd7d24335dd7b54ba04a68a7b6aa85a53e0bbdfed92bc",
-      "bytes": 219156,
-      "gzipBytes": 42932,
+      "hash": "sha256:4a546e19c0e8b1faea8dbb1213df9b210dee7e8d8a01c8eeff1844f9056895f4",
+      "bytes": 219012,
+      "gzipBytes": 42837,
       "triangles": 2800,
-      "cpuBytes": 211812,
-      "gpuBytes": 211812,
+      "cpuBytes": 211668,
+      "gpuBytes": 211668,
       "errorMeters": 0.6,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:613fc68d07d5589f138b5f9cf6bd7ae24c0afba5883a5e01bfe4667613d239f9",
-      "bytes": 354212,
-      "gzipBytes": 70185,
+      "hash": "sha256:8c7672e109c4fa156636d8ea23eda4a91b801e9ccfdf58b5deaa198463bf3ae5",
+      "bytes": 353924,
+      "gzipBytes": 70139,
       "triangles": 4678,
-      "cpuBytes": 346848,
-      "gpuBytes": 346848,
+      "cpuBytes": 346560,
+      "gpuBytes": 346560,
       "errorMeters": 0.16,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:5118061edc63e08db7273967107a63fc0c174f98bb6fc473d62648720088320f",
-      "bytes": 508128,
-      "gzipBytes": 101833,
+      "hash": "sha256:971c5252b6defa618582f4143e721d3c704c31d6491f7af71d9dd4f05ca49c51",
+      "bytes": 507840,
+      "gzipBytes": 101832,
       "triangles": 6858,
-      "cpuBytes": 500760,
-      "gpuBytes": 500760,
+      "cpuBytes": 500472,
+      "gpuBytes": 500472,
       "errorMeters": 0,
       "drawCalls": 6
     }
@@ -97,11 +104,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:1a46b761a55c8a72f2406c4bfceacc03071500170e9e9b36fd4d076e836539b0",
+      "hash": "sha256:e2ad1dcee12769e84e693f084d3d0605e9106de3741677a76212656051c3cd54",
       "state": {
         "assetId": "molen.worldgen.structure.tehri_dam",
-        "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-        "lodHash": "sha256:5118061edc63e08db7273967107a63fc0c174f98bb6fc473d62648720088320f",
+        "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+        "lodHash": "sha256:971c5252b6defa618582f4143e721d3c704c31d6491f7af71d9dd4f05ca49c51",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -114,14 +121,14 @@
           "heightmap": "content/worldgen/source/places/tt/ttr/tehri_dam/terrain-review.height.png"
         },
         "position": [
-          15.145200000000003,
+          47.1825,
           37.468,
-          2.869500000000002
+          9.875200000000007
         ],
         "lookAt": [
-          -32.8548,
+          -0.8175,
           22.468,
-          -80.1305
+          -73.1248
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -133,17 +140,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8175,
+          11.468,
+          -73.1248
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:469c52d86cf529110d7893062ce2294e711c0c88a4ee91ca3771f34a3d7be580",
+      "hash": "sha256:6184e2f7e8a3eedc28b34030dd3927b3ee8fb3578fd224d22ad5a01ea42a7b33",
       "state": {
         "assetId": "molen.worldgen.structure.tehri_dam",
-        "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-        "lodHash": "sha256:5118061edc63e08db7273967107a63fc0c174f98bb6fc473d62648720088320f",
+        "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+        "lodHash": "sha256:971c5252b6defa618582f4143e721d3c704c31d6491f7af71d9dd4f05ca49c51",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -156,14 +171,14 @@
           "heightmap": "content/worldgen/source/places/tt/ttr/tehri_dam/terrain-review.height.png"
         },
         "position": [
-          15.145200000000003,
+          47.1825,
           37.468,
-          2.869500000000002
+          9.875200000000007
         ],
         "lookAt": [
-          -32.8548,
+          -0.8175,
           22.468,
-          -80.1305
+          -73.1248
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -175,17 +190,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8175,
+          11.468,
+          -73.1248
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:ef84c05c8bc00ad7787dedae5609432d4aa7e99b0f1bcb04b9ab95806b8ecd4d",
+      "hash": "sha256:112eaa7ce88b26603f870d6d272e19950ff1f16984f1eb80b99878aa245e2868",
       "state": {
         "assetId": "molen.worldgen.structure.tehri_dam",
-        "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-        "lodHash": "sha256:5118061edc63e08db7273967107a63fc0c174f98bb6fc473d62648720088320f",
+        "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+        "lodHash": "sha256:971c5252b6defa618582f4143e721d3c704c31d6491f7af71d9dd4f05ca49c51",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -198,14 +221,14 @@
           "heightmap": "content/worldgen/source/places/tt/ttr/tehri_dam/terrain-review.height.png"
         },
         "position": [
-          15.145200000000003,
+          47.1825,
           37.468,
-          2.869500000000002
+          9.875200000000007
         ],
         "lookAt": [
-          -32.8548,
+          -0.8175,
           22.468,
-          -80.1305
+          -73.1248
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -217,17 +240,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8175,
+          11.468,
+          -73.1248
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:264188624f8fedfaea04441394548eef6a0253249de86640ef2aee4aef19c570",
+      "hash": "sha256:43bca84eafa0a7731d681bda9211ff92240c84ada0e72b31402ee8e866fe06da",
       "state": {
         "assetId": "molen.worldgen.structure.tehri_dam",
-        "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-        "lodHash": "sha256:5118061edc63e08db7273967107a63fc0c174f98bb6fc473d62648720088320f",
+        "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+        "lodHash": "sha256:971c5252b6defa618582f4143e721d3c704c31d6491f7af71d9dd4f05ca49c51",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -240,14 +271,14 @@
           "heightmap": "content/worldgen/source/places/tt/ttr/tehri_dam/terrain-review.height.png"
         },
         "position": [
-          15.145200000000003,
+          47.1825,
           37.468,
-          2.869500000000002
+          9.875200000000007
         ],
         "lookAt": [
-          -32.8548,
+          -0.8175,
           22.468,
-          -80.1305
+          -73.1248
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -259,17 +290,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8175,
+          11.468,
+          -73.1248
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:67675f767dee2ab73076507ac8a92b4d1cb902e7830702cb1f41867bedd5b0a2",
+      "hash": "sha256:f09317f05a8e0c6bf7e4c38e286a3eec9b8a782d7ee83b73f4da3b9eb1a55819",
       "state": {
         "assetId": "molen.worldgen.structure.tehri_dam",
-        "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-        "lodHash": "sha256:55f212cd4e6186cd141bd7d24335dd7b54ba04a68a7b6aa85a53e0bbdfed92bc",
+        "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+        "lodHash": "sha256:4a546e19c0e8b1faea8dbb1213df9b210dee7e8d8a01c8eeff1844f9056895f4",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -282,14 +321,14 @@
           "heightmap": "content/worldgen/source/places/tt/ttr/tehri_dam/terrain-review.height.png"
         },
         "position": [
-          64.1452,
+          96.1825,
           73.468,
-          87.8695
+          94.8752
         ],
         "lookAt": [
-          -32.8548,
+          -0.8175,
           22.468,
-          -80.1305
+          -73.1248
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -301,17 +340,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8175,
+          11.468,
+          -73.1248
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:ce1164d840eea78a9245fb2436f422bff05f2400e95396927e86f69d2654221a",
+      "hash": "sha256:958ef860422e689c66a6ed9e3a6c45430d2f051358e16dca9c9a487416d18739",
       "state": {
         "assetId": "molen.worldgen.structure.tehri_dam",
-        "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-        "lodHash": "sha256:55f212cd4e6186cd141bd7d24335dd7b54ba04a68a7b6aa85a53e0bbdfed92bc",
+        "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+        "lodHash": "sha256:4a546e19c0e8b1faea8dbb1213df9b210dee7e8d8a01c8eeff1844f9056895f4",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -324,14 +371,14 @@
           "heightmap": "content/worldgen/source/places/tt/ttr/tehri_dam/terrain-review.height.png"
         },
         "position": [
-          64.1452,
+          96.1825,
           73.468,
-          87.8695
+          94.8752
         ],
         "lookAt": [
-          -32.8548,
+          -0.8175,
           22.468,
-          -80.1305
+          -73.1248
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -343,17 +390,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8175,
+          11.468,
+          -73.1248
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:17a89576d04f5d1d8e7f3a2c9a27d48bc1ff8a61ac9c35c5bd070e4aebafc147",
+      "hash": "sha256:d88b04abcab8a7ebc05b2f5f6d869a142d55d7c4370f0455f81ee62fb784b66d",
       "state": {
         "assetId": "molen.worldgen.structure.tehri_dam",
-        "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-        "lodHash": "sha256:55f212cd4e6186cd141bd7d24335dd7b54ba04a68a7b6aa85a53e0bbdfed92bc",
+        "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+        "lodHash": "sha256:4a546e19c0e8b1faea8dbb1213df9b210dee7e8d8a01c8eeff1844f9056895f4",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -366,14 +421,14 @@
           "heightmap": "content/worldgen/source/places/tt/ttr/tehri_dam/terrain-review.height.png"
         },
         "position": [
-          64.1452,
+          96.1825,
           73.468,
-          87.8695
+          94.8752
         ],
         "lookAt": [
-          -32.8548,
+          -0.8175,
           22.468,
-          -80.1305
+          -73.1248
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -385,17 +440,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8175,
+          11.468,
+          -73.1248
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:392a4bd7704f8322ec02e6dbaa5a0c73afe0c3e83f43bf48ce5d3f126dd26a5d",
+      "hash": "sha256:fb5e05edca0c21b62b58a9429763a0845cab9809d5d452ad041429fc43011407",
       "state": {
         "assetId": "molen.worldgen.structure.tehri_dam",
-        "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-        "lodHash": "sha256:55f212cd4e6186cd141bd7d24335dd7b54ba04a68a7b6aa85a53e0bbdfed92bc",
+        "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+        "lodHash": "sha256:4a546e19c0e8b1faea8dbb1213df9b210dee7e8d8a01c8eeff1844f9056895f4",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -408,14 +471,14 @@
           "heightmap": "content/worldgen/source/places/tt/ttr/tehri_dam/terrain-review.height.png"
         },
         "position": [
-          64.1452,
+          96.1825,
           73.468,
-          87.8695
+          94.8752
         ],
         "lookAt": [
-          -32.8548,
+          -0.8175,
           22.468,
-          -80.1305
+          -73.1248
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -427,17 +490,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8175,
+          11.468,
+          -73.1248
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:1a66571ea6d1f7c8fe3c76b7639bac856c72904141bc493651ab7cb180d830ab",
+      "hash": "sha256:36e979b52f7831b0bf5806149c1e3fc4d18fdedefea0540d8d1c4980352386cd",
       "state": {
         "assetId": "molen.worldgen.structure.tehri_dam",
-        "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-        "lodHash": "sha256:0a8405d02884e227bfa60b894794dd5715a9c641fb81c14617c573e94a640508",
+        "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+        "lodHash": "sha256:4534b6c5264848e58b603f15cd1cbf3ca7979b033e479cfd32bafa3f29c15329",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -450,14 +521,14 @@
           "heightmap": "content/worldgen/source/places/tt/ttr/tehri_dam/terrain-review.height.png"
         },
         "position": [
-          161.1452,
+          193.1825,
           111.468,
-          255.86950000000002
+          262.8752
         ],
         "lookAt": [
-          -32.8548,
+          -0.8175,
           22.468,
-          -80.1305
+          -73.1248
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -469,17 +540,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8175,
+          11.468,
+          -73.1248
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:c7a3230f7106c7717605b41e251f7efedd4a1291fe7a1cafd3c821fab3c646aa",
+      "hash": "sha256:f12d5188796ed0b96dd1e02feca22bbafda3337bb967bb0f963636e7c13265b2",
       "state": {
         "assetId": "molen.worldgen.structure.tehri_dam",
-        "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-        "lodHash": "sha256:0a8405d02884e227bfa60b894794dd5715a9c641fb81c14617c573e94a640508",
+        "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+        "lodHash": "sha256:4534b6c5264848e58b603f15cd1cbf3ca7979b033e479cfd32bafa3f29c15329",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -492,14 +571,14 @@
           "heightmap": "content/worldgen/source/places/tt/ttr/tehri_dam/terrain-review.height.png"
         },
         "position": [
-          161.1452,
+          193.1825,
           111.468,
-          255.86950000000002
+          262.8752
         ],
         "lookAt": [
-          -32.8548,
+          -0.8175,
           22.468,
-          -80.1305
+          -73.1248
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -511,17 +590,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8175,
+          11.468,
+          -73.1248
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:81a67b8228b18037e5b467f8f01fadb5a967ffff92fcfcfffa93aa40f4446aca",
+      "hash": "sha256:ed57ced98c942beb7cdcc82683d096b0e123de8b0256ce7d445670e8b799fc1b",
       "state": {
         "assetId": "molen.worldgen.structure.tehri_dam",
-        "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-        "lodHash": "sha256:0a8405d02884e227bfa60b894794dd5715a9c641fb81c14617c573e94a640508",
+        "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+        "lodHash": "sha256:4534b6c5264848e58b603f15cd1cbf3ca7979b033e479cfd32bafa3f29c15329",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -534,14 +621,14 @@
           "heightmap": "content/worldgen/source/places/tt/ttr/tehri_dam/terrain-review.height.png"
         },
         "position": [
-          161.1452,
+          193.1825,
           111.468,
-          255.86950000000002
+          262.8752
         ],
         "lookAt": [
-          -32.8548,
+          -0.8175,
           22.468,
-          -80.1305
+          -73.1248
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -553,17 +640,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8175,
+          11.468,
+          -73.1248
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:1ee4950ffc4c3781235619f2260922cb06f53937f6015d7300d42003613a4550",
+      "hash": "sha256:5316f326a41113f1bc158b104ac2731aa2e24394e68b6fb8660801fc45d0168a",
       "state": {
         "assetId": "molen.worldgen.structure.tehri_dam",
-        "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-        "lodHash": "sha256:0a8405d02884e227bfa60b894794dd5715a9c641fb81c14617c573e94a640508",
+        "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+        "lodHash": "sha256:4534b6c5264848e58b603f15cd1cbf3ca7979b033e479cfd32bafa3f29c15329",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -576,14 +671,14 @@
           "heightmap": "content/worldgen/source/places/tt/ttr/tehri_dam/terrain-review.height.png"
         },
         "position": [
-          161.1452,
+          193.1825,
           111.468,
-          255.86950000000002
+          262.8752
         ],
         "lookAt": [
-          -32.8548,
+          -0.8175,
           22.468,
-          -80.1305
+          -73.1248
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -595,17 +690,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8175,
+          11.468,
+          -73.1248
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:151aa1d2d3d0b871b6c59d232f34c41c2d0b8eed408bd11d1a7ee9c5fd32c2e6",
+      "hash": "sha256:8cc0c824e6b27c4938b03ac9ad91d80d9158ac31231132ed89e82e6c8465c2ab",
       "state": {
         "assetId": "molen.worldgen.structure.tehri_dam",
-        "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-        "lodHash": "sha256:0a8405d02884e227bfa60b894794dd5715a9c641fb81c14617c573e94a640508",
+        "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+        "lodHash": "sha256:4534b6c5264848e58b603f15cd1cbf3ca7979b033e479cfd32bafa3f29c15329",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -618,14 +721,14 @@
           "heightmap": "content/worldgen/source/places/tt/ttr/tehri_dam/terrain-review.height.png"
         },
         "position": [
-          161.1452,
+          193.1825,
           111.468,
-          255.86950000000002
+          262.8752
         ],
         "lookAt": [
-          -32.8548,
+          -0.8175,
           22.468,
-          -80.1305
+          -73.1248
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -637,17 +740,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8175,
+          11.468,
+          -73.1248
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-dam-both-rockfill-slopes-and-all-five-spillways.png",
-      "hash": "sha256:0507479a34bf8f9bb6066f26b039d1b9d55d34fd522dc53dc9978b8d6d82759d",
+      "hash": "sha256:3006a9b0ebb38da3ff7f5bfacf202a80a618763ff83afc4db835bdadfa483120",
       "state": {
         "assetId": "molen.worldgen.structure.tehri_dam",
-        "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-        "lodHash": "sha256:5118061edc63e08db7273967107a63fc0c174f98bb6fc473d62648720088320f",
+        "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+        "lodHash": "sha256:971c5252b6defa618582f4143e721d3c704c31d6491f7af71d9dd4f05ca49c51",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -679,17 +790,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8175,
+          11.468,
+          -73.1248
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/complete-three-bay-rightbank-chute-and-two-ungated-shafts.png",
-      "hash": "sha256:e5fc177a90a2ad7705d17d9e4a305664cbe38ba25ed60c5c2668d214873085ed",
+      "hash": "sha256:422098655486187f724b153c3491e3d9046d3ed6f78dcfb7d9a0811911f58191",
       "state": {
         "assetId": "molen.worldgen.structure.tehri_dam",
-        "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-        "lodHash": "sha256:5118061edc63e08db7273967107a63fc0c174f98bb6fc473d62648720088320f",
+        "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+        "lodHash": "sha256:971c5252b6defa618582f4143e721d3c704c31d6491f7af71d9dd4f05ca49c51",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -721,17 +840,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8175,
+          11.468,
+          -73.1248
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/both-leftbank-gated-shafts-and-both-intake-headworks.png",
-      "hash": "sha256:b8de5d843ba1759429f9fff714e9dab5350b8d902877c96b234cc1067ea2f881",
+      "hash": "sha256:85f27c75f07e8a5ae92e2d3ecb67a8632353362c2df721fe849b5936716752e5",
       "state": {
         "assetId": "molen.worldgen.structure.tehri_dam",
-        "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-        "lodHash": "sha256:5118061edc63e08db7273967107a63fc0c174f98bb6fc473d62648720088320f",
+        "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+        "lodHash": "sha256:971c5252b6defa618582f4143e721d3c704c31d6491f7af71d9dd4f05ca49c51",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -763,17 +890,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8175,
+          11.468,
+          -73.1248
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/full-leftbank-tailrace-and-access-portals.png",
-      "hash": "sha256:04e95538ccf2a59d29d8654d34084c167e234408898aca62e2a8854c8346e7e4",
+      "hash": "sha256:edc44183dc542649e162d6ba2709ae1c83b98d9e6e6270e35d40c63c5c7d3ead",
       "state": {
         "assetId": "molen.worldgen.structure.tehri_dam",
-        "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-        "lodHash": "sha256:5118061edc63e08db7273967107a63fc0c174f98bb6fc473d62648720088320f",
+        "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+        "lodHash": "sha256:971c5252b6defa618582f4143e721d3c704c31d6491f7af71d9dd4f05ca49c51",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -805,17 +940,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8175,
+          11.468,
+          -73.1248
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-tehri-skyline.png",
-      "hash": "sha256:ddd74d477f9b84f8dd6295bcc73051c3acc04e690091619c55eac5de1fd6fb9f",
+      "hash": "sha256:94bebbcd0fe163d53d780984726e1bc913b92cc248a54591b3d85dcf7c31f761",
       "state": {
         "assetId": "molen.worldgen.structure.tehri_dam",
-        "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-        "lodHash": "sha256:0a8405d02884e227bfa60b894794dd5715a9c641fb81c14617c573e94a640508",
+        "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+        "lodHash": "sha256:4534b6c5264848e58b603f15cd1cbf3ca7979b033e479cfd32bafa3f29c15329",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -847,17 +990,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8175,
+          11.468,
+          -73.1248
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-tehri-district.png",
-      "hash": "sha256:0642d892f165128342953a1f89a569daec246ff90f1f15e2532d5c097519be1c",
+      "hash": "sha256:3dbd3cef035e57b1e97cd169f41b7d05628de7e5db2114d7519990fcb47aa969",
       "state": {
         "assetId": "molen.worldgen.structure.tehri_dam",
-        "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-        "lodHash": "sha256:55f212cd4e6186cd141bd7d24335dd7b54ba04a68a7b6aa85a53e0bbdfed92bc",
+        "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+        "lodHash": "sha256:4a546e19c0e8b1faea8dbb1213df9b210dee7e8d8a01c8eeff1844f9056895f4",
         "level": "district",
         "distance": "street",
         "time": "noon",
@@ -889,17 +1040,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8175,
+          11.468,
+          -73.1248
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-tehri-street.png",
-      "hash": "sha256:49ede75b0af18bcc4d7754676992e1e2c92ec7e7c7cb097c871dcab6dbbace9d",
+      "hash": "sha256:dc68a2393d60c2a0c66aaf9ea45620211b7ddce6bbe28b0ce06f89b664b11e9e",
       "state": {
         "assetId": "molen.worldgen.structure.tehri_dam",
-        "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-        "lodHash": "sha256:613fc68d07d5589f138b5f9cf6bd7ae24c0afba5883a5e01bfe4667613d239f9",
+        "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+        "lodHash": "sha256:8c7672e109c4fa156636d8ea23eda4a91b801e9ccfdf58b5deaa198463bf3ae5",
         "level": "street",
         "distance": "street",
         "time": "noon",
@@ -931,17 +1090,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8175,
+          11.468,
+          -73.1248
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-tehri-closeup.png",
-      "hash": "sha256:0507479a34bf8f9bb6066f26b039d1b9d55d34fd522dc53dc9978b8d6d82759d",
+      "hash": "sha256:3006a9b0ebb38da3ff7f5bfacf202a80a618763ff83afc4db835bdadfa483120",
       "state": {
         "assetId": "molen.worldgen.structure.tehri_dam",
-        "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-        "lodHash": "sha256:5118061edc63e08db7273967107a63fc0c174f98bb6fc473d62648720088320f",
+        "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+        "lodHash": "sha256:971c5252b6defa618582f4143e721d3c704c31d6491f7af71d9dd4f05ca49c51",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -973,17 +1140,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8175,
+          11.468,
+          -73.1248
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:49ac728298a7e81fa6b093111b5608fc1b336014dd89455a8fc453666c9825ee",
+      "hash": "sha256:6fd257c7716f50c7710edd2a008b78b568280902dceed2f7344246e85c723704",
       "state": {
         "assetId": "molen.worldgen.structure.tehri_dam",
-        "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-        "lodHash": "sha256:0a8405d02884e227bfa60b894794dd5715a9c641fb81c14617c573e94a640508",
+        "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+        "lodHash": "sha256:4534b6c5264848e58b603f15cd1cbf3ca7979b033e479cfd32bafa3f29c15329",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -996,14 +1171,14 @@
           "heightmap": "content/worldgen/source/places/tt/ttr/tehri_dam/terrain-review.height.png"
         },
         "position": [
-          64.1452,
+          96.1825,
           73.468,
-          87.8695
+          94.8752
         ],
         "lookAt": [
-          -32.8548,
+          -0.8175,
           22.468,
-          -80.1305
+          -73.1248
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1015,17 +1190,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8175,
+          11.468,
+          -73.1248
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:ce1164d840eea78a9245fb2436f422bff05f2400e95396927e86f69d2654221a",
+      "hash": "sha256:958ef860422e689c66a6ed9e3a6c45430d2f051358e16dca9c9a487416d18739",
       "state": {
         "assetId": "molen.worldgen.structure.tehri_dam",
-        "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-        "lodHash": "sha256:55f212cd4e6186cd141bd7d24335dd7b54ba04a68a7b6aa85a53e0bbdfed92bc",
+        "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+        "lodHash": "sha256:4a546e19c0e8b1faea8dbb1213df9b210dee7e8d8a01c8eeff1844f9056895f4",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -1038,14 +1221,14 @@
           "heightmap": "content/worldgen/source/places/tt/ttr/tehri_dam/terrain-review.height.png"
         },
         "position": [
-          64.1452,
+          96.1825,
           73.468,
-          87.8695
+          94.8752
         ],
         "lookAt": [
-          -32.8548,
+          -0.8175,
           22.468,
-          -80.1305
+          -73.1248
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1057,17 +1240,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8175,
+          11.468,
+          -73.1248
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:05e3e42740781d5a87b24fc668c950926a16bc7255d44441de23d722ff1accb2",
+      "hash": "sha256:8ddcb7e77d02129a8e075f35438647055d2e4637032236a5215904c6efb923ba",
       "state": {
         "assetId": "molen.worldgen.structure.tehri_dam",
-        "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-        "lodHash": "sha256:613fc68d07d5589f138b5f9cf6bd7ae24c0afba5883a5e01bfe4667613d239f9",
+        "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+        "lodHash": "sha256:8c7672e109c4fa156636d8ea23eda4a91b801e9ccfdf58b5deaa198463bf3ae5",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -1080,14 +1271,14 @@
           "heightmap": "content/worldgen/source/places/tt/ttr/tehri_dam/terrain-review.height.png"
         },
         "position": [
-          64.1452,
+          96.1825,
           73.468,
-          87.8695
+          94.8752
         ],
         "lookAt": [
-          -32.8548,
+          -0.8175,
           22.468,
-          -80.1305
+          -73.1248
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1099,17 +1290,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8175,
+          11.468,
+          -73.1248
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:d4e2d6e7d8d221287ccca55e1c86bc07f2c1b7fc87cafabc34f25c9bb1bed958",
+      "hash": "sha256:8e31b47066cd993432b0f7bec3b9cf6ef3a96d5b6f8d693eff1f290cb3e42558",
       "state": {
         "assetId": "molen.worldgen.structure.tehri_dam",
-        "runtimeHash": "sha256:86424e4877fbf12ca168b952ba37597667d9ca630305a98c330ef97b53578c12",
-        "lodHash": "sha256:5118061edc63e08db7273967107a63fc0c174f98bb6fc473d62648720088320f",
+        "runtimeHash": "sha256:4756a7a1431bca94fb1c5a9fccdbcd8b975a0e0fdfa6091d635daaa2ffa1722d",
+        "lodHash": "sha256:971c5252b6defa618582f4143e721d3c704c31d6491f7af71d9dd4f05ca49c51",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
@@ -1122,14 +1321,14 @@
           "heightmap": "content/worldgen/source/places/tt/ttr/tehri_dam/terrain-review.height.png"
         },
         "position": [
-          64.1452,
+          96.1825,
           73.468,
-          87.8695
+          94.8752
         ],
         "lookAt": [
-          -32.8548,
+          -0.8175,
           22.468,
-          -80.1305
+          -73.1248
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1141,8 +1340,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -0.8175,
+          11.468,
+          -73.1248
+        ],
+        "cameraFar": 14000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

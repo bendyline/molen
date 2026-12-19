@@ -252,6 +252,48 @@ describe('walk physics', () => {
     expect(walker.feet.y).toBeCloseTo(-3, 3);
   });
 
+  it('stands on top of what is there only when asked to', () => {
+    const { root, walker, collision } = scene();
+    root.add(box(100, 9, 100, 0, 4.5, 0));
+    collision.update(root, 0, 0);
+    walker.reset(0, 0);
+    expect(walker.place(collision, flat, collision, { roofs: true })).toBe(true);
+    expect(walker.feet.y).toBeCloseTo(9.02, 3);
+    expect(walker.grounded).toBe(true);
+  });
+
+  it('searches no farther than the rings it is given', () => {
+    const { root, walker, collision } = scene();
+    root.add(box(20, 9, 20, 0, 4.5, 0));
+    collision.update(root, 0, 0);
+    walker.reset(0, 0);
+    expect(walker.place(collision, flat, collision, { rings: 4 })).toBe(false);
+    expect(walker.place(collision, flat)).toBe(true);
+    expect(Math.max(Math.abs(walker.feet.x), Math.abs(walker.feet.z))).toBeGreaterThan(10.2);
+  });
+
+  it('finds a spot with room around it when asked to', () => {
+    const { root, walker, collision } = scene();
+    // An alley 3 m wide between two long walls.
+    root.add(box(30, 9, 4, 0, 4.5, 3.5), box(30, 9, 4, 0, 4.5, -3.5));
+    collision.update(root, 0, 0);
+    walker.reset(0, 0);
+    expect(walker.place(collision, flat)).toBe(true);
+    expect(Math.abs(walker.feet.z)).toBeLessThan(1.3);
+    walker.reset(0, 0);
+    expect(walker.place(collision, flat, collision, { room: 5 })).toBe(true);
+    expect(Math.abs(walker.feet.z)).toBeGreaterThan(8);
+  });
+
+  it('refuses a spot in water when told to', () => {
+    const { root, walker, collision } = scene();
+    collision.update(root, 0, 0);
+    walker.sampleWaterHeight = () => 0.5;
+    walker.reset(0, 0);
+    expect(walker.place(collision, flat, collision, { water: false })).toBe(false);
+    expect(walker.place(collision, flat)).toBe(true);
+  });
+
   it('does not drift its spawn search when no open ground exists', () => {
     const { root, walker, collision } = scene();
     root.add(box(100, 9, 100, 0, 4.5, 0));

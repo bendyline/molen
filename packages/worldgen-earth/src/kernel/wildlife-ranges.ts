@@ -1,5 +1,10 @@
 /** Compact country limits for supported mammals. These are range priors, never observations. */
-import { getSchema, type JsonValue, registerSchema } from '@bendyline/molen-schema';
+import {
+  getSchema,
+  type JsonValue,
+  parseIgnoringUnknownKeys,
+  registerSchema,
+} from '@bendyline/molen-schema';
 import { z } from 'zod';
 import { projectWgs84 } from './projection';
 
@@ -63,7 +68,7 @@ export function createWildlifeRangeResolver(
   doc: WildlifeRangesDoc,
   metersPerUnit = 1,
 ): WildlifeRangeResolver {
-  wildlifeRangesSchema.parse(doc);
+  parseIgnoringUnknownKeys(wildlifeRangesSchema, doc);
   const width = 360 / doc.cellDegrees,
     height = 180 / doc.cellDegrees;
   if (

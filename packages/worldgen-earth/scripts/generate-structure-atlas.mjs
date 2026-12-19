@@ -1,10 +1,10 @@
 // Bind the default structure library to broad geographic precedents. These are visual priors,
 // never claims about the age/style of an individual mapped building. Explicit styles win.
-import { execFileSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import polygonClipping from 'polygon-clipping';
+import { biomeFormat } from '../../../scripts/biome-format.mjs';
 import { formatJson } from '../../worldgen/scripts/format-json.mjs';
 import {
   additionalArchitectureRegions,
@@ -337,21 +337,9 @@ for (const { parent, region } of landmarkRegions) {
 }
 atlas.doc =
   'Country-shaped architectural envelopes derived from Natural Earth Admin 0 Countries 1:50m 5.1.1 (public domain), simplified at 0.02 degrees. These are coarse visual priors, not surveyed building identities or a political boundary service. The default style pack regional catalog provides ordinary type-specific architecture; legacy precedent bindings remain for hosts without it. Explicit styles and source dimensions win. See architecture-geography.NOTICE.txt for source provenance.';
-const output = execFileSync(
-  process.execPath,
-  [
-    resolve(root, '../../node_modules/@biomejs/biome/bin/biome'),
-    'format',
-    '--files-max-size=10000000',
-    '--stdin-file-path',
-    // Generated content is excluded from automatic formatting to preserve hashes.
-    // Format this input as ordinary JSON before comparison, without editing that content.
-    resolve(root, 'generated-atlas.json'),
-  ],
-  { input: `${formatJson(atlas)}\n`, encoding: 'utf8', maxBuffer: 10 * 1024 * 1024 },
-);
-if (!output.trim())
-  throw new Error('Atlas formatter returned no content; refusing to overwrite the atlas');
+// Generated content is excluded from automatic formatting to preserve hashes.
+// Format this input as ordinary JSON before comparison, without editing that content.
+const output = biomeFormat(`${formatJson(atlas)}\n`, resolve(root, 'generated-atlas.json'));
 JSON.parse(output);
 if (process.argv.includes('--check')) {
   if ((await readFile(path, 'utf8')).replaceAll('\r\n', '\n') !== output.replaceAll('\r\n', '\n'))

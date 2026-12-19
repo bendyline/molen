@@ -1,4 +1,4 @@
-import { validateByKind } from '@bendyline/molen-schema';
+import { parseIgnoringUnknownKeys, validateByKind } from '@bendyline/molen-schema';
 import {
   type TerrainRoadSignCatalog,
   type TerrainRoadSignProfile,
@@ -37,7 +37,7 @@ export function createEarthRoadSigns(
 ): EarthRoadSigns {
   if (!Number.isFinite(metersPerUnit) || metersPerUnit <= 0)
     throw new Error('Invalid road-sign frame scale');
-  const catalog = terrainRoadSignCatalogSchema.parse(content.catalog);
+  const catalog = parseIgnoringUnknownKeys(terrainRoadSignCatalogSchema, content.catalog);
   const profiles = new Map(catalog.profiles.map((profile) => [profile.id, profile]));
   const fallback = profiles.get(catalog.fallback) as TerrainRoadSignProfile;
   const countries = new Map(
@@ -53,7 +53,9 @@ export function createEarthRoadSigns(
   let atlas: RegionAtlasDoc | undefined;
   if (content.atlas) {
     registerRegionAtlasSchema();
-    const checked = validateByKind('region-atlas' as never, content.atlas);
+    const checked = validateByKind('region-atlas' as never, content.atlas, {
+      unknownKeys: 'ignore',
+    });
     if (!checked.ok) throw new Error(checked.formatted);
     atlas = checked.value as RegionAtlasDoc;
     for (const region of atlas.regions)

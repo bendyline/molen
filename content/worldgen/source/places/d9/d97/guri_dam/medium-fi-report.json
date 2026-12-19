@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.guri_dam",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.guri_dam",
-    "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991"
+    "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855"
   },
-  "sourceHash": "sha256:314c9defb22f84ce5ad71b58491baf88bbb39eabb6613cb0f5b203580383285a",
-  "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:e2609d908638595a0b30cda6299f00ec798e52448a69e4a6046a92f4648f91e3",
+  "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:0f38f9793878b738b8ab394a8b5f4a2922715343fbbca92ed5cd097d25e32229",
-      "bytes": 53572,
-      "gzipBytes": 18939,
-      "triangles": 581,
-      "cpuBytes": 52160,
-      "gpuBytes": 52160,
+      "hash": "sha256:bbc234d515f07ee5849b2d3de54789c9837cdd729d0ae1b8bd2df6a87e5fcec1",
+      "bytes": 53956,
+      "gzipBytes": 19017,
+      "triangles": 585,
+      "cpuBytes": 52544,
+      "gpuBytes": 52544,
       "errorMeters": 20,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:416b19d1efd22488bddb039e314b69e00373fd750e4d9ca1d1ed7761624aa103",
-      "bytes": 184672,
-      "gzipBytes": 56806,
-      "triangles": 1897,
-      "cpuBytes": 176192,
-      "gpuBytes": 176192,
+      "hash": "sha256:328d7db80200dec433ba6faf625fbfac25a0302dd2a80594f0c81c337e86c027",
+      "bytes": 185056,
+      "gzipBytes": 56873,
+      "triangles": 1901,
+      "cpuBytes": 176576,
+      "gpuBytes": 176576,
       "errorMeters": 10,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:25439a79a1f80537722b48a7c02d6094142ae4488ec294341dde6b8e88792930",
-      "bytes": 799864,
-      "gzipBytes": 188687,
-      "triangles": 9003,
-      "cpuBytes": 791372,
-      "gpuBytes": 791372,
+      "hash": "sha256:bc288d9daee71aab3fd78abfe0e28011f37b619cc7a6e7e8e02f2c77049108ba",
+      "bytes": 800248,
+      "gzipBytes": 188638,
+      "triangles": 9007,
+      "cpuBytes": 791756,
+      "gpuBytes": 791756,
       "errorMeters": 3,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:d7406cd130e19fabd353dac279c8fc0dda1286083f3e2b24286832a3a9ffce77",
-      "bytes": 1607424,
-      "gzipBytes": 362026,
-      "triangles": 18469,
-      "cpuBytes": 1598912,
-      "gpuBytes": 1598912,
+      "hash": "sha256:f9fc9edc9e45d10bb2febd1c66776ee3352cbb817b650ea17301b4c2ffa22e47",
+      "bytes": 1607808,
+      "gzipBytes": 362051,
+      "triangles": 18473,
+      "cpuBytes": 1599296,
+      "gpuBytes": 1599296,
       "errorMeters": 1,
       "drawCalls": 7
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:688e10c7e38c83db80d773b729e08648c96ad28a456b48e74351326ec90a8bef",
+      "hash": "sha256:d904e55603a826aca6ac3c60d2c30846f3caf9e2d27150c5d9c1bce4d99a2569",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:d7406cd130e19fabd353dac279c8fc0dda1286083f3e2b24286832a3a9ffce77",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:f9fc9edc9e45d10bb2febd1c66776ee3352cbb817b650ea17301b4c2ffa22e47",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 16,
-        "triangles": 157992,
+        "triangles": 157680,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -167,7 +174,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,
@@ -183,17 +190,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:19cc75d07ca6cf13783c44e6b46be68f8bbe0fea99d3a6068f5818518aa443f1",
+      "hash": "sha256:f2112d181e9fb018766d57b729701c7d2a73cd906ab88110174a2ed9d48a61e2",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:d7406cd130e19fabd353dac279c8fc0dda1286083f3e2b24286832a3a9ffce77",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:f9fc9edc9e45d10bb2febd1c66776ee3352cbb817b650ea17301b4c2ffa22e47",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 157992,
+        "triangles": 157680,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -242,7 +249,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,
@@ -258,17 +265,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:cd86fa00866823a29e44f910597ff945315115c12308ebd1869959eb220bdbda",
+      "hash": "sha256:f5bacb99e318d866832b0ee6cdd703f9008498135a3261d9957835d448152e04",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:d7406cd130e19fabd353dac279c8fc0dda1286083f3e2b24286832a3a9ffce77",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:f9fc9edc9e45d10bb2febd1c66776ee3352cbb817b650ea17301b4c2ffa22e47",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 16,
-        "triangles": 157992,
+        "triangles": 157680,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -317,7 +324,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,
@@ -333,17 +340,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a51709e340db27f9e51c0c5ed5a950727a49336507b3549dff8c5db478a1fe99",
+      "hash": "sha256:57e1c32ae42cc807d7aae8de77c794f9a5ea6b49b235a4d5fe0e6427f493d1bf",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:d7406cd130e19fabd353dac279c8fc0dda1286083f3e2b24286832a3a9ffce77",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:f9fc9edc9e45d10bb2febd1c66776ee3352cbb817b650ea17301b4c2ffa22e47",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 157992,
+        "triangles": 157680,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -392,7 +399,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,
@@ -408,17 +415,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:c6738c3af348755468ec52ed6a931d845aceb98a35a90d2789cc7714c686af3b",
+      "hash": "sha256:190e3d7c6ac480d492ad9a1d94fc50a59885a0f2f06ab7751e4ce0cdcde7dfb9",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:416b19d1efd22488bddb039e314b69e00373fd750e4d9ca1d1ed7761624aa103",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:328d7db80200dec433ba6faf625fbfac25a0302dd2a80594f0c81c337e86c027",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 16,
-        "triangles": 141420,
+        "triangles": 141108,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -467,7 +474,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,
@@ -483,17 +490,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:7eff40cc0a587bb2b4d2c9bffddc41737700edc6ae7dac82c74bfcc5455b53e3",
+      "hash": "sha256:79b11afba0619b4251b224409cf559efa31d8682493d75286ae44bf7e7a658f0",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:416b19d1efd22488bddb039e314b69e00373fd750e4d9ca1d1ed7761624aa103",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:328d7db80200dec433ba6faf625fbfac25a0302dd2a80594f0c81c337e86c027",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 141420,
+        "triangles": 141108,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -542,7 +549,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,
@@ -558,17 +565,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:ec20a98e62f793cc5c2e83d5743ab4a1b1b46cdeda7c7e9b884c0ccecba4e1ca",
+      "hash": "sha256:0fb9a437fb2adf026729c3903dbcb9b6555498c352e34e62503691ee4b327143",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:416b19d1efd22488bddb039e314b69e00373fd750e4d9ca1d1ed7761624aa103",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:328d7db80200dec433ba6faf625fbfac25a0302dd2a80594f0c81c337e86c027",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 16,
-        "triangles": 141420,
+        "triangles": 141108,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -617,7 +624,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,
@@ -633,17 +640,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:1024a107027c7854ac71c5e5ed850c2dd39a719fe20a93ae3266227bc324f9cb",
+      "hash": "sha256:08aef04934f9f1f7c55a54cae5edb5df232cdfbb914671de5f4812d098fde459",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:416b19d1efd22488bddb039e314b69e00373fd750e4d9ca1d1ed7761624aa103",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:328d7db80200dec433ba6faf625fbfac25a0302dd2a80594f0c81c337e86c027",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 141420,
+        "triangles": 141108,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -692,7 +699,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,
@@ -708,17 +715,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:716b223d0afa88e16e4482dd3784fe792ccc974711a11cbfe4d8ee5ac5305ced",
+      "hash": "sha256:afedcccd7d13dc649b1d2fd2a67291b3603255265d0efae741e9b76489e48092",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:0f38f9793878b738b8ab394a8b5f4a2922715343fbbca92ed5cd097d25e32229",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:bbc234d515f07ee5849b2d3de54789c9837cdd729d0ae1b8bd2df6a87e5fcec1",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 140104,
+        "triangles": 139792,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -767,7 +774,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,
@@ -783,17 +790,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:27926d378030f4d69486cf5d5119f1a906f66f9971970164b1eaa237fad24b26",
+      "hash": "sha256:886b71657ecc060af5a13049face2fb47ade80f3fc8451275e56a13b1836f763",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:0f38f9793878b738b8ab394a8b5f4a2922715343fbbca92ed5cd097d25e32229",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:bbc234d515f07ee5849b2d3de54789c9837cdd729d0ae1b8bd2df6a87e5fcec1",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 140104,
+        "triangles": 139792,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -842,7 +849,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,
@@ -858,17 +865,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:b16070e033e59409f5b56fb8649bcddf0f1315fb142955ba7dfeace16ef0590f",
+      "hash": "sha256:82586662ee1b4314183f7af9e12d47adf0cd1296d3eff680064b09dcaea15f46",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:0f38f9793878b738b8ab394a8b5f4a2922715343fbbca92ed5cd097d25e32229",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:bbc234d515f07ee5849b2d3de54789c9837cdd729d0ae1b8bd2df6a87e5fcec1",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 140104,
+        "triangles": 139792,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -917,7 +924,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,
@@ -933,17 +940,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:060ee83cc0e8d11540cc03c180857c39890556a86184990847950d1a6c7a2f3c",
+      "hash": "sha256:cbf437758244a72e2d0e7d2254e2031deb0bc84d97e9af3038df3c9f65b18ae7",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:0f38f9793878b738b8ab394a8b5f4a2922715343fbbca92ed5cd097d25e32229",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:bbc234d515f07ee5849b2d3de54789c9837cdd729d0ae1b8bd2df6a87e5fcec1",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 140104,
+        "triangles": 139792,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -992,7 +999,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,
@@ -1008,17 +1015,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:fac8a204787d417789e4139287ee9fbcbfdaa53c7711e13ea79bf39eaa52500b",
+      "hash": "sha256:9f2d0c958287719c13251a026ba601864b172f6951bc2d9232662ec70e177e16",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:0f38f9793878b738b8ab394a8b5f4a2922715343fbbca92ed5cd097d25e32229",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:bbc234d515f07ee5849b2d3de54789c9837cdd729d0ae1b8bd2df6a87e5fcec1",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 134408,
+        "triangles": 134096,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -1067,7 +1074,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,
@@ -1083,17 +1090,17 @@
     },
     {
       "path": "medium-fi/upstream-gravity-wall.png",
-      "hash": "sha256:a8e0c0c479ded4b07d1d072667cbe1382730405c4d825fad214fe6c80c51c2d8",
+      "hash": "sha256:b3eb6ca4206420042913d46c01845320be659cda69a7337b057948626bb1f83a",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:d7406cd130e19fabd353dac279c8fc0dda1286083f3e2b24286832a3a9ffce77",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:f9fc9edc9e45d10bb2febd1c66776ee3352cbb817b650ea17301b4c2ffa22e47",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 157992,
+        "triangles": 157680,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -1142,7 +1149,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,
@@ -1158,17 +1165,17 @@
     },
     {
       "path": "medium-fi/powerhouse-outfalls.png",
-      "hash": "sha256:ef9a45303e392da906810d025d84b9ae079dbba906e47d790f3f140d11708aef",
+      "hash": "sha256:e9cd679d0807eeffd4bdc8ff07f58438a6771e50e6250ee2a581268baf683718",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:d7406cd130e19fabd353dac279c8fc0dda1286083f3e2b24286832a3a9ffce77",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:f9fc9edc9e45d10bb2febd1c66776ee3352cbb817b650ea17301b4c2ffa22e47",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 157992,
+        "triangles": 157680,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -1217,7 +1224,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,
@@ -1233,17 +1240,17 @@
     },
     {
       "path": "medium-fi/paired-spillway-gates.png",
-      "hash": "sha256:adf9b459f9de067de90f4f2b3b29ae6336e5e001e66f7d1f961d9c9848eee504",
+      "hash": "sha256:aae1abc511230f16fabb3255e077e5fb22a173cfe344c14821d99352eed9d4c2",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:d7406cd130e19fabd353dac279c8fc0dda1286083f3e2b24286832a3a9ffce77",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:f9fc9edc9e45d10bb2febd1c66776ee3352cbb817b650ea17301b4c2ffa22e47",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 157992,
+        "triangles": 157680,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -1292,7 +1299,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,
@@ -1308,17 +1315,17 @@
     },
     {
       "path": "medium-fi/rock-fill-wing.png",
-      "hash": "sha256:9f61f2fcab53d5e5f4611ba2c30da1ff8db3fd257cf38babbc1052f38b989177",
+      "hash": "sha256:ce5ba9cd5a2dec6bf19cc3a4063e47f7739042d653d9015b8cb2f9d83f995d71",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:d7406cd130e19fabd353dac279c8fc0dda1286083f3e2b24286832a3a9ffce77",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:f9fc9edc9e45d10bb2febd1c66776ee3352cbb817b650ea17301b4c2ffa22e47",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 156941,
+        "triangles": 156625,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -1367,7 +1374,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,
@@ -1383,17 +1390,17 @@
     },
     {
       "path": "medium-fi/whole-barrier.png",
-      "hash": "sha256:c610f455438b1d24a93307291ba20027e5888279bbe865884168e931b74a292e",
+      "hash": "sha256:01af90f69d13a593d8381cb3d8b523365a95068435330576e3b1e2a474fcfa14",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:d7406cd130e19fabd353dac279c8fc0dda1286083f3e2b24286832a3a9ffce77",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:f9fc9edc9e45d10bb2febd1c66776ee3352cbb817b650ea17301b4c2ffa22e47",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 157992,
+        "triangles": 157680,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -1442,7 +1449,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,
@@ -1458,17 +1465,17 @@
     },
     {
       "path": "medium-fi/guri-core-skyline.png",
-      "hash": "sha256:44bc1322ecf84adf8a976d462ec2a9326d671f9e2f44dbe49398c27db3c8492b",
+      "hash": "sha256:474b539390539ed6a8d20b36d0d5a505c3582b40d3f2cbe336c3dbc152e6fc31",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:0f38f9793878b738b8ab394a8b5f4a2922715343fbbca92ed5cd097d25e32229",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:bbc234d515f07ee5849b2d3de54789c9837cdd729d0ae1b8bd2df6a87e5fcec1",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 140104,
+        "triangles": 139792,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -1517,7 +1524,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,
@@ -1533,17 +1540,17 @@
     },
     {
       "path": "medium-fi/guri-core-district.png",
-      "hash": "sha256:c4946cc87351f0631b406f05f5e99728b643eec5bc6d587ca78cbf4d1496bc17",
+      "hash": "sha256:02e5a0f97faa3f5a4456fb98387dc55226ab6b65d51048f9147aba04c8a47c83",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:416b19d1efd22488bddb039e314b69e00373fd750e4d9ca1d1ed7761624aa103",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:328d7db80200dec433ba6faf625fbfac25a0302dd2a80594f0c81c337e86c027",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 141420,
+        "triangles": 141108,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -1592,7 +1599,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,
@@ -1608,17 +1615,17 @@
     },
     {
       "path": "medium-fi/guri-core-street.png",
-      "hash": "sha256:a46cbec70a350d4f5e7d128a0ed69f2308d9e70808e7177583c97f5701ae9180",
+      "hash": "sha256:eb37b7b66f21297aced73fc239726bbe3187ee78619315bcad457847468a2c78",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:25439a79a1f80537722b48a7c02d6094142ae4488ec294341dde6b8e88792930",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:bc288d9daee71aab3fd78abfe0e28011f37b619cc7a6e7e8e02f2c77049108ba",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 148526,
+        "triangles": 148214,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -1667,7 +1674,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,
@@ -1683,17 +1690,17 @@
     },
     {
       "path": "medium-fi/guri-core-closeup.png",
-      "hash": "sha256:7fd4fb94ee35502cae97a50e4ccd52d6a1892708a60385582997578f9802f590",
+      "hash": "sha256:e12511e90a58f896635dcc643e9a09d8dfba4a11432a5b8694a0c66393a551f8",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:d7406cd130e19fabd353dac279c8fc0dda1286083f3e2b24286832a3a9ffce77",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:f9fc9edc9e45d10bb2febd1c66776ee3352cbb817b650ea17301b4c2ffa22e47",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 157992,
+        "triangles": 157680,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -1742,7 +1749,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,
@@ -1758,17 +1765,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:28bc60db92d1fd5ca005fa937f66e5deeaf5cf2203ffb28e7044dddaa4f2308e",
+      "hash": "sha256:6ee86d2cc9b6a607671182e02141a87e0681925798471c9370acab9b6b41ba92",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:0f38f9793878b738b8ab394a8b5f4a2922715343fbbca92ed5cd097d25e32229",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:bbc234d515f07ee5849b2d3de54789c9837cdd729d0ae1b8bd2df6a87e5fcec1",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 140104,
+        "triangles": 139792,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -1817,7 +1824,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,
@@ -1833,17 +1840,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:7eff40cc0a587bb2b4d2c9bffddc41737700edc6ae7dac82c74bfcc5455b53e3",
+      "hash": "sha256:79b11afba0619b4251b224409cf559efa31d8682493d75286ae44bf7e7a658f0",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:416b19d1efd22488bddb039e314b69e00373fd750e4d9ca1d1ed7761624aa103",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:328d7db80200dec433ba6faf625fbfac25a0302dd2a80594f0c81c337e86c027",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 141420,
+        "triangles": 141108,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -1892,7 +1899,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,
@@ -1908,17 +1915,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:52221099cc79ddba29de41eaa675b1268c791c8eb4feb7ddd9f87b6250ba193f",
+      "hash": "sha256:d9ced86cbde909ed049aec054eab494845f7c9efae8a26aa056016a2ef6804ae",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:25439a79a1f80537722b48a7c02d6094142ae4488ec294341dde6b8e88792930",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:bc288d9daee71aab3fd78abfe0e28011f37b619cc7a6e7e8e02f2c77049108ba",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 148526,
+        "triangles": 148214,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -1967,7 +1974,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,
@@ -1983,17 +1990,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:6ba0e31e1c5bc169b53bfd2650ac0e229173022d0505e60b08158748845bf5b1",
+      "hash": "sha256:a04bd286ca74dac63336eca93f8077d14d871ac8286ac09ab79c90c252928eec",
       "state": {
         "assetId": "molen.worldgen.structure.guri_dam",
-        "runtimeHash": "sha256:a32a97f6710e115bd5477c6f6ebccf9ffffc27395947bff5c139874b7c058991",
-        "lodHash": "sha256:d7406cd130e19fabd353dac279c8fc0dda1286083f3e2b24286832a3a9ffce77",
+        "runtimeHash": "sha256:bfd6ba605e2cb6560c958afce942365e0b3f42e1542704c192a2547423181855",
+        "lodHash": "sha256:f9fc9edc9e45d10bb2febd1c66776ee3352cbb817b650ea17301b4c2ffa22e47",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 16,
-        "triangles": 157992,
+        "triangles": 157680,
         "groundY": -1592.578615,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/d9/d97/guri_dam/terrain-review.terrain.json",
@@ -2042,7 +2049,7 @@
           "triangles": 2111
         },
         "cameraYaw": 3.141592653589793,
-        "reflections": "sky-pmrem",
+        "reflections": "none",
         "groundOpening": {
           "points": 237,
           "outlines": 3,

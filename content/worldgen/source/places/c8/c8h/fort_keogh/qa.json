@@ -24,7 +24,7 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:8e5eaf3072626012e4b025599886d6dc2ac738d8643b754f8a98ef2f908425fe",
+    "captureReportHash": "sha256:40123886e7989378ff8a03836f968636f9e04e4e3e23047352fd844c0505cf6a",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +35,7 @@
       "shots/shared/arched-brick-openings.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked brick, stone sill and foundation, roof and dark door in the geographic renderer. The roof surface and wall openings are readable at close range."
+    "notes": "Checked brick, stone sill and foundation, roof and dark door in the geographic renderer. The roof surface and wall openings are readable at close range. Recaptured 2026-12-18 after a placement change; all 8 frames inspected again, no difference in the model."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -71,7 +71,7 @@
   "captureReportHash": "sha256:8024c96e72e053df6d1cb6e17b2c115418198ba1bfbf7afdeea19e58bb2632a4",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:6fbdd6706daf55726c43d76f90f45692af19f08c1eb920b89c2eaf0f47a18d76",
+    "placementHash": "sha256:662365d5652ba906bfa4f358985d207d54f5b71af91e8d8f11a0f402b74b13b7",
     "mapGeometryHash": "sha256:bd7d89bb94e4e4891a184a1c85f487103fe5824ac4d2e92125a7a670467d5625",
     "terrain": {
       "path": "terrain-grid.json",
@@ -84,7 +84,7 @@
     },
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Loaded and unloaded the 1883 shed at its interpreted location near the historic marker on Fort Keogh Road. The local rectangle follows the roof as observed in the exact USDA crop."
+    "notes": "Loaded and unloaded the 1883 shed at its interpreted location near the historic marker on Fort Keogh Road. The local rectangle follows the roof as observed in the exact USDA crop. 2026-12-18 (Claude): placement change only: its buildingCutout threshold is now 0.7, so the landmark's own mapped building goes. The map's building had been drawn through the model in Qualla's World. Recaptured and inspected all 8 shared frames: the model is unchanged and sits on its mapped outline as before."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -177,5 +177,16 @@
   "limitations": [
     "This represents the restored water wagon shed. The dispersed historic district and other photographed, demolished or relocated post buildings are outside this structure.",
     "Roof footprint comes from the original overhead image; elevation and façade layout, arched window spacing, door orientation and finish colors are approximate."
+  ],
+  "identicalModel": [
+    {
+      "acceptedOn": "2026-12-18",
+      "reviewedInputHash": "sha256:4ae10273452b08ae18179551a09d3fe60f278b58c029dfe14178a6188a028a12",
+      "inputHash": "sha256:27ef5cc844c1dfed118601cd6f066f1cb3621c2b9215cc39f2fb12c97acd9d91",
+      "sourceHash": "sha256:2422b325194a0f23176948c829ca782da363e1be68e2dccb69ee22d68fe173a6",
+      "runtimeHash": "sha256:738519f20819d7daa9d27b0f2e0290d7f5bfdcf96e3e84cbaf1b59e22e14753a",
+      "assets": "assets-6a7d2e66b77b8fa0",
+      "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
+    }
   ]
 }

@@ -29,6 +29,7 @@ import {
   urlRangeReader,
 } from '@bendyline/molen-pack/cache';
 import type { PackIndex, PackIndexEntry, VehicleData } from '@bendyline/molen-schema';
+import { parseIgnoringUnknownKeys } from '@bendyline/molen-schema';
 import type { TerrainParkedVehicle } from '@bendyline/molen-terrain/client';
 import {
   terrainRoadSignCatalogSchema,
@@ -376,6 +377,10 @@ async function readWorldgen(
         resolveStylePackDocuments(root, (path) => styles.readJson(path), {
           assets: 'listed',
           hash: styles.manifest.contentHash,
+          // The pack may come from a newer molen: its new fields are ignored, and a style it
+          // cannot read is left out, instead of the whole pack (and every building) failing.
+          unknownKeys: 'ignore',
+          onSkip: warn,
         }),
       ),
     earth.readJson<RegionAtlasDoc>(earth.manifest.provides.atlas?.[0] ?? 'world.atlas.json'),
@@ -506,12 +511,12 @@ async function readRegionalContent(
     source?.pack.readJson<EcologyAtlasDoc>(source.path),
     Promise.all(
       catalogSources.map(async ({ pack, path }) =>
-        regionalCatalogSchema.parse(await pack.readJson(path)),
+        parseIgnoringUnknownKeys(regionalCatalogSchema, await pack.readJson(path)),
       ),
     ),
     rangeSources[0]?.pack
       .readJson<WildlifeRangesDoc>(rangeSources[0].path)
-      .then((doc) => wildlifeRangesSchema.parse(doc)),
+      .then((doc) => parseIgnoringUnknownKeys(wildlifeRangesSchema, doc)),
   ]);
   if (atlas !== undefined) checkEcologyAtlas(atlas);
   if (wildlifeRanges !== undefined) createWildlifeRangeResolver(wildlifeRanges);
@@ -540,20 +545,25 @@ async function readRoadSigns(earthPack: Pack): Promise<EarthRoadSignContent | un
   const shieldPath = provides['route-shields']?.[0];
   const atlasPath = provides['road-sign-regions']?.[0];
   const [signCatalog, signProfiles, shields, atlas] = await Promise.all([
-    earthPack.readJson(signPath).then((doc) => terrainRoadSignCatalogSchema.parse(doc)),
+    earthPack
+      .readJson(signPath)
+      .then((doc) => parseIgnoringUnknownKeys(terrainRoadSignCatalogSchema, doc)),
     Promise.all(
       (provides['road-sign-profiles'] ?? []).map(
         async (path) =>
-          terrainRoadSignProfilesSchema.parse(await earthPack.readJson(path)).profiles,
+          parseIgnoringUnknownKeys(terrainRoadSignProfilesSchema, await earthPack.readJson(path))
+            .profiles,
       ),
     ),
     shieldPath === undefined
       ? undefined
-      : earthPack.readJson(shieldPath).then((doc) => terrainRouteShieldLibrarySchema.parse(doc)),
+      : earthPack
+          .readJson(shieldPath)
+          .then((doc) => parseIgnoringUnknownKeys(terrainRouteShieldLibrarySchema, doc)),
     atlasPath === undefined ? undefined : earthPack.readJson<RegionAtlasDoc>(atlasPath),
   ]);
   return {
-    catalog: terrainRoadSignCatalogSchema.parse({
+    catalog: parseIgnoringUnknownKeys(terrainRoadSignCatalogSchema, {
       ...signCatalog,
       profiles: [...signCatalog.profiles, ...signProfiles.flat()],
     }),
@@ -581,6 +591,11 @@ export interface OpenPacksFromIndexOptions {
    * documents already read. Model archives keep their own 4 MiB.
    */
   maxCacheBytes?: number;
+  /**
+   * Hears what was left out (default `console.warn`): a pack that would not open, while others
+   * did, and manifest keys this molen does not know (molen-pack's `unknownKeys: 'ignore'`).
+   */
+  onWarning?: (message: string) => void;
 }
 
 /**
@@ -589,6 +604,10 @@ export interface OpenPacksFromIndexOptions {
  * handles the index, archive opening and later asset range requests. `ids` defaults to the
  * stock Earth packs; append a host pack's id to open it too, and `loadEarthContent` merges the
  * entity types it provides.
+ *
+ * A pack that fails to open (a network error, a newer manifest format) is left out and reported
+ * to `options.onWarning`, and the rest open: `loadEarthContent` turns off what a missing pack
+ * provides. Only when every listed pack fails does this throw, with the first failure.
  */
 export async function openPacksFromIndex(
   indexUrl: string | URL,
@@ -597,6 +616,7 @@ export async function openPacksFromIndex(
   options: OpenPacksFromIndexOptions = {},
 ): Promise<Pack[]> {
   const url = new URL(indexUrl, typeof document === 'undefined' ? undefined : document.baseURI);
+  const warn = options.onWarning ?? ((message: string) => console.warn(`[molen-earth] ${message}`));
   const cache = options.byteCache;
   const response = await (cache !== undefined
     ? cachingDocumentFetch(cache.store, fetchImpl)
@@ -669,6 +689,7 @@ export async function openPacksFromIndex(
       if (entry === undefined) return undefined;
       const core = await open(entry, {
         expect: { contentHash: entry.contentHash },
+        onNotice: warn,
         ...(coreCacheBytes !== undefined ? { maxCacheBytes: coreCacheBytes } : {}),
       });
       try {
@@ -690,14 +711,18 @@ export async function openPacksFromIndex(
       }
     }),
   );
-  const failure = opened.find((result) => result.status === 'rejected');
-  if (failure?.status === 'rejected') {
-    for (const result of opened) if (result.status === 'fulfilled') result.value?.close();
-    throw failure.reason;
-  }
-  return opened.flatMap((result) =>
+  const packs = opened.flatMap((result) =>
     result.status === 'fulfilled' && result.value ? [result.value] : [],
   );
+  const failures = opened.flatMap((result, index) =>
+    result.status === 'rejected' ? [{ id: ids[index] as string, reason: result.reason }] : [],
+  );
+  // One pack that will not open (a newer format, a network error) no longer takes the others
+  // with it: an engine meeting packs a newer molen built drew plain boxes over one manifest.
+  if (failures.length > 0 && packs.length === 0) throw (failures[0] as { reason: unknown }).reason;
+  for (const { id, reason } of failures)
+    warn(`pack "${id}" left out: ${reason instanceof Error ? reason.message : String(reason)}`);
+  return packs;
 }
 
 /** Read what an Earth view needs from opened packs. Missing packs turn features off, not errors. */
@@ -761,7 +786,7 @@ export async function loadEarthContent(
   const fleetRead = Promise.all(
     opened.flatMap((pack) =>
       (pack.manifest.provides.fleet ?? []).map(async (path) =>
-        fleetCatalogSchema.parse(await pack.readJson(path)),
+        parseIgnoringUnknownKeys(fleetCatalogSchema, await pack.readJson(path)),
       ),
     ),
   );

@@ -17,6 +17,7 @@ import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { acceptedInputHashes } from '../../worldgen/scripts/review-inputs.mjs';
 import { modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
 import { readStructurePlacements } from './placement-sources.mjs';
 
@@ -45,7 +46,8 @@ for (const item of index.entries) {
   const reasons = [];
   if (!qa) reasons.push('model: no qa.json review record');
   else {
-    if (qa.inputHash !== inputHash) reasons.push('model: review is bound to older inputs');
+    if (!acceptedInputHashes(qa, inputHash).has(qa.inputHash))
+      reasons.push('model: review is bound to older inputs');
     if (qa.visualReview && qa.visualReview.status !== 'passed')
       reasons.push(`model: visual review ${qa.visualReview.status ?? 'missing a status'}`);
     if (qa.fidelityReview && qa.fidelityReview.status !== 'passed')

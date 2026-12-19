@@ -276,6 +276,12 @@ export interface TerrainPyramidStreamErrorContext {
   layerId?: string;
 }
 
+/** Ground to finish before the rest of the view; see `TerrainPyramidStream.setFocus`. */
+export interface TerrainPyramidFocus {
+  /** How far around the camera the ground counts, in world units (as `viewCoverage` measures). */
+  radius: number;
+}
+
 export interface TerrainPyramidStreamOptions
   extends TerrainPyramidSelectionOptions,
     TerrainTileRetryOptions {
@@ -312,6 +318,8 @@ export interface TerrainPyramidStreamOptions
    */
   shadows?: boolean;
   shadowCasterHeight?: number;
+  /** The focus the stream starts with (see `TerrainPyramidStream.setFocus`); none by default. */
+  focus?: TerrainPyramidFocus;
   /** Shared frame budget for construction/publication, also passed to semantic adapters. */
   admission?: SceneAdmission;
   /**
@@ -556,6 +564,27 @@ export interface TerrainPyramidStream {
   /** Replan in place. Surface resolution affects newly loaded tiles, preserving resident draping. */
   setBudget(budget: Partial<TerrainPyramidBudget>): void;
   getBudget(): TerrainPyramidBudget;
+  /**
+   * Finish the ground within `focus.radius` of the camera before the rest of the view, for a host
+   * that covers the scene until what stands around the viewer is drawn; `undefined` goes back to
+   * filling the whole view. Until every in-view tile within the radius has all its layers, the
+   * stream starts only those tiles' layers, and beyond them only the independent ones
+   * (`independentLayers`: the water and land cover that color the distance) of tiles the view has
+   * selected. It builds no layer for a coarser stand-in, and nothing ahead of the camera. The
+   * rest then follows by itself, with the focus still set.
+   *
+   * Nearest-first order alone does not do this: the nearest tiles start first, but the work of
+   * every other tile then shares the main thread with theirs. Over Paris the buildings and roads
+   * of the four tiles around a walker took 7 to 10 s each, beside those of fifty tiles out to the
+   * horizon, with the page's thread busy throughout and its workers mostly waiting on it.
+   *
+   * Set one only while the scene is covered: finer ground then takes over from coarser as soon as
+   * it has a surface, with no handoff, and the tiles are chosen for where the camera is, whatever
+   * was chosen before and however fast it moves (a camera being put in place, its height found as
+   * the ground loads, read as travel: the distance took the tile budget, and the ground in front
+   * stayed a level coarse). A tile or layer that has failed does not hold the rest back.
+   */
+  setFocus(focus: TerrainPyramidFocus | undefined): void;
   /** Constant-time retained allocation estimates for an adaptive quality controller. */
   pressure(): TerrainPyramidStreamPressure;
   /**
@@ -854,6 +883,11 @@ function requireSelectionOptions(options: TerrainPyramidSelectionOptions): void 
   }
 }
 
+function requireFocus(focus: TerrainPyramidFocus | undefined): void {
+  if (focus !== undefined && !(Number.isFinite(focus.radius) && focus.radius > 0))
+    throw new RangeError('terrain focus radius must be finite and positive');
+}
+
 function requireBudget(budget: TerrainPyramidBudget): void {
   requireSelectionOptions(budget);
   for (const name of [
@@ -942,6 +976,12 @@ function distanceToBounds(
  * low over a city.
  */
 const CUT_BUDGET_MS = 4;
+/**
+ * The same with a focus (`setFocus`), whose scene is covered: nobody sees a long frame, and the
+ * focus is not finished until its water is cut in. At the ordinary budget a first view of Seattle
+ * waited most of a second for cuts after its last building was up.
+ */
+const FOCUS_CUT_BUDGET_MS = 16;
 /** Without stream updates (no frames: a hidden page, a test), the budget renews this often. */
 const CUT_IDLE_WINDOW_MS = 100;
 /**
@@ -1780,6 +1820,10 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
   private readonly displayedLayers = new Map<string, Set<string>>();
   /** Layers dissolving in and out (see stream-fades.ts). */
   private readonly layerFades: TerrainLayerFades;
+  /** Ground to finish first (see `setFocus`). */
+  private focus: TerrainPyramidFocus | undefined;
+  /** The last layer pass left work waiting for the focus, so an empty queue is not idle. */
+  private focusHolding = false;
   private queue: WantedTile[] = [];
   private selection: TerrainPyramidSelection;
   private view: TerrainPyramidView | undefined;
@@ -1954,6 +1998,8 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
         : { refinementReserve: options.refinementReserve }),
     };
     requireBudget(this.budget);
+    requireFocus(options.focus);
+    this.focus = options.focus && { ...options.focus };
     this.independentCategories = new Set(options.independentLayers ?? ['hydrology']);
     const fadeMs = options.fadeMilliseconds ?? LOD_FADE_MILLISECONDS;
     if (!(fadeMs >= 0)) throw new RangeError('terrain fadeMilliseconds must be zero or positive');
@@ -2086,7 +2132,8 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     const { descriptor } = this;
     const limit = this.lookAhead.minTileSeconds;
     const speed = this.track.speed;
-    if (!this.lookAheadEnabled || limit <= 0 || speed === 0) {
+    // Under a focus the camera is being put in place, not travelling (see `setFocus`).
+    if (!this.lookAheadEnabled || this.focus !== undefined || limit <= 0 || speed === 0) {
       this.speedLevel = descriptor.maxLevel;
       return;
     }
@@ -2173,7 +2220,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
 
   /** Whether the track will cross enough ground in time for looking ahead to change anything. */
   private travelling(): boolean {
-    if (!this.lookAheadEnabled) return false;
+    if (!this.lookAheadEnabled || this.focus !== undefined) return false;
     const horizon = this.lookAhead.seconds.at(-1) ?? 0;
     const finest = terrainPyramidTileSize(this.descriptor, this.descriptor.maxLevel);
     return this.track.speed * horizon >= finest / 2;
@@ -2254,7 +2301,10 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     }
     this.selection = selectTerrainPyramidTiles(this.descriptor, this.view, {
       ...this.budget,
-      previousTiles: this.selection.tiles,
+      // A covered scene has no detail on screen to keep, so each selection is made afresh: what an
+      // opening camera refined while it settled (its height found, its tilt) otherwise held the
+      // tile budget at the place it was shown.
+      ...(this.focus === undefined ? { previousTiles: this.selection.tiles } : {}),
       tileHeight: this.tileHeight,
       refineScale: this.refineScale,
     });
@@ -2451,6 +2501,53 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
 
   getBudget(): TerrainPyramidBudget {
     return { ...this.budget };
+  }
+
+  setFocus(focus: TerrainPyramidFocus | undefined): void {
+    if (this.disposed) return;
+    requireFocus(focus);
+    if (focus?.radius === this.focus?.radius) return;
+    this.focus = focus && { ...focus };
+    this.startQueuedLayerLoads();
+    this.startQueuedLoads();
+    this.resolveIdleIfNeeded();
+  }
+
+  /**
+   * How far above a selected tile a displayed one must be to give way without a handoff. With a
+   * focus the scene is covered, and every coarser tile does: kept until all the ground beneath it
+   * was ready, a zoom-7 tile hid the finished tiles around the camera behind the distant ones the
+   * focus holds back (Seattle's were done at 7.9 s and shown at 10.3 s).
+   */
+  private placeholderLevels(): number {
+    return this.focus === undefined ? PLACEHOLDER_LEVELS : 0;
+  }
+
+  /**
+   * The selected tiles the focus is on (see `setFocus`), while the rest of the view waits for
+   * them: undefined with no focus, and once everything in it has its layers (or has given up on
+   * them) and its water cut in. Not a moment before: started beside the last two, dense tiles, the
+   * rest of the view slowed those two by a third, and started as their layers landed, it kept the
+   * cuts that finish them off the main thread for another 1 to 2 s.
+   */
+  private focusWaiting(): ReadonlySet<string> | undefined {
+    const { focus, view } = this;
+    if (focus === undefined || view === undefined) return undefined;
+    const near = new Set<string>();
+    let waiting = false;
+    for (const [key, address] of this.selected) {
+      const bounds = tileBounds(this.descriptor, address);
+      if (!intersectsHorizontalView(view, bounds, 0)) continue;
+      if (distanceToBounds(view.position, bounds, this.descriptor.height) >= focus.radius) continue;
+      near.add(key);
+      if (waiting) continue;
+      const tile = this.resident.get(key);
+      waiting =
+        tile === undefined
+          ? !this.retries.isBlocked(key)
+          : !this.layersReady(tile, true) || this.awaitsCut(key);
+    }
+    return waiting ? near : undefined;
   }
 
   pressure(): TerrainPyramidStreamPressure {
@@ -3148,7 +3245,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       const band = bands[index] as TerrainPyramidCoverageBand;
       band.tiles++;
       if (this.displayed.has(key)) {
-        if (layersShown(key, address.level)) band.complete++;
+        if (layersShown(key, address.level) && !this.awaitsCut(key)) band.complete++;
         else band.bare++;
         addLevel(index, address, address.level);
         continue;
@@ -3256,6 +3353,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       this.startLoad(wanted.address);
     }
     // Then tiles ahead of the camera, keeping a load free for anything the camera turns to see.
+    if (this.focusHolding) return;
     const aheadLoads = Math.max(1, slots - 1);
     while (
       this.queue.length === 0 &&
@@ -3691,11 +3789,12 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       if (address !== undefined) previousTiles.push({ key, address });
     }
     // Displayed tiles standing in for ground far finer than themselves (PLACEHOLDER_LEVELS).
+    const placeholderLevels = this.placeholderLevels();
     const placeholders = new Set<string>();
     for (const leaf of this.selected.values())
       for (const previous of previousTiles) {
         if (
-          leaf.level - previous.address.level > PLACEHOLDER_LEVELS &&
+          leaf.level - previous.address.level > placeholderLevels &&
           pyramidAddressesOverlap(previous.address, leaf)
         )
           placeholders.add(previous.key);
@@ -3708,6 +3807,13 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     const handoffParents = previousTiles.filter(
       ({ key }) => incompleteParents.has(key) && !placeholders.has(key) && layered.has(key),
     );
+    // Ground a coarse stand-in may not cover: what is on show, and with a focus (nobody sees the
+    // gap it leaves) every selected tile that has arrived. One distant tile still without heights
+    // otherwise hid all the finished ground beneath the ancestor standing in for it.
+    const uncovered = previousTiles.map(({ address }) => address);
+    if (this.focus !== undefined)
+      for (const [key, address] of this.selected)
+        if (this.resident.has(key)) uncovered.push(address);
     for (const leaf of this.selected.values()) {
       // Refine an already detailed tile one generation at a time. Jumping straight from a
       // large parent to dozens of leaves hides every finished leaf behind the slowest one.
@@ -3755,7 +3861,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       // elsewhere, leave this leaf's patch briefly empty rather than blank that whole area.
       const coarse = standIn;
       let hidesDetail = false;
-      for (const { address } of previousTiles) {
+      for (const address of uncovered) {
         if (
           address.level > coarse.level &&
           pyramidAddressesOverlap(address, coarse) &&
@@ -4016,6 +4122,18 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     return retained;
   }
 
+  /**
+   * With a focus, a displayed tile whose water has yet to be cut into its ground: it was shown
+   * without waiting for that (`placeholderLevels`), and is not finished until it is in.
+   */
+  private awaitsCut(key: string): boolean {
+    if (this.focus === undefined) return false;
+    const tile = this.resident.get(key);
+    return (
+      tile !== undefined && this.showsOwnWater(tile) && this.groundCutouts.cutPending(tile.object)
+    );
+  }
+
   /** Whether `tile` has water of its own to show, which cuts its ground and land cover. */
   private showsOwnWater(tile: ResidentTile): boolean {
     for (const id of tile.layers.keys()) {
@@ -4087,13 +4205,14 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     // Layer tiles standing in for selected ground far finer than themselves, as for surfaces
     // (PLACEHOLDER_LEVELS), once per pass.
     const placeholders = new Map<string, boolean>();
+    const placeholderLevels = this.placeholderLevels();
     const placeholder = (key: string, address: TerrainPyramidTileAddress): boolean => {
       let result = placeholders.get(key);
       if (result === undefined) {
         result = false;
         for (const leaf of this.selected.values()) {
           if (
-            leaf.level - address.level > PLACEHOLDER_LEVELS &&
+            leaf.level - address.level > placeholderLevels &&
             pyramidAddressesOverlap(address, leaf)
           ) {
             result = true;
@@ -4305,30 +4424,33 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     }
     // Out of budget, the pass waits for the next frame's (see updateTransitions). A pass with a
     // sliver left would still cut a whole slice and gather every opening first.
-    if (this.cutoutsDirty && this.cutWindowSpent <= CUT_BUDGET_MS - 1) {
+    const budget = this.focus === undefined ? CUT_BUDGET_MS : FOCUS_CUT_BUDGET_MS;
+    if (this.cutoutsDirty && this.cutWindowSpent <= budget - 1) {
       this.cutoutsDirty = false;
       const ahead = this.cutAheadObjects();
-      if (this.groundCutouts.update(this.object, CUT_BUDGET_MS - this.cutWindowSpent, ahead))
+      if (this.groundCutouts.update(this.object, budget - this.cutWindowSpent, ahead))
         this.trackChangedAllocations(this.groundCutouts.changedMeshes);
       // The rest follow in later frames, a budget at a time; a pass requested now would only
       // run in this same task.
       if (this.groundCutouts.pending) this.cutoutsDirty = true;
       this.cutWindowSpent += performance.now() - now;
       if (ahead !== undefined) this.reachCutAhead();
+      // The cut that finishes a focus lets the rest of the view start.
+      if (this.focusHolding) this.scheduleLayerPump();
     }
     this.wakeForCut();
   }
 
   /**
-   * A tile held for its cut (see `holdForCut`) keeps the stream from going idle, and a cut that
-   * outran its budget waits for the next pass. Frames bring that pass; without them (a hidden page,
+   * A tile held for its cut (see `holdForCut`), or a focus waiting for one, keeps the stream from
+   * going idle, and a cut that outran its budget waits for the next pass. Frames bring that pass; without them (a hidden page,
    * a test awaiting `whenIdle`) nothing asked for one, and a CI runner slow enough to spend the
    * budget on the first tile's cut left `whenIdle` pending forever. This asks for it once the budget
    * renews (CUT_IDLE_WINDOW_MS) with no frame having renewed it first.
    */
   private wakeForCut(): void {
     if (this.cutWake !== undefined || this.disposed) return;
-    if (!this.cutoutsDirty || this.cutAhead.size === 0) return;
+    if (!this.cutoutsDirty || (this.cutAhead.size === 0 && !this.focusHolding)) return;
     const delay = Math.ceil(this.cutWindowStart + CUT_IDLE_WINDOW_MS - performance.now());
     this.cutWake = setTimeout(
       () => {
@@ -4336,7 +4458,8 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
         if (this.disposed) return;
         // A frame renewed the budget meanwhile, so frames are coming: leave the cut to them.
         if (performance.now() - this.cutWindowStart < CUT_IDLE_WINDOW_MS) this.wakeForCut();
-        else if (this.cutoutsDirty && this.cutAhead.size > 0) this.requestVisibility();
+        else if (this.cutoutsDirty && (this.cutAhead.size > 0 || this.focusHolding))
+          this.requestVisibility();
       },
       Math.max(1, delay),
     );
@@ -4702,7 +4825,12 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       ...this.preloading,
       ...outdatedTiles,
     ]);
-    const candidates = [...current, ...(this.aheadRoom ? this.ahead.keys() : [])]
+    const focus = this.focusWaiting();
+    this.focusHolding = false;
+    const candidates = [
+      ...current,
+      ...(this.aheadRoom && focus === undefined ? this.ahead.keys() : []),
+    ]
       .map((key) => this.resident.get(key))
       .filter((tile): tile is ResidentTile => tile !== undefined)
       .map((tile) => {
@@ -4771,7 +4899,8 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
             this.layerEligible(layer, tile.address.level) &&
             (outdated || (!tile.layers.has(layer.id) && !tile.emptyLayers.has(layer.id))) &&
             !this.pendingLayers.has(key) &&
-            !this.layerRetries.isBlocked(key)
+            !this.layerRetries.isBlocked(key) &&
+            (focus === undefined || outdated || this.allowedByFocus(focus, tile, layer))
           );
         })
         .map((layer) => ({
@@ -4879,6 +5008,19 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
         live++;
       }
     }
+  }
+
+  /** Whether a layer may start while the focus has work to do; one that may not is noted. */
+  private allowedByFocus(
+    focus: ReadonlySet<string>,
+    tile: ResidentTile,
+    layer: TerrainPyramidTileLayer,
+  ): boolean {
+    const key = terrainPyramidTileKey(tile.address);
+    if (focus.has(key)) return true;
+    if (this.selected.has(key) && this.independentCategories.has(layer.category)) return true;
+    this.focusHolding = true;
+    return false;
   }
 
   /**
@@ -5195,6 +5337,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       // Ready ground still held for its cut has yet to show (see holdForCut).
       this.cutAhead.size === 0 &&
       this.queue.length === 0 &&
+      !this.focusHolding &&
       this.retries.scheduledRetries() === 0 &&
       this.layerRetries.scheduledRetries() === 0 &&
       !this.layerPumpScheduled

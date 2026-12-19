@@ -1,7 +1,7 @@
 /** Resumable imports: --ids=pont_de_normandie,map_smock_windmill selects a batch; --check writes nothing. */
-import { execFileSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { biomeFormat } from '../../../scripts/biome-format.mjs';
 import { importAsset, inspectAsset } from '../../tooling/dist/index.mjs';
 import { structureAssetDirectory, structureAssetSidecarPath } from './structure-asset-paths.mjs';
 import { collectionModelRefs, readAuthoringCollections } from './structure-collections.mjs';
@@ -11,13 +11,11 @@ import {
   projectPath,
   readOptionalJson,
   registerSourceDocuments,
-  root,
   writeIndex,
 } from './structure-model-files.mjs';
 
 const stylepackPath = resolve(content, 'stylepack.json');
 const catalogPath = resolve(content, 'source/structure-catalog/candidates.json');
-const biome = resolve(root, 'packages/worldgen/node_modules/@biomejs/biome/bin/biome');
 const check = process.argv.includes('--check');
 const pack = JSON.parse(await readFile(stylepackPath, 'utf8'));
 const catalog = JSON.parse(await readFile(catalogPath, 'utf8'));
@@ -94,15 +92,7 @@ for (const { dir, spec, sourcePath, sourceHash } of models) {
         record.modelRefs.length === collection.requiredCount ? 'modeled' : 'in-progress';
       record.modelQuality = 'independent-members';
     }
-    const formatted = execFileSync(
-      process.execPath,
-      [biome, 'format', '--stdin-file-path', stylepackPath],
-      {
-        input: JSON.stringify(pack),
-        encoding: 'utf8',
-      },
-    );
-    await writeIndex(stylepackPath, formatted);
+    await writeIndex(stylepackPath, biomeFormat(JSON.stringify(pack), stylepackPath));
     await writeIndex(catalogPath, `${JSON.stringify(catalog, null, 2)}\n`);
     await writeFile(
       resolve(dir, 'import-report.json'),

@@ -1,4 +1,5 @@
 /** Font-backed, batched lettering shared by Node, workers and renderers. No DOM or GPU state. */
+import { parseIgnoringUnknownKeys } from '@bendyline/molen-schema';
 import { z } from 'zod';
 
 export {
@@ -127,11 +128,11 @@ export async function loadFontLibrary(
   catalog: unknown,
   read: (path: string) => Promise<unknown>,
 ): Promise<FontLibrary> {
-  const doc = fontCatalogSchema.parse(catalog);
+  const doc = parseIgnoringUnknownKeys(fontCatalogSchema, catalog);
   const entries = await Promise.all(
     Object.entries(doc.fonts).map(async ([id, path]) => {
       if (path.startsWith('/')) throw new Error('Font paths must be catalog-relative');
-      const font = vectorFontSchema.parse(await read(path));
+      const font = parseIgnoringUnknownKeys(vectorFontSchema, await read(path));
       if (font.id !== id) throw new Error(`Font catalog id ${id} does not match ${font.id}`);
       return [id, font] as const;
     }),

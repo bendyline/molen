@@ -67,6 +67,13 @@ Conventions for working in the Molen monorepo. Start at [AGENTS.md](AGENTS.md).
   model scripts and the generated source galleries (`content/worldgen/source/*/gallery.html`)
   may be up to 16 MiB before Biome skips them. Fix a gallery finding in its generator, then
   regenerate: each generator's `--check` compares the page byte for byte.
+- **Format generated text with `biomeFormat`** (`scripts/biome-format.mjs`), never by piping it to
+  `biome format` with `execFileSync`'s `input`. On macOS that pipe now and then never delivers
+  end-of-input, and the build waits on an idle Biome forever; the helper gives Biome a file, with a
+  timeout and one retry. Three scripts still pipe because editing them is expensive:
+  `packages/worldgen/scripts/format-json.mjs` reruns some 3,300 asset jobs and stales their
+  captures, `scripts/build-assets.mjs` re-imports every model, and `generate-site-structures.mjs`
+  moves the bundle key. Switch each when it next changes for another reason.
 - Place model scripts (`content/worldgen/source/places/**/*.mjs`) and the shared recipes listed in
   `authoring-index.json` feed `modelInputHash`, which capture and placement reports pin. A
   lint-only edit to one of them stales its captures and reviews. Biome therefore does not report
@@ -268,6 +275,14 @@ Conventions for working in the Molen monorepo. Start at [AGENTS.md](AGENTS.md).
   a write installs a new object, so reference identity is the change signal (rapier relies on
   it). Never mutate a read.
 - Formats are beta: bump the version (`molen/scene@3`) instead of carrying migrations.
+- Content outlives engines: runtime readers of built content (pack manifests, style packs,
+  catalogs, anything a pack carries) ignore keys they do not know (molen-schema's
+  `unknownKeys: 'ignore'`, `parseIgnoringUnknownKeys`), so an older engine reads packs a newer one
+  built. Adding an optional field an older engine may safely skip is therefore not a breaking
+  change; a field an older engine would misread when it skips it (a new compression, a changed
+  unit) needs a format version bump. Authoring and pack tools stay strict. A new runtime reader of
+  pack content reads leniently too, and leaves out one bad item rather than the whole set where it
+  can (docs-src/guide/earth-view.md, "Packs built by a newer molen").
 - Adding a new op? Add it to `src/ops/`, surface it on **both** the CLI and the MCP server, and
   add an entry to `OPS_CATALOG` (`src/ops/describe.ts`) so `molen describe` / `describe_op` see it.
 

@@ -6,6 +6,7 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { acceptsInput } from '../../../../packages/worldgen/scripts/review-inputs.mjs';
 import { inspectQuallaPrimaryRights, modelRightsRoot } from './imagery-primary-rights.mjs';
 
 export const PUBLIC_DOMAIN_POLICY = 'qualla-public-domain-imagery@1';
@@ -36,7 +37,7 @@ export function publicDomainReviewMatches(review, references, inputHash) {
     review?.policy === PUBLIC_DOMAIN_POLICY &&
     review.status === 'passed' &&
     review.scope === 'all-model-reference-imagery' &&
-    review.inputHash === inputHash &&
+    acceptsInput(inputHash, review.inputHash) &&
     review.referenceInputHash === references?.inputHash &&
     Array.isArray(review.excludedHistoricalImagery) &&
     typeof review.notes === 'string' &&

@@ -109,6 +109,8 @@ export interface EarthWorldgen extends WorldgenSemanticRenderers {
   prepareMaterials(): Promise<void>;
   updateStructures(view: StructureStreamingView, operatingSeconds?: number): void;
   structureStats(): StructureStreamingStats | undefined;
+  /** Landmark models still to load within `radius` meters of the view. */
+  structuresPending(radius: number): number;
   /**
    * Hold a landmark model at `level` or finer while a viewer stands on it (see
    * `StructureLodStreamer.pin`); returns the release. Models drawn at one level ignore it.
@@ -627,6 +629,7 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
       streamingStructures !== undefined && isCatalogModel(ref)
         ? streamingStructures.levelOf(ref)
         : 'closeup',
+    structuresPending: (radius) => streamingStructures?.pendingNear(radius) ?? 0,
     structureStats: () =>
       streamingStructures
         ? { ...streamingStructures.stats(), sharedTextureBytes: materials.textureBytes ?? 0 }

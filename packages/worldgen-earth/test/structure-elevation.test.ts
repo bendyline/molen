@@ -11,7 +11,7 @@ import { emptyWorldgenStats } from '@bendyline/molen-worldgen/kernel';
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import { createWorldgenSemanticRenderers } from '../src/client/renderers';
-import { resolveStructureElevation } from '../src/client/structure-elevation';
+import { resolveStructureElevation, structureLevel } from '../src/client/structure-elevation';
 import { createStructureIndex, type StructurePlacement } from '../src/kernel/structure-index';
 import { registerStructurePlacementsSchema } from '../src/kernel/structure-index-schema';
 import { loadDefaultPack } from './helpers/pack';
@@ -97,6 +97,31 @@ describe('landmark ground reference', () => {
       entry.terrainReference?.anchor,
       expect.objectContaining({ signal: tile.signal }),
     );
+  });
+  it('reads a reference on a neighboring tile from the source', async () => {
+    const tile = context();
+    const source = vi.fn(async (_x: number, _z: number) => 60);
+    tile.sampleSourceHeight = source;
+    expect(await resolveStructureElevation(entry, tile, 1)).toBe(52);
+    expect(source.mock.calls[0]?.[0]).toBeCloseTo(150);
+    expect(source.mock.calls[0]?.[1]).toBeCloseTo(50);
+    // Its own ground still comes from the tile, as graded.
+    const here = { ...entry, terrainReference: { ...reference, anchor: worldToWgs84(1, 50, 50) } };
+    expect(await resolveStructureElevation(here, tile, 1)).toBe(2);
+    expect(source).toHaveBeenCalledTimes(1);
+  });
+  it('counts the finest tiles as one level deeper, so a landmark that asks for one more is drawn', () => {
+    const at = (level: number, maxLevel: number) => {
+      const tile = context();
+      return structureLevel({
+        address: { ...tile.address, level },
+        pyramid: { ...tile.pyramid, maxLevel },
+      });
+    };
+    expect(at(15, 15)).toBe(16);
+    expect(at(14, 15)).toBe(14);
+    expect(at(13, 13)).toBe(14);
+    expect(at(15, 16)).toBe(15);
   });
   it('uses the same reference for every extended piece and honors a host override', async () => {
     const extended: StructurePlacement = { ...entry, bounds: [-0.001, -0.001, 0.002, 0.001] };

@@ -1071,6 +1071,13 @@ Footprints and roads are painted at twice the texture's resolution and averaged,
 smaller than a texel tints it by its share instead of filling it.
 
 
+While a host covers the scene, `stream.setFocus({ radius })` (or the `focus` option) finishes the
+tiles within `radius` world units of the camera first: until each has all its layers, no other
+tile's layers start but the independent ones (`independentLayers`), none are built for a coarser
+stand-in, and nothing is prepared ahead. Tiles are then chosen for where the camera is, whatever was
+chosen before. Finished ground shows at once, without waiting for a whole family to hand over, so
+clear the focus (`setFocus(undefined)`) before the scene is seen.
+
 Runtime quality controllers can call `stream.setBudget(partialBudget)` with measured screen-space
 error, view distance, selected/resident tile ceilings, concurrency, and optional `maxResidentBytes`.
 Use `maxResidentBytes: undefined` to remove an automatic byte cap. The patch is validated

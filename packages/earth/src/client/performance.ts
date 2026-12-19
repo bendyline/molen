@@ -82,7 +82,8 @@ const SPECS = [
   ['Low', 'economy', 0.65, 700_000, 6, 0.35, 32, 7, 24_000, 24, 33, 2, 1, 96, 144],
   ['Medium', 'balanced', 0.8, 1_100_000, 4, 0.5, 48, 5, 40_000, 40, 33, 3, 3, 128, 208],
   ['Balanced', 'balanced', 1, 1_800_000, 2.5, 0.75, 64, 3.5, 60_000, 64, 65, 4, 4, 192, 288],
-  ['High', 'high', 1, 2_800_000, 2, 1, 96, 2.4, 85_000, 96, 65, 6, 5, 288, 400],
+  // 2560 x 1440 pixels: a 1440p screen at its own, a 4K one at two thirds.
+  ['High', 'high', 1, 3_700_000, 2, 1, 96, 2.4, 85_000, 96, 65, 6, 5, 288, 400],
   ['Ultra', 'high', 1.25, 4_000_000, 1.5, 1, 128, 1.75, 110_000, 128, 129, 8, 6, 384, 544],
 ] as const;
 
@@ -104,16 +105,18 @@ const AMBIENT = [
 ] as const;
 
 /**
- * Meters within which a car takes its full model, by level: traffic and parked cars in lots
- * (`detailedCarReach`), and cars parked along a curb (`curbCarReach`), of which a street holds
- * hundreds. At 45 m a car coming down the street changed from its box proxy to its model while it
- * still filled a good part of the screen, from a car's own seat or a chase camera; High and Ultra
- * make the change farther off. Each car drawn in full is its model's hundred or so meshes, drawn
- * again in every shadow cascade it falls in, so the reach grows with the levels that have the
- * frame time for it and `AMBIENT`'s detailed cars with it.
+ * Meters within which a car takes its full model, by level: traffic (`detailedCarReach`), parked
+ * cars in lots (`parkedCarReach`), and cars parked along a curb (`curbCarReach`), of which a street
+ * holds hundreds. At 45 m a car coming down the street changed from its box proxy to its model
+ * while it still filled a good part of the screen, from a car's own seat or a chase camera; High
+ * and Ultra make the change farther off. Traffic's models are merged (molen-ambient's
+ * car-merge.ts), some 45 draws each and one for the shadow. A parked car can be boarded, so it keeps
+ * its model's hundred and twenty meshes, every one drawn again for its shadow: eight of them cost
+ * what a downtown's buildings do, and only Ultra reaches for them past where Balanced does.
  */
 const CAR_MODEL_REACH = [45, 45, 45, 45, 70, 100] as const;
-const CURB_CAR_REACH = [12, 12, 12, 12, 16, 22] as const;
+const PARKED_CAR_REACH = [45, 45, 45, 45, 45, 100] as const;
+const CURB_CAR_REACH = [12, 12, 12, 12, 12, 22] as const;
 
 /**
  * How long an adaptive level must hold once the view has settled (the Earth view holds its level
@@ -136,6 +139,52 @@ export const EARTH_QUALITY_CALIBRATION_MS = 12_000;
 export const EARTH_CALIBRATION_QUALITY = {
   decreaseDelayMs: 2_500,
 } as const;
+/**
+ * How long a predicted step up (`earthUpgradeCost`) must look affordable before it is taken, ms.
+ * Shorter than the controller's own ten seconds: it rests on measured work rather than on frames
+ * that merely kept up, and the level a desktop starts at is kept after
+ * `EARTH_QUALITY_CALIBRATION_MS`, so one hitch in those seconds still leaves time to look again.
+ */
+export const EARTH_UPGRADE_DELAY_MS = 5_000;
+
+/** The level Balanced, from which the next one up is predicted (`earthUpgradeCost`). */
+const PREDICTED_FROM = 3;
+/**
+ * What High costs against Balanced, as counted in December 2026 over downtown Seattle (standing on
+ * a street, and from 140 and 1,600 m) and midtown Manhattan, everything loaded: a main thread
+ * 1.25 to 1.3 times as busy (a third more draws), 1.2 to 2.2 times the triangles, and 1.7 to 2.3
+ * times the ground on show in bytes. The GPU follows its pixels for most of a frame
+ * (`PIXEL_SHARE`) and the triangles for the rest.
+ */
+const HIGH_CPU_COST = 1.3;
+const HIGH_TRIANGLES = 2;
+const HIGH_GROUND = 2;
+const PIXEL_SHARE = 0.7;
+
+/**
+ * What the level above `level` is expected to cost a view of this size, as multiples of the work
+ * measured now (`AdaptiveQualitySample.upgradeCost`). Undefined below Balanced, where a step is
+ * small enough to probe. From there up a step doubles the pixels of a large screen and builds every
+ * town tile again at the high preset, so Auto takes it only where the frame it predicts still fits:
+ * a discrete graphics card, not an integrated one that just keeps up at Balanced. `memoryPressure`
+ * is what is on show over the memory budget; ground that would not fit it is not affordable either.
+ */
+export function earthUpgradeCost(
+  level: number,
+  view: { width: number; height: number; deviceRatio: number; maxPixelRatio: number },
+  memoryPressure: number,
+): { cpu: number; gpu: number } | undefined {
+  if (level < PREDICTED_FROM) return undefined;
+  if (memoryPressure * HIGH_GROUND > 1)
+    return { cpu: Number.POSITIVE_INFINITY, gpu: Number.POSITIVE_INFINITY };
+  const ratio = (at: number): number =>
+    Math.min(view.maxPixelRatio, earthPixelRatio(at, view.width, view.height, view.deviceRatio));
+  const pixels = (ratio(level + 1) / ratio(level)) ** 2;
+  return {
+    cpu: HIGH_CPU_COST,
+    gpu: (1 - PIXEL_SHARE) * HIGH_TRIANGLES + PIXEL_SHARE * pixels,
+  };
+}
 
 /** Displayed content over the memory budget for this long gives a level up, ms. */
 const MEMORY_OVER_MS = 10_000;
@@ -274,6 +323,24 @@ export function earthArrivalAdmission(backend: 'auto' | 'webgl' | 'webgpu' | und
   };
 }
 
+/** Frames a covered view draws: one at least this often (ms); see `EarthView.setCovered`. */
+export const EARTH_COVERED_FRAME_MS = 250;
+
+/**
+ * The main-thread budget of a view its host has covered (`EarthView.setCovered`): nobody sees its
+ * frame rate, so admitted work takes most of a frame rather than half of one. A page short of
+ * memory keeps its own (`earthLowMemoryAdmission`): there the budget holds down garbage, not time.
+ */
+export function earthCoveredAdmission(backend: 'auto' | 'webgl' | 'webgpu' | undefined): {
+  maxBytes: number;
+  maxMilliseconds?: number;
+} {
+  return {
+    maxBytes: 32 * MIB,
+    ...(backend === 'webgl' ? { maxMilliseconds: 24 } : {}),
+  };
+}
+
 /**
  * The shadow map to reserve before any shader is built: it stays resident even on tiers that park
  * shadows. WebGL builds it again at a new size, so a page short of memory starts at Low (1024
@@ -388,6 +455,7 @@ export function earthPerformanceTier(level: number): EarthPerformanceTier {
       boats: [0, 2, 4, 6, 8, 12][index] ?? 4,
       detailedCars: ambient[4],
       detailedCarReach: CAR_MODEL_REACH[index] ?? 45,
+      parkedCarReach: PARKED_CAR_REACH[index] ?? 45,
       curbCarReach: CURB_CAR_REACH[index] ?? 12,
       skinnedFigures: ambient[5],
       figureRadius: ambient[6],
@@ -672,6 +740,17 @@ export function earthInitialQualityLevel(
   return 3;
 }
 
+/**
+ * The highest level Auto may reach unless the host says (`maxQualityLevel`): Medium in the
+ * low-memory profile, Balanced on other touch devices (they throttle as they warm, minutes after
+ * calibration is over), and High elsewhere, where it has to be earned (`earthUpgradeCost`). Ultra is
+ * only ever chosen by hand.
+ */
+function defaultQualityCeiling(lowMemory: boolean): number {
+  if (lowMemory) return 2;
+  return browserDeviceMemory().touch === true ? 3 : 4;
+}
+
 /** Resolve startup and streaming policy before opening any terrain or allocating the first shadow map.
  * Explicit quality choices are independent of Auto's starting level and ceiling. */
 export function earthRenderProfile(
@@ -696,7 +775,7 @@ export function earthRenderProfile(
   const backend = options.backend ?? 'webgl';
   const qualityCeiling = Math.max(
     0,
-    Math.min(5, Math.floor(options.maxQualityLevel ?? (lowMemory ? 2 : 3))),
+    Math.min(5, Math.floor(options.maxQualityLevel ?? defaultQualityCeiling(lowMemory))),
   );
   return {
     lowMemory,
@@ -748,14 +827,23 @@ export function earthPixelRatio(
  */
 export type EarthFixedQuality = TerrainQualityPreset | 'ultra' | 'cinema';
 
-/** The performance level a fixed quality corresponds to (`'ultra'` and `'cinema'`, like `'high'`, are the top). */
+/**
+ * The performance level a fixed quality corresponds to: `'high'` is the High tier (4), `'ultra'` and
+ * `'cinema'` the top (5). High once took the top tier too, at the device's own ratio: a third more
+ * ground, the deepest clouds and the most traffic over every pixel of a 4K screen, which fast
+ * desktop cards drew slowly, with nothing between it and Balanced.
+ */
 export function earthQualityLevel(quality: EarthFixedQuality): number {
-  return quality === 'economy'
-    ? 1
-    : quality === 'high' || quality === 'ultra' || quality === 'cinema'
-      ? 5
-      : 3;
+  return FIXED_LEVEL[quality];
 }
+
+const FIXED_LEVEL: Record<EarthFixedQuality, number> = {
+  economy: 1,
+  balanced: 3,
+  high: 4,
+  ultra: 5,
+  cinema: 5,
+};
 
 /** The terrain preset a fixed quality streams and builds with: `'ultra'` and `'cinema'` build as `'high'`. */
 export function earthFixedPreset(quality: EarthFixedQuality): TerrainQualityPreset {
@@ -777,13 +865,15 @@ const CINEMA_TERRAIN = {
 const CINEMA_OBJECT_ERROR = 0.5;
 
 /**
- * The terrain budget a fixed quality streams with: its preset's (`high`'s for `'ultra'`), and for
- * `'cinema'` the high preset with its detail kept farther out (`CINEMA_TERRAIN`).
+ * The terrain budget a fixed quality streams with: the High tier's for `'high'` (the same ground
+ * adaptive quality draws there), the high preset's for `'ultra'`, that preset with its detail kept
+ * farther out (`CINEMA_TERRAIN`) for `'cinema'`, and otherwise the quality's own preset's.
  */
 export function earthFixedTerrainBudget(
   quality: EarthFixedQuality,
   presetBudget: (preset: TerrainQualityPreset) => TerrainPyramidBudget,
 ): TerrainPyramidBudget {
+  if (quality === 'high') return earthPerformanceTier(earthQualityLevel(quality)).terrain;
   const base = presetBudget(earthFixedPreset(quality));
   if (quality !== 'cinema') return base;
   return {
@@ -833,11 +923,12 @@ export function earthFixedFarShadow(
 
 /**
  * Pixel ratio for a fixed quality, before the view's `maxPixelRatio`. The terrain presets draw at
- * the device's ratio. `'ultra'` supersamples by the Ultra tier's resolution scale (1.25×) as far as
- * the tier's pixel budget allows, and never draws below the device's ratio: a 1080p screen renders
- * at 1.25×, a 4K screen at its own ratio. (The adaptive tiers' pixel cap, `earthPixelRatio`, goes
- * below the device's ratio on large high-density screens, so holding the Ultra tier would draw a
- * 4K screen blurrier than the high preset.)
+ * the device's ratio within the High tier's pixel budget (2560 x 1440): a frame's cost follows its
+ * pixels first, and a 4K screen at its own ratio has four times a 1080p one's. Balanced and Economy
+ * keep the same limit, so neither draws more pixels than High. `'ultra'` supersamples by the Ultra
+ * tier's resolution scale (1.25×) as far as that tier's pixel budget allows, and never draws below
+ * the device's ratio: a 1080p screen renders at 1.25×, a 4K screen at its own ratio, whatever it
+ * costs.
  */
 export function earthFixedPixelRatio(
   quality: EarthFixedQuality,
@@ -845,7 +936,6 @@ export function earthFixedPixelRatio(
   height: number,
   deviceRatio: number,
 ): number {
-  if (quality !== 'ultra' && quality !== 'cinema') return deviceRatio;
   if (
     !Number.isFinite(width) ||
     width < 0 ||
@@ -858,7 +948,10 @@ export function earthFixedPixelRatio(
       'Viewport dimensions must be finite and nonnegative, and pixel ratio positive',
     );
   }
-  const tier = earthPerformanceTier(5);
+  const sharper = quality === 'ultra' || quality === 'cinema';
+  const tier = earthPerformanceTier(sharper ? 5 : 4);
   const budget = Math.sqrt(tier.maxPixels / Math.max(1, width * height));
-  return Math.max(deviceRatio, Math.min(deviceRatio * tier.resolutionScale, budget));
+  return sharper
+    ? Math.max(deviceRatio, Math.min(deviceRatio * tier.resolutionScale, budget))
+    : Math.min(deviceRatio, budget);
 }

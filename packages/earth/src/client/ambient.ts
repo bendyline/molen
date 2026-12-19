@@ -117,10 +117,15 @@ export interface EarthAmbientBudget {
   detailedCars: number;
   /**
    * Meters within which traffic cars take their full model (default 45; `detailedCars` of
-   * them at most), given back past 1.45 times it. Parked cars follow it
-   * (`EarthVehicles.setModelReach`).
+   * them at most), given back past 1.45 times it.
    */
   detailedCarReach?: number;
+  /**
+   * The same for parked cars in lots and yards (default 45, eight at most;
+   * `EarthVehicles.setModelReach`). One can be boarded, so it is drawn mesh by mesh where traffic's
+   * models are merged: much the dearer of the two.
+   */
+  parkedCarReach?: number;
   /**
    * Meters within which cars parked along a curb take their full model (default 12), given back
    * past 1.5 times it: a residential street lines hundreds of them.

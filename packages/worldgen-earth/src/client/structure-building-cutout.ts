@@ -10,7 +10,7 @@ import polygonClipping, { type MultiPolygon, type Polygon } from 'polygon-clippi
 import { isMapOverrideFeature } from '../kernel/map-override-tags';
 import type { StructurePlacement } from '../kernel/structure-index';
 
-type Point = [number, number];
+export type Point = [number, number];
 type Context = { origin: readonly [number, number]; tileSize: number };
 /** One placement's mask: the union of its outlines, less its holes. */
 export type BuildingCutoutMask = {
@@ -21,7 +21,7 @@ export type BuildingCutoutMask = {
 export type WholeBuildingCutout = BuildingCutoutMask & { minimumCoverage: number };
 
 /** Same scale/yaw/translation as the model, in absolute world coordinates. */
-function toWorld(entry: StructurePlacement, metersPerUnit: number) {
+export function structureToWorld(entry: StructurePlacement, metersPerUnit: number) {
   const [x, z] = wgs84ToWorld(metersPerUnit, ...entry.anchor);
   const c = Math.cos(entry.heading ?? 0),
     s = Math.sin(entry.heading ?? 0);
@@ -36,7 +36,7 @@ export function structureBuildingCutout(
   metersPerUnit: number,
 ): Point[] | undefined {
   if (!entry.buildingCutout) return undefined;
-  return toWorld(entry, metersPerUnit)(entry.buildingCutout.outline);
+  return structureToWorld(entry, metersPerUnit)(entry.buildingCutout.outline);
 }
 
 function semantic(polygon: Polygon): TerrainSemanticPolygon {
@@ -53,7 +53,7 @@ export function structureBuildingCutouts(
 ): Point[][] {
   const cutout = entry.buildingCutout;
   if (!cutout) return [];
-  return (cutout.outlines ?? [cutout.outline]).map(toWorld(entry, metersPerUnit));
+  return (cutout.outlines ?? [cutout.outline]).map(structureToWorld(entry, metersPerUnit));
 }
 
 /** The placement's whole world mask, holes included. */
@@ -63,7 +63,7 @@ export function structureBuildingCutoutMask(
 ): BuildingCutoutMask | undefined {
   const cutout = entry.buildingCutout;
   if (!cutout) return undefined;
-  const world = toWorld(entry, metersPerUnit);
+  const world = structureToWorld(entry, metersPerUnit);
   const outlines = (cutout.outlines ?? [cutout.outline]).map(world);
   return cutout.holes?.length ? { outlines, holes: cutout.holes.map(world) } : { outlines };
 }

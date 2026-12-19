@@ -5,6 +5,7 @@ import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { matchesEvidenceText } from '../../worldgen/scripts/evidence-text-hash.mjs';
 import { formatJson } from '../../worldgen/scripts/format-json.mjs';
+import { acceptedInputHashes } from '../../worldgen/scripts/review-inputs.mjs';
 import { validateStructureCollections } from '../../worldgen/scripts/structure-collections.mjs';
 import { structureReleaseCandidates } from '../../worldgen/scripts/structure-identity.mjs';
 import { modelInputHash, writeIndex } from '../../worldgen/scripts/structure-model-files.mjs';
@@ -121,14 +122,16 @@ async function modelReadiness(candidate, geo) {
   const images = await imageFiles(sourceDirectory);
   const placement = placements.entries.find((entry) => entry.asset === asset);
   const placementHash = placement ? hash(JSON.stringify(placement)) : null;
-  const reviewMatches = Boolean(source && runtime && inputHash && qa?.inputHash === inputHash);
+  // A review made against older inputs stands while the shipped model is the one reviewed.
+  const accepted = acceptedInputHashes(qa, inputHash);
+  const reviewMatches = Boolean(source && runtime && accepted.has(qa?.inputHash));
   // A model hash alone does not bind a review to the actual renders the reviewer saw.
   // Keep the report and every reviewed frame in the evidence chain as well.
   const reviewedFrames = qa?.visualReview?.inspectedFrames ?? [];
   let capturesMatch = Boolean(
     captureBytes &&
       matchesEvidenceText(captureBytes, qa?.captureReportHash) &&
-      capture?.inputHash === inputHash &&
+      accepted.has(capture?.inputHash) &&
       reviewedFrames.length > 0,
   );
   for (const path of reviewedFrames) {
@@ -143,7 +146,7 @@ async function modelReadiness(candidate, geo) {
   let sharedMatches = Boolean(
     sharedCaptureBytes &&
       matchesEvidenceText(sharedCaptureBytes, qa?.sharedSurfaceReview?.captureReportHash) &&
-      sharedCapture?.inputHash === inputHash &&
+      accepted.has(sharedCapture?.inputHash) &&
       sharedFrames.length > 0,
   );
   for (const path of sharedFrames) {

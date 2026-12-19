@@ -1,6 +1,10 @@
 import { getSchema, registerSchema } from '@bendyline/molen-schema';
 import { z } from 'zod';
-import { MAX_STRUCTURE_GROUND_OUTLINES, validGroundOutline } from './ground-cutout';
+import {
+  MAX_STRUCTURE_GROUND_OUTLINES,
+  MAX_STRUCTURE_NEIGHBOR_AREAS,
+  validGroundOutline,
+} from './ground-cutout';
 import {
   isHistoricalStructureAppearance,
   isStructureViewingDate,
@@ -288,6 +292,44 @@ const placementSchema = (runtime: boolean) =>
           basis: runtime ? z.never().optional() : z.string().trim().min(1),
         })
         .optional(),
+      neighborBuildings: z
+        .array(
+          z
+            .strictObject({
+              outline: z
+                .array(z.tuple([finite, finite]))
+                .min(3)
+                .max(512)
+                .refine(
+                  validGroundOutline,
+                  'neighbor building area must be a simple polygon with positive area',
+                ),
+              levels: finite
+                .int()
+                .min(1)
+                .max(200)
+                .optional()
+                .describe('Storeys of a building the map gives no height or storeys.'),
+              use: z
+                .string()
+                .regex(/^[a-z][a-z0-9_]{0,39}$/)
+                .optional()
+                .describe(
+                  "Its use, in the map's own terms (`house`, `temple`), where the map gives none.",
+                ),
+              basis: runtime ? z.never().optional() : z.string().trim().min(1),
+            })
+            .refine(
+              (area) => area.levels !== undefined || area.use !== undefined,
+              'a neighbor building area gives levels, a use or both',
+            ),
+        )
+        .min(1)
+        .max(MAX_STRUCTURE_NEIGHBOR_AREAS)
+        .optional()
+        .describe(
+          'Storeys and use of mapped buildings near the landmark that the map leaves unmeasured, by area in native model X/Z metres.',
+        ),
       groundCutout: z
         .strictObject({
           preservePaving: z.boolean().optional(),
@@ -438,6 +480,10 @@ const placementSchema = (runtime: boolean) =>
     .refine(
       (entry) => !entry.buildingCutout || !!entry.bounds,
       'building cutouts require bounds so every overlapping tile receives the placement',
+    )
+    .refine(
+      (entry) => !entry.neighborBuildings || !!entry.bounds,
+      'neighbor buildings require bounds so every overlapping tile receives the placement',
     )
     .refine(
       (entry) => !entry.waterCutout || !!entry.bounds,

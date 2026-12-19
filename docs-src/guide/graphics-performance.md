@@ -236,6 +236,15 @@ in the error budgets, is weighed against that. In flight nearly every batch is w
 next handover, and choosing again for each of some 2,200 of them every frame was 2.6 ms of a
 33 ms frame.
 
+A car drawn in full in traffic is merged as it loads (molen-ambient's `car-merge.ts`). Its model is
+some 120 meshes, so that whoever boards it can open the doors and read the dials; going by, only
+its wheels turn and its lamps light. The rest becomes one mesh per material, and its sun shadow one
+mesh of the whole body (glass left out, so light still falls through the windows): about 48 draws a
+car instead of 248. Standing on a downtown Seattle street at High, eight such cars had taken half of
+the shadow pass's 1,000 draws and the frame had 1,900; with them merged it has 1,170, the picture
+the same to a few hundred edge pixels. The merge runs in 3 ms slices, 15 ms in all. Cars parked
+where a viewer can board them stay as authored, so they are the dear ones (`parkedCarReach`).
+
 Far detail stops drawing: a surface tile's signs, fixtures,
 signal lenses, markings and parked cars past their draw distance (`updateDetail`, see
 [surface rendering](surface-rendering.md)) and street props below 1.5 px (`vanishPixels`, see

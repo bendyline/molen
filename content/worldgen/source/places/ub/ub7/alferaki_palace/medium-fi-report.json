@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.alferaki_palace",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.alferaki_palace",
-    "runtimeHash": "sha256:6252a82c5393ac6afe21d7b9247d3c27aba6c35cda2ba02b9dfd081f55efbd56"
+    "runtimeHash": "sha256:29e9333b043c472cfd3530fc29776f647b52636c6675164395aa3452b1da71ab"
   },
-  "sourceHash": "sha256:552c11fbb5da818400cb8bbc08833f8721604d407c8779c144447e4281f4761c",
-  "runtimeHash": "sha256:6252a82c5393ac6afe21d7b9247d3c27aba6c35cda2ba02b9dfd081f55efbd56",
-  "fixtureHash": "sha256:208c9a48d4335d6bd35f5fbfee105fdd6e4addd9eda40d4df71d1d116da2a0ae",
+  "sourceHash": "sha256:c20e76d1fd93021c37eb6c6dc0d4a26c862207c7f2461f7987ce1d1cd55cd29e",
+  "runtimeHash": "sha256:29e9333b043c472cfd3530fc29776f647b52636c6675164395aa3452b1da71ab",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -17,14 +17,22 @@
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.4,
-      "dayAmbient": 2,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
-      "skyLightSaturation": 0.18
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -34,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:d2c707757b995ef61f2771df566af9b2e8fa3c40fce781ff82171f8d2b37bef2",
-      "bytes": 97948,
-      "gzipBytes": 28101,
+      "hash": "sha256:fb9f9f1bc48ccefc4ea67357f5e25cb12a053ad8ed3c16f04fab334f518e8f73",
+      "bytes": 98020,
+      "gzipBytes": 28107,
       "triangles": 990,
-      "cpuBytes": 91908,
-      "gpuBytes": 91908,
+      "cpuBytes": 91980,
+      "gpuBytes": 91980,
       "errorMeters": 2.1,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:12344a31d7d5ee164f3231153111d8a695291af0be634f4399e22ece082d2021",
-      "bytes": 367676,
-      "gzipBytes": 95786,
+      "hash": "sha256:eab4370ed7e1ef08282d28de73cc92da5dace3613e4b23537019c33996746249",
+      "bytes": 367748,
+      "gzipBytes": 95794,
       "triangles": 3982,
-      "cpuBytes": 360420,
-      "gpuBytes": 360420,
+      "cpuBytes": 360492,
+      "gpuBytes": 360492,
       "errorMeters": 1,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:34578bcca7ce0dadb270bf201e2f37e8fed8f40b7fc30a6c39f1f7594bb9b28f",
-      "bytes": 1495496,
-      "gzipBytes": 393849,
+      "hash": "sha256:90bfbac1c0cfb376743e3e82df1b768d2fdbab963fdf599a97f7c8fef9850274",
+      "bytes": 1495568,
+      "gzipBytes": 393867,
       "triangles": 15646,
-      "cpuBytes": 1488192,
-      "gpuBytes": 1488192,
+      "cpuBytes": 1488264,
+      "gpuBytes": 1488264,
       "errorMeters": 0.2,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:dfbaca27c6a9d57de503f32c2bc9a17fb9ec94dacfa159cd9f8a769f2938e2b0",
-      "bytes": 2910064,
-      "gzipBytes": 846364,
+      "hash": "sha256:f1e190d0f77e399f9f9a7e6955447b33117db2af1c2c274d87e585e2891e9237",
+      "bytes": 2910136,
+      "gzipBytes": 846362,
       "triangles": 29706,
-      "cpuBytes": 2902752,
-      "gpuBytes": 2902752,
+      "cpuBytes": 2902824,
+      "gpuBytes": 2902824,
       "errorMeters": 0,
       "drawCalls": 6
     }
@@ -87,11 +95,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:506881af3064812a53dffeba188afb6400525de7ca92d561a7a18a9d2d4d0bdb",
+      "hash": "sha256:9dcabf8c9d0b434d767ce3aacd6ab44a550eedbc32a0edfc47e63a1aa004ca22",
       "state": {
         "assetId": "molen.worldgen.structure.alferaki_palace",
-        "runtimeHash": "sha256:6252a82c5393ac6afe21d7b9247d3c27aba6c35cda2ba02b9dfd081f55efbd56",
-        "lodHash": "sha256:dfbaca27c6a9d57de503f32c2bc9a17fb9ec94dacfa159cd9f8a769f2938e2b0",
+        "runtimeHash": "sha256:29e9333b043c472cfd3530fc29776f647b52636c6675164395aa3452b1da71ab",
+        "lodHash": "sha256:f1e190d0f77e399f9f9a7e6955447b33117db2af1c2c274d87e585e2891e9237",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -120,17 +128,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:ef28edabc6aa64e8a7bd8b0f23ac38724de66e688804c48c2e32cb7f0b66e8b9",
+      "hash": "sha256:50f8cf1ba129accc9f81fcbec5f40f1cbc056ad76d5a33a5da50ad97803beacb",
       "state": {
         "assetId": "molen.worldgen.structure.alferaki_palace",
-        "runtimeHash": "sha256:6252a82c5393ac6afe21d7b9247d3c27aba6c35cda2ba02b9dfd081f55efbd56",
-        "lodHash": "sha256:dfbaca27c6a9d57de503f32c2bc9a17fb9ec94dacfa159cd9f8a769f2938e2b0",
+        "runtimeHash": "sha256:29e9333b043c472cfd3530fc29776f647b52636c6675164395aa3452b1da71ab",
+        "lodHash": "sha256:f1e190d0f77e399f9f9a7e6955447b33117db2af1c2c274d87e585e2891e9237",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -159,17 +175,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:14feee1e413397cf8c277098e696666b5d224755c20d0fa3a77bcc0652aa07d4",
+      "hash": "sha256:999fe982f89947558014415b12b6de43dcb109cf7f392f6962a71414d88f78fe",
       "state": {
         "assetId": "molen.worldgen.structure.alferaki_palace",
-        "runtimeHash": "sha256:6252a82c5393ac6afe21d7b9247d3c27aba6c35cda2ba02b9dfd081f55efbd56",
-        "lodHash": "sha256:dfbaca27c6a9d57de503f32c2bc9a17fb9ec94dacfa159cd9f8a769f2938e2b0",
+        "runtimeHash": "sha256:29e9333b043c472cfd3530fc29776f647b52636c6675164395aa3452b1da71ab",
+        "lodHash": "sha256:f1e190d0f77e399f9f9a7e6955447b33117db2af1c2c274d87e585e2891e9237",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -198,17 +222,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:f93de2057752f5fa173a940aa446cec9048185587b52ebbd97d0d8495dd1f1a0",
+      "hash": "sha256:deb70a8c5cd3c4c8cf55c69014cb9cfa8ddee067c1deb5b3c538835023236e34",
       "state": {
         "assetId": "molen.worldgen.structure.alferaki_palace",
-        "runtimeHash": "sha256:6252a82c5393ac6afe21d7b9247d3c27aba6c35cda2ba02b9dfd081f55efbd56",
-        "lodHash": "sha256:dfbaca27c6a9d57de503f32c2bc9a17fb9ec94dacfa159cd9f8a769f2938e2b0",
+        "runtimeHash": "sha256:29e9333b043c472cfd3530fc29776f647b52636c6675164395aa3452b1da71ab",
+        "lodHash": "sha256:f1e190d0f77e399f9f9a7e6955447b33117db2af1c2c274d87e585e2891e9237",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -237,17 +269,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:c2d37c519cdf9b969ffeec17565be8fb44e1b110eea50b112563b52f465b6de9",
+      "hash": "sha256:e61d2aee9007c0c8c4e89a2182f4e7114e27d8b3b90de9e83ac1ee933a66b3f5",
       "state": {
         "assetId": "molen.worldgen.structure.alferaki_palace",
-        "runtimeHash": "sha256:6252a82c5393ac6afe21d7b9247d3c27aba6c35cda2ba02b9dfd081f55efbd56",
-        "lodHash": "sha256:12344a31d7d5ee164f3231153111d8a695291af0be634f4399e22ece082d2021",
+        "runtimeHash": "sha256:29e9333b043c472cfd3530fc29776f647b52636c6675164395aa3452b1da71ab",
+        "lodHash": "sha256:eab4370ed7e1ef08282d28de73cc92da5dace3613e4b23537019c33996746249",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -276,17 +316,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:bc73c0d39e73136d78c81f342c0b99cecc2cc5bffcc62a866516f4723b51d4e3",
+      "hash": "sha256:f375751fab0e10ab939a5f2043544a63a807128a3bb2e652de6339f6081290e5",
       "state": {
         "assetId": "molen.worldgen.structure.alferaki_palace",
-        "runtimeHash": "sha256:6252a82c5393ac6afe21d7b9247d3c27aba6c35cda2ba02b9dfd081f55efbd56",
-        "lodHash": "sha256:12344a31d7d5ee164f3231153111d8a695291af0be634f4399e22ece082d2021",
+        "runtimeHash": "sha256:29e9333b043c472cfd3530fc29776f647b52636c6675164395aa3452b1da71ab",
+        "lodHash": "sha256:eab4370ed7e1ef08282d28de73cc92da5dace3613e4b23537019c33996746249",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -315,17 +363,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:2276f8c3c6e8ddcc11bab19067b04cc4da22367743bc96d2f5511efc8c9f9399",
+      "hash": "sha256:fe9f02b205ee287e3864cf83f4a0a82e6323581f73ee3ee390c8614032ede6e3",
       "state": {
         "assetId": "molen.worldgen.structure.alferaki_palace",
-        "runtimeHash": "sha256:6252a82c5393ac6afe21d7b9247d3c27aba6c35cda2ba02b9dfd081f55efbd56",
-        "lodHash": "sha256:12344a31d7d5ee164f3231153111d8a695291af0be634f4399e22ece082d2021",
+        "runtimeHash": "sha256:29e9333b043c472cfd3530fc29776f647b52636c6675164395aa3452b1da71ab",
+        "lodHash": "sha256:eab4370ed7e1ef08282d28de73cc92da5dace3613e4b23537019c33996746249",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -354,17 +410,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:e2b472f66a5073bc4e9d931ff6eacf6dd6d7b39081fa66bc982555df2927b112",
+      "hash": "sha256:4354e2d30cf38bbf583e3690033fe5504a7623079008c475b186dc64b6742ddd",
       "state": {
         "assetId": "molen.worldgen.structure.alferaki_palace",
-        "runtimeHash": "sha256:6252a82c5393ac6afe21d7b9247d3c27aba6c35cda2ba02b9dfd081f55efbd56",
-        "lodHash": "sha256:12344a31d7d5ee164f3231153111d8a695291af0be634f4399e22ece082d2021",
+        "runtimeHash": "sha256:29e9333b043c472cfd3530fc29776f647b52636c6675164395aa3452b1da71ab",
+        "lodHash": "sha256:eab4370ed7e1ef08282d28de73cc92da5dace3613e4b23537019c33996746249",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -393,17 +457,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:f85b68de87fbc19d9409baeb85b44025f772b7729355e548d7ce7e18683eb38f",
+      "hash": "sha256:2c7c3d35572081ff6d2b4948b0f85858e779d1e5064082f10001cfd2fa402028",
       "state": {
         "assetId": "molen.worldgen.structure.alferaki_palace",
-        "runtimeHash": "sha256:6252a82c5393ac6afe21d7b9247d3c27aba6c35cda2ba02b9dfd081f55efbd56",
-        "lodHash": "sha256:d2c707757b995ef61f2771df566af9b2e8fa3c40fce781ff82171f8d2b37bef2",
+        "runtimeHash": "sha256:29e9333b043c472cfd3530fc29776f647b52636c6675164395aa3452b1da71ab",
+        "lodHash": "sha256:fb9f9f1bc48ccefc4ea67357f5e25cb12a053ad8ed3c16f04fab334f518e8f73",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -432,17 +504,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:5e3d562407dbfd70c5a94850d7b51629a77827317dd147c1c1a85dfeea44df40",
+      "hash": "sha256:2aa0c30ac8d06f7ed073336d54328127f248e752e58f5ead121a04c1c7ebd692",
       "state": {
         "assetId": "molen.worldgen.structure.alferaki_palace",
-        "runtimeHash": "sha256:6252a82c5393ac6afe21d7b9247d3c27aba6c35cda2ba02b9dfd081f55efbd56",
-        "lodHash": "sha256:d2c707757b995ef61f2771df566af9b2e8fa3c40fce781ff82171f8d2b37bef2",
+        "runtimeHash": "sha256:29e9333b043c472cfd3530fc29776f647b52636c6675164395aa3452b1da71ab",
+        "lodHash": "sha256:fb9f9f1bc48ccefc4ea67357f5e25cb12a053ad8ed3c16f04fab334f518e8f73",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -471,17 +551,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:2662a2e050ee708f4df902a30d7da997ca07d48cb5ecc79888148eff839715e9",
+      "hash": "sha256:96a91e55f408d2df4be240cbb6cb0bf6ef16a5c62e38cdd58ce13abc82d28950",
       "state": {
         "assetId": "molen.worldgen.structure.alferaki_palace",
-        "runtimeHash": "sha256:6252a82c5393ac6afe21d7b9247d3c27aba6c35cda2ba02b9dfd081f55efbd56",
-        "lodHash": "sha256:d2c707757b995ef61f2771df566af9b2e8fa3c40fce781ff82171f8d2b37bef2",
+        "runtimeHash": "sha256:29e9333b043c472cfd3530fc29776f647b52636c6675164395aa3452b1da71ab",
+        "lodHash": "sha256:fb9f9f1bc48ccefc4ea67357f5e25cb12a053ad8ed3c16f04fab334f518e8f73",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -510,17 +598,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:543d23075b4b2cb39e49482c3fe741a4053224b2ddac5fb5a0baa7cebed431ec",
+      "hash": "sha256:b76f19743705dbcc91246680f3724ef37d59af779c0264b0c0bccaa5d9beb035",
       "state": {
         "assetId": "molen.worldgen.structure.alferaki_palace",
-        "runtimeHash": "sha256:6252a82c5393ac6afe21d7b9247d3c27aba6c35cda2ba02b9dfd081f55efbd56",
-        "lodHash": "sha256:d2c707757b995ef61f2771df566af9b2e8fa3c40fce781ff82171f8d2b37bef2",
+        "runtimeHash": "sha256:29e9333b043c472cfd3530fc29776f647b52636c6675164395aa3452b1da71ab",
+        "lodHash": "sha256:fb9f9f1bc48ccefc4ea67357f5e25cb12a053ad8ed3c16f04fab334f518e8f73",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -549,17 +645,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:b1e79c9e8129181a45e294344d444312f2c583787544f8e81baa690afa5fae65",
+      "hash": "sha256:215eb110d0303d3d7125352d710362c72bce58cc79a16e9c2dc5edebad1b699c",
       "state": {
         "assetId": "molen.worldgen.structure.alferaki_palace",
-        "runtimeHash": "sha256:6252a82c5393ac6afe21d7b9247d3c27aba6c35cda2ba02b9dfd081f55efbd56",
-        "lodHash": "sha256:d2c707757b995ef61f2771df566af9b2e8fa3c40fce781ff82171f8d2b37bef2",
+        "runtimeHash": "sha256:29e9333b043c472cfd3530fc29776f647b52636c6675164395aa3452b1da71ab",
+        "lodHash": "sha256:fb9f9f1bc48ccefc4ea67357f5e25cb12a053ad8ed3c16f04fab334f518e8f73",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -588,17 +692,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-rear-irregular-palace-and-roof-rail.png",
-      "hash": "sha256:0bc2aa95ef657aab402c5647df2afdbf5ece3d7b353a402c90e24185f43ac48c",
+      "hash": "sha256:d01f90ba2b0b152688912041f74a412b9de17efe80ee27fda4fc79d2678a7d2a",
       "state": {
         "assetId": "molen.worldgen.structure.alferaki_palace",
-        "runtimeHash": "sha256:6252a82c5393ac6afe21d7b9247d3c27aba6c35cda2ba02b9dfd081f55efbd56",
-        "lodHash": "sha256:dfbaca27c6a9d57de503f32c2bc9a17fb9ec94dacfa159cd9f8a769f2938e2b0",
+        "runtimeHash": "sha256:29e9333b043c472cfd3530fc29776f647b52636c6675164395aa3452b1da71ab",
+        "lodHash": "sha256:f1e190d0f77e399f9f9a7e6955447b33117db2af1c2c274d87e585e2891e9237",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -627,17 +739,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/four-fluted-corinthian-columns-actual-portico-and-pediment.png",
-      "hash": "sha256:7acba0cec8e419c0d369e75fd8150ccb750976c09817fc568428ae8cd2d89e71",
+      "hash": "sha256:6b7982401a7b03c5a19d1d44804334dac6f2deddde3e10cf981f0bc593dd209e",
       "state": {
         "assetId": "molen.worldgen.structure.alferaki_palace",
-        "runtimeHash": "sha256:6252a82c5393ac6afe21d7b9247d3c27aba6c35cda2ba02b9dfd081f55efbd56",
-        "lodHash": "sha256:dfbaca27c6a9d57de503f32c2bc9a17fb9ec94dacfa159cd9f8a769f2938e2b0",
+        "runtimeHash": "sha256:29e9333b043c472cfd3530fc29776f647b52636c6675164395aa3452b1da71ab",
+        "lodHash": "sha256:f1e190d0f77e399f9f9a7e6955447b33117db2af1c2c274d87e585e2891e9237",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -666,17 +786,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/wing-triple-recesses-and-pierced-balcony.png",
-      "hash": "sha256:208b31f3c605f6f2fc9e64e62747d6c2a43c64f2d7a332746f90badf163a00d9",
+      "hash": "sha256:f76ab3323aae6926764bff49163d680f685f3b4b1c7e7aea1e50d277deb175ba",
       "state": {
         "assetId": "molen.worldgen.structure.alferaki_palace",
-        "runtimeHash": "sha256:6252a82c5393ac6afe21d7b9247d3c27aba6c35cda2ba02b9dfd081f55efbd56",
-        "lodHash": "sha256:dfbaca27c6a9d57de503f32c2bc9a17fb9ec94dacfa159cd9f8a769f2938e2b0",
+        "runtimeHash": "sha256:29e9333b043c472cfd3530fc29776f647b52636c6675164395aa3452b1da71ab",
+        "lodHash": "sha256:f1e190d0f77e399f9f9a7e6955447b33117db2af1c2c274d87e585e2891e9237",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -705,17 +833,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roof-vases-open-iron-rail-and-cornice.png",
-      "hash": "sha256:ecfd80f1098748dc8c189defb647941fadc5409a83bc4e8a0a29fbeb7a4caa7d",
+      "hash": "sha256:eaf7e4505d325ed38aab83a3e0c599c0c3f00bbc9ca116dcecaa6b6e136c0bc1",
       "state": {
         "assetId": "molen.worldgen.structure.alferaki_palace",
-        "runtimeHash": "sha256:6252a82c5393ac6afe21d7b9247d3c27aba6c35cda2ba02b9dfd081f55efbd56",
-        "lodHash": "sha256:dfbaca27c6a9d57de503f32c2bc9a17fb9ec94dacfa159cd9f8a769f2938e2b0",
+        "runtimeHash": "sha256:29e9333b043c472cfd3530fc29776f647b52636c6675164395aa3452b1da71ab",
+        "lodHash": "sha256:f1e190d0f77e399f9f9a7e6955447b33117db2af1c2c274d87e585e2891e9237",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -744,17 +880,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-native-ten-control-envelope-and-hidden-low-roof.png",
-      "hash": "sha256:fe63f087b54a56cffddd2c1c68c6ef571ea1814a6783ee5cbb1c020970c22ff3",
+      "hash": "sha256:5b7e51841f4c4e8441ae32fdae92b2f9e53fb8d2c2d64732e47486b43cd4c3a9",
       "state": {
         "assetId": "molen.worldgen.structure.alferaki_palace",
-        "runtimeHash": "sha256:6252a82c5393ac6afe21d7b9247d3c27aba6c35cda2ba02b9dfd081f55efbd56",
-        "lodHash": "sha256:dfbaca27c6a9d57de503f32c2bc9a17fb9ec94dacfa159cd9f8a769f2938e2b0",
+        "runtimeHash": "sha256:29e9333b043c472cfd3530fc29776f647b52636c6675164395aa3452b1da71ab",
+        "lodHash": "sha256:f1e190d0f77e399f9f9a7e6955447b33117db2af1c2c274d87e585e2891e9237",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -783,17 +927,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:61dca9e2b427cccb1527b8db50ca4028f4ec6f413ad85b71c05919207d6cafad",
+      "hash": "sha256:3d27e1e8f2850e995ba386bfba835e44da2f2a94b385786ee51e131542e3c06a",
       "state": {
         "assetId": "molen.worldgen.structure.alferaki_palace",
-        "runtimeHash": "sha256:6252a82c5393ac6afe21d7b9247d3c27aba6c35cda2ba02b9dfd081f55efbd56",
-        "lodHash": "sha256:d2c707757b995ef61f2771df566af9b2e8fa3c40fce781ff82171f8d2b37bef2",
+        "runtimeHash": "sha256:29e9333b043c472cfd3530fc29776f647b52636c6675164395aa3452b1da71ab",
+        "lodHash": "sha256:fb9f9f1bc48ccefc4ea67357f5e25cb12a053ad8ed3c16f04fab334f518e8f73",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -822,17 +974,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:bc73c0d39e73136d78c81f342c0b99cecc2cc5bffcc62a866516f4723b51d4e3",
+      "hash": "sha256:f375751fab0e10ab939a5f2043544a63a807128a3bb2e652de6339f6081290e5",
       "state": {
         "assetId": "molen.worldgen.structure.alferaki_palace",
-        "runtimeHash": "sha256:6252a82c5393ac6afe21d7b9247d3c27aba6c35cda2ba02b9dfd081f55efbd56",
-        "lodHash": "sha256:12344a31d7d5ee164f3231153111d8a695291af0be634f4399e22ece082d2021",
+        "runtimeHash": "sha256:29e9333b043c472cfd3530fc29776f647b52636c6675164395aa3452b1da71ab",
+        "lodHash": "sha256:eab4370ed7e1ef08282d28de73cc92da5dace3613e4b23537019c33996746249",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -861,17 +1021,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:d3957188ea8077a9ce2a54e1d23e146dc12266aa644c45584f519693148ecca5",
+      "hash": "sha256:d56189695b47fb2e57e38962ac04b406ef6a218a30bc724fc51b38d34d6afe30",
       "state": {
         "assetId": "molen.worldgen.structure.alferaki_palace",
-        "runtimeHash": "sha256:6252a82c5393ac6afe21d7b9247d3c27aba6c35cda2ba02b9dfd081f55efbd56",
-        "lodHash": "sha256:34578bcca7ce0dadb270bf201e2f37e8fed8f40b7fc30a6c39f1f7594bb9b28f",
+        "runtimeHash": "sha256:29e9333b043c472cfd3530fc29776f647b52636c6675164395aa3452b1da71ab",
+        "lodHash": "sha256:90bfbac1c0cfb376743e3e82df1b768d2fdbab963fdf599a97f7c8fef9850274",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -900,17 +1068,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f047b900f5d33c828abcb3004bed31a51a955b3fcca7904dfc3044661e2099cb",
+      "hash": "sha256:37063fd500c6525bc38bac97d5e9cc325fc63c11dfe91c2b2571a9d8c9b73369",
       "state": {
         "assetId": "molen.worldgen.structure.alferaki_palace",
-        "runtimeHash": "sha256:6252a82c5393ac6afe21d7b9247d3c27aba6c35cda2ba02b9dfd081f55efbd56",
-        "lodHash": "sha256:dfbaca27c6a9d57de503f32c2bc9a17fb9ec94dacfa159cd9f8a769f2938e2b0",
+        "runtimeHash": "sha256:29e9333b043c472cfd3530fc29776f647b52636c6675164395aa3452b1da71ab",
+        "lodHash": "sha256:f1e190d0f77e399f9f9a7e6955447b33117db2af1c2c274d87e585e2891e9237",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
@@ -939,6 +1115,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

@@ -526,6 +526,14 @@ done. `whenPlaced` resolves with the pose on the frame the walker lands (at once
 stand), across that re-anchor; it rejects when `signal` aborts or after `timeoutMs` (60 s) of wall
 time, whether or not frames are drawn.
 
+The walker lands on open ground within 16 m of the place. Where there is none (the middle of a
+station, the ground under the Eiffel Tower, a tower's plaza) the view looks farther out, to 250 m,
+for the nearest ground that is open, dry and drawn as finely as the place itself, and turns them to
+face the place. It begins behind it, as they would face, and takes a spot with 7 m of room around it
+before a gap between walls. Where nothing is open they stand on top of what is there: a dam, a
+factory under one roof. `walker.pose()` says where they are. (`WalkController.place` takes the same
+choices as options: `rings`, `water`, `room`, `roofs`.)
+
 Walking into water wades, and swimming starts where it is deeper than the walker's chest; finding
 the bottom again stands them up. Map data carries no depth, so the view makes up a bed from the
 distance to the shore: 5 cm at the waterline (or at the foot of a beach's sloping face), then a
@@ -1410,6 +1418,21 @@ and component fields this engine version does not know are kept instead of rejec
 `loadEarthContent` reads types, fonts, the style pack and the catalogs at once, so a large types
 download does not hold up the rest.
 
+**Packs built by a newer molen.** A pack outlives the engine that reads it: a page left open
+across a deploy, an app that bundles this version, or a cached site meets packs a newer molen
+built, and formats grow by adding optional fields. The view reads such packs rather than refusing
+them. A key this version's schemas do not know is ignored, in pack manifests, the style pack
+(styles, scatter, materials), landmark models, catalogs, fonts and atlases alike. A style, scatter
+or material that still fails is left out with the rules that name it, and buildings fall back to
+the default style. A pack that will not open at all (a network error, a newer manifest format) is
+left out while the others open: `openPacksFromIndex` throws only when none of them opens. Each of
+these is reported through `onWarning` (`openPacksFromIndex`'s and `loadEarthContent`'s; default
+`console.warn`). A value this version does not know, such as a new enum member, still fails its
+document, and a change an older engine would misread is published as a new format version, which
+fails as it should. Authoring tools keep rejecting unknown keys, so a typo is still an error where
+it can be fixed: in your own code, molen-schema's `validate(kind, doc, { unknownKeys: 'ignore' })`
+and `parseIgnoringUnknownKeys(schema, doc)` read documents the same lenient way.
+
 **Types are read as they are needed.** `content.types` is a library over a type catalog
 (`molen/type-catalog@1`): every type's id, component names, small components and a summary (its
 name, kind, size, seats, liveries: `earthTypeSummary(types, id)`), with each heavy type's
@@ -1594,6 +1617,13 @@ const view = await mountEarthView({
 });
 ```
 
+A read fetches whole blocks, and terrain and map tiles start anywhere in an archive, so block size
+decides how much comes with each. Over Seattle, 32 KiB blocks
+(`createBlockCache(store, { blockBytes: 32 * 1024 })`) fetched a seventh less than the default.
+16 KiB ones saved a fifth, but four times as many requests and store records on the page's thread
+made the view open later on a fast connection. Blocks are stored by their index, so a store belongs
+to one block size: give it a new name when you change the size, and delete the old database.
+
 The view opens the package's own archives through the cache, keyed by the SHA-256 that its
 `files` list or archive sets give, or by URL when none is listed. Archives you pass in `archives`
 are used as given, so route them through the cache yourself where you want them kept: wrap a
@@ -1697,7 +1727,8 @@ heading, scale, terrain or sea-level datum, and minimum tile level. The Earth vi
 regional directory with the packs, then reads compact `molen/structure-placement-data@1`
 regions as terrain tiles need them. Flat catalogs still load eagerly. Resident placements
 are indexed by three-character geohash, and the viewer draws each `preview` model
-in the terrain tile containing its anchor. `draft` records remain queryable but are not drawn.
+in the terrain tile containing its anchor, from the level its `minLevel` names. The finest tiles
+count as one level deeper, so a model that asks for one level more than the package has is drawn there. `draft` records remain queryable but are not drawn.
 Long structures may supply `bounds: [west, south, east, north]`. Their extent is indexed across
 geohash cells and geometry is clipped to each resident tile, so a bridge end stays visible when
 its center is outside the view. Extended structures use either `datum: 'sea-level'` with an
@@ -1817,6 +1848,17 @@ it. Holes carve only their own placement's masks. Use them where the enclosed gr
 buildings the model does not represent. A courtyard of the landmark's own building needs none for
 coverage, which already excludes that building's courtyards. On coarse tiles where the source
 has filled a small courtyard in, a hole keeps that fill as well.
+
+Most mapped buildings carry neither a height nor a storey count, and the generator then draws the
+district's usual. Beside a landmark that is often wrong: its neighbors are often its own small
+outbuildings, guessed at the height of the town. `neighborBuildings` says what they are:
+`[{ outline: [[x, z], ...], levels: 2, basis: 'source evidence' }]`, with geographic `bounds`.
+While the model is loaded, a mapped building at least half inside the outline that has no height
+or storeys takes `levels`. An area can also give a `use`, in the map's own terms (`temple`,
+`house`), to buildings the map leaves without one. A building the map measures or names keeps its
+own. Up to 16 areas apply in order, and the first one a building is in wins, so a smaller area can
+come before the precinct around it. Use this for buildings that are really there; to remove one
+the landmark stands in for, use `replaceFootprint` or a `buildingCutout`.
 
 For an open carriage arch or similar at-grade passage, add `surfacePassageIds` and geographic
 `bounds`. List exact transportation feature IDs from the map package. While the landmark is
@@ -2284,13 +2326,25 @@ These regional forms are visual priors, not surveyed attributes of individual bu
   city is minutes of distant streaming. `complete / tiles` makes a progress bar. Ask a few times a
   second: it walks the view's tile selection. Give the wait a ceiling of your own: a tile whose
   source fails stays incomplete until its retry succeeds.
+- Say that the view is covered, with `covered: { radius }` at mount and `view.setCovered({ radius })`
+  later, and it gets there sooner: it finishes the ground within `radius` (the one you ask
+  `readiness` about) before it starts the roads and buildings of the rest of the view, gives the
+  distance its land cover and water meanwhile, draws four frames a second and lets streaming have
+  most of the page's thread. `view.setCovered(undefined)` as the cover starts to lift: every frame
+  is drawn again, and the distance fills in. Building a view is bound by the page's thread more
+  than by the network or the workers. Over Paris the four tiles a walker waits for shared it with
+  fifty out to the horizon, and covering the view brought them from about 20 s to about 11 s on a
+  desktop. Leave it unset for a view people can see: under it, ground changes detail at once,
+  without the handoff that keeps a live scene whole.
 - `view.credits` holds the package's required attributions, OpenStreetMap first with its link.
   Keep them visible whenever the view is.
 - `quality: 'auto'` adapts terrain budgets, building detail and pixel ratio to measured frame
   times (`stats().qualityLevel`, 0-5, with `stats().qualityReason`). A preset pins the quality.
   It starts at `earthInitialQualityLevel()`: level 1 on touch devices and at 2 GiB or less, 2 at
-  4 GiB, otherwise 3, and climbs no higher than `maxQualityLevel` (default 3; above it buildings
-  switch to the high preset, which rebuilds them across the view). Where the browser can time the GPU (`renderer.createGpuTimer()`), the view
+  4 GiB, otherwise 3, and climbs no higher than `maxQualityLevel` (default 4, High, on a desktop; 3
+  on a touch device, 2 in the low-memory profile). High switches buildings to the high preset, which
+  rebuilds them across the view, so that step is taken only where the GPU and CPU work measured at
+  3 says High would still fit the frame (`earthUpgradeCost`), and never without GPU timing. Where the browser can time the GPU (`renderer.createGpuTimer()`), the view
   reports GPU and CPU work per frame, so slow frames while tiles stream in lower the level only
   when rendering itself is the cost; without GPU timing it goes by frame times alone. The view
   calibrates at the beginning and then keeps what it chose. For the first seconds after its first
@@ -2307,13 +2361,15 @@ These regional forms are visual priors, not surveyed attributes of individual bu
   (or a quarter past it for two) gives a level up for the rest of the session, so size a custom
   budget for the level the view should keep in the densest place it shows. See
   [Adaptive rendering performance](adaptive-performance.md).
-- A fixed quality never adapts. `'economy'`, `'balanced'` and `'high'` hold a terrain preset's
-  budgets at the device's pixel ratio. `'ultra'` is `'high'` drawn sharper: models load their
-  finer levels sooner (the Ultra tier's object error, 1.5 px rather than 2), and the view
+- A fixed quality never adapts. `'economy'` and `'balanced'` hold a terrain preset's budgets, and
+  `'high'` the High tier's, at the device's pixel ratio up to 2560 x 1440 pixels in all (a 4K screen
+  is drawn at two thirds). `'ultra'` is the tier above: a third more ground selected at a finer
+  error, the deepest clouds, the busiest streets and more cars in full, models that load their finer
+  levels sooner (an object error of 1.5 px rather than 2), and every pixel of the device. It
   supersamples by up to 1.25× while that stays within the Ultra tier's pixel budget, never drawing
   below the device's ratio (`earthFixedPixelRatio`: 1.25× on a 1080p screen, the device's own
-  ratio on 4K). `maxPixelRatio` still caps it. Use it for a quality setting's top choice on fast
-  graphics cards; it costs GPU time, not memory.
+  ratio on 4K). `maxPixelRatio` still caps it. Use it for a quality setting's top choice on the
+  fastest graphics cards; it costs frame time on both processors, and memory for its ground.
 - `'cinema'` is `'ultra'` with the detail kept much farther out, for frames rendered offline (an
   export), where no frame rate is at stake and a level of detail changing on screen shows in every
   video: the ground refines to 0.55 of High's screen error and is drawn half as far again, with
@@ -2383,7 +2439,8 @@ These regional forms are visual priors, not surveyed attributes of individual bu
   shared worker; reserves a 1,024 sun shadow map on WebGL instead of 4,096; paces admitted page
   work at a share of each frame with no larger budget for an arrival; and frees the shading data
   of meshes whose builders marked it once it is on the GPU (`releaseUploadedGeometry`, default
-  `lowMemory`: a lost graphics context is then rebuilt, not restored). What each costs, the
+  `lowMemory`: a lost graphics context is then rebuilt, not restored). An orbiting view at rest
+  sharpens past the lowest level while the budget has room. What each costs, the
   measurements behind them and what a host must add are in
   [The Earth view in WebKit](webkit-memory.md).
 - `stats().regionalLook` reports the camera's architecture, ecology, agriculture, shore and

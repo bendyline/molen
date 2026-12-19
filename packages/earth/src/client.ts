@@ -236,6 +236,7 @@ export {
   type EarthVehicleSpec,
   type EarthVehicleStatus,
   type EarthView,
+  type EarthViewCover,
   type EarthViewEvents,
   type EarthViewMode,
   type EarthViewOptions,
@@ -381,6 +382,7 @@ export {
   EARTH_INDEPENDENT_LAYERS,
   EARTH_LOW_MEMORY_BUDGET,
   EARTH_QUALITY_CALIBRATION_MS,
+  EARTH_UPGRADE_DELAY_MS,
   EARTH_WIDE_FAR_SHADOW,
   type EarthAdmissionLimits,
   type EarthDeviceMemory,
@@ -409,6 +411,7 @@ export {
   earthTerrainBudget,
   earthTerrainCacheBudget,
   earthTerrainFades,
+  earthUpgradeCost,
   earthWorldgenCacheBytes,
 } from './client/performance';
 export {

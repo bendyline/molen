@@ -369,6 +369,27 @@ describe('bounded landmark LOD streaming', () => {
     streamer.dispose();
   });
 
+  it('counts the landmarks still loading near the view, apart from those across it', async () => {
+    const streamer = new StructureLodStreamer(
+      async () => manifest(),
+      () => new Promise<THREE.Object3D>(() => {}),
+    );
+    streamer.update(view);
+    for (const [ref, x] of [
+      ['near', 300],
+      ['chapel', 900],
+      ['tower', 2_000],
+    ] as const)
+      void streamer.acquire(ref, { position: [x, 0, 0] }).catch(() => {});
+    await flush();
+    const { loading, queued } = streamer.stats();
+    expect(loading + queued).toBe(3);
+    expect(streamer.pendingNear(400)).toBe(1);
+    expect(streamer.pendingNear(1_000)).toBe(2);
+    streamer.update({ ...view, position: [-3_000, 0, 0] });
+    expect(streamer.pendingNear(1_000)).toBe(0);
+    streamer.dispose();
+  });
   it('keeps warm assets for revisits, then evicts without loading another city', async () => {
     let now = 0;
     const load = vi.fn(async () => model());
