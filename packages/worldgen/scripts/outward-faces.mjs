@@ -131,9 +131,12 @@ class Occluders {
     }
     this.boxes = [];
     this.nodes = [];
+    /** The axis each node is split along; its first child is the lower side. */
+    this.axes = [];
     if (count) this.split(lo, hi, 0, count);
     this.boxes = Float64Array.from(this.boxes);
     this.nodes = Int32Array.from(this.nodes);
+    this.axes = Int8Array.from(this.axes);
     this.stack = new Int32Array(256);
     this.stoppedBy = [];
   }
@@ -154,6 +157,7 @@ class Occluders {
     this.nodes.push(start, end, -1);
     const spans = [0, 1, 2].map((axis) => middle[axis + 3] - middle[axis]);
     const axis = spans[0] >= spans[1] && spans[0] >= spans[2] ? 0 : spans[1] >= spans[2] ? 1 : 2;
+    this.axes[node] = axis;
     if (end - start <= 4 || spans[axis] <= 0) return node;
     const half = middle[axis] + spans[axis] / 2;
     let cut = start;
@@ -256,7 +260,7 @@ class Occluders {
     const last = this.stoppedBy[way];
     if (last !== undefined && this.strikes(last, ox, oy, oz, dx, dy, dz, far)) return true;
     if (!this.nodes.length) return false;
-    const { boxes, nodes, order, stack } = this;
+    const { boxes, nodes, axes, order, stack } = this;
     const [ix, iy, iz] = [1 / dx, 1 / dy, 1 / dz];
     let depth = 0;
     stack[depth++] = 0;
@@ -274,8 +278,11 @@ class Occluders {
       if (near > exit) continue;
       const right = nodes[node * 3 + 2];
       if (right >= 0) {
-        stack[depth++] = right;
-        stack[depth++] = node + 1;
+        // The side the ray comes to first, first.
+        const axis = axes[node];
+        const upward = (axis === 0 ? dx : axis === 1 ? dy : dz) > 0;
+        stack[depth++] = upward ? right : node + 1;
+        stack[depth++] = upward ? node + 1 : right;
         continue;
       }
       for (let i = nodes[node * 3]; i < nodes[node * 3 + 1]; i++)
