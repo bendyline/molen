@@ -1,10 +1,10 @@
 /** One small comparison sheet per vehicle. Bulk captures stay in .artifacts. */
-import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { biomeFormat } from '../../../scripts/biome-format.mjs';
 
 const repo = fileURLToPath(new URL('../../../', import.meta.url));
 const root = resolve(repo, 'content/entities');
@@ -156,12 +156,6 @@ for (const [type, data] of Object.entries(catalog)) {
 if (capture) {
   // Format like `biome check` so a capture leaves the tracked manifest lint-clean.
   const path = resolve(output, 'manifest.json');
-  const biome = fileURLToPath(new URL('../node_modules/@biomejs/biome/bin/biome', import.meta.url));
-  const formatted = execFileSync(process.execPath, [biome, 'format', '--stdin-file-path', path], {
-    input: `${JSON.stringify(manifest, null, 2)}\n`,
-    encoding: 'utf8',
-  });
-  if (!formatted.trim()) throw new Error(`Formatter produced no JSON for ${path}`);
-  await writeFile(path, formatted);
+  await writeFile(path, biomeFormat(`${JSON.stringify(manifest, null, 2)}\n`, path));
 }
 console.log(`Checked ${manifest.examples.length} livery comparison sheets.`);

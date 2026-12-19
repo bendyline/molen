@@ -1,8 +1,8 @@
 /** Import or verify every generated A02–E20 GLB in the worldgen content asset repository. */
-import { execFileSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { biomeFormat } from '../../../scripts/biome-format.mjs';
 import { importAsset, inspectAsset } from '../../tooling/dist/index.mjs';
 import { biomeJson } from './format-json.mjs';
 import { structureAssetDirectory, structureAssetSidecarPath } from './structure-asset-paths.mjs';
@@ -18,7 +18,6 @@ const content = resolve(root, 'content/worldgen');
 const source = resolve(content, 'source/site-structures');
 const projectPath = resolve(content, 'project.json');
 const stylepackPath = resolve(content, 'stylepack.json');
-const biome = resolve(root, 'packages/worldgen/node_modules/@biomejs/biome/bin/biome');
 const check = process.argv.includes('--check');
 const indexOnly = process.argv.includes('--index-only');
 await assertSourceRegistryCurrent();
@@ -163,12 +162,7 @@ if (check) {
     throw new Error('The 100-asset preview gallery is stale');
 } else {
   if (!indexOnly) {
-    const formatted = execFileSync(
-      process.execPath,
-      [biome, 'format', '--stdin-file-path', stylepackPath],
-      { input: JSON.stringify(pack), encoding: 'utf8' },
-    );
-    await writeIndex(stylepackPath, formatted);
+    await writeIndex(stylepackPath, biomeFormat(JSON.stringify(pack), stylepackPath));
   }
   await writeIndex(resolve(source, 'asset-index.json'), `${JSON.stringify(catalog, null, 2)}\n`);
   await writeIndex(resolve(source, 'gallery.html'), gallery);

@@ -559,9 +559,12 @@ function gun(o, g, d) {
       R = shape.map(([zz, yy]) => [sx + 0.16, y + yy, z + zz]);
     for (let i = 0; i < 4; i++) {
       const k = (i + 1) % 4;
-      Q(o, 'granite', [L[i], L[k], R[k], R[i]]);
+      Q(o, 'granite', [L[i], R[i], R[k], L[k]]);
     }
-    for (const side of [L, R])
+    for (const [side, out] of [
+      [L, -1],
+      [R, 1],
+    ])
       for (const ix of [
         [0, 1, 2],
         [0, 2, 3],
@@ -570,7 +573,7 @@ function gun(o, g, d) {
           o,
           'granite',
           ix.map((i) => side[i]),
-          [sign, 0, 0],
+          [out, 0, 0],
         );
   }
   axial(

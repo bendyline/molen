@@ -4,12 +4,12 @@
   "policy": "A source or import is not completion. Ready requires verified references or a separately supported primary-factual reconstruction, exact source/runtime/LOD bytes, inspected portable/shared/context captures, fidelity appropriate to the declared method, and terrain/placement evidence. Structure catalog work is excluded. Imagery must be public domain, match published Qualla media and original attribution, and have current bytes. Conflicting or incomplete records are excluded.",
   "counts": {
     "target": 100,
-    "ready": 12,
+    "ready": 4,
     "started": 100,
-    "pilotsReady": 5,
-    "technicallyValidated": 12,
-    "publicDomainImageryVerified": 100,
-    "publicDomainFidelityReviewed": 88,
+    "pilotsReady": 2,
+    "technicallyValidated": 8,
+    "publicDomainImageryVerified": 70,
+    "publicDomainFidelityReviewed": 53,
     "primaryFactsReconstructionsVerified": 0
   },
   "candidates": [
@@ -21,8 +21,11 @@
       "sourcePath": "content/worldgen/source/places/9y/9yp/lorraine_motel",
       "order": 1,
       "pilot": true,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "lorraine-motel",
         "placementHash": "sha256:c3dd595055dc10e7de1084cc2c41fb251b1e60b57e1cbabd78f068f8907b67b1",
@@ -60,8 +63,10 @@
           }
         ],
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "passed",
@@ -103,12 +108,15 @@
             {
               "path": ".artifacts/reference-photos/highsmith-room-306.jp2",
               "sourceUrl": "https://www.loc.gov/item/2010630679/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-photographer-public-domain-dedication-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -119,8 +127,11 @@
       "sourcePath": "content/worldgen/source/places/dq/dqc/fords_theatre",
       "order": 2,
       "pilot": true,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "fords-theatre",
         "placementHash": "sha256:15d8e1574c97b3574b3076ebf5fe3c132374abeec20ef01d4f6f5b4637a52f92",
@@ -166,8 +177,10 @@
           }
         ],
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "passed",
@@ -205,12 +218,15 @@
             {
               "path": ".artifacts/reference-photos/fords-nps-2007.jpg",
               "sourceUrl": "https://npgallery.nps.gov/AssetDetail/7907aec0-1882-4044-ba22-51404ddbb060",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-primary-public-domain-grant-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -221,8 +237,11 @@
       "sourcePath": "content/worldgen/source/places/u1/u17/anne_frank_house",
       "order": 3,
       "pilot": true,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "anne-frank-house",
         "placementHash": "sha256:222043221d0ebe19a6079e88c85cb8cd62b40eee703e7a142214103616371dea",
@@ -260,8 +279,10 @@
           }
         ],
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "passed",
@@ -291,20 +312,29 @@
             {
               "path": ".artifacts/reference-photos/archive-front.jpg",
               "sourceUrl": "https://www.nationaalarchief.nl/onderzoeken/fotocollectie/a95a670a-d0b4-102d-bcf8-003048976d84",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-archive-cc0-dedication-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/archive-1961.jpg",
               "sourceUrl": "https://www.nationaalarchief.nl/onderzoeken/fotocollectie/a9d39da0-d0b4-102d-bcf8-003048976d84",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-archive-cc0-dedication-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/archive-rear.jpg",
               "sourceUrl": "https://www.nationaalarchief.nl/onderzoeken/fotocollectie/a95aff58-d0b4-102d-bcf8-003048976d84",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-archive-cc0-dedication-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/lans-01.jpg",
@@ -326,7 +356,7 @@
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -348,7 +378,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:cf96e6544a5a0510409a07aee0e2504d665a0f6156fdd604f553a5d89f0434bd",
+      "inputHash": "sha256:93c07c93773fc04b3ddb4121f31d65d6dd21e594620a66da367f9e713e52f3f6",
       "technicalReadiness": "ready",
       "currentRenderIdentityVerified": true,
       "imagery": {
@@ -457,7 +487,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:725c9f2bde1ad77474eeb57ed1f6cba9f545b1b5eac4b8c081ad813ff2398c54",
+      "inputHash": "sha256:7653dfd8d9fe8865b4733c30956a257a413db3e6fcedf23716679f66a46e694b",
       "technicalReadiness": "ready",
       "currentRenderIdentityVerified": true,
       "imagery": {
@@ -578,8 +608,13 @@
       "sourcePath": "content/worldgen/source/places/gc/gcp/kensington_palace_gardens_13",
       "order": 6,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "kensington-palace-gardens-13",
         "placementHash": "sha256:d5c3acbe4027784e2f8a27470aebee2393db89f29349ba286ac2e53877483a20",
@@ -590,16 +625,17 @@
         "hashBoundReviewPassed": true
       },
       "inputHash": "sha256:832e3acd9046b766576bc3de6a9bb2ed589459e4430c95116e9cb2335458d07c",
-      "technicalReadiness": "ready",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -609,18 +645,24 @@
             {
               "path": ".artifacts/reference-photos/exterior-476.jpg",
               "sourceUrl": "https://www.gutenberg.org/files/60759/60759-h/60759-h.htm",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-gutenberg-original-public-domain-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/ground-plan-479.jpg",
               "sourceUrl": "https://www.gutenberg.org/files/60759/60759-h/60759-h.htm",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-gutenberg-original-public-domain-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -631,8 +673,13 @@
       "sourcePath": "content/worldgen/source/places/dr/dr4/eastern_state_penitentiary",
       "order": 7,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "eastern-state-penitentiary",
         "placementHash": "sha256:101e625218e4a5ac59c20d436b4c1976a514b15d5a8a57460d4be56f953fdd3e",
@@ -642,17 +689,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:77b779056961e7717471ca1d8de1f464403a014db07d6321b913bad7131710b3",
-      "technicalReadiness": "ready",
+      "inputHash": "sha256:d7888687ca0397b6c220333ed54f20cd3ad7064b0c42341f7ba1673ec27403fe",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -662,30 +710,42 @@
             {
               "path": ".artifacts/reference-photos/habs-front.tif",
               "sourceUrl": "https://www.loc.gov/item/pa1207/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/habs-barbican.tif",
               "sourceUrl": "https://www.loc.gov/item/pa1207/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/habs-reverse-gate.tif",
               "sourceUrl": "https://www.loc.gov/item/pa1207/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/habs-aerial.tif",
               "sourceUrl": "https://www.loc.gov/item/pa1207/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -696,8 +756,11 @@
       "sourcePath": "content/worldgen/source/places/dp/dpp/fallingwater",
       "order": 8,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "fallingwater",
         "placementHash": "sha256:46e2f5a03a6f96ed1b4234360e3954c1e3b4cd938776140d8ea7683006f59e4d",
@@ -707,7 +770,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:fe70ef096f784b1e3acee9970cc3f5bdfff0799b3bdfdfa468e4c98110651633",
+      "inputHash": "sha256:ca70180ca57817b1f3541a98a9c281a1649f3e79d6902607be127cda9d637947",
       "technicalReadiness": "ready",
       "currentRenderIdentityVerified": true,
       "imagery": {
@@ -752,8 +815,10 @@
           }
         ],
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "passed",
@@ -819,126 +884,186 @@
             {
               "path": ".artifacts/reference-photos/fallingwater-guest-habs-01.tif",
               "sourceUrl": "https://www.loc.gov/item/pa2187/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/fallingwater-guest-habs-02.tif",
               "sourceUrl": "https://www.loc.gov/item/pa2187/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/fallingwater-guest-habs-03.tif",
               "sourceUrl": "https://www.loc.gov/item/pa2187/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/fallingwater-guest-habs-04.tif",
               "sourceUrl": "https://www.loc.gov/item/pa2187/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/fallingwater-guest-habs-05.tif",
               "sourceUrl": "https://www.loc.gov/item/pa2187/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/fallingwater-guest-habs-06.tif",
               "sourceUrl": "https://www.loc.gov/item/pa2187/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/fallingwater-guest-habs-10.tif",
               "sourceUrl": "https://www.loc.gov/item/pa2187/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/fallingwater-guest-habs-22.tif",
               "sourceUrl": "https://www.loc.gov/item/pa2187/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/fallingwater-guest-habs-sheet-01.tif",
               "sourceUrl": "https://www.loc.gov/item/pa2187/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/fallingwater-guest-habs-sheet-02.tif",
               "sourceUrl": "https://www.loc.gov/item/pa2187/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/fallingwater-guest-habs-sheet-03.tif",
               "sourceUrl": "https://www.loc.gov/item/pa2187/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/fallingwater-guest-habs-sheet-04.tif",
               "sourceUrl": "https://www.loc.gov/item/pa2187/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/fallingwater-main-habs-sheet-02.tif",
               "sourceUrl": "https://www.loc.gov/item/pa1690/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/fallingwater-main-habs-sheet-04.tif",
               "sourceUrl": "https://www.loc.gov/item/pa1690/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/fallingwater-main-habs-sheet-05.tif",
               "sourceUrl": "https://www.loc.gov/item/pa1690/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/fallingwater-main-habs-sheet-06.tif",
               "sourceUrl": "https://www.loc.gov/item/pa1690/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/fallingwater-main-habs-sheet-07.tif",
               "sourceUrl": "https://www.loc.gov/item/pa1690/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/fallingwater-main-habs-sheet-08.tif",
               "sourceUrl": "https://www.loc.gov/item/pa1690/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/fallingwater-main-habs-sheet-09.tif",
               "sourceUrl": "https://www.loc.gov/item/pa1690/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/fallingwater-main-habs-sheet-10.tif",
               "sourceUrl": "https://www.loc.gov/item/pa1690/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -949,8 +1074,13 @@
       "sourcePath": "content/worldgen/source/places/dr/drt/faneuil_hall",
       "order": 9,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "faneuil-hall",
         "placementHash": "sha256:6416a99230b6a4764c467ba24be227687dd0055168e62f61c5965a189689f871",
@@ -961,16 +1091,17 @@
         "hashBoundReviewPassed": true
       },
       "inputHash": "sha256:88e43715205310ed285ba139b52b48544bb80f9fa9bfeca18231dbde699a7108",
-      "technicalReadiness": "ready",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -980,18 +1111,24 @@
             {
               "path": ".artifacts/reference-photos/nps-east.jpg",
               "sourceUrl": "https://npgallery.nps.gov/AssetDetail/0f01d68a-47ee-475c-b918-e72d0d0e34be",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-primary-public-domain-grant-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/nps-west.jpg",
               "sourceUrl": "https://npgallery.nps.gov/AssetDetail/9358345d-00eb-4982-9819-376d8d4cd2db",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-primary-public-domain-grant-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -1002,8 +1139,13 @@
       "sourcePath": "content/worldgen/source/places/87/87z/ford_island_control_tower",
       "order": 10,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "ford-island-control-tower",
         "placementHash": "sha256:207da3802d6aa3cce20b9937ba7ea9648b476703a52a185d63c53af55256b562",
@@ -1014,16 +1156,17 @@
         "hashBoundReviewPassed": true
       },
       "inputHash": "sha256:832167fb24819b9567dbd32cd7d4fde6e694d63ba670a07dd3608ebbc5139e0a",
-      "technicalReadiness": "ready",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -1033,12 +1176,15 @@
             {
               "path": ".artifacts/reference-photos/spragg-tower-2013.jpg",
               "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ford_Island_Tower.Pearl_Harbour._(11286610064).jpg",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-primary-photographer-cc0-dedication-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -1060,7 +1206,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:f51bdf6665c33f245bf26c71fc8e12ff27681dc691342e6d9144d6af0fcbc7bf",
+      "inputHash": "sha256:10ded467a012cb21b5296758e68909aebce601152b736365c62e93a824fca217",
       "technicalReadiness": "ready",
       "currentRenderIdentityVerified": true,
       "imagery": {
@@ -1113,7 +1259,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:78872864cf9082b363f2b895b11bc62423825c277ec1d3129fef251f8dcbfeba",
+      "inputHash": "sha256:5ea080c27cb3dc47e632eb8dd4294ec9cabb20b5ce217bc742471fb8be7b76e3",
       "technicalReadiness": "ready",
       "currentRenderIdentityVerified": true,
       "imagery": {
@@ -1152,7 +1298,9 @@
       "readiness": "needs-review",
       "blockers": [
         "medium-fi-fidelity-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "current-asset-render-identity-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "hotel-del-coronado",
@@ -1191,8 +1339,10 @@
           }
         ],
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "passed",
@@ -1222,24 +1372,33 @@
             {
               "path": ".artifacts/reference-drawings/habs-04.tif",
               "sourceUrl": "https://www.loc.gov/item/ca0567/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-drawings/habs-06.tif",
               "sourceUrl": "https://www.loc.gov/item/ca0567/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-drawings/habs-07.tif",
               "sourceUrl": "https://www.loc.gov/item/ca0567/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -1252,8 +1411,12 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "reference-review-stale-or-missing",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "hangar-37",
@@ -1269,12 +1432,13 @@
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -1284,12 +1448,15 @@
             {
               "path": ".artifacts/reference-photos/navy-80-G-32480.jpg",
               "sourceUrl": "https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/events/wwii-pac/pearlhbr/ph-frd.htm",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-official-navy-archive-credit-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -1314,7 +1481,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:bd8d5b76c89db640bf0673b3095b96b44e568ce3773afd9d868d8a39a7e53a88",
+      "inputHash": "sha256:2df20892fe244cff70560432af93e3dee9fa42d6e958d1b47dd4c147be71e24e",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -1370,7 +1537,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:a8e80ae28dc2598bf9de62085f77e7bb52f32ffa3097599f6de13c6c5888b6f1",
+      "inputHash": "sha256:f5919a7f6eeb8817ad0c3e3394764dfcd923629de74c7a1c7c52eeec05bafacd",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -1420,7 +1587,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:2fc8450d2f3f20c98705c55326ec2e52ad00b2eec3759bcb0de01a13f6358f58",
+      "inputHash": "sha256:2c6c5c2deedfd130975c66056a8dd4ddd064996d1c6641be3dddbbb86f71007f",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -1458,8 +1625,12 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "reference-review-stale-or-missing",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "winchester-mystery-house",
@@ -1475,12 +1646,13 @@
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -1490,12 +1662,15 @@
             {
               "path": ".artifacts/reference-photos/charlton-1908.jpg",
               "sourceUrl": "https://dbs.library.ca.gov/dbtw-wpd/exec/dbtwpub.dll?AC=QBE_Query&DF=webdisplayCOLLAB&QY=find+%28NO+ct+%28102548%29%29&RF=webdisplayCOLLAB&TN=CALINFO",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-dated-published-postcard-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -1601,10 +1776,14 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "reference-review-stale-or-missing",
         "shared-surface-review-missing-or-unbound",
         "medium-fi-fidelity-review-missing-or-unbound",
         "geographic-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "lincoln-memorial",
@@ -1620,12 +1799,13 @@
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -1641,12 +1821,15 @@
             {
               "path": ".artifacts/reference-photos/original-aerial-04781.jp2",
               "sourceUrl": "https://www.loc.gov/item/2010630765/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-photographer-public-domain-dedication-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -1659,19 +1842,23 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "shared-surface-review-missing-or-unbound",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "geographic-review-missing-or-unbound",
+        "current-asset-render-identity-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "jefferson-memorial",
-        "placementHash": "sha256:036f0c9b1e4894cc3d6d2833801145ccc18d1eb33e9ca76b3c0b79d289629f80",
-        "verified": true
+        "placementHash": "sha256:da8dc18edf27de4aa0448d132459a891de50cafdbcea2f27b87c33d9829eb192",
+        "verified": false
       },
       "fidelityQa": {
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:76a95be218278d8f2f9747301f5c3709aa226ee4c7e742a628c34d956d7e5363",
+      "inputHash": "sha256:afdc583d55f227f1a90f06dc422da7f568937a435039553f2e5e4a77e2ac8d3a",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -1714,8 +1901,10 @@
           }
         ],
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "passed",
@@ -1783,24 +1972,33 @@
             {
               "path": ".artifacts/reference-photos/nps-cleaned-dome.jpg",
               "sourceUrl": "https://npgallery.nps.gov/AssetDetail/33fc45c3-b3b3-4826-9264-6c545a2a6463",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-primary-public-domain-grant-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/habs-sheet-12.tif",
               "sourceUrl": "https://www.loc.gov/item/dc0473/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/habs-sheet-16.tif",
               "sourceUrl": "https://www.loc.gov/item/dc0473/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -1813,21 +2011,19 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
-        "shared-surface-review-missing-or-unbound",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "geographic-review-missing-or-unbound",
         "current-asset-render-identity-unverified"
       ],
       "geographic": {
         "activePlacement": "arizona-biltmore",
-        "placementHash": "sha256:befa295381b88f90dc11973859b9b64d6f6220db39a5db2587f0c0b2e8225ba4",
-        "verified": false
+        "placementHash": "sha256:d1ccd4203b540c0bc8909ee2eca34e7697105cca24270ea3be5e62615631cdb5",
+        "verified": true
       },
       "fidelityQa": {
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:9ccc91ff967887b7cfe8373b3d4dce5f2af03bd901be764ffbf57d62a9cb2977",
+      "inputHash": "sha256:00950529b2e5fbdac55047693366f26c89243cb4751f46a592f06f0fdc46dbfa",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -1882,14 +2078,14 @@
       ],
       "geographic": {
         "activePlacement": "hotel-chelsea",
-        "placementHash": "sha256:ea8b52cb5f5f09ae109b0263f3487db16b418528b0c701dd35d2e3ca4fe4b173",
+        "placementHash": "sha256:6f8b3ae97ec23bbcf518a3bed198c995bbea1922b0c48eecfbf2af6282d901d3",
         "verified": true
       },
       "fidelityQa": {
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:bee32d064729ebf5196ffb96671b77e495d5a55564fffeec0afdd0a8e69fc21d",
+      "inputHash": "sha256:797a4152cc44fa32e2af49df75c8b1c0afc2ebbe219ae6377edd99d37cef618f",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -1945,7 +2141,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:667bfd043eecc95505e41f8c73fcf1d9c3b605c61877ab7aeef664fb0760d8a3",
+      "inputHash": "sha256:c89dfd5f50ee06669eb9f4bab2916735a6bba2a5ccf22c4ff4a1f6e59e5bb941",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -1997,7 +2193,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:b9a9f942d4f181f00e51f7392f66cea1a70cc1aebc9a8b11943e6b823fe25fb7",
+      "inputHash": "sha256:59bad19ab6a5aec213d1ea2f760d2e294a3d704bd1ad96beb29cceec5571502a",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -2160,10 +2356,14 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "reference-review-stale-or-missing",
         "shared-surface-review-missing-or-unbound",
         "medium-fi-fidelity-review-missing-or-unbound",
         "geographic-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "hotel-des-indes",
@@ -2179,12 +2379,13 @@
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -2194,18 +2395,24 @@
             {
               "path": ".artifacts/reference-photos/indes-925-0888-native.jpg",
               "sourceUrl": "https://www.nationaalarchief.nl/onderzoeken/fotocollectie/abd507f6-d0b4-102d-bcf8-003048976d84",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-archive-cc0-dedication-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/indes-925-0889-native.jpg",
               "sourceUrl": "https://www.nationaalarchief.nl/onderzoeken/fotocollectie/abd50940-d0b4-102d-bcf8-003048976d84",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-archive-cc0-dedication-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -2232,7 +2439,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:9df2d9b818ad83d0d53b8b7b6e9aa07fb90c5928b9851ea6f1f2f1dc83032cf2",
+      "inputHash": "sha256:f09c5dee161a334f3c77022e3f94e94bf4c1d4464a67411ae7c62db0f9bdc0bf",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -2298,29 +2505,38 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "review-inputs-stale-or-missing",
+        "reference-review-stale-or-missing",
+        "visual-review-missing-or-unbound",
+        "shared-surface-review-missing-or-unbound",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "geographic-review-missing-or-unbound",
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "jamaica-inn",
         "placementHash": "sha256:165094603956b2cecd195abcccd341e709a3311165aa690e9bcb6fe4165ee904",
-        "verified": true
+        "verified": false
       },
       "fidelityQa": {
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:11247e50e15ec3d013c044bc24b339b29b1e2f08457052e949c413bf33ce32c3",
+      "inputHash": "sha256:9dbb6ea83b61c7fc7441d3249eb2cd53834702b99d643a854552811f75e791a8",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -2330,12 +2546,15 @@
             {
               "path": ".artifacts/reference-photos/jamaica-brian-1662086-preview.jpg",
               "sourceUrl": "https://pxhere.com/en/photo/1662086",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-named-creator-cc0-release-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -2348,8 +2567,12 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "reference-review-stale-or-missing",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "ponce-de-leon-hotel",
@@ -2365,12 +2588,13 @@
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -2380,18 +2604,24 @@
             {
               "path": ".artifacts/reference-photos/courtyard-13683.jp2",
               "sourceUrl": "https://www.loc.gov/item/2011631877/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-photographer-public-domain-dedication-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/central-exterior-13782a.tif",
               "sourceUrl": "https://www.loc.gov/item/2011631976/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-photographer-public-domain-dedication-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -2591,7 +2821,9 @@
       "readiness": "needs-review",
       "blockers": [
         "medium-fi-fidelity-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "current-asset-render-identity-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "palace-hotel",
@@ -2630,8 +2862,10 @@
           }
         ],
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "passed",
@@ -2661,12 +2895,15 @@
             {
               "path": ".artifacts/reference-photos/entrance-21413.jp2",
               "sourceUrl": "https://www.loc.gov/item/2013631873/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-photographer-public-domain-dedication-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -2691,7 +2928,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:e12388a7406d17fbf6068141d65d1852e95b72ac9628892ce27275ba5ab9e77d",
+      "inputHash": "sha256:fe8df7b7b80915e59bac96ae7466d667b982a5cb19a8c4e686230bd66e271679",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -2753,8 +2990,12 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "reference-review-stale-or-missing",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "chateau-laurier",
@@ -2765,17 +3006,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:d31760aa392d93740e324fff1186a7c7b68415038b4b8a1cbf4f49c9e4b837db",
+      "inputHash": "sha256:3c28733af5d4f7e579b2aa0f73e6d3779e0de91707db6215c7b09372413ac426",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -2803,18 +3045,24 @@
             {
               "path": ".artifacts/reference-photos/entrance-6576999193.jpg",
               "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fairmont_Chateau_Laurier_Hotel_(6576999193).jpg",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-primary-photographer-cc0-dedication-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/entrance-8129704477.jpg",
               "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fairmont_Chateau_Laurier_Hotel_(8129704477).jpg",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-primary-photographer-cc0-dedication-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -2827,10 +3075,14 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "reference-review-stale-or-missing",
         "shared-surface-review-missing-or-unbound",
         "medium-fi-fidelity-review-missing-or-unbound",
         "geographic-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "hemingway-house",
@@ -2846,12 +3098,13 @@
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -2861,12 +3114,15 @@
             {
               "path": ".artifacts/reference-photos/highsmith-13684.jp2",
               "sourceUrl": "https://www.loc.gov/item/2011631878/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-photographer-public-domain-dedication-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -2879,10 +3135,16 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "review-inputs-stale-or-missing",
+        "reference-review-stale-or-missing",
+        "visual-review-missing-or-unbound",
         "shared-surface-review-missing-or-unbound",
         "medium-fi-fidelity-review-missing-or-unbound",
         "geographic-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "ennis-house",
@@ -2893,17 +3155,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:6b7ada7679a072f5613166eeb7822bbfe5c9fefde923a5e540c92132d28378a6",
+      "inputHash": "sha256:b723ccded5cb1576b542a476f9951003eef6f5edf427e22ec4d0ea63d5f07d8c",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -2913,12 +3176,15 @@
             {
               "path": ".artifacts/reference-photos/habs-west-00001a.tif",
               "sourceUrl": "https://www.loc.gov/item/ca0227/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -2931,10 +3197,14 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "reference-review-stale-or-missing",
         "shared-surface-review-missing-or-unbound",
         "medium-fi-fidelity-review-missing-or-unbound",
         "geographic-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "hollyhock-house",
@@ -2945,17 +3215,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:5d5c43203f6673e444ef4c004e29c360f4d36ba7d264ebff0b5a955af2600a9e",
+      "inputHash": "sha256:eebd5abbf3da10391617c0ad1c090eb095fbfd2c9f8bef4ea652aab6928e423d",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -2965,18 +3236,24 @@
             {
               "path": ".artifacts/reference-photos/west-24261.jp2",
               "sourceUrl": "https://www.loc.gov/item/2013631439/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-photographer-public-domain-dedication-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/northwest-01418u.tif",
               "sourceUrl": "https://www.loc.gov/item/2006675247/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-photographer-public-domain-dedication-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -2995,6 +3272,7 @@
         "medium-fi-fidelity-review-missing-or-unbound",
         "geographic-review-missing-or-unbound",
         "current-asset-render-identity-unverified",
+        "public-domain-imagery-inventory-unverified",
         "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
@@ -3006,7 +3284,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:cf01f74cfa0ae5f55f84928ea4a115cb1ca2a0f133b0f34f041870efd75c27a4",
+      "inputHash": "sha256:e47891a375c7a6a9ce34eb46236d82df592b41cadc9d348719d0f05337bf3c94",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -3034,8 +3312,10 @@
           }
         ],
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "passed",
@@ -3065,8 +3345,11 @@
             {
               "path": ".artifacts/reference-photos/front-24438.jp2",
               "sourceUrl": "https://www.loc.gov/item/2013631616/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-photographer-public-domain-dedication-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
@@ -3083,24 +3366,21 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
-        "review-inputs-stale-or-missing",
-        "visual-review-missing-or-unbound",
-        "shared-surface-review-missing-or-unbound",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "geographic-review-missing-or-unbound",
         "current-asset-render-identity-unverified",
+        "public-domain-imagery-inventory-unverified",
         "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "getty-villa",
         "placementHash": "sha256:645ff421300fd5aea7c3fa0fa08656bb6471e6bf67b13161efc62715356c14a1",
-        "verified": false
+        "verified": true
       },
       "fidelityQa": {
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:9e0f106b99fdbeb57b537036b14114717fc82feef01cdb2330b9a78eb9e82ed2",
+      "inputHash": "sha256:20f0b5833e17689d17695dabc252db9eaae94fa333aef925d4b670dab4aab47c",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -3126,8 +3406,10 @@
           }
         ],
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "passed",
@@ -3155,14 +3437,20 @@
             {
               "path": ".artifacts/reference-photos/pool-25524.jp2",
               "sourceUrl": "https://www.loc.gov/item/2013634969/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-photographer-public-domain-dedication-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/pool-25543.jp2",
               "sourceUrl": "https://www.loc.gov/item/2013634988/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-photographer-public-domain-dedication-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
@@ -3179,8 +3467,12 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "reference-review-stale-or-missing",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "beethoven-house",
@@ -3196,12 +3488,13 @@
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -3211,18 +3504,24 @@
             {
               "path": ".artifacts/reference-photos/wien-425250-3243833.jpg",
               "sourceUrl": "https://sammlung.wienmuseum.at/objekt/425250-ludwig-van-beethovens-geburtshaus-bonngasse-nr-20/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-image-specific-museum-cc0-release-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/wien-425253-3243841.jpg",
               "sourceUrl": "https://sammlung.wienmuseum.at/objekt/425253-ludwig-van-beethovens-geburtshaus-hinterhaus-mit-geburtszimmer/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-image-specific-museum-cc0-release-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -3324,24 +3623,19 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
-        "review-inputs-stale-or-missing",
-        "visual-review-missing-or-unbound",
-        "shared-surface-review-missing-or-unbound",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "geographic-review-missing-or-unbound",
-        "current-asset-render-identity-unverified",
-        "public-domain-fidelity-review-missing-or-unbound"
+        "current-asset-render-identity-unverified"
       ],
       "geographic": {
         "activePlacement": "chatsworth-house",
         "placementHash": "sha256:6ff3e7234caa561c82da794c5c38d1a1d965fb00503fd128538129b74e2f4889",
-        "verified": false
+        "verified": true
       },
       "fidelityQa": {
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:7df979886c4a654fef5fc68a4ab42560b068473ce015d96f201fa23d9f2a7eff",
+      "inputHash": "sha256:4b6457a06b881d154b0fbade9c9ebb3cbc86ee8b0d4dc08fc92d682cbe575674",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -3366,7 +3660,7 @@
             }
           ]
         },
-        "fidelityReviewPassed": false
+        "fidelityReviewPassed": true
       }
     },
     {
@@ -3379,24 +3673,19 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
-        "review-inputs-stale-or-missing",
-        "visual-review-missing-or-unbound",
-        "shared-surface-review-missing-or-unbound",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "geographic-review-missing-or-unbound",
-        "current-asset-render-identity-unverified",
-        "public-domain-fidelity-review-missing-or-unbound"
+        "current-asset-render-identity-unverified"
       ],
       "geographic": {
         "activePlacement": "stowe-house",
         "placementHash": "sha256:be1608d23faab130a8516f83051ed1b0dd78252a8aea4c4f5d173a4b94a5f1eb",
-        "verified": false
+        "verified": true
       },
       "fidelityQa": {
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:f3550b07897c7d780310d26b5ec213036c544b38e58cc8832035e0aff6f01734",
+      "inputHash": "sha256:247c464342f5771e5953770e52e5fdf483a5d03dcd6eb7b8056a1acdcb73dec2",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -3487,7 +3776,7 @@
           },
           "additional": []
         },
-        "fidelityReviewPassed": false
+        "fidelityReviewPassed": true
       }
     },
     {
@@ -3550,24 +3839,19 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
-        "review-inputs-stale-or-missing",
-        "visual-review-missing-or-unbound",
-        "shared-surface-review-missing-or-unbound",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "geographic-review-missing-or-unbound",
-        "current-asset-render-identity-unverified",
-        "public-domain-fidelity-review-missing-or-unbound"
+        "current-asset-render-identity-unverified"
       ],
       "geographic": {
         "activePlacement": "blue-house-hong-kong",
         "placementHash": "sha256:b0e7a98b7351d047262f2c6ffdc33e4417377ef1376f787f63548d0abc29ec45",
-        "verified": false
+        "verified": true
       },
       "fidelityQa": {
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:d9839cfb9f937d6f95db270d21b9028fe80a5c95b8921c810616b6d6a0924247",
+      "inputHash": "sha256:6eb0abad6223b140e3cffdf45eee2e7928bc18aede4ca6fe33d09392a00895d3",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -3592,7 +3876,7 @@
             }
           ]
         },
-        "fidelityReviewPassed": false
+        "fidelityReviewPassed": true
       }
     },
     {
@@ -3622,7 +3906,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:4042e9f713d6e87aba0b8fd2a17ef07c762e9e88cd08e4a3d5876f911049ed14",
+      "inputHash": "sha256:148af97f3d2103fc94884e5f93961b07f2d15c9b024577414e392751e643e0c6",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -3672,7 +3956,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:1160517409ccdda045dac68ff1d85b2d0443fb2b07204db0a9186402ebac8dc7",
+      "inputHash": "sha256:c97eb1b63224310a02d251612cd57b4d441b2a36b5f10780e276c4ff6cba00b5",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -3728,7 +4012,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:3ba7327aed589180e5b02e249ce2923c0adaf98958002ae6184e76567ede699e",
+      "inputHash": "sha256:1825671e1f291224bdeb727363d4942cac5af6bf330b9b153196a5a952e64961",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -3790,7 +4074,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:9a61c0f9c15c2a2dec5e67f928cf171dc856966f0ad26b06ca697927d079d35d",
+      "inputHash": "sha256:f5ef1e4a08e816b3d71e8fff0897b2b87e010d652a15dc165387424157889c2f",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -3907,8 +4191,12 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "reference-review-stale-or-missing",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "taipei-story-house",
@@ -3924,12 +4212,13 @@
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -3945,12 +4234,15 @@
             {
               "path": ".artifacts/reference-photos/taipei-alix-433576-1920.jpg",
               "sourceUrl": "https://www.publicdomainpictures.net/en/view-image.php?image=433576&picture=taipei-city-scenes-06",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-named-creator-cc0-release-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -3975,7 +4267,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:dacc72d78dca675fa781caaf581dd5264dbc3d1547c292c4d16709b6f99368ed",
+      "inputHash": "sha256:eb48107251e394b0755452cafb5d92d823f2e1dbb5e6db2be65eed923d48befd",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -4163,11 +4455,13 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "review-inputs-stale-or-missing",
         "visual-review-missing-or-unbound",
         "shared-surface-review-missing-or-unbound",
         "medium-fi-fidelity-review-missing-or-unbound",
         "geographic-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "current-asset-render-identity-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "washington-monument-baltimore",
@@ -4178,7 +4472,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:12e6ea2603d678c6d183c4bb3bfa1658a63c4bb84fcbd624488c534e986a5686",
+      "inputHash": "sha256:f8b555ac61eb950e6a701d8c78f38ced34f0f9f9ba63ba101d2646e5aa69ede2",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -4209,7 +4503,7 @@
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -4222,29 +4516,38 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "review-inputs-stale-or-missing",
+        "reference-review-stale-or-missing",
+        "visual-review-missing-or-unbound",
+        "shared-surface-review-missing-or-unbound",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "geographic-review-missing-or-unbound",
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "phoenix-shot-tower",
         "placementHash": "sha256:437f13461b8f7c69f14db01a0b781caf81b504e1a738451ec1f30f6113330c8e",
-        "verified": true
+        "verified": false
       },
       "fidelityQa": {
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:47015877cc3aa8f129e6aeedcd27c08a06e8a94c49dc573dc7eb0d1dd25ad758",
+      "inputHash": "sha256:49e78ad2827b34fbaa32e278e2fba3afa4000f7ff019e949c9017214a106bd2a",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -4254,18 +4557,24 @@
             {
               "path": ".artifacts/reference-photos/habs-00001a.tif",
               "sourceUrl": "https://www.loc.gov/item/md0141/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/habs-00002a.tif",
               "sourceUrl": "https://www.loc.gov/item/md0141/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -4279,12 +4588,14 @@
       "readiness": "needs-review",
       "blockers": [
         "medium-fi-fidelity-review-missing-or-unbound",
+        "geographic-review-missing-or-unbound",
+        "terrain-review-missing-or-unbound",
         "current-asset-render-identity-unverified"
       ],
       "geographic": {
         "activePlacement": "nusretiye-clock-tower",
-        "placementHash": "sha256:129cd448c411c89a5ca1383eb3e55c5300d89f4ebd6737eea8a831f56b369d6e",
-        "verified": true
+        "placementHash": "sha256:adeafed3a98399f8874518b16422d710ff245f893844dc52af9484c7bc560dee",
+        "verified": false
       },
       "fidelityQa": {
         "target": "medium-fi",
@@ -4574,18 +4885,19 @@
       "readiness": "needs-review",
       "blockers": [
         "medium-fi-fidelity-review-missing-or-unbound",
+        "geographic-review-missing-or-unbound",
         "current-asset-render-identity-unverified"
       ],
       "geographic": {
         "activePlacement": "white-tower-of-thessaloniki",
-        "placementHash": "sha256:b0147d2129e2625a5029dac2cec754f4fe5ca26530b8facb6331c3ccb1cdda2e",
-        "verified": true
+        "placementHash": "sha256:dd3c2eaa0f0d4a9caf6abc1b829198ca0692da088d161235abf9ac5781b5f292",
+        "verified": false
       },
       "fidelityQa": {
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:e299cd7902edb46f363d11c69aa7bc6947d29b41a2c5cf21391879e70973fbb4",
+      "inputHash": "sha256:288dad3c557071b9b0f4da67d3b61714d7108c5faf1652c154ad4d803c18369b",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -4721,29 +5033,38 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "review-inputs-stale-or-missing",
+        "reference-review-stale-or-missing",
+        "visual-review-missing-or-unbound",
+        "shared-surface-review-missing-or-unbound",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "geographic-review-missing-or-unbound",
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "grand-central-terminal",
         "placementHash": "sha256:60df464b0ddc8c25acfe6daae4d1f444f876e4baeab9b6d6c2d5bbc1796347b3",
-        "verified": true
+        "verified": false
       },
       "fidelityQa": {
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:b6d4370235b19d05fbc4e64ac869c13dbf838acc76d8b0adebd461db05055337",
+      "inputHash": "sha256:70c73901966999cd3af1c1e59c23235afad05ff7523709835fbd15feecafe449",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -4753,8 +5074,11 @@
             {
               "path": ".artifacts/reference-photos/highsmith-04473.jp2",
               "sourceUrl": "https://www.loc.gov/item/2010630459/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-photographer-public-domain-dedication-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/31408710-native.jpg",
@@ -4770,7 +5094,7 @@
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -4783,8 +5107,12 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "reference-review-stale-or-missing",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "hoboken-terminal",
@@ -4795,17 +5123,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:5fba9be97be6421e3d8ed1648b3961190e1465558a551d4e6f5ad2e013f5a77f",
+      "inputHash": "sha256:dc354b3f0767407eb6ba2511989b6e8dbe3da11975e068bdca31d141102f8e1c",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -4833,12 +5162,15 @@
             {
               "path": ".artifacts/reference-photos/hoboken-pierre-waterfront-native.jpg",
               "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hoboken,_New_Jersey_(49115877322).jpg",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-primary-photographer-cc0-dedication-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -4931,7 +5263,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:423993528faf1c76f554be24673adaf60d9593aef294e4800e5aa2c8bea44fdc",
+      "inputHash": "sha256:dd925a7f9a5bbfd59871670fb2d0ff1b5c735685499cc6acc4afe947a98b0263",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -5129,8 +5461,12 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "reference-review-stale-or-missing",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "ryman-auditorium",
@@ -5146,12 +5482,13 @@
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -5161,12 +5498,15 @@
             {
               "path": ".artifacts/reference-photos/front-04846.jp2",
               "sourceUrl": "https://www.loc.gov/item/2010630827/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-photographer-public-domain-dedication-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -5247,29 +5587,38 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "review-inputs-stale-or-missing",
+        "reference-review-stale-or-missing",
+        "visual-review-missing-or-unbound",
+        "shared-surface-review-missing-or-unbound",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "geographic-review-missing-or-unbound",
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "apollo-theater",
         "placementHash": "sha256:ec67f3df1c4657e097c870117cf5c6fd326b20a898d58d6cd43883f1d924a470",
-        "verified": true
+        "verified": false
       },
       "fidelityQa": {
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:774715de43700808b960a6482f336a9ef00ec9eabe6234a5636c0de7d5e7fe4e",
+      "inputHash": "sha256:cffdcbd5be828b4601810486510b0387f6dee7202b37ceb1e261a31e343c91a3",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -5279,12 +5628,15 @@
             {
               "path": ".artifacts/reference-photos/highsmith-53012u.tif",
               "sourceUrl": "https://www.loc.gov/item/2018701088/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-photographer-public-domain-dedication-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -5297,8 +5649,12 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "reference-review-stale-or-missing",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "castro-theatre",
@@ -5314,12 +5670,13 @@
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -5329,18 +5686,24 @@
             {
               "path": ".artifacts/reference-photos/castro-highsmith-day-native.jp2",
               "sourceUrl": "https://www.loc.gov/item/2013630345/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-photographer-public-domain-dedication-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/castro-highsmith-night-native.jp2",
               "sourceUrl": "https://www.loc.gov/item/2011630093/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-photographer-public-domain-dedication-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -5353,29 +5716,38 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "review-inputs-stale-or-missing",
+        "reference-review-stale-or-missing",
+        "visual-review-missing-or-unbound",
+        "shared-surface-review-missing-or-unbound",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "geographic-review-missing-or-unbound",
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "graumans-chinese-theatre",
         "placementHash": "sha256:f2483d6bcb72df533d61cca70acdc7a3ff1255f76fbfdf895019c3e87e0b8134",
-        "verified": true
+        "verified": false
       },
       "fidelityQa": {
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:0d2c840b618096d2c6616057b419adcd1962f863462c6efa450f39a6a10e841c",
+      "inputHash": "sha256:84435aff6d0810f252015b67f3e4b49c031ad0ff5e7728055abb93ff380a6fb3",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -5385,12 +5757,15 @@
             {
               "path": ".artifacts/reference-photos/highsmith-01364u.tif",
               "sourceUrl": "https://www.loc.gov/item/2006675247/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-photographer-public-domain-dedication-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -5727,7 +6102,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:9e5fa414c3ff874e9563912772ee95c402617b118d6652b7d9d8199a1d150f7f",
+      "inputHash": "sha256:6c974d8ad1974b1dc955dfab0b468798fdfe3a9c1cd279b3e2da57cbdc216668",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -5809,7 +6184,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:1a55106652bbfc90fc5fee13c537b7c139bad3fcd9d8dca3ec7e7a00f2582dfb",
+      "inputHash": "sha256:982eecc1544bb9c2ad33e5fb0e2e7a0e3d435da59e7a845d815d64ea1c826dc5",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -5914,14 +6289,14 @@
       ],
       "geographic": {
         "activePlacement": "chateau-de-chenonceau",
-        "placementHash": "sha256:ea2879e23eb513a1861a1bb271e3ddd30301e41c81ebd445e3ba3d09957a7194",
+        "placementHash": "sha256:13a519721ef5e1210119d0243e3288148d6e7c3769c38bd3f63c3e22be2e06c1",
         "verified": true
       },
       "fidelityQa": {
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:7673014691657ea930af772e94bf9afa385d5c876443156314d4577b534ebd65",
+      "inputHash": "sha256:4f31af384c0b41efb8734cfc11491b136703ea946998ce9b405b69731580217e",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -6039,7 +6414,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:2744b3d5e65eea8034685a19426f1063febf77cee749c9b0033b81bce952b9d6",
+      "inputHash": "sha256:2147691dc6f2d0e82b08c650b7dbe6ccc141aa28a477fd8e7e8135e292951176",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -6188,7 +6563,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:2d9e629a3100e8992ed61e35ceea690f8477183c4fb7c142c8cdfce3f629b4b2",
+      "inputHash": "sha256:b7264452a99d74daa3453fd977f72ab8ef7d7e7d43670a8917f9aa2c22ed4add",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -6266,7 +6641,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:9d446d79127c7c76992e4863fcc630b42e4f527fc6f2011fef8597f9e8bc9450",
+      "inputHash": "sha256:2790c84ee4caac27ff5a3b599805e3e820d649903edfdc0e51c6acaff6c5f60b",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -6360,8 +6735,12 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "reference-review-stale-or-missing",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "castle-clinton",
@@ -6372,17 +6751,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:07e3f94f7bb0e24e96ec4dbc781100ed700bf764378c1c3a95a051ab91a1c031",
+      "inputHash": "sha256:75afb499aec08b8a4153e5459d781c2cb80e962168cb8646b9cd078f71424ec8",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -6392,24 +6772,33 @@
             {
               "path": ".artifacts/reference-photos/castle-clinton-nps-original.jpg",
               "sourceUrl": "https://npgallery.nps.gov/AssetDetail/2a73df6d-dfe9-4ec3-91d6-6697fe1d6cb6",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-primary-public-domain-grant-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/castle-clinton-court-nps-original.jpg",
               "sourceUrl": "https://npgallery.nps.gov/AssetDetail/174f42b1-d4db-4eb7-a34c-6db5fe953dbf",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-primary-public-domain-grant-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/castle-clinton-aerial-nps-original.jpg",
               "sourceUrl": "https://npgallery.nps.gov/AssetDetail/cadcbfeb-919b-4faa-8e7e-40c7cbc84add",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-primary-public-domain-grant-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -6422,8 +6811,12 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "reference-review-stale-or-missing",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "el-morro",
@@ -6434,17 +6827,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:e01c5c75bc6f37afd0c551e47600f45a4114abf8c1da8279a503a1697a0dc11e",
+      "inputHash": "sha256:e5ef784b781e5d2c69e28efedc6cc5d553e7d93a04d99036bbab733880a5db5f",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -6454,30 +6848,42 @@
             {
               "path": ".artifacts/reference-photos/habs-143922pu.tif",
               "sourceUrl": "https://www.loc.gov/item/pr0076/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/habs-206250pu.tif",
               "sourceUrl": "https://www.loc.gov/item/pr0076/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/habs-206254pu.tif",
               "sourceUrl": "https://www.loc.gov/item/pr0076/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/habs-361728cu.tif",
               "sourceUrl": "https://www.loc.gov/item/pr0076/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -6490,8 +6896,6 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
-        "source-missing-or-hash-mismatch",
-        "runtime-missing-or-hash-mismatch",
         "review-inputs-stale-or-missing",
         "visual-review-missing-or-unbound",
         "shared-surface-review-missing-or-unbound",
@@ -6509,7 +6913,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:2f9b97d7d56cb6105179a1e154d79618c15a98f732db818ce2eeca1a9c270c54",
+      "inputHash": "sha256:ac3fa8eb867b185492e6075a7bc59a0c4848dc6f127b3beba1a28c42305ca8f9",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -6591,7 +6995,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:c4f6415b9bcb7ad1ee38e84f8014ca0b4133014a334006fa6a355e18aa9d309c",
+      "inputHash": "sha256:8580410164a0cf28e82c0126b13396a2758659a008a12e271d2c7bb5755182a9",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -6647,7 +7051,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:9a7a55ababe0bf7a35450bc172eacb2ab69d48b27e73f57060e56a4d355f4744",
+      "inputHash": "sha256:88e4691e1c056ef15a900ba9dd9d8322bd19f3199447bd2d39d64d9a20a74686",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -6691,19 +7095,23 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "visual-review-missing-or-unbound",
+        "shared-surface-review-missing-or-unbound",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "geographic-review-missing-or-unbound",
+        "current-asset-render-identity-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "alcatraz-federal-penitentiary",
         "placementHash": "sha256:4a67e8adf743a7a1aeb94176ca8a1b33a49155dbf8fe28bb659e05e8707f4842",
-        "verified": true
+        "verified": false
       },
       "fidelityQa": {
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:b2fccff735d979ab521b75263093bdb90b6d0ef8568e84cc13e7c5223ec22c5c",
+      "inputHash": "sha256:f79cf824ef991e41dc3aa2baa66d90f19e5f5c7dddb0a3676a83cde9496eb736",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -6728,7 +7136,7 @@
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -6741,8 +7149,12 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "reference-review-stale-or-missing",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "alcatraz-island-lighthouse",
@@ -6753,17 +7165,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:fcd21e4b8967d264800b672c23d970367443521e8534877e55ccae84c56dc8b0",
+      "inputHash": "sha256:5a0e62ab5b4cbc5c1fd82bcfd00267c9015eb1f6d97ddc678d0ffcd1a2013734",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -6773,12 +7186,15 @@
             {
               "path": ".artifacts/reference-photos/dvids-2347416-published-2000w.jpg",
               "sourceUrl": "https://www.dvidshub.net/image/2347416/alcatraz-lighthouse",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-primary-government-photo-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -6791,8 +7207,12 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "reference-review-stale-or-missing",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "absecon-lighthouse",
@@ -6803,17 +7223,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:abbe360a52762ef09f380c9eb247d8e657105832586eba47e5fb8a8ec7350c34",
+      "inputHash": "sha256:0a76c63df9974bd5268906fcdeebef520353a69f5ae483aa8e1f15cbb417545c",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -6823,18 +7244,24 @@
             {
               "path": ".artifacts/reference-photos/highsmith-15340.jp2",
               "sourceUrl": "https://www.loc.gov/item/2011633533/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-photographer-public-domain-dedication-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": ".artifacts/reference-photos/uscg-2019-keeper-porch-2000.jpg",
               "sourceUrl": "https://www.dvidshub.net/image/5154899/coast-guard-members-lay-wreaths-honor-historic-maritime-tragedy",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-primary-government-photo-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -6859,7 +7286,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:ef159ed9bfa4535a1b79ab82f905774127b5e09b6bb41727638da512fbb1ceb0",
+      "inputHash": "sha256:5c628e62a14ca70b1893dc5c66da2b35df27a3e5ff9abe127afbeebd11a4b80f",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -6909,7 +7336,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:11e4ecc988effab889048074fe24bd8acffdc02e0797d0139de801d0aed72c8f",
+      "inputHash": "sha256:bcd3759232cae5040529910ed349eccef092f08e6ef6b26e017a3a36651d3bfe",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -6947,8 +7374,12 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "reference-review-stale-or-missing",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "taipei-confucius-temple",
@@ -6964,12 +7395,13 @@
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -6979,12 +7411,15 @@
             {
               "path": ".artifacts/reference-photos/taiwan-culture-292378.jpg",
               "sourceUrl": "https://tcmb.culture.tw/zh-tw/detail?id=292378&indexCode=Culture_Object",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-cultural-object-cc0-release-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -6997,19 +7432,22 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "visual-review-missing-or-unbound",
+        "shared-surface-review-missing-or-unbound",
         "medium-fi-fidelity-review-missing-or-unbound",
+        "geographic-review-missing-or-unbound",
         "current-asset-render-identity-unverified"
       ],
       "geographic": {
         "activePlacement": "hayashi-department-store",
-        "placementHash": "sha256:baab78bbe82bdadd1322eb1b07ff05518b438d0543fd757c744addc1ab8201c2",
-        "verified": true
+        "placementHash": "sha256:e88aebbb6b412db917c56443676d0bfa12af32ab3bb0d3212b1d9144d683ea13",
+        "verified": false
       },
       "fidelityQa": {
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:e40c1f7396dc0ec99b86f81db30ce4ddffcb9bcecc7d5952ed328704f5a44801",
+      "inputHash": "sha256:13c24ce450c378338058d7dc6d9617068a85b82596f6c47bc8c7fd649792ba08",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -7053,29 +7491,34 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
+        "reference-review-stale-or-missing",
         "medium-fi-fidelity-review-missing-or-unbound",
-        "current-asset-render-identity-unverified"
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
         "activePlacement": "bradbury-building",
-        "placementHash": "sha256:8854cbbf9b173eaf001c25747232db3291d2903a6810efec7517b3166504466d",
+        "placementHash": "sha256:f6e2e24f6cff8f2fedac6a19860f6cb3b77b288c81d43facace0506ea2e6b0f7",
         "verified": true
       },
       "fidelityQa": {
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:2243e38c4c3e6e18b3ee65accf05c9160052624ec430c136772c0d14f7ec9416",
+      "inputHash": "sha256:8a9f96d5776ea513c549625184015c08d89659a3c334eac521c9e30efe5d9ab4",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -7085,12 +7528,15 @@
             {
               "path": ".artifacts/reference-photos/highsmith-01383u.tif",
               "sourceUrl": "https://www.loc.gov/item/2006675247/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-photographer-public-domain-dedication-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -7103,14 +7549,15 @@
       "pilot": false,
       "readiness": "needs-review",
       "blockers": [
-        "source-missing-or-hash-mismatch",
-        "runtime-missing-or-hash-mismatch",
         "review-inputs-stale-or-missing",
+        "reference-review-stale-or-missing",
         "visual-review-missing-or-unbound",
         "shared-surface-review-missing-or-unbound",
         "medium-fi-fidelity-review-missing-or-unbound",
         "geographic-review-missing-or-unbound",
         "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
         "public-domain-fidelity-review-missing-or-unbound"
       ],
       "geographic": {
@@ -7122,17 +7569,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:253d0aebfb135ce16ceb9cd6e281ff6bbc7cda4723a2f83fa75c1d56e7f8ddf6",
+      "inputHash": "sha256:0d2efd5fee4f33cd5b4972ad081f6c0538afd75356090f3639553a75589154e3",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -7142,8 +7590,11 @@
             {
               "path": ".artifacts/reference-photos/nyse-nps-1909-postcard.jpg",
               "sourceUrl": "https://www.nps.gov/places/new-york-stock-exchange.htm",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-primary-historical-public-domain-grant-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
@@ -7172,7 +7623,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:0f75ae2d6860c5a45a864494543738aacff6d6e07d18d52c3477583593ddb543",
+      "inputHash": "sha256:9ea15488988473950e8e85062764de4852a57c68a4a29bd8d7197764ac689cde",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -7234,7 +7685,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:dcfe8ad14c7b7657664031ddc48ac21769fa3c823ec11e57275c650a38d548d0",
+      "inputHash": "sha256:607dbf3f2aed991ab3dc45599a8404a2f4b9ffe1ed52b648c29769de571903fb",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {
@@ -7290,7 +7741,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:5c53c171be885b2fef82b3985e550bcbcaec9a22b10e17dc18b4b04fa2a7f83e",
+      "inputHash": "sha256:cbf4177ae3a9e26664945450e7a9b8b8856eca40c30f52ffaf55d339e9253b87",
       "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": false,
       "imagery": {

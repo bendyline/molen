@@ -1,4 +1,9 @@
-import { getSchema, type JsonValue, registerSchema } from '@bendyline/molen-schema';
+import {
+  getSchema,
+  type JsonValue,
+  parseIgnoringUnknownKeys,
+  registerSchema,
+} from '@bendyline/molen-schema';
 import type { StorefrontSignStyle } from '@bendyline/molen-worldgen/kernel';
 import { z } from 'zod';
 import { BUSINESS_CATEGORIES, type BusinessCategory } from './business-catalog-schema';
@@ -193,7 +198,7 @@ const signLooksSchema: z.ZodType<SignLooksDoc> = z.strictObject({
 
 /** Validate a sign looks document; `chains` must name identities `profiles` knows. */
 export function validateSignLooks(data: unknown, profiles: ReadonlySet<string>): SignLooksDoc {
-  const doc = signLooksSchema.parse(data);
+  const doc = parseIgnoringUnknownKeys(signLooksSchema, data);
   for (const id of Object.keys(doc.chains ?? {}))
     if (!profiles.has(id)) throw new Error(`Sign looks name unknown business identity: ${id}`);
   return doc;

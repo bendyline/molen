@@ -29,7 +29,7 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:f635d2827cb3776ceb823a53236ca8ee290d83a49b705509ddce2392d5a9d4c6",
+    "captureReportHash": "sha256:8dd069f8e5ec2d639c902e48c26edf50e0d2efdb66dd0183a508f324aeba1316",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -66,7 +66,7 @@
         "hash": "sha256:7d14a802ed2d5c801ac15c44549b866fbc5d03f4bd333101d09f13a280c7a3b2"
       }
     },
-    "notes": "All12current shared-material/native-placement views inspected. Five actual shared graphs loaded:brick_longformat,concrete_plain,metal_painted,stone_granite,wood_plain. Roof and terracotta use ordinary concrete graph with different vertex colors; glass is opaque local. Full-size upper facade confirms horizontal brick courses. Full concave outline aligned with native polygon; lifecycle leaves0live geometries and restores ground. Flat geographic fixture verifies transforms/materials; independent source-ground views verify relief/contact."
+    "notes": "All12current shared-material/native-placement views inspected. Five actual shared graphs loaded:brick_longformat,concrete_plain,metal_painted,stone_granite,wood_plain. Roof and terracotta use ordinary concrete graph with different vertex colors; glass is opaque local. Full-size upper facade confirms horizontal brick courses. Full concave outline aligned with native polygon; lifecycle leaves0live geometries and restores ground. Flat geographic fixture verifies transforms/materials; independent source-ground views verify relief/contact. Recaptured 2026-12-18 after a placement change; all 12 frames inspected again, no difference in the model."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -187,7 +187,7 @@
   },
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:8854cbbf9b173eaf001c25747232db3291d2903a6810efec7517b3166504466d",
+    "placementHash": "sha256:f6e2e24f6cff8f2fedac6a19860f6cb3b77b288c81d43facace0506ea2e6b0f7",
     "mapGeometryHash": "sha256:7eb59eef46b8298a77cadb13c3d25e972f62439c3f277bcd116381e2807e6bab",
     "terrain": {
       "path": "terrain-grid.json",
@@ -208,7 +208,7 @@
       ],
       "terrainProbes": 432
     },
-    "notes": "Native building and namedPOI share35184800031600;13vertices/2105.96m² withBroadway J-K,chamfer K-L,Third L-M and concave rear. Dry Broadway footway selected before USGS locked source127960 CA_LosAngeles_B23 and model geometry. Current catalog acquisition2024-07-01,publication20250811; nativeapprox1mexport and exactmetadata retained. Independent TIFF decoder reproduces66049gridvalues,all203401originalpixels separately compared. Datum86.3604m provider-relativeNAVD88, no local survey transform.432native perimeter samples-.321282..+.276511 fall between architecturalbase-.65 andraisedthreshold.45. No terrain changes,cutout,fittedpad or genericfootprintreplacement. Source-preview-only, anotherDEM requires contactreview."
+    "notes": "Native building and namedPOI share35184800031600;13vertices/2105.96m² withBroadway J-K,chamfer K-L,Third L-M and concave rear. Dry Broadway footway selected before USGS locked source127960 CA_LosAngeles_B23 and model geometry. Current catalog acquisition2024-07-01,publication20250811; nativeapprox1mexport and exactmetadata retained. Independent TIFF decoder reproduces66049gridvalues,all203401originalpixels separately compared. Datum86.3604m provider-relativeNAVD88, no local survey transform.432native perimeter samples-.321282..+.276511 fall between architecturalbase-.65 andraisedthreshold.45. No terrain changes,cutout,fittedpad or genericfootprintreplacement. Source-preview-only, anotherDEM requires contactreview. 2026-12-18 (Claude): placement change only: it now replaces the mapped building under the model. The map's building had been drawn through the model in Qualla's World. Recaptured and inspected all 12 shared frames: the model is unchanged and sits on its mapped outline as before."
   },
   "validation": {
     "schemas": [
@@ -311,5 +311,16 @@
       }
     },
     "previousImageryReview": null
-  }
+  },
+  "identicalModel": [
+    {
+      "acceptedOn": "2026-12-18",
+      "reviewedInputHash": "sha256:2243e38c4c3e6e18b3ee65accf05c9160052624ec430c136772c0d14f7ec9416",
+      "inputHash": "sha256:8a9f96d5776ea513c549625184015c08d89659a3c334eac521c9e30efe5d9ab4",
+      "sourceHash": "sha256:439586bfaabb9b6d815d98f16031cde06e2209f050e0383b905fd84ae4e8ad35",
+      "runtimeHash": "sha256:00dfd7f19118732da6493ff25ed6bc1dfb8e64e0ea1c1f84ee31e31b185b0654",
+      "assets": "assets-6a7d2e66b77b8fa0",
+      "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
+    }
+  ]
 }

@@ -504,6 +504,17 @@ function portal(face, h, d) {
     ],
     [0, 1, 0],
   );
+  // The plain back of the frame, which stands over the roof behind it.
+  face(
+    'roof',
+    [
+      P(-h.frameWidth / 2, 0.3, back),
+      P(h.frameWidth / 2, 0.3, back),
+      P(h.frameWidth / 2, h.top, back),
+      P(-h.frameWidth / 2, h.top, back),
+    ],
+    [-h.normal[0], 0, -h.normal[1]],
+  );
   if (d >= 1) {
     archBand(face, h, d, 0.6, 'trim', 0.08);
     for (const u of [-h.frameWidth / 2 + 0.65, h.frameWidth / 2 - 0.65])

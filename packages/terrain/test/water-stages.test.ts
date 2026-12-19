@@ -324,6 +324,35 @@ describe('createTerrainWaterStages', () => {
     expect(terrainWaterStageOf(east)).toEqual(terrainWaterStageOf(west));
   });
 
+  it('reads a lake at the level of the tile that asks, and at the finest once a nearer tile has', async () => {
+    const loads: TerrainPyramidTileAddress[] = [];
+    const features: TerrainPackageSemanticSource = {
+      async load(address) {
+        loads.push(address);
+        const tile = createEmptyTerrainSemanticTile();
+        const polygon = piece(address.x, address.z, address.level);
+        if (polygon)
+          tile.water = [{ id: 7, class: 'water', subclass: 'lake', polygons: [polygon] }];
+        return tile;
+      },
+    };
+    const stages = stagesFor(domed, features);
+    const coarse = async (): Promise<TerrainWaterStage | undefined> => {
+      const tile = await stages.source.load(
+        { level: LEVEL - 1, x: 1, z: 1 },
+        new AbortController().signal,
+      );
+      return terrainWaterStageOf(tile?.water[0]?.polygons?.[0] as TerrainSemanticPolygon);
+    };
+    // A distant tile: no finest tile is read for it, and the lake still stands at its shores.
+    expect((await coarse())?.level).toBeCloseTo(20, 3);
+    expect(loads.length).toBeGreaterThan(0);
+    expect(loads.every(({ level }) => level === LEVEL - 1)).toBe(true);
+    // Once a finest tile has staged the lake, the coarser tile beside it draws the same stage.
+    const near = terrainWaterStageOf(await stagedPolygon(stages, 3));
+    expect(await coarse()).toBe(near);
+  });
+
   it('reads the ground in fields the stream places in a frame of its own', async () => {
     // A lake the data holds at 12 m in land at 15 m. Read at the pyramid's positions, fields
     // placed three tiles south gave every lattice point the land along their north edge: 15 m.

@@ -1,6 +1,7 @@
 // The landmark document formats (molen/landmark@1, molen/landmark-catalog@1) and their reader.
 // Kept apart from schema registration, which quotes the shipped catalog as its example, so the
 // landmark library can validate documents without importing the catalog it is built from.
+import { parseIgnoringUnknownKeys } from '@bendyline/molen-schema';
 import { z } from 'zod';
 import type { LandmarkCatalogDoc, LandmarkDefinitions, LandmarkDoc } from './landmark-types';
 import { COLOR_RE, REL_PATH_RE } from './schema-common';
@@ -99,10 +100,10 @@ export async function resolveLandmarkCatalogDocuments(
   data: unknown,
   readDocument: (path: string) => Promise<unknown>,
 ): Promise<LandmarkDefinitions> {
-  const catalog = landmarkCatalogSchema.parse(data);
+  const catalog = parseIgnoringUnknownKeys(landmarkCatalogSchema, data);
   const result: Record<string, LandmarkDoc> = Object.create(null);
   for (const [key, path] of Object.entries(catalog.models)) {
-    const doc = landmarkSchema.parse(await readDocument(path));
+    const doc = parseIgnoringUnknownKeys(landmarkSchema, await readDocument(path));
     if (doc.id !== key)
       throw new Error(`Landmark catalog key ${key} does not match ${doc.id} in ${path}`);
     if (doc.generator === 'sign' && !key.startsWith('sign.'))

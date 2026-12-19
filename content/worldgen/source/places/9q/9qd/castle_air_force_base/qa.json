@@ -26,7 +26,7 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:0c08a587c0f672e22a7fd0df219812dfe5d1091623a6c1d70d0517767bea50d8",
+    "captureReportHash": "sha256:096096116597c202929fd6df4242855291d8a9264fa8c56ad64b1dc08b60d2e7",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -39,7 +39,7 @@
       "shots/shared/southern-support-campus.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Personally inspected all ten final current Earth shared-material frames after rebuilding runtime derivatives from the direct regional recipe. Four canonical plaster_lime/concrete_plain/metal_corrugated/metal_painted graphs resolve with metric UVs. Whole geographic footprint alignment, target-only bounded selection, adaptive clipping and disposal checks pass. Diagnostic flat stage sits below the lowest foundation and exposes some footings/blue cutouts; it verifies material and horizontal placement, not actual grade. Current original field is separately inspected. Runtime metadata permits64physical-volume cutouts:64largest footprints cut and20smaller buildings retain original ground; all84buildings remain modeled in every LOD."
+    "notes": "Personally inspected all ten final current Earth shared-material frames after rebuilding runtime derivatives from the direct regional recipe. Four canonical plaster_lime/concrete_plain/metal_corrugated/metal_painted graphs resolve with metric UVs. Whole geographic footprint alignment, target-only bounded selection, adaptive clipping and disposal checks pass. Diagnostic flat stage sits below the lowest foundation and exposes some footings/blue cutouts; it verifies material and horizontal placement, not actual grade. Current original field is separately inspected. Runtime metadata permits64physical-volume cutouts:64largest footprints cut and20smaller buildings retain original ground; all84buildings remain modeled in every LOD. Recaptured 2026-12-18 after a placement change; all 10 frames inspected again, no difference in the model."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -77,7 +77,7 @@
   "captureReportHash": "sha256:b8cd72602eae320707e25e6c40dac97bb755f3aa9e1e4c2a8bbd5882433b955a",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:57cf7c1cea1a237c1031a0f9ef5fd59f20ace024840f174d145f1ec5820882ec",
+    "placementHash": "sha256:27bc86065ceca4517c2c425d88417591b821ea0e3bce814b36180f51faeb64bb",
     "mapGeometryHash": "sha256:9d36493203409188607099938b2a63392113890f975b239162ba1587db2232f7",
     "terrain": {
       "path": "terrain-grid.json",
@@ -107,7 +107,7 @@
     },
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Canonical regional source/runtime places/9q/9qd/castle_air_force_base and individual9q/9qd/castle-air-force-base.json preview placement. Fixed anchor[-120.56771945,37.3724333],heading0,+Xeast/+Zsouth; each whole native building retains its own rotation and all579native controls roundtrip. Native airport way648328715 and former-base commercial ways299961665/299961666 supply membership only, never extruded parcels. Actual84whole building/tank ways plus control-tower node2238733597 supply physical geometry. Historical baseQ472049/current airportQ1962553 and all84building/site identities/aliases checked against every-state next1000candidate/collection reservation with no overlap. Original4096m129x129field/16641heights/25raw tiles frozen before geometry. Each fixed floor samples12moutside its native longest wall;floor range-3.3789..1.4926m,foundations1.2mbelow. Exact threshold and coarse unclassified current terrain contact unverified.64largest physical cutouts/20unmasked buildings are an explicit runtime-metadata limit, not omitted architecture. No automatic footprint replacement."
+    "notes": "Canonical regional source/runtime places/9q/9qd/castle_air_force_base and individual9q/9qd/castle-air-force-base.json preview placement. Fixed anchor[-120.56771945,37.3724333],heading0,+Xeast/+Zsouth; each whole native building retains its own rotation and all579native controls roundtrip. Native airport way648328715 and former-base commercial ways299961665/299961666 supply membership only, never extruded parcels. Actual84whole building/tank ways plus control-tower node2238733597 supply physical geometry. Historical baseQ472049/current airportQ1962553 and all84building/site identities/aliases checked against every-state next1000candidate/collection reservation with no overlap. Original4096m129x129field/16641heights/25raw tiles frozen before geometry. Each fixed floor samples12moutside its native longest wall;floor range-3.3789..1.4926m,foundations1.2mbelow. Exact threshold and coarse unclassified current terrain contact unverified.64largest physical cutouts/20unmasked buildings are an explicit runtime-metadata limit, not omitted architecture. No automatic footprint replacement. 2026-12-18 (Claude): placement change only: it now replaces the mapped building under the model. The map's building had been drawn through the model in Qualla's World. Recaptured and inspected all 10 shared frames: the model is unchanged and sits on its mapped outline as before."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -205,5 +205,16 @@
     "Base-wide runway/taxiway/apron/landscaping, display aircraft, detached outdoor museum, later prison and detached historical housing annexes are outside this architectural model. No interior or historic1982 snapshot claim.",
     "Current coarse unclassified DEM and per-building approach grades do not establish exact threshold/ground contact or precise floor levels. Original field, native frame, chosen floors and main sections remain unchanged after authoring.",
     "The existing renderer supports64 physical terrain openings per placement. The64 largest actual footprints receive cutouts;20 small structures retain the original field. All84 whole buildings remain in every LOD with unchanged floors and sections. No bridging of open campus space or fabricated site cutout."
+  ],
+  "identicalModel": [
+    {
+      "acceptedOn": "2026-12-18",
+      "reviewedInputHash": "sha256:232ddf7e815e158b1bd09643cb0b2442f5c0443a9bb8042a5016dd153ac85e40",
+      "inputHash": "sha256:740e57efd460c7adf83f5db32dbb13b1da9c9ebef7d7f0ecb681e4f04c32a074",
+      "sourceHash": "sha256:ef5de50dcbd03774e064bc48bcaefa506d0480e9539bb5dce59d2f811d1ac40b",
+      "runtimeHash": "sha256:10b6bcf638d4c19bf9c3028cbcae83432c16d3fe747fcb2294a77c584dcf6c67",
+      "assets": "assets-6a7d2e66b77b8fa0",
+      "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
+    }
   ]
 }

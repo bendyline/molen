@@ -1,4 +1,4 @@
-import { getSchema, registerSchema } from '@bendyline/molen-schema';
+import { getSchema, parseIgnoringUnknownKeys, registerSchema } from '@bendyline/molen-schema';
 import { z } from 'zod';
 
 export interface StructureShard {
@@ -62,7 +62,7 @@ const directorySchema = z
   });
 
 export function parseStructureDirectory(value: unknown): StructureDirectory {
-  return directorySchema.parse(value);
+  return parseIgnoringUnknownKeys(directorySchema, value);
 }
 
 export function registerStructureDirectorySchema(): void {

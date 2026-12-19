@@ -21,7 +21,9 @@ export async function loadRegionAtlas(
     options.signal !== undefined ? { signal: options.signal } : {},
   );
   if (!response.ok) throw new Error(`region atlas ${String(url)}: HTTP ${response.status}`);
-  const parsed = validateByKind('region-atlas' as never, await response.json());
+  const parsed = validateByKind('region-atlas' as never, await response.json(), {
+    unknownKeys: 'ignore',
+  });
   if (!parsed.ok) throw new Error(parsed.formatted);
   return parsed.value as RegionAtlasDoc;
 }

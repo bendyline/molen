@@ -3280,7 +3280,9 @@ function spillwayAbutments(o, c) {
   for (let i = 1; i < crest.length; i++) {
     const from = crest[i - 1];
     const to = crest[i];
-    Q(o, c, [pt(from, 14), pt(to, 14), pt(to, -154), pt(from, -154)], 'wall', C.wall, [0, 0, -1]);
+    // Both sides: without the reservoir's, the dam is open behind the chutes from upstream.
+    for (const side of [-1, 1])
+      Q(o, c, [pt(from, 14), pt(to, 14), pt(to, -154), pt(from, -154)], 'wall', C.wall, [0, 0, side]);
   }
   const [eastTop, eastToe] = rockFillEnd(wing);
   const exit = controls.spillway.exits[2];

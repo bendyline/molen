@@ -1,4 +1,9 @@
-import { getSchema, type JsonValue, registerSchema } from '@bendyline/molen-schema';
+import {
+  getSchema,
+  type JsonValue,
+  parseIgnoringUnknownKeys,
+  registerSchema,
+} from '@bendyline/molen-schema';
 import type { BoardMount } from '@bendyline/molen-worldgen/kernel';
 import { z } from 'zod';
 
@@ -323,7 +328,7 @@ const advertisersSchema: z.ZodType<AdvertisersDoc> = z.strictObject({
 
 /** Validate a signage document: every profile it names exists, and every phone and language. */
 export function validateSignage(data: unknown): SignageDoc {
-  const doc = signageSchema.parse(data);
+  const doc = parseIgnoringUnknownKeys(signageSchema, data);
   const known = (id: string, where: string): void => {
     if (!Object.hasOwn(doc.profiles, id))
       throw new Error(`Signage ${where} names unknown profile: ${id}`);
@@ -341,7 +346,7 @@ export function validateSignage(data: unknown): SignageDoc {
 
 /** Validate an advertisers document. */
 export function validateAdvertisers(data: unknown): AdvertisersDoc {
-  return advertisersSchema.parse(data);
+  return parseIgnoringUnknownKeys(advertisersSchema, data);
 }
 
 // Documentation examples only; the documents are content (the molen.earth pack).

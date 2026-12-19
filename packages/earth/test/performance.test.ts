@@ -24,6 +24,7 @@ import {
   earthTerrainBudget,
   earthTerrainCacheBudget,
   earthTerrainFades,
+  earthUpgradeCost,
   earthWorldgenCacheBytes,
 } from '../src/client/performance';
 
@@ -224,7 +225,7 @@ describe('earth device detail policy', () => {
         'posesPerFrame',
       ] as const)
         expect(tier.ambient[field], field).toBeGreaterThanOrEqual(previous.ambient[field]);
-      for (const field of ['detailedCarReach', 'curbCarReach'] as const)
+      for (const field of ['detailedCarReach', 'parkedCarReach', 'curbCarReach'] as const)
         expect(tier.ambient[field], field).toBeGreaterThanOrEqual(
           previous.ambient[field] as number,
         );
@@ -287,9 +288,35 @@ describe('earth device detail policy', () => {
       expect(earthFixedPreset(preset)).toBe(preset);
       expect(earthFixedObjectPixelError(preset)).toBe(2);
     }
-    expect(earthQualityLevel('ultra')).toBe(earthQualityLevel('high'));
     expect(earthFixedObjectPixelError('ultra')).toBe(earthPerformanceTier(5).objectPixelError);
     expect(earthFixedObjectPixelError('ultra')).toBeLessThan(earthFixedObjectPixelError('high'));
+  });
+
+  it('holds high between balanced and ultra in every budget', () => {
+    expect(earthQualityLevel('high')).toBe(4);
+    expect(earthQualityLevel('ultra')).toBe(5);
+    const [balanced, high, ultra] = (['balanced', 'high', 'ultra'] as const).map((quality) =>
+      earthFixedTerrainBudget(quality, terrainPyramidBudgetForQuality),
+    );
+    // High streams the ground adaptive quality draws at its High tier; Ultra the whole preset.
+    expect(high).toEqual(earthPerformanceTier(4).terrain);
+    expect(ultra).toEqual(terrainPyramidBudgetForQuality('high'));
+    for (const field of ['viewDistance', 'maxSelectedTiles'] as const) {
+      expect(high?.[field], field).toBeGreaterThan(balanced?.[field] as number);
+      expect(high?.[field], field).toBeLessThan(ultra?.[field] as number);
+    }
+    expect(high?.maxScreenSpaceError).toBeLessThan(balanced?.maxScreenSpaceError as number);
+    expect(high?.maxScreenSpaceError).toBeGreaterThan(ultra?.maxScreenSpaceError as number);
+    // Cars that can be boarded are drawn mesh by mesh: High reaches for them no farther than
+    // Balanced, though for traffic's merged ones it does.
+    const ambient = [3, 4, 5].map((level) => earthPerformanceTier(level).ambient);
+    for (const field of ['parkedCarReach', 'curbCarReach'] as const) {
+      expect(ambient[1]?.[field], field).toBe(ambient[0]?.[field]);
+      expect(ambient[2]?.[field], field).toBeGreaterThan(ambient[1]?.[field] as number);
+    }
+    expect(ambient[1]?.detailedCarReach).toBeGreaterThan(ambient[0]?.detailedCarReach as number);
+    // Built at the same preset, lit by the same shadows: what differs is how much, how far.
+    expect(earthFixedPreset('high')).toBe(earthFixedPreset('ultra'));
   });
 
   it('keeps cinema’s detail farther out than ultra’s, on the high preset', () => {
@@ -331,8 +358,15 @@ describe('earth device detail policy', () => {
     [0, 0, 1],
   ])('draws ultra at least as sharp as the presets at %sx%s DPR%s', (width, height, dpr) => {
     const tier = earthPerformanceTier(5);
-    for (const preset of ['economy', 'balanced', 'high'] as const)
-      expect(earthFixedPixelRatio(preset, width, height, dpr)).toBe(dpr);
+    for (const preset of ['economy', 'balanced', 'high'] as const) {
+      const ratio = earthFixedPixelRatio(preset, width, height, dpr);
+      // The device's own ratio, as far as High's pixel budget allows.
+      expect(ratio).toBeLessThanOrEqual(dpr);
+      expect(width * height * ratio * ratio).toBeLessThanOrEqual(
+        earthPerformanceTier(4).maxPixels + 0.00001,
+      );
+      if (width * height * dpr * dpr <= earthPerformanceTier(4).maxPixels) expect(ratio).toBe(dpr);
+    }
     const ultra = earthFixedPixelRatio('ultra', width, height, dpr);
     // Never below the device's ratio (a held Ultra tier would be, on large dense screens) ...
     expect(ultra).toBeGreaterThanOrEqual(dpr);
@@ -353,6 +387,13 @@ describe('earth device detail policy', () => {
     expect(earthFixedPixelRatio('ultra', 2560, 1440, 1.5)).toBe(1.5);
     for (const dpr of [0, -1, Number.NaN])
       expect(() => earthFixedPixelRatio('ultra', 1280, 720, dpr)).toThrow();
+  });
+
+  it('draws high at a 1440p screen’s own pixels and no more of a 4K one’s', () => {
+    expect(earthFixedPixelRatio('high', 2560, 1440, 1)).toBe(1);
+    const uhd = earthFixedPixelRatio('high', 2560, 1440, 1.5);
+    expect(uhd).toBeCloseTo(1, 2);
+    expect(earthFixedPixelRatio('ultra', 2560, 1440, 1.5)).toBe(1.5);
   });
 });
 
@@ -476,6 +517,51 @@ describe('earth memory guard', () => {
     expect(guard.sample(0, 9)).toBe(false);
     expect(guard.sample(Number.NaN, 9)).toBe(false);
     expect(guard.sample(16, Number.NaN)).toBe(false);
+  });
+});
+
+describe('earth automatic quality ceiling', () => {
+  const view = { width: 1707, height: 1067, deviceRatio: 1.5, maxPixelRatio: 2 };
+
+  it('lets a desktop earn High, and neither a touch device nor the low-memory profile', () => {
+    const real = Object.getOwnPropertyDescriptor(globalThis, 'matchMedia');
+    const touch = (matches: boolean) =>
+      Object.defineProperty(globalThis, 'matchMedia', {
+        configurable: true,
+        value: () => ({ matches }),
+      });
+    try {
+      touch(false);
+      expect(earthRenderProfile({ lowMemory: false }).qualityCeiling).toBe(4);
+      // It starts at Balanced all the same, and a host's own ceiling wins.
+      expect(earthRenderProfile({ lowMemory: false }).initialLevel).toBeLessThanOrEqual(3);
+      expect(earthRenderProfile({ lowMemory: false, maxQualityLevel: 3 }).qualityCeiling).toBe(3);
+      touch(true);
+      expect(earthRenderProfile({ lowMemory: false }).qualityCeiling).toBe(3);
+      expect(earthRenderProfile({ lowMemory: true }).qualityCeiling).toBe(2);
+    } finally {
+      if (real) Object.defineProperty(globalThis, 'matchMedia', real);
+      else Reflect.deleteProperty(globalThis, 'matchMedia');
+    }
+  });
+
+  it('predicts the step to High from the pixels it would add, where it costs more', () => {
+    // Below Balanced a step is small enough to probe.
+    for (const level of [0, 1, 2]) expect(earthUpgradeCost(level, view, 0)).toBeUndefined();
+    const laptop = earthUpgradeCost(3, view, 0.3);
+    const small = earthUpgradeCost(3, { ...view, width: 1280, height: 720, deviceRatio: 1 }, 0.3);
+    expect(laptop?.gpu).toBeGreaterThan(small?.gpu as number);
+    expect(small?.gpu).toBeGreaterThan(1);
+    expect(laptop?.cpu).toBeGreaterThan(1);
+    // A host that caps the ratio below both levels' adds no pixels.
+    expect(earthUpgradeCost(3, { ...view, maxPixelRatio: 0.5 }, 0.3)?.gpu).toBeCloseTo(
+      small?.gpu as number,
+    );
+  });
+
+  it('does not step up where the ground would outgrow the memory budget', () => {
+    expect(earthUpgradeCost(3, view, 0.9)?.gpu).toBe(Number.POSITIVE_INFINITY);
+    expect(earthUpgradeCost(2, view, 0.9)).toBeUndefined();
   });
 });
 

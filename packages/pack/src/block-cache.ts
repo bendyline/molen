@@ -135,7 +135,11 @@ export interface CachedArchive {
 }
 
 export interface BlockCacheOptions {
-  /** Block size in bytes (default 64 KiB). */
+  /**
+   * Block size in bytes (default 64 KiB). Smaller blocks fetch less that nobody asked for, in more
+   * requests and more store records, each of which costs the page's thread. Blocks are stored by
+   * index, so a store belongs to one size.
+   */
   blockBytes?: number;
   /** In-memory tier (default 32 MiB). */
   memoryBytes?: number;
@@ -193,6 +197,8 @@ export interface BlockCache {
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+/** Buffered writes go to the store at once past this many bytes, whatever size blocks are. */
+const FLUSH_BYTES = 4 * 1024 * 1024;
 
 /** Recency bias per priority: added to a block's last-used time to order eviction. */
 export const PRIORITY_BIAS_MS: Readonly<Record<ArchivePriority, number>> = {
@@ -477,7 +483,7 @@ export function createBlockCache(
     const k = blockKey(state.key, index);
     pending.set(k, { state, index, bytes });
     lastTouch.set(k, now());
-    scheduleFlush(pending.size >= 64 ? 0 : flushDelay);
+    scheduleFlush(pending.size * B >= FLUSH_BYTES ? 0 : flushDelay);
   };
 
   const info = (state: ArchiveState): StoredArchiveInfo => ({

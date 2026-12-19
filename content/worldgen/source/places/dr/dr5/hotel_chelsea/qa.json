@@ -25,7 +25,7 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:618653a9e515b9680e608f89f429830c9e206e180d87ec1bc687b3afe158536f",
+    "captureReportHash": "sha256:79cf806cc03f2f492eb5d067a2f9a0357c523fc727392e3e94bd93c143afbd3e",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -37,7 +37,7 @@
       "shots/shared/oval-letter.png",
       "shots/shared/placement.png"
     ],
-    "notes": "All nine unchanged shared-material views inspected, including mapped overlay and sign details. Brick, slate, stone and iron hierarchy is coherent; native placement and source-ground hashes remain exact.",
+    "notes": "All nine unchanged shared-material views inspected, including mapped overlay and sign details. Brick, slate, stone and iron hierarchy is coherent; native placement and source-ground hashes remain exact. Recaptured 2026-12-18 after a placement change; all 9 frames inspected again, no difference in the model.",
     "materialGraphs": {
       "matgraph:molen.worldgen.material.brick": {
         "path": "materials/brick.matgraph.json",
@@ -87,7 +87,7 @@
   },
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:ea8b52cb5f5f09ae109b0263f3487db16b418528b0c701dd35d2e3ca4fe4b173",
+    "placementHash": "sha256:6f8b3ae97ec23bbcf518a3bed198c995bbea1922b0c48eecfbf2af6282d901d3",
     "mapGeometryHash": "sha256:a669b1d5f5915929a7d609e0a357b607034170b30cef8f5b7e286dd7f7778a00",
     "terrain": {
       "path": "terrain-grid.json",
@@ -102,7 +102,7 @@
       ],
       "maxPngEncodingErrorMeters": 0.0000305774688715843
     },
-    "notes": "Original mapped hotel shell, sidewalk datum, placement and original frame/three terrain files retained byte-identical. No new foundations or terrain fitting. The sign-detail work does not establish surveyed sign dimensions or exact contact with another host DEM."
+    "notes": "Original mapped hotel shell, sidewalk datum, placement and original frame/three terrain files retained byte-identical. No new foundations or terrain fitting. The sign-detail work does not establish surveyed sign dimensions or exact contact with another host DEM. 2026-12-18 (Claude): placement change only: it now replaces the mapped building under the model. The map's building had been drawn through the model in Qualla's World. Recaptured and inspected all 9 shared frames: the model is unchanged and sits on its mapped outline as before."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -498,5 +498,16 @@
   "validation": {
     "completed": true,
     "storyAnnotation": true
-  }
+  },
+  "identicalModel": [
+    {
+      "acceptedOn": "2026-12-18",
+      "reviewedInputHash": "sha256:bee32d064729ebf5196ffb96671b77e495d5a55564fffeec0afdd0a8e69fc21d",
+      "inputHash": "sha256:797a4152cc44fa32e2af49df75c8b1c0afc2ebbe219ae6377edd99d37cef618f",
+      "sourceHash": "sha256:6ad9f38f279a2a7d4c8e60dd1ae2177a188b2e95ecc4b008f4b8f353f78cd3bf",
+      "runtimeHash": "sha256:4dac0d49a264b88c7e2834128eed6c3418cd1e73f092f509979191b0be662120",
+      "assets": "assets-6a7d2e66b77b8fa0",
+      "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
+    }
+  ]
 }

@@ -25,7 +25,7 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:a44632efc84b8f8da46e8a85aac5a4d0183823ee9a6e8bf314ada2d2fc9e4ee9",
+    "captureReportHash": "sha256:99a85fbe3b8c06f34ed28dc4d72711b589a010f2f77a31313d656e31769a9e51",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -37,7 +37,7 @@
       "shots/shared/textile-profile.png",
       "shots/shared/placement.png"
     ],
-    "notes": "All nine current shared-material views inspected, including masonry closeups and mapped overlay. New physical ribs bind to shared concrete; membrane and copper remain distinct. No isolated copper cubes protrude through tower faces. Original placement transform/hash and unload pass. Flat shared fixture establishes material and transform behavior; portable/native-ground views carry source context.",
+    "notes": "All nine current shared-material views inspected, including masonry closeups and mapped overlay. New physical ribs bind to shared concrete; membrane and copper remain distinct. No isolated copper cubes protrude through tower faces. Original placement transform/hash and unload pass. Flat shared fixture establishes material and transform behavior; portable/native-ground views carry source context. Recaptured 2026-12-18 after a placement change; all 9 frames inspected again, no difference in the model.",
     "materialGraphs": {
       "matgraph:molen.worldgen.material.concrete_plain": {
         "path": "materials/concrete_plain.matgraph.json",
@@ -87,7 +87,7 @@
   },
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:befa295381b88f90dc11973859b9b64d6f6220db39a5db2587f0c0b2e8225ba4",
+    "placementHash": "sha256:d1ccd4203b540c0bc8909ee2eca34e7697105cca24270ea3be5e62615631cdb5",
     "mapGeometryHash": "sha256:53419d3da019a7ab4bb86360d55b5e7ec51f5c549fdf50f47c954f772e87d27b",
     "terrain": {
       "path": "terrain-grid.json",
@@ -102,7 +102,7 @@
       ],
       "maxPngEncodingErrorMeters": 0.00006891040800383053
     },
-    "notes": "Original anchor[-112.0229,33.5234],heading-0.2984988781512775,+X east-southeast/+Z south-southwest retained. Original clipped mapped envelope, canopy and foundation retained; map and all three terrain files byte-identical. Original Terrarium datum379.5739m at south entrance[-19.5,60] retained; original relative footprint terrain range about0.006..2.748m and foundation down to-1m unchanged. No height fitting or new pads. Other host DEMs and exact survey levels remain outside this bounded construction review."
+    "notes": "Original anchor[-112.0229,33.5234],heading-0.2984988781512775,+X east-southeast/+Z south-southwest retained. Original clipped mapped envelope, canopy and foundation retained; map and all three terrain files byte-identical. Original Terrarium datum379.5739m at south entrance[-19.5,60] retained; original relative footprint terrain range about0.006..2.748m and foundation down to-1m unchanged. No height fitting or new pads. Other host DEMs and exact survey levels remain outside this bounded construction review. 2026-12-18 (Claude): placement change only: its buildingCutout now takes only the model's own ground from the mapped building. The map's building had been drawn through the model in Qualla's World. Recaptured and inspected all 9 shared frames: the model is unchanged and sits on its mapped outline as before."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -2104,5 +2104,16 @@
       "writtenArticles": 1,
       "repeatChanges": 0
     }
-  }
+  },
+  "identicalModel": [
+    {
+      "acceptedOn": "2026-12-18",
+      "reviewedInputHash": "sha256:9ccc91ff967887b7cfe8373b3d4dce5f2af03bd901be764ffbf57d62a9cb2977",
+      "inputHash": "sha256:00950529b2e5fbdac55047693366f26c89243cb4751f46a592f06f0fdc46dbfa",
+      "sourceHash": "sha256:bfc4538ee4e32f086f83264498854e0a63fc3ddb285038ea806fb6680ca367ad",
+      "runtimeHash": "sha256:3e2909c6ae2308813880ec815af398e368db117f8e3aeb76b58e5951e83fa383",
+      "assets": "assets-6a7d2e66b77b8fa0",
+      "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
+    }
+  ]
 }

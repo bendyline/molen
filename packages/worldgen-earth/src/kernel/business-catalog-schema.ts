@@ -1,4 +1,9 @@
-import { getSchema, type JsonValue, registerSchema } from '@bendyline/molen-schema';
+import {
+  getSchema,
+  type JsonValue,
+  parseIgnoringUnknownKeys,
+  registerSchema,
+} from '@bendyline/molen-schema';
 import type { LandmarkDefinitions } from '@bendyline/molen-worldgen/kernel';
 import { z } from 'zod';
 
@@ -72,7 +77,7 @@ export function validateBusinessCatalogDocuments(
   data: unknown,
   definitions: LandmarkDefinitions,
 ): BusinessCatalogDoc {
-  const doc = businessCatalogSchema.parse(data);
+  const doc = parseIgnoringUnknownKeys(businessCatalogSchema, data);
   const ids = new Set<string>(),
     brandIds = new Set<string>(),
     kinds = new Set<string>(),

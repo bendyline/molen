@@ -194,5 +194,16 @@
       "repair": "Three constructions faced inward: the sides of every block() (dark parapet copings, cupola cornices, window sills and cupola louvers; trim and shingle_cedar), the side faces of the Mission parapet (plaster_lime trim), and the plaster walls closing the hip-roof sections down to the eaves where they meet the outline and both courtyards. Root cause in structure-fort-worth-livestock-exchange.mjs: block() and mission() passed each quad's own normal as its facing hint, and that vertex order faces into the solid whenever the front lies ahead of the back; roof() hinted its closing walls with frame(a, b).n, which points into the counter-clockwise earcut cell. Fix: a new outward() helper gives block and parapet sides the in-plane normal out of their ring (sign from the ring's signed area), and the closing walls take frame normal negated by the cell's signed area. Same polygons, positions and materials; only facing changed.",
       "evidence": "Inside-out faces found by a software depth-raster see-through scan of every runtime GLB (back faces of single-sided opaque materials nearest the viewer from above-horizon views). Same polygons with corrected facing; a non-planar quad may split along its other diagonal. Rescan of source and all four runtime LODs is clean. Portable, shared-surface and medium-fi frames were recaptured from the repaired model and inspected; the existing review statuses and notes are retained. Still bound to the previous model: runtimeLodReview level hashes describe the previous runtime LODs (the medium-fi recapture covers the repaired ones)."
     }
-  }
+  },
+  "identicalModel": [
+    {
+      "acceptedOn": "2026-12-18",
+      "reviewedInputHash": "sha256:9e5e15279752fa3595adaf05f6c0c878486c3fbaea760d3a42f56fe0a7fc3046",
+      "inputHash": "sha256:0ffe9f2bf29a5bbdbd85490cbeb716e1608f5903fa2dbd3da9543493e1f4cdf3",
+      "sourceHash": "sha256:b97b4f1e9e633f51e4734a21c6333c0ee0cf0ce8cdce802c7b085cd8f07ee2b4",
+      "runtimeHash": "sha256:4853a924c3fd9fc981af7c433e77e0bb5c75a417348b766beb65a6fd021fa3d0",
+      "assets": "assets-6a7d2e66b77b8fa0",
+      "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
+    }
+  ]
 }

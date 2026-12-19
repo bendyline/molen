@@ -20,10 +20,12 @@ import { markUploadOnly } from './three/upload-release';
 import { drawGlassInOnePass } from './vehicle-glass';
 import { createVehicleLampVisual, type VehicleLamps } from './vehicle-lamps';
 
+export { isGlass } from './vehicle-glass';
 export {
   BRAKE_LAMP_GLOW,
   createVehicleLampVisual,
   HEADLIGHTS_LIT,
+  isVehicleLampMesh,
   REAR_OPTICS,
   TAIL_LAMP_GLOW,
   type VehicleLamps,

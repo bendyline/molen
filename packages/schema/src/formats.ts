@@ -39,6 +39,7 @@ import type {
   SceneManifest,
   TypesDoc,
 } from './types';
+import { safeParseIgnoringUnknownKeys } from './unknown-keys';
 import { nearest, zodErrorToIssues } from './zod-issues';
 
 // Schemas are module-internal: the exported API contract is the hand-written interfaces in
@@ -1514,6 +1515,29 @@ export interface ValidateOptions extends ComponentValidateOptions {
   types?: ResolvedTypes;
   /** Label used in the formatted error header, e.g. 'scene "arena"'. */
   label?: string;
+  /**
+   * What a key this version's schema does not know does to the document (default `'reject'`).
+   *
+   * `'reject'` fails it: what authoring, `molen validate` and pack builds need, so a typo is an
+   * error with a did-you-mean. `'ignore'` is for reading built content a newer molen may have
+   * written, such as a content pack served to an engine older than its builder: each unknown key
+   * is left out of the value, and reported as a notice with code `ignored_unknown_key`. Inside
+   * component data, which is passed through as written, an unknown field is kept and reported the
+   * same way. Anything else still fails, a value this version does not know included.
+   */
+  unknownKeys?: 'reject' | 'ignore';
+}
+
+/** The notice for a key `unknownKeys: 'ignore'` left out (or, in component data, kept). */
+function ignoredKeyNotice(path: string, docsRef?: string): ValidationIssue {
+  return {
+    path,
+    code: 'ignored_unknown_key',
+    message: 'unknown key ignored (written by a newer molen, or a typo)',
+    hint: 'a newer @bendyline/molen-* reads it; check the spelling if this content is yours',
+    ...(docsRef !== undefined ? { docsRef } : {}),
+    severity: 'notice',
+  };
 }
 
 /**
@@ -1635,13 +1659,19 @@ export function validateByKind(
       ? getLegacySchema(kind, docFormat)
       : undefined;
   const activeZod = legacy?.zod ?? entry.zod;
+  const ignoring = opts?.unknownKeys === 'ignore';
+  const ignored: string[] = [];
+  const parse = (schema: z.ZodType, input: unknown) =>
+    ignoring
+      ? safeParseIgnoringUnknownKeys(schema, input, (pointer) => ignored.push(pointer))
+      : schema.safeParse(input);
 
-  const result = activeZod.safeParse(data);
+  const result = parse(activeZod, data);
   if (result.success) {
     let value: unknown = result.data;
     if (legacy !== undefined) {
       const upgraded = legacy.upgrade(result.data);
-      const current = entry.zod.safeParse(upgraded);
+      const current = parse(entry.zod, upgraded);
       if (!current.success) {
         const issues = zodErrorToIssues(current.error, upgraded, entry.zod);
         if (entry.meta.docsRef !== undefined) {
@@ -1663,8 +1693,17 @@ export function validateByKind(
       ...collectComponentIssues(kind, value, { ...opts, registry: scoped.registry }),
       ...(entry.meta.validate?.(value) ?? []),
     ];
-    const problems = blockingIssues(all);
-    const notices = noticeIssues(all);
+    // Unknown fields inside component data stay in it (it is passed through as written): with
+    // `unknownKeys: 'ignore'` they are reported, not blocking.
+    const kept = ignoring
+      ? all.filter((issue) => issue.code === 'unrecognized_keys' && issue.severity !== 'notice')
+      : [];
+    const problems = blockingIssues(all).filter((issue) => !kept.includes(issue));
+    const notices = [
+      ...noticeIssues(all),
+      ...ignored.map((pointer) => ignoredKeyNotice(pointer, entry.meta.docsRef)),
+      ...kept.map((issue) => ignoredKeyNotice(issue.path, issue.docsRef ?? entry.meta.docsRef)),
+    ];
     if (legacy !== undefined) {
       notices.push({
         path: '/format',

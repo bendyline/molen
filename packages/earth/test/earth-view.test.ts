@@ -13,7 +13,7 @@ import {
 import { mapOverridePoint } from '@bendyline/molen-worldgen-earth/kernel';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { EarthContent } from '../src/client/content';
-import type { EarthFrame } from '../src/client/earth-view';
+import type { EarthFrame, EarthViewOptions } from '../src/client/earth-view';
 import {
   EARTH_OVERRIDE_FEATURES,
   type EarthOverride,
@@ -40,6 +40,8 @@ const viewerState = vi.hoisted(() => ({
   lensShift: [0, 0] as [number, number],
   /** Every reflection subject the view handed the renderer, frame by frame. */
   reflectionSubjects: [] as unknown[],
+  /** What the GPU timer measures each frame, ms; undefined: no GPU timing, as in WebKit. */
+  gpuMs: undefined as number | undefined,
 }));
 
 vi.mock('@bendyline/molen-client', async (importOriginal) => {
@@ -70,6 +72,15 @@ vi.mock('@bendyline/molen-client', async (importOriginal) => {
           viewerState.fov = fov;
         },
         setPixelRatio: () => {},
+        createGpuTimer: () =>
+          viewerState.gpuMs === undefined
+            ? undefined
+            : {
+                begin: () => true,
+                end: () => {},
+                poll: () => viewerState.gpuMs,
+                dispose: () => {},
+              },
         setLensShift: (x: number, y: number) => {
           viewerState.lensShift = [x, y];
         },
@@ -163,6 +174,7 @@ beforeEach(() => {
   viewerState.disposed = 0;
   viewerState.frames = 0;
   viewerState.reflectionSubjects = [];
+  viewerState.gpuMs = undefined;
   vi.stubGlobal('window', Object.assign(new EventTarget(), { devicePixelRatio: 1 }));
   vi.stubGlobal(
     'document',
@@ -373,6 +385,77 @@ describe('mountEarthView', () => {
     expect(view.readiness()).toMatchObject({ ready: false, viewer: false });
   });
 
+  it('draws only now and then while its host covers it, and finishes the ground all the same', async () => {
+    const canvas = fakeCanvas();
+    const view = await mountEarthView({
+      canvas: canvas as unknown as HTMLCanvasElement,
+      terrain: earth,
+      archives: { elevation: archive },
+      camera: { latitude: 47.6, longitude: -122.33, range: 2_000, pitch: 0.6 },
+      style: { sky: false },
+      covered: { radius: 5_000 },
+    });
+    await pump(20);
+    await settle(view);
+    const before = viewerState.frames;
+    // 800 ms of 16 ms frames, at four drawn a second.
+    await pump(50);
+    expect(viewerState.frames - before).toBeGreaterThanOrEqual(3);
+    expect(viewerState.frames - before).toBeLessThanOrEqual(4);
+    expect(view.readiness({ radius: 5_000 }).ready).toBe(true);
+    view.setCovered(undefined);
+    const uncovered = viewerState.frames;
+    await pump(10);
+    expect(viewerState.frames - uncovered).toBe(10);
+    // Covered again, for a place it is sent to.
+    view.setCovered({});
+    await pump(5);
+    expect(viewerState.frames - uncovered).toBeLessThanOrEqual(11);
+    expect(() => view.setCovered({ radius: -1 })).toThrow(/covered radius/);
+    view.dispose();
+    expect(() => view.setCovered(undefined)).not.toThrow();
+  });
+
+  it('gives an orbiting view at rest more tiles where memory is short, while it has room', async () => {
+    // Deep enough that the lowest level's 16 tiles, not the world's finest level, bound the view.
+    const terrain = { ...earth, tileMatrix: { ...earth.tileMatrix, maxLevel: 15 } };
+    const shown = async (options: Partial<EarthViewOptions>) => {
+      const view = await mountEarthView({
+        canvas: fakeCanvas() as unknown as HTMLCanvasElement,
+        terrain,
+        archives: { elevation: archive },
+        camera: { latitude: 47.6, longitude: -122.33, range: 2_000, pitch: 0.6 },
+        style: { sky: false },
+        lowMemory: true,
+        maxQualityLevel: 0,
+        ...options,
+      });
+      for (let i = 0; i < 6; i++) {
+        await pumpFor(1_000, 50);
+        await settle(view);
+      }
+      const tiles = view.stats().displayedTiles;
+      expect(view.stats().qualityLevel).toBe(0);
+      return { view, tiles };
+    };
+    const { view, tiles } = await shown({});
+    expect(tiles).toBeGreaterThan(16);
+    expect(tiles).toBeLessThanOrEqual(24);
+    // On foot the lowest level's own count holds again.
+    expect(view.setMode('walk')).toBe(true);
+    await pumpFor(2_000, 50);
+    await settle(view);
+    expect(view.walker.ready).toBe(true);
+    expect(view.stats().displayedTiles).toBeLessThanOrEqual(16);
+    view.dispose();
+    // As it does with nobody looking yet, and with no memory to spare.
+    for (const options of [{ covered: {} }, { memoryBudget: 4_096 }]) {
+      const held = await shown(options);
+      expect(held.tiles).toBeLessThanOrEqual(16);
+      held.view.dispose();
+    }
+  }, 60_000);
+
   it('lets go of its streamed terrain on dispose, even while the host keeps the handle', async () => {
     // A host often keeps a disposed handle (a stale closure, a dev tool): its tiles must not stay.
     const { view } = await mount();
@@ -474,6 +557,70 @@ describe('mountEarthView', () => {
     expect(view.stats().qualityReason).toBeUndefined();
     expect(errors).toEqual([]);
     view.dispose();
+  });
+
+  it.each([
+    // A graphics card with room for High's pixels and ground, one that only keeps up at Balanced,
+    // and a browser that cannot say.
+    ['a fast graphics card', 4, 4],
+    ['one that just keeps up', 12, 3],
+    ['no GPU timing', undefined, 3],
+  ] as const)(
+    'lets %s decide between Balanced and High',
+    { timeout: 120_000 },
+    async (_name, gpuMs, level) => {
+      viewerState.gpuMs = gpuMs;
+      clock = performance.now();
+      const { view, errors } = await mount();
+      await pump(20);
+      await settle(view);
+      expect(view.stats().qualityLevel).toBe(3);
+      await pumpFor(30_000, 16);
+      expect(view.stats()).toMatchObject({
+        qualityLevel: level,
+        worldQualityLevel: level,
+        qualityCalibrating: false,
+      });
+      // Steady frames from here raise it no further: Ultra is only ever chosen by hand.
+      await pumpFor(25_000, 16);
+      expect(view.stats().qualityLevel).toBe(level);
+      expect(errors).toEqual([]);
+      view.dispose();
+    },
+  );
+
+  it('does not take the rebuild a step up starts for what the level costs', {
+    timeout: 120_000,
+  }, async () => {
+    viewerState.gpuMs = 4;
+    clock = performance.now();
+    const { view, errors } = await mount();
+    await pump(20);
+    await settle(view);
+    for (let i = 0; i < 30 && view.stats().qualityLevel === 3; i++) await pumpFor(500, 16);
+    expect(view.stats().qualityLevel).toBe(4);
+    // Seconds of slow frames while its tiles are built, then the level's own.
+    await pumpFor(2_800, 50);
+    expect(view.stats().qualityLevel).toBe(4);
+    await pumpFor(16_000, 16);
+    expect(view.stats()).toMatchObject({
+      qualityLevel: 4,
+      worldQualityLevel: 4,
+      qualityCalibrating: false,
+    });
+    expect(errors).toEqual([]);
+    view.dispose();
+
+    // Slow frames that go on once it is built are the level's: back down, and kept there.
+    clock = performance.now();
+    const slow = await mount();
+    await pump(20);
+    await settle(slow.view);
+    for (let i = 0; i < 30 && slow.view.stats().qualityLevel === 3; i++) await pumpFor(500, 16);
+    expect(slow.view.stats().qualityLevel).toBe(4);
+    for (let i = 0; i < 30 && slow.view.stats().qualityLevel === 4; i++) await pumpFor(500, 50);
+    expect(slow.view.stats()).toMatchObject({ qualityLevel: 3, worldQualityLevel: 3 });
+    slow.view.dispose();
   });
 
   it('lowers what the view is drawn at for slow frames at the beginning, never the world', {
@@ -2599,6 +2746,42 @@ describe('mountEarthView overrides', () => {
     await view.overrides.whenApplied();
     await pump(10);
     expect(feet()[1]).toBeCloseTo(z, 3);
+    view.dispose();
+  });
+
+  it('stands a walker asked for in the middle of a wide building outside it, facing it', async () => {
+    const { BoxGeometry, Mesh } = await import('three');
+    const { view, errors } = await mountOverrides();
+    await pump(10);
+    const [x0, z0] = view.toWorld(HOME.latitude, HOME.longitude);
+    // A station hall, 160 m by 60 and 20 high, on the test world's ground at 100 m: the open ground
+    // nearest its middle is farther off than the search around the spot reaches.
+    const hall = new Mesh(new BoxGeometry(160, 20, 60));
+    hall.position.set(x0, 110, z0);
+    type Node = { name: string; add(child: unknown): void; traverse(f: (o: Node) => void): void };
+    const world: Node[] = [];
+    (viewerState.scene?.deref() as unknown as Node).traverse((object) => {
+      if (object.name.startsWith('terrain-pyramid:')) world.push(object);
+    });
+    expect(world).toHaveLength(1);
+    world[0]?.add(hall);
+    // Facing north, so the first place to look is south of it.
+    expect(view.setMode('walk', { at: { ...HOME, heading: 0 } })).toBe(true);
+    await pump(10);
+    expect(view.walker.ready).toBe(false);
+    for (let i = 0; i < 200 && !view.walker.ready; i++) await pump(1);
+    expect(view.walker.ready).toBe(true);
+    const pose = view.walker.pose();
+    if (pose === undefined) throw new Error('not walking');
+    const [x, z] = view.toWorld(pose.latitude, pose.longitude);
+    // South is +Z: past the long wall, 30 m off, and no farther than it has to be.
+    expect(z - z0).toBeGreaterThan(30);
+    expect(z - z0).toBeLessThan(50);
+    expect(Math.abs(x - x0)).toBeLessThan(12);
+    // On the ground, not the roof, with the hall ahead.
+    expect(pose.altitude).toBeCloseTo(100, 0);
+    expect(Math.cos(pose.heading)).toBeGreaterThan(0.9);
+    expect(errors).toEqual([]);
     view.dispose();
   });
 });

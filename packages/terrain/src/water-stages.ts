@@ -24,6 +24,10 @@
  *   of 2 m or less between its quartiles). Where it is not, no lake stands above its own shore:
  *   the level is at most the lowest tenth of the dry ground around it, read four elevation cells
  *   out (past what a fill spills over the mapped shore).
+ * - A tile coarser than the finest feature tiles takes the level worked out at the finest where a
+ *   nearer tile has asked, and otherwise walks the body at its own level: what it needs is mostly
+ *   on screen beside it, where the finest tiles of a lake across the view are ground nothing would
+ *   draw. A lake the data holds flat reads the same either way.
  * - At or below the sea's level it is the sea's, unless its shores lie below the sea as well (a
  *   basin like the Dead Sea's, the Caspian's or the Salton Sea's), which keeps its own.
  *
@@ -356,6 +360,8 @@ const MAX_BODY_TILES = 9;
  * own piece: a distant view would otherwise read tiles it never shows.
  */
 const COARSE_GAP = 2;
+/** Bodies remembered for one feature id (a map can give a chain of lakes one id). */
+const WHOLE_BODIES = 8;
 /** Lattice points across a body's larger side. */
 const LATTICE = 48;
 /** A pond within one tile narrower than this many finest-level elevation cells is left be. */
@@ -363,12 +369,18 @@ const MIN_BODY_CELLS = 4;
 
 const NEVER = new AbortController().signal;
 
-function remember<T>(cache: Map<string, T>, key: string, value: T, limit: number): T {
+function remember<K, T>(cache: Map<K, T>, key: K, value: T, limit: number): T {
   cache.delete(key);
   cache.set(key, value);
-  while (cache.size > limit) cache.delete(cache.keys().next().value as string);
+  while (cache.size > limit) cache.delete(cache.keys().next().value as K);
   return value;
 }
+
+/** Whether a polygon holds `point`. */
+const holds =
+  (point: readonly [number, number]) =>
+  (polygon: WorldPolygon): boolean =>
+    containsPoint(polygon, point[0], point[1]);
 
 function toWorld(
   polygon: TerrainSemanticPolygon,
@@ -647,6 +659,15 @@ interface Body {
   bounds: [number, number, number, number];
 }
 
+/** A body whose ground is a fill, for the caps road grading reads its ground under. */
+interface FilledBody {
+  stage: TerrainWaterStage;
+  polygons: WorldPolygon[];
+  bounds: readonly number[];
+  /** Read by a tile coarser than the finest, as this feature: gives way to the finest reading. */
+  coarse?: string | number;
+}
+
 /** Share one water staging between the feature tiles and the terrain stream. */
 export function createTerrainWaterStages(options: TerrainWaterStagesOptions): TerrainWaterStages {
   const { pyramid, sourceMinLevel, sourceMaxLevel, seaLevel } = options;
@@ -671,11 +692,13 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
   const fields = new Map<string, Promise<Heightfield | undefined>>();
   /** Levels of whole bodies, by feature, the level they were read at, and outline. */
   const levels = new Map<string, Promise<TerrainWaterStage | undefined>>();
-  /** Filled bodies staged whole, for road grading's ground (`correctReferenceGround`). */
-  const filled = new Map<
-    string,
-    { stage: TerrainWaterStage; polygons: WorldPolygon[]; bounds: readonly number[] }
+  /** Bodies staged from the finest feature tiles, by feature, for the coarser tiles beside them. */
+  const wholeBodies = new Map<
+    string | number,
+    { body: Body; stage: Promise<TerrainWaterStage | undefined> }[]
   >();
+  /** Filled bodies staged whole, for road grading's ground (`correctReferenceGround`). */
+  const filled = new Map<string, FilledBody>();
   const staged = new WeakMap<TerrainSemanticTile, Promise<void>>();
   /** The finest elevation cell, in world units: the smallest thing levels are read at. */
   const finestCell = terrainPyramidTileSize(pyramid, sourceMaxLevel) / 256;
@@ -716,15 +739,20 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
     };
   };
   /** A filled body staged: the caps near it, and near any it pushes out, are worked out again. */
-  const fill = (
-    key: string,
-    body: { stage: TerrainWaterStage; polygons: WorldPolygon[]; bounds: readonly number[] },
-  ): void => {
+  const fill = (key: string, body: FilledBody): void => {
     const gone = [filled.get(key), body];
     filled.delete(key);
+    // The finest tiles' outline takes over from the rougher one a distant tile read the body by.
+    if (body.coarse === undefined)
+      for (const [other, rough] of filled) {
+        if (rough.coarse === undefined || !key.startsWith(`${rough.coarse}@`)) continue;
+        if (!boundsTouch(rough.bounds, body.bounds, 0)) continue;
+        filled.delete(other);
+        gone.push(rough);
+      }
     filled.set(key, body);
     while (filled.size > kept(64)) {
-      const [oldest, value] = filled.entries().next().value as [string, (typeof gone)[number]];
+      const [oldest, value] = filled.entries().next().value as [string, FilledBody];
       filled.delete(oldest);
       gone.push(value);
     }
@@ -987,11 +1015,22 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
     // A tile far coarser than the feature tiles' finest reads its own piece: walking the body
     // there would read tiles a distant view never shows.
     if (id === undefined || address.level < sourceMaxLevel - COARSE_GAP) return own();
-    // The body as the finest feature tiles have it, or a level up while it spans too many.
+    // A coarser tile draws the level already worked out at the finest for the body, if a tile
+    // nearer the camera has asked: the two meet at a seam.
+    const coarse = address.level < sourceMaxLevel;
+    if (coarse) {
+      const near = wholeBodies.get(id)?.find(({ body }) => body.polygons.some(holds(seed)));
+      if (near !== undefined) return near.stage;
+    }
+    // The body as the tile's own level has it (the finest feature tiles', for a tile at least as
+    // fine), or a level up while it spans too many. A coarser tile used to walk the finest tiles
+    // too, ground far past the view that nothing would draw: a first view of Seattle read about a
+    // hundred of them, 8 to 50 km away, for Lake Washington, Lake Sammamish and the Sound's bays.
     let found: Body | undefined;
     let largeAt: number | undefined;
-    let level = sourceMaxLevel;
-    for (; level >= Math.max(sourceMinLevel, sourceMaxLevel - MAX_CLIMB); level--) {
+    const start = Math.min(address.level, sourceMaxLevel);
+    let level = start;
+    for (; level >= Math.max(sourceMinLevel, start - MAX_CLIMB); level--) {
       const body = await bodyFrom(id, level, seed);
       if (body === undefined) break;
       if (body === 'large') {
@@ -1008,9 +1047,20 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
     const known = levels.get(key);
     if (known) return remember(levels, key, known, kept(512));
     const pending = measure(whole.polygons, whole.others, whole.bounds, level);
+    if (!coarse) {
+      const bodies = wholeBodies.get(id) ?? [];
+      bodies.push({ body: whole, stage: pending });
+      if (bodies.length > WHOLE_BODIES) bodies.shift();
+      remember(wholeBodies, id, bodies, kept(256));
+    }
     void pending.then((stage) => {
       if (stage?.bank !== undefined && !disposed)
-        fill(key, { stage, polygons: whole.polygons, bounds: whole.bounds });
+        fill(key, {
+          stage,
+          polygons: whole.polygons,
+          bounds: whole.bounds,
+          ...(coarse ? { coarse: id } : {}),
+        });
     });
     void pending.then((value) => {
       if (value === undefined && levels.get(key) === pending) levels.delete(key);

@@ -1,9 +1,9 @@
 // Build runtime landmark manifests and their catalog from per-landmark source bundles.
-import { execFileSync } from 'node:child_process';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validate } from '@bendyline/molen-schema';
+import { biomeFormat } from '../../../scripts/biome-format.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // The default style pack is content, not package source: it lives in content/worldgen.
@@ -14,14 +14,10 @@ const sourceCatalog = JSON.parse(
   await readFile(resolve(content, 'source/shared/landmark-library/catalog.json'), 'utf8'),
 );
 const check = process.argv.includes('--check');
-const biome = resolve(root, 'node_modules/@biomejs/biome/bin/biome');
 
 function formatJson(value, path) {
   // Generated content is excluded from repository formatting; this generator owns its layout.
-  return execFileSync(process.execPath, [biome, 'format', '--stdin-file-path', basename(path)], {
-    input: JSON.stringify(value, null, 2),
-    encoding: 'utf8',
-  });
+  return biomeFormat(JSON.stringify(value, null, 2), basename(path));
 }
 
 async function emit(path, contents) {

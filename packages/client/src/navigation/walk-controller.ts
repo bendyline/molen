@@ -49,6 +49,22 @@ const PLACEMENT_RINGS = 8;
  * host should have loaded (terrain and anything built on it) before calling `place`.
  */
 export const WALK_PLACEMENT_RADIUS: number = PLACEMENT_RINGS * PLACEMENT_RING_SPACING + BODY_RADIUS;
+
+/** How `WalkController.place` searches. */
+export interface WalkPlaceOptions {
+  /** Rings of spots to try, 2 m apart (default 8, out to 16 m). */
+  rings?: number;
+  /** False refuses a spot in water even where no dry one fits (default true). */
+  water?: boolean;
+  /** True stands the body on whatever is highest there: a roof, a deck, a dam (default false). */
+  roofs?: boolean;
+  /**
+   * Only a spot with this many meters clear around it, in six of eight directions at least: room to
+   * look around, and for a camera behind (default 0).
+   */
+  room?: number;
+}
+
 const STEP = 1 / 120;
 const GRAVITY = 9.81;
 const FLOOR_NORMAL = Math.cos(Math.PI / 3.6); // 50 degrees.
@@ -230,18 +246,25 @@ export class WalkController {
    * landing ray while `collision` still rejects body overlaps, placing people beside cars.
    * Deep water supports placement even when no solid lake bed is rendered. A walker asked onto dry
    * ground is not moved into water to make room: water nearby is used only when no dry spot fits.
+   * False, with the feet where they were, when nothing in reach fits: the middle of a building
+   * wider than the search, or ground under something high.
    */
   place(
     collision: WalkCollision,
     sampleHeight: (x: number, z: number) => number | undefined,
     groundCollision: WalkCollision = collision,
+    { rings = PLACEMENT_RINGS, water: wet = true, roofs = false, room = 0 }: WalkPlaceOptions = {},
   ): boolean {
     const centerX = this.feet.x;
     const centerZ = this.feet.z;
     const dry = this.sampleWaterHeight?.(centerX, centerZ) === null;
     // Asked onto dry ground: dry spots first, then (only if none fits) the water.
-    for (const pass of dry ? (['dry', 'water'] as const) : (['any'] as const)) {
-      for (let ring = 0; ring <= PLACEMENT_RINGS; ring++) {
+    for (const pass of !wet
+      ? (['dry'] as const)
+      : dry
+        ? (['dry', 'water'] as const)
+        : (['any'] as const)) {
+      for (let ring = 0; ring <= rings; ring++) {
         const count = ring === 0 ? 1 : ring * 8;
         for (let i = 0; i < count; i++) {
           const x = centerX + Math.cos((i / count) * Math.PI * 2) * ring * PLACEMENT_RING_SPACING;
@@ -269,7 +292,7 @@ export class WalkController {
           // Small offsets cover terrain-draped roads. Roofs require another landing position.
           if (
             !afloat &&
-            (floor === -Infinity || (hitY >= bed && hitY > (ground ?? water ?? 0) + 3))
+            (floor === -Infinity || (!roofs && hitY >= bed && hitY > (ground ?? water ?? 0) + 3))
           )
             continue;
           this.feet.set(
@@ -280,6 +303,7 @@ export class WalkController {
           this.setCapsule(collision);
           const overlap = collision.octree.capsuleIntersect(this.capsule);
           if (overlap && (overlap.normal.y < FLOOR_NORMAL || overlap.depth > 0.15)) continue;
+          if (room > 0 && !this.hasRoom(collision, room)) continue;
           this.ready = true;
           this.waitingForTerrain = false;
           this.grounded = !afloat;
@@ -295,6 +319,24 @@ export class WalkController {
     }
     this.feet.set(centerX, 0, centerZ);
     return false;
+  }
+
+  /** Whether the body, where its feet are, has `room` meters clear of walls in most directions. */
+  private hasRoom(collision: WalkCollision, room: number): boolean {
+    const ray = new THREE.Ray();
+    ray.origin.set(
+      this.feet.x - collision.origin.x,
+      this.feet.y + WALK_EYE_HEIGHT,
+      this.feet.z - collision.origin.z,
+    );
+    let blocked = 0;
+    for (let i = 0; i < 8; i++) {
+      const angle = (i / 8) * Math.PI * 2;
+      ray.direction.set(Math.cos(angle), 0, Math.sin(angle));
+      const hit = collision.octree.rayIntersect(ray);
+      if (hit && hit.distance < room && ++blocked > 2) return false;
+    }
+    return true;
   }
 
   /**

@@ -1,5 +1,7 @@
 /** Bounded precincts may contain many separate floors without opening intervening terrain. */
 export const MAX_STRUCTURE_GROUND_OUTLINES = 64;
+/** Areas of neighboring buildings one placement may describe. */
+export const MAX_STRUCTURE_NEIGHBOR_AREAS = 16;
 
 /** Reject self-crossing or degenerate local ground-opening rings before placement. */
 export function validGroundOutline(input: [number, number][]): boolean {

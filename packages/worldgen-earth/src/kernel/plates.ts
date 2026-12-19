@@ -10,7 +10,12 @@
  * Related: worldgen's plate-mesh.ts (setting the art on holders), molen-earth's plates.ts.
  */
 import { hashJson } from '@bendyline/molen-kernel/determinism';
-import { getSchema, type JsonValue, registerSchema } from '@bendyline/molen-schema';
+import {
+  getSchema,
+  type JsonValue,
+  parseIgnoringUnknownKeys,
+  registerSchema,
+} from '@bendyline/molen-schema';
 import {
   hashString,
   type PlateArt,
@@ -194,7 +199,7 @@ interface ResolvedDesign {
 
 /** Validate a vehicle plates document: every design it names exists and resolves completely. */
 export function validateVehiclePlates(data: unknown): VehiclePlatesDoc {
-  const doc = platesSchema.parse(data);
+  const doc = parseIgnoringUnknownKeys(platesSchema, data);
   resolveDesigns(doc);
   return doc;
 }
@@ -316,7 +321,7 @@ export function plateSerial(
 
 /** Build the plate library from its document (validated here). */
 export function createPlateLibrary(data: unknown): PlateLibrary {
-  const doc = platesSchema.parse(data);
+  const doc = parseIgnoringUnknownKeys(platesSchema, data);
   const designs = resolveDesigns(doc);
   const designFor = (region: string | undefined): string => {
     const id = region?.toLowerCase();

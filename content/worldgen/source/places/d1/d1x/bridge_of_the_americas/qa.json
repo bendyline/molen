@@ -24,7 +24,7 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:add8c74dfc4d32145a8b6c2a6b69e7292ec3e13b911fb89a8d99fa54296a2eff",
+    "captureReportHash": "sha256:e7803cf2f1c76a4079fd49f607b7edeeffa2d1e461092a4116553be8d97666e5",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +35,7 @@
       "shots/shared/deck-rails-and-overhead-bracing.png",
       "shots/shared/placement.png"
     ],
-    "notes": "All8current shared-material views inspected. Pale painted metal and concrete bind correctly, with fourlane road/rails in detail. Whole-object views are distant/fogged at this long aspect ratio; detail views establish real structural surfaces. Actual target-only loading/unloading and original full deck-envelope/centerline geographic overlay pass. Model includes original native end plan rather than shortening approaches to frame the arch."
+    "notes": "All8current shared-material views inspected. Pale painted metal and concrete bind correctly, with fourlane road/rails in detail. Whole-object views are distant/fogged at this long aspect ratio; detail views establish real structural surfaces. Actual target-only loading/unloading and original full deck-envelope/centerline geographic overlay pass. Model includes original native end plan rather than shortening approaches to frame the arch. Recaptured 2026-12-18 after a placement change; all 8 frames inspected again, no difference in the model."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,7 +67,7 @@
   "captureReportHash": "sha256:c9298fa8d1ebef350edba8b2727eb43b522b96f60d74f8386b6fce772dff6fa1",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:bb7c13d7259ec3ac4ffabddf18a2b2c132635eb4a9b877a35aac9aee9f468c92",
+    "placementHash": "sha256:ec2feec0c48e8079572d3e8fde9eb29a0bb1d554adeb1e89c4b77dc7788afcb1",
     "mapGeometryHash": "sha256:cd434e90705289b47bd31701e24684e75e2778902c400e90809f5f8392b6eaa4",
     "terrain": {
       "path": "terrain-grid.json",
@@ -82,7 +82,7 @@
     },
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Original named/wikidata bridge envelopeway745707421/Q216061and Route1bridge centerlines863696429/147612377control the full native plan. The exact original channelway179053882intersection anchors its main span. Native polygon suspension tag is not adopted as design, and nearby186mnewbridge piers are excluded. Fixed channel crossing establishes approximate water-relative deck datum before acquisition; source DEM/water height, tide, pier bases, approach grade and actual host-ground contact remain approximate/unverified. Actual flat-host target-only transform/envelope passes; unmodified source relief is preserved."
+    "notes": "Original named/wikidata bridge envelopeway745707421/Q216061and Route1bridge centerlines863696429/147612377control the full native plan. The exact original channelway179053882intersection anchors its main span. Native polygon suspension tag is not adopted as design, and nearby186mnewbridge piers are excluded. Fixed channel crossing establishes approximate water-relative deck datum before acquisition; source DEM/water height, tide, pier bases, approach grade and actual host-ground contact remain approximate/unverified. Actual flat-host target-only transform/envelope passes; unmodified source relief is preserved. 2026-12-18 (Claude): placement change only: it now replaces the mapped building under the model. The map's building had been drawn through the model in Qualla's World. Recaptured and inspected all 8 shared frames: the model is unchanged and sits on its mapped outline as before."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -177,9 +177,20 @@
   "limitations": [
     "Original full named/wikidata bridge envelopeway745707421/Q216061and two named Route1bridge centerlines863696429/147612377. Anchor is their crossing with the original PanamaCanalcenterlineway179053882; +X follows the native NEroad axis. The polygon suspension tag is not an engineering design claim: inspected photographs/local story establish cantilever/tied-arch steel. Nearby186mnew-bridge piers are separate and excluded.",
     "Complete original mapped abutment plan is retained, about1677.7mprojected length. Published1654/1669mfigures use differing end scopes; the native envelope is not rescaled. Its suspension tag is not adopted as engineering design. The separately mapped186mnewbridgepiers belong to another crossing and are excluded.",
-    "Main344mspan and46hangers have primary rehabilitation-engineer text support. Photographs control the open curved lattice/cantilever silhouette, Hpiers and roadway. Main pier placement at\u00b1172mabout the original channel crossing,54mupper/34mlower crown above deck, steel sections, side arms\u00b1325m, approach support spacing and camber/grade remain medium-fi estimates, not a survey or complete structural analysis.",
+    "Main344mspan and46hangers have primary rehabilitation-engineer text support. Photographs control the open curved lattice/cantilever silhouette, Hpiers and roadway. Main pier placement at±172mabout the original channel crossing,54mupper/34mlower crown above deck, steel sections, side arms±325m, approach support spacing and camber/grade remain medium-fi estimates, not a survey or complete structural analysis.",
     "Exact already-cleared/published QuallaPD-selfoverview and two official USNavystaff1984/2011originals used. Their explicit primary Navy/DoDrelease categories and exact native hashes are preserved. No new image was downloaded. Pale steel/concrete/road colors, small fittings, rail and lights are authored approximations; no photographic texture, ships, people, gun, fireworks or landscape adopted.",
     "Fixed original native bridge/PanamaCanalcenterline crossing establishes approximate waterY-64 and deckY0 before terrain acquisition.2.7mslab plus61.3mhigh-waterclearance are controls; tides, pier bases, seabed, road gradient and host-terrain approach contact remain unverified. No water/mountain/port platform or terrain flattening is part of the model.",
     "Curved chord sampling, cross-bracing and suspenders simplify with distance. Skyline keeps both open arch profiles/side arms and concrete support rhythm, with merged approach piers. Fine rail posts, fourlane markings and sparse lamps appear only near. Hidden gussets, rivets, access ladders and actual maintenance gear are omitted."
+  ],
+  "identicalModel": [
+    {
+      "acceptedOn": "2026-12-18",
+      "reviewedInputHash": "sha256:7a9b94ca968af69cc6ba44b0bf4499990d473155659a629e54b50c485451a155",
+      "inputHash": "sha256:d855d446f089f0415fbd63c685ca2c1ef7d21a1da7d905952d91d0c42a917eec",
+      "sourceHash": "sha256:6e36b5c11092437c1cd4bad8e5e76286eaa621eb0e0c145aa898b82431d0c6be",
+      "runtimeHash": "sha256:73c64dbb01bd92f38a084a60b1df20773c03d1a48349c3c6d31a14af34887a7e",
+      "assets": "assets-6a7d2e66b77b8fa0",
+      "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
+    }
   ]
 }

@@ -205,6 +205,7 @@ export {
   TERRAIN_COVERS_GROUND,
   type TerrainPyramidBudget,
   type TerrainPyramidCoverageBand,
+  type TerrainPyramidFocus,
   type TerrainPyramidHeightSource,
   type TerrainPyramidLayerHost,
   type TerrainPyramidLayerRefresh,

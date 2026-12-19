@@ -5,6 +5,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { matchesEvidenceText } from '../../../../packages/worldgen/scripts/evidence-text-hash.mjs';
+import {
+  acceptedInputHashes,
+  acceptsInput,
+} from '../../../../packages/worldgen/scripts/review-inputs.mjs';
 import { modelInputHash } from '../../../../packages/worldgen/scripts/structure-model-files.mjs';
 import { hasUsableStructurePlacement } from '../../../../packages/worldgen-earth/scripts/historical-placement.mjs';
 import { reviewedMediumFi } from '../../../../packages/worldgen-earth/scripts/medium-fi-readiness.mjs';
@@ -53,7 +57,7 @@ export function inspectedCaptureMatches(dir, reportBytes, review, inputHash) {
   )
     return false;
   const report = JSON.parse(reportBytes);
-  if (report.inputHash !== inputHash || report.errors?.length) return false;
+  if (!acceptsInput(inputHash, report.inputHash) || report.errors?.length) return false;
   return review.inspectedFrames.every((p) => {
     const file = inside(dir, p),
       frame = report.frames?.find((f) => f.path === p),
@@ -131,8 +135,10 @@ export async function inspectLocalModel(
     row.blockers.push('asset-registry-missing');
   const inputHash = await modelInputHash(dir, spec.assetId);
   row.inputHash = inputHash;
+  // A review made against older inputs stands while the shipped model is the one reviewed.
+  const accepted = acceptedInputHashes(qa, inputHash);
   const matches =
-    qa?.inputHash === inputHash &&
+    accepted.has(qa?.inputHash) &&
     qa?.sourceHash === sourceEntry?.sha256 &&
     qa?.runtimeHash === sidecar?.hash;
   if (!matches) row.blockers.push('review-inputs-stale-or-missing');
@@ -188,12 +194,12 @@ export async function inspectLocalModel(
       dir,
       capture,
       { ...qa?.visualReview, captureReportHash: qa?.captureReportHash },
-      inputHash,
+      accepted,
     )
   )
     row.blockers.push('visual-review-missing-or-unbound');
   let sharedPass =
-    matches && inspectedCaptureMatches(dir, shared, qa?.sharedSurfaceReview, inputHash);
+    matches && inspectedCaptureMatches(dir, shared, qa?.sharedSurfaceReview, accepted);
   const sharedDoc = shared ? JSON.parse(shared) : null;
   for (const graph of Object.values(sharedDoc?.materialGraphs ?? {})) {
     const p = inside(path.join(repository, 'content/worldgen'), graph.path),
@@ -285,7 +291,7 @@ export async function inspectLocalModel(
       if (
         factual.status !== 'passed' ||
         qa?.primaryFactsReview?.status !== 'passed' ||
-        qa.primaryFactsReview.inputHash !== inputHash ||
+        !acceptsInput(accepted, qa.primaryFactsReview.inputHash) ||
         qa.primaryFactsReview.evidenceHash !== factual.evidenceHash ||
         qa?.imageryReview?.status !== 'not-used' ||
         qa.imageryReview.imageryUsed !== false
@@ -314,7 +320,7 @@ export async function inspectLocalModel(
         row.imagery.inventory.status === 'passed' &&
         !!inventoryBytes &&
         matchesEvidenceText(inventoryBytes, qa?.imageryReview?.imageryEvidenceHash) &&
-        publicDomainReviewMatches(qa?.imageryReview, refs, inputHash);
+        publicDomainReviewMatches(qa?.imageryReview, refs, accepted);
       if (!row.imagery.fidelityReviewPassed)
         row.blockers.push('public-domain-fidelity-review-missing-or-unbound');
     }

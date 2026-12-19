@@ -1,5 +1,7 @@
 /** Composable regional channels. Content dependencies are explicit and never fetched here. */
+
 import { type WildlifeSpecies, wildlifeSpeciesSchema } from '@bendyline/molen-ambient/kernel';
+import { parseIgnoringUnknownKeys } from '@bendyline/molen-schema';
 import {
   type PlantPreset,
   plantPresetSchema,
@@ -222,10 +224,13 @@ export function createRegionalLibrary(
       insert(scatter, scatters);
     }
     for (const profile of doc.profiles) insert(profile, profiles);
-    for (const plant of doc.plants ?? []) insert(plantPresetSchema.parse(plant), plants);
-    for (const animal of doc.animals ?? []) insert(wildlifeSpeciesSchema.parse(animal), animals);
+    for (const plant of doc.plants ?? [])
+      insert(parseIgnoringUnknownKeys(plantPresetSchema, plant), plants);
+    for (const animal of doc.animals ?? [])
+      insert(parseIgnoringUnknownKeys(wildlifeSpeciesSchema, animal), animals);
     for (const population of doc.populations ?? []) insert(population, populations);
-    for (const crop of doc.crops ?? []) insert(agricultureCropSchema.parse(crop), crops);
+    for (const crop of doc.crops ?? [])
+      insert(parseIgnoringUnknownKeys(agricultureCropSchema, crop), crops);
     for (const override of doc.overrides)
       if (!replaced.has(override)) throw new Error(`Unused regional override: ${override}`);
   }
@@ -283,7 +288,7 @@ export function createRegionalLibrary(
   for (let i = 0; i < sorted.length; i++) {
     const profile = sorted[i] as RegionalProfile;
     if (profile.agriculture !== undefined) {
-      agricultureProfileSchema.parse(profile.agriculture);
+      parseIgnoringUnknownKeys(agricultureProfileSchema, profile.agriculture);
       for (const choice of [...profile.agriculture.crops, ...(profile.agriculture.orchards ?? [])])
         if (!crops.has(choice.crop)) throw new Error(`Missing agricultural crop: ${choice.crop}`);
     }

@@ -131,11 +131,13 @@ again for every shadow cascade it falls in: along a street parked up on one side
 within 45 metres were 600 to 900 draws more at High.
 
 The Earth view's top two quality levels make the change from proxy to model farther off, where a
-car is smaller on screen: traffic and lot cars within 70 metres at High and 100 at Ultra
-(`EarthAmbientBudget.detailedCarReach`, kept out to 1.45 times that), curbside cars within 16 and
-22 (`curbCarReach`), with 16 and 22 traffic cars drawn in full rather than 12 and 16, and room for
-their models in the pool (2 MiB a car, unless `vehicleModelBytes` is set). Another host sets the
-same with `AmbientRenderBudget.detailedCarReach` and `EarthVehicles.setModelReach`.
+car is smaller on screen: traffic within 70 metres at High and 100 at Ultra
+(`EarthAmbientBudget.detailedCarReach`, kept out to 1.45 times that), with 16 and 22 traffic cars
+drawn in full rather than 8 at Balanced, and room for their models in the pool (2 MiB a car, unless
+`vehicleModelBytes` is set). Traffic's models are merged, under 50 draws each
+([graphics performance](graphics-performance.md)); a parked car can be boarded and is not, so only
+Ultra reaches farther for those: lot cars within 100 metres (`parkedCarReach`) and curbside cars
+within 22 (`curbCarReach`). Another host sets the same with `AmbientRenderBudget.detailedCarReach` and `EarthVehicles.setModelReach`.
 Driven cars retain simulation state but release their model outside the near set. The mounted car
 and explicitly host-owned cars are
 exceptions, owned until removal. Aircraft keep their existing budget.
