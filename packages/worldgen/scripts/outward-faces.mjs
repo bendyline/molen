@@ -135,6 +135,7 @@ class Occluders {
     this.boxes = Float64Array.from(this.boxes);
     this.nodes = Int32Array.from(this.nodes);
     this.stack = new Int32Array(256);
+    this.stoppedBy = [];
   }
 
   split(lo, hi, start, end) {
@@ -215,10 +216,47 @@ class Occluders {
     });
   }
 
-  /** Whether the ray hits a triangle nearer than `far`. */
-  hits(ox, oy, oz, dx, dy, dz, far) {
+  /** Whether the ray hits this triangle nearer than `far`. */
+  strikes(triangle, ox, oy, oz, dx, dy, dz, far) {
+    const { t } = this;
+    const k = triangle * 9;
+    const ax = t[k];
+    const ay = t[k + 1];
+    const az = t[k + 2];
+    const ex = t[k + 3] - ax;
+    const ey = t[k + 4] - ay;
+    const ez = t[k + 5] - az;
+    const fx = t[k + 6] - ax;
+    const fy = t[k + 7] - ay;
+    const fz = t[k + 8] - az;
+    const px = dy * fz - dz * fy;
+    const py = dz * fx - dx * fz;
+    const pz = dx * fy - dy * fx;
+    const det = ex * px + ey * py + ez * pz;
+    if (det > -1e-12 && det < 1e-12) return false;
+    const sx = ox - ax;
+    const sy = oy - ay;
+    const sz = oz - az;
+    const u = (sx * px + sy * py + sz * pz) / det;
+    if (u < 0 || u > 1) return false;
+    const qx = sy * ez - sz * ey;
+    const qy = sz * ex - sx * ez;
+    const qz = sx * ey - sy * ex;
+    const v = (dx * qx + dy * qy + dz * qz) / det;
+    if (v < 0 || u + v > 1) return false;
+    const distance = (fx * qx + fy * qy + fz * qz) / det;
+    return distance > 0 && distance < far;
+  }
+
+  /**
+   * Whether the ray hits any triangle nearer than `far`. `way` numbers its direction: what stopped
+   * the last ray that way most likely stops the next one, from a little further along.
+   */
+  hits(ox, oy, oz, dx, dy, dz, far, way) {
+    const last = this.stoppedBy[way];
+    if (last !== undefined && this.strikes(last, ox, oy, oz, dx, dy, dz, far)) return true;
     if (!this.nodes.length) return false;
-    const { t, boxes, nodes, order, stack } = this;
+    const { boxes, nodes, order, stack } = this;
     const [ix, iy, iz] = [1 / dx, 1 / dy, 1 / dz];
     let depth = 0;
     stack[depth++] = 0;
@@ -240,35 +278,11 @@ class Occluders {
         stack[depth++] = node + 1;
         continue;
       }
-      for (let i = nodes[node * 3]; i < nodes[node * 3 + 1]; i++) {
-        const k = order[i] * 9;
-        const ax = t[k];
-        const ay = t[k + 1];
-        const az = t[k + 2];
-        const ex = t[k + 3] - ax;
-        const ey = t[k + 4] - ay;
-        const ez = t[k + 5] - az;
-        const fx = t[k + 6] - ax;
-        const fy = t[k + 7] - ay;
-        const fz = t[k + 8] - az;
-        const px = dy * fz - dz * fy;
-        const py = dz * fx - dx * fz;
-        const pz = dx * fy - dy * fx;
-        const det = ex * px + ey * py + ez * pz;
-        if (det > -1e-12 && det < 1e-12) continue;
-        const sx = ox - ax;
-        const sy = oy - ay;
-        const sz = oz - az;
-        const u = (sx * px + sy * py + sz * pz) / det;
-        if (u < 0 || u > 1) continue;
-        const qx = sy * ez - sz * ey;
-        const qy = sz * ex - sx * ez;
-        const qz = sx * ey - sy * ex;
-        const v = (dx * qx + dy * qy + dz * qz) / det;
-        if (v < 0 || u + v > 1) continue;
-        const distance = (fx * qx + fy * qy + fz * qz) / det;
-        if (distance > 0 && distance < far) return true;
-      }
+      for (let i = nodes[node * 3]; i < nodes[node * 3 + 1]; i++)
+        if (this.strikes(order[i], ox, oy, oz, dx, dy, dz, far)) {
+          this.stoppedBy[way] = order[i];
+          return true;
+        }
     }
     return false;
   }
@@ -617,7 +631,9 @@ export function openSides(faces, { grade = 0, unseen = false, aside = new Set(),
   });
   const occluders = new Occluders(Float64Array.from(triangles));
   const inTheOpen = (x, y, z) =>
-    SKYWARD.some(([dx, dy, dz]) => !occluders.hits(x, y, z, dx, dy, dz, Infinity));
+    SKYWARD.some(([dx, dy, dz], i) => {
+      return !occluders.hits(x, y, z, dx, dy, dz, Infinity, DIRECTIONS.length + i);
+    });
   let turn = 0;
   /** The share of a side's samples that are open; with `any`, 1 as soon as one is. */
   const openShare = (samples, sign, any = false) => {
@@ -628,12 +644,13 @@ export function openSides(faces, { grade = 0, unseen = false, aside = new Set(),
       let rays = 0;
       for (let step = 0; step < DIRECTIONS.length && rays < RAYS_PER_SAMPLE; step++) {
         // 29 and 72 have no common factor: every sample starts elsewhere and walks the whole sphere.
-        const [dx, dy, dz] = DIRECTIONS[(turn + step * 29) % DIRECTIONS.length];
+        const way = (turn + step * 29) % DIRECTIONS.length;
+        const [dx, dy, dz] = DIRECTIONS[way];
         if (dx * normal[0] + dy * normal[1] + dz * normal[2] < 0.12) continue;
         if (dy < 0 && y - grade < UNDERSIDE_CLEARANCE) continue;
         rays++;
         const far = dy < 0 ? (y - grade - 0.02) / -dy : Infinity;
-        if (occluders.hits(x, y, z, dx, dy, dz, far)) continue;
+        if (occluders.hits(x, y, z, dx, dy, dz, far, way)) continue;
         if (dy < 0 && !inTheOpen(x + dx * far, y + dy * far, z + dz * far)) continue;
         if (sign > 0 || !occluders.under(point).some((k) => dot(looks[k], normal) > 0.9)) opened++;
         break;
