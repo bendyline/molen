@@ -95,7 +95,7 @@ it('rebuilds four registered browser files within budgets while preserving exact
   const dir = resolve('../../content/worldgen/source/places/u1/u1x/laboe_naval_memorial'),
     digest = (b) => createHash('sha256').update(b).digest('hex');
   expect(digest(await readFile(`${dir}/models/source.glb`))).toBe(
-    '0c4c7dbf292dc6727cd83a0c10a27bc90223d80b5b5c36f750e4dc59511559ac',
+    'c9f4e95eb98c8958115aa39d4a929bf13f54bdca277aa56fb4c0ca1366ef8dca',
   );
   const path = await runtimeLodFixture(
       resolve('../../content/worldgen/assets/places/u1/u1x/laboe_naval_memorial/asset.json'),

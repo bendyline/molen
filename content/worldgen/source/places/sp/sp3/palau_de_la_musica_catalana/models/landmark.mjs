@@ -17,6 +17,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import { MATERIAL_REPEAT_METERS } from '../../../../../../../../packages/worldgen/scripts/standard-materials.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   brick: surface('wall', 'brick', 0.91),
@@ -1192,8 +1193,8 @@ function buildLandmark(builder, lod) {
   roofscape(out, lod);
   cornerGroup(out, lod);
 }
-export const buildSkyline = (out) => buildLandmark(out, 0);
-export const buildDistrict = (out) => buildLandmark(out, 1);
-export const buildStreet = (out) => buildLandmark(out, 2);
-export const buildCloseup = (out) => buildLandmark(out, 3);
+export const buildSkyline = outward((out) => buildLandmark(out, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => buildLandmark(out, 1), { maxTriangles: 4000 });
+export const buildStreet = outward((out) => buildLandmark(out, 2));
+export const buildCloseup = outward((out) => buildLandmark(out, 3), { maxTriangles: 64000 });
 export const buildMaster = buildCloseup;

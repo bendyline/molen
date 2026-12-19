@@ -16,6 +16,7 @@ import {
   shell,
   surface,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -459,10 +460,10 @@ function build(out, level) {
       block(out, 'steel', x, 5.48, z, 0.89, 0.65, 0.94, color.darkSteel);
 }
 
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { grade: -5, maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1), { grade: -5 });
+export const street = outward((out) => build(out, 2), { grade: -5 });
+export const closeup = outward((out) => build(out, 3), { grade: -5 });
 const recipe = 'varsity-restaurant-model.mjs';
 const camera = [-94, 62, 109];
 const lookAt = [-7, 3, -13];

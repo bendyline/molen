@@ -17,7 +17,7 @@ Six existing256² limestone,continuous limestone,standing-seam metal,cast bronze
 
 ## Model and axes
 
-23,085 triangles; 69,255 vertices; 7 material groups; 2,774,476 bytes. Native bounds: -33.866, -2.523, -21.550 to 33.971, 52.621, 96.476. Source hash: `sha256:208fbddcae8748e6e5bb3c7ba171b6b357ab61a0e49125f612c5ac619c180a3a`.
+24,360 triangles; 73,080 vertices; 7 material groups; 2,927,480 bytes. Native bounds: -33.866, -2.523, -21.550 to 33.971, 52.621, 96.476. Source hash: `sha256:06d571f19bc6f0536065f8ae60edc219c645fbb6b151d3fb0b2e189b477b0348`.
 
 {"x":"ENE east wing;negative WSW prayer hall","y":"up","z":"SSE lagoon/barge"}
 

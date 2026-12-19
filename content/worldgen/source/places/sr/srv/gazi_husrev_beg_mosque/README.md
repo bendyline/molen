@@ -16,7 +16,7 @@ Six existing shared256² lime plaster,coursed/weathered limestone,standing-seam 
 
 ## Model and axes
 
-8,278 triangles; 24,834 vertices; 7 material groups; 997,636 bytes. Native bounds: -18.736, -0.668, -17.180 to 18.775, 47.366, 15.708. Source hash: `sha256:bb7c4f7ed8ec06625e97afc5ac726e62ad75d593f2837c5d3654023a09287b09`.
+9,017 triangles; 27,051 vertices; 7 material groups; 1,086,320 bytes. Native bounds: -18.736, -0.668, -17.180 to 18.775, 47.366, 15.708. Source hash: `sha256:b4c08d50423c9620968299cedb42c0a87bffec23d6f9d65da56975010c9d127e`.
 
 {"x":"eastern side rooms","y":"up","z":"southern rear dome"}
 

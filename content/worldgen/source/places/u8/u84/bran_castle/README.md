@@ -20,7 +20,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-33,258 triangles; 68,284 vertices; 7 material groups; 2,861,556 bytes. Native bounds: -23.846, -7.173, -14.050 to 24.381, 40.249, 18.009. Source hash: `sha256:b25949c6ee650d1837c75839acf40e8acf4768811d0555b38d3d471b0de1ea11`.
+35,412 triangles; 73,002 vertices; 7 material groups; 3,057,252 bytes. Native bounds: -23.846, -7.173, -14.050 to 24.381, 40.249, 18.009. Source hash: `sha256:11cd4ad1670b1bf3c7fc0f98f5faa04ab71253d48b319bbef2f5bcbda3165368`.
 
 {"up":"+Y","longitudinal":"+X 39.51 degrees south of east","front":"+Z southwest","origin":"Retained signed castle anchor; Y0 decoded 764.9841 m numeric working datum."}
 

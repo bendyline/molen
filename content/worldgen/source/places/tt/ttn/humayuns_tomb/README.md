@@ -20,4 +20,4 @@ Separate garden tombs, gates, garden design, water, trees, furnishings and inter
 
 Original photo pixels are inspection controls only, not redistributed textures; standard sandstone, marble, glazed tile and bronze graphs with opaque dark jaali backing.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=humayuns_tomb`. Add `--check` to verify exact regeneration. 42634 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=humayuns_tomb`. Add `--check` to verify exact regeneration. 43679 triangles; 5 materials; no embedded photographs.

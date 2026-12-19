@@ -15,6 +15,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   white: { slot: 'wall', graph: 'stone_limestone', roughness: 0.88 },
@@ -164,6 +165,18 @@ function walls(out, mesh, d) {
       openRatio: 0.406,
     });
     if (d) fbox(out, 'trim', W, 0.07, W.length - 0.07, y(11.51), y(11.89), -0.022, 0.121, C.trim);
+    // The two side galleries end at the outer wall, whose back is as pale as the arcade: shaded bays
+    // on it, as behind the two outer rows, let the arches show.
+    if (Math.abs(W.normal[0] * site.cross[0] + W.normal[1] * site.cross[1]) < 0.7) continue;
+    for (let bay = 0; bay < n; bay++) {
+      opening(out, W, ((bay + 0.5) * W.length) / n, y(0.48), (0.66 * W.length) / n, 8.4, {
+        head: 'round',
+        glass: C.shade,
+        frameWidth: 0,
+        sill: false,
+        d: -4,
+      });
+    }
   }
   if (d > 1) {
     for (const x of [m - 4.92, m + 4.92])
@@ -392,8 +405,8 @@ function build(out, d) {
   for (const x of site.features.slice(1)) minaret(out, mesh, x, d);
   if (d) caps(out, d);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -4, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -4 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -4, maxTriangles: 16000 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -4 });
 export const buildMaster = buildCloseup;

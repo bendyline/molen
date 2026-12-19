@@ -5,6 +5,7 @@ import {
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   steel: { slot: 'trim', graph: 'metal_painted', roughness: 0.83 },
@@ -154,6 +155,6 @@ function make(out, detail) {
   horn(out, 0.16, Math.PI - 0.16, detail);
   horn(out, Math.PI + 0.16, 2 * Math.PI - 0.16, detail);
 }
-export const buildMaster = (out) => make(out, 'master');
-export const buildDistrict = (out) => make(out, 'district');
-export const buildSkyline = (out) => make(out, 'skyline');
+export const buildMaster = outward((out) => make(out, 'master'));
+export const buildDistrict = outward((out) => make(out, 'district'));
+export const buildSkyline = outward((out) => make(out, 'skyline'));

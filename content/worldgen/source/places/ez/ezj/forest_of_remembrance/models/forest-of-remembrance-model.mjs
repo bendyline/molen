@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { MATERIAL_REPEAT_METERS } from '../../../../../../../../packages/worldgen/scripts/standard-materials.mjs';
 import { buildForest } from './forest-of-remembrance-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const source = new URL('../', import.meta.url);
 const read = (name) => JSON.parse(readFileSync(new URL(name, source), 'utf8'));
@@ -53,10 +54,10 @@ function build(out, level) {
   );
 }
 
-export const buildForestSkyline = (out) => build(out, 0);
-export const buildForestDistrict = (out) => build(out, 1);
-export const buildForestStreet = (out) => build(out, 2);
-export const buildForestCloseup = (out) => build(out, 3);
+export const buildForestSkyline = outward((out) => build(out, 0), { ground: ['gravel', 'turf'], maxTriangles: 1000 });
+export const buildForestDistrict = outward((out) => build(out, 1), { ground: ['gravel', 'turf'], maxTriangles: 4000 });
+export const buildForestStreet = outward((out) => build(out, 2), { ground: ['gravel', 'turf'] });
+export const buildForestCloseup = outward((out) => build(out, 3), { ground: ['gravel', 'turf'] });
 
 export const forestStudy = {
   id: 'forest_of_remembrance',

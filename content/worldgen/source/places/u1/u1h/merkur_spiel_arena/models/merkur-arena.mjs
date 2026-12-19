@@ -4,6 +4,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   concrete: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.85, metallic: 0 },
@@ -241,6 +242,6 @@ function arena(out, tier) {
   bowl(out, tier);
   arrival(out, tier);
 }
-export const buildMaster = (out) => arena(out, 'master');
-export const buildDistrict = (out) => arena(out, 'district');
-export const buildSkyline = (out) => arena(out, 'skyline');
+export const buildMaster = outward((out) => arena(out, 'master'));
+export const buildDistrict = outward((out) => arena(out, 'district'));
+export const buildSkyline = outward((out) => arena(out, 'skyline'));

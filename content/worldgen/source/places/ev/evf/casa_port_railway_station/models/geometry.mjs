@@ -3,6 +3,7 @@ import {
   quad,
   tube,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   grade: { graph: 'stone_limestone', slot: 'foundation', metallic: 0, roughness: 0.9 },
@@ -96,6 +97,6 @@ function station(out, detail) {
       box(out, 'structure', [x - 0.18, 0, z - 0.18], [x + 0.18, 7.42, z + 0.18], metal);
 }
 
-export const buildSkyline = (out) => station(out, 0);
-export const buildDistrict = (out) => station(out, 1);
-export const buildMaster = (out) => station(out, 2);
+export const buildSkyline = outward((out) => station(out, 0));
+export const buildDistrict = outward((out) => station(out, 1));
+export const buildMaster = outward((out) => station(out, 2));

@@ -1,6 +1,7 @@
 /** The completed Terminal 3 envelope and shaded public curb at JNIA. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   roof: { graph: 'metal_painted', slot: 'roof', metallic: 0.35, roughness: 0.59 },
@@ -165,6 +166,6 @@ function build(out, tier) {
   roof(out, tier);
   canopy(out, tier);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildMaster = (out) => build(out, 2);
+export const buildSkyline = outward((out) => build(out, 0));
+export const buildDistrict = outward((out) => build(out, 1));
+export const buildMaster = outward((out) => build(out, 2));

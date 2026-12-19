@@ -10,6 +10,7 @@ import {
   quad,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { roofOutline, roofRibs } from './alignment.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_plain', roughness: 0.83 },
@@ -306,7 +307,7 @@ function buildArena(out, detail) {
   frontage(out, detail, 1);
   frontage(out, detail, -1);
 }
-export const buildSkyline = (out) => buildArena(out, 0);
-export const buildDistrict = (out) => buildArena(out, 1);
-export const buildStreet = (out) => buildArena(out, 2);
-export const buildCloseup = (out) => buildArena(out, 3);
+export const buildSkyline = outward((out) => buildArena(out, 0), { grade: -2, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => buildArena(out, 1), { grade: -2 });
+export const buildStreet = outward((out) => buildArena(out, 2), { grade: -2 });
+export const buildCloseup = outward((out) => buildArena(out, 3), { grade: -2 });

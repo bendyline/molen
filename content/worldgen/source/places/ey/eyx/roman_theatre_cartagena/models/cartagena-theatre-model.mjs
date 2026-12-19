@@ -6,6 +6,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls'),
@@ -429,10 +430,10 @@ function build(out, lod) {
   stage(out, lod);
 }
 
-export const cartagenaSkyline = (out) => build(out, 0);
-export const cartagenaDistrict = (out) => build(out, 1);
-export const cartagenaStreet = (out) => build(out, 2);
-export const cartagenaCloseup = (out) => build(out, 3);
+export const cartagenaSkyline = outward((out) => build(out, 0), { ground: ['rock'], grade: -3, maxTriangles: 1000 });
+export const cartagenaDistrict = outward((out) => build(out, 1), { ground: ['rock'], grade: -3, maxTriangles: 4000 });
+export const cartagenaStreet = outward((out) => build(out, 2), { ground: ['rock'], grade: -3 });
+export const cartagenaCloseup = outward((out) => build(out, 3), { ground: ['rock'], grade: -3 });
 
 const recipe = 'cartagena-theatre-model.mjs';
 const camera = [42, 62, 72],

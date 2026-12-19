@@ -11,6 +11,7 @@ import {
   triangle,
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { box as fullBox } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const map = JSON.parse(readFileSync(new URL('../map-frame.json', import.meta.url)));
 function components(level) {
@@ -992,10 +993,10 @@ function components(level) {
   }
   return { build: buildBierpinsel, distant };
 }
-export const bierpinselDistrict = (out) => components('district').build(out);
-export const bierpinselStreet = (out) => components('street').build(out);
-export const bierpinselCloseup = (out) => components('closeup').build(out);
-export function bierpinselSkyline(out) {
+export const bierpinselDistrict = outward((out) => components('district').build(out), { maxTriangles: 4000 });
+export const bierpinselStreet = outward((out) => components('street').build(out));
+export const bierpinselCloseup = outward((out) => components('closeup').build(out));
+export const bierpinselSkyline = outward(function bierpinselSkyline(out) {
   const target = Object.fromEntries(
     ['addQuad', 'addTriangle', 'addConvexPolygon'].map((method) => [
       method,
@@ -1011,4 +1012,4 @@ export function bierpinselSkyline(out) {
     ]),
   );
   components('skyline').distant(target);
-}
+}, { maxTriangles: 1000 });

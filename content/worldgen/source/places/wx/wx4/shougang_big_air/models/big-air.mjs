@@ -5,6 +5,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import site from '../site-reference.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   deck: { graph: 'membrane', slot: 'roof', roughness: 0.78, metallic: 0 },
@@ -219,6 +220,6 @@ function venue(out, tier) {
     coolingTower(out, tower, master ? 32 : sky ? 12 : 20, master ? 13 : sky ? 3 : 7);
 }
 
-export const buildMaster = (out) => venue(out, 'master');
-export const buildDistrict = (out) => venue(out, 'district');
-export const buildSkyline = (out) => venue(out, 'skyline');
+export const buildMaster = outward((out) => venue(out, 'master'), { grade: -7 });
+export const buildDistrict = outward((out) => venue(out, 'district'), { grade: -7, maxTriangles: 4000 });
+export const buildSkyline = outward((out) => venue(out, 'skyline'), { grade: -7, maxTriangles: 1000 });

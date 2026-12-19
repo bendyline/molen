@@ -15,6 +15,7 @@ import {
   surface,
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -587,10 +588,10 @@ function build(out, level) {
   for (const g of d.gates) gate(out, level, g);
   wallTraces(out, level);
 }
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { grade: -12, maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1), { grade: -12 });
+export const street = outward((out) => build(out, 2), { grade: -12 });
+export const closeup = outward((out) => build(out, 3), { grade: -12 });
 const recipe = 'edo-castle-model.mjs',
   camera = [648, 416, 571],
   lookAt = [144, -1, 15];

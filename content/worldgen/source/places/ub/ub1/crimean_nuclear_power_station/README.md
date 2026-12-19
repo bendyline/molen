@@ -14,4 +14,4 @@ The raw DEM has a localized elevation rise at the mapped shell. The historical p
 
 The model covers the silhouette of the buildings in the source photograph. The surrounding grounds and construction equipment are outside the modeled area.
 
-Build: `node content/worldgen/source/places/ub/ub1/crimean_nuclear_power_station/models/generate-crimean-nuclear-power-station.mjs`. Add `--check` to verify exact regeneration. 1468 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ub/ub1/crimean_nuclear_power_station/models/generate-crimean-nuclear-power-station.mjs`. Add `--check` to verify exact regeneration. 1540 triangles; 6 materials; no embedded photographs.

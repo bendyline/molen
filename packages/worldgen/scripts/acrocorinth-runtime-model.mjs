@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 
 const root = '../../../content/worldgen/source/places/sw/sw8/acrocorinth/';
 const read = (name) => JSON.parse(readFileSync(new URL(root + name, import.meta.url)));
@@ -529,8 +530,24 @@ function reviewed(o, level) {
     { skyline: 0, district: 1, street: 2, closeup: 3 }[level],
   );
 }
-export const buildAcrocorinthReviewedMaster = (o) => reviewed(o, 'closeup');
-export const buildAcrocorinthReviewedSkyline = (o) => reviewed(o, 'skyline');
-export const buildAcrocorinthReviewedDistrict = (o) => reviewed(o, 'district');
-export const buildAcrocorinthReviewedStreet = (o) => reviewed(o, 'street');
-export const buildAcrocorinthReviewedCloseup = (o) => reviewed(o, 'closeup');
+export const buildAcrocorinthReviewedMaster = outward((o) => reviewed(o, 'closeup'), {
+  ground: ['foliage'],
+  grade: -142,
+});
+export const buildAcrocorinthReviewedSkyline = outward((o) => reviewed(o, 'skyline'), {
+  ground: ['foliage'],
+  grade: -142,
+  maxTriangles: 1000,
+});
+export const buildAcrocorinthReviewedDistrict = outward((o) => reviewed(o, 'district'), {
+  ground: ['foliage'],
+  grade: -142,
+});
+export const buildAcrocorinthReviewedStreet = outward((o) => reviewed(o, 'street'), {
+  ground: ['foliage'],
+  grade: -142,
+});
+export const buildAcrocorinthReviewedCloseup = outward((o) => reviewed(o, 'closeup'), {
+  ground: ['foliage'],
+  grade: -142,
+});

@@ -7,6 +7,7 @@ import {
   tube,
   tubePath,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   concrete: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.91, metallic: 0 },
@@ -537,6 +538,6 @@ function build(out, detail) {
   for (const point of trace.floodlights) tower(out, point, detail);
   entries(out, detail);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildMaster = (out) => build(out, 2);
+export const buildSkyline = outward((out) => build(out, 0), { open: ['entranceGlass'], maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { open: ['entranceGlass'], maxTriangles: 4000 });
+export const buildMaster = outward((out) => build(out, 2), { open: ['entranceGlass'], maxTriangles: 16000, dropUnseen: true });

@@ -14,4 +14,4 @@ The public entrance and memorial positions are approximate. The native mapped ro
 
 Original terrain remains unchanged. Foundations and visitor path grades are estimated. Exact memorial inscriptions, aircraft displays and material inside the main exhibit room are outside the modeled scope.
 
-Build: `node content/worldgen/source/places/tk/tkr/pakistan_air_force_museum/models/generate-pakistan-air-force-museum.mjs`. Add `--check` to verify exact regeneration. 5654 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tk/tkr/pakistan_air_force_museum/models/generate-pakistan-air-force-museum.mjs`. Add `--check` to verify exact regeneration. 6514 triangles; 5 materials; no embedded photographs.

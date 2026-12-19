@@ -5,6 +5,7 @@ import {
   loft,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 // Individual controls come from the retained OSM outline, the current viewer
 // map and two ordinary exterior photographs. Heights/sections are approximate.
@@ -561,7 +562,7 @@ export function buildBridgeLevel(o, level) {
   deck(o, t);
   lamps(o, t);
 }
-export const buildBridgeSkyline = (o) => buildBridgeLevel(o, 'skyline');
-export const buildBridgeDistrict = (o) => buildBridgeLevel(o, 'district');
-export const buildBridgeStreet = (o) => buildBridgeLevel(o, 'street');
-export const buildBridgeCloseup = (o) => buildBridgeLevel(o, 'closeup');
+export const buildBridgeSkyline = outward((o) => buildBridgeLevel(o, 'skyline'));
+export const buildBridgeDistrict = outward((o) => buildBridgeLevel(o, 'district'), { maxTriangles: 4000 });
+export const buildBridgeStreet = outward((o) => buildBridgeLevel(o, 'street'));
+export const buildBridgeCloseup = outward((o) => buildBridgeLevel(o, 'closeup'));

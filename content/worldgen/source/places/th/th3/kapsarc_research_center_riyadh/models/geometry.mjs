@@ -5,6 +5,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'concrete_plain', roughness: 0.86 },
@@ -201,7 +202,7 @@ function campus(out, detail) {
   for (let i = 0; i < cells.length; i++) prism(out, cells[i], i, detail);
   court(out, detail);
 }
-export const buildSkyline = (out) => campus(out, 0);
-export const buildDistrict = (out) => campus(out, 1);
-export const buildStreet = (out) => campus(out, 2);
-export const buildCloseup = (out) => campus(out, 3);
+export const buildSkyline = outward((out) => campus(out, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => campus(out, 1));
+export const buildStreet = outward((out) => campus(out, 2));
+export const buildCloseup = outward((out) => campus(out, 3));

@@ -5,6 +5,7 @@ import {
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   post: { slot: 'trim', graph: 'wood_vertical', roughness: 0.95 },
@@ -1046,7 +1047,7 @@ function sign(out, level) {
       );
     }
 }
-function skyline(out) {
+const skyline = outward(function skyline(out) {
   const main = { ...roofShape, ...direct, mode: 'wing' };
   roof(out, main, 0);
   for (const s of [-1, 1]) {
@@ -1141,7 +1142,7 @@ function skyline(out) {
       );
     }
   }
-}
+});
 function build(out, level) {
   const main = { ...roofShape, ...direct, mode: 'wing' };
   roof(out, main, level);
@@ -1156,7 +1157,7 @@ function build(out, level) {
   sign(out, level);
 }
 export const buildSkyline = skyline;
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildDistrict = outward((out) => build(out, 1), { maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2));
+export const buildCloseup = outward((out) => build(out, 3));
 export const buildMaster = buildCloseup;

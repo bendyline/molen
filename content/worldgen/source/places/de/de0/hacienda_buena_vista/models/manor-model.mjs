@@ -10,6 +10,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) =>
   JSON.parse(fs.readFileSync(new URL('../' + name + '.json', import.meta.url)));
@@ -431,10 +432,10 @@ function build(out, _frame, lod = 3) {
   upperWest(out, lod);
   gardenWing(out, lod);
 }
-export const manorSkyline = (out) => build(out, undefined, 0);
-export const manorDistrict = (out) => build(out, undefined, 1);
-export const manorStreet = (out) => build(out, undefined, 2);
-export const manorCloseup = (out) => build(out, undefined, 3);
+export const manorSkyline = outward((out) => build(out, undefined, 0), { maxTriangles: 1000 });
+export const manorDistrict = outward((out) => build(out, undefined, 1));
+export const manorStreet = outward((out) => build(out, undefined, 2));
+export const manorCloseup = outward((out) => build(out, undefined, 3));
 
 const recipe = 'manor-model.mjs',
   camera = [-32, 16, 34],
@@ -446,7 +447,7 @@ export const manorModel = {
   title: plan.title,
   recipe,
   surfaces,
-  build,
+  build: outward(build),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'active-geographic-preview',

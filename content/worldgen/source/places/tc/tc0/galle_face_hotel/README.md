@@ -28,4 +28,4 @@ Original independent coastal field absolute-1.9879..26.2187m at7.1865m west-lawn
 
 Four authored LODs retain whole building outlines/lowvolume/three highpavilions/linkcanopy and keyfrontentry, with fewer window/arch segments and roof subdivisions at distance. Source runtime and meaningful representative frontface probes/strictmediumfi/current visual review required.
 
-Build: `node content/worldgen/source/places/tc/tc0/galle_face_hotel/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 30088 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tc/tc0/galle_face_hotel/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 30532 triangles; 5 materials; no embedded photographs.

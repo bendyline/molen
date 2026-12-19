@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) =>
   JSON.parse(fs.readFileSync(new URL('../' + name + '.json', import.meta.url)));
@@ -553,10 +554,10 @@ function build(out, _frame, lod = 3) {
   drum(out, lod);
   octagonalRoof(out, lod);
 }
-export const memorialSkyline = (out, frame) => build(out, frame, 0);
-export const memorialDistrict = (out, frame) => build(out, frame, 1);
-export const memorialStreet = (out, frame) => build(out, frame, 2);
-export const memorialCloseup = (out, frame) => build(out, frame, 3);
+export const memorialSkyline = outward((out, frame) => build(out, frame, 0), { grade: -7, open: ['roof'], maxTriangles: 1000 });
+export const memorialDistrict = outward((out, frame) => build(out, frame, 1), { grade: -7, open: ['roof'] });
+export const memorialStreet = outward((out, frame) => build(out, frame, 2), { grade: -7, open: ['roof'], maxTriangles: 16000 });
+export const memorialCloseup = outward((out, frame) => build(out, frame, 3), { grade: -7, open: ['roof'] });
 
 const recipe = 'memorial-model.mjs';
 const camera = [55, 38, 111],
@@ -569,7 +570,7 @@ export const memorialModel = {
   wikidataId: plan.wikidataId,
   recipe,
   surfaces,
-  build,
+  build: outward(build, { grade: -7, open: ['roof'] }),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'active-geographic-preview',

@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 const frame = JSON.parse(
@@ -866,8 +867,14 @@ function reviewed(o, level) {
     smallBuilding(shift(raw, floor - base), id, base, eaves, ridge, d);
   }
 }
-export const buildStirlingReviewedMaster = (o) => reviewed(o, 'closeup');
-export const buildStirlingReviewedSkyline = (o) => reviewed(o, 'skyline');
-export const buildStirlingReviewedDistrict = (o) => reviewed(o, 'district');
-export const buildStirlingReviewedStreet = (o) => reviewed(o, 'street');
-export const buildStirlingReviewedCloseup = (o) => reviewed(o, 'closeup');
+export const buildStirlingReviewedMaster = outward((o) => reviewed(o, 'closeup'), { grade: -34 });
+export const buildStirlingReviewedSkyline = outward((o) => reviewed(o, 'skyline'), {
+  grade: -34,
+  maxTriangles: 1000,
+});
+export const buildStirlingReviewedDistrict = outward((o) => reviewed(o, 'district'), {
+  grade: -34,
+  maxTriangles: 4000,
+});
+export const buildStirlingReviewedStreet = outward((o) => reviewed(o, 'street'), { grade: -34 });
+export const buildStirlingReviewedCloseup = outward((o) => reviewed(o, 'closeup'), { grade: -34 });

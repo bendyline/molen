@@ -13,6 +13,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const requireFromWorldgen = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -701,10 +702,10 @@ function build(out, lod) {
   balustrade(out, lod);
 }
 
-export const chateauSkyline = (out) => build(out, 0);
-export const chateauDistrict = (out) => build(out, 1);
-export const chateauStreet = (out) => build(out, 2);
-export const chateauCloseup = (out) => build(out, 3);
+export const chateauSkyline = outward((out) => build(out, 0), { grade: -4, maxTriangles: 1000 });
+export const chateauDistrict = outward((out) => build(out, 1), { grade: -4, maxTriangles: 4000 });
+export const chateauStreet = outward((out) => build(out, 2), { grade: -4, maxTriangles: 16000 });
+export const chateauCloseup = outward((out) => build(out, 3), { grade: -4 });
 
 const recipe = 'hautefort-chateau-model.mjs';
 const camera = [65, 40, 118],

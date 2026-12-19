@@ -1,6 +1,7 @@
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import { rgb, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import fit from './site-fit.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   sandstone: { slot: 'wall', graph: 'stone_sandstone_raw', roughness: 0.98 },
@@ -239,8 +240,8 @@ function build(out, lod) {
   crossing(out, lod);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { ground: ['rim', 'sandstone'], grade: -11, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { ground: ['rim', 'sandstone'], grade: -11 });
+export const buildStreet = outward((out) => build(out, 2), { ground: ['rim', 'sandstone'], grade: -11 });
+export const buildCloseup = outward((out) => build(out, 3), { ground: ['rim', 'sandstone'], grade: -11 });
 export const buildMaster = buildCloseup;

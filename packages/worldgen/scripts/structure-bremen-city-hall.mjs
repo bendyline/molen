@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const root = '../../../content/worldgen/source/places/u1/u1q/bremen_city_hall/',
   p = JSON.parse(fs.readFileSync(new URL(`${root}plan-controls.json`, import.meta.url))),
@@ -989,10 +990,10 @@ function build(o, _f, d = 3) {
   oldHall(o, d);
   newHall(o, d);
 }
-export const bremenCityHallSkyline = (o, f) => build(o, f, 0),
-  bremenCityHallDistrict = (o, f) => build(o, f, 1),
-  bremenCityHallStreet = (o, f) => build(o, f, 2),
-  bremenCityHallCloseup = (o, f) => build(o, f, 3);
+export const bremenCityHallSkyline = outward((o, f) => build(o, f, 0), { maxTriangles: 1000 }),
+  bremenCityHallDistrict = outward((o, f) => build(o, f, 1)),
+  bremenCityHallStreet = outward((o, f) => build(o, f, 2), { maxTriangles: 16000 }),
+  bremenCityHallCloseup = outward((o, f) => build(o, f, 3));
 export const bremenCityHallModel = {
   id: 'bremen_city_hall',
   key: 'bremen_city_hall',
@@ -1001,7 +1002,7 @@ export const bremenCityHallModel = {
   title: 'Bremen City Hall',
   category: 'civic',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief: p.authoringDirection,
   camera: [85, 58, 85],

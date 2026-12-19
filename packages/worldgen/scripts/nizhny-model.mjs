@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { buildNizhnyStadium } from './nizhny-stadium-model.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
     '../../../content/worldgen/source/places/uf/ufp/nizhny_novgorod_stadium/',
@@ -71,10 +72,10 @@ function build(out, detail) {
   };
   buildNizhnyStadium(emit, detail, r);
 }
-export const buildNizhnySkyline = (o) => build(o, 0),
-  buildNizhnyDistrict = (o) => build(o, 1),
-  buildNizhnyStreet = (o) => build(o, 2),
-  buildNizhnyCloseup = (o) => build(o, 3);
+export const buildNizhnySkyline = outward((o) => build(o, 0), { grade: -3 }),
+  buildNizhnyDistrict = outward((o) => build(o, 1), { grade: -3, maxTriangles: 4000 }),
+  buildNizhnyStreet = outward((o) => build(o, 2), { grade: -3, maxTriangles: 16000 }),
+  buildNizhnyCloseup = outward((o) => build(o, 3), { grade: -3 });
 export const nizhnyStudy = {
   id: 'nizhny_novgorod_stadium',
   key: 'nizhny_novgorod_stadium',

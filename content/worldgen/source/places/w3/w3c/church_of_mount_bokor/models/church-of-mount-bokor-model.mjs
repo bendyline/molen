@@ -18,6 +18,7 @@ import {
   trimBlock,
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -373,10 +374,10 @@ function build(out, level) {
   tower(out, level);
   attachedRuin(out, level);
 }
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { grade: -3 });
+export const district = outward((out) => build(out, 1), { grade: -3 });
+export const street = outward((out) => build(out, 2), { grade: -3 });
+export const closeup = outward((out) => build(out, 3), { grade: -3 });
 
 const recipe = 'church-of-mount-bokor-model.mjs';
 const camera = [37, 22, 36];

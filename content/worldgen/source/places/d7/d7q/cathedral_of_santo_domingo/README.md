@@ -16,4 +16,4 @@ Interior geometry depicts the load-bearing nave, aisles and ribbed vaults with s
 
 The original modern elevation source remains unchanged and is used as an estimate for the historical grade.
 
-Build: `node content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/models/generate-cathedral-of-santo-domingo.mjs`. Add `--check` to verify exact regeneration. 16292 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/d7/d7q/cathedral_of_santo_domingo/models/generate-cathedral-of-santo-domingo.mjs`. Add `--check` to verify exact regeneration. 16925 triangles; 6 materials; no embedded photographs.

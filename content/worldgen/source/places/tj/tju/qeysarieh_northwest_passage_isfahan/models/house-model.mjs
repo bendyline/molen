@@ -8,6 +8,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   R = P.nativeCenterline;
 export const surfaces = {
@@ -394,10 +395,10 @@ export function buildHouse(o, _f, lod = 3) {
     notWholeGrandBazaarProxy: true,
   });
 }
-export const houseSkyline = (o, f) => buildHouse(o, f, 0),
-  houseDistrict = (o, f) => buildHouse(o, f, 1),
-  houseStreet = (o, f) => buildHouse(o, f, 2),
-  houseCloseup = (o, f) => buildHouse(o, f, 3);
+export const houseSkyline = outward((o, f) => buildHouse(o, f, 0)),
+  houseDistrict = outward((o, f) => buildHouse(o, f, 1)),
+  houseStreet = outward((o, f) => buildHouse(o, f, 2)),
+  houseCloseup = outward((o, f) => buildHouse(o, f, 3));
 const root = 'content/worldgen/source/places/tj/tju/qeysarieh_northwest_passage_isfahan',
   camera = [100, 80, 130],
   look = [0, 3, 0],
@@ -411,7 +412,7 @@ export const houseModel = {
   title: 'Qeysarieh Northwest Passage, Isfahan',
   recipe: 'house-model.mjs',
   surfaces,
-  build: buildHouse,
+  build: outward(buildHouse),
   category: 'landmark',
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

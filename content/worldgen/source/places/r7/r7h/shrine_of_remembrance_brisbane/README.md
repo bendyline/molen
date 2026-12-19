@@ -22,4 +22,4 @@ Plain subgrade closure beneath the AnnStreet paving is an unobserved structural-
 
 Six actual canonical slots/five shared graphs: Helidon sandstone wall, sandstone coping trim, granite foundation/terrazzo, cast bronze roof bucket for crest/urn, painted iron door bucket for railings and one local accent material for static flame/opaque pool colour. No physical roof implied by canonical material bucket, no water/fire simulation or generated photographic texture. Skyline retains all18 columns/open oculus/full site scope; near levels restore20-flute shafts/entasis/Doric capitals/abaci, original geometric rosettes/triglyphs, crest sprigs/iron pickets, exact mapped stair counts, coping/piers and floor pattern.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=shrine_of_remembrance_brisbane`. Add `--check` to verify exact regeneration. 24125 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=shrine_of_remembrance_brisbane`. Add `--check` to verify exact regeneration. 26832 triangles; 6 materials; no embedded photographs.

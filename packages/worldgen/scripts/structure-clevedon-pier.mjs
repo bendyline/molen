@@ -14,6 +14,7 @@ const traceryControls = JSON.parse(
 import earcut from 'earcut';
 import { beam, normalFor, sphere } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { quad } from './structure-mesh.mjs';
 
 const ref = 'palette:#ffffff',
@@ -1025,9 +1026,19 @@ function coarse(o, d) {
   B(o, 'stone', shore - 5, 0.32, 0, 8, 0.23, 6.5, stone);
 }
 export const clevedonPier = (o) => build(o, 3),
-  clevedonPierStreet = (o) => build(o, 2),
-  clevedonPierDistrict = (o) => coarse(o, 1),
-  clevedonPierSkyline = (o) => coarse(o, 0);
+  clevedonPierStreet = outward((o) => build(o, 2), {
+    grade: -20,
+    open: ['green', 'iron', 'spanNodes', 'spanTies'],
+  }),
+  clevedonPierDistrict = outward((o) => coarse(o, 1), {
+    grade: -20,
+    open: ['green', 'iron', 'spanNodes', 'spanTies'],
+  }),
+  clevedonPierSkyline = outward((o) => coarse(o, 0), {
+    grade: -20,
+    open: ['green', 'iron', 'spanNodes', 'spanTies'],
+    maxTriangles: 1000,
+  });
 const surfaces = {
   balconyIron: { slot: 'trim', graph: 'metal_painted', roughness: 0.84, metallic: 0.15 },
   crestIron: { slot: 'trim', graph: 'metal_painted', roughness: 0.84, metallic: 0.15 },
@@ -1085,7 +1096,7 @@ export const clevedonPierModel = {
     { name: 'deck-detail', position: [105, 7, 0], lookAt: [149, 5, 1.5] },
   ],
   mediumFiContext: { scale: 3, cameraYaw: 0 },
-  build: clevedonPier,
+  build: outward(clevedonPier, { grade: -20, open: ['green', 'iron', 'spanNodes', 'spanTies'] }),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

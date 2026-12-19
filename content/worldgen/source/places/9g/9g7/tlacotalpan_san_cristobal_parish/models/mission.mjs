@@ -17,6 +17,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   stone: { slot: 'wall', graph: 'stone_ashlar', roughness: 0.95 },
@@ -264,9 +265,12 @@ function nave(o, level) {
   ]) {
     strip(o, 'roof', f, 0, f.length, 11.33, 11.71, -0.32, 0.194, blue);
     if (level === 0) continue;
+    // One window to each bay between the buttresses.
+    if (level >= 2)
+      for (const v of [0.09, 0.27, 0.465, 0.675, 0.85])
+        thinWindow(o, f, v * f.length, 8.08, 0.84, 1.89, level, limed);
     for (const v of [0.18, 0.36, 0.57, 0.78, 0.92]) {
       const x = v * f.length;
-      if (level >= 2) thinWindow(o, f, x, 8.08, 0.84, 1.89, level, limed);
       const a = f.P(x - 0.56, 11.26, 0.009),
         b = f.P(x + 0.56, 11.26, 0.009);
       const c = f.P(x + 0.55, 7.14, 2.12),
@@ -707,8 +711,8 @@ export function buildLevel(out, level) {
   openTower(out, level);
   domeOut(out, level);
 }
-export const buildSkyline = (o) => buildLevel(o, 0);
-export const buildDistrict = (o) => buildLevel(o, 1);
-export const buildStreet = (o) => buildLevel(o, 2);
-export const buildCloseup = (o) => buildLevel(o, 3);
+export const buildSkyline = outward((o) => buildLevel(o, 0), { ground: ['limestone'], maxTriangles: 1000 });
+export const buildDistrict = outward((o) => buildLevel(o, 1), { ground: ['limestone'], maxTriangles: 4000 });
+export const buildStreet = outward((o) => buildLevel(o, 2), { ground: ['limestone'] });
+export const buildCloseup = outward((o) => buildLevel(o, 3), { ground: ['limestone'] });
 export const buildMaster = buildCloseup;

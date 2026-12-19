@@ -16,4 +16,4 @@ Independent unmodified USGS CA_LosAngeles_B23 raster 114605 retained. Bare-earth
 
 Column capitals/fluting, painted wall panels, roof tiles, balusters and brick arcade details are simplified progressively with distance. No physical-device frame-rate measurement claimed.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=getty_villa`. Add `--check` to verify exact regeneration. 63705 triangles; 7 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=getty_villa`. Add `--check` to verify exact regeneration. 64000 triangles; 7 materials; no embedded photographs.

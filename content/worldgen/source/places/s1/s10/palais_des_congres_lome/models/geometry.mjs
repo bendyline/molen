@@ -2,6 +2,7 @@ import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-tr
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import site from './site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   concrete: { graph: 'concrete_panel', slot: 'wall', roughness: 0.82, metallic: 0 },
@@ -178,6 +179,6 @@ function build(out, detail) {
   entranceCanopy(out);
   approach(out);
 }
-export const buildSkyline = (out)=>build(out,0);
-export const buildDistrict = (out)=>build(out,1);
-export const buildMaster = (out)=>build(out,2);
+export const buildSkyline = outward((out)=>build(out,0), { grade: -3 });
+export const buildDistrict = outward((out)=>build(out,1), { grade: -3 });
+export const buildMaster = outward((out)=>build(out,2), { grade: -3 });

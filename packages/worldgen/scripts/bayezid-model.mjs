@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) => {
   if (h.shape === 'pointed') {
@@ -863,10 +864,10 @@ function build(target, d) {
       );
     }
 }
-export const buildBayezidSkyline = (o) => build(o, 0),
-  buildBayezidDistrict = (o) => build(o, 1),
-  buildBayezidStreet = (o) => build(o, 2),
-  buildBayezidCloseup = (o) => build(o, 3);
+export const buildBayezidSkyline = outward((o) => build(o, 0), { maxTriangles: 1000 }),
+  buildBayezidDistrict = outward((o) => build(o, 1), { maxTriangles: 4000 }),
+  buildBayezidStreet = outward((o) => build(o, 2)),
+  buildBayezidCloseup = outward((o) => build(o, 3));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const bayezidStudy = {
   id: 'bayezid_ii_mosque',
@@ -877,7 +878,7 @@ export const bayezidStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

@@ -5,6 +5,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import site from './site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   frame: { graph: 'concrete_plain', slot: 'wall', metallic: 0, roughness: 0.84 },
@@ -258,6 +259,6 @@ function build(out, mode) {
   box(tower, 'frame', [16.7, 22.5, 10.8], [18.24, 159.9, 13.3], pale);
   box(tower, 'frame', [-16.94, 158.2, -9.4], [-15.84, 183.9, -5.9], pale);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildMaster = (out) => build(out, 2);
+export const buildSkyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { maxTriangles: 4000 });
+export const buildMaster = outward((out) => build(out, 2), { maxTriangles: 16000 });

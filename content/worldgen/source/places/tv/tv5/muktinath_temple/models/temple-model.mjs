@@ -8,6 +8,7 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const surfaces = {
@@ -756,7 +757,7 @@ export function buildMuktinathTempleLevel(out, level) {
   shrine(out, tier);
   pavilion(out, tier);
 }
-export const buildMuktinathTempleSkyline = (out) => buildMuktinathTempleLevel(out, 'skyline');
-export const buildMuktinathTempleDistrict = (out) => buildMuktinathTempleLevel(out, 'district');
-export const buildMuktinathTempleStreet = (out) => buildMuktinathTempleLevel(out, 'street');
-export const buildMuktinathTempleCloseup = (out) => buildMuktinathTempleLevel(out, 'closeup');
+export const buildMuktinathTempleSkyline = outward((out) => buildMuktinathTempleLevel(out, 'skyline'), { open: ['water'], maxTriangles: 1000 });
+export const buildMuktinathTempleDistrict = outward((out) => buildMuktinathTempleLevel(out, 'district'), { open: ['water'] });
+export const buildMuktinathTempleStreet = outward((out) => buildMuktinathTempleLevel(out, 'street'), { open: ['water'] });
+export const buildMuktinathTempleCloseup = outward((out) => buildMuktinathTempleLevel(out, 'closeup'), { open: ['water'] });

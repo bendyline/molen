@@ -91,7 +91,7 @@ it('reproduces the untouched Malbork master and binds the signed frame and retai
     a = createArchitecturalSurfaceAuthoring(originals, { legacyAlphaFields: true });
   malborkStudy.build(a.wrap(b));
   const m = b.finalize();
-  expect(m.triangleCount).toBe(516537);
+  expect(m.triangleCount).toBe(517908);
   const spec = await read(`${source}/spec.json`),
     frame = await read(`${source}/map-frame.json`),
     grade = await read(`${source}/site-grade.json`);

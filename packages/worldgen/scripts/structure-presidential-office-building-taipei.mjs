@@ -6,6 +6,7 @@ import nativeFrame from '../../../content/worldgen/source/places/ws/wsq/presiden
 };
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { quad } from './structure-mesh.mjs';
 
 const ref = 'palette:#ffffff',
@@ -732,44 +733,51 @@ export function presidentialOfficeBuildingTaipei(out, frame = nativeFrame, d = 3
           );
   }
 }
-export const presidentialOfficeBuildingTaipeiSkyline = (o, f) =>
-  presidentialOfficeBuildingTaipei(o, f, 0);
-export function presidentialOfficeBuildingTaipeiDistrict(out, frame) {
-  presidentialOfficeBuildingTaipei(out, frame, 0);
-  for (const [a, x, z, w, bays] of [
-    [0, 0, 38.1, 100, 23],
-    [Math.PI, 0, -37.7, 100, 23],
-    [-Math.PI / 2, -64.4, 0, 51, 11],
-    [Math.PI / 2, 64.6, 0, 51, 11],
-  ]) {
-    const o = oriented(out, a, x, z);
-    for (const y of [3.2, 8.4, 13.6, 18.8, 22.2])
-      face(o, 'stone', -w / 2, w / 2, y, y + 0.28, 0, pale);
-    for (let i = 0; i < bays; i++) {
-      const xx = -w / 2 + ((i + 0.5) * w) / bays;
-      if ((a === 0 || a === Math.PI) && Math.abs(xx) < 14) continue;
-      for (const [y, h] of [
-        [4.1, 3.0],
-        [9.2, 3.4],
-        [14.5, 3.3],
-        [20, 1.8],
-      ])
-        face(o, 'glass', xx - 0.7, xx + 0.7, y, y + h, 0.02, glass);
-      if (a !== Math.PI / 2) {
-        B(o, 'brick', xx + w / bays / 2, 3.5, 0.04, 0.48, 10.0, 0.6, red);
-        B(o, 'stone', xx + w / bays / 2, 13.9, 0.04, 0.5, 4.6, 0.6, pale);
+export const presidentialOfficeBuildingTaipeiSkyline = outward(
+  (o, f) => presidentialOfficeBuildingTaipei(o, f, 0),
+  { maxTriangles: 1000 },
+);
+export const presidentialOfficeBuildingTaipeiDistrict = outward(
+  function presidentialOfficeBuildingTaipeiDistrict(out, frame) {
+    presidentialOfficeBuildingTaipei(out, frame, 0);
+    for (const [a, x, z, w, bays] of [
+      [0, 0, 38.1, 100, 23],
+      [Math.PI, 0, -37.7, 100, 23],
+      [-Math.PI / 2, -64.4, 0, 51, 11],
+      [Math.PI / 2, 64.6, 0, 51, 11],
+    ]) {
+      const o = oriented(out, a, x, z);
+      for (const y of [3.2, 8.4, 13.6, 18.8, 22.2])
+        face(o, 'stone', -w / 2, w / 2, y, y + 0.28, 0, pale);
+      for (let i = 0; i < bays; i++) {
+        const xx = -w / 2 + ((i + 0.5) * w) / bays;
+        if ((a === 0 || a === Math.PI) && Math.abs(xx) < 14) continue;
+        for (const [y, h] of [
+          [4.1, 3.0],
+          [9.2, 3.4],
+          [14.5, 3.3],
+          [20, 1.8],
+        ])
+          face(o, 'glass', xx - 0.7, xx + 0.7, y, y + h, 0.02, glass);
+        if (a !== Math.PI / 2) {
+          B(o, 'brick', xx + w / bays / 2, 3.5, 0.04, 0.48, 10.0, 0.6, red);
+          B(o, 'stone', xx + w / bays / 2, 13.9, 0.04, 0.5, 4.6, 0.6, pale);
+        }
       }
     }
-  }
-  for (const x of [-56, 56])
-    for (const z of [-31.6, 31.6])
-      for (let i = 0; i < 4; i++) {
-        const o = oriented(out, (i * Math.PI) / 2, x, z);
-        for (const y of [5, 10.2, 15.4, 20.6]) face(o, 'glass', -0.7, 0.7, y, y + 2.8, 4.54, glass);
-      }
-}
-export const presidentialOfficeBuildingTaipeiStreet = (o, f) =>
-  presidentialOfficeBuildingTaipei(o, f, 1);
+    for (const x of [-56, 56])
+      for (const z of [-31.6, 31.6])
+        for (let i = 0; i < 4; i++) {
+          const o = oriented(out, (i * Math.PI) / 2, x, z);
+          for (const y of [5, 10.2, 15.4, 20.6])
+            face(o, 'glass', -0.7, 0.7, y, y + 2.8, 4.54, glass);
+        }
+  },
+);
+export const presidentialOfficeBuildingTaipeiStreet = outward(
+  (o, f) => presidentialOfficeBuildingTaipei(o, f, 1),
+  { maxTriangles: 16000 },
+);
 const surfaces = {
   brick: { slot: 'wall', graph: 'brick', roughness: 0.94, metallic: 0 },
   stone: { slot: 'wall', graph: 'concrete_plain', roughness: 0.92, metallic: 0 },
@@ -785,7 +793,7 @@ export const presidentialOfficeBuildingTaipeiModel = {
   recipe: 'structure-presidential-office-building-taipei.mjs',
   cell: 'ws/wsq',
   title: 'Presidential Office Building, Taipei',
-  build: presidentialOfficeBuildingTaipei,
+  build: outward(presidentialOfficeBuildingTaipei, { maxTriangles: 64000, dropUnseen: true }),
   surfaces,
   brief:
     'Surviving red-brick and pale aggregate presidential office: two open courtyards with white internal elevations, lower central hall with curved roof, approximately60m tall cruciform central shaft and ornate arched crown/pyramidal gray cap. Four green-hipped corner towers, paired flat guard towers and present flat entrance porches, differentiated deep arcades on east/south/west with north facade solid, perforated balustrades, raised vents and green metal wing roofs. Service/security annexes and precinct landscaping excluded.',

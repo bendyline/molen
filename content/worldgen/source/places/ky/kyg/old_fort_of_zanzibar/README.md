@@ -14,4 +14,4 @@ The native outer and inner rings constrain the masonry envelope and courtyards. 
 
 Original terrain is preserved. The inland field rises toward the rear towers and may include roof or canopy elevations. Wall contact and historical terrace levels are approximate.
 
-Build: `node content/worldgen/source/places/ky/kyg/old_fort_of_zanzibar/models/generate-zanzibar-old-fort.mjs`. Add `--check` to verify exact regeneration. 9706 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ky/kyg/old_fort_of_zanzibar/models/generate-zanzibar-old-fort.mjs`. Add `--check` to verify exact regeneration. 14856 triangles; 5 materials; no embedded photographs.

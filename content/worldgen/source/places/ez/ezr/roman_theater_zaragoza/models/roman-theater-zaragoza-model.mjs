@@ -12,6 +12,7 @@ import {
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -390,10 +391,10 @@ function build(out, level) {
   platform(out, level);
   shelter(out, level);
 }
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { grade: -6, open: ['roof'], maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1), { grade: -6, open: ['roof'] });
+export const street = outward((out) => build(out, 2), { grade: -6, open: ['roof'] });
+export const closeup = outward((out) => build(out, 3), { grade: -6, open: ['roof'] });
 
 const recipe = 'roman-theater-zaragoza-model.mjs';
 const camera = [102, 74, -98];

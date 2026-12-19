@@ -5,6 +5,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { face, up } from '../../summer_palace/models/summer-palace-model.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   timber: { slot: 'trim', graph: 'wood_plain' },
@@ -155,8 +156,8 @@ function build(out, detail) {
   fence(out, [1.083, 2.23, 3.58], detail);
 }
 
-export const buildMaster = (out) => build(out, 3);
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildMaster = outward((out) => build(out, 3));
+export const buildSkyline = outward((out) => build(out, 0));
+export const buildDistrict = outward((out) => build(out, 1));
+export const buildStreet = outward((out) => build(out, 2));
+export const buildCloseup = outward((out) => build(out, 3));

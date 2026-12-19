@@ -14,4 +14,4 @@ The original terrain is unchanged. Individual fountain floor levels, wing roof h
 
 The garden structures capture major architectural forms. Small carving, detailed statuary, planted beds, and active fountain hydraulics are simplified.
 
-Build: `node content/worldgen/source/places/sr/sr3/villa_d_este/models/generate-villa-d-este.mjs`. Add `--check` to verify exact regeneration. 22655 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sr/sr3/villa_d_este/models/generate-villa-d-este.mjs`. Add `--check` to verify exact regeneration. 30039 triangles; 6 materials; no embedded photographs.

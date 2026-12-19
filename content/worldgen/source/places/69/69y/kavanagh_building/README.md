@@ -22,4 +22,4 @@ Six actual canonical material slots: stucco wall/trim, concrete roof/plinth, pai
 
 Original16641 independently sampled field/raw tile/PNG frozen before geometry and retained unchanged. Urban terrain artifacts partly cover low wings/thresholds in source views; no fitting/flattening/reacquisition or surrounding ground pad. Approximate geographic preview and replacementfalse; exact host contact unverified.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=kavanagh_building`. Add `--check` to verify exact regeneration. 46707 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=kavanagh_building`. Add `--check` to verify exact regeneration. 47532 triangles; 6 materials; no embedded photographs.

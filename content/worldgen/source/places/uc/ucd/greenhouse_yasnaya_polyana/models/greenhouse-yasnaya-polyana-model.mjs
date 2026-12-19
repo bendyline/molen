@@ -7,6 +7,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { MATERIAL_REPEAT_METERS } from '../../../../../../../../packages/worldgen/scripts/standard-materials.mjs';
 import { buildGreenhouse } from './greenhouse-yasnaya-polyana-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const source = new URL('../', import.meta.url),
   read = (n) => JSON.parse(readFileSync(new URL(n, source), 'utf8')),
@@ -99,10 +100,10 @@ function build(out, detail) {
   };
   buildGreenhouse(emit, detail, { ...r, datumMeters: fit.datumMeters });
 }
-export const buildGreenhouseSkyline = (o) => build(o, 0),
-  buildGreenhouseDistrict = (o) => build(o, 1),
-  buildGreenhouseStreet = (o) => build(o, 2),
-  buildGreenhouseCloseup = (o) => build(o, 3);
+export const buildGreenhouseSkyline = outward((o) => build(o, 0), { open: ['glass'] }),
+  buildGreenhouseDistrict = outward((o) => build(o, 1), { open: ['glass'] }),
+  buildGreenhouseStreet = outward((o) => build(o, 2), { open: ['glass'] }),
+  buildGreenhouseCloseup = outward((o) => build(o, 3), { open: ['glass'] });
 export const greenhouseStudy = {
   id: 'greenhouse_yasnaya_polyana',
   key: 'greenhouse_yasnaya_polyana',

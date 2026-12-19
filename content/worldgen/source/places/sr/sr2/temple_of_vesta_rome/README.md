@@ -16,7 +16,7 @@ Two registered recipes rebuild the present-day ruin and four budgeted levels. Fo
 
 ## Model and axes
 
-5,486 triangles; 16,458 vertices; 4 material groups; 661,284 bytes. Native bounds: -7.361, -1.519, -7.358 to 7.539, 11.447, 7.542. Source hash: `sha256:f60dec979709bc2a381ac7fc2bc164dcb8d87eecadf19ae897ad23b8a1dd6f89`.
+5,496 triangles; 16,488 vertices; 4 material groups; 662,484 bytes. Native bounds: -7.361, -1.519, -7.358 to 7.539, 11.447, 7.542. Source hash: `sha256:caf70e24ba4e3f3cc7d874147e1ffe0f10f73bc0c06ea8730b0d3869434bd6bb`.
 
 {"x":"east","y":"up","z":"south"}
 

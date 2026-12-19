@@ -12,6 +12,7 @@ import {
   torus,
 } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 const plan = JSON.parse(
@@ -776,9 +777,9 @@ function build(o, _frame, d = 3) {
   canopy(o, d);
   sign(o, d);
 }
-export const lisboaSkyline = (o, f) => build(o, f, 0);
-export const lisboaDistrict = (o, f) => build(o, f, 1);
-export const lisboaStreet = (o, f) => build(o, f, 2);
+export const lisboaSkyline = outward((o, f) => build(o, f, 0));
+export const lisboaDistrict = outward((o, f) => build(o, f, 1), { maxTriangles: 4000 });
+export const lisboaStreet = outward((o, f) => build(o, f, 2), { maxTriangles: 16000 });
 export const casinoLisboaMacauModel = {
   id: 'casino_lisboa_macau',
   key: 'casino_lisboa_macau',
@@ -787,7 +788,7 @@ export const casinoLisboaMacauModel = {
   title: 'Casino Lisboa (Macau)',
   category: 'hospitality-entertainment',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { maxTriangles: 64000, dropUnseen: true }),
   surfaces,
   brief:
     'Complete original Hotel/Casino Lisboa from native circular front tower/T-shaped rear tower/bent eastern wing, plus bounded inferred low connectors/west domed annex, aqua scalloped entrance canopy and signboard. Ochre walls, dark recessed glazing, strong white vertical/curving and octagonal relief window tracery, stepped wing heights, three flared white ribbed roof/open-fin crowns with genuinely pierced gold radial finials, intrinsic entry platforms/stairs and original geometric name lettering. Native site boundary is not a building slab. Separate GrandLisboa/BankofChina/Wynn/roundabout/transit pavilion and landscape excluded; hidden layout/sections/height conventions/contact are estimates.',

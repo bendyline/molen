@@ -8,6 +8,7 @@ import {
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   page: { slot: 'roof', graph: 'concrete_plain', roughness: 0.92 },
@@ -111,6 +112,6 @@ function build(out, detail) {
   book(out, detail);
   relief(out, detail);
 }
-export const buildMaster = (out) => build(out, 'master');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildSkyline = (out) => build(out, 'skyline');
+export const buildMaster = outward((out) => build(out, 'master'));
+export const buildDistrict = outward((out) => build(out, 'district'));
+export const buildSkyline = outward((out) => build(out, 'skyline'));

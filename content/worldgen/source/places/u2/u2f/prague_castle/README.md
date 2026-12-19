@@ -22,7 +22,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-63,809 triangles; 134,637 vertices; 8 material groups; 5,617,324 bytes. Native bounds: -279.231, -28.963, -91.804 to 279.226, 99.300, 91.805. Source hash: `sha256:4aefcfad8be943fa5be66dceb79bcee6ab530fdb5723789c59bbf40fe77d9bb9`.
+71,443 triangles; 150,911 vertices; 8 material groups; 6,294,796 bytes. Native bounds: -279.231, -28.963, -91.804 to 279.226, 99.300, 91.805. Source hash: `sha256:245fe1e4bfa535ad90da3ffc76983f7a00d0b14bb08c12dd772dc341f519578e`.
 
 {"up":"+Y","longitudinal":"+X from western palace toward the eastern gate","front":"+Z toward the southern gardens","origin":"Signed original map frame;Y0 Third Courtyard terrain reference. Relative Bpv grade, no forced absolute runtime elevation."}
 

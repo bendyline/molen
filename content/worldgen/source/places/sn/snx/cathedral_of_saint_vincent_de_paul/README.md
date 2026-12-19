@@ -12,4 +12,4 @@ The main footprint follows the current mapped perimeter. Tower, roof, dome and s
 
 The façade includes geometric interpretations of the stained glass and mosaic. The model excludes interiors, adjacent buildings and individual carved figures.
 
-Build: `node content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/models/generate-cathedral-of-saint-vincent-de-paul.mjs`. Add `--check` to verify exact regeneration. 8690 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sn/snx/cathedral_of_saint_vincent_de_paul/models/generate-cathedral-of-saint-vincent-de-paul.mjs`. Add `--check` to verify exact regeneration. 10336 triangles; 7 materials; no embedded photographs.

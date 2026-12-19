@@ -20,4 +20,4 @@ Own independent512m129x129/16641height source field and raw source tile acquired
 
 Four complete authoredLODs retain original perimeter controls, all main housings, contained vessels, full framework, ducts and maintenance deck silhouettes. Near levels add frame bracing, rails, stairs, vessel collars and equipment face divisions. Internal yard openings remain open. Historical2014context preview/currentworldeligiblefalse.
 
-Build: `node content/worldgen/source/places/r4/r49/olympic_dam_west_process_block/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 12246 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/r4/r49/olympic_dam_west_process_block/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 12252 triangles; 6 materials; no embedded photographs.

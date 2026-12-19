@@ -4,6 +4,7 @@ import {
   quad,
   tube,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   concrete: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.9, metallic: 0 },
@@ -205,6 +206,6 @@ function build(out, detail) {
   canopy(out, detail);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildMaster = (out) => build(out, 2);
+export const buildSkyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1));
+export const buildMaster = outward((out) => build(out, 2));

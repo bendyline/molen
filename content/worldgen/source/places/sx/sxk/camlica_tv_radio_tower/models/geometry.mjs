@@ -7,6 +7,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   concrete: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.88 },
@@ -373,7 +374,7 @@ function tower(out, detail) {
   mast(out, detail);
   podium(out, detail);
 }
-export const buildSkyline = (out) => tower(out, 0);
-export const buildDistrict = (out) => tower(out, 1);
-export const buildStreet = (out) => tower(out, 2);
-export const buildCloseup = (out) => tower(out, 3);
+export const buildSkyline = outward((out) => tower(out, 0), { ground: ['paving'], grade: -3, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => tower(out, 1), { ground: ['paving'], grade: -3, maxTriangles: 4000 });
+export const buildStreet = outward((out) => tower(out, 2), { ground: ['paving'], grade: -3 });
+export const buildCloseup = outward((out) => tower(out, 3), { ground: ['paving'], grade: -3 });

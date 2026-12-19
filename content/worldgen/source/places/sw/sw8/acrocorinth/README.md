@@ -18,7 +18,7 @@ Model geometry adapts licensed archaeological wall data,under CC-BY-SA-4.0;see L
 
 ## Model and axes
 
-5,422 triangles; 16,266 vertices; 4 material groups; 653,328 bytes. Native bounds: -428.849, -151.079, -260.021 to 404.490, 64.520, 266.434. Source hash: `sha256:3cac2e543c7a1151aa6e1a70030536982b5fa2c3929f5d628b1e8d246410f0d9`.
+9,628 triangles; 28,884 vertices; 4 material groups; 1,158,052 bytes. Native bounds: -428.849, -151.079, -260.021 to 404.490, 64.520, 266.434. Source hash: `sha256:c830577bcc8281c644384feb4248c835c9ff66cc13d5cafe03cea2fb86370322`.
 
 {"up":"+Y","longitudinal":"+X approximately east along the ridge","lateral":"+Z approximately south toward the Ottoman keep","origin":"Site anchor; Y0 standard viewer PMTiles anchor datum. Original terrain patch omitted from runtime."}
 

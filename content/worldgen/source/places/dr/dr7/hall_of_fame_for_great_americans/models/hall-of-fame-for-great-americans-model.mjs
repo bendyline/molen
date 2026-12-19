@@ -8,6 +8,7 @@ import {
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const plan = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
 const frame = JSON.parse(fs.readFileSync(new URL('../map-frame.json', import.meta.url)));
@@ -251,10 +252,10 @@ function build(out, lod) {
   shelter(out, lod, segments);
   ends(out, lod);
 }
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { grade: -2 });
+export const district = outward((out) => build(out, 1), { grade: -2 });
+export const street = outward((out) => build(out, 2), { grade: -2 });
+export const closeup = outward((out) => build(out, 3), { grade: -2 });
 const recipe = 'hall-of-fame-for-great-americans-model.mjs';
 const camera = [-76, 33, 39];
 const lookAt = [-3, 2, 0];

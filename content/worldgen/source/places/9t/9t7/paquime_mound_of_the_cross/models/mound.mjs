@@ -7,6 +7,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import grades from '../grades.json' with { type: 'json' };
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   earth: { slot: 'foundation', graph: 'earth_rammed', roughness: 0.99 },
@@ -204,8 +205,8 @@ function landform(o, section, height, group, level) {
 export function buildLevel(out, level) {
   for (const [i, ring] of site.rings.entries()) landform(out, ring, site.height[i], i, level);
 }
-export const buildSkyline = (out) => buildLevel(out, 0);
-export const buildDistrict = (out) => buildLevel(out, 1);
-export const buildStreet = (out) => buildLevel(out, 2);
-export const buildCloseup = (out) => buildLevel(out, 3);
+export const buildSkyline = outward((out) => buildLevel(out, 0), { ground: ['earth'], grade: -2 });
+export const buildDistrict = outward((out) => buildLevel(out, 1), { ground: ['earth'], grade: -2 });
+export const buildStreet = outward((out) => buildLevel(out, 2), { ground: ['earth'], grade: -2 });
+export const buildCloseup = outward((out) => buildLevel(out, 3), { ground: ['earth'], grade: -2 });
 export const buildMaster = buildCloseup;

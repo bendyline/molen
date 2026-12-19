@@ -14,4 +14,4 @@ The view shows several periods of surviving red granite and lime render. Masonry
 
 The original bare-earth terrain is retained. The ancient full moat, lost upper walls and historical interior reconstruction are outside this scope.
 
-Build: `node content/worldgen/source/places/u6/u6w/kastelholm_castle/models/generate-kastelholm-castle.mjs`. Add `--check` to verify exact regeneration. 17302 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u6/u6w/kastelholm_castle/models/generate-kastelholm-castle.mjs`. Add `--check` to verify exact regeneration. 19486 triangles; 8 materials; no embedded photographs.

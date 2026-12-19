@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) => {
   if (h.shape === 'pointed') {
@@ -888,10 +889,10 @@ function build(target, d) {
   tower(out, face, d);
   gates(out, face, d);
 }
-export const buildXianSkyline = (o) => build(o, 0),
-  buildXianDistrict = (o) => build(o, 1),
-  buildXianStreet = (o) => build(o, 2),
-  buildXianCloseup = (o) => build(o, 3);
+export const buildXianSkyline = outward((o) => build(o, 0), { maxTriangles: 1000 }),
+  buildXianDistrict = outward((o) => build(o, 1), { maxTriangles: 4000 }),
+  buildXianStreet = outward((o) => build(o, 2)),
+  buildXianCloseup = outward((o) => build(o, 3));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const xianStudy = {
   id: 'great_mosque_of_xi_an',
@@ -902,7 +903,7 @@ export const xianStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

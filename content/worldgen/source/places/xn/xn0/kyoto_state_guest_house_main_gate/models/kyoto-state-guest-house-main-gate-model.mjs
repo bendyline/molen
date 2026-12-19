@@ -13,6 +13,7 @@ import {
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) =>
   JSON.parse(fs.readFileSync(new URL('../' + name + '.json', import.meta.url)));
@@ -271,10 +272,10 @@ function build(out, level) {
   wingWall(out, [8.2, 7.41], [13.5, 7.41], wallY + 0.51, level);
 }
 
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1));
+export const street = outward((out) => build(out, 2));
+export const closeup = outward((out) => build(out, 3));
 
 const recipe = 'kyoto-state-guest-house-main-gate-model.mjs';
 const camera = [19, 13, 27],

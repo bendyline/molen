@@ -12,4 +12,4 @@ The preserved cottage including the attached agricultural bays. Freestanding wal
 
 Individual sill and stack heights are estimated from the photograph and heritage description.
 
-Build: `node content/worldgen/source/places/gc/gcu/burns_cottage/models/generate-burns-cottage.mjs`. Add `--check` to verify exact regeneration. 730 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/gc/gcu/burns_cottage/models/generate-burns-cottage.mjs`. Add `--check` to verify exact regeneration. 968 triangles; 5 materials; no embedded photographs.

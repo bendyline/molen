@@ -14,4 +14,4 @@ The model focuses on the surviving historic visitor complex. Modern exhibit buil
 
 White masonry frontage and orange clay roofs are supported by the public-domain image. Sculptures, distinctive modern lettering and decorative panel artwork were excluded.
 
-Build: `node content/worldgen/source/places/qq/qqw/sonobudoyo_museum/models/generate-sonobudoyo-museum.mjs`. Add `--check` to verify exact regeneration. 7128 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/qq/qqw/sonobudoyo_museum/models/generate-sonobudoyo-museum.mjs`. Add `--check` to verify exact regeneration. 8012 triangles; 6 materials; no embedded photographs.

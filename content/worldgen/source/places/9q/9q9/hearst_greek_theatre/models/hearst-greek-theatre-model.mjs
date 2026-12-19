@@ -13,6 +13,7 @@ import {
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const plan = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
 const frame = JSON.parse(fs.readFileSync(new URL('../map-frame.json', import.meta.url)));
@@ -343,10 +344,10 @@ function build(out, lod) {
   wings(out, lod);
   bowl(out, lod);
 }
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { ground: ['grass'], maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1), { ground: ['grass'] });
+export const street = outward((out) => build(out, 2), { ground: ['grass'] });
+export const closeup = outward((out) => build(out, 3), { ground: ['grass'] });
 const recipe = 'hearst-greek-theatre-model.mjs';
 const camera = [105, 55, 45];
 const lookAt = [-6, 6, 0];

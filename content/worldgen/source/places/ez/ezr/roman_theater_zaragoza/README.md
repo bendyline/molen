@@ -12,4 +12,4 @@ The preserved fragments and walkways are modeled at medium fidelity. Individual 
 
 The original elevation grid is retained, and the bounded excavation uses its own interior floor and retaining edges to keep the remains visible in Earth view.
 
-Build: `node content/worldgen/source/places/ez/ezr/roman_theater_zaragoza/models/generate-roman-theater-zaragoza.mjs`. Add `--check` to verify exact regeneration. 7981 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ez/ezr/roman_theater_zaragoza/models/generate-roman-theater-zaragoza.mjs`. Add `--check` to verify exact regeneration. 9028 triangles; 8 materials; no embedded photographs.

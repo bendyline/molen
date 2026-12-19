@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { buildChineseHipRoof } from '../../../../../../../../packages/worldgen/scripts/chinese-roof-geometry.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url), 'utf8'));
 export const surfaces = {
@@ -539,8 +540,8 @@ function build(out, level) {
     pavilion(p, b.w, b.d, b.h, b.bay, level, { upper: b.kind === 'doublePavilion', open: true });
   }
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
-export const buildMaster = (out) => build(out, 4);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -10, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -10, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -10, maxTriangles: 16000 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -10 });
+export const buildMaster = outward((out) => build(out, 4), { grade: -10 });

@@ -16,4 +16,4 @@ Two exact cleared Qualla public-domain Ijanderson977 originals control sloping r
 
 Detached power station/substation and transmission towers, friendship monument, villages, Low Dam and water landscape are excluded. Native dam-only ground opening avoids duplicate earth surfaces; host reservoir level, source DEM and bank/submerged contact remain approximate.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=aswan_high_dam`. Add `--check` to verify exact regeneration. 13120 triangles; 4 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=aswan_high_dam`. Add `--check` to verify exact regeneration. 13300 triangles; 4 materials; no embedded photographs.

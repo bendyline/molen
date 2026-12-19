@@ -10,6 +10,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   granite: { slot: 'wall', graph: 'stone_granite', roughness: 0.95 },
@@ -174,8 +175,8 @@ function build(output, detail) {
     for (const hole of holes) facade(out, outwardRing(hole).reverse(), detail - 1, true);
   clockAttic(out, detail);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0));
+export const buildDistrict = outward((out) => build(out, 1));
+export const buildStreet = outward((out) => build(out, 2));
+export const buildCloseup = outward((out) => build(out, 3));
 export const buildMaster = buildCloseup;

@@ -14,4 +14,4 @@ The curvature, number and thickness of the entrance fins, east pavilion aperture
 
 The model represents the gallery itself. Nearby artwork and the Legislative Assembly across Queen Street are outside the building scope.
 
-Build: `node content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/models/generate-beaverbrook-art-gallery.mjs`. Add `--check` to verify exact regeneration. 3741 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/f8/f80/beaverbrook_art_gallery/models/generate-beaverbrook-art-gallery.mjs`. Add `--check` to verify exact regeneration. 4912 triangles; 6 materials; no embedded photographs.

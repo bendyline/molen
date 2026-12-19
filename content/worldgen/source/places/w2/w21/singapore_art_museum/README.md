@@ -14,4 +14,4 @@ The named polygon fixes the footprint. The cleared photograph constrains the ent
 
 The original Terrarium field is preserved. Its elevations climb sharply on the east wing and may include roof or canopy elevations. Model contact uses approximate forecourt paving.
 
-Build: `node content/worldgen/source/places/w2/w21/singapore_art_museum/models/generate-singapore-art-museum.mjs`. Add `--check` to verify exact regeneration. 34051 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/w2/w21/singapore_art_museum/models/generate-singapore-art-museum.mjs`. Add `--check` to verify exact regeneration. 44375 triangles; 5 materials; no embedded photographs.

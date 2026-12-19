@@ -2,6 +2,7 @@
 import earcut from 'earcut';
 import { loft, normalFor } from './authored-structure-mesh.mjs';
 import { block, color, curvedSlab, pavilion, ringTower } from './las-vegas-geometry.mjs';
+import { outward } from './outward-faces.mjs';
 import { quad } from './structure-mesh.mjs';
 
 const blue = '#698897';
@@ -2754,7 +2755,7 @@ export const cityCenterModels = [
     terrainBasis,
     limitations:
       'Approximate roof facets and storefronts fit the retained mall outline. The podium yields to the mapped skybridge stair and deck route and stays outside the tram station and guideway.',
-    build: crystals,
+    build: outward(crystals, { grade: -2 }),
   },
   {
     id: 'waldorf_astoria_las_vegas',

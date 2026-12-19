@@ -16,4 +16,4 @@ Integral clock/sculpture group, bronze Vanderbilt, original monumental windows a
 
 Native independent terrain retained unchanged; geographic activation requires current source contact review. Footprint replacement disabled.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=grand_central_terminal`. Add `--check` to verify exact regeneration. 63622 triangles; 7 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=grand_central_terminal`. Add `--check` to verify exact regeneration. 63810 triangles; 7 materials; no embedded photographs.

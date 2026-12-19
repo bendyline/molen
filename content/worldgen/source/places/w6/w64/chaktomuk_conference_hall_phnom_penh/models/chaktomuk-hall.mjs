@@ -7,6 +7,7 @@ import {
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { apex, approach, floor, outline, rim, streetEdges } from './site-outline.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   roof: { slot: 'roof', graph: 'clay_fired', roughness: 0.83 },
@@ -261,7 +262,7 @@ function build(out,tier){
   meetingSpire(out,tier);
 }
 
-export function buildSkyline(out){build(out,0);}
-export function buildDistrict(out){build(out,1);}
-export function buildStreet(out){build(out,2);}
-export function buildMaster(out){build(out,3);}
+export const buildSkyline = outward(function buildSkyline(out){build(out,0);}, { grade: -9, maxTriangles: 1000 });
+export const buildDistrict = outward(function buildDistrict(out){build(out,1);}, { grade: -9 });
+export const buildStreet = outward(function buildStreet(out){build(out,2);}, { grade: -9 });
+export const buildMaster = outward(function buildMaster(out){build(out,3);}, { grade: -9 });

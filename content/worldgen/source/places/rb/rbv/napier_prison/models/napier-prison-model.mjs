@@ -7,6 +7,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name + '.json', import.meta.url)));
 const plan = read('plan-controls');
@@ -719,10 +720,10 @@ function build(out, lod) {
   roof(out);
 }
 
-export const napierSkyline = (out) => build(out, 0);
-export const napierDistrict = (out) => build(out, 1);
-export const napierStreet = (out) => build(out, 2);
-export const napierCloseup = (out) => build(out, 3);
+export const napierSkyline = outward((out) => build(out, 0), { grade: -8, maxTriangles: 1000 });
+export const napierDistrict = outward((out) => build(out, 1), { grade: -8 });
+export const napierStreet = outward((out) => build(out, 2), { grade: -8 });
+export const napierCloseup = outward((out) => build(out, 3), { grade: -8 });
 
 const recipe = 'napier-prison-model.mjs';
 const camera = [47, 49, 73];

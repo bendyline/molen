@@ -7,6 +7,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const p = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   frame = JSON.parse(fs.readFileSync(new URL('../map-frame.json', import.meta.url))),
@@ -365,13 +366,14 @@ function backing(o, a, b, depth, holes, lod) {
   const d = sub(b, a),
     L = Math.hypot(...d),
     u = d.map((v) => v / L),
-    n = [u[1], -u[0]],
-    P = (q) => [a[0] + u[0] * q[0] - n[0] * depth, q[1], a[1] + u[1] * q[0] - n[1] * depth];
+    n = [u[1], -u[0]];
   for (const h of holes) {
-    const r = [
-      [h.center - h.radius, h.bottom],
-      [h.center + h.radius, h.bottom],
-    ];
+    const inset = h.paneDepth ?? depth,
+      P = (q) => [a[0] + u[0] * q[0] - n[0] * inset, q[1], a[1] + u[1] * q[0] - n[1] * inset],
+      r = [
+        [h.center - h.radius, h.bottom],
+        [h.center + h.radius, h.bottom],
+      ];
     if (h.arch)
       for (let i = 0; i <= [2, 4, 8, 16][lod]; i++) {
         const t = (i * Math.PI) / [2, 4, 8, 16][lod];
@@ -379,7 +381,7 @@ function backing(o, a, b, depth, holes, lod) {
       }
     else r.push([h.center + h.radius, h.top], [h.center - h.radius, h.top]);
     const c = mean(r);
-    for (let i = 0; i < r.length; i++)
+    for (let i = 0; i < r.length && !h.unglazed; i++)
       T(
         o,
         'dark',
@@ -1011,11 +1013,25 @@ function rearWing(o, lod) {
     A.deckTop,
     A.rearEave,
     lod,
-    (a, b, L) =>
-      windows(a, b, L, lod, 'rear-wing-sash-window', [
+    (a, b, L) => {
+      const hs = windows(a, b, L, lod, 'rear-wing-sash-window', [
         [1.55, 3.6],
         [4.75, 5.8],
-      ]),
+      ]);
+      if (lod < 2 || Math.max(a[0], b[0]) > A.mainBackU + 0.05) return hs;
+      // The side where the wing is cut from the house lies in the plane of the wall beside the
+      // porch, each drawn 0.3 m thick through the other. Past the house's corner the two are one
+      // leaf seen from both sides: their windows share one opening, with the panes toward the porch.
+      // In front of the house only the wall is glazed, not the cut side as well.
+      const cut = Math.max(a[1], b[1]) > A.mainSouthV - 0.05,
+        north = Math.min(a[1], b[1]),
+        center = a[1] === north ? 1.87 : L - 1.87;
+      return hs.map((h) => {
+        if (mix(a[1], b[1], h.center / L) < A.mainNorthV)
+          return { ...h, center, paneDepth: cut ? -0.24 : 0.22 };
+        return cut ? { ...h, unglazed: true } : h;
+      });
+    },
     'whole-native-rearwing',
   );
   roof(o, r, A.rearEave, A.rearRidge, 1, lod);
@@ -1150,10 +1166,10 @@ export function buildEmlenPhysickHouse(o, _frame, lod = 3) {
     for (const c of A.chimneys) chimney(o, c, lod);
   });
 }
-export const emlenPhysickHouseSkyline = (o) => buildEmlenPhysickHouse(o, null, 0),
-  emlenPhysickHouseDistrict = (o) => buildEmlenPhysickHouse(o, null, 1),
-  emlenPhysickHouseStreet = (o) => buildEmlenPhysickHouse(o, null, 2),
-  emlenPhysickHouseCloseup = (o) => buildEmlenPhysickHouse(o, null, 3);
+export const emlenPhysickHouseSkyline = outward((o) => buildEmlenPhysickHouse(o, null, 0)),
+  emlenPhysickHouseDistrict = outward((o) => buildEmlenPhysickHouse(o, null, 1), { maxTriangles: 4000 }),
+  emlenPhysickHouseStreet = outward((o) => buildEmlenPhysickHouse(o, null, 2)),
+  emlenPhysickHouseCloseup = outward((o) => buildEmlenPhysickHouse(o, null, 3));
 export const emlenPhysickHouseModel = {
   id: 'emlen_physick_house',
   key: 'emlen_physick_house',
@@ -1164,7 +1180,7 @@ export const emlenPhysickHouseModel = {
   recipe: 'emlen-physick-house-model.mjs',
   progressLedger: 'qualla-002.PROGRESS.md',
   surfaces,
-  build: buildEmlenPhysickHouse,
+  build: outward(buildEmlenPhysickHouse),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',

@@ -15,6 +15,7 @@ import {
   tube,
   tubePath,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../${name}`, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -701,10 +702,10 @@ function build(out, lod) {
   if (lod > 0) rearOpenings(out, lod);
 }
 
-export const saoJoaoSkyline = (out) => build(out, 0);
-export const saoJoaoDistrict = (out) => build(out, 1);
-export const saoJoaoStreet = (out) => build(out, 2);
-export const saoJoaoCloseup = (out) => build(out, 3);
+export const saoJoaoSkyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const saoJoaoDistrict = outward((out) => build(out, 1), { maxTriangles: 4000 });
+export const saoJoaoStreet = outward((out) => build(out, 2), { maxTriangles: 16000 });
+export const saoJoaoCloseup = outward((out) => build(out, 3));
 const recipe = 'sao-joao-del-rei-sao-francisco-model.mjs';
 const camera = [28, 22, -78],
   lookAt = [0, 10, -21];

@@ -1,6 +1,7 @@
 /** Individually reviewed Q1: asymmetric apartment shaft, open sail and northern climb. */
 import { readFileSync } from 'node:fs';
 import { beam, cross, loft, normalFor, normalize, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import {
   face,
   lerp,
@@ -480,19 +481,25 @@ function build(out, level) {
   climb(out, c, level);
   courtyardCanopy(out, level);
 }
-export function buildQ1ReviewedMaster(out) {
+export const buildQ1ReviewedMaster = outward(function buildQ1ReviewedMaster(out) {
   build(out, 'source');
-}
-export function buildQ1Closeup(out) {
+});
+export const buildQ1Closeup = outward(function buildQ1Closeup(out) {
   build(out, 'closeup');
-}
-export function buildQ1Street(out) {
-  build(out, 'street');
-}
-export function buildQ1District(out) {
-  build(out, 'district');
-}
-export function buildQ1Skyline(out) {
+});
+export const buildQ1Street = outward(
+  function buildQ1Street(out) {
+    build(out, 'street');
+  },
+  { maxTriangles: 16000 },
+);
+export const buildQ1District = outward(
+  function buildQ1District(out) {
+    build(out, 'district');
+  },
+  { maxTriangles: 4000 },
+);
+export const buildQ1Skyline = outward(function buildQ1Skyline(out) {
   const wrapped = {};
   for (const method of ['addTriangle', 'addQuad', 'addConvexPolygon'])
     wrapped[method] = (component, _ref, p, n, uv, color) => {
@@ -510,4 +517,4 @@ export function buildQ1Skyline(out) {
       );
     };
   build(wrapped, 'skyline');
-}
+});

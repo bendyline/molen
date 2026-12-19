@@ -18,4 +18,4 @@ Two-level church crypt/court floor6.5m, upper10.5m, towercrenels28.3m/relative22
 
 Independent256m129-square2mfield/all16641samples/2originalTerrariumtiles/PNG frozen before geometry unchanged; provider datum1047.6265m/sourcepixel3.52062m/absolute920.5115–1094.4993m not survey accuracy. No flattening/fitting/reacquisition; flat review fixtures separate from actual hillside. Ordinary geographic preview, replacement disabled.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=abbey_of_saint_martin_du_canigou`. Add `--check` to verify exact regeneration. 9368 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=abbey_of_saint_martin_du_canigou`. Add `--check` to verify exact regeneration. 10707 triangles; 6 materials; no embedded photographs.

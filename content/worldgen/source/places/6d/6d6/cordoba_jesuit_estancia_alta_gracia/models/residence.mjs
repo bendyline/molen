@@ -6,6 +6,7 @@ import {
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import survey from '../survey.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   rubble: { slot: 'wall', graph: 'stone_drywall', roughness: 0.98 },
@@ -278,7 +279,7 @@ function build(out, detail) {
   arcades(out, detail);
   roofscape(out, detail);
 }
-export function buildSkyline(out) {
+export const buildSkyline = outward(function buildSkyline(out) {
   box(out, 'rubble', [-32.2, footing, -4.42], [10.95, 8.34, 6.52], c.rubble);
   box(out, 'rubble', [10.66, footing, -16.35], [22.12, 8.34, 32.53], c.rubble);
   roofscape(out, 0);
@@ -293,14 +294,14 @@ export function buildSkyline(out) {
       panel(out, w, 'wood', x - step * 0.34, x + step * 0.34, 1.14, 3.6, 0.017, c.dark);
     }
   }
-}
-export function buildDistrict(out) {
+});
+export const buildDistrict = outward(function buildDistrict(out) {
   build(out, 1);
-}
-export function buildStreet(out) {
+});
+export const buildStreet = outward(function buildStreet(out) {
   build(out, 2);
-}
-export function buildCloseup(out) {
+});
+export const buildCloseup = outward(function buildCloseup(out) {
   build(out, 3);
-}
+});
 export const buildMaster = buildCloseup;

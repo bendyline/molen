@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import fs from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const dir = new URL(
     '../../../content/worldgen/source/places/dq/dqc/white_house_executive_residence/',
@@ -246,7 +247,7 @@ function band(o, P, y, h, s = 'trim', offset = 0) {
     );
   }
 }
-function wall(o, a, b, rows, d, windows = true) {
+function wall(o, a, b, rows, d, windows = true, open = () => true) {
   const L = Math.hypot(b[0] - a[0], b[1] - a[1]),
     u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L],
     n = [u[1], -u[0]],
@@ -289,6 +290,10 @@ function wall(o, a, b, rows, d, windows = true) {
     const c = (L * (k + 0.5)) / count,
       l = c - w / 2,
       r = c + w / 2;
+    if (!open(V(c, 0))) {
+      if (d > 1) quad('stone', (k * L) / count, ((k + 1) * L) / count, 0, 16.8);
+      continue;
+    }
     if (d > 1) {
       quad('stone', (k * L) / count, l, 0, 16.8);
       quad('stone', r, ((k + 1) * L) / count, 0, 16.8);
@@ -474,23 +479,22 @@ function house(o, d) {
       [4.8, 8.5],
       [10.7, 14.1],
     ];
-  for (let k = 0; k < 4; k++) wall(o, body[k], body[(k + 1) % 4], rows, d);
-  // The small native central southern oval-room bay is attached to the main body.
-  const bay = part(257920202);
+  // The small native central southern oval-room bay is attached to the main body. It runs round the same
+  // way as the body, so its windows recess into its own wall, and only its three outer faces have any:
+  // the body has none behind it.
+  const bay = ccw(part(257920202)),
+    south = body[2][1],
+    reach = Math.max(...bay.map((v) => Math.abs(v[0]))) + 1,
+    open = ([x, , z]) => z < 0 || Math.abs(x) > reach;
+  for (let k = 0; k < 4; k++) wall(o, body[k], body[(k + 1) % 4], rows, d, true, open);
   if (d === 0) prism(o, 'stone', bay, 0, 20);
   else
-    for (let k = 0; k < bay.length; k++)
-      wall(
-        o,
-        bay[k],
-        bay[(k + 1) % bay.length],
-        rows,
-        d,
-        Math.hypot(
-          bay[(k + 1) % bay.length][0] - bay[k][0],
-          bay[(k + 1) % bay.length][1] - bay[k][1],
-        ) > 2.4,
-      );
+    for (let k = 0; k < bay.length; k++) {
+      const a = bay[k],
+        b = bay[(k + 1) % bay.length],
+        outer = a[1] > south && b[1] > south;
+      wall(o, a, b, rows, d, outer && Math.hypot(b[0] - a[0], b[1] - a[1]) > 2.4);
+    }
   // Main cornice and continuous real stone balustrade around the main body.
   band(o, body, 16.8, 1.1, 'trim', 0.3);
   band(o, body, 17.9, 0.25, 'trim', 0.42);
@@ -726,10 +730,10 @@ function build(o, _f, d = 3) {
   house(o, d);
   porticos(o, d);
 }
-export const whiteHouseSkyline = (o, f) => build(o, f, 0),
-  whiteHouseDistrict = (o, f) => build(o, f, 1),
-  whiteHouseStreet = (o, f) => build(o, f, 2),
-  whiteHouseCloseup = (o, f) => build(o, f, 3);
+export const whiteHouseSkyline = outward((o, f) => build(o, f, 0)),
+  whiteHouseDistrict = outward((o, f) => build(o, f, 1)),
+  whiteHouseStreet = outward((o, f) => build(o, f, 2), { maxTriangles: 16000 }),
+  whiteHouseCloseup = outward((o, f) => build(o, f, 3));
 export const whiteHouseExecutiveResidenceModel = {
   id: 'white_house_executive_residence',
   key: 'white_house_executive_residence',
@@ -738,7 +742,7 @@ export const whiteHouseExecutiveResidenceModel = {
   title: 'The White House',
   category: 'government-building',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief: p.authoringDirection,
   camera: [77, 48, 86],

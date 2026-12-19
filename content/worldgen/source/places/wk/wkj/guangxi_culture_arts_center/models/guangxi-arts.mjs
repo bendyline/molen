@@ -8,6 +8,7 @@ import {
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   slats: { slot: 'roof', graph: 'metal_standing_seam', roughness: 0.68, metallic: 0.22 },
@@ -278,6 +279,6 @@ function build(out, detail) {
     hall(out, detail, h);
   frame(out, detail);
 }
-export const buildMaster = (out) => build(out, 'master');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildSkyline = (out) => build(out, 'skyline');
+export const buildMaster = outward((out) => build(out, 'master'), { grade: -5 });
+export const buildDistrict = outward((out) => build(out, 'district'), { grade: -5 });
+export const buildSkyline = outward((out) => build(out, 'skyline'), { grade: -5 });

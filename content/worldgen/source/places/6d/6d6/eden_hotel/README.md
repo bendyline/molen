@@ -24,4 +24,4 @@ Six actual canonical slots: pale stucco wall/trim, fired-clay roof, rough stone 
 
 Independent16641value200m source field/two raw tiles/PNG frozen before geometry and unchanged. Flat/isolated appearance accepted with source-field limitation evidence; coarse local grades disagree with common building/platform levels, so exact foundation/threshold/courtyard contact remains unverified and replacementfalse. No fitting/flattening/reacquisition or surrounding ground pad.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=eden_hotel`. Add `--check` to verify exact regeneration. 15855 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=eden_hotel`. Add `--check` to verify exact regeneration. 17547 triangles; 6 materials; no embedded photographs.

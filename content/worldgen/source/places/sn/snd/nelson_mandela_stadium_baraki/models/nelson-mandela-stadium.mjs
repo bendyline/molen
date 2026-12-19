@@ -4,6 +4,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   footing: { graph: 'concrete_panel', slot: 'foundation', roughness: 0.86, metallic: 0 },
@@ -126,6 +127,6 @@ function build(out, level) {
   }
   field(out, n, level);
 }
-export const buildMaster = (out) => build(out, 'master');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildSkyline = (out) => build(out, 'skyline');
+export const buildMaster = outward((out) => build(out, 'master'));
+export const buildDistrict = outward((out) => build(out, 'district'));
+export const buildSkyline = outward((out) => build(out, 'skyline'), { maxTriangles: 1000 });

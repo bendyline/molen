@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const p = JSON.parse(
     fs.readFileSync(
@@ -586,10 +587,10 @@ function build(o, _f, d = 3) {
       }
   }
 }
-export const khalidMosqueSkyline = (o, f) => build(o, f, 0);
-export const khalidMosqueDistrict = (o, f) => build(o, f, 1);
-export const khalidMosqueStreet = (o, f) => build(o, f, 2);
-export const khalidMosqueCloseup = (o, f) => build(o, f, 3);
+export const khalidMosqueSkyline = outward((o, f) => build(o, f, 0), { maxTriangles: 1000 });
+export const khalidMosqueDistrict = outward((o, f) => build(o, f, 1), { maxTriangles: 4000 });
+export const khalidMosqueStreet = outward((o, f) => build(o, f, 2));
+export const khalidMosqueCloseup = outward((o, f) => build(o, f, 3));
 export const khalidIbnAlWalidMosqueModel = {
   id: 'khalid_ibn_al_walid_mosque',
   key: 'khalid_ibn_al_walid_mosque',
@@ -598,7 +599,7 @@ export const khalidIbnAlWalidMosqueModel = {
   title: 'Khalid ibn al-Walid Mosque',
   category: 'mosque',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief: p.authoringDirection,
   camera: [76, 55, 85],

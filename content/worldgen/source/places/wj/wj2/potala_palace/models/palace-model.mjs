@@ -7,6 +7,7 @@ import {
   normalFor,
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const { default: earcut } = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -740,7 +741,7 @@ export function buildPotalaLevel(out, level) {
   for (const r of layout.roofs) roof(out, r, tier);
   stairs(out, tier);
 }
-export const buildPotalaSkyline = (out) => buildPotalaLevel(out, 'skyline');
-export const buildPotalaDistrict = (out) => buildPotalaLevel(out, 'district');
-export const buildPotalaStreet = (out) => buildPotalaLevel(out, 'street');
-export const buildPotalaCloseup = (out) => buildPotalaLevel(out, 'closeup');
+export const buildPotalaSkyline = outward((out) => buildPotalaLevel(out, 'skyline'), { grade: -46, maxTriangles: 1000 });
+export const buildPotalaDistrict = outward((out) => buildPotalaLevel(out, 'district'), { grade: -46, maxTriangles: 4000 });
+export const buildPotalaStreet = outward((out) => buildPotalaLevel(out, 'street'), { grade: -46, maxTriangles: 16000 });
+export const buildPotalaCloseup = outward((out) => buildPotalaLevel(out, 'closeup'), { grade: -46 });

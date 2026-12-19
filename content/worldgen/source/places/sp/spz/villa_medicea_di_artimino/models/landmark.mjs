@@ -15,6 +15,7 @@ import {
   surface,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const site = JSON.parse(readFileSync(new URL('../site-controls.json', import.meta.url), 'utf8'));
 const { east, south } = site.axes;
@@ -350,6 +351,12 @@ const southTerrace = [
   [back - rearSetback, plan[4][1]],
 ];
 
+// The upper floor's south-east corner: on the mapped south wall, set back behind the terrace.
+const southCorner = [
+  back - rearSetback,
+  mix(plan[4][1], plan[5][1], rearSetback / (plan[4][0] - plan[5][0])),
+];
+
 function building(out, lod) {
   const full = [
     ...plan.slice(0, 3),
@@ -358,8 +365,8 @@ function building(out, lod) {
     [back, northReturn],
     [back, southReturn],
     [back - rearSetback, southReturn],
-    [back - rearSetback, plan[4][1]],
-    ...plan.slice(4),
+    southCorner,
+    ...plan.slice(5),
   ];
   // The lower shell keeps the mapped contour. The east corner terraces sit on that shell.
   prism(out, plaster, plan, base, portalSill, c.plinth, false);
@@ -436,6 +443,9 @@ function building(out, lod) {
       );
     }
   }
+  const lower = wallFor(plan[4], plan[5]);
+  window(out, lower, lower.length * 0.5, 1.72, 0.94, 1.42, lod, false, true);
+  band(out, lower, 0, wallFor(plan[4], southCorner).length, 5.36, 0.19, c.weather);
   for (const terracePlan of [northTerrace, southTerrace]) {
     prism(out, stone, terracePlan, portalSill, terrace, c.weather);
     balustrade(
@@ -617,7 +627,7 @@ function roofs(out, lod) {
     [re, northReturn - 0.6],
     [re, southReturn + 0.65],
     [rx, southReturn + 0.65],
-    [rx, rs],
+    [rx, southCorner[1] + 0.79],
     [rw, rs],
   ];
   const rim = roofPlan.map(([x, z]) => [x, eave + 0.16, z]);
@@ -827,8 +837,8 @@ function build(out, lod) {
   }
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -2, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -2, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -2 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -2 });
 export const buildMaster = buildCloseup;

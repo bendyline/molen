@@ -10,6 +10,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad, tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls');
@@ -671,10 +672,10 @@ function build(out, _frame, lod = 3) {
     }
   }
 }
-export const shrineSkyline = (out) => build(out, undefined, 0);
-export const shrineDistrict = (out) => build(out, undefined, 1);
-export const shrineStreet = (out) => build(out, undefined, 2);
-export const shrineCloseup = (out) => build(out, undefined, 3);
+export const shrineSkyline = outward((out) => build(out, undefined, 0), { grade: -4, open: ['pennant'], maxTriangles: 1000 });
+export const shrineDistrict = outward((out) => build(out, undefined, 1), { grade: -4, open: ['pennant'] });
+export const shrineStreet = outward((out) => build(out, undefined, 2), { grade: -4, open: ['pennant'] });
+export const shrineCloseup = outward((out) => build(out, undefined, 3), { grade: -4, open: ['pennant'] });
 
 const recipe = 'shrine-model.mjs';
 const camera = [157, 82, 95],
@@ -687,7 +688,7 @@ export const shrineModel = {
   wikidataId: plan.wikidataId,
   recipe,
   surfaces,
-  build,
+  build: outward(build, { grade: -4, open: ['pennant'] }),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'active-geographic-preview',

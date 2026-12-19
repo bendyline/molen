@@ -12,4 +12,4 @@ The roof levels, tower dimensions, ornamental spacing and elevations away from t
 
 The model includes the mosque and its fixed structural platforms. The lagoon is represented by mapped placement context and terrain rather than permanent water geometry in the mosque asset.
 
-Build: `node content/worldgen/source/places/w9/w94/kota_kinabalu_city_mosque/models/generate-kota-kinabalu-city-mosque.mjs`. Add `--check` to verify exact regeneration. 21357 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/w9/w94/kota_kinabalu_city_mosque/models/generate-kota-kinabalu-city-mosque.mjs`. Add `--check` to verify exact regeneration. 22508 triangles; 7 materials; no embedded photographs.

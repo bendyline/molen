@@ -16,7 +16,7 @@ Source facts and measured references are recorded in spec.json. References: [1](
 
 Geometry is authored in `packages/worldgen/scripts/montelbaanstoren-model.mjs`. Shared material graphs with metric repeat UV0 and original vertex tints; GLB PBR fallback remains self-contained. No per-model texture duplication. No third-party mesh or photograph is embedded.
 
-107,734 triangles; 210,264 vertices; 5 material groups; 8,865,588 source bytes. Source hash: `sha256:6f9bc434f574d8c01556829802aa76f0d0e828234a7c9fd9d8473e4be2934f43`. Geometry validation checks finite Float32 coordinates, indices, triangle area and winding before export.
+110,090 triangles; 214,860 vertices; 5 material groups; 9,059,316 source bytes. Source hash: `sha256:1eb429f2bd4f2dfae67a400e9ffcbd96a9d3f664b2c819e0228260ab2122db85`. Geometry validation checks finite Float32 coordinates, indices, triangle area and winding before export.
 
 Regenerate with `node packages/worldgen/scripts/generate-heritage-towers.mjs montelbaanstoren`; add `--check` for reproducibility. The generator refuses to overwrite a master whose hash differs from source.json. Import uses `--no-optimize` to preserve facade recesses.
 

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, cross, normalFor, normalize } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 const p = JSON.parse(
@@ -648,10 +649,10 @@ function build(o, _f, d = 3) {
   pedestal(o, d);
   figure(o, d);
 }
-export const ciceroSkyline = (o, f) => build(o, f, 0),
-  ciceroDistrict = (o, f) => build(o, f, 1),
-  ciceroStreet = (o, f) => build(o, f, 2),
-  ciceroCloseup = (o, f) => build(o, f, 3);
+export const ciceroSkyline = outward((o, f) => build(o, f, 0)),
+  ciceroDistrict = outward((o, f) => build(o, f, 1)),
+  ciceroStreet = outward((o, f) => build(o, f, 2)),
+  ciceroCloseup = outward((o, f) => build(o, f, 3));
 export const ciceroModel = {
   id: 'statue_of_father_cicero',
   key: 'statue_of_father_cicero',
@@ -660,7 +661,7 @@ export const ciceroModel = {
   title: 'Statue of Father Cícero, Juazeiro do Norte',
   category: 'memorial',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief: p.authoringDirection,
   camera: [-28, 22, 53],

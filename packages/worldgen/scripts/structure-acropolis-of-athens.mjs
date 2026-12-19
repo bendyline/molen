@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, cross, normalFor, sphere } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const plan = JSON.parse(
     fs.readFileSync(
@@ -974,9 +975,15 @@ function district(o) {
   theatre(o, 1, 'odeon');
   theatre(o, 1, 'dionysus');
 }
-export const acropolisSkyline = (o, f) => build(o, f, 0);
-export const acropolisDistrict = (o, f) => build(o, f, 1);
-export const acropolisStreet = (o, f) => build(o, f, 2);
+export const acropolisSkyline = outward((o, f) => build(o, f, 0), {
+  grade: -22,
+  maxTriangles: 1000,
+});
+export const acropolisDistrict = outward((o, f) => build(o, f, 1), { grade: -22 });
+export const acropolisStreet = outward((o, f) => build(o, f, 2), {
+  grade: -22,
+  maxTriangles: 16000,
+});
 export const acropolisModel = {
   id: 'acropolis_of_athens',
   key: 'acropolis_of_athens',
@@ -985,7 +992,7 @@ export const acropolisModel = {
   title: 'Acropolis of Athens',
   category: 'archaeological-ensemble',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { grade: -22, maxTriangles: 64000, dropUnseen: true }),
   surfaces,
   brief:
     'Surviving Acropolis ensemble from native architectural component plans: roofless Parthenon/fluted peristyle and broken pediments, Erechtheion/Ionic porches/six Caryatids, monumental Propylaea, Nike/bastion, Beulé Gate/Agrippa, intrinsic stone fortifications/Roma ruins and lower-slope Odeon/Dionysus theatres/Stoa remains. Genuine open ruins and stage arches, original representative carved detail; no conjectural temple reconstruction or natural hill mesh.',

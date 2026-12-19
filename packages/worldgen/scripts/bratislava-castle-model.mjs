@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing, sphere } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
 const map = JSON.parse(
@@ -1400,7 +1401,7 @@ export const bratislavaStudy = {
   category: 'castle',
   wikidataId: 'Q593311',
   mapFrame: 'map-frame.json',
-  build: (out) => buildBratislavaRuntime(out),
+  build: outward((out) => buildBratislavaRuntime(out), { ground: ['aggregate'], grade: -33 }),
   brief:
     'White four-wing palace around a real open courtyard, unequal square/octagonal corner towers and swept terracotta crowns; curved Court of Honour pavilions, separate gates, mapped barracks, riding hall and Baroque garden.',
   sourceFacts: {

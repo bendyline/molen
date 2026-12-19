@@ -9,6 +9,7 @@ import {
   openingShape,
   prepareOpening,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
   '../../../content/worldgen/source/places/sx/sx8/alexander_nevsky_cathedral/',
@@ -707,10 +708,16 @@ function build(out, d) {
   for (const b of rec.domes) bodyAndDome(out, d, b);
   belfry(out, d);
 }
-export const buildNevskySkyline = (out) => build(out, 0);
-export const buildNevskyDistrict = (out) => build(out, 1);
-export const buildNevskyStreet = (out) => build(out, 2);
-export const buildNevskyCloseup = (out) => build(out, 3);
+export const buildNevskySkyline = outward((out) => build(out, 0), {
+  grade: -2,
+  maxTriangles: 1000,
+});
+export const buildNevskyDistrict = outward((out) => build(out, 1), {
+  grade: -2,
+  maxTriangles: 4000,
+});
+export const buildNevskyStreet = outward((out) => build(out, 2), { grade: -2 });
+export const buildNevskyCloseup = outward((out) => build(out, 3), { grade: -2 });
 export const nevskyStudy = {
   id: 'alexander_nevsky_cathedral',
   key: 'alexander_nevsky_cathedral',
@@ -720,7 +727,7 @@ export const nevskyStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (out) => build(out, 4),
+  build: outward((out) => build(out, 4), { grade: -2 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief:
     'Individual Sofia cathedral exterior with broad eastern gold dome, taller western open belfry/gold cap/cross, green subsidiary domes/roof layers, stacked apses, arched window bands, triple west closed portals/porch columns/steps and selected stone cornices/icon motifs.',

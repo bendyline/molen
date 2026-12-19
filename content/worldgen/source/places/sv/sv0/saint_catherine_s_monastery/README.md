@@ -16,4 +16,4 @@ Basilica, cloister ranges, minaret and bell tower use estimated ridge heights an
 
 The model represents the exterior in April 2011. Small inscriptions, interior chapels, the orchard, and later visitor paths are outside the modeled scope.
 
-Build: `node content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/models/generate-saint-catherines-monastery.mjs`. Add `--check` to verify exact regeneration. 9136 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sv/sv0/saint_catherine_s_monastery/models/generate-saint-catherines-monastery.mjs`. Add `--check` to verify exact regeneration. 10399 triangles; 6 materials; no embedded photographs.

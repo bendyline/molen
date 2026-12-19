@@ -14,4 +14,4 @@ The historical construction report records span groups for the three larger stru
 
 The 5 m elevation grid represents original surveyed ground and the reservoir surface. Submerged foundations and channel depths are outside the available data. Near-deck apparent sculpting in the elevation model is kept in the preview.
 
-Build: `node content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_3/models/generate-tai-tam-tuk-reservoir-masonry-bridge-3.mjs`. Add `--check` to verify exact regeneration. 1384 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/we/wec/tai_tam_tuk_reservoir_masonry_bridge_3/models/generate-tai-tam-tuk-reservoir-masonry-bridge-3.mjs`. Add `--check` to verify exact regeneration. 1622 triangles; 4 materials; no embedded photographs.

@@ -16,6 +16,7 @@ import {
   shell,
   surface,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const color = palette({
   masonry: 'ddd8c5',
@@ -282,7 +283,7 @@ const asset = pavilion(
       { name: 'entry-pavilion-and-flank', position: [-32, 13, 31], lookAt: [0, 2.3, 7] },
     ],
   },
-  build,
+  outward(build),
 );
 const frame = JSON.parse(readFileSync(new URL('../map-frame.json', import.meta.url)));
 export const { skyline, district, street, closeup } = asset;

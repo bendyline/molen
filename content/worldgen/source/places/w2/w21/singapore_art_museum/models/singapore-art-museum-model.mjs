@@ -13,6 +13,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const requireFromWorldgen = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -653,10 +654,10 @@ function build(out, lod) {
   }
 }
 
-export const museumSkyline = (out) => build(out, 0);
-export const museumDistrict = (out) => build(out, 1);
-export const museumStreet = (out) => build(out, 2);
-export const museumCloseup = (out) => build(out, 3);
+export const museumSkyline = outward((out) => build(out, 0), { grade: -2, maxTriangles: 1000 });
+export const museumDistrict = outward((out) => build(out, 1), { grade: -2, maxTriangles: 4000 });
+export const museumStreet = outward((out) => build(out, 2), { grade: -2, maxTriangles: 16000 });
+export const museumCloseup = outward((out) => build(out, 3), { grade: -2 });
 
 const recipe = 'singapore-art-museum-model.mjs';
 const camera = [-49, 44, 118],

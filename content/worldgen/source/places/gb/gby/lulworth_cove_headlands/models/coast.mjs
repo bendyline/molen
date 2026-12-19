@@ -4,6 +4,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import profile from '../contours.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   chalk: { slot: 'wall', graph: 'stone_limestone_raw', roughness: 0.96 },
@@ -210,8 +211,8 @@ function build(out, lod) {
   renderBelt(out, profile.east, 'east', lod);
   if (lod >= 2) rockfall(out, lod);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { ground: ['chalk', 'greensand', 'limestone', 'turf'] });
+export const buildDistrict = outward((out) => build(out, 1), { ground: ['chalk', 'greensand', 'limestone', 'turf'] });
+export const buildStreet = outward((out) => build(out, 2), { ground: ['chalk', 'greensand', 'limestone', 'turf'] });
+export const buildCloseup = outward((out) => build(out, 3), { ground: ['chalk', 'greensand', 'limestone', 'turf'] });
 export const buildMaster = buildCloseup;

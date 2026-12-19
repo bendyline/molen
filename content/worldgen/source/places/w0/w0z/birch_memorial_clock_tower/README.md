@@ -14,4 +14,4 @@ The four painted panels and statues are simplified geometric representations. Be
 
 The original elevation field is preserved. Immediate plinth contact remains approximate at the terrain source resolution.
 
-Build: `node content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/models/generate-birch-memorial-clock-tower.mjs`. Add `--check` to verify exact regeneration. 3494 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/w0/w0z/birch_memorial_clock_tower/models/generate-birch-memorial-clock-tower.mjs`. Add `--check` to verify exact regeneration. 4624 triangles; 5 materials; no embedded photographs.

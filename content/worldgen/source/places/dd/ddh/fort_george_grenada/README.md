@@ -16,4 +16,4 @@ Terrain sampling/contact, geographic alignment and site activation remain pendin
 
 Reference photos remain in the local Qualla corpus; only provenance, paths and hashes are retained here.
 
-Build: `node content/worldgen/source/places/dd/ddh/fort_george_grenada/models/generate-fort-george-grenada.mjs`. Add `--check` to verify exact regeneration. 8124 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/dd/ddh/fort_george_grenada/models/generate-fort-george-grenada.mjs`. Add `--check` to verify exact regeneration. 11089 triangles; 8 materials; no embedded photographs.

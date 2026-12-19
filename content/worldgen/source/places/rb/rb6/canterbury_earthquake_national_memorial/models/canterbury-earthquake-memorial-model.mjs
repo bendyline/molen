@@ -9,6 +9,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const p = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   n = JSON.parse(fs.readFileSync(new URL('../native-controls.json', import.meta.url))),
@@ -466,11 +467,11 @@ export function buildCanterburyEarthquakeMemorial(target, _frame, lod = 3) {
     touchstone(o, lod),
   );
 }
-export const canterburyEarthquakeMemorialSkyline = (o) =>
-    buildCanterburyEarthquakeMemorial(o, null, 0),
-  canterburyEarthquakeMemorialDistrict = (o) => buildCanterburyEarthquakeMemorial(o, null, 1),
-  canterburyEarthquakeMemorialStreet = (o) => buildCanterburyEarthquakeMemorial(o, null, 2),
-  canterburyEarthquakeMemorialCloseup = (o) => buildCanterburyEarthquakeMemorial(o, null, 3);
+export const canterburyEarthquakeMemorialSkyline = outward((o) =>
+    buildCanterburyEarthquakeMemorial(o, null, 0)),
+  canterburyEarthquakeMemorialDistrict = outward((o) => buildCanterburyEarthquakeMemorial(o, null, 1)),
+  canterburyEarthquakeMemorialStreet = outward((o) => buildCanterburyEarthquakeMemorial(o, null, 2)),
+  canterburyEarthquakeMemorialCloseup = outward((o) => buildCanterburyEarthquakeMemorial(o, null, 3));
 const maskAt = (k) => spine.map((q, i) => q.map((v, j) => v + n.wallNormals[i][j] * k)),
   mask = [...maskAt(-0.6), ...maskAt(A.deckWidth + 1.35).reverse()];
 const ribbon = (path, width) => {
@@ -492,7 +493,7 @@ export const canterburyEarthquakeMemorialModel = {
   recipe: 'canterbury-earthquake-memorial-model.mjs',
   progressLedger: 'qualla-002.PROGRESS.md',
   surfaces,
-  build: buildCanterburyEarthquakeMemorial,
+  build: outward(buildCanterburyEarthquakeMemorial),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { quad as rawQuad } from './structure-mesh.mjs';
 
 function quad(o, slot, p, n, c) {
@@ -863,9 +864,18 @@ function build(o, d) {
   roof(o, d);
 }
 export const domTowerOfUtrecht = (o) => build(o, 3),
-  domTowerOfUtrechtStreet = (o) => build(o, 2),
-  domTowerOfUtrechtDistrict = (o) => build(o, 1),
-  domTowerOfUtrechtSkyline = (o) => build(o, 0);
+  domTowerOfUtrechtStreet = outward((o) => build(o, 2), {
+    open: ['gold', 'metal'],
+    maxTriangles: 16000,
+  }),
+  domTowerOfUtrechtDistrict = outward((o) => build(o, 1), {
+    open: ['gold', 'metal'],
+    maxTriangles: 4000,
+  }),
+  domTowerOfUtrechtSkyline = outward((o) => build(o, 0), {
+    open: ['gold', 'metal'],
+    maxTriangles: 1000,
+  });
 const surfaces = {
   wall: { slot: 'wall', graph: 'stone_limestone_weathered', roughness: 0.93, metallic: 0 },
   masonry: { slot: 'wall', graph: 'brick', roughness: 0.94, metallic: 0 },
@@ -903,7 +913,11 @@ export const domTowerOfUtrechtModel = {
     { name: 'back', position: [51, 49, -61], lookAt: [0, 45, 0] },
   ],
   mediumFiContext: { scale: 2, cameraYaw: 0, groundY: -4 },
-  build: domTowerOfUtrecht,
+  build: outward(domTowerOfUtrecht, {
+    open: ['gold', 'metal'],
+    maxTriangles: 64000,
+    dropUnseen: true,
+  }),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

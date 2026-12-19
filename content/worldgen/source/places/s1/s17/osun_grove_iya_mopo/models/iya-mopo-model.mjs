@@ -4,6 +4,7 @@ import {
   normalFor,
   sphere,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   cement: { slot: 'wall', graph: 'concrete_plain', roughness: 0.98, metallic: 0 },
@@ -560,13 +561,13 @@ function build(out, settings) {
   }
 }
 
-export const buildSkyline = (out) =>
-  build(out, { bodySides: 8, limbSides: 4, passes: 0, detail: 0 });
-export const buildDistrict = (out) =>
-  build(out, { bodySides: 12, limbSides: 6, passes: 0, detail: 1 });
-export const buildStreet = (out) =>
-  build(out, { bodySides: 20, limbSides: 8, passes: 1, detail: 2 });
-export const buildCloseup = (out) =>
-  build(out, { bodySides: 28, limbSides: 12, passes: 2, detail: 2 });
-export const buildMaster = (out) =>
-  build(out, { bodySides: 40, limbSides: 20, passes: 3, detail: 3 });
+export const buildSkyline = outward((out) =>
+  build(out, { bodySides: 8, limbSides: 4, passes: 0, detail: 0 }), { grade: -3, maxTriangles: 1000 });
+export const buildDistrict = outward((out) =>
+  build(out, { bodySides: 12, limbSides: 6, passes: 0, detail: 1 }), { grade: -3 });
+export const buildStreet = outward((out) =>
+  build(out, { bodySides: 20, limbSides: 8, passes: 1, detail: 2 }), { grade: -3 });
+export const buildCloseup = outward((out) =>
+  build(out, { bodySides: 28, limbSides: 12, passes: 2, detail: 2 }), { grade: -3 });
+export const buildMaster = outward((out) =>
+  build(out, { bodySides: 40, limbSides: 20, passes: 3, detail: 3 }), { grade: -3 });

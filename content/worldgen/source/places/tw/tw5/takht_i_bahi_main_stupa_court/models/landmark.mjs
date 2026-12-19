@@ -10,6 +10,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import plan from '../court-plan.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   rubble: { slot: 'wall', graph: 'stone_drywall', roughness: 0.97 },
@@ -482,8 +483,8 @@ function build(out, cfg) {
   approach(out, cfg);
   apronDetail(out, cfg);
 }
-export const buildSkyline = (out) => build(out, levels[0]);
-export const buildDistrict = (out) => build(out, levels[1]);
-export const buildStreet = (out) => build(out, levels[2]);
-export const buildCloseup = (out) => build(out, levels[3]);
+export const buildSkyline = outward((out) => build(out, levels[0]), { grade: -2, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, levels[1]), { grade: -2 });
+export const buildStreet = outward((out) => build(out, levels[2]), { grade: -2 });
+export const buildCloseup = outward((out) => build(out, levels[3]), { grade: -2 });
 export const buildMaster = buildCloseup;

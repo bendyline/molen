@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { cross, loft, normalFor, radialRing, sphere } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const plan = JSON.parse(
   fs.readFileSync(
@@ -671,9 +672,9 @@ function build(o, _frame, d = 3) {
   rail(o, d);
   stoneDetails(o, d, holes);
 }
-export const anjiSkyline = (o, f) => build(o, f, 0);
-export const anjiDistrict = (o, f) => build(o, f, 1);
-export const anjiStreet = (o, f) => build(o, f, 2);
+export const anjiSkyline = outward((o, f) => build(o, f, 0), { grade: -6 });
+export const anjiDistrict = outward((o, f) => build(o, f, 1), { grade: -6 });
+export const anjiStreet = outward((o, f) => build(o, f, 2), { grade: -6 });
 export const anjiBridgeModel = {
   id: 'anji_bridge',
   key: 'anji_bridge',
@@ -682,7 +683,7 @@ export const anjiBridgeModel = {
   title: 'Anji Bridge',
   category: 'bridge',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { grade: -6 }),
   surfaces,
   brief:
     'Complete native bowed stone bridge/end outline: true37.37m/7.285mcircular segmental main vault,28parallel limestone ribs, four genuine through open-spandrel arches with sloping extrados sills, convex humpback deck, carved solid balustrades/ball and shaped posts, arch-ring joints/iron butterfly cramps and bounded native end abutments. No river, banks, park or replica. Native outline/engineering main arch controls retained; small-arch/ring/rail sections and exact grade/contact are photographic estimates.',

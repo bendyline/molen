@@ -16,4 +16,4 @@ Fine joinery, roof crest decorations and gable emblems are simplified. Closed wi
 
 The original Terrarium terrain remains unchanged. The public grid helps register the connected plinths; doorstep, courtyard, stair and floor elevations are approximate.
 
-Build: `node content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/models/generate-bhimarn-prathom.mjs`. Add `--check` to verify exact regeneration. 8304 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/w4/w4r/bhimarn_prathom_residence/models/generate-bhimarn-prathom.mjs`. Add `--check` to verify exact regeneration. 8626 triangles; 7 materials; no embedded photographs.

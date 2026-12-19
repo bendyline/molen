@@ -14,4 +14,4 @@ The two mapped outlines and the 10.50 m naos dimension control the plan. The spa
 
 The original source field remains unchanged. Floors and lower retaining faces follow approximate grades. The placement opens ground only inside the mapped ruin where the modeled floor covers it, so flat viewer terrain does not obscure the descending court and naos.
 
-Build: `node content/worldgen/source/places/sx/sxe/round_church_preslav/models/generate-round-church-preslav.mjs`. Add `--check` to verify exact regeneration. 5810 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sx/sxe/round_church_preslav/models/generate-round-church-preslav.mjs`. Add `--check` to verify exact regeneration. 6315 triangles; 5 materials; no embedded photographs.

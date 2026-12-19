@@ -9,6 +9,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls');
@@ -732,10 +733,10 @@ function build(out, lod) {
   forecourt(out, lod);
 }
 
-export const agaKhanSkyline = (out) => build(out, 0);
-export const agaKhanDistrict = (out) => build(out, 1);
-export const agaKhanStreet = (out) => build(out, 2);
-export const agaKhanCloseup = (out) => build(out, 3);
+export const agaKhanSkyline = outward((out) => build(out, 0), { grade: -2, maxTriangles: 1000 });
+export const agaKhanDistrict = outward((out) => build(out, 1), { grade: -2 });
+export const agaKhanStreet = outward((out) => build(out, 2), { grade: -2, maxTriangles: 16000 });
+export const agaKhanCloseup = outward((out) => build(out, 3), { grade: -2 });
 
 const recipe = 'aga-khan-palace-model.mjs';
 const camera = [-70, 31, 82];

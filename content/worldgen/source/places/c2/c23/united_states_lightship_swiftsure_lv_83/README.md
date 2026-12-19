@@ -14,4 +14,4 @@ Riveting, rigging and fittings are simplified by distance. Submerged hull shape 
 
 The mooring is fixed. Actual lake level and temporary vessel moves vary.
 
-Build: `node content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/models/generate-swiftsure.mjs`. Add `--check` to verify exact regeneration. 8074 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83/models/generate-swiftsure.mjs`. Add `--check` to verify exact regeneration. 8565 triangles; 5 materials; no embedded photographs.

@@ -16,6 +16,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL('../' + name, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -495,10 +496,10 @@ function build(out, lod) {
   access(out, lod);
   church(out, lod);
 }
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { ground: ['earth'], grade: -3, maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1), { ground: ['earth'], grade: -3 });
+export const street = outward((out) => build(out, 2), { ground: ['earth'], grade: -3 });
+export const closeup = outward((out) => build(out, 3), { ground: ['earth'], grade: -3 });
 
 const recipe = 'tarragona-amphitheatre-model.mjs';
 const camera = [-74, 32, -49],

@@ -7,6 +7,7 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const surfaces = {
@@ -792,7 +793,7 @@ export function buildAvignonLevel(out, level) {
   approach(out, tier);
   gardens(out, tier);
 }
-export const buildAvignonSkyline = (out) => buildAvignonLevel(out, 'skyline');
-export const buildAvignonDistrict = (out) => buildAvignonLevel(out, 'district');
-export const buildAvignonStreet = (out) => buildAvignonLevel(out, 'street');
-export const buildAvignonCloseup = (out) => buildAvignonLevel(out, 'closeup');
+export const buildAvignonSkyline = outward((out) => buildAvignonLevel(out, 'skyline'), { ground: ['paving'], grade: -3, maxTriangles: 1000 });
+export const buildAvignonDistrict = outward((out) => buildAvignonLevel(out, 'district'), { ground: ['paving'], grade: -3 });
+export const buildAvignonStreet = outward((out) => buildAvignonLevel(out, 'street'), { ground: ['paving'], grade: -3 });
+export const buildAvignonCloseup = outward((out) => buildAvignonLevel(out, 'closeup'), { ground: ['paving'], grade: -3 });

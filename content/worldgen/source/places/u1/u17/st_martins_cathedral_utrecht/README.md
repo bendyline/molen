@@ -17,7 +17,7 @@ Six existing shared256-square brick, ashlar, limestone, slate, plain wood and st
 
 ## Model and axes
 
-12,395 triangles; 37,185 vertices; 8 material groups; 1,491,964 bytes. Native bounds: -88.899, -1.423, -29.281 to 32.640, 112.720, 50.161. Source hash: `sha256:7787d0e55f8622312967f3790810eea757c9ab20848795da7f79c3ab036149f9`.
+14,719 triangles; 44,157 vertices; 8 material groups; 1,770,844 bytes. Native bounds: -88.899, -1.423, -29.281 to 32.640, 112.720, 50.161. Source hash: `sha256:f65317e6600880eb995c7584c00d9dc87473081afb05a08a2a3c61c05c29abea`.
 
 {"x":"east-northeast toward choir","y":"up","z":"south-southeast toward cloister"}
 

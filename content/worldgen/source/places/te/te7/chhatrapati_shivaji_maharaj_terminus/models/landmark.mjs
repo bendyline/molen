@@ -11,6 +11,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../terminus-plan.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const require = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -450,12 +451,23 @@ function gables(out, detail) {
     far = east - 0.09,
     spine = (near + far) * 0.5,
     y = low + 5.12;
-  skin(out, 'roof', P(a, near, low), P(b, near, low), P(b, spine, y), P(a, spine, y), tile);
+  // The central ridge runs on until it meets the slope of each wing's roof.
+  const ridgeNorth = northLength - 0.07 - ((northLength - 0.029) / 2) * (5.12 / 5.97),
+    ridgeSouth = southStart + 0.07 + ((r[4][0] - southStart - 0.052) / 2) * (5.12 / 5.92);
   skin(
     out,
     'roof',
-    P(a, spine, y),
-    P(b, spine, y),
+    P(a, near, low),
+    P(b, near, low),
+    P(ridgeSouth, spine, y),
+    P(ridgeNorth, spine, y),
+    tile,
+  );
+  skin(
+    out,
+    'roof',
+    P(ridgeNorth, spine, y),
+    P(ridgeSouth, spine, y),
     P(b, far, low),
     P(a, far, low),
     tone(tile, 0.95),
@@ -484,7 +496,17 @@ function gables(out, detail) {
       low + 6.03,
       tile,
     );
-    box(out, 'roof', a, b, spine - 0.16, spine + 0.16, y - 0.05, y + 0.135, tile);
+    box(
+      out,
+      'roof',
+      ridgeNorth,
+      ridgeSouth,
+      spine - 0.16,
+      spine + 0.16,
+      y - 0.05,
+      y + 0.135,
+      tile,
+    );
   }
 }
 
@@ -595,6 +617,15 @@ function thinnedGable(out, u, d, width, y0, y1, detail, hasClock = false) {
     F.P(0, y1 - 0.08, -roofOffset),
     F.P(0, y1, 0),
     tile,
+  );
+  // The far end of its little roof, where it stands over the wing's.
+  tri(
+    out,
+    'wall',
+    F.P(s, y0 + 0.45, -roofOffset),
+    F.P(-s, y0 + 0.45, -roofOffset),
+    F.P(0, y1 - 0.08, -roofOffset),
+    ochre,
   );
   if (detail === 0) return;
   const mid = y0 + (y1 - y0) * 0.375;
@@ -1199,8 +1230,8 @@ function build(out, detail) {
   if (detail > 1) forecourtRooflets(out, detail);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -6 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -6, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -6, maxTriangles: 16000 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -6, maxTriangles: 64000, dropUnseen: true });
 export const buildMaster = buildCloseup;

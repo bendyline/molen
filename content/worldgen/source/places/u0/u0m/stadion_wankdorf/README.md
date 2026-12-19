@@ -15,7 +15,7 @@ Specific modern Stadion Wankdorf/Stade de Suisse, not the demolished predecessor
 
 ## Model and axes
 
-55,728 triangles; 167,184 vertices; 7 material groups; 6,691,628 bytes. Native bounds: -130.720, -3.626, -119.104 to 126.645, 34.700, 126.850. Source hash: `sha256:896619483447c6916ca503b49956f2f4e57aa5e8a214b907f639eafd3b77ca30`.
+55,805 triangles; 167,415 vertices; 7 material groups; 6,700,868 bytes. Native bounds: -130.720, -3.626, -119.104 to 126.645, 34.700, 126.850. Source hash: `sha256:cda555b364b5f82143853fc7990c9396cf10d0acb55dfcc1ec7cd0713216a9f7`.
 
 {"x":"east","y":"up","z":"south"}
 

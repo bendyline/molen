@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { normalFor } from './authored-structure-mesh.mjs';
 import { buildElminaRuntime } from './elmina-castle-model.mjs';
+import { outward } from './outward-faces.mjs';
 
 const grade = JSON.parse(
     readFileSync(
@@ -73,8 +74,11 @@ function reviewed(o, level) {
     level,
   );
 }
-export const buildElminaReviewedMaster = (o) => reviewed(o, 'closeup');
-export const buildElminaReviewedSkyline = (o) => reviewed(o, 'skyline');
-export const buildElminaReviewedDistrict = (o) => reviewed(o, 'district');
-export const buildElminaReviewedStreet = (o) => reviewed(o, 'street');
-export const buildElminaReviewedCloseup = (o) => reviewed(o, 'closeup');
+export const buildElminaReviewedMaster = outward((o) => reviewed(o, 'closeup'), { grade: -6 });
+export const buildElminaReviewedSkyline = outward((o) => reviewed(o, 'skyline'), {
+  grade: -6,
+  maxTriangles: 1000,
+});
+export const buildElminaReviewedDistrict = outward((o) => reviewed(o, 'district'), { grade: -6 });
+export const buildElminaReviewedStreet = outward((o) => reviewed(o, 'street'), { grade: -6 });
+export const buildElminaReviewedCloseup = outward((o) => reviewed(o, 'closeup'), { grade: -6 });

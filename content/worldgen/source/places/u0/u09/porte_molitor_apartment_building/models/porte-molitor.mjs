@@ -7,6 +7,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   stucco: { slot: 'wall', graph: 'plaster_lime', roughness: 0.89 },
@@ -442,7 +443,7 @@ function distantStreet(out, f) {
   face(out, 'glass', f, 0.07, 0.924, landing + 0.13, 24.28, -1.69, c.glass);
   face(out, 'stucco', f, 0.07, 0.924, 24.28, 24.63, -1.65, c.chalk);
 }
-export function buildSkyline(out) {
+export const buildSkyline = outward(function buildSkyline(out) {
   for (let i = 0; i < ring.length; i++) {
     if ([1, 2, 8, 9].includes(i)) continue;
     face(
@@ -461,8 +462,8 @@ export function buildSkyline(out) {
   distantStreet(out, streetEast);
   distantStreet(out, streetWest);
   roofStudio(out, 0);
-}
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+});
+export const buildDistrict = outward((out) => build(out, 1));
+export const buildStreet = outward((out) => build(out, 2));
+export const buildCloseup = outward((out) => build(out, 3));
 export const buildMaster = buildCloseup;

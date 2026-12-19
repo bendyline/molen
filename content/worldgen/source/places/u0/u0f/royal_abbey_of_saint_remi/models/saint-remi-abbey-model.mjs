@@ -14,6 +14,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   stone: { slot: 'wall', graph: 'stone_ashlar', roughness: 0.96 },
@@ -354,6 +355,18 @@ function abbey(out, mesh, level) {
     for (const [r, ...holes] of sections) {
       const q = level === 0 ? simplified(r, 1.65) : r;
       polygonRoof(out, q, holes, height, 'roof');
+      // Carry the walls on up to the roof wherever it passes over them above their top.
+      const onRidge = (p) => Math.abs(wallPos(p)[across ? 0 : 1] - middle) < 0.1;
+      const base = Y(10.78);
+      const walls = outwardRing(q);
+      for (const [i, a] of walls.entries()) {
+        const b = walls[(i + 1) % walls.length];
+        if (onRidge(a) && onRidge(b)) continue;
+        const [ya, yb] = [height(a), height(b)];
+        const [A, B] = [a, b].map(([x, z]) => [x, base, z]);
+        if (yb - base > 0.06) tri(out, 'stone', A, B, [b[0], yb, b[1]], C.stone);
+        if (ya - base > 0.06) tri(out, 'stone', A, [b[0], yb, b[1]], [a[0], ya, a[1]], C.stone);
+      }
     }
   }
   if (level === 0) return;
@@ -383,8 +396,8 @@ function draw(out, level) {
   west(out, mesh, level);
   abbey(out, mesh, level);
 }
-export const buildSkyline = (out) => draw(out, 0);
-export const buildDistrict = (out) => draw(out, 1);
-export const buildStreet = (out) => draw(out, 2);
-export const buildCloseup = (out) => draw(out, 3);
+export const buildSkyline = outward((out) => draw(out, 0), { grade: -5, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => draw(out, 1), { grade: -5, maxTriangles: 4000 });
+export const buildStreet = outward((out) => draw(out, 2), { grade: -5 });
+export const buildCloseup = outward((out) => draw(out, 3), { grade: -5, maxTriangles: 64000 });
 export const buildMaster = buildCloseup;

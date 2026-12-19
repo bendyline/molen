@@ -7,6 +7,7 @@ import {
   opening,
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 // Isolated exterior study. A bounded stock-terrain contact proposal is recorded separately.
 export const surfaces = {
@@ -268,8 +269,8 @@ function farmhouse(out, tier) {
         fbox(out, 'metal', F, x - 0.035, x + 0.035, 0.1, E - 0.1, 0.08, 0.15, C.metal);
 }
 
-export const buildSkyline = (out) => farmhouse(out, 0);
-export const buildDistrict = (out) => farmhouse(out, 1);
-export const buildStreet = (out) => farmhouse(out, 2);
-export const buildCloseup = (out) => farmhouse(out, 3);
+export const buildSkyline = outward((out) => farmhouse(out, 0));
+export const buildDistrict = outward((out) => farmhouse(out, 1));
+export const buildStreet = outward((out) => farmhouse(out, 2));
+export const buildCloseup = outward((out) => farmhouse(out, 3));
 export const buildMaster = buildCloseup;

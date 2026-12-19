@@ -12,4 +12,4 @@ The NPS measurements control the masonry dimensions. The mapped perimeter gives 
 
 The dated model includes the historical wooden observatory depicted in the postcards. The original public elevation field is preserved and the exterior step contact is approximate.
 
-Build: `node content/worldgen/source/places/de/de3/blackbeard_s_castle/models/generate-skytsborg.mjs`. Add `--check` to verify exact regeneration. 2880 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/de/de3/blackbeard_s_castle/models/generate-skytsborg.mjs`. Add `--check` to verify exact regeneration. 3002 triangles; 5 materials; no embedded photographs.

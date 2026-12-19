@@ -14,4 +14,4 @@ The selected CC0 image establishes the principal frontage. Other elevations are 
 
 The underlying campus elevation samples and raw source tiles stay unchanged. The individual base is an approximate fit to the local grade.
 
-Build: `node content/worldgen/source/places/f2/f25/montreal_museum_hornstein_pavilion/models/generate-montreal-museum-hornstein-pavilion.mjs`. Add `--check` to verify exact regeneration. 2486 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/f2/f25/montreal_museum_hornstein_pavilion/models/generate-montreal-museum-hornstein-pavilion.mjs`. Add `--check` to verify exact regeneration. 2811 triangles; 6 materials; no embedded photographs.

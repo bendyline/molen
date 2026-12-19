@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import fs from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
     '../../../content/worldgen/source/places/xn/xn0/azuchi_castle/',
@@ -385,9 +386,18 @@ function build(o, _frame, d = 3) {
     approach(o, line, d, i);
   });
 }
-export const azuchiSkyline = (o, f) => build(o, f, 0);
-export const azuchiDistrict = (o, f) => build(o, f, 1);
-export const azuchiStreet = (o, f) => build(o, f, 2);
+export const azuchiSkyline = outward((o, f) => build(o, f, 0), {
+  ground: ['earth'],
+  maxTriangles: 1000,
+});
+export const azuchiDistrict = outward((o, f) => build(o, f, 1), {
+  ground: ['earth'],
+  maxTriangles: 4000,
+});
+export const azuchiStreet = outward((o, f) => build(o, f, 2), {
+  ground: ['earth'],
+  maxTriangles: 16000,
+});
 export const azuchiCastleModel = {
   id: 'azuchi_castle',
   key: 'azuchi_castle',
@@ -396,7 +406,7 @@ export const azuchiCastleModel = {
   title: 'Azuchi Castle ruins',
   category: 'castle-ruins',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { ground: ['earth'], maxTriangles: 64000, dropUnseen: true }),
   surfaces,
   brief:
     'Surviving Azuchi archaeological masonry: open main keep foundation with broken low rubble perimeter and exposed pillar-base field; Honmaru/Ninomaru terraces, breached turning Kuroganemon gate, retained residence courts, lower Otemon remnants and the long worn Otemichi stone stair/landing approach. Native named point and actual path controls; bounded wall footprints and architectural detail are photographic estimates. No reconstructed lost tower or replica.',

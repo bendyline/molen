@@ -4,6 +4,7 @@ import earcut from '../../../../../../../../packages/worldgen/node_modules/earcu
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   ashlar: { slot: 'wall', graph: 'stone_limestone', roughness: 0.96 },
@@ -353,8 +354,8 @@ export function buildModel(out, name) {
   for (const [i, row] of site.walls.entries()) wallRun(out, row, i, tier);
   fragments(out, tier);
 }
-export const buildSkyline = (out) => buildModel(out, 'skyline');
-export const buildDistrict = (out) => buildModel(out, 'district');
-export const buildStreet = (out) => buildModel(out, 'street');
-export const buildCloseup = (out) => buildModel(out, 'closeup');
-export const buildMaster = (out) => buildModel(out, 'master');
+export const buildSkyline = outward((out) => buildModel(out, 'skyline'), { ground: ['grade'], open: ['water'] });
+export const buildDistrict = outward((out) => buildModel(out, 'district'), { ground: ['grade'], open: ['water'] });
+export const buildStreet = outward((out) => buildModel(out, 'street'), { ground: ['grade'], open: ['water'] });
+export const buildCloseup = outward((out) => buildModel(out, 'closeup'), { ground: ['grade'], open: ['water'] });
+export const buildMaster = outward((out) => buildModel(out, 'master'), { ground: ['grade'], open: ['water'] });

@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) =>
   h.shape === 'circle'
@@ -623,9 +624,41 @@ function clipAxis(r, k, b, positive) {
   }
   return out;
 }
+/**
+ * A mapped roof slope without its inward corners (notches behind the gable pinnacles, the fleche's
+ * octagon). Its other corners stay: they are shared with the next slope, and thinning each slope by
+ * itself left gaps along the ridges and valleys.
+ */
+const slopeOutline = (r) =>
+  r.filter((p, i) => {
+    const a = r.at(i - 1),
+      b = r[(i + 1) % r.length];
+    return ((p[0] - a[0]) * (b[1] - p[1]) - (p[1] - a[1]) * (b[0] - p[0])) * sign(r) > -1e-6;
+  });
+/** Height over the plane through three plan points with the given heights. */
+function planeThrough([a, b, c], [ya, yb, yc]) {
+  const [u, v] = [b, c].map((p) => p.map((n, k) => n - a[k])),
+    area = u[0] * v[1] - u[1] * v[0];
+  return (p) => {
+    const w = p.map((n, k) => n - a[k]),
+      s = (w[0] * v[1] - w[1] * v[0]) / area,
+      t = (u[0] * w[1] - u[1] * w[0]) / area;
+    return ya + s * (yb - ya) + t * (yc - ya);
+  };
+}
+/** The choir's polygonal end: one facet per wall, from its eave to the end of the ridge. */
+function apseRoof(face, r, d) {
+  const ridge = [r[0][0], -1.86],
+    height = (p) => (p[0] > 19 ? 20 : roofHeight(null, p));
+  for (let i = 0; i < r.length; i++) {
+    const facet = [ridge, r[i], r[(i + 1) % r.length]];
+    if (facet.every((p) => p[0] < 18.5)) continue;
+    patternedRoof(face, facet, planeThrough(facet, [29.5, height(facet[1]), height(facet[2])]), d);
+  }
+}
 function patternedRoof(face, r, y, d) {
   if (d <= 1) {
-    cap(face, coarse(r), (p) => floor + y(p), 'roof');
+    cap(face, r, (p) => floor + y(p), 'roof');
     return;
   }
   // Diamond cells use vertex colors over the common ceramic graph;no private roof bitmap.
@@ -1011,7 +1044,8 @@ function towers(out, face, cut, hs, d) {
     ],
     'metal',
   );
-  solid(face, plans.crossing, 29.4, 30.2, 'metal');
+  // Down to the valleys, which meet the octagon lower than the ridges do.
+  solid(face, plans.crossing, 27.3, 30.2, 'metal');
   const f = d === 0 ? circle(fc, 1.5, 4) : scaled(plans.fleche, 1.02);
   openStage(face, f, 30.2, 35, d, 0.2);
   profile(
@@ -1053,15 +1087,19 @@ function build(out, d) {
     shell(out, d, r, footing, h - 2, hs, 'wall');
     hip(cut, r, h - 2, h);
   }
+  // Not cut by the blind windows of the gables, which stay below these slopes.
   for (const p of roofParts)
     for (const poly of p.polygons)
-      patternedRoof(cut, coarse(poly.outline), (q) => roofHeight(p.id, q), d);
-  patternedRoof(
-    cut,
-    plans.roofJoin,
-    (p) => 29.5 - Math.min(1, Math.abs(p[1] + 1.86) / 5.8) * 9.5,
-    d,
-  );
+      if (poly.outline.every((q) => q[0] > 18)) apseRoof(face, poly.outline, d);
+      else patternedRoof(face, slopeOutline(poly.outline), (q) => roofHeight(p.id, q), d);
+  // The strip under the joint of choir and apse, one slope at a time and just below both.
+  for (const north of [true, false])
+    patternedRoof(
+      face,
+      clipAxis(plans.roofJoin, 1, -1.86, !north),
+      (p) => 29.47 - Math.min(1, Math.abs(p[1] + 1.86) / 5.8) * 9.5,
+      d,
+    );
   for (const [z, x0, x1] of [
     [-17.8, -10.9, 0.5],
     [14.1, -11.1, 0.3],
@@ -1182,10 +1220,10 @@ function build(out, d) {
     }
   }
 }
-export const buildKosiceCathedralSkyline = (o) => build(o, 0),
-  buildKosiceCathedralDistrict = (o) => build(o, 1),
-  buildKosiceCathedralStreet = (o) => build(o, 2),
-  buildKosiceCathedralCloseup = (o) => build(o, 3);
+export const buildKosiceCathedralSkyline = outward((o) => build(o, 0), { maxTriangles: 1000 }),
+  buildKosiceCathedralDistrict = outward((o) => build(o, 1), { maxTriangles: 4000 }),
+  buildKosiceCathedralStreet = outward((o) => build(o, 2), { maxTriangles: 16000 }),
+  buildKosiceCathedralCloseup = outward((o) => build(o, 3));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const kosiceCathedralStudy = {
   id: 'cathedral_of_st_elizabeth',
@@ -1196,7 +1234,7 @@ export const kosiceCathedralStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: {

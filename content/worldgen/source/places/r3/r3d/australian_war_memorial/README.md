@@ -20,4 +20,4 @@ Cloister passages and commemorative entrance arch remain genuine voids, with rec
 
 Four LODs preserve the full T galleries/open court/stepped Hall/copper dome, real cloister arch voids, north semicircular mass and south forecourt/oculus. Skyline simplifies minor native spurs and arcade census; near views restore15 bays per side, reveals, bronze panel divisions, dome seams, cornices and glazing frames. Six actual canonical surface slots, five shared graphs and local glazing. Reflection pool is an opaque original color approximation, not simulated water.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=australian_war_memorial`. Add `--check` to verify exact regeneration. 13239 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=australian_war_memorial`. Add `--check` to verify exact regeneration. 15396 triangles; 6 materials; no embedded photographs.

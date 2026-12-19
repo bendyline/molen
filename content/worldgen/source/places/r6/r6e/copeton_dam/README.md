@@ -22,4 +22,4 @@ Mapzen original field has inland no-data/water artifacts and source spacing4.14m
 
 Separate1996hydroelectric power station is an independently named plant, outside this dam asset. No natural hill, reservoir, water sheet, people or adjacent facilities baked into structure.
 
-Build: `node content/worldgen/source/places/r6/r6e/copeton_dam/models/generate-copeton-dam.mjs`. Add `--check` to verify exact regeneration. 8632 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/r6/r6e/copeton_dam/models/generate-copeton-dam.mjs`. Add `--check` to verify exact regeneration. 8679 triangles; 5 materials; no embedded photographs.

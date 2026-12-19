@@ -14,4 +14,4 @@ The model shows the exterior mosque and its three forecourt umbrellas opened to 
 
 The closest mesh represents Gothic foliage and corbel carving in simplified geometry. Minor contemporary equipment, furnishings, human figures, and neighboring bazaar buildings are outside scope.
 
-Build: `node content/worldgen/source/places/st/stq/al_hussein_mosque/models/generate-al-hussein-mosque.mjs`. Add `--check` to verify exact regeneration. 10217 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/st/stq/al_hussein_mosque/models/generate-al-hussein-mosque.mjs`. Add `--check` to verify exact regeneration. 13842 triangles; 6 materials; no embedded photographs.

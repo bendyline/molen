@@ -16,4 +16,4 @@ Dark dressed stone and the gilded upper shrine identify the standing silhouette.
 
 The original elevation field contains the site slopes at provider resolution. It does not resolve the exact modern floor, terrace retaining work, or cave.
 
-Build: `node content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/models/generate-sri-lakshmi-narasimha-swamy-temple-yadagirigutta.mjs`. Add `--check` to verify exact regeneration. 13269 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tg/tg0/sri_lakshmi_narasimha_swamy_temple_yadagirigutta/models/generate-sri-lakshmi-narasimha-swamy-temple-yadagirigutta.mjs`. Add `--check` to verify exact regeneration. 14452 triangles; 6 materials; no embedded photographs.

@@ -16,4 +16,4 @@ Two exactpublished2015ZachariasMitzelos/Zmitzieown-selfCC0 near/widefront origin
 
 Original400m129x12916641sample field/one rawtile/fixedSW21.5244m providerrelative datum frozen before all floors/sections/geometry. No terrainfit/flatten/reacquire/modelraising. Preview/replacementfalse/exact foundation/threshold contact unresolved. Isolatedflatground and syntheticneighbors are fixtures only.
 
-Build: `node content/worldgen/source/places/sw/sw9/apollon_theater_syros/models/generate-apollon-theater-syros.mjs`. Add `--check` to verify exact regeneration. 11733 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sw/sw9/apollon_theater_syros/models/generate-apollon-theater-syros.mjs`. Add `--check` to verify exact regeneration. 11755 triangles; 6 materials; no embedded photographs.

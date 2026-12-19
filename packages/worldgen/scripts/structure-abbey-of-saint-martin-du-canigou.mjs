@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const p = JSON.parse(
     fs.readFileSync(
@@ -664,10 +665,12 @@ function build(o, _f, d = 3) {
   cloister(o, d);
   annex(o, d);
 }
-export const abbeyOfSaintMartinDuCanigouSkyline = (o, f) => build(o, f, 0),
-  abbeyOfSaintMartinDuCanigouDistrict = (o, f) => build(o, f, 1),
-  abbeyOfSaintMartinDuCanigouStreet = (o, f) => build(o, f, 2),
-  abbeyOfSaintMartinDuCanigouCloseup = (o, f) => build(o, f, 3);
+export const abbeyOfSaintMartinDuCanigouSkyline = outward((o, f) => build(o, f, 0), {
+    maxTriangles: 1000,
+  }),
+  abbeyOfSaintMartinDuCanigouDistrict = outward((o, f) => build(o, f, 1), { maxTriangles: 4000 }),
+  abbeyOfSaintMartinDuCanigouStreet = outward((o, f) => build(o, f, 2)),
+  abbeyOfSaintMartinDuCanigouCloseup = outward((o, f) => build(o, f, 3));
 export const abbeyOfSaintMartinDuCanigouModel = {
   id: 'abbey_of_saint_martin_du_canigou',
   key: 'abbey_of_saint_martin_du_canigou',
@@ -676,7 +679,7 @@ export const abbeyOfSaintMartinDuCanigouModel = {
   title: 'Abbey of Saint-Martin-du-Canigou',
   category: 'religious',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief: p.authoringDirection,
   camera: [-80, 60, 92],

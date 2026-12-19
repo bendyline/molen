@@ -21,6 +21,7 @@ import {
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import controls from '../plan-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   plaster: surface('wall', 'plaster_lime'),
@@ -582,7 +583,7 @@ const bundle = pavilion(
       { name: 'garden-range', position: [109, 40, 86], lookAt: [42, 9.5, -11] },
     ],
   },
-  build,
+  outward(build, { grade: -2 }),
 );
 export const { model, skyline, district, street, closeup } = bundle;
 model.category = 'landmark';

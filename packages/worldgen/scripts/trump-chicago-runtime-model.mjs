@@ -1,6 +1,7 @@
 /** Chicago Trump tower: mapped setbacks, continuous curtain walls and an attached spire. */
 import { readFileSync } from 'node:fs';
 import { beam, loft, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import {
   face,
   lerp,
@@ -370,8 +371,8 @@ function skylineOutput(out) {
     };
   return result;
 }
-export const buildTrumpChicagoSkyline = (out) => build(skylineOutput(out), 'skyline');
-export const buildTrumpChicagoDistrict = (out) => build(out, 'district');
-export const buildTrumpChicagoStreet = (out) => build(out, 'street');
-export const buildTrumpChicagoCloseup = (out) => build(out, 'closeup');
+export const buildTrumpChicagoSkyline = outward((out) => build(skylineOutput(out), 'skyline'));
+export const buildTrumpChicagoDistrict = outward((out) => build(out, 'district'));
+export const buildTrumpChicagoStreet = outward((out) => build(out, 'street'));
+export const buildTrumpChicagoCloseup = outward((out) => build(out, 'closeup'));
 export const buildTrumpChicagoReviewedMaster = buildTrumpChicagoCloseup;

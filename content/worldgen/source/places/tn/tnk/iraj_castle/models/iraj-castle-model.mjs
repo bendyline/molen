@@ -9,6 +9,7 @@ import {
   surface,
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   earth: surface('foundation', 'stone_sandstone_raw', 0.99),
@@ -275,7 +276,7 @@ const fort = pavilion(
       { name: 'complete-earthen-enceinte', position: [1120, 1680, -1250], lookAt: [0, 4, 0] },
     ],
   },
-  draw,
+  outward(draw, { ground: ['earth'], grade: -4, maxTriangles: [1000, 4000, 16000, 64000] }),
 );
 export const { model, skyline, district, street, closeup } = fort;
 model.category = 'fortification';

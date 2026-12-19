@@ -16,4 +16,4 @@ The measured study and the museum restoration report describe a tensioned roof o
 
 Current museum restoration report controls the standing building. The archival photograph predates that work.
 
-Build: `node content/worldgen/source/places/6m/6mc/lima_art_museum/models/generate-lima-art-museum.mjs`. Add `--check` to verify exact regeneration. 52287 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/6m/6mc/lima_art_museum/models/generate-lima-art-museum.mjs`. Add `--check` to verify exact regeneration. 63999 triangles; 7 materials; no embedded photographs.

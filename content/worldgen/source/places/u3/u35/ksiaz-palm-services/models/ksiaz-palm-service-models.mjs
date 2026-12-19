@@ -3,6 +3,7 @@ import '../../../../../../../../packages/worldgen/scripts/install-deterministic-
 import { readFileSync } from 'node:fs';
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const ksiazPalmServiceModels = [
   {
@@ -1040,7 +1041,7 @@ export function buildKsiazPalmService(o, key, level = 'closeup') {
     d = { skyline: 0, district: 1, street: 2, closeup: 3 }[level];
   if (!f) throw Error(`Unknown Palm House service building ${key}`);
   if (d === undefined) throw Error(`Unknown level ${level}`);
-  ({ administration, utility, residence, boiler })[f.controls.kind](o, f, d);
+  ({ administration, utility, residence: outward(residence), boiler })[f.controls.kind](o, f, d);
 }
 export function buildKsiazPalmServiceSkyline(o, key) {
   buildKsiazPalmService(

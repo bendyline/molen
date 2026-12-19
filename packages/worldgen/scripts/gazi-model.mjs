@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) => {
   if (h.shape === 'pointed') {
@@ -708,10 +709,10 @@ function build(target, d) {
       );
     }
 }
-export const buildGaziSkyline = (o) => build(o, 0),
-  buildGaziDistrict = (o) => build(o, 1),
-  buildGaziStreet = (o) => build(o, 2),
-  buildGaziCloseup = (o) => build(o, 3);
+export const buildGaziSkyline = outward((o) => build(o, 0)),
+  buildGaziDistrict = outward((o) => build(o, 1)),
+  buildGaziStreet = outward((o) => build(o, 2)),
+  buildGaziCloseup = outward((o) => build(o, 3));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const gaziStudy = {
   id: 'gazi_husrev_beg_mosque',
@@ -722,7 +723,7 @@ export const gaziStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

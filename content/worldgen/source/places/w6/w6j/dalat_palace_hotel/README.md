@@ -16,4 +16,4 @@ Five exact already-published2011Own/PD-self exterior originals by Diane Selwyn o
 
 Independent400m129x129 field/16641values/one raw tile frozen before floor0 and all architecture. Fixed1507.9154m SW provider datum unchanged. Construction-grade foundation/threshold contact unsurveyed, geographic preview/replaceFootprint=false; no terrain fit/flatten/reacquire.
 
-Build: `node content/worldgen/source/places/w6/w6j/dalat_palace_hotel/models/generate-dalat-palace-hotel.mjs`. Add `--check` to verify exact regeneration. 19896 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/w6/w6j/dalat_palace_hotel/models/generate-dalat-palace-hotel.mjs`. Add `--check` to verify exact regeneration. 24525 triangles; 5 materials; no embedded photographs.

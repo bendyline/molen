@@ -6,6 +6,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const p = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   f = JSON.parse(fs.readFileSync(new URL('../map-frame.json', import.meta.url))),
@@ -758,10 +759,10 @@ export function buildDemocracy(o, _frame = null, lod = 3) {
   shrine(o, lod);
   fence(o, lod);
 }
-export const democracySkyline = (o) => buildDemocracy(o, null, 0),
-  democracyDistrict = (o) => buildDemocracy(o, null, 1),
-  democracyStreet = (o) => buildDemocracy(o, null, 2),
-  democracyCloseup = (o) => buildDemocracy(o, null, 3);
+export const democracySkyline = outward((o) => buildDemocracy(o, null, 0)),
+  democracyDistrict = outward((o) => buildDemocracy(o, null, 1), { maxTriangles: 4000 }),
+  democracyStreet = outward((o) => buildDemocracy(o, null, 2), { maxTriangles: 16000 }),
+  democracyCloseup = outward((o) => buildDemocracy(o, null, 3));
 export const democracyModel = {
   id: 'democracy_monument',
   key: 'democracy_monument',
@@ -774,7 +775,7 @@ export const democracyModel = {
   brief:
     'Whole mapped Democracy Monument: four24m swept ochre wings/diagonal feather seams/pale edge trim, gray relief pedestals, Naga fountain spouts/basins, six-face central shrine with physical recessed red doors and round upper apertures, lobed roof/twin golden offering bowls/constitution book, native architectural platforms/steps and75 cannon posts/chains. Original bounded medium-fi sculpture; traffic island roads/gardens/temporary flags/people/interiors excluded.',
   surfaces,
-  build: buildDemocracy,
+  build: outward(buildDemocracy),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',

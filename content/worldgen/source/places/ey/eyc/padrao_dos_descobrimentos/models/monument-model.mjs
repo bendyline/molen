@@ -6,6 +6,7 @@ import {
   sphere,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const lin = (h) =>
   h.match(/\w\w/g).map((v) => {
@@ -597,7 +598,7 @@ export function buildMonumentLevel(o, level = 'master') {
   northEntry(o, c);
   figures(o, c);
 }
-export const buildMonumentSkyline = (o) => buildMonumentLevel(o, 'skyline');
-export const buildMonumentDistrict = (o) => buildMonumentLevel(o, 'district');
-export const buildMonumentStreet = (o) => buildMonumentLevel(o, 'street');
-export const buildMonumentCloseup = (o) => buildMonumentLevel(o, 'closeup');
+export const buildMonumentSkyline = outward((o) => buildMonumentLevel(o, 'skyline'), { grade: -3 });
+export const buildMonumentDistrict = outward((o) => buildMonumentLevel(o, 'district'), { grade: -3 });
+export const buildMonumentStreet = outward((o) => buildMonumentLevel(o, 'street'), { grade: -3 });
+export const buildMonumentCloseup = outward((o) => buildMonumentLevel(o, 'closeup'), { grade: -3 });

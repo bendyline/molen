@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
 const map = JSON.parse(
@@ -935,24 +936,41 @@ const means = {
   metal: [0.9088893864967214, 0.9088893864967214, 0.9088893864967214],
   recess: [0.753900431769648, 0.7102426360381505, 0.6162437456625109],
 };
-export const buildTakhtReviewedMaster = (o) => buildTakhtRuntime(o, 'closeup');
-export const buildTakhtReviewedCloseup = (o) => buildTakhtRuntime(o, 'closeup');
-export const buildTakhtReviewedStreet = (o) => buildTakhtRuntime(o, 'street');
-export const buildTakhtReviewedDistrict = (o) => buildTakhtRuntime(o, 'district');
-export function buildTakhtReviewedSkyline(out) {
-  const o = Object.fromEntries(
-    ['addQuad', 'addTriangle', 'addConvexPolygon'].map((k) => [
-      k,
-      (s, r, p, n, u, c) =>
-        out[k](
-          s,
-          r,
-          p,
-          n,
-          u,
-          c.map((v, i) => v * (means[s]?.[i] ?? 1)),
-        ),
-    ]),
-  );
-  buildTakhtRuntime(o, 'skyline');
-}
+export const buildTakhtReviewedMaster = outward((o) => buildTakhtRuntime(o, 'closeup'), {
+  ground: ['glass'],
+  grade: -5,
+});
+export const buildTakhtReviewedCloseup = outward((o) => buildTakhtRuntime(o, 'closeup'), {
+  ground: ['glass'],
+  grade: -5,
+  maxTriangles: 64000,
+});
+export const buildTakhtReviewedStreet = outward((o) => buildTakhtRuntime(o, 'street'), {
+  ground: ['glass'],
+  grade: -5,
+});
+export const buildTakhtReviewedDistrict = outward((o) => buildTakhtRuntime(o, 'district'), {
+  ground: ['glass'],
+  grade: -5,
+  maxTriangles: 4000,
+});
+export const buildTakhtReviewedSkyline = outward(
+  function buildTakhtReviewedSkyline(out) {
+    const o = Object.fromEntries(
+      ['addQuad', 'addTriangle', 'addConvexPolygon'].map((k) => [
+        k,
+        (s, r, p, n, u, c) =>
+          out[k](
+            s,
+            r,
+            p,
+            n,
+            u,
+            c.map((v, i) => v * (means[s]?.[i] ?? 1)),
+          ),
+      ]),
+    );
+    buildTakhtRuntime(o, 'skyline');
+  },
+  { ground: ['glass'], grade: -5, maxTriangles: 1000 },
+);

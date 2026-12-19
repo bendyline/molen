@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -809,10 +810,10 @@ function build(out, lod) {
   apse(out, lod);
   cloister(out, lod);
 }
-export const saintServatiusSkyline = (out) => build(out, 0);
-export const saintServatiusDistrict = (out) => build(out, 1);
-export const saintServatiusStreet = (out) => build(out, 2);
-export const saintServatiusCloseup = (out) => build(out, 3);
+export const saintServatiusSkyline = outward((out) => build(out, 0), { grade: -3, maxTriangles: 1000 });
+export const saintServatiusDistrict = outward((out) => build(out, 1), { grade: -3 });
+export const saintServatiusStreet = outward((out) => build(out, 2), { grade: -3, maxTriangles: 16000 });
+export const saintServatiusCloseup = outward((out) => build(out, 3), { grade: -3 });
 
 const recipe = 'saint-servatius-model.mjs';
 const camera = [-111, 63, 101],

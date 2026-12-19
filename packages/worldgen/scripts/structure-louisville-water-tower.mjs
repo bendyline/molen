@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor, sphere } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { waterTowerStatue } from './structure-louisville-water-statuary.mjs';
 import { box, profile as radialProfile, tube, tubePath } from './structure-mesh.mjs';
 
@@ -806,9 +807,9 @@ function build(o, _f, d = 3) {
   if (d === 1) districtPump(o);
   else pumpBuilding(o, d);
 }
-export const louisvilleSkyline = (o, f) => build(o, f, 0);
-export const louisvilleDistrict = (o, f) => build(o, f, 1);
-export const louisvilleStreet = (o, f) => build(o, f, 2);
+export const louisvilleSkyline = outward((o, f) => build(o, f, 0));
+export const louisvilleDistrict = outward((o, f) => build(o, f, 1));
+export const louisvilleStreet = outward((o, f) => build(o, f, 2), { maxTriangles: 16000 });
 export const louisvilleWaterModel = {
   id: 'louisville_water_tower',
   key: 'louisville_water_tower',
@@ -818,7 +819,7 @@ export const louisvilleWaterModel = {
   title: 'Louisville Water Tower',
   category: 'public-works',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief:
     'Whole ornamental WaterTower and original1860whitePumpingStationNo1: actualnative17/36vertexplans/separatepositions, open10columncircularbase/balustrade/tenposedhumanstatues, tallribbedpaneledpaleironshaft/uppercapital/slottedlantern/ribbeddome/finial, highGreekpumpcenter/openfrontportico/pediment andcompleteattachedwings/endpavilions/dressedrecessedsash/slateroofs. No detachedlatercampusbuildings/river/site.',

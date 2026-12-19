@@ -7,6 +7,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../${file}.json`, import.meta.url)));
 const plan = read('plan-controls');
@@ -558,10 +559,10 @@ function build(out, lod) {
   crossAndChancel(out, lod);
   northFront(out, lod);
 }
-export const cathedralSkyline = (out) => build(out, 0);
-export const cathedralDistrict = (out) => build(out, 1);
-export const cathedralStreet = (out) => build(out, 2);
-export const cathedralCloseup = (out) => build(out, 3);
+export const cathedralSkyline = outward((out) => build(out, 0), { grade: -3, maxTriangles: 1000 });
+export const cathedralDistrict = outward((out) => build(out, 1), { grade: -3 });
+export const cathedralStreet = outward((out) => build(out, 2), { grade: -3 });
+export const cathedralCloseup = outward((out) => build(out, 3), { grade: -3 });
 const recipe = 'st-georges-cathedral-cape-town-model.mjs';
 const camera = at(-36, 34, 66);
 const lookAt = at(0, 11.2, 0);

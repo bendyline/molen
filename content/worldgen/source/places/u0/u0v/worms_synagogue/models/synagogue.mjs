@@ -4,6 +4,7 @@ import { rgb } from '../../../../../../../../packages/worldgen/scripts/place-rec
 import { face, edge, cap } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import site from '../site-controls.json' with {type:'json'};
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces={
  masonry:{slot:'wall',graph:'stone_sandstone_raw',roughness:.96},
@@ -120,8 +121,8 @@ function build(out,detail){
  for(let i=0;i<apse.length-1;i++){const a=apse[i],b=apse[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);wall(out,a,b,3.0,i===0?[opening(L*.55,.65,.82,1.6,'round')]:i===7?[.20,.50,.80].map(t=>opening(L*t,.65,.72,1.75,'round')):[],detail,60+i);}
  const roofCenter=[-11.7,.55],top=[roofCenter[0],4.6,roofCenter[1]];for(let i=0;i<apse.length-1;i++){face(out,'roof',[p3(apse[i],3.08),p3(apse[i+1],3.08),top],[0,1,0],col.roof);beam(out,'trim',p3(apse[i],3.0),p3(apse[i+1],3.0),.15,.15,col.trim);}cap(out,'masonry',apse,-1.2,col.mortar);
 }
-export const buildSkyline=out=>build(out,0);
-export const buildDistrict=out=>build(out,1);
-export const buildStreet=out=>build(out,2);
-export const buildCloseup=out=>build(out,3);
+export const buildSkyline=outward(out=>build(out,0), { maxTriangles: 1000 });
+export const buildDistrict=outward(out=>build(out,1));
+export const buildStreet=outward(out=>build(out,2));
+export const buildCloseup=outward(out=>build(out,3));
 export const buildMaster=buildCloseup;

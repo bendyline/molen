@@ -2,6 +2,7 @@ import './install-deterministic-math.mjs';
 /** Da Nang's five-tube dragon arches, from published engineering sections and primary photographs. */
 import earcut from 'earcut';
 import { beam, cross, loft, normalFor, normalize, sphere } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad, tube } from './structure-mesh.mjs';
 
 const MEANS = {
@@ -726,10 +727,10 @@ function run(out, index) {
   if (index === 0) skyline(w);
   else buildDetailed(w);
 }
-export const buildDragonBridgeSkyline = (o) => run(o, 0),
-  buildDragonBridgeDistrict = (o) => run(o, 1),
-  buildDragonBridgeStreet = (o) => run(o, 2),
-  buildDragonBridgeCloseup = (o) => run(o, 3);
+export const buildDragonBridgeSkyline = outward((o) => run(o, 0)),
+  buildDragonBridgeDistrict = outward((o) => run(o, 1), { maxTriangles: 4000 }),
+  buildDragonBridgeStreet = outward((o) => run(o, 2), { maxTriangles: 16000 }),
+  buildDragonBridgeCloseup = outward((o) => run(o, 3));
 
 function compactHeadTail(out) {
   const h = [

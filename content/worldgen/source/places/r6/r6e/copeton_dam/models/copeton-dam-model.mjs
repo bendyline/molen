@@ -8,6 +8,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   D = P.dimensions,
@@ -654,10 +655,10 @@ export function buildCopeton(target, _frame, lod = 3) {
   part('all-nine-curved-leaves-ten-rounded-piers-and-complete-main-chute', () => gates(o, lod));
   part('entire-native-crest-connecting-road-and-spillway-bridge', () => roads(o, lod));
 }
-export const copetonSkyline = (o) => buildCopeton(o, null, 0),
-  copetonDistrict = (o) => buildCopeton(o, null, 1),
-  copetonStreet = (o) => buildCopeton(o, null, 2),
-  copetonCloseup = (o) => buildCopeton(o, null, 3);
+export const copetonSkyline = outward((o) => buildCopeton(o, null, 0), { ground: ['rock'], grade: -94, maxTriangles: 1000 }),
+  copetonDistrict = outward((o) => buildCopeton(o, null, 1), { ground: ['rock'], grade: -94 }),
+  copetonStreet = outward((o) => buildCopeton(o, null, 2), { ground: ['rock'], grade: -94 }),
+  copetonCloseup = outward((o) => buildCopeton(o, null, 3), { ground: ['rock'], grade: -94 });
 const root = 'content/worldgen/source/places/r6/r6e/copeton_dam',
   look = [25, Y - 36, -40],
   gateCamera = gatePoint(82, 110, 38),
@@ -672,7 +673,7 @@ export const copetonModel = {
   recipe: 'copeton-dam-model.mjs',
   progressLedger: 'qualla-002.PROGRESS.md',
   surfaces,
-  build: buildCopeton,
+  build: outward(buildCopeton, { ground: ['rock'], grade: -94 }),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'active-geographic-preview',

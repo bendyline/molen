@@ -6,6 +6,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const a = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url))),
   g = JSON.parse(readFileSync(new URL('../terrain-grid.json', import.meta.url)));
@@ -622,7 +623,7 @@ export function buildTrumpLevel(o, level = 'master') {
   crown(o, c);
   entrance(o, c);
 }
-export const buildTrumpSkyline = (o) => buildTrumpLevel(o, 'skyline');
-export const buildTrumpDistrict = (o) => buildTrumpLevel(o, 'district');
-export const buildTrumpStreet = (o) => buildTrumpLevel(o, 'street');
-export const buildTrumpCloseup = (o) => buildTrumpLevel(o, 'closeup');
+export const buildTrumpSkyline = outward((o) => buildTrumpLevel(o, 'skyline'), { grade: -2 });
+export const buildTrumpDistrict = outward((o) => buildTrumpLevel(o, 'district'), { grade: -2 });
+export const buildTrumpStreet = outward((o) => buildTrumpLevel(o, 'street'), { grade: -2 });
+export const buildTrumpCloseup = outward((o) => buildTrumpLevel(o, 'closeup'), { grade: -2 });

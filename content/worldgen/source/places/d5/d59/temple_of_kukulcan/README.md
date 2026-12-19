@@ -16,7 +16,7 @@ Three shared256-square stone graphs, metric UVs and linear tints. Stair treads, 
 
 ## Model and axes
 
-15,588 triangles; 46,764 vertices; 3 material groups; 1,873,064 bytes. Native bounds: -40.408, -0.632, -48.172 to 33.977, 36.194, 25.794. Source hash: `sha256:b873be20d8152a9a8f129302dc95a9ba05f663943a31cf2ea5760275a66716ed`.
+16,061 triangles; 48,183 vertices; 3 material groups; 1,929,824 bytes. Native bounds: -40.408, -0.632, -48.172 to 33.977, 36.194, 25.794. Source hash: `sha256:0e9ca4ce0e455853acf968c33b25a687a69be19efba8823f6c28fdc9a9017fd4`.
 
 {"x":"east","y":"up","z":"south"}
 

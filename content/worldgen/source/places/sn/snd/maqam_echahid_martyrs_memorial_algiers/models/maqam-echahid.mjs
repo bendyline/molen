@@ -4,6 +4,7 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, profile } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   concrete: { graph: 'concrete_boardformed', slot: 'wall', roughness: 0.86, metallic: 0 },
@@ -109,6 +110,6 @@ function build(out, level) {
     }
   }
 }
-export const buildMaster = (out) => build(out, 'master');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildSkyline = (out) => build(out, 'skyline');
+export const buildMaster = outward((out) => build(out, 'master'));
+export const buildDistrict = outward((out) => build(out, 'district'));
+export const buildSkyline = outward((out) => build(out, 'skyline'));

@@ -14,4 +14,4 @@ The early public-domain images show the structure before the 1939 work. Present-
 
 The original terrain is preserved. Finished courtyard grades and thresholds are approximate at available DEM resolution.
 
-Build: `node content/worldgen/source/places/ef/efv/sidi_yahya_mosque/models/generate-sidi-yahya-mosque.mjs`. Add `--check` to verify exact regeneration. 2342 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ef/efv/sidi_yahya_mosque/models/generate-sidi-yahya-mosque.mjs`. Add `--check` to verify exact regeneration. 3331 triangles; 5 materials; no embedded photographs.

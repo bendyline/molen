@@ -14,4 +14,4 @@ The cleared photo constrains the glazing, timber soffit, bracing and entrance ca
 
 Municipal sources give a 38 metre diameter for the interior panorama. The exterior crown is an approximate roof profile.
 
-Build: `node content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/models/generate-panorama-1453-history-museum.mjs`. Add `--check` to verify exact regeneration. 1082 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sx/sxk/panorama_1453_history_museum/models/generate-panorama-1453-history-museum.mjs`. Add `--check` to verify exact regeneration. 1647 triangles; 5 materials; no embedded photographs.

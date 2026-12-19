@@ -14,6 +14,7 @@ import {
   castleSurfaces,
 } from '../../../../../structure-catalog/mapped-castle-geometry.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = castleSurfaces;
 const g = site.grade;
@@ -194,8 +195,8 @@ function build(output, detail) {
     : site.annex.filter((x) => [281530697, 1147386386].includes(x.id));
   buildMappedCastle(output, { ...site, volumes }, detail);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -4, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -4 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -4 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -4 });
 export const buildMaster = buildCloseup;

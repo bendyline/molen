@@ -17,6 +17,7 @@ import {
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import controls from '../plan-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   stone: surface('wall', 'stone_sandstone_raw', 0.94),
@@ -676,7 +677,7 @@ const structure = pavilion(
       { name: 'main-court-and-cloister', position: [44, 30, -56], lookAt: [-5, 5, -10] },
     ],
   },
-  build,
+  outward(build, { maxTriangles: [1000, 4000, 16000, 64000] }),
 );
 export const { model, skyline, district, street, closeup } = structure;
 model.category = 'temple';

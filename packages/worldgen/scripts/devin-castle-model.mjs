@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { normalFor } from './authored-structure-mesh.mjs';
 import { openingBuilder, openingReveals, prepareOpening } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const dir = new URL(
   '../../../content/worldgen/source/places/u2/u2s/devin_castle/',
@@ -672,7 +673,7 @@ export const devinStudy = {
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
   previewImage: 'shots/shared/angle-0.png',
-  build: (o) => buildDevinRuntime(o),
+  build: outward((o) => buildDevinRuntime(o), { grade: -35 }),
   brief:
     'Roofless upper ruins raised on a faceted pale cliff, lower terrain-following curtains, Garay palace remnants, Bathory scalloped attic, open middle courtyard and the separate tiny octagonal Maiden Tower on a slender rock spur.',
   appearance: {

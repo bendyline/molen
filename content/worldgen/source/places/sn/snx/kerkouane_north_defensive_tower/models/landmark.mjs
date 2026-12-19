@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { loft } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const { sides } = JSON.parse(
   readFileSync(new URL('./tower-controls.json', import.meta.url), 'utf8'),
@@ -138,8 +139,8 @@ function wallGeometry(out, wall, index, tier) {
 function build(out, tier) {
   for (const [index, wall] of sides.entries()) wallGeometry(out, wall, index, tier);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0));
+export const buildDistrict = outward((out) => build(out, 1));
+export const buildStreet = outward((out) => build(out, 2));
+export const buildCloseup = outward((out) => build(out, 3));
 export const buildMaster = buildCloseup;

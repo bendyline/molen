@@ -15,7 +15,7 @@ Gate of Felicity (Babussaade) and the connected mapped arcade wings only, third 
 
 ## Model and axes
 
-17,682 triangles; 53,046 vertices; 8 material groups; 2,126,664 bytes. Native bounds: -45.915, -11.270, -26.877 to 45.915, 11.932, 26.877. Source hash: `sha256:337e05137e257792295fd557f29463ff21ba5a6e4e515eb0c9ef5c6d6f693143`.
+17,922 triangles; 53,766 vertices; 8 material groups; 2,155,464 bytes. Native bounds: -45.915, -11.270, -26.877 to 45.915, 11.932, 26.877. Source hash: `sha256:7b2afd94262fd3f97c102d2059049c801f4ee01d446f566e177d470072b539fc`.
 
 {"x":"east","y":"up","z":"south"}
 

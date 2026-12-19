@@ -3,6 +3,7 @@ import '../../../../../../../../packages/worldgen/scripts/install-deterministic-
 import fs from 'node:fs';
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   D = P.dimensions;
@@ -517,10 +518,10 @@ export function buildMarib(out, _frame, lod = 3) {
   reservoir(out, lod);
   curvedRevetment(out, lod);
 }
-export const maribSkyline = (o, f) => buildMarib(o, f, 0),
-  maribDistrict = (o, f) => buildMarib(o, f, 1),
-  maribStreet = (o, f) => buildMarib(o, f, 2),
-  maribCloseup = (o, f) => buildMarib(o, f, 3);
+export const maribSkyline = outward((o, f) => buildMarib(o, f, 0), { grade: -9, maxTriangles: 1000 }),
+  maribDistrict = outward((o, f) => buildMarib(o, f, 1), { grade: -9 }),
+  maribStreet = outward((o, f) => buildMarib(o, f, 2), { grade: -9 }),
+  maribCloseup = outward((o, f) => buildMarib(o, f, 3), { grade: -9 });
 const root = 'content/worldgen/source/places/t4/t48/marib_dam',
   northLook = point(P.north, 18, 3, 0),
   southLook = point(P.south, 10, 3, 10),
@@ -534,7 +535,7 @@ export const maribModel = {
   category: 'dam',
   recipe: 'marib-model.mjs',
   surfaces,
-  build: buildMarib,
+  build: outward(buildMarib, { grade: -9 }),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'historical-proposal',

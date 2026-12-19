@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
 const map = JSON.parse(
@@ -1022,24 +1023,38 @@ const means = {
   slate: [0.5949296246834199, 0.6327938708909794, 0.6537532348745474],
   recess: [0.8560149893924018, 0.8277277519506693, 0.7276425175607023],
 };
-export const buildKarlstejnReviewedMaster = (o) => buildKarlstejnRuntime(o, 'closeup');
-export const buildKarlstejnReviewedCloseup = (o) => buildKarlstejnRuntime(o, 'closeup');
-export const buildKarlstejnReviewedStreet = (o) => buildKarlstejnRuntime(o, 'street');
-export const buildKarlstejnReviewedDistrict = (o) => buildKarlstejnRuntime(o, 'district');
-export function buildKarlstejnReviewedSkyline(out) {
-  const o = Object.fromEntries(
-    ['addQuad', 'addTriangle', 'addConvexPolygon'].map((k) => [
-      k,
-      (s, r, p, n, u, c) =>
-        out[k](
-          s,
-          r,
-          p,
-          n,
-          u,
-          c.map((v, i) => v * (means[s]?.[i] ?? 1)),
-        ),
-    ]),
-  );
-  compactSkyline(o);
-}
+export const buildKarlstejnReviewedMaster = outward((o) => buildKarlstejnRuntime(o, 'closeup'), {
+  grade: -29,
+});
+export const buildKarlstejnReviewedCloseup = outward((o) => buildKarlstejnRuntime(o, 'closeup'), {
+  grade: -29,
+  maxTriangles: 64000,
+});
+export const buildKarlstejnReviewedStreet = outward((o) => buildKarlstejnRuntime(o, 'street'), {
+  grade: -29,
+  maxTriangles: 16000,
+});
+export const buildKarlstejnReviewedDistrict = outward((o) => buildKarlstejnRuntime(o, 'district'), {
+  grade: -29,
+  maxTriangles: 4000,
+});
+export const buildKarlstejnReviewedSkyline = outward(
+  function buildKarlstejnReviewedSkyline(out) {
+    const o = Object.fromEntries(
+      ['addQuad', 'addTriangle', 'addConvexPolygon'].map((k) => [
+        k,
+        (s, r, p, n, u, c) =>
+          out[k](
+            s,
+            r,
+            p,
+            n,
+            u,
+            c.map((v, i) => v * (means[s]?.[i] ?? 1)),
+          ),
+      ]),
+    );
+    compactSkyline(o);
+  },
+  { grade: -29, maxTriangles: 1000 },
+);

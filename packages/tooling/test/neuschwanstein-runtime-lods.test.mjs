@@ -78,9 +78,11 @@ function nearestWithNormal(ts, o, d) {
   let best = { distance: Infinity, normal: [0, 0, 0] };
   for (const p of ts) {
     const t = nearest([p], o, d);
-    if (t >= best.distance) continue;
+    if (!Number.isFinite(t) || t > best.distance + 1e-6) continue;
     const n = cross(sub(p[1], p[0]), sub(p[2], p[0])),
       len = Math.hypot(...n);
+    // A sheet drawn from both sides: the side that looks at the ray is the one seen.
+    if (t > best.distance - 1e-6 && dot(n, d) >= 0) continue;
     best = { distance: t, normal: n.map((v) => v / len) };
   }
   return best;
@@ -121,7 +123,7 @@ it('reproduces the original detailed castle and independently projects every map
     a = createArchitecturalSurfaceAuthoring(originals, { legacyAlphaFields: true });
   neuschwansteinStudy.build(a.wrap(b));
   const m = b.finalize();
-  expect(m.triangleCount).toBe(234177);
+  expect(m.triangleCount).toBe(273075);
   execFileSync(
     process.execPath,
     [

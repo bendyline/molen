@@ -14,4 +14,4 @@ The open Roman wall lines, octagonal spring basin and standing buildings use nat
 
 The regional DEM anchors the site and the natural slope. Models of the wall and basin courses sit above this independent field. The adjoining reception, learning pavilion, gardens and buried archaeology remain outside the model.
 
-Build: `node content/worldgen/source/places/gc/gcn/chedworth_roman_villa/models/generate-chedworth-roman-villa.mjs`. Add `--check` to verify exact regeneration. 4368 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/gc/gcn/chedworth_roman_villa/models/generate-chedworth-roman-villa.mjs`. Add `--check` to verify exact regeneration. 7720 triangles; 8 materials; no embedded photographs.

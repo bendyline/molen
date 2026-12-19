@@ -93,7 +93,7 @@ it('reproduces the original mesh and verifies signed fresh map and retained terr
     a = createArchitecturalSurfaceAuthoring(originals, { legacyAlphaFields: true });
   salahStudy.build(a.wrap(b));
   const m = b.finalize();
-  expect(m.triangleCount).toBe(320144);
+  expect(m.triangleCount).toBe(357069);
   const spec = await read(`${source}/spec.json`),
     frame = await read(`${source}/map-frame.json`),
     grade = await read(`${source}/site-grade.json`),

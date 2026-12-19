@@ -9,6 +9,7 @@ import {
   openingShape,
   prepareOpening,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
   '../../../content/worldgen/source/places/sy/sy0/lala_mustafa_pasha_mosque/',
@@ -857,10 +858,10 @@ function build(out, d) {
   minaret(out, d);
   terrace(writer(out, d), d);
 }
-export const buildLalaSkyline = (out) => build(out, 0);
-export const buildLalaDistrict = (out) => build(out, 1);
-export const buildLalaStreet = (out) => build(out, 2);
-export const buildLalaCloseup = (out) => build(out, 3);
+export const buildLalaSkyline = outward((out) => build(out, 0), { grade: -2, maxTriangles: 1000 });
+export const buildLalaDistrict = outward((out) => build(out, 1), { grade: -2 });
+export const buildLalaStreet = outward((out) => build(out, 2), { grade: -2 });
+export const buildLalaCloseup = outward((out) => build(out, 3), { grade: -2 });
 export const lalaStudy = {
   id: 'lala_mustafa_pasha_mosque',
   key: 'lala_mustafa_pasha_mosque',
@@ -870,7 +871,7 @@ export const lalaStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (out) => build(out, 4),
+  build: outward((out) => build(out, 4), { grade: -2 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief:
     'Individual current Lala Mustafa Pasha mosque exterior with three Gothic west portal hoods, central pointed rose panel, open upper western tower shells, northern minaret, low vaulted nave/aisles/rounded apse, flying buttresses, closed doors and approximate raised terrace/side steps.',

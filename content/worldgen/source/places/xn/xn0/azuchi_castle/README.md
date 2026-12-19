@@ -18,4 +18,4 @@ The saved unmodified coarse raw relief spans about100m of hillside. Distributed 
 
 Four cleared published Qualla public-domain ruin originals and five Mont Blank rich own-work CC0 originals establish surviving rubble, pillar bases, worn steps, terraces and breached gateways. The photographed interpretive map/artwork and other licensed/historical/religious imagery are unused. Stone layouts/colors and hidden return faces are representative; no underlying artwork or exact photographic texture copied.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=azuchi_castle`. Add `--check` to verify exact regeneration. 58760 triangles; 3 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=azuchi_castle`. Add `--check` to verify exact regeneration. 64000 triangles; 3 materials; no embedded photographs.

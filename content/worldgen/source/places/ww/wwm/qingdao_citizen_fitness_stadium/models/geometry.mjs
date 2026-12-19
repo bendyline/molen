@@ -6,6 +6,7 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const surfaces = {
   base: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.9, metallic: 0 },
   wall: { slot: 'wall', graph: 'concrete_panel', roughness: 0.83, metallic: 0 },
@@ -201,6 +202,6 @@ function stadium(out, tier) {
         );
     }
 }
-export const buildModel = (out) => stadium(out, 2);
-export const buildDistrict = (out) => stadium(out, 1);
-export const buildSkyline = (out) => stadium(out, 0);
+export const buildModel = outward((out) => stadium(out, 2));
+export const buildDistrict = outward((out) => stadium(out, 1));
+export const buildSkyline = outward((out) => stadium(out, 0));

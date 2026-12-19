@@ -17,6 +17,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   plaster: { slot: 'wall', graph: 'plaster_lime', roughness: 0.94 },
@@ -637,8 +638,8 @@ function build(o, lod) {
   bellTower(o, 9.38, -11.94, lod, true);
   bellTower(o, -10.27, -11.92, lod, false);
 }
-export const buildMaster = (o) => build(o, 3);
-export const buildSkyline = (o) => build(o, 0);
-export const buildDistrict = (o) => build(o, 1);
-export const buildStreet = (o) => build(o, 2);
-export const buildCloseup = (o) => build(o, 3);
+export const buildMaster = outward((o) => build(o, 3));
+export const buildSkyline = outward((o) => build(o, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((o) => build(o, 1));
+export const buildStreet = outward((o) => build(o, 2));
+export const buildCloseup = outward((o) => build(o, 3));

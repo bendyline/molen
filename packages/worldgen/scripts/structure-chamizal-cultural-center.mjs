@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 const plan = JSON.parse(
@@ -296,9 +297,9 @@ function build(o, _f, d = 3) {
   mainTheatre(o, d);
   vents(o, d);
 }
-export const chamizalSkyline = (o, f) => build(o, f, 0);
-export const chamizalDistrict = (o, f) => build(o, f, 1);
-export const chamizalStreet = (o, f) => build(o, f, 2);
+export const chamizalSkyline = outward((o, f) => build(o, f, 0));
+export const chamizalDistrict = outward((o, f) => build(o, f, 1));
+export const chamizalStreet = outward((o, f) => build(o, f, 2));
 export const chamizalModel = {
   id: 'chamizal_cultural_center',
   key: 'chamizal_cultural_center',
@@ -307,7 +308,7 @@ export const chamizalModel = {
   title: 'Chamizal National Memorial Cultural Center',
   category: 'civic-cultural',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief:
     'Complete connected Chamizal Cultural Center/Visitor Center exterior on original42vertexC-shaped plan: open northwest innercourt, low faceted stone wings/deep open covered portals and recessed closed entry glazing, separately raised theatre volume with shadowed clerestory/white short supports/broad brown sloping faceted fascia/dark flat roofcap/tall stone end fins. Whole native building extent; photograph-interpreted roof/height/door subdivisions. No park/sitepavement/murals/sculptures/detachedfacilities/interior.',

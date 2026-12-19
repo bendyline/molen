@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { beam, normalFor, sphere } from './authored-structure-mesh.mjs';
 import { prism, rect } from './khmer-structure-geometry.mjs';
+import { outward } from './outward-faces.mjs';
 import earcut from './polygon-triangulation.mjs';
 export const layout = JSON.parse(
   readFileSync(
@@ -647,7 +648,21 @@ export function buildGeneralifeLevel(out, level) {
   gardens(f, out, tier);
   theatre(f, out, tier);
 }
-export const buildGeneralifeSkyline = (o) => buildGeneralifeLevel(o, 'skyline');
-export const buildGeneralifeDistrict = (o) => buildGeneralifeLevel(o, 'district');
-export const buildGeneralifeStreet = (o) => buildGeneralifeLevel(o, 'street');
-export const buildGeneralifeCloseup = (o) => buildGeneralifeLevel(o, 'closeup');
+export const buildGeneralifeSkyline = outward((o) => buildGeneralifeLevel(o, 'skyline'), {
+  ground: ['water'],
+  grade: -8,
+  maxTriangles: 1000,
+});
+export const buildGeneralifeDistrict = outward((o) => buildGeneralifeLevel(o, 'district'), {
+  ground: ['water'],
+  grade: -8,
+});
+export const buildGeneralifeStreet = outward((o) => buildGeneralifeLevel(o, 'street'), {
+  ground: ['water'],
+  grade: -8,
+  maxTriangles: 16000,
+});
+export const buildGeneralifeCloseup = outward((o) => buildGeneralifeLevel(o, 'closeup'), {
+  ground: ['water'],
+  grade: -8,
+});

@@ -23,6 +23,7 @@ import {
   xz,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   plaster: surface('wall', 'plaster_lime'),
@@ -373,7 +374,7 @@ const museum = pavilion(
       { name: 'north-and-east-museum-exterior', position: [83, 35, -68], lookAt: [6, 6, -21] },
     ],
   },
-  draw,
+  outward(draw, { ground: ['garden'], grade: -3 }),
 );
 
 export const { skyline, district, street, closeup } = museum;

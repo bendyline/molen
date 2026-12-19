@@ -12,4 +12,4 @@ The 2026 images support the tomb and hall. Mosque details, the gate and wall sec
 
 The model includes the four principal surviving structures and southern fortified walls. Garden beds follow the current mapped outlines. Elevations, less-visible masonry, parapet intervals and active water levels are approximations.
 
-Build: `node content/worldgen/source/places/wh/wh0/lalbagh_fort/models/generate-lalbagh-fort.mjs`. Add `--check` to verify exact regeneration. 23060 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/wh/wh0/lalbagh_fort/models/generate-lalbagh-fort.mjs`. Add `--check` to verify exact regeneration. 25296 triangles; 5 materials; no embedded photographs.

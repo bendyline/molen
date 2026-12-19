@@ -22,6 +22,7 @@ import {
   stairs,
   surface,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -371,10 +372,10 @@ function build(out, level) {
     block(out, 'wall', 7.2, 14.64, -0.2, 3.2, 1.21, 2.78, color.shadow);
   }
 }
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { grade: -2 });
+export const district = outward((out) => build(out, 1), { grade: -2 });
+export const street = outward((out) => build(out, 2), { grade: -2 });
+export const closeup = outward((out) => build(out, 3), { grade: -2 });
 const recipe = 'lee-theatre-model.mjs';
 const camera = [63, 49, 97],
   lookAt = [2, 9, -7];

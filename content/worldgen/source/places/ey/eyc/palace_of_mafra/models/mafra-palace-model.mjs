@@ -14,6 +14,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   limestone: { slot: 'wall', graph: 'stone_limestone', roughness: 0.92 },
@@ -985,7 +986,7 @@ function build(builder, level) {
   approach(out, level);
 }
 
-export function buildSkyline(builder) {
+export const buildSkyline = outward(function buildSkyline(builder) {
   const out = withFootprintCaps(builder);
   roofWalls(out, 0);
   for (const r of site.royal) royalPavilion(out, r, 0);
@@ -1076,8 +1077,8 @@ export function buildSkyline(builder) {
     C.stone,
   );
   approach(out, 0);
-}
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+}, { grade: -12, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -12, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -12 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -12 });
 export const buildMaster = buildCloseup;

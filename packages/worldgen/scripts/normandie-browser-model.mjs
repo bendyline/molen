@@ -1,6 +1,7 @@
 /** Budgeted crossing silhouette and a shared-texture derivative of the unchanged detailed master. */
 import './install-deterministic-math.mjs';
 import { beam, loft, normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { buildNormandie } from './pont-de-normandie-model.mjs';
 import { box } from './structure-mesh.mjs';
 
@@ -54,11 +55,11 @@ function feet(o) {
       box(o, 'foundation', [x - 4, -0.5 - shift, -8], [x + 4, 6, 8], [0.55, 0.57, 0.54]);
     }
 }
-export function buildNormandieSharedMaster(out) {
+export const buildNormandieSharedMaster = outward(function buildNormandieSharedMaster(out) {
   const o = writer(out);
   buildNormandie(o);
   feet(o);
-}
+});
 function buildFar(out, detail) {
   const o = writer(out, !detail),
     n = detail ? 48 : 18,
@@ -130,5 +131,5 @@ function buildFar(out, detail) {
         }
   }
 }
-export const buildNormandieSkyline = (out) => buildFar(out, false);
-export const buildNormandieDistrict = (out) => buildFar(out, true);
+export const buildNormandieSkyline = outward((out) => buildFar(out, false), { maxTriangles: 1000 });
+export const buildNormandieDistrict = outward((out) => buildFar(out, true));

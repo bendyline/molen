@@ -2,6 +2,7 @@ import { normalFor } from '../../../../../../../../packages/worldgen/scripts/aut
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import site from '../site-controls.json' with { type: 'json' };
 import { carvePanels } from './carved-slabs.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   rubble: { slot: 'wall', graph: 'stone_drywall', roughness: 0.96 },
@@ -389,8 +390,8 @@ function build(out, level) {
   chamber(geo, level);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { ground: ['soil'], grade: -6 });
+export const buildDistrict = outward((out) => build(out, 1), { ground: ['soil'], grade: -6 });
+export const buildStreet = outward((out) => build(out, 2), { ground: ['soil'], grade: -6 });
+export const buildCloseup = outward((out) => build(out, 3), { ground: ['soil'], grade: -6 });
 export const buildMaster = buildCloseup;

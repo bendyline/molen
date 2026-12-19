@@ -1,6 +1,7 @@
 import { createRequire } from 'node:module';
 import { pointInRing } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
 import relief from './lake-terrain.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const terrainRequire = createRequire(
   new URL('../../../../../../../../packages/terrain/package.json', import.meta.url),
@@ -191,8 +192,8 @@ function buildRelief(builder, stride, tolerance) {
   );
 }
 
-export const buildMaster = (builder) => buildRelief(builder, 1, 0);
-export const buildSkyline = (builder) => buildRelief(builder, 32, 14);
-export const buildDistrict = (builder) => buildRelief(builder, 12, 4);
-export const buildStreet = (builder) => buildRelief(builder, 4, 1);
-export const buildCloseup = (builder) => buildRelief(builder, 2, 0.35);
+export const buildMaster = outward((builder) => buildRelief(builder, 1, 0), { ground: ['rock', 'slopes'] });
+export const buildSkyline = outward((builder) => buildRelief(builder, 32, 14), { ground: ['rock', 'slopes'] });
+export const buildDistrict = outward((builder) => buildRelief(builder, 12, 4), { ground: ['rock', 'slopes'] });
+export const buildStreet = outward((builder) => buildRelief(builder, 4, 1), { ground: ['rock', 'slopes'] });
+export const buildCloseup = outward((builder) => buildRelief(builder, 2, 0.35), { ground: ['rock', 'slopes'] });

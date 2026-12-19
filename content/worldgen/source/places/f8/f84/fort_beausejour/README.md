@@ -16,4 +16,4 @@ Terrain sampling/contact, geographic alignment and site activation remain pendin
 
 Reference photos remain in the local Qualla corpus; only provenance, paths and hashes are retained here.
 
-Build: `node content/worldgen/source/places/f8/f84/fort_beausejour/models/generate-fort-beausejour.mjs`. Add `--check` to verify exact regeneration. 26195 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/f8/f84/fort_beausejour/models/generate-fort-beausejour.mjs`. Add `--check` to verify exact regeneration. 26937 triangles; 4 materials; no embedded photographs.

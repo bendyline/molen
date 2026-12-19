@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const dir = new URL(
     '../../../content/worldgen/source/places/69/69y/kavanagh_building/',
@@ -329,10 +330,10 @@ function build(o, _frame, d = 3) {
     }
   }
 }
-export const kavanaghSkyline = (o, f) => build(o, f, 0),
-  kavanaghDistrict = (o, f) => build(o, f, 1),
-  kavanaghStreet = (o, f) => build(o, f, 2),
-  kavanaghCloseup = (o, f) => build(o, f, 3);
+export const kavanaghSkyline = outward((o, f) => build(o, f, 0)),
+  kavanaghDistrict = outward((o, f) => build(o, f, 1)),
+  kavanaghStreet = outward((o, f) => build(o, f, 2)),
+  kavanaghCloseup = outward((o, f) => build(o, f, 3));
 export const kavanaghModel = {
   id: 'kavanagh_building',
   key: 'kavanagh_building',
@@ -341,7 +342,7 @@ export const kavanaghModel = {
   title: 'Kavanagh Building',
   category: 'building',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief: p.authoringDirection,
   camera: [170, 110, -165],

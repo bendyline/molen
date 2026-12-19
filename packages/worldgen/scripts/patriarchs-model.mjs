@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) => {
   if (h.shape === 'pointed') {
@@ -793,10 +794,10 @@ function build(target, d) {
   for (const p of plans.towers) minaret(out, face, p, d);
   thresholds(face, d);
 }
-export const buildPatriarchsSkyline = (o) => build(o, 0),
-  buildPatriarchsDistrict = (o) => build(o, 1),
-  buildPatriarchsStreet = (o) => build(o, 2),
-  buildPatriarchsCloseup = (o) => build(o, 3);
+export const buildPatriarchsSkyline = outward((o) => build(o, 0), { grade: -4 }),
+  buildPatriarchsDistrict = outward((o) => build(o, 1), { grade: -4 }),
+  buildPatriarchsStreet = outward((o) => build(o, 2), { grade: -4 }),
+  buildPatriarchsCloseup = outward((o) => build(o, 3), { grade: -4 });
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const patriarchsStudy = {
   id: 'cavern_of_the_patriarchs',
@@ -807,7 +808,7 @@ export const patriarchsStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4), { grade: -4 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

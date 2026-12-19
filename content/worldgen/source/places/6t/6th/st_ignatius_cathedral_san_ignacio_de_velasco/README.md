@@ -14,4 +14,4 @@ The rear and side fenestration, bell tower dimensions and gallery framing are es
 
 The original terrain remains unchanged. The plaza floor and foundation contact down the side slope use approximate vertical registration.
 
-Build: `node content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/models/generate-san-ignacio-velasco.mjs`. Add `--check` to verify exact regeneration. 13812 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/models/generate-san-ignacio-velasco.mjs`. Add `--check` to verify exact regeneration. 13931 triangles; 5 materials; no embedded photographs.

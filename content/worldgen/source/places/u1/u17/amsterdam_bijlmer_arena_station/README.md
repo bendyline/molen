@@ -20,4 +20,4 @@ Platform10m/trackbed9m/deckbottom7.8m, roof18.5-25.5m and footings-.4m are inter
 
 Intrinsic exterior stairs/escalators, grilles/screens/roof ribs/timber slats, representative overhead contact supports and two low auxiliary enclosures simplify with distance. No full operating rail system, rolling stock, copied signs, interior shops or off-site road/bus structures. Original metro lightwell is preserved; concealed room partitions and foundations omitted.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=amsterdam_bijlmer_arena_station`. Add `--check` to verify exact regeneration. 36784 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=amsterdam_bijlmer_arena_station`. Add `--check` to verify exact regeneration. 36926 triangles; 6 materials; no embedded photographs.

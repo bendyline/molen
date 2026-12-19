@@ -7,6 +7,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { MATERIAL_REPEAT_METERS } from '../../../../../../../../packages/worldgen/scripts/standard-materials.mjs';
 import { buildNuovo } from './palazzo-nuovo-capitoline-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const source = new URL('../', import.meta.url),
   read = (n) => JSON.parse(readFileSync(new URL(n, source), 'utf8')),
@@ -98,10 +99,10 @@ function build(out, detail) {
   };
   buildNuovo(emit, detail, { ...r, datumMeters: fit.datumMeters });
 }
-export const buildNuovoSkyline = (o) => build(o, 0),
-  buildNuovoDistrict = (o) => build(o, 1),
-  buildNuovoStreet = (o) => build(o, 2),
-  buildNuovoCloseup = (o) => build(o, 3);
+export const buildNuovoSkyline = outward((o) => build(o, 0)),
+  buildNuovoDistrict = outward((o) => build(o, 1)),
+  buildNuovoStreet = outward((o) => build(o, 2)),
+  buildNuovoCloseup = outward((o) => build(o, 3));
 export const nuovoStudy = {
   id: 'palazzo_nuovo_capitoline',
   key: 'palazzo_nuovo_capitoline',

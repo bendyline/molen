@@ -1,6 +1,7 @@
 /** Original mesh of the restored outer gate and its short masonry shoulders. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   brick: { graph: 'brick', slot: 'wall', metallic: 0, roughness: 0.94 },
@@ -148,6 +149,6 @@ function build(out, tier) {
     box(out, 'arch', [x, y - 0.18, -1.56], [u, y + 0.04, 1.56], clay);
   }
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildMaster = (out) => build(out, 2);
+export const buildSkyline = outward((out) => build(out, 0));
+export const buildDistrict = outward((out) => build(out, 1));
+export const buildMaster = outward((out) => build(out, 2));

@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, profile } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const plan = JSON.parse(readFileSync(new URL('../plan-controls.json', import.meta.url)));
 const {
@@ -708,10 +709,10 @@ function build(out, lod) {
   carme(out, lod);
 }
 
-export const pavilionSkyline = (out) => build(out, 0);
-export const pavilionDistrict = (out) => build(out, 1);
-export const pavilionStreet = (out) => build(out, 2);
-export const pavilionCloseup = (out) => build(out, 3);
+export const pavilionSkyline = outward((out) => build(out, 0), { grade: -3, maxTriangles: 1000 });
+export const pavilionDistrict = outward((out) => build(out, 1), { grade: -3, maxTriangles: 4000 });
+export const pavilionStreet = outward((out) => build(out, 2), { grade: -3 });
+export const pavilionCloseup = outward((out) => build(out, 3), { grade: -3 });
 
 const recipe = 'hospital-de-sant-pau-model.mjs';
 const camera = [37, 50, 103];

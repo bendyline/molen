@@ -6,6 +6,7 @@ import {
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import plan from '../treasury-plan.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   cliff: { slot: 'wall', graph: 'stone_sandstone_raw', roughness: 0.99 },
@@ -583,7 +584,7 @@ function build(out, cfg) {
   lowerOrder(out, cfg);
   upperOrder(out, cfg);
 }
-export function buildSkyline(out) {
+export const buildSkyline = outward(function buildSkyline(out) {
   const cfg = profiles[0];
   rock(out, cfg);
   forecourt(out);
@@ -687,8 +688,8 @@ export function buildSkyline(out) {
     8,
     rose,
   );
-}
-export const buildDistrict = (out) => build(out, profiles[1]);
-export const buildStreet = (out) => build(out, profiles[2]);
-export const buildCloseup = (out) => build(out, profiles[3]);
+}, { ground: ['cliff'], grade: -3, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, profiles[1]), { ground: ['cliff'], grade: -3 });
+export const buildStreet = outward((out) => build(out, profiles[2]), { ground: ['cliff'], grade: -3 });
+export const buildCloseup = outward((out) => build(out, profiles[3]), { ground: ['cliff'], grade: -3 });
 export const buildMaster = buildCloseup;

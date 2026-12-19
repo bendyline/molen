@@ -18,4 +18,4 @@ Original rejected composite is preserved separately. Replacement is an independe
 
 Reference imagery remains local provenance; no photograph used as facade texture.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=presidential_office_building_taipei`. Add `--check` to verify exact regeneration. 59007 triangles; 7 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=presidential_office_building_taipei`. Add `--check` to verify exact regeneration. 62515 triangles; 7 materials; no embedded photographs.

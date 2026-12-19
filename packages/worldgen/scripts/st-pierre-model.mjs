@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) =>
   h.shape === 'round' && d === -1
@@ -1159,10 +1160,10 @@ function build(target, d = 4) {
     }
   }
 }
-export const buildStPierreSkyline = (o) => build(o, 0),
-  buildStPierreDistrict = (o) => build(o, 1),
-  buildStPierreStreet = (o) => build(o, 2),
-  buildStPierreCloseup = (o) => build(o, 3);
+export const buildStPierreSkyline = outward((o) => build(o, 0), { grade: -3, maxTriangles: 1000 }),
+  buildStPierreDistrict = outward((o) => build(o, 1), { grade: -3, maxTriangles: 4000 }),
+  buildStPierreStreet = outward((o) => build(o, 2), { grade: -3, maxTriangles: 16000 }),
+  buildStPierreCloseup = outward((o) => build(o, 3), { grade: -3 });
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const stPierreStudy = {
   id: 'st_pierre_cathedral',
@@ -1173,7 +1174,7 @@ export const stPierreStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4), { grade: -3 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: {

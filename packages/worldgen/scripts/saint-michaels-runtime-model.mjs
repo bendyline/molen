@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { buildSaintMichaelRuntime } from './saint-michaels-castle-model.mjs';
 
 const grade = JSON.parse(
@@ -108,8 +109,18 @@ function reviewed(o, level) {
     ]);
   }
 }
-export const buildSaintMichaelReviewedMaster = (o) => reviewed(o, 'closeup');
-export const buildSaintMichaelReviewedSkyline = (o) => reviewed(o, 'skyline');
-export const buildSaintMichaelReviewedDistrict = (o) => reviewed(o, 'district');
-export const buildSaintMichaelReviewedStreet = (o) => reviewed(o, 'street');
-export const buildSaintMichaelReviewedCloseup = (o) => reviewed(o, 'closeup');
+export const buildSaintMichaelReviewedMaster = outward((o) => reviewed(o, 'closeup'), {
+  grade: -24,
+});
+export const buildSaintMichaelReviewedSkyline = outward((o) => reviewed(o, 'skyline'), {
+  grade: -24,
+});
+export const buildSaintMichaelReviewedDistrict = outward((o) => reviewed(o, 'district'), {
+  grade: -24,
+});
+export const buildSaintMichaelReviewedStreet = outward((o) => reviewed(o, 'street'), {
+  grade: -24,
+});
+export const buildSaintMichaelReviewedCloseup = outward((o) => reviewed(o, 'closeup'), {
+  grade: -24,
+});

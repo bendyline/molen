@@ -16,7 +16,7 @@ Five existing shared256² limestone,raw limestone,standing-seam metal,plain wood
 
 ## Model and axes
 
-35,083 triangles; 105,249 vertices; 6 material groups; 4,213,760 bytes. Native bounds: -38.868, -2.593, -27.504 to 38.961, 52.610, 27.392. Source hash: `sha256:2a059f8ba9921e23f1295cb36b6c336aca9c43987f2844268a9bd8be00c63d65`.
+37,354 triangles; 112,062 vertices; 6 material groups; 4,486,280 bytes. Native bounds: -38.868, -2.593, -27.504 to 38.961, 52.610, 27.392. Source hash: `sha256:74a4784757cc12fac8f4f16aaa974f4832c1d5df06e5ac0532e128b2890ad592`.
 
 {"x":"southeast prayer hall;negative northwest courtyard","y":"up","z":"southwest exterior side gallery"}
 

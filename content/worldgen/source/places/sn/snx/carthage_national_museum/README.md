@@ -12,4 +12,4 @@ The scene depicts the documented historic seminary buildings before any new comp
 
 The adjacent cathedral, archaeological ruins, excavated artifacts, modern equipment and future museum fit-out are outside the modeled footprint.
 
-Build: `node content/worldgen/source/places/sn/snx/carthage_national_museum/models/generate-carthage-national-museum.mjs`. Add `--check` to verify exact regeneration. 5927 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sn/snx/carthage_national_museum/models/generate-carthage-national-museum.mjs`. Add `--check` to verify exact regeneration. 6170 triangles; 6 materials; no embedded photographs.

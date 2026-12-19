@@ -11,6 +11,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const require = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -315,10 +316,10 @@ function build(out, lod) {
   thatchedRoof(out, lod);
   modernWing(out, lod);
 }
-export const museumSkyline = (out) => build(out, 0);
-export const museumDistrict = (out) => build(out, 1);
-export const museumStreet = (out) => build(out, 2);
-export const museumCloseup = (out) => build(out, 3);
+export const museumSkyline = outward((out) => build(out, 0));
+export const museumDistrict = outward((out) => build(out, 1));
+export const museumStreet = outward((out) => build(out, 2));
+export const museumCloseup = outward((out) => build(out, 3));
 const recipe = 'museum-collectie-brands-model.mjs',
   camera = [36, 15, 52],
   lookAt = [0, 3.7, 0];

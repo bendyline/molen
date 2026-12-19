@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 const frame = JSON.parse(
@@ -557,7 +558,7 @@ export const hermannStudy = {
   wikidataId: 'Q660001',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => buildHermannRuntime(o),
+  build: outward((o) => buildHermannRuntime(o), { grade: -14 }),
   brief:
     'Restored Narva castle: off-white Tall Hermann with projecting timber hoarding and red gable, inward red-roofed stone convent around an open court, southwest octagonal turret and broad western/northern yards.',
   appearance: {

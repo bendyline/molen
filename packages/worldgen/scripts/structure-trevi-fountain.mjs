@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { normalFor } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { treviHorseAnatomy, treviHumanAnatomy } from './trevi-sculpture-anatomy.mjs';
 
 const directory = new URL(
@@ -1394,9 +1395,15 @@ export function treviFountain(o, _frame = frame, d = 3) {
   rockwork(o, d);
   sculpture(o, d);
 }
-export const treviFountainSkyline = (o) => treviFountain(o, frame, 0);
-export const treviFountainDistrict = (o) => treviFountain(o, frame, 1);
-export const treviFountainStreet = (o) => treviFountain(o, frame, 2);
+export const treviFountainSkyline = outward((o) => treviFountain(o, frame, 0), {
+  maxTriangles: 1000,
+});
+export const treviFountainDistrict = outward((o) => treviFountain(o, frame, 1), {
+  maxTriangles: 4000,
+});
+export const treviFountainStreet = outward((o) => treviFountain(o, frame, 2), {
+  maxTriangles: 16000,
+});
 const surfaces = {
   facade: { slot: 'wall', graph: 'plaster_lime', roughness: 0.94, metallic: 0 },
   trim: { slot: 'trim', graph: 'stone_marble', roughness: 0.91, metallic: 0 },
@@ -1432,7 +1439,7 @@ export const treviFountainModel = {
     terrain: { descriptor: 'terrain-review.terrain.json', heightmap: 'terrain-review.height.png' },
   },
   groundCutout: { outline: opening.outline, basis: opening.basis },
-  build: treviFountain,
+  build: outward(treviFountain),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

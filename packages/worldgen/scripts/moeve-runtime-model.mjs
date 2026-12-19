@@ -1,6 +1,7 @@
 /** Reviewed Torre Moeve browser geometry. Original signature-tower-moeve-model stays unchanged. */
 import { ShapeUtils, Vector2 } from 'three';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import {
   clockwise,
   face,
@@ -614,8 +615,8 @@ function build(out, name) {
     crown(t);
   } else buildDetailed(t);
 }
-export const buildMoeveReviewedMaster = (out) => build(out, 'closeup');
-export const buildMoeveSkyline = (out) => build(out, 'skyline');
-export const buildMoeveDistrict = (out) => build(out, 'district');
-export const buildMoeveStreet = (out) => build(out, 'street');
-export const buildMoeveCloseup = (out) => build(out, 'closeup');
+export const buildMoeveReviewedMaster = outward((out) => build(out, 'closeup'));
+export const buildMoeveSkyline = outward((out) => build(out, 'skyline'));
+export const buildMoeveDistrict = outward((out) => build(out, 'district'));
+export const buildMoeveStreet = outward((out) => build(out, 'street'));
+export const buildMoeveCloseup = outward((out) => build(out, 'closeup'));

@@ -1,6 +1,7 @@
 /** CITIC Plaza: complete main office tower, authored browser levels, meters/+Y. */
 import { readFileSync } from 'node:fs';
 import { beam, loft, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import {
   clockwise,
   face,
@@ -206,19 +207,19 @@ function build(out, level) {
   masts(out, c);
   sign(out);
 }
-export function buildCiticReviewedMaster(out) {
+export const buildCiticReviewedMaster = outward(function buildCiticReviewedMaster(out) {
   build(out, 'source');
-}
-export function buildCiticCloseup(out) {
+});
+export const buildCiticCloseup = outward(function buildCiticCloseup(out) {
   build(out, 'closeup');
-}
-export function buildCiticStreet(out) {
+});
+export const buildCiticStreet = outward(function buildCiticStreet(out) {
   build(out, 'street');
-}
-export function buildCiticDistrict(out) {
+});
+export const buildCiticDistrict = outward(function buildCiticDistrict(out) {
   build(out, 'district');
-}
-export function buildCiticSkyline(out) {
+});
+export const buildCiticSkyline = outward(function buildCiticSkyline(out) {
   const wrapped = {};
   for (const method of ['addTriangle', 'addQuad', 'addConvexPolygon'])
     wrapped[method] = (component, _ref, p, n, uv, color) => {
@@ -239,4 +240,4 @@ export function buildCiticSkyline(out) {
       );
     };
   build(wrapped, 'skyline');
-}
+});

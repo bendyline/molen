@@ -20,4 +20,4 @@ Nine exact Balon Greyjoy December2019own-work CC0 originals inspected after the 
 
 Raw source terrain is preserved separately without flattening or fitting; coarse building/vegetation returns vary by about24m across the central native footprint and do not establish surveyed temple ground. Review stage is flatY-.25 for legible architecture; actual native geographic alignment is approximate preview, not verified precise thresholds/ground contact or a full enclosure terrain replacement. Cultural plinth/court/causeway surfaces stay bounded to intrinsic architecture, with no82ha ground slab or natural moat/forest mesh.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=angkor_wat`. Add `--check` to verify exact regeneration. 63740 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=angkor_wat`. Add `--check` to verify exact regeneration. 63976 triangles; 5 materials; no embedded photographs.

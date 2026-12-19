@@ -22,4 +22,4 @@ Source/runtime GLBs contain architecture and intrinsic moat/tank/crossing only. 
 
 Independent2800m129x129 field/16641samples/12rawTerrariumtiles unchanged. Output pixels4.49m and21.875m grid do not imply native survey resolution; urban/vegetation returns and deep cut-rock/moat depth are approximate. Preview replaceFootprint=false; actual compatible live host terrain and threshold contact unverified.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=daulatabad_fort`. Add `--check` to verify exact regeneration. 62416 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=daulatabad_fort`. Add `--check` to verify exact regeneration. 67532 triangles; 5 materials; no embedded photographs.

@@ -11,6 +11,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward as outwardFaces } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const requireFromWorldgen = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -425,10 +426,10 @@ function build(out, lod) {
   canopy(out, lod);
 }
 
-export const gallerySkyline = (out) => build(out, 0);
-export const galleryDistrict = (out) => build(out, 1);
-export const galleryStreet = (out) => build(out, 2);
-export const galleryCloseup = (out) => build(out, 3);
+export const gallerySkyline = outwardFaces((out) => build(out, 0));
+export const galleryDistrict = outwardFaces((out) => build(out, 1));
+export const galleryStreet = outwardFaces((out) => build(out, 2));
+export const galleryCloseup = outwardFaces((out) => build(out, 3));
 
 const recipe = 'govett-brewster-model.mjs';
 const camera = [30, 25, 72],

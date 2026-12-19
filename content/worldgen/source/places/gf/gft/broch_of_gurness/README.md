@@ -17,7 +17,7 @@ Specific present-day Broch of Gurness ruins: mapped thick irregular annular maso
 
 ## Model and axes
 
-6,396 triangles; 19,188 vertices; 4 material groups; 770,468 bytes. Native bounds: -18.650, -2.371, -29.139 to 33.717, 3.946, 8.717. Source hash: `sha256:e83c040e8fd62e1fdc6bf80c90ffb6d9f3b4714bce0143aec6a9566540db6d74`.
+6,396 triangles; 19,188 vertices; 4 material groups; 770,468 bytes. Native bounds: -18.650, -2.371, -29.139 to 33.717, 3.946, 8.717. Source hash: `sha256:d99c7dcfa2557443f3a19684139d39e91e8795a5f5558ebd715da07c8227f636`.
 
 {"x":"east","y":"up","z":"south"}
 

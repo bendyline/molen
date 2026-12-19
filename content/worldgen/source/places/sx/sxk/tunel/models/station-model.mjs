@@ -4,6 +4,7 @@ import {
   beamPath,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const lin = (h) =>
   h.match(/\w\w/g).map((v) => {
@@ -1211,7 +1212,7 @@ export function buildStationLevel(o, level = 'master') {
   });
   tunnel(o, c);
 }
-export const buildStationSkyline = (o) => buildStationLevel(o, 'skyline');
-export const buildStationDistrict = (o) => buildStationLevel(o, 'district');
-export const buildStationStreet = (o) => buildStationLevel(o, 'street');
-export const buildStationCloseup = (o) => buildStationLevel(o, 'closeup');
+export const buildStationSkyline = outward((o) => buildStationLevel(o, 'skyline'));
+export const buildStationDistrict = outward((o) => buildStationLevel(o, 'district'));
+export const buildStationStreet = outward((o) => buildStationLevel(o, 'street'), { maxTriangles: 16000 });
+export const buildStationCloseup = outward((o) => buildStationLevel(o, 'closeup'));

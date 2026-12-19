@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing, sphere } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
 const map = JSON.parse(
@@ -1571,12 +1572,23 @@ function translated(out, baked = false) {
     ]),
   );
 }
-export const buildBratislavaReviewedMaster = (o) =>
-  buildBratislavaRuntime(translated(o), 'closeup');
-export const buildBratislavaReviewedCloseup = (o) =>
-  buildBratislavaRuntime(translated(o), 'closeup');
-export const buildBratislavaReviewedStreet = (o) => buildBratislavaRuntime(translated(o), 'street');
-export const buildBratislavaReviewedDistrict = (o) =>
-  buildBratislavaRuntime(translated(o), 'district');
-export const buildBratislavaReviewedSkyline = (o) =>
-  buildBratislavaRuntime(translated(o, true), 'skyline');
+export const buildBratislavaReviewedMaster = outward(
+  (o) => buildBratislavaRuntime(translated(o), 'closeup'),
+  { ground: ['aggregate'], grade: -33 },
+);
+export const buildBratislavaReviewedCloseup = outward(
+  (o) => buildBratislavaRuntime(translated(o), 'closeup'),
+  { ground: ['aggregate'], grade: -33, maxTriangles: 64000 },
+);
+export const buildBratislavaReviewedStreet = outward(
+  (o) => buildBratislavaRuntime(translated(o), 'street'),
+  { ground: ['aggregate'], grade: -33, maxTriangles: 16000 },
+);
+export const buildBratislavaReviewedDistrict = outward(
+  (o) => buildBratislavaRuntime(translated(o), 'district'),
+  { ground: ['aggregate'], grade: -33, maxTriangles: 4000 },
+);
+export const buildBratislavaReviewedSkyline = outward(
+  (o) => buildBratislavaRuntime(translated(o, true), 'skyline'),
+  { ground: ['aggregate'], grade: -33, maxTriangles: 1000 },
+);

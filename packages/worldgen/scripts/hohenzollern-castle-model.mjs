@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
 const map = JSON.parse(
@@ -1051,7 +1052,7 @@ export const hohenzollernStudy = {
   category: 'castle',
   wikidataId: 'Q156457',
   mapFrame: 'map-frame.json',
-  build: (out) => buildHohenzollernRuntime(out),
+  build: outward((out) => buildHohenzollernRuntime(out), { grade: -22 }),
   brief:
     'Mapped horseshoe palace and distinct Kaiser, Markgraf, Bishop, Michael and Watch towers, two separately shaped chapels, bastion ring and multilevel open entrance ramps with gate tunnels.',
   sourceFacts: {

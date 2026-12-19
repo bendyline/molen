@@ -6,6 +6,7 @@ import {
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward as outwardFaces } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -826,10 +827,10 @@ function draw(out, detail) {
   }
 }
 
-export const skyline = (out) => draw(out, 0);
-export const district = (out) => draw(out, 1);
-export const street = (out) => draw(out, 2);
-export const closeup = (out) => draw(out, 3);
+export const skyline = outwardFaces((out) => draw(out, 0), { grade: -4, maxTriangles: 1000 });
+export const district = outwardFaces((out) => draw(out, 1), { grade: -4, maxTriangles: 4000 });
+export const street = outwardFaces((out) => draw(out, 2), { grade: -4, maxTriangles: 16000 });
+export const closeup = outwardFaces((out) => draw(out, 3), { grade: -4 });
 
 const id = plan.model;
 const slug = id.replaceAll('_', '-');

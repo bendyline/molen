@@ -14,4 +14,4 @@ Rear cladding, seventh-floor rooftop enclosure, curtain-wall heights and seconda
 
 The original elevation field is preserved. The urban source heights are approximate and include several metres of relief across the footprint. Street-level glazing and wall contact follow the sampled field.
 
-Build: `node content/worldgen/source/places/ws/wsq/kikumoto_department_store/models/generate-kikumoto-department-store.mjs`. Add `--check` to verify exact regeneration. 2521 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ws/wsq/kikumoto_department_store/models/generate-kikumoto-department-store.mjs`. Add `--check` to verify exact regeneration. 2693 triangles; 5 materials; no embedded photographs.

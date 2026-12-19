@@ -5,6 +5,7 @@ import {
   tube,
   tubePath,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   sand: { graph: 'concrete_plain', slot: 'wall', roughness: 0.91, metallic: 0 },
@@ -165,6 +166,6 @@ function monument(out, tier) {
   }
   crown(out, segments);
 }
-export const buildMaster = (out) => monument(out, 'master');
-export const buildDistrict = (out) => monument(out, 'district');
-export const buildSkyline = (out) => monument(out, 'skyline');
+export const buildMaster = outward((out) => monument(out, 'master'), { ground: ['sand'] });
+export const buildDistrict = outward((out) => monument(out, 'district'), { ground: ['sand'] });
+export const buildSkyline = outward((out) => monument(out, 'skyline'), { ground: ['sand'], maxTriangles: 1000 });

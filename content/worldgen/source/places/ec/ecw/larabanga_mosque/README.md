@@ -12,4 +12,4 @@ The 2010 publication date anchors the whitewashed appearance. The approximate 8m
 
 The relief of the earthen plaster and the entry grille are simplified for medium-fi viewing. The original terrain field is preserved and threshold registration is approximate.
 
-Build: `node content/worldgen/source/places/ec/ecw/larabanga_mosque/models/generate-larabanga-mosque.mjs`. Add `--check` to verify exact regeneration. 3316 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ec/ecw/larabanga_mosque/models/generate-larabanga-mosque.mjs`. Add `--check` to verify exact regeneration. 3338 triangles; 4 materials; no embedded photographs.

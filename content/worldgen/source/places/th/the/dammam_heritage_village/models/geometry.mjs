@@ -4,6 +4,7 @@ import {
   profile,
   quad,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   plaster: { graph: 'plaster_tadelakt', slot: 'wall', roughness: 0.93, metallic: 0 },
@@ -211,6 +212,6 @@ function museum(out, detail) {
     box(out, 'stone', [-12.2, 0.2, 15.25], [12.2, 0.31 + j * 0.11, 17.5 - j * 0.58], stone);
 }
 
-export const buildSkyline = (out) => museum(out, 0);
-export const buildDistrict = (out) => museum(out, 1);
-export const buildMaster = (out) => museum(out, 2);
+export const buildSkyline = outward((out) => museum(out, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => museum(out, 1));
+export const buildMaster = outward((out) => museum(out, 2));

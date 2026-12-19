@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const p = JSON.parse(
     fs.readFileSync(
@@ -809,10 +810,10 @@ function build(o, _f, d = 3) {
   railings(o, d);
   launchRamp(o, d);
 }
-export const cromerPierSkyline = (o, f) => build(o, f, 0),
-  cromerPierDistrict = (o, f) => build(o, f, 1),
-  cromerPierStreet = (o, f) => build(o, f, 2),
-  cromerPierCloseup = (o, f) => build(o, f, 3);
+export const cromerPierSkyline = outward((o, f) => build(o, f, 0), { maxTriangles: 1000 }),
+  cromerPierDistrict = outward((o, f) => build(o, f, 1), { maxTriangles: 4000 }),
+  cromerPierStreet = outward((o, f) => build(o, f, 2)),
+  cromerPierCloseup = outward((o, f) => build(o, f, 3));
 export const cromerPierModel = {
   id: 'cromer_pier',
   key: 'cromer_pier',
@@ -821,7 +822,7 @@ export const cromerPierModel = {
   title: 'Cromer Pier',
   category: 'transport',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief: p.authoringDirection,
   camera: [-145, 105, 210],

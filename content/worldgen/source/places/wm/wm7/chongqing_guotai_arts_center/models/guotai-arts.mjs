@@ -7,6 +7,7 @@ import {
   quad4,
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   scarlet: { slot: 'trim', graph: 'metal_painted', roughness: 0.75, metallic: 0.18 },
@@ -331,7 +332,7 @@ function build(out, options) {
   if (!options.coarse) lowerCourt(out, options);
 }
 
-export const buildSkyline = (out) => build(out, detail.skyline);
-export const buildDistrict = (out) => build(out, detail.district);
-export const buildStreet = (out) => build(out, detail.street);
-export const buildCloseup = (out) => build(out, detail.closeup);
+export const buildSkyline = outward((out) => build(out, detail.skyline), { grade: -17, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, detail.district), { grade: -17 });
+export const buildStreet = outward((out) => build(out, detail.street), { grade: -17 });
+export const buildCloseup = outward((out) => build(out, detail.closeup), { grade: -17 });

@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import fs from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const dir = new URL(
     '../../../content/worldgen/source/places/dq/dqc/baltimore_basilica/',
@@ -664,10 +665,13 @@ function build(o, _f, d = 3) {
   for (const x of [-A.towerX, A.towerX]) belfry(o, x, A.towerZ, d);
   dome(o, d);
 }
-export const baltimoreBasilicaSkyline = (o, f) => build(o, f, 0),
-  baltimoreBasilicaDistrict = (o, f) => build(o, f, 1),
-  baltimoreBasilicaStreet = (o, f) => build(o, f, 2),
-  baltimoreBasilicaCloseup = (o, f) => build(o, f, 3);
+export const baltimoreBasilicaSkyline = outward((o, f) => build(o, f, 0), {
+    grade: -4,
+    maxTriangles: 1000,
+  }),
+  baltimoreBasilicaDistrict = outward((o, f) => build(o, f, 1), { grade: -4, maxTriangles: 4000 }),
+  baltimoreBasilicaStreet = outward((o, f) => build(o, f, 2), { grade: -4, maxTriangles: 16000 }),
+  baltimoreBasilicaCloseup = outward((o, f) => build(o, f, 3), { grade: -4 });
 export const baltimoreBasilicaModel = {
   id: 'baltimore_basilica',
   key: 'baltimore_basilica',
@@ -676,7 +680,7 @@ export const baltimoreBasilicaModel = {
   title: 'Baltimore Basilica',
   category: 'religious-building',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { grade: -4 }),
   surfaces,
   brief: p.authoringDirection,
   camera: [94, 67, 115],

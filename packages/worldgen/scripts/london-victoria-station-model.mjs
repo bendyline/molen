@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { prism, rect } from './khmer-structure-geometry.mjs';
+import { outward } from './outward-faces.mjs';
 export const layout = JSON.parse(
   readFileSync(
     new URL(
@@ -764,7 +765,17 @@ export function buildVictoriaLevel(o, level) {
   overbuild(f, o, tier);
   islands(f, o, tier);
 }
-export const buildVictoriaSkyline = (o) => buildVictoriaLevel(o, 'skyline');
-export const buildVictoriaDistrict = (o) => buildVictoriaLevel(o, 'district');
-export const buildVictoriaStreet = (o) => buildVictoriaLevel(o, 'street');
-export const buildVictoriaCloseup = (o) => buildVictoriaLevel(o, 'closeup');
+export const buildVictoriaSkyline = outward((o) => buildVictoriaLevel(o, 'skyline'), {
+  open: ['clear'],
+  maxTriangles: 1000,
+});
+export const buildVictoriaDistrict = outward((o) => buildVictoriaLevel(o, 'district'), {
+  open: ['clear'],
+  maxTriangles: 4000,
+});
+export const buildVictoriaStreet = outward((o) => buildVictoriaLevel(o, 'street'), {
+  open: ['clear'],
+});
+export const buildVictoriaCloseup = outward((o) => buildVictoriaLevel(o, 'closeup'), {
+  open: ['clear'],
+});

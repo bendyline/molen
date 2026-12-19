@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import fs from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const dir = new URL(
     '../../../content/worldgen/source/places/dj/djg/atlanta_fulton_county_stadium/',
@@ -506,10 +507,13 @@ function build(o, _f, d = 3) {
   skeleton(o, d);
   equipment(o, d);
 }
-export const atlantaFultonSkyline = (o, f) => build(o, f, 0),
-  atlantaFultonDistrict = (o, f) => build(o, f, 1),
-  atlantaFultonStreet = (o, f) => build(o, f, 2),
-  atlantaFultonCloseup = (o, f) => build(o, f, 3);
+export const atlantaFultonSkyline = outward((o, f) => build(o, f, 0), {
+    grade: -2,
+    maxTriangles: 1000,
+  }),
+  atlantaFultonDistrict = outward((o, f) => build(o, f, 1), { grade: -2, maxTriangles: 4000 }),
+  atlantaFultonStreet = outward((o, f) => build(o, f, 2), { grade: -2, maxTriangles: 16000 }),
+  atlantaFultonCloseup = outward((o, f) => build(o, f, 3), { grade: -2, maxTriangles: 64000 });
 export const atlantaFultonCountyStadiumModel = {
   id: 'atlanta_fulton_county_stadium',
   key: 'atlanta_fulton_county_stadium',
@@ -518,7 +522,7 @@ export const atlantaFultonCountyStadiumModel = {
   title: 'Atlanta–Fulton County Stadium',
   category: 'stadium-arena',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { grade: -2, maxTriangles: 64000, dropUnseen: true }),
   surfaces,
   appearance: p.appearance,
   brief: p.authoringDirection,

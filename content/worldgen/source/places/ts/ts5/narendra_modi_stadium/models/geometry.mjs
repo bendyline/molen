@@ -5,6 +5,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'concrete_plain', roughness: 0.9 },
@@ -231,7 +232,7 @@ function stadium(out, detail) {
   cricket(out, detail);
   entry(out, detail);
 }
-export const buildSkyline = (out) => stadium(out, 0);
-export const buildDistrict = (out) => stadium(out, 1);
-export const buildStreet = (out) => stadium(out, 2);
-export const buildCloseup = (out) => stadium(out, 3);
+export const buildSkyline = outward((out) => stadium(out, 0), { open: ['roof'], maxTriangles: 1000 });
+export const buildDistrict = outward((out) => stadium(out, 1), { open: ['roof'], maxTriangles: 4000 });
+export const buildStreet = outward((out) => stadium(out, 2), { open: ['roof'] });
+export const buildCloseup = outward((out) => stadium(out, 3), { open: ['roof'] });

@@ -7,6 +7,7 @@ import {
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { base, buttresses, caps, coreRing, deck, mainStair, platformHeight, ramps } from './site-outline.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   roof: { slot: 'roof', graph: 'concrete_panel', roughness: 0.91 },
@@ -242,7 +243,7 @@ function build(out,tier){
       umbrella(out,x,z,tier,index++);
   lantern(out,tier);
 }
-export function buildSkyline(out){build(out,0);}
-export function buildDistrict(out){build(out,1);}
-export function buildStreet(out){build(out,2);}
-export function buildMaster(out){build(out,3);}
+export const buildSkyline = outward(function buildSkyline(out){build(out,0);}, { ground: ['apron'], grade: -5, maxTriangles: 1000 });
+export const buildDistrict = outward(function buildDistrict(out){build(out,1);}, { ground: ['apron'], grade: -5, maxTriangles: 4000 });
+export const buildStreet = outward(function buildStreet(out){build(out,2);}, { ground: ['apron'], grade: -5 });
+export const buildMaster = outward(function buildMaster(out){build(out,3);}, { ground: ['apron'], grade: -5 });

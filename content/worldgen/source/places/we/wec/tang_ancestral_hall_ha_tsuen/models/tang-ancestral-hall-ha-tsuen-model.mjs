@@ -12,6 +12,7 @@ import {
   quad4,
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -346,10 +347,10 @@ function build(out, lod) {
   box(out, 'stone', center - 1.32, front - 0.61, center + 1.32, front, -0.16, 0.167, threshold);
 }
 
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0));
+export const district = outward((out) => build(out, 1));
+export const street = outward((out) => build(out, 2));
+export const closeup = outward((out) => build(out, 3));
 
 const recipe = 'tang-ancestral-hall-ha-tsuen-model.mjs';
 const camera = [-21, 17, -38];

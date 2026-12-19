@@ -10,6 +10,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const require = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -691,10 +692,10 @@ function build(out, lod) {
   roof(out, lod);
   approaches(out, lod);
 }
-export const stadiumSkyline = (out) => build(out, 0);
-export const stadiumDistrict = (out) => build(out, 1);
-export const stadiumStreet = (out) => build(out, 2);
-export const stadiumCloseup = (out) => build(out, 3);
+export const stadiumSkyline = outward((out) => build(out, 0), { ground: ['field'], grade: -4, open: ['membrane'], maxTriangles: 1000 });
+export const stadiumDistrict = outward((out) => build(out, 1), { ground: ['field'], grade: -4, open: ['membrane'], maxTriangles: 4000 });
+export const stadiumStreet = outward((out) => build(out, 2), { ground: ['field'], grade: -4, open: ['membrane'] });
+export const stadiumCloseup = outward((out) => build(out, 3), { ground: ['field'], grade: -4, open: ['membrane'] });
 const recipe = 'jakarta-international-stadium-model.mjs';
 const camera = [-304, 193, -353],
   lookAt = [-16, 29, -33];

@@ -15,6 +15,7 @@ import {
   tri,
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) =>
   JSON.parse(fs.readFileSync(new URL('../' + name + '.json', import.meta.url)));
@@ -498,10 +499,10 @@ function build(out, lod) {
   priorTower(out, lod);
   cloister(out, lod);
 }
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { grade: -2, maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1), { grade: -2, maxTriangles: 4000 });
+export const street = outward((out) => build(out, 2), { grade: -2, maxTriangles: 16000 });
+export const closeup = outward((out) => build(out, 3), { grade: -2 });
 
 const recipe = 'monastery-of-sant-jeroni-de-cotalba-model.mjs';
 const camera = [-116, 32, 91];

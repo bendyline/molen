@@ -11,6 +11,7 @@ import {
   roundArch,
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name + '.json', import.meta.url)));
 const frame = read('map-frame');
@@ -385,10 +386,10 @@ function modelMesh(out, lod) {
   lantern(out, lod);
 }
 
-export const skyline = (out) => modelMesh(out, 0);
-export const district = (out) => modelMesh(out, 1);
-export const street = (out) => modelMesh(out, 2);
-export const closeup = (out) => modelMesh(out, 3);
+export const skyline = outward((out) => modelMesh(out, 0));
+export const district = outward((out) => modelMesh(out, 1));
+export const street = outward((out) => modelMesh(out, 2));
+export const closeup = outward((out) => modelMesh(out, 3));
 const recipe = 'frans-hals-museum-model.mjs';
 const camera = [61, 40, 78],
   lookAt = [-1, 5.4, -0.5];

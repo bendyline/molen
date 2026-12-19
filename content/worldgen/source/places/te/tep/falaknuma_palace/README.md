@@ -16,4 +16,4 @@ Terrain sampling/contact, geographic alignment and site activation remain pendin
 
 Reference photos remain in the local Qualla corpus; only provenance, paths and hashes are retained here.
 
-Build: `node content/worldgen/source/places/te/tep/falaknuma_palace/models/generate-falaknuma-palace.mjs`. Add `--check` to verify exact regeneration. 33078 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/te/tep/falaknuma_palace/models/generate-falaknuma-palace.mjs`. Add `--check` to verify exact regeneration. 41729 triangles; 4 materials; no embedded photographs.

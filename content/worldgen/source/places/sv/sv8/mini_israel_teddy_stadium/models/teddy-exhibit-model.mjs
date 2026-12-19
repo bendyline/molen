@@ -5,6 +5,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   plinth: { slot: 'foundation', graph: 'stone_limestone', roughness: 0.93, metallic: 0 },
@@ -273,8 +274,8 @@ function build(out, level) {
   details(out, level);
 }
 
-export const buildTeddyExhibit = (out) => build(out, 4);
-export const buildCloseup = (out) => build(out, 3);
-export const buildStreet = (out) => build(out, 2);
-export const buildDistrict = (out) => build(out, 1);
-export const buildSkyline = (out) => build(out, 0);
+export const buildTeddyExhibit = outward((out) => build(out, 4));
+export const buildCloseup = outward((out) => build(out, 3));
+export const buildStreet = outward((out) => build(out, 2));
+export const buildDistrict = outward((out) => build(out, 1));
+export const buildSkyline = outward((out) => build(out, 0));

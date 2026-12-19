@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const dir = new URL(
     '../../../content/worldgen/source/places/6g/6gy/latin_america_memorial/',
@@ -850,10 +851,10 @@ export function memorialCounts(d) {
   }
   return out;
 }
-export const memorialSkyline = (o, f) => build(o, f, 0),
-  memorialDistrict = (o, f) => build(o, f, 1),
-  memorialStreet = (o, f) => build(o, f, 2),
-  memorialCloseup = (o, f) => build(o, f, 3);
+export const memorialSkyline = outward((o, f) => build(o, f, 0), { maxTriangles: 1000 }),
+  memorialDistrict = outward((o, f) => build(o, f, 1), { maxTriangles: 4000 }),
+  memorialStreet = outward((o, f) => build(o, f, 2), { maxTriangles: 16000 }),
+  memorialCloseup = outward((o, f) => build(o, f, 3));
 export const latinAmericaMemorialModel = {
   id: 'latin_america_memorial',
   key: 'latin_america_memorial',
@@ -862,7 +863,7 @@ export const latinAmericaMemorialModel = {
   title: 'Latin America Memorial',
   category: 'landmark',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief: p.authoringDirection,
   camera: [430, 290, 470],

@@ -7,6 +7,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'concrete_plain', metallic: 0, roughness: 0.85 },
@@ -258,11 +259,11 @@ function build(out, detail) {
   canopy(out, detail);
 }
 
-export const buildSkyline = (out) =>
-  build(out, { segments: 16, rows: 3, exterior: 14, steps: 2, roof: 4, lane: 8 });
-export const buildDistrict = (out) =>
-  build(out, { segments: 32, rows: 7, exterior: 28, steps: 7, roof: 7, lane: 3 });
-export const buildStreet = (out) =>
-  build(out, { segments: 44, rows: 11, exterior: 42, steps: 11, roof: 10, lane: 2 });
-export const buildCloseup = (out) =>
-  build(out, { segments: 64, rows: 16, exterior: 60, steps: 16, roof: 16, lane: 1 });
+export const buildSkyline = outward((out) =>
+  build(out, { segments: 16, rows: 3, exterior: 14, steps: 2, roof: 4, lane: 8 }), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) =>
+  build(out, { segments: 32, rows: 7, exterior: 28, steps: 7, roof: 7, lane: 3 }));
+export const buildStreet = outward((out) =>
+  build(out, { segments: 44, rows: 11, exterior: 42, steps: 11, roof: 10, lane: 2 }));
+export const buildCloseup = outward((out) =>
+  build(out, { segments: 64, rows: 16, exterior: 60, steps: 16, roof: 16, lane: 1 }));

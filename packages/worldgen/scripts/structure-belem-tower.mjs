@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { outward as outwardFaces } from './outward-faces.mjs';
 
 const directory = new URL(
   '../../../content/worldgen/source/places/ey/eyc/belem_tower/',
@@ -1184,9 +1185,18 @@ export function belemTower(o, _frame = frame, d = 3) {
   towerAndOrnament(elevated, d);
   bridge(elevated, d);
 }
-export const belemTowerSkyline = (o) => belemTower(o, frame, 0);
-export const belemTowerDistrict = (o) => belemTower(o, frame, 1);
-export const belemTowerStreet = (o) => belemTower(o, frame, 2);
+export const belemTowerSkyline = outwardFaces((o) => belemTower(o, frame, 0), {
+  grade: -5,
+  maxTriangles: 1000,
+});
+export const belemTowerDistrict = outwardFaces((o) => belemTower(o, frame, 1), {
+  grade: -5,
+  maxTriangles: 4000,
+});
+export const belemTowerStreet = outwardFaces((o) => belemTower(o, frame, 2), {
+  grade: -5,
+  maxTriangles: 16000,
+});
 const surfaces = {
   stone: { slot: 'wall', graph: 'stone_limestone_raw', roughness: 0.94, metallic: 0 },
   foundation: { slot: 'foundation', graph: 'stone_limestone_raw', roughness: 0.97, metallic: 0 },
@@ -1226,7 +1236,7 @@ export const belemTowerModel = {
     basis:
       'Exact mapped foundation outline only; continuous physical foundation supports all covered samples. Bridge remains open below the deck. Original shore/river terrain values retained and restored on model hide.',
   },
-  build: belemTower,
+  build: outwardFaces(belemTower, { grade: -5 }),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

@@ -8,6 +8,7 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const controlsBytes = readFileSync(new URL('../layout.json', import.meta.url));
 if (
@@ -964,7 +965,7 @@ export function buildHawaLevel(output, level = 'master') {
   exterior(o, c);
   entry(o, c);
 }
-export const buildHawaSkyline = (o) => buildHawaLevel(o, 'skyline'),
-  buildHawaDistrict = (o) => buildHawaLevel(o, 'district'),
-  buildHawaStreet = (o) => buildHawaLevel(o, 'street'),
-  buildHawaCloseup = (o) => buildHawaLevel(o, 'closeup');
+export const buildHawaSkyline = outward((o) => buildHawaLevel(o, 'skyline'), { grade: -2, maxTriangles: 1000 }),
+  buildHawaDistrict = outward((o) => buildHawaLevel(o, 'district'), { grade: -2, maxTriangles: 4000 }),
+  buildHawaStreet = outward((o) => buildHawaLevel(o, 'street'), { grade: -2 }),
+  buildHawaCloseup = outward((o) => buildHawaLevel(o, 'closeup'), { grade: -2 });

@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
 const map = JSON.parse(
@@ -1076,7 +1077,7 @@ export const salahStudy = {
   category: 'castle',
   wikidataId: 'Q277531',
   mapFrame: 'map-frame.json',
-  build: (o) => buildSalahRuntime(o),
+  build: outward((o) => buildSalahRuntime(o), { ground: ['weathered'], grade: -64 }),
   brief:
     'Syrian citadel exterior on its long rocky ridge: square master tower, pillared hall, round front towers, open eastern moat with isolated needle, low western town walls, raised Byzantine ruins, cisterns, Ayyubid courtyard and baths, mosque and square minaret.',
   sourceFacts: {

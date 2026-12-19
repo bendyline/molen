@@ -24,6 +24,7 @@ import {
   surface,
   trimBlock,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const color = palette({
   stone: 'dbcba9',
@@ -657,7 +658,7 @@ const asset = pavilion(
       { name: 'nave-and-north-transept', position: [-61, 30, -18], lookAt: [-0.2, 12.3, -2] },
     ],
   },
-  build,
+  outward(build, { grade: -3, maxTriangles: [1000, 4000, 16000, 64000] }),
 );
 const frame = JSON.parse(readFileSync(new URL('../map-frame.json', import.meta.url)));
 export const { skyline, district, street, closeup } = asset;

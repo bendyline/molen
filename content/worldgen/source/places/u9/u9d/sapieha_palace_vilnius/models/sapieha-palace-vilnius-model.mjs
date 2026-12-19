@@ -19,6 +19,7 @@ import {
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import controls from '../plan-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   wall: surface('wall', 'plaster_lime'),
@@ -620,7 +621,7 @@ const bundle = pavilion(
       { name: 'round-eastern-addition', position: [40, 31, 56], lookAt: [1.8, 9.4, 11.9] },
     ],
   },
-  build,
+  outward(build, { maxTriangles: [1000, 4000, 16000, 64000] }),
 );
 export const { model, skyline, district, street, closeup } = bundle;
 model.category = 'palace-castle-fort';

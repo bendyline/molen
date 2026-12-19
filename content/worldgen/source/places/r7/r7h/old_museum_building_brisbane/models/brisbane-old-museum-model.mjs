@@ -10,6 +10,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls'),
@@ -661,10 +662,10 @@ function build(out, lod) {
   if (lod) veranda(out, lod);
 }
 
-export const brisbaneMuseumSkyline = (out) => build(out, 0);
-export const brisbaneMuseumDistrict = (out) => build(out, 1);
-export const brisbaneMuseumStreet = (out) => build(out, 2);
-export const brisbaneMuseumCloseup = (out) => build(out, 3);
+export const brisbaneMuseumSkyline = outward((out) => build(out, 0), { grade: -5 });
+export const brisbaneMuseumDistrict = outward((out) => build(out, 1), { grade: -5, maxTriangles: 4000 });
+export const brisbaneMuseumStreet = outward((out) => build(out, 2), { grade: -5 });
+export const brisbaneMuseumCloseup = outward((out) => build(out, 3), { grade: -5 });
 
 const recipe = 'brisbane-old-museum-model.mjs',
   camera = [65, 44, 104],

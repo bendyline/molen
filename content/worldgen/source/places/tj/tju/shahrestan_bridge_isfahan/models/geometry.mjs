@@ -1,6 +1,7 @@
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { axisZ, deckY, ends, northLanding, pedestalY, planeBend } from './plan.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   brick: { slot: 'wall', graph: 'brick', roughness: 0.94 },
@@ -288,7 +289,7 @@ function model(out, tier) {
   gatehouse(out, tier);
   if (tier > 0) cutwaters(out);
 }
-export const buildSkyline = (out) => model(out, 0);
-export const buildDistrict = (out) => model(out, 1);
-export const buildStreet = (out) => model(out, 2);
-export const buildCloseup = (out) => model(out, 3);
+export const buildSkyline = outward((out) => model(out, 0), { grade: -6, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => model(out, 1), { grade: -6 });
+export const buildStreet = outward((out) => model(out, 2), { grade: -6 });
+export const buildCloseup = outward((out) => model(out, 3), { grade: -6 });

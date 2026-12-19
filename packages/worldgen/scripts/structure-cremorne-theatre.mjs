@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const plan = JSON.parse(
     fs.readFileSync(
@@ -452,9 +453,9 @@ function build(o, _f, d = 3) {
   parapet(o, d);
   canopy(o, d);
 }
-export const cremorneSkyline = (o, f) => build(o, f, 0);
-export const cremorneDistrict = (o, f) => build(o, f, 1);
-export const cremorneStreet = (o, f) => build(o, f, 2);
+export const cremorneSkyline = outward((o, f) => build(o, f, 0));
+export const cremorneDistrict = outward((o, f) => build(o, f, 1));
+export const cremorneStreet = outward((o, f) => build(o, f, 2));
 export const cremorneTheatreModel = {
   id: 'cremorne_theatre',
   key: 'cremorne_theatre',
@@ -463,7 +464,7 @@ export const cremorneTheatreModel = {
   title: 'Cremorne Theatre, Brisbane (circa1934)',
   category: 'performance-sport',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   appearance: plan.appearance,
   brief:

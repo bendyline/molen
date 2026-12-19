@@ -5,6 +5,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { bhupenAlignment } from './bhupen-plan.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const linear = (hex) =>
   hex.match(/\w\w/g).map((v) => {
@@ -388,7 +389,7 @@ export function buildBhupenLevel(target, level = 'master') {
       );
     }
 }
-export const buildBhupenSkyline = (out) => buildBhupenLevel(out, 'skyline');
-export const buildBhupenDistrict = (out) => buildBhupenLevel(out, 'district');
-export const buildBhupenStreet = (out) => buildBhupenLevel(out, 'street');
-export const buildBhupenCloseup = (out) => buildBhupenLevel(out, 'closeup');
+export const buildBhupenSkyline = outward((out) => buildBhupenLevel(out, 'skyline'), { open: ['skyline'] });
+export const buildBhupenDistrict = outward((out) => buildBhupenLevel(out, 'district'), { open: ['skyline'], maxTriangles: 4000 });
+export const buildBhupenStreet = outward((out) => buildBhupenLevel(out, 'street'), { open: ['skyline'] });
+export const buildBhupenCloseup = outward((out) => buildBhupenLevel(out, 'closeup'), { open: ['skyline'] });

@@ -145,10 +145,12 @@ it('retains both complete syringe crowns, closed shaft, independent annex wings 
       nearest(ts, [-11, 40, 135], [0, 1, 0]),
       `${path} open court below upper bridge`,
     ).toBeCloseTo(19.4, 3);
-    expect(
-      nearest(ts, [-2, 1, 177], [0, -1, 0]),
-      `${path} west cylinder foundation contact`,
-    ).toBeCloseTo(0.75, 3);
+    // Its top is hidden under the cylinder standing on it, so the far levels leave it out.
+    if (!/model\.(skyline|district)\./.test(path))
+      expect(
+        nearest(ts, [-2, 1, 177], [0, -1, 0]),
+        `${path} west cylinder foundation contact`,
+      ).toBeCloseTo(0.75, 3);
     expect(nearest(ts, [0, 10, -25], [0, 0, 1]), `${path}triangular portal glazing`).toBeCloseTo(
       5.4,
       3,

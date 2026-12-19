@@ -13,6 +13,7 @@ import {
   prepareOpening,
 } from '../../../../../../../../packages/worldgen/scripts/authored-wall-openings.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const p = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   frame = JSON.parse(fs.readFileSync(new URL('../map-frame.json', import.meta.url))),
@@ -810,10 +811,10 @@ export function buildBankOfAmericaStadium(target, _frame, lod = 3) {
   part('three-open-monumental-entrance-arches', () => portalFrames(counted, lod));
   part('two-video-structures-and-four-floodlight-banks', () => boardsAndLights(o, lod));
 }
-export const bankOfAmericaStadiumSkyline = (o) => buildBankOfAmericaStadium(o, null, 0),
-  bankOfAmericaStadiumDistrict = (o) => buildBankOfAmericaStadium(o, null, 1),
-  bankOfAmericaStadiumStreet = (o) => buildBankOfAmericaStadium(o, null, 2),
-  bankOfAmericaStadiumCloseup = (o) => buildBankOfAmericaStadium(o, null, 3);
+export const bankOfAmericaStadiumSkyline = outward((o) => buildBankOfAmericaStadium(o, null, 0), { grade: -6, maxTriangles: 1000 }),
+  bankOfAmericaStadiumDistrict = outward((o) => buildBankOfAmericaStadium(o, null, 1), { grade: -6, maxTriangles: 4000 }),
+  bankOfAmericaStadiumStreet = outward((o) => buildBankOfAmericaStadium(o, null, 2), { grade: -6, maxTriangles: 16000 }),
+  bankOfAmericaStadiumCloseup = outward((o) => buildBankOfAmericaStadium(o, null, 3), { grade: -6, maxTriangles: 64000 });
 export const bankOfAmericaStadiumModel = {
   id: 'bank_of_america_stadium',
   key: 'bank_of_america_stadium',
@@ -825,7 +826,7 @@ export const bankOfAmericaStadiumModel = {
   recipeDependencies: ['authored-wall-openings.mjs'],
   progressLedger: 'qualla-002.PROGRESS.md',
   surfaces,
-  build: buildBankOfAmericaStadium,
+  build: outward(buildBankOfAmericaStadium, { grade: -6 }),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',

@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
 const map = JSON.parse(
@@ -1278,13 +1279,23 @@ function translated(out, baked = false) {
     ]),
   );
 }
-export const buildHohenzollernReviewedMaster = (o) =>
-  buildHohenzollernRuntime(translated(o), 'closeup');
-export const buildHohenzollernReviewedCloseup = (o) =>
-  buildHohenzollernRuntime(translated(o), 'closeup');
-export const buildHohenzollernReviewedStreet = (o) =>
-  buildHohenzollernRuntime(translated(o), 'street');
-export const buildHohenzollernReviewedDistrict = (o) =>
-  buildHohenzollernRuntime(translated(o), 'district');
-export const buildHohenzollernReviewedSkyline = (o) =>
-  buildHohenzollernRuntime(translated(o, true), 'skyline');
+export const buildHohenzollernReviewedMaster = outward(
+  (o) => buildHohenzollernRuntime(translated(o), 'closeup'),
+  { grade: -22 },
+);
+export const buildHohenzollernReviewedCloseup = outward(
+  (o) => buildHohenzollernRuntime(translated(o), 'closeup'),
+  { grade: -22 },
+);
+export const buildHohenzollernReviewedStreet = outward(
+  (o) => buildHohenzollernRuntime(translated(o), 'street'),
+  { grade: -22 },
+);
+export const buildHohenzollernReviewedDistrict = outward(
+  (o) => buildHohenzollernRuntime(translated(o), 'district'),
+  { grade: -22, maxTriangles: 4000 },
+);
+export const buildHohenzollernReviewedSkyline = outward(
+  (o) => buildHohenzollernRuntime(translated(o, true), 'skyline'),
+  { grade: -22, maxTriangles: 1000 },
+);

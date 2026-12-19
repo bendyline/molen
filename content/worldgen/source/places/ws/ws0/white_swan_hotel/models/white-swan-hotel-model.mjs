@@ -19,6 +19,7 @@ import {
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import controls from '../plan-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   facing: surface('wall', 'concrete_plain', 0.91),
@@ -380,7 +381,7 @@ const hotel = pavilion(
       { name: 'oblique-bays-and-stepped-crown', position: [-108, 119, 109], lookAt: [0, 76, -3] },
     ],
   },
-  build,
+  outward(build, { maxTriangles: [1000, 4000, 16000, 64000] }),
 );
 export const { model, skyline, district, street, closeup } = hotel;
 model.category = 'hotel';

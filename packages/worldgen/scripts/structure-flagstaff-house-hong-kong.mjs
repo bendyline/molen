@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
 import { B, landmarkSurfaces, rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { quad } from './structure-mesh.mjs';
 
 const ref = 'palette:#ffffff',
@@ -674,15 +675,24 @@ export function flagstaffHouse(o, _frame, d = 3) {
   sides(o, d);
   roof(o, d);
 }
-export function flagstaffHouseSkyline(o) {
-  flagstaffHouse(o, undefined, 0);
-}
-export function flagstaffHouseDistrict(o) {
-  flagstaffHouse(o, undefined, 1);
-}
-export function flagstaffHouseStreet(o) {
-  flagstaffHouse(o, undefined, 2);
-}
+export const flagstaffHouseSkyline = outward(
+  function flagstaffHouseSkyline(o) {
+    flagstaffHouse(o, undefined, 0);
+  },
+  { grade: -4 },
+);
+export const flagstaffHouseDistrict = outward(
+  function flagstaffHouseDistrict(o) {
+    flagstaffHouse(o, undefined, 1);
+  },
+  { grade: -4 },
+);
+export const flagstaffHouseStreet = outward(
+  function flagstaffHouseStreet(o) {
+    flagstaffHouse(o, undefined, 2);
+  },
+  { grade: -4 },
+);
 const surfaces = {
   frontWall: { slot: 'wall', graph: 'plaster_lime', roughness: 0.9, metallic: 0 },
   openingReveal: { slot: 'wall', graph: 'plaster_lime', roughness: 0.9, metallic: 0 },
@@ -713,7 +723,7 @@ export const flagstaffHouseModel = {
     { name: 'internal-louvers', position: [-5.6, 2.9, 10.8], lookAt: [-6.76, 2.4, 8.0] },
   ],
   mediumFiContext: { scale: 0.6 },
-  build: flagstaffHouse,
+  build: outward(flagstaffHouse, { grade: -4 }),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

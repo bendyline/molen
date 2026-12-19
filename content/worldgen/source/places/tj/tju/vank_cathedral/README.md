@@ -16,7 +16,7 @@ Five existing 256-square running brick,raw limestone,ceramic tile,copper and pla
 
 ## Model and axes
 
-9,402 triangles; 28,206 vertices; 8 material groups; 1,132,940 bytes. Native bounds: -33.500, -3.910, -52.913 to 49.950, 28.800, 22.400. Source hash: `sha256:a4e61d237c228b33439c7dd2835dd249280107b87008a821fe7124a17903064a`.
+10,433 triangles; 31,299 vertices; 8 material groups; 1,256,664 bytes. Native bounds: -33.500, -3.910, -52.913 to 49.950, 28.800, 22.400. Source hash: `sha256:f861821ea3b2bd367ca51398288d7bf5dcfbc8d89abc42b7380a38908ce936e0`.
 
 {"x":"east toward large church dome","y":"up","z":"south toward lower service range"}
 

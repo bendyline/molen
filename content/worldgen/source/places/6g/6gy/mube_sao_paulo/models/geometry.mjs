@@ -2,6 +2,7 @@
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import { beam, sphere } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, prism, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   boardform: { slot: 'wall', graph: 'concrete_boardformed', roughness: 0.87, metallic: 0 },
@@ -185,6 +186,6 @@ function mube(out, level) {
   }
 }
 
-export const buildModel = (out) => mube(out, 'master');
-export const buildDistrict = (out) => mube(out, 'district');
-export const buildSkyline = (out) => mube(out, 'skyline');
+export const buildModel = outward((out) => mube(out, 'master'));
+export const buildDistrict = outward((out) => mube(out, 'district'));
+export const buildSkyline = outward((out) => mube(out, 'skyline'));

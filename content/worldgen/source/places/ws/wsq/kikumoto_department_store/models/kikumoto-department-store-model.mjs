@@ -7,6 +7,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls');
@@ -826,10 +827,10 @@ function build(out, lod) {
   for (let i = 4; i < whole.length; i++)
     serviceSide(out, side(whole[i], whole[(i + 1) % whole.length]), lod);
 }
-export const kikumotoSkyline = (out) => build(out, 0);
-export const kikumotoDistrict = (out) => build(out, 1);
-export const kikumotoStreet = (out) => build(out, 2);
-export const kikumotoCloseup = (out) => build(out, 3);
+export const kikumotoSkyline = outward((out) => build(out, 0));
+export const kikumotoDistrict = outward((out) => build(out, 1));
+export const kikumotoStreet = outward((out) => build(out, 2));
+export const kikumotoCloseup = outward((out) => build(out, 3));
 const recipe = 'kikumoto-department-store-model.mjs';
 const camera = [41, 23, 44],
   lookAt = [-1.5, 12.5, -6.8];

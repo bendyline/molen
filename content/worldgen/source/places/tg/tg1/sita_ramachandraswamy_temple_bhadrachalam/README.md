@@ -14,4 +14,4 @@ The ground comes from unchanged Terrarium elevations. Steps and the upper terrac
 
 Roof records are supporting geometry. Tower base positions, facade and carved motifs, material colors and roof sections are estimates. Later construction, separate major wedding hall and the temple interior are outside scope.
 
-Build: `node content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/models/generate-sita-ramachandraswamy-temple-bhadrachalam.mjs`. Add `--check` to verify exact regeneration. 9274 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tg/tg1/sita_ramachandraswamy_temple_bhadrachalam/models/generate-sita-ramachandraswamy-temple-bhadrachalam.mjs`. Add `--check` to verify exact regeneration. 12880 triangles; 6 materials; no embedded photographs.

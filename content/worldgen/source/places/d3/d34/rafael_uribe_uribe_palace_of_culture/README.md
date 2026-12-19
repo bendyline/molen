@@ -14,4 +14,4 @@ The 2017 CC0 overview confirms surviving massing along the plaza. Street furnitu
 
 The original DEM is retained. A viewer opening is limited to the mapped courtyard so the estimated paved floor can remain visible. Exterior thresholds and rear base grades are approximate.
 
-Build: `node content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/models/generate-palace.mjs`. Add `--check` to verify exact regeneration. 26214 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/d3/d34/rafael_uribe_uribe_palace_of_culture/models/generate-palace.mjs`. Add `--check` to verify exact regeneration. 27740 triangles; 5 materials; no embedded photographs.

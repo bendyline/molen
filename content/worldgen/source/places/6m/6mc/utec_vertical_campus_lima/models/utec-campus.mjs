@@ -7,6 +7,7 @@ import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-tr
 import { tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { armendarizProfile, facadeBands } from './campus-profile.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   foundation: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.9, metallic: 0 },
@@ -361,6 +362,12 @@ function campus(out, tier) {
   }
 }
 
-export const buildMaster = (out) => campus(out, 'master');
-export const buildDistrict = (out) => campus(out, 'district');
-export const buildSkyline = (out) => campus(out, 'skyline');
+export const buildMaster = outward((out) => campus(out, 'master'), { grade: -4 });
+export const buildDistrict = outward((out) => campus(out, 'district'), {
+  grade: -4,
+  maxTriangles: 4000,
+});
+export const buildSkyline = outward((out) => campus(out, 'skyline'), {
+  grade: -4,
+  maxTriangles: 1000,
+});

@@ -1,5 +1,6 @@
 /** Princess Tower: individual balconies, keyhole crown and two pointed ornamental rings. */
 import { beam, loft, radialRing, sphere } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import {
   commonLimit,
   face,
@@ -631,7 +632,7 @@ export const princessStudy = {
   wikidataId: 'Q19492',
   title: 'Princess Tower',
   height: 414,
-  build: buildPrincess,
+  build: outward(buildPrincess, { open: ['clear_glass'] }),
   brief:
     'Individually modeled Dubai residential tower with inset bowed balconies, cream window piers, checkerboard upper glazing, raised keyhole-and-pediment crowns, two pointed ornamental rings and a striped dome with flared spire.',
   sourceFacts: {

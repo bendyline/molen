@@ -12,4 +12,4 @@ The chimney and tower heights come from public agency records. Secondary elevati
 
 Scope covers the principal visible structures and immediate annexes. Plant interiors, broader utility infrastructure and offsite facilities lie outside this exterior model.
 
-Build: `node content/worldgen/source/places/dn/dnv/mountaineer_power_plant/models/generate-mountaineer-power-plant.mjs`. Add `--check` to verify exact regeneration. 9764 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/dn/dnv/mountaineer_power_plant/models/generate-mountaineer-power-plant.mjs`. Add `--check` to verify exact regeneration. 13296 triangles; 8 materials; no embedded photographs.

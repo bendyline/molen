@@ -15,7 +15,7 @@ Specific reference-era Melbourne Cricket Ground: own four-part mapped stadium an
 
 ## Model and axes
 
-50,680 triangles; 152,040 vertices; 5 material groups; 6,085,028 bytes. Native bounds: -169.522, -0.400, -149.251 to 143.000, 104.654, 129.205. Source hash: `sha256:9bbf8af47d2376af55c5703ee3e8e7619a7d8e0d4b78d166c7b7100f23ff2ace`.
+51,343 triangles; 154,029 vertices; 5 material groups; 6,164,588 bytes. Native bounds: -169.522, -0.400, -149.251 to 143.000, 104.654, 129.205. Source hash: `sha256:9d126285cc59a44e3afd859602922ea177831dac0077794a6d75d1fb2902d6b1`.
 
 {"x":"east","y":"up","z":"south"}
 

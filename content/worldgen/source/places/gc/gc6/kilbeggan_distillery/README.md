@@ -12,4 +12,4 @@ The mapped range boundaries and wheel centre follow native survey features. The 
 
 The open elevation field describes the site and surrounding gradients at its available sampling resolution. Narrow race walls, water level and local retaining structures are approximate. The model represents the north-bank historic museum ranges, with exhibits and the far-side warehouse annexes outside its scope.
 
-Build: `node content/worldgen/source/places/gc/gc6/kilbeggan_distillery/models/generate-kilbeggan-distillery.mjs`. Add `--check` to verify exact regeneration. 7957 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/gc/gc6/kilbeggan_distillery/models/generate-kilbeggan-distillery.mjs`. Add `--check` to verify exact regeneration. 7991 triangles; 7 materials; no embedded photographs.

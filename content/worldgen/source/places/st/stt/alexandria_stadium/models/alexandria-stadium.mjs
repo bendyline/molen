@@ -14,6 +14,7 @@ import {
   roundArch,
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'stone_limestone', roughness: 0.89, metallic: 0 },
@@ -218,7 +219,7 @@ function build(out, options) {
   floodlighting(out, options);
 }
 
-export const buildSkyline = (out) => build(out, levels.skyline);
-export const buildDistrict = (out) => build(out, levels.district);
-export const buildStreet = (out) => build(out, levels.street);
-export const buildCloseup = (out) => build(out, levels.closeup);
+export const buildSkyline = outward((out) => build(out, levels.skyline));
+export const buildDistrict = outward((out) => build(out, levels.district));
+export const buildStreet = outward((out) => build(out, levels.street));
+export const buildCloseup = outward((out) => build(out, levels.closeup));

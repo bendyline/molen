@@ -5,6 +5,7 @@ import {
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   post: { slot: 'trim', graph: 'wood_vertical', roughness: 0.96 },
@@ -640,6 +641,24 @@ function tileRoof(out, level) {
       if (k < 1) p.push(T(s, k, -1));
       face(out, 'board', p, j % 2 ? red : garnet, [s, 0, 0]);
     }
+    // The gable boards hang on down to the soffit and the beam ends, banded like those above.
+    const rows = [
+      [T(s, 0, 1)[1], depth],
+      [D + 2.401, 1.348],
+      [D + 2.298, 1.11],
+    ];
+    const at = (k) => {
+      const row = k < 3 ? rows[0].map((n, i) => n + ((rows[1][i] - n) * k) / 3) : rows[k - 2];
+      return [-1, 1].map((side) => [s * length, row[0], side * row[1]]);
+    };
+    for (let k = 0; k < 4; k++)
+      face(
+        out,
+        'board',
+        [...at(k), ...at(k + 1).toReversed()],
+        k % 2 ? garnet : red,
+        [s, 0, 0],
+      );
   }
   for (const [i, u] of us.slice(0, -1).entries()) {
     const v = us[i + 1],
@@ -666,8 +685,8 @@ function build(out, level) {
   sign(out, level);
   tileRoof(out, level);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0));
+export const buildDistrict = outward((out) => build(out, 1));
+export const buildStreet = outward((out) => build(out, 2));
+export const buildCloseup = outward((out) => build(out, 3));
 export const buildMaster = buildCloseup;

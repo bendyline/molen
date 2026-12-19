@@ -14,4 +14,4 @@ The playing field uses the mapped alignment. Modern mapped boundaries provide ap
 
 Period photographs document the north façade, circulation and upper decks. Original terrain is preserved, with approximate field and foundation registration.
 
-Build: `node content/worldgen/source/places/dj/djc/bryant_denny_stadium/models/generate-stadium.mjs`. Add `--check` to verify exact regeneration. 17374 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/dj/djc/bryant_denny_stadium/models/generate-stadium.mjs`. Add `--check` to verify exact regeneration. 19864 triangles; 6 materials; no embedded photographs.

@@ -12,4 +12,4 @@ Models the principal historic museum at its Hof address. The separate Hal and in
 
 The courtyard, grouped shutters, masonry, entry work and varying roofs follow the archive and survey. Fine ornament, roof tile joints and nonprincipal outer walls are representative.
 
-Build: `node content/worldgen/source/places/u1/u17/frans_hals_museum/models/generate-frans-hals-museum.mjs`. Add `--check` to verify exact regeneration. 4310 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u1/u17/frans_hals_museum/models/generate-frans-hals-museum.mjs`. Add `--check` to verify exact regeneration. 4876 triangles; 6 materials; no embedded photographs.

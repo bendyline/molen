@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import plan from '../pool-plan.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   ashlar: { slot: 'wall', graph: 'stone_ashlar', roughness: 0.97 },
@@ -352,8 +353,8 @@ function build(out, cfg) {
   shelter(out, cfg);
 }
 
-export const buildSkyline = (out) => build(out, profiles[0]);
-export const buildDistrict = (out) => build(out, profiles[1]);
-export const buildStreet = (out) => build(out, profiles[2]);
-export const buildCloseup = (out) => build(out, profiles[3]);
+export const buildSkyline = outward((out) => build(out, profiles[0]), { ground: ['silt'] });
+export const buildDistrict = outward((out) => build(out, profiles[1]), { ground: ['silt'] });
+export const buildStreet = outward((out) => build(out, profiles[2]), { ground: ['silt'] });
+export const buildCloseup = outward((out) => build(out, profiles[3]), { ground: ['silt'] });
 export const buildMaster = buildCloseup;

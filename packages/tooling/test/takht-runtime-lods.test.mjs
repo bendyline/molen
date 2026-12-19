@@ -92,7 +92,7 @@ it('reproduces the original master and binds fresh signed component evidence to 
     a = createArchitecturalSurfaceAuthoring(originals, { legacyAlphaFields: true });
   takhtStudy.build(a.wrap(b));
   const m = b.finalize();
-  expect(m.triangleCount).toBe(817410);
+  expect(m.triangleCount).toBe(830826);
   const spec = await read(`${source}/spec.json`),
     frame = await read(`${source}/map-frame.json`);
   expect(frame.identity.id).toBe(203537193);

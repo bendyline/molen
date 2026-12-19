@@ -17,7 +17,7 @@ Specific existing Estádio da Luz: own mapped oval shell and scalloped four-side
 
 ## Model and axes
 
-54,374 triangles; 163,122 vertices; 6 material groups; 6,528,784 bytes. Native bounds: -104.848, -9.580, -124.532 to 104.661, 43.620, 124.398. Source hash: `sha256:5ea66e9cbd99631baf075e8390b1f0527f28352c42711561fbb005cc42dee08e`.
+55,702 triangles; 167,106 vertices; 6 material groups; 6,688,144 bytes. Native bounds: -104.848, -9.580, -124.532 to 104.661, 43.620, 124.398. Source hash: `sha256:926b60552109441dfe5f146ee3cd6b0e9c94feb7fc694f65e3c7876c9c4cc3b5`.
 
 {"x":"east","y":"up","z":"south"}
 

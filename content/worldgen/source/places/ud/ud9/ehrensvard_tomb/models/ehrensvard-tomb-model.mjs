@@ -11,6 +11,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   granite: { slot: 'foundation', graph: 'stone_granite', roughness: 0.95 },
@@ -322,8 +323,8 @@ function build(builder, level) {
   helmet(out, level);
   plume(out, level);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { ground: ['pavers', 'planting'], grade: -2 });
+export const buildDistrict = outward((out) => build(out, 1), { ground: ['pavers', 'planting'], grade: -2 });
+export const buildStreet = outward((out) => build(out, 2), { ground: ['pavers', 'planting'], grade: -2 });
+export const buildCloseup = outward((out) => build(out, 3), { ground: ['pavers', 'planting'], grade: -2 });
 export const buildMaster = buildCloseup;

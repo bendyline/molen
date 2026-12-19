@@ -17,6 +17,7 @@ import {
   rect,
   surface,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const color = palette({
   wall: '847a69',
@@ -511,7 +512,7 @@ const asset = pavilion(
       { name: 'summit-reservoirs-and-walls', position: [542, 795, 412], lookAt: [45, -25, -9] },
     ],
   },
-  draw,
+  outward(draw, { grade: -201, maxTriangles: [1000, 4000, 16000, 64000] }),
 );
 export const { skyline, district, street, closeup } = asset;
 export const model = { ...asset.model, category: 'fortification' };

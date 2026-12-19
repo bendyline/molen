@@ -9,6 +9,7 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../${name}`, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -663,9 +664,43 @@ function rotunda(out, lod) {
   }
 }
 
+/** Close the end of a wing's roof where it stands over the central hall's. */
+function hallGable(out, wing, lod) {
+  const a = wing.ring.at(-1);
+  const b = wing.ring[0];
+  const edge = faceCoordinates(a, b);
+  const sideA = wing.across(a);
+  const t = sideA / (sideA - wing.across(b));
+  const run = [
+    [0, wing.height(a)],
+    [t * edge.length, wing.ridge],
+    [edge.length, wing.height(b)],
+  ];
+  const low = 3.28;
+  const thickness = lod === 0 ? 0 : 0.06;
+  for (let i = 1; i < run.length; i++) {
+    const [u, y] = run[i - 1];
+    const [v, z] = run[i];
+    face(
+      out,
+      'log',
+      [
+        edge.point(u, low),
+        edge.point(v, low),
+        edge.point(v, z - thickness),
+        edge.point(u, y - thickness),
+      ],
+      edge.outward,
+      c.cedarShade,
+      edge.uvs,
+    );
+  }
+}
+
 function draw(out, lod) {
   for (const wing of wings) {
     wingRoof(out, wing, lod);
+    hallGable(out, wing, lod);
     for (let i = 1; i < wing.ring.length; i++)
       frontage(out, wing.ring[i - 1], wing.ring[i], wing, lod);
     if (wing.guestFloors) turret(out, wing, lod);
@@ -678,10 +713,10 @@ function draw(out, lod) {
   rotunda(out, lod);
 }
 
-export const skyline = (out) => draw(out, 0);
-export const district = (out) => draw(out, 1);
-export const street = (out) => draw(out, 2);
-export const closeup = (out) => draw(out, 3);
+export const skyline = outward((out) => draw(out, 0), { grade: -4, maxTriangles: 1000 });
+export const district = outward((out) => draw(out, 1), { grade: -4, maxTriangles: 4000 });
+export const street = outward((out) => draw(out, 2), { grade: -4 });
+export const closeup = outward((out) => draw(out, 3), { grade: -4 });
 
 const id = plan.model;
 const slug = id.replaceAll('_', '-');

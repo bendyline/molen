@@ -9,6 +9,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { laboeMemorial } from '../../../../../../../../packages/worldgen/scripts/laboe-memorial-model.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 function builder(cfg) {
   // All authored entrance openings are rectangular: preserve their recess without curved trim tessellation.
@@ -602,7 +603,7 @@ function builder(cfg) {
 
   return build;
 }
-export const laboeSkyline = builder({
+export const laboeSkyline = outward(builder({
   samples: 8,
   flatWindows: true,
   windowFrames: false,
@@ -611,8 +612,8 @@ export const laboeSkyline = builder({
   flatStone: true,
   aggregateRails: true,
   railStep: 100,
-});
-export const laboeDistrict = builder({
+}));
+export const laboeDistrict = outward(builder({
   samples: 16,
   flatWindows: false,
   windowFrames: false,
@@ -622,8 +623,8 @@ export const laboeDistrict = builder({
   courseHeight: 1.8,
   blockWidth: 2,
   railStep: 3.2,
-});
-export const laboeStreet = builder({
+}), { maxTriangles: 4000 });
+export const laboeStreet = outward(builder({
   samples: 48,
   flatWindows: false,
   windowFrames: true,
@@ -633,5 +634,5 @@ export const laboeStreet = builder({
   courseHeight: 0.52,
   blockWidth: 0.52,
   railStep: 1.3,
-});
+}), { maxTriangles: 16000 });
 export const laboeCloseup = laboeMemorial.build;

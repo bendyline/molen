@@ -12,4 +12,4 @@ The model depicts the May 2019 cathedral exterior. The adjacent convent and the 
 
 Original provider terrain remains unchanged. Local grade and threshold are approximate. Four remote raster outliers near the northwest review edge are retained in the independent source field. They are well outside the building and its entrance.
 
-Build: `node content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/models/generate-minsk-cathedral.mjs`. Add `--check` to verify exact regeneration. 4490 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u9/u9e/holy_spirit_cathedral_minsk/models/generate-minsk-cathedral.mjs`. Add `--check` to verify exact regeneration. 5093 triangles; 4 materials; no embedded photographs.

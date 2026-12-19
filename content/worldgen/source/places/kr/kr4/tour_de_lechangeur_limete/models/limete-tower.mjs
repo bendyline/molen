@@ -2,6 +2,7 @@
 import { beam, loft, normalFor, radialRing } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad, tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   body: { slot: 'wall', graph: 'concrete_plain', metallic: 0, roughness: 0.88 },
@@ -177,7 +178,7 @@ function build(out, detail) {
   viaduct(out,detail);
 }
 
-export const buildSkyline = (out) => build(out,{ level:0, shaft:6, cup:4, base:12 });
-export const buildDistrict = (out) => build(out,{ level:1, shaft:10, cup:9, base:24 });
-export const buildStreet = (out) => build(out,{ level:2, shaft:14, cup:14, base:38 });
-export const buildCloseup = (out) => build(out,{ level:3, shaft:19, cup:22, base:55 });
+export const buildSkyline = outward((out) => build(out,{ level:0, shaft:6, cup:4, base:12 }), { grade: -7, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out,{ level:1, shaft:10, cup:9, base:24 }), { grade: -7, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out,{ level:2, shaft:14, cup:14, base:38 }), { grade: -7 });
+export const buildCloseup = outward((out) => build(out,{ level:3, shaft:19, cup:22, base:55 }), { grade: -7 });

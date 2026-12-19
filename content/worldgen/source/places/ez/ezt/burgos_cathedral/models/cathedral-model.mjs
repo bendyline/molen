@@ -11,6 +11,7 @@ import {
   sphere,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const cathedralSurfaces = {
@@ -878,7 +879,7 @@ export function buildCathedralLevel(out, level) {
   buttresses(out, tier);
   court(out, tier);
 }
-export const buildCathedralSkyline = (out) => buildCathedralLevel(out, 'skyline');
-export const buildCathedralDistrict = (out) => buildCathedralLevel(out, 'district');
-export const buildCathedralStreet = (out) => buildCathedralLevel(out, 'street');
-export const buildCathedralCloseup = (out) => buildCathedralLevel(out, 'closeup');
+export const buildCathedralSkyline = outward((out) => buildCathedralLevel(out, 'skyline'), { grade: -5, maxTriangles: 1000 });
+export const buildCathedralDistrict = outward((out) => buildCathedralLevel(out, 'district'), { grade: -5, maxTriangles: 4000 });
+export const buildCathedralStreet = outward((out) => buildCathedralLevel(out, 'street'), { grade: -5, maxTriangles: 16000 });
+export const buildCathedralCloseup = outward((out) => buildCathedralLevel(out, 'closeup'), { grade: -5 });

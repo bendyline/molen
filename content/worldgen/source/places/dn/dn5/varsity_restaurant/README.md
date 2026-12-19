@@ -12,4 +12,4 @@ The standing North Avenue location is modeled. The parking deck section, roof pl
 
 The west roadside sign stands at an approximate position derived from the night street view and operator record. Third-party advertising, interiors, cars and landscaping are outside scope.
 
-Build: `node content/worldgen/source/places/dn/dn5/varsity_restaurant/models/generate-varsity-restaurant.mjs`. Add `--check` to verify exact regeneration. 3657 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/dn/dn5/varsity_restaurant/models/generate-varsity-restaurant.mjs`. Add `--check` to verify exact regeneration. 4012 triangles; 6 materials; no embedded photographs.

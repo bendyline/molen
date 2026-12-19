@@ -6,6 +6,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   band: { slot: 'wall', graph: 'metal_painted', metallic: 0.31, roughness: 0.68 },
@@ -168,7 +169,7 @@ function build(out, detail) {
   envelope(out, detail);
 }
 
-export const buildSkyline = (out) => build(out, { sides: 18, steps: 1, pattern: false });
-export const buildDistrict = (out) => build(out, { sides: 28, steps: 5, pattern: false });
-export const buildStreet = (out) => build(out, { sides: 60, steps: 10, pattern: false });
-export const buildCloseup = (out) => build(out, { sides: 100, steps: 14, pattern: true });
+export const buildSkyline = outward((out) => build(out, { sides: 18, steps: 1, pattern: false }), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, { sides: 28, steps: 5, pattern: false }));
+export const buildStreet = outward((out) => build(out, { sides: 60, steps: 10, pattern: false }));
+export const buildCloseup = outward((out) => build(out, { sides: 100, steps: 14, pattern: true }));

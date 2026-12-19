@@ -1,6 +1,7 @@
 /** The retained Corinthia sail profile with a schematic damaged curtain wall. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   frame: { graph: 'concrete_plain', slot: 'wall', metallic: 0, roughness: 0.84 },
@@ -151,6 +152,6 @@ function build(out, tier) {
   wings(out, tier);
   tower(out, tier);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildMaster = (out) => build(out, 2);
+export const buildSkyline = outward((out) => build(out, 0));
+export const buildDistrict = outward((out) => build(out, 1), { maxTriangles: 4000 });
+export const buildMaster = outward((out) => build(out, 2));

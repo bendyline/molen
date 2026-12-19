@@ -10,6 +10,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { cap } from '../../../../r1/r1f/adelaide_railway_station/models/classical.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wood: { slot: 'wall', graph: 'wood_plain', roughness: 0.95 },
@@ -549,7 +550,7 @@ function build(out, detail) {
   }
 }
 
-export function buildSkyline(out) {
+export const buildSkyline = outward(function buildSkyline(out) {
   for (const part of site.parts) {
     const { role, grade: g, height: h, box, ranges } = part;
     const [a, b, c, d] = box;
@@ -623,8 +624,8 @@ export function buildSkyline(out) {
       ridge: 0.74,
     });
   }
-}
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+}, { grade: -5, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -5, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -5, maxTriangles: 16000 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -5 });
 export const buildMaster = buildCloseup;

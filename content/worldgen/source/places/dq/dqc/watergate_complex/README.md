@@ -18,4 +18,4 @@ Low podium, entry and court structures are approximate; landscaping, pools, inte
 
 Coarse preserved host terrain controls ground contact; variable exposed foundation depth is not a surveyed basement elevation. References are inspected locally, not embedded or redistributed.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=watergate_complex`. Add `--check` to verify exact regeneration. 49972 triangles; 3 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=watergate_complex`. Add `--check` to verify exact regeneration. 56932 triangles; 3 materials; no embedded photographs.

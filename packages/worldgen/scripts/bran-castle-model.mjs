@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
 const map = JSON.parse(
@@ -803,7 +804,7 @@ export const branStudy = {
   category: 'castle',
   wikidataId: 'Q390275',
   mapFrame: 'map-frame.json',
-  build: (out) => buildBranRuntime(out),
+  build: outward((out) => buildBranRuntime(out), { grade: -4 }),
   brief:
     'Asymmetric Transylvanian castle with mapped open courtyard, round western tower, steep single-slope keep roof, scalloped rear parapet and timber belfry, projecting eastern tower chamber, south stair turret, arched galleries, well and entrance stairs.',
   sourceFacts: {

@@ -1,6 +1,7 @@
 /** Budgeted full exterior; unchanged original restoration recipe remains reproducible. */
 import { beam, beamPath, loft } from './authored-structure-mesh.mjs';
 import { deform, facade, face, frame, transform, triangle } from './heritage-tower-detail-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 function detail(out, mode) {
@@ -752,18 +753,21 @@ function detail(out, mode) {
   buildTorun(out);
 }
 
-export function buildTorunReviewed(out) {
+export const buildTorunReviewed = outward(function buildTorunReviewed(out) {
   detail(out, 'master');
-}
-export function buildTorunCloseup(out) {
+});
+export const buildTorunCloseup = outward(function buildTorunCloseup(out) {
   detail(out, 'closeup');
-}
-export function buildTorunStreet(out) {
+});
+export const buildTorunStreet = outward(function buildTorunStreet(out) {
   detail(out, 'street');
-}
-export function buildTorunDistrict(out) {
-  detail(out, 'district');
-}
+});
+export const buildTorunDistrict = outward(
+  function buildTorunDistrict(out) {
+    detail(out, 'district');
+  },
+  { maxTriangles: 4000 },
+);
 const means = {
   brick: [0.620345, 0.549823, 0.504963],
   brickroof: [0.620345, 0.549823, 0.504963],
@@ -773,40 +777,43 @@ const means = {
   glass: [1, 1, 1],
   shadow: [1, 1, 1],
 };
-export function buildTorunSkyline(destination) {
-  detail(
-    {
-      addQuad: (s, _r, p, n, u, c) =>
-        destination.addQuad(
-          'body',
-          'palette:#ffffff',
-          p,
-          n,
-          u,
-          c.map((v, i) => v * means[s][i]),
-        ),
-      addTriangle: (s, _r, p, n, u, c) =>
-        destination.addTriangle(
-          'body',
-          'palette:#ffffff',
-          p,
-          n,
-          u,
-          c.map((v, i) => v * means[s][i]),
-        ),
-      addConvexPolygon: (s, _r, p, n, u, c) =>
-        destination.addConvexPolygon(
-          'body',
-          'palette:#ffffff',
-          p,
-          n,
-          u,
-          c.map((v, i) => v * means[s][i]),
-        ),
-    },
-    'skyline',
-  );
-}
+export const buildTorunSkyline = outward(
+  function buildTorunSkyline(destination) {
+    detail(
+      {
+        addQuad: (s, _r, p, n, u, c) =>
+          destination.addQuad(
+            'body',
+            'palette:#ffffff',
+            p,
+            n,
+            u,
+            c.map((v, i) => v * means[s][i]),
+          ),
+        addTriangle: (s, _r, p, n, u, c) =>
+          destination.addTriangle(
+            'body',
+            'palette:#ffffff',
+            p,
+            n,
+            u,
+            c.map((v, i) => v * means[s][i]),
+          ),
+        addConvexPolygon: (s, _r, p, n, u, c) =>
+          destination.addConvexPolygon(
+            'body',
+            'palette:#ffffff',
+            p,
+            n,
+            u,
+            c.map((v, i) => v * means[s][i]),
+          ),
+      },
+      'skyline',
+    );
+  },
+  { maxTriangles: 1000 },
+);
 export const torunLean = [
   (1.46 * Math.sin(-0.178170601621)) / 15,
   (-1.46 * Math.cos(-0.178170601621)) / 15,

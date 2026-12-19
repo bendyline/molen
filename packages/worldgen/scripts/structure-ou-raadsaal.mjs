@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, cross, normalFor, sphere } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const p = JSON.parse(
     fs.readFileSync(
@@ -517,10 +518,10 @@ function build(o, _f, d = 3) {
   mansard(o, pcx, 5.5, 19.3, 13.8, 11, 6.2, d);
   tower(o, d);
 }
-export const raadsaalSkyline = (o, f) => build(o, f, 0);
-export const raadsaalDistrict = (o, f) => build(o, f, 1);
-export const raadsaalStreet = (o, f) => build(o, f, 2);
-export const raadsaalCloseup = (o, f) => build(o, f, 3);
+export const raadsaalSkyline = outward((o, f) => build(o, f, 0));
+export const raadsaalDistrict = outward((o, f) => build(o, f, 1));
+export const raadsaalStreet = outward((o, f) => build(o, f, 2));
+export const raadsaalCloseup = outward((o, f) => build(o, f, 3));
 export const raadsaalModel = {
   id: 'ou_raadsaal',
   key: 'ou_raadsaal',
@@ -529,7 +530,7 @@ export const raadsaalModel = {
   title: 'Ou Raadsaal, Pretoria',
   category: 'civic',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief: p.authoringDirection,
   camera: [110, 85, -135],

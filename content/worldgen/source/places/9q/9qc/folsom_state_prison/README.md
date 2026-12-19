@@ -14,4 +14,4 @@ Arch sizes, tower height and the far wall return have been estimated from the ph
 
 The original public terrain supplies context and approximate elevations.
 
-Build: `node content/worldgen/source/places/9q/9qc/folsom_state_prison/models/generate-folsom-state-prison.mjs`. Add `--check` to verify exact regeneration. 5100 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/9q/9qc/folsom_state_prison/models/generate-folsom-state-prison.mjs`. Add `--check` to verify exact regeneration. 5312 triangles; 5 materials; no embedded photographs.

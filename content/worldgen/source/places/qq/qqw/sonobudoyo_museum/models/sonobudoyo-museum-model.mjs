@@ -18,6 +18,7 @@ import {
   trimBlock,
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   wall: surface('wall', 'stucco'),
@@ -424,7 +425,7 @@ const museum = pavilion(
       { name: 'roof-envelopes-and-transition-range', position: [12, 75, -20], lookAt: [13, 2, 1] },
     ],
   },
-  draw,
+  outward(draw, { maxTriangles: [1000, 4000, 16000, 64000] }),
 );
 export const { skyline, district, street, closeup } = museum;
 export const model = {

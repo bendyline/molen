@@ -9,6 +9,7 @@
  * (open) over the BNSF tracks east of the field, nested panels on exposed green tri-chord
  * trusses and tripod legs, riding the low north runway and the high south runway.
  */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { emitPlaceMaster } from '../../../../../../../../packages/worldgen/scripts/place-master-emitter.mjs';
 import {
   extrude,
@@ -982,14 +983,17 @@ await emitPlaceMaster({
   brief:
     'Retro ballpark on its SoDo block: a horseshoe of dark-green seat bands wrapping home plate in the south-west corner and the first- and third-base lines, a sun canopy and light towers on the upper deck, left-field bleachers under the big scoreboard, natural grass with a red-brown infield opening north-east toward downtown, a red-and-blond brick facade with arched bays and the home-plate rotunda, and the three-panel retractable roof parked open over the railway on exposed dark-green tri-chord trusses, tripod legs and its north and south runways.',
   surfaces,
-  build(out) {
-    building(out);
-    bowl(out);
-    bleachers(out);
-    field(out);
-    runways(out);
-    for (const P of PANELS) roofPanel(out, P);
-  },
+  build: outward(
+    (out) => {
+      building(out);
+      bowl(out);
+      bleachers(out);
+      field(out);
+      runways(out);
+      for (const P of PANELS) roofPanel(out, P);
+    },
+    { ground: ['field'] },
+  ),
   dimensions: [
     {
       fact: 'Plan: mapped OSM building 52776561141580 (outer ring), stands 35185823923355, steps 35185823923340-52, left-field bleachers 35185823923344, parked roof 35185823923353/54 and runways 35185823923342/43; field, warning track and infield from the mapped pitch and sand polygons',

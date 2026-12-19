@@ -5,6 +5,7 @@ import earcut from 'earcut';
 import { decodePng16 } from '../../terrain/dist/kernel.mjs';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { B, c, cleanRing, landmarkSurfaces, rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { quad } from './structure-mesh.mjs';
 
 const framePath = new URL(
@@ -1446,15 +1447,24 @@ function build(o, frame, detail) {
 export function fallingwater(o, frame) {
   build(o, frame, 3);
 }
-export function fallingwaterSkyline(o) {
-  build(o, JSON.parse(fs.readFileSync(framePath)), 0);
-}
-export function fallingwaterDistrict(o) {
-  build(o, JSON.parse(fs.readFileSync(framePath)), 1);
-}
-export function fallingwaterStreet(o) {
-  build(o, JSON.parse(fs.readFileSync(framePath)), 2);
-}
+export const fallingwaterSkyline = outward(
+  function fallingwaterSkyline(o) {
+    build(o, JSON.parse(fs.readFileSync(framePath)), 0);
+  },
+  { ground: ['bedrock'], grade: -5, maxTriangles: 1000 },
+);
+export const fallingwaterDistrict = outward(
+  function fallingwaterDistrict(o) {
+    build(o, JSON.parse(fs.readFileSync(framePath)), 1);
+  },
+  { ground: ['bedrock'], grade: -5, maxTriangles: 4000 },
+);
+export const fallingwaterStreet = outward(
+  function fallingwaterStreet(o) {
+    build(o, JSON.parse(fs.readFileSync(framePath)), 2);
+  },
+  { ground: ['bedrock'], grade: -5, maxTriangles: 16000 },
+);
 const surfaces = {
   ...landmarkSurfaces,
   bedrock: { slot: 'wall', graph: 'stone_sandstone_raw', roughness: 0.96, metallic: 0 },
@@ -1482,7 +1492,7 @@ export const fallingwaterModel = {
     { name: 'north-stair-detail', position: [15, 8, -16], lookAt: [4.7, 4.5, -9.8] },
   ],
   mediumFiContext: { scale: 0.7 },
-  build: fallingwater,
+  build: outward(fallingwater, { ground: ['bedrock'], grade: -5 }),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

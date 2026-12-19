@@ -10,6 +10,7 @@ import {
   profile,
   quad,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   granite: { slot: 'wall', graph: 'stone_granite', roughness: 0.9 },
@@ -235,6 +236,20 @@ function portico(out, facing, width, count, detail, { depth = 4.3, pediment = fa
     ];
     quad(out, 'slate', joist, normalFor(...joist), darkSlate);
   }
+  // The inner end of the little gable roof stands clear above the main roof: close it with the wall.
+  const back = [right, left, peak].map((p) => [p[0] - facing.dx * end, p[1], p[2] - facing.dz * end]);
+  out.addTriangle(
+    'granite',
+    'palette:#ffffff',
+    back,
+    [-facing.dx, 0, -facing.dz],
+    [
+      [0, 0],
+      [width, 0],
+      [width / 2, 5.75],
+    ],
+    wall,
+  );
 }
 const bridgeBands = [
   {
@@ -377,7 +392,7 @@ function build(out, detail) {
   mainBuilding(out, detail);
   dome(out, detail);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1));
+export const buildStreet = outward((out) => build(out, 2));
+export const buildCloseup = outward((out) => build(out, 3));

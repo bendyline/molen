@@ -1,6 +1,7 @@
 /** Independent budgeted Cayan derivatives; original detailed generator is preserved. */
 /** Cayan: SOM's stepped helical hexagon, recessed balconies and shaded curtain wall. */
 import { beam, loft, radialRing, sphere } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import {
   clockwise,
   face,
@@ -397,8 +398,19 @@ function build(out, name) {
   facade(t);
   crown(t);
 }
-export const buildCayanReviewedMaster = (out) => build(out, 'closeup');
-export const buildCayanSkyline = (out) => build(out, 'skyline');
-export const buildCayanDistrict = (out) => build(out, 'district');
-export const buildCayanStreet = (out) => build(out, 'street');
-export const buildCayanCloseup = (out) => build(out, 'closeup');
+export const buildCayanReviewedMaster = outward((out) => build(out, 'closeup'), {
+  open: ['screen'],
+});
+export const buildCayanSkyline = outward((out) => build(out, 'skyline'), { open: ['screen'] });
+export const buildCayanDistrict = outward((out) => build(out, 'district'), {
+  open: ['screen'],
+  maxTriangles: 4000,
+});
+export const buildCayanStreet = outward((out) => build(out, 'street'), {
+  open: ['screen'],
+  maxTriangles: 16000,
+});
+export const buildCayanCloseup = outward((out) => build(out, 'closeup'), {
+  open: ['screen'],
+  maxTriangles: 64000,
+});

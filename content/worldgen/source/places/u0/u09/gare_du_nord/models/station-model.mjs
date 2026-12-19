@@ -7,6 +7,7 @@ import {
   radialRing,
   sphere,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const stationSurfaces = {
@@ -975,7 +976,7 @@ export function buildStationLevel(out, level) {
   aisleWalls(out, detail);
   platforms(out, detail);
 }
-export const buildStationSkyline = (out) => buildStationLevel(out, 'skyline');
-export const buildStationDistrict = (out) => buildStationLevel(out, 'district');
-export const buildStationStreet = (out) => buildStationLevel(out, 'street');
-export const buildStationCloseup = (out) => buildStationLevel(out, 'closeup');
+export const buildStationSkyline = outward((out) => buildStationLevel(out, 'skyline'), { grade: -7, maxTriangles: 1000 });
+export const buildStationDistrict = outward((out) => buildStationLevel(out, 'district'), { grade: -7, maxTriangles: 4000 });
+export const buildStationStreet = outward((out) => buildStationLevel(out, 'street'), { grade: -7, maxTriangles: 16000 });
+export const buildStationCloseup = outward((out) => buildStationLevel(out, 'closeup'), { grade: -7 });

@@ -17,7 +17,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-2,310 triangles; 5,902 vertices; 4 material groups; 242,980 bytes. Native bounds: -30.505, 0.000, -30.054 to 30.505, 362.500, 30.054. Source hash: `sha256:ce857e47a6f0ec1b42809a9b55abc8246ab3ef925f4164956192f1c195dde5d9`.
+2,546 triangles; 6,610 vertices; 4 material groups; 271,300 bytes. Native bounds: -30.505, 0.000, -30.054 to 30.505, 362.500, 30.054. Source hash: `sha256:8b8b0c703c29d5ce6880cfb3dbfa633e9a7792f3de2cc74aaaef436c4c73222f`.
 
 {"up":"+Y","longitudinal":"+X south/slightly east","front":"+X south Randolph lobby; +Z west/slightly south","origin":"Exact-QID mapped ground-contact footprint frame"}
 

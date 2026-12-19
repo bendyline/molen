@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad, tube } from './structure-mesh.mjs';
 
 const map = JSON.parse(
@@ -1028,7 +1029,7 @@ export const edinburghStudy = {
   title: 'Edinburgh Castle',
   category: 'castle',
   wikidataId: 'Q212065',
-  build: (out) => buildEdinburghRuntime(out),
+  build: outward((out) => buildEdinburghRuntime(out), { grade: -23 }),
   brief:
     'Edinburgh Castle with stepped wards, open Crown Square and Hospital Square, Royal Palace and octagonal clock turret, Great Hall, Queen Anne range, Scottish National War Memorial, St Margaret chapel, New Barracks, Governors House, Half Moon and Argyle batteries, and open gate passages.',
   sourceFacts: {

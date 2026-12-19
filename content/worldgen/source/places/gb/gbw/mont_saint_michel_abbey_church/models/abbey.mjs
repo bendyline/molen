@@ -10,6 +10,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from './abbey-fit.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'stone_granite', roughness: 0.94 },
@@ -795,8 +796,8 @@ function build(out, p) {
   choir(out, p);
   tower(out, p);
 }
-export const buildSkyline = (out) => build(out, variants[0]);
-export const buildDistrict = (out) => build(out, variants[1]);
-export const buildStreet = (out) => build(out, variants[2]);
-export const buildCloseup = (out) => build(out, variants[3]);
+export const buildSkyline = outward((out) => build(out, variants[0]), { grade: -15, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, variants[1]), { grade: -15, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, variants[2]), { grade: -15 });
+export const buildCloseup = outward((out) => build(out, variants[3]), { grade: -15 });
 export const buildMaster = buildCloseup;

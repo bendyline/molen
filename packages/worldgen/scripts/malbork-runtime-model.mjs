@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
 const map = JSON.parse(
@@ -1257,24 +1258,37 @@ function grounded(out, detail, shift, baseY = 0) {
   };
 }
 
-export const buildMalborkReviewedMaster = (o) => buildMalborkRuntime(o, 'closeup');
-export const buildMalborkReviewedCloseup = (o) => buildMalborkRuntime(o, 'closeup');
-export const buildMalborkReviewedStreet = (o) => buildMalborkRuntime(o, 'street');
-export const buildMalborkReviewedDistrict = (o) => buildMalborkRuntime(o, 'district');
-export function buildMalborkReviewedSkyline(out) {
-  const o = Object.fromEntries(
-    ['addQuad', 'addTriangle', 'addConvexPolygon'].map((k) => [
-      k,
-      (s, r, p, n, u, c) =>
-        out[k](
-          s,
-          r,
-          p,
-          n,
-          u,
-          c.map((v, i) => v * (means[s]?.[i] ?? 1)),
-        ),
-    ]),
-  );
-  buildMalborkRuntime(o, 'skyline');
-}
+export const buildMalborkReviewedMaster = outward((o) => buildMalborkRuntime(o, 'closeup'), {
+  grade: -14,
+});
+export const buildMalborkReviewedCloseup = outward((o) => buildMalborkRuntime(o, 'closeup'), {
+  grade: -14,
+});
+export const buildMalborkReviewedStreet = outward((o) => buildMalborkRuntime(o, 'street'), {
+  grade: -14,
+  maxTriangles: 16000,
+});
+export const buildMalborkReviewedDistrict = outward((o) => buildMalborkRuntime(o, 'district'), {
+  grade: -14,
+  maxTriangles: 4000,
+});
+export const buildMalborkReviewedSkyline = outward(
+  function buildMalborkReviewedSkyline(out) {
+    const o = Object.fromEntries(
+      ['addQuad', 'addTriangle', 'addConvexPolygon'].map((k) => [
+        k,
+        (s, r, p, n, u, c) =>
+          out[k](
+            s,
+            r,
+            p,
+            n,
+            u,
+            c.map((v, i) => v * (means[s]?.[i] ?? 1)),
+          ),
+      ]),
+    );
+    buildMalborkRuntime(o, 'skyline');
+  },
+  { grade: -14, maxTriangles: 1000 },
+);

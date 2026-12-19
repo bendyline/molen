@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) => {
   if (h.shape === 'pointed') {
@@ -1062,10 +1063,10 @@ function build(target, d) {
   stairs(face, d);
   for (const m of plans.minarets) minaret(face, m, d);
 }
-export const buildJamaDelhiSkyline = (o) => build(o, 0),
-  buildJamaDelhiDistrict = (o) => build(o, 1),
-  buildJamaDelhiStreet = (o) => build(o, 2),
-  buildJamaDelhiCloseup = (o) => build(o, 3);
+export const buildJamaDelhiSkyline = outward((o) => build(o, 0), { grade: -8, maxTriangles: 1000 }),
+  buildJamaDelhiDistrict = outward((o) => build(o, 1), { grade: -8, maxTriangles: 4000 }),
+  buildJamaDelhiStreet = outward((o) => build(o, 2), { grade: -8, maxTriangles: 16000 }),
+  buildJamaDelhiCloseup = outward((o) => build(o, 3), { grade: -8 });
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const jamaDelhiStudy = {
   id: 'jama_masjid_delhi',
@@ -1076,7 +1077,7 @@ export const jamaDelhiStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4), { grade: -8 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

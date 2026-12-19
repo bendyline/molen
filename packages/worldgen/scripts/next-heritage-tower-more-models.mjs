@@ -15,6 +15,7 @@ import {
   transform,
   triangle,
 } from './heritage-tower-detail-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 import { structureSourcePath } from './structure-source-paths.mjs';
 
@@ -871,7 +872,7 @@ export const moreHeritageTowers = [
     planId: 'einstein_tower',
     title: 'Einstein Tower',
     wikidata: 'Q321789',
-    build: buildEinstein,
+    build: outward(buildEinstein),
     authoringFile: 'next-heritage-tower-more-models.mjs',
     brief:
       'Mendelsohn’s current ochre observatory after the 2023 restoration: sculpted window breasts, wraparound white-framed windows, asymmetric rounded workroom and entrance, flared terrace parapets, stairs, basement hoods and zinc dome with shutter rails.',

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, cross, loft, normalFor, radialRing, sphere } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 const plan = JSON.parse(
@@ -1135,9 +1136,9 @@ function build(o, _frame, d = 3) {
     architecturalRelief(o, f, f.len * 0.5, 1.0, 9.0, 2.8, d);
   }
 }
-export const chenClanSkyline = (o, f) => build(o, f, 0);
-export const chenClanDistrict = (o, f) => build(o, f, 1);
-export const chenClanStreet = (o, f) => build(o, f, 2);
+export const chenClanSkyline = outward((o, f) => build(o, f, 0), { maxTriangles: 1000 });
+export const chenClanDistrict = outward((o, f) => build(o, f, 1), { maxTriangles: 4000 });
+export const chenClanStreet = outward((o, f) => build(o, f, 2), { maxTriangles: 16000 });
 export const chenClanHallModel = {
   id: 'chen_clan_ancestral_hall',
   key: 'chen_clan_ancestral_hall',
@@ -1146,7 +1147,7 @@ export const chenClanHallModel = {
   title: 'Chen Clan Ancestral Hall',
   category: 'civic-institutional',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { maxTriangles: 64000, dropUnseen: true }),
   surfaces,
   brief:
     'Complete native museum/5roofed-range compound: three successive transverse hall ranges/long side wings, open courts and inferred low covered links, nineteen articulated Lingnan gable/roof volumes, grey rolled tile courses, red raised firewalls, genuinely pierced multi-tier ceramic ridge/pavilion/robed-figure/fish ornament, stone colonnades/carved brackets, dark timber screens/plaque, intrinsic platforms/steps/pierced rails and entrance guardians. No metro station, modern museum collections, square/streets or landscape. Native parent outlines retained; roof subdivisions, concealed elevations/layout and fine sculpture are bounded photographic estimates.',

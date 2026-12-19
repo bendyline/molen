@@ -11,6 +11,7 @@ import {
   tri,
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const site = JSON.parse(readFileSync(new URL('../site-controls.json', import.meta.url), 'utf8'));
 export const surfaces = {
@@ -246,7 +247,7 @@ function build(output, detail) {
   ];
   dome(out, center, radius, profile, detail > 1 ? 32 : detail ? 18 : 10);
   if (detail) {
-    const R = oct(center, radius, 8, 0);
+    const R = outwardRing(oct(center, radius, 8, 0));
     for (const [i, p] of R.entries()) {
       const q = R[(i + 1) % R.length],
         w = wallFace(p, q);
@@ -260,7 +261,7 @@ function build(output, detail) {
         C.trim,
       );
       if (detail > 1) {
-        const b = [(p[0] + q[0]) * 0.5, (p[1] + q[1]) * 0.5];
+        const b = [0, 1].map((k) => center[k] + ((p[k] + q[k]) * 0.5 - center[k]) * 0.97);
         const tip = [center[0] + (b[0] - center[0]) * 0.54, center[1] + (b[1] - center[1]) * 0.54];
         tri(
           out,
@@ -274,8 +275,8 @@ function build(output, detail) {
     }
   }
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -2, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -2, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -2 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -2 });
 export const buildMaster = buildCloseup;

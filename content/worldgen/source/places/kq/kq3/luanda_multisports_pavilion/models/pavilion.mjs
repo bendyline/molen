@@ -6,6 +6,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   skin: {
@@ -365,11 +366,11 @@ function build(out, tier) {
   entries(out, tier);
   roofDeck(out, tier);
 }
-export const buildSkyline = (out) =>
-  build(out, { ring: 20, sails: 0, glass: 0, steps: 1, lights: 0, struts: false });
-export const buildDistrict = (out) =>
-  build(out, { ring: 40, sails: 78, glass: 31, steps: 4, lights: 6, struts: false });
-export const buildStreet = (out) =>
-  build(out, { ring: 64, sails: 156, glass: 86, steps: 8, lights: 24, struts: true });
-export const buildCloseup = (out) =>
-  build(out, { ring: 96, sails: 156, glass: 132, steps: 13, lights: 24, struts: true });
+export const buildSkyline = outward((out) =>
+  build(out, { ring: 20, sails: 0, glass: 0, steps: 1, lights: 0, struts: false }), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) =>
+  build(out, { ring: 40, sails: 78, glass: 31, steps: 4, lights: 6, struts: false }), { maxTriangles: 4000 });
+export const buildStreet = outward((out) =>
+  build(out, { ring: 64, sails: 156, glass: 86, steps: 8, lights: 24, struts: true }));
+export const buildCloseup = outward((out) =>
+  build(out, { ring: 96, sails: 156, glass: 132, steps: 13, lights: 24, struts: true }));

@@ -9,6 +9,7 @@ import {
   shell,
 } from './lighthouse-expansion-models.mjs';
 import { lantern, lathe, panel, railRing, transformed } from './lighthouse-models.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad, tube } from './structure-mesh.mjs';
 
 const gray = [0.57, 0.59, 0.57],
@@ -606,7 +607,7 @@ export const lighthouseLatticeStudies = [
     key: 'lighthouse_westerheversand',
     title: 'Lighthouse Westerheversand',
     wikidataId: 'Q454681',
-    build: buildWesterhever,
+    build: outward(buildWesterhever),
     size: [46, 40, 16],
     visualBrief:
       'Red-white striped bolted cast-iron tower between its separate twin pale keeper houses with steep tiled hip roofs, dormers, chimneys and lower front/rear service extensions.',

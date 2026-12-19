@@ -18,6 +18,7 @@ import {
   tri,
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) =>
   JSON.parse(fs.readFileSync(new URL('../' + name + '.json', import.meta.url)));
@@ -153,6 +154,17 @@ function capital(out, f, x, base, top, r, level, slot = 'trim') {
 function facadeWings(out, level) {
   extrude(out, 'base', core, -0.54, 1.43, tone.base, { top: false });
   extrude(out, 'wall', core, 1.43, corniceHeight, tone.stone, { top: false });
+  // A flat copper roof under the pitched ones, which stop short of the rear wall and the corner pavilions.
+  out.addCap(
+    'copper',
+    'palette:#ffffff',
+    core,
+    [],
+    () => 19.9,
+    [0, 1, 0],
+    (p) => p,
+    tone.copper,
+  );
   for (const [i, a] of core.entries()) {
     const b = core[(i + 1) % core.length];
     const f = wallFace(a, b);
@@ -368,6 +380,8 @@ function rooflights(out, level) {
       ];
       quad4(out, 'copper', ridge[0], ridge[1], back[1], back[0], tone.copper);
       quad4(out, 'glass', [l + 0.14, b, z1], [r - 0.18, b, z1], ridge[1], ridge[0], tone.skyGlass);
+      tri(out, 'copper', back[0], [l + 0.14, b, z1], ridge[0], tone.copper);
+      tri(out, 'copper', [r - 0.18, b, z1], back[1], ridge[1], tone.copper);
       if (level > 1) {
         for (let j = 1; j < 6; j++) {
           const x = l + 0.14 + ((r - l - 0.32) * j) / 6;
@@ -470,10 +484,10 @@ function build(out, level) {
   chariot(out, -14.69, level);
   chariot(out, 14.69, level);
 }
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1), { maxTriangles: 4000 });
+export const street = outward((out) => build(out, 2));
+export const closeup = outward((out) => build(out, 3));
 
 const recipe = 'royal-museum-of-fine-arts-antwerp-model.mjs';
 const camera = [60, 32, 136];

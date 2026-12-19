@@ -16,4 +16,4 @@ The covered approach is a partial exterior based on the mapped hillside track an
 
 The original source terrain is kept independent. The source-scale elevation field cannot resolve the real retaining benches at each floor level.
 
-Build: `node content/worldgen/source/places/tt/ttv/vaishno_devi_temple/models/generate-vaishno-devi-temple.mjs`. Add `--check` to verify exact regeneration. 7738 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tt/ttv/vaishno_devi_temple/models/generate-vaishno-devi-temple.mjs`. Add `--check` to verify exact regeneration. 8412 triangles; 6 materials; no embedded photographs.

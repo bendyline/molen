@@ -1,5 +1,6 @@
 /** Original One Canada Square exterior, with published window and storey dimensions. */
 import { beam, loft, normalFor, radialRing, torus } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad, tube } from './structure-mesh.mjs';
 
 let detail;
@@ -844,8 +845,20 @@ function buildLevel(out, name, sourceMaster = false) {
   upper(target);
   crown(target);
 }
-export const buildCanadaSkyline = (out) => buildLevel(out, 'skyline');
-export const buildCanadaDistrict = (out) => buildLevel(out, 'district');
-export const buildCanadaStreet = (out) => buildLevel(out, 'street');
-export const buildCanadaCloseup = (out) => buildLevel(out, 'closeup');
-export const buildCanadaReviewedMaster = (out) => buildLevel(out, 'closeup', true);
+export const buildCanadaSkyline = outward((out) => buildLevel(out, 'skyline'), {
+  open: ['clear_glass'],
+  maxTriangles: 1000,
+});
+export const buildCanadaDistrict = outward((out) => buildLevel(out, 'district'), {
+  open: ['clear_glass'],
+});
+export const buildCanadaStreet = outward((out) => buildLevel(out, 'street'), {
+  open: ['clear_glass'],
+  maxTriangles: 16000,
+});
+export const buildCanadaCloseup = outward((out) => buildLevel(out, 'closeup'), {
+  open: ['clear_glass'],
+});
+export const buildCanadaReviewedMaster = outward((out) => buildLevel(out, 'closeup', true), {
+  open: ['clear_glass'],
+});

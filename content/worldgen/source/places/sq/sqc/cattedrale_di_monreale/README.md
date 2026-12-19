@@ -15,7 +15,7 @@ Four existing 256-square raw sandstone, raw limestone, ceramic tile and wood gra
 
 ## Model and axes
 
-39,202 triangles; 117,606 vertices; 8 material groups; 4,708,872 bytes. Native bounds: -78.117, -12.860, -86.306 to 78.088, 42.600, 86.471. Source hash: `sha256:8a79fe9a068484e311fba8f3574e5375b951610bae3657231ac23af1a745b34f`.
+45,700 triangles; 137,100 vertices; 8 material groups; 5,488,636 bytes. Native bounds: -78.117, -12.860, -86.306 to 78.088, 42.600, 86.471. Source hash: `sha256:ab88a03051323d141a69c1702b79b3b8b4d4a2b617eb7ab807867d3b57e38e3d`.
 
 {"x":"east-northeast toward eastern apses","y":"up","z":"south-southeast toward cloister"}
 

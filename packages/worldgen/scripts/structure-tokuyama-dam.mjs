@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const p = JSON.parse(
     fs.readFileSync(
@@ -643,10 +644,17 @@ function build(o, _f, d = 3) {
 export function tokuyamaPlan() {
   return { earth, spill, earthUV, spillUV, U, V, O, roadLength };
 }
-export const tokuyamaSkyline = (o, f) => build(o, f, 0);
-export const tokuyamaDistrict = (o, f) => build(o, f, 1);
-export const tokuyamaStreet = (o, f) => build(o, f, 2);
-export const tokuyamaCloseup = (o, f) => build(o, f, 3);
+export const tokuyamaSkyline = outward((o, f) => build(o, f, 0), {
+  ground: ['rock'],
+  grade: -103,
+  maxTriangles: 1000,
+});
+export const tokuyamaDistrict = outward((o, f) => build(o, f, 1), {
+  ground: ['rock'],
+  grade: -103,
+});
+export const tokuyamaStreet = outward((o, f) => build(o, f, 2), { ground: ['rock'], grade: -103 });
+export const tokuyamaCloseup = outward((o, f) => build(o, f, 3), { ground: ['rock'], grade: -103 });
 export const tokuyamaDamModel = {
   id: 'tokuyama_dam',
   key: 'tokuyama_dam',
@@ -655,7 +663,7 @@ export const tokuyamaDamModel = {
   title: 'Tokuyama Dam',
   category: 'dam',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { ground: ['rock'], grade: -103 }),
   surfaces,
   brief: p.authoringDirection,
   camera: [850, 475, 1000],

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { quad as rawQuad } from './structure-mesh.mjs';
 
 const root = new URL(
@@ -838,9 +839,9 @@ function build(o, d) {
   crown(o, d);
 }
 export const tribuneTower = (o) => build(o, 3),
-  tribuneTowerStreet = (o) => build(o, 2),
-  tribuneTowerDistrict = (o) => skyline(o, 1),
-  tribuneTowerSkyline = (o) => skyline(o);
+  tribuneTowerStreet = outward((o) => build(o, 2), { open: ['metal'], maxTriangles: 16000 }),
+  tribuneTowerDistrict = outward((o) => skyline(o, 1), { open: ['metal'], maxTriangles: 4000 }),
+  tribuneTowerSkyline = outward((o) => skyline(o), { open: ['metal'] });
 const surfaces = {
   wall: { slot: 'wall', graph: 'stone_limestone_weathered', roughness: 0.94, metallic: 0 },
   trim: { slot: 'trim', localRef: ref, roughness: 0.88, metallic: 0 },
@@ -876,7 +877,7 @@ export const tribuneTowerModel = {
     { name: 'back', position: [119, 78, -112], lookAt: [0, 66, 0] },
   ],
   mediumFiContext: { scale: 2, cameraYaw: 0, groundY: -4 },
-  build: tribuneTower,
+  build: outward(tribuneTower, { open: ['metal'] }),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

@@ -14,4 +14,4 @@ The available exterior photograph looks along the approach. Fine gate lettering 
 
 Official regional elevation data support broad grades. Individual steps and local paving levels are estimated.
 
-Build: `node content/worldgen/source/places/sn/snr/bourguiba_mausoleum/models/generate-bourguiba-mausoleum.mjs`. Add `--check` to verify exact regeneration. 12602 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sn/snr/bourguiba_mausoleum/models/generate-bourguiba-mausoleum.mjs`. Add `--check` to verify exact regeneration. 16733 triangles; 6 materials; no embedded photographs.

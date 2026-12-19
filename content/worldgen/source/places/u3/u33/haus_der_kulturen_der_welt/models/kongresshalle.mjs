@@ -5,6 +5,7 @@ import {
   quad,
   tubePath,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   stone: { graph: 'stone_travertine', slot: 'foundation', roughness: 0.88, metallic: 0 },
@@ -168,6 +169,6 @@ function hallExterior(out, level) {
   roof(out, level);
 }
 
-export const buildMaster = (out) => hallExterior(out, 'master');
-export const buildDistrict = (out) => hallExterior(out, 'district');
-export const buildSkyline = (out) => hallExterior(out, 'skyline');
+export const buildMaster = outward((out) => hallExterior(out, 'master'), { open: ['glass'] });
+export const buildDistrict = outward((out) => hallExterior(out, 'district'), { open: ['glass'] });
+export const buildSkyline = outward((out) => hallExterior(out, 'skyline'), { open: ['glass'] });

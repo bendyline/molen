@@ -11,6 +11,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../${file}`, import.meta.url)));
 const frame = read('map-frame.json');
@@ -446,10 +447,10 @@ function build(out, lod) {
   for (const [x, z] of towerCenters) bellTower(out, x, z, lod);
   if (lod > 0) sideDoors(out, lod);
 }
-export const ouroPretoSkyline = (out) => build(out, 0);
-export const ouroPretoDistrict = (out) => build(out, 1);
-export const ouroPretoStreet = (out) => build(out, 2);
-export const ouroPretoCloseup = (out) => build(out, 3);
+export const ouroPretoSkyline = outward((out) => build(out, 0), { grade: -7, maxTriangles: 1000 });
+export const ouroPretoDistrict = outward((out) => build(out, 1), { grade: -7 });
+export const ouroPretoStreet = outward((out) => build(out, 2), { grade: -7 });
+export const ouroPretoCloseup = outward((out) => build(out, 3), { grade: -7 });
 const recipe = 'ouro-preto-sao-francisco-model.mjs';
 const camera = [44, 37, 78];
 const lookAt = [0, 8.7, -4.7];

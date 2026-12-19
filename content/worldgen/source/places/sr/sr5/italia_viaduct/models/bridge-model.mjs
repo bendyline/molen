@@ -5,6 +5,7 @@ import {
   loft,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const surfaces = {
@@ -364,7 +365,7 @@ export function buildItaliaLevel(out, level) {
   approaches(out);
   detailRailings(out, tier);
 }
-export const buildItaliaSkyline = (out) => buildItaliaLevel(out, 'skyline');
-export const buildItaliaDistrict = (out) => buildItaliaLevel(out, 'district');
-export const buildItaliaStreet = (out) => buildItaliaLevel(out, 'street');
-export const buildItaliaCloseup = (out) => buildItaliaLevel(out, 'closeup');
+export const buildItaliaSkyline = outward((out) => buildItaliaLevel(out, 'skyline'), { ground: ['paving'], grade: -5, maxTriangles: 1000 });
+export const buildItaliaDistrict = outward((out) => buildItaliaLevel(out, 'district'), { ground: ['paving'], grade: -5, maxTriangles: 4000 });
+export const buildItaliaStreet = outward((out) => buildItaliaLevel(out, 'street'), { ground: ['paving'], grade: -5 });
+export const buildItaliaCloseup = outward((out) => buildItaliaLevel(out, 'closeup'), { ground: ['paving'], grade: -5 });

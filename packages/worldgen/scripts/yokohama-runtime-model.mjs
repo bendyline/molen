@@ -1,5 +1,6 @@
 /** Reviewed Yokohama exterior and browser levels; original detailed recipe is unchanged. */
 import { beam } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { face, grid, mappedCap, mappedSolid, tri } from './signature-tower-expansion-models.mjs';
 import { box, tube } from './structure-mesh.mjs';
 
@@ -599,8 +600,10 @@ function build(out, name) {
   if (cfg.far) buildFar(target, cfg);
   else buildNative(target, cfg);
 }
-export const buildYokohamaReviewedMaster = (out) => build(out, 'closeup');
-export const buildYokohamaSkyline = (out) => build(out, 'skyline');
-export const buildYokohamaDistrict = (out) => build(out, 'district');
-export const buildYokohamaStreet = (out) => build(out, 'street');
-export const buildYokohamaCloseup = (out) => build(out, 'closeup');
+export const buildYokohamaReviewedMaster = outward((out) => build(out, 'closeup'));
+export const buildYokohamaSkyline = outward((out) => build(out, 'skyline'), { maxTriangles: 1000 });
+export const buildYokohamaDistrict = outward((out) => build(out, 'district'));
+export const buildYokohamaStreet = outward((out) => build(out, 'street'), { maxTriangles: 16000 });
+export const buildYokohamaCloseup = outward((out) => build(out, 'closeup'), {
+  maxTriangles: 64000,
+});

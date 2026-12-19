@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, profile as radialProfile } from './structure-mesh.mjs';
 
 const plan = JSON.parse(
@@ -604,9 +605,9 @@ function build(o, _f, d = 3) {
   hallRoof(o, d);
   portico(o, d);
 }
-export const ashevilleSkyline = (o, f) => build(o, f, 0);
-export const ashevilleDistrict = (o, f) => build(o, f, 1);
-export const ashevilleStreet = (o, f) => build(o, f, 2);
+export const ashevilleSkyline = outward((o, f) => build(o, f, 0));
+export const ashevilleDistrict = outward((o, f) => build(o, f, 1));
+export const ashevilleStreet = outward((o, f) => build(o, f, 2));
 export const ashevilleModel = {
   id: 'asheville_masonic_temple',
   key: 'asheville_masonic_temple',
@@ -615,7 +616,7 @@ export const ashevilleModel = {
   title: 'Asheville Masonic Temple',
   category: 'religious',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief:
     'Complete80BroadwayTemple and intrinsic connected rear hall, full original touching native plans: pressed redbrick/darkgranitebase/pale dressed sash and bands, genuinely recessed west two-story paired Ionic portico/lowerstonebalusters/uppermetalrail, recessed arched closed entry/ownsteps, bracketed front redtile hip roof/chimney, rearhall gable roof and shaped Woodfin parapet/three tall blind thermal recesses. No neighbors/site/interiors/lettering.',

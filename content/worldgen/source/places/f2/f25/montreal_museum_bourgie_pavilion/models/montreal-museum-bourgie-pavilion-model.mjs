@@ -6,6 +6,8 @@ import {
   closed,
   edge,
   face,
+  mix,
+  north,
   opening,
   pairs,
   palette,
@@ -21,6 +23,7 @@ import {
   trimBlock,
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   rough: surface('wall', 'stone_limestone_weathered', 0.96),
@@ -332,7 +335,8 @@ function sidePavilions(out, lod, grade) {
   }
 }
 function roofAndGallery(out, lod, plan, grade) {
-  const outline = plan.footprint;
+  // The corner turret (points 7 to 10) has a roof of its own, so this flat roof stops behind it.
+  const outline = plan.footprint.filter((_, i) => i < 7 || i > 10);
   const roof = 13.98;
   // Keep the two later forms anchored to the full native outline behind the street façade.
   shell(
@@ -413,6 +417,31 @@ function roofAndGallery(out, lod, plan, grade) {
     up,
     c.roof,
   );
+  // The hall's two ends: the strip of front wall between tower and gable, and the gable over the gallery.
+  const shoulder = -7.43;
+  face(
+    out,
+    'rough',
+    [
+      [lf, 10.61, f],
+      [shoulder, 10.61, f],
+      [shoulder, mix(14.1, peak, (shoulder - lf) / (-0.81 - lf)), f],
+      [lf, 14.1, f],
+    ],
+    south,
+    c.stone,
+  );
+  face(
+    out,
+    'rough',
+    [
+      [lf, 14.1, b],
+      [rr, 14.1, b],
+      [-0.81, peak, b],
+    ],
+    north,
+    c.stone,
+  );
   if (lod === 3) {
     for (const x of [-6.4, 3.7]) block(out, 'roof', x, 19.35, -38.0, 2.95, 0.63, 4.29, c.roofWhite);
   }
@@ -441,5 +470,5 @@ export const { model, skyline, district, street, closeup } = pavilion(
     brief:
       'The former Erskine and American Church in rough limestone and warm sandstone, with tall Romanesque bell tower, radial tracery and the attached contemporary marble galleries.',
   },
-  draw,
+  outward(draw, { maxTriangles: [1000, 4000, 16000, 64000] }),
 );

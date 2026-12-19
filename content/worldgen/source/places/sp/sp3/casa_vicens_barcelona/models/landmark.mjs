@@ -17,6 +17,7 @@ import {
   tube,
   tubePath,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   stone: surface('wall', 'stone_limestone_raw', 0.87),
@@ -760,8 +761,8 @@ function build(raw, lod) {
   }
   turrets(out, lod);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0));
+export const buildDistrict = outward((out) => build(out, 1), { maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { maxTriangles: 16000 });
+export const buildCloseup = outward((out) => build(out, 3));
 export const buildMaster = buildCloseup;

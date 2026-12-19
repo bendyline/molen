@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { outward as outwardFaces } from './outward-faces.mjs';
 
 const ref = 'palette:#ffffff';
 const defaultFrame = JSON.parse(
@@ -825,9 +826,15 @@ export function nagoyaCastle(o, frame = defaultFrame, d = 3) {
   stairs(o, d);
   modernAccess(o, frame, d);
 }
-export const nagoyaCastleSkyline = (o, f) => nagoyaCastle(o, f, 0);
-export const nagoyaCastleDistrict = (o, f) => nagoyaCastle(o, f, 1);
-export const nagoyaCastleStreet = (o, f) => nagoyaCastle(o, f, 2);
+export const nagoyaCastleSkyline = outwardFaces((o, f) => nagoyaCastle(o, f, 0), {
+  grade: -10,
+  maxTriangles: 1000,
+});
+export const nagoyaCastleDistrict = outwardFaces((o, f) => nagoyaCastle(o, f, 1), {
+  grade: -10,
+  maxTriangles: 4000,
+});
+export const nagoyaCastleStreet = outwardFaces((o, f) => nagoyaCastle(o, f, 2), { grade: -10 });
 const surfaces = {
   plaster: { slot: 'wall', graph: 'plaster_lime', roughness: 0.96, metallic: 0 },
   stone: { slot: 'foundation', graph: 'stone_limestone', roughness: 0.98, metallic: 0 },
@@ -858,7 +865,7 @@ export const nagoyaCastleModel = {
     { name: 'stone-moat', position: [-36, -1, -48], lookAt: [-6, 10, -6] },
     { name: 'overhead', position: [60, 112, 105], lookAt: [4, 7, 23] },
   ],
-  build: nagoyaCastle,
+  build: outwardFaces(nagoyaCastle, { grade: -10, maxTriangles: 64000, dropUnseen: true }),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

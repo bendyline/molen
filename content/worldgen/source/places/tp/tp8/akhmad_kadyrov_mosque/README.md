@@ -15,7 +15,7 @@ Six existing shared 256² sandstone, marble, continuous sandstone, standing-seam
 
 ## Model and axes
 
-28,066 triangles; 84,198 vertices; 7 material groups; 3,372,192 bytes. Native bounds: -50.360, -1.767, -31.815 to 50.570, 59.684, 31.774. Source hash: `sha256:a685e941e6fadc475b875a7814c96c1772002d652d412a0fe7c4f604c6df8db5`.
+30,847 triangles; 92,541 vertices; 7 material groups; 3,705,912 bytes. Native bounds: -50.360, -1.767, -31.815 to 50.570, 59.684, 31.774. Source hash: `sha256:209f87be708fcfa24259750b9472ec633f026bf93775cf81c37c3fa7c127b74b`.
 
 {"x":"NNE open court and gate","y":"up","z":"ESE side porch"}
 

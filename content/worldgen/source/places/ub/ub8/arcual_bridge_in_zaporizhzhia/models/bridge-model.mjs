@@ -5,6 +5,7 @@ import {
   beamPath,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const surfaces = {
@@ -482,8 +483,8 @@ export function buildArcualLevel(out, level) {
   footway(out, d);
   furniture(out, d);
 }
-export const buildSkyline = (out) => buildArcualLevel(out, 'skyline');
-export const buildDistrict = (out) => buildArcualLevel(out, 'district');
-export const buildStreet = (out) => buildArcualLevel(out, 'street');
-export const buildCloseup = (out) => buildArcualLevel(out, 'closeup');
-export const buildMaster = (out) => buildArcualLevel(out, 'master');
+export const buildSkyline = outward((out) => buildArcualLevel(out, 'skyline'), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => buildArcualLevel(out, 'district'));
+export const buildStreet = outward((out) => buildArcualLevel(out, 'street'));
+export const buildCloseup = outward((out) => buildArcualLevel(out, 'closeup'));
+export const buildMaster = outward((out) => buildArcualLevel(out, 'master'));

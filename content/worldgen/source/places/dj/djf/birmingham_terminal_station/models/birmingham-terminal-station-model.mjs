@@ -12,6 +12,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const plan = JSON.parse(readFileSync(new URL('../plan-controls.json', import.meta.url)));
 const frame = JSON.parse(readFileSync(new URL('../map-frame.json', import.meta.url)));
@@ -1028,7 +1029,7 @@ function simplifiedTower(out, x, z) {
   );
 }
 
-export function terminalSkyline(out) {
+export const terminalSkyline = outward(function terminalSkyline(out) {
   const wings = [
     [-130.39, -62.82, -19.8, 0.83, 6.45, 1.45],
     [-130.39, -113.03, 0.83, 11.36, 6.45, 1.45],
@@ -1070,10 +1071,10 @@ export function terminalSkyline(out) {
   facadeCanopy(out, -39, 39, 20.44, 0);
   subwayAndPlaza(out, 0);
   trainShed(out, 0);
-}
-export const terminalDistrict = (out) => build(out, 1);
-export const terminalStreet = (out) => build(out, 2);
-export const terminalCloseup = (out) => build(out, 3);
+}, { grade: -3, maxTriangles: 1000 });
+export const terminalDistrict = outward((out) => build(out, 1), { grade: -3, maxTriangles: 4000 });
+export const terminalStreet = outward((out) => build(out, 2), { grade: -3, maxTriangles: 16000 });
+export const terminalCloseup = outward((out) => build(out, 3), { grade: -3 });
 const recipe = 'birmingham-terminal-station-model.mjs';
 const camera = [128, 82, 211],
   lookAt = [-8, 11, -21];

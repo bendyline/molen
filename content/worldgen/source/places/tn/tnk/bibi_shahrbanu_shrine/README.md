@@ -12,4 +12,4 @@ The original elevation field captures the broader rock slope. The historic enclo
 
 The cleared panorama was photographed in 2004. The principal dome’s mapped roof extents are current. The model simplifies its finish, smaller stone vaults and service enclosures. Sacred interiors and hillside approaches outside the shrine are omitted.
 
-Build: `node content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/models/generate-bibi-shahrbanu-shrine.mjs`. Add `--check` to verify exact regeneration. 7584 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tn/tnk/bibi_shahrbanu_shrine/models/generate-bibi-shahrbanu-shrine.mjs`. Add `--check` to verify exact regeneration. 7852 triangles; 8 materials; no embedded photographs.

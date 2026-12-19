@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-    "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d"
+    "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce"
   },
-  "sourceHash": "sha256:5c947d0948834b645d686c2bbd7ab3298d7ef6f4db42e17db7d19cc759772e14",
-  "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:a46beb4f4c7d47f96a15417e38a02bdec326b3d021b5bf78a3e636e2fc2aae70",
+  "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:12e9a49d0534b701f88ce4ba85e2566f7ca836a3cb7897ca9984aaae115e0d2a",
-      "bytes": 81308,
-      "gzipBytes": 20927,
-      "triangles": 934,
-      "cpuBytes": 74004,
-      "gpuBytes": 74004,
+      "hash": "sha256:28de73015fc061ed04388e53f6f6176065b48b27db42f8a02772fb6fa05694b4",
+      "bytes": 86608,
+      "gzipBytes": 22397,
+      "triangles": 1000,
+      "cpuBytes": 79300,
+      "gpuBytes": 79300,
       "errorMeters": 1.14,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:ae27f5c88931a5396f5edcd5069963388d67cd1e728eb4bb25e97456bc8d8147",
-      "bytes": 195512,
-      "gzipBytes": 48606,
-      "triangles": 2304,
-      "cpuBytes": 188172,
-      "gpuBytes": 188172,
+      "hash": "sha256:895f5c88d1c7e334bbd0dcabb33fdb77da8a2ed4bb3a03dd8d7afc85a4c87f27",
+      "bytes": 275748,
+      "gzipBytes": 67465,
+      "triangles": 3345,
+      "cpuBytes": 268400,
+      "gpuBytes": 268400,
       "errorMeters": 0.52,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:bbee3bfe3913eca0f74b861b8ce7fffe966ca8cdf03d9980ec057dfb52cc631b",
-      "bytes": 307960,
-      "gzipBytes": 76702,
-      "triangles": 3728,
-      "cpuBytes": 300612,
-      "gpuBytes": 300612,
+      "hash": "sha256:410fce20f9e6c1c250cd46567ea2d6c56c1c9267694954a79745c24bcf7c7e22",
+      "bytes": 427476,
+      "gzipBytes": 108646,
+      "triangles": 5279,
+      "cpuBytes": 420116,
+      "gpuBytes": 420116,
       "errorMeters": 0.16,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:a968c3172eee29b5ed562c1ce79b3a184804e3cb59ef9028a36a376ada496f9e",
-      "bytes": 384764,
-      "gzipBytes": 97950,
-      "triangles": 4720,
-      "cpuBytes": 377412,
-      "gpuBytes": 377412,
+      "hash": "sha256:096111c1a0903cadb4765461ff4a64973dee3ab654882f6db966a9cd0db16ed0",
+      "bytes": 546380,
+      "gzipBytes": 143377,
+      "triangles": 6820,
+      "cpuBytes": 539016,
+      "gpuBytes": 539016,
       "errorMeters": 0.05,
       "drawCalls": 6
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:1a5f7fe5795a311521d1c5dad1a0df22eac966636333b185f8282e371278bca3",
+      "hash": "sha256:ba820b8ff76903ce47acfb0e8bedbdaee615b3dd24fc88754fe3f2274bd6dc4e",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-        "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-        "lodHash": "sha256:a968c3172eee29b5ed562c1ce79b3a184804e3cb59ef9028a36a376ada496f9e",
+        "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+        "lodHash": "sha256:096111c1a0903cadb4765461ff4a64973dee3ab654882f6db966a9cd0db16ed0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 43730,
+        "triangles": 45830,
         "groundY": -43,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/terrain-review.terrain.json",
@@ -151,22 +158,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:96e48306b2f3f5fd931a8a5af8f8f0be7888d0365927533fe5e3a0eabe76843c",
+      "hash": "sha256:9f361a58c36810c0730fbab1e9abd5d80c815f2c42952405d325f9acc1fc333b",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-        "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-        "lodHash": "sha256:a968c3172eee29b5ed562c1ce79b3a184804e3cb59ef9028a36a376ada496f9e",
+        "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+        "lodHash": "sha256:096111c1a0903cadb4765461ff4a64973dee3ab654882f6db966a9cd0db16ed0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43730,
+        "triangles": 45830,
         "groundY": -43,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/terrain-review.terrain.json",
@@ -203,22 +210,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:9de7fa3837576f9231f664bfc3cc2e494db6913e8cc76549a7244a549b93f8c0",
+      "hash": "sha256:0f76d202b48212aaa00b5e2d891eb523913e483d15364474138af9908e60ae64",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-        "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-        "lodHash": "sha256:a968c3172eee29b5ed562c1ce79b3a184804e3cb59ef9028a36a376ada496f9e",
+        "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+        "lodHash": "sha256:096111c1a0903cadb4765461ff4a64973dee3ab654882f6db966a9cd0db16ed0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 43730,
+        "triangles": 45830,
         "groundY": -43,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/terrain-review.terrain.json",
@@ -255,22 +262,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:7ceabb774c27897d5a62a57b87492d1e4847eb93e076a4247c8ea35704bc59e7",
+      "hash": "sha256:1c973c43ed84650aa323e470defb83f10ea9df740a7dce1334a0d823f0b6183d",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-        "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-        "lodHash": "sha256:a968c3172eee29b5ed562c1ce79b3a184804e3cb59ef9028a36a376ada496f9e",
+        "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+        "lodHash": "sha256:096111c1a0903cadb4765461ff4a64973dee3ab654882f6db966a9cd0db16ed0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43730,
+        "triangles": 45830,
         "groundY": -43,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/terrain-review.terrain.json",
@@ -307,22 +314,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:8a49ad6ae9d2af5343f2262fde44e456e7a962fe22d023f41aa03b45bc52c44b",
+      "hash": "sha256:b93565073f338c655e6b28489c946aaa747986248dea9b41b5a95b5dcbd59911",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-        "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-        "lodHash": "sha256:ae27f5c88931a5396f5edcd5069963388d67cd1e728eb4bb25e97456bc8d8147",
+        "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+        "lodHash": "sha256:895f5c88d1c7e334bbd0dcabb33fdb77da8a2ed4bb3a03dd8d7afc85a4c87f27",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41314,
+        "triangles": 42355,
         "groundY": -43,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/terrain-review.terrain.json",
@@ -359,22 +366,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:7491f5e45786475abacec54297949461b1b42eac8e77381acbe6f922e3f175d8",
+      "hash": "sha256:753a27e0032eac432c1c20dfe5de675a924fa828cfee03df610188cd6b585f32",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-        "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-        "lodHash": "sha256:ae27f5c88931a5396f5edcd5069963388d67cd1e728eb4bb25e97456bc8d8147",
+        "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+        "lodHash": "sha256:895f5c88d1c7e334bbd0dcabb33fdb77da8a2ed4bb3a03dd8d7afc85a4c87f27",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41314,
+        "triangles": 42355,
         "groundY": -43,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/terrain-review.terrain.json",
@@ -411,22 +418,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:4bbba87841d95913d669fe31b9454bf8d82e426484d6d5016d7455e1004900e4",
+      "hash": "sha256:77ac0ffa2bf5f1ab01de692d93d59275525a76e70e96b54ac968cf00960b6e8a",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-        "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-        "lodHash": "sha256:ae27f5c88931a5396f5edcd5069963388d67cd1e728eb4bb25e97456bc8d8147",
+        "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+        "lodHash": "sha256:895f5c88d1c7e334bbd0dcabb33fdb77da8a2ed4bb3a03dd8d7afc85a4c87f27",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41314,
+        "triangles": 42355,
         "groundY": -43,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/terrain-review.terrain.json",
@@ -463,22 +470,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:a61e44cce5df7c6bc65fc6b6a46add76c6d3bab9d7e633234a7650a5469bede9",
+      "hash": "sha256:c78510d3821c20b47ef702066439719290225c8fc180b539d5cbcd74346b7dcd",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-        "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-        "lodHash": "sha256:ae27f5c88931a5396f5edcd5069963388d67cd1e728eb4bb25e97456bc8d8147",
+        "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+        "lodHash": "sha256:895f5c88d1c7e334bbd0dcabb33fdb77da8a2ed4bb3a03dd8d7afc85a4c87f27",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41314,
+        "triangles": 42355,
         "groundY": -43,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/terrain-review.terrain.json",
@@ -515,22 +522,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:c9015a6491189c7468531f30d5a4a042037c61f5d3b2942c04f85a6f6b320992",
+      "hash": "sha256:a4c080f202f06c39fdf3aa968afba5c20d752c219002114df6f3d1293b240724",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-        "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-        "lodHash": "sha256:12e9a49d0534b701f88ce4ba85e2566f7ca836a3cb7897ca9984aaae115e0d2a",
+        "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+        "lodHash": "sha256:28de73015fc061ed04388e53f6f6176065b48b27db42f8a02772fb6fa05694b4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39944,
+        "triangles": 40010,
         "groundY": -43,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/terrain-review.terrain.json",
@@ -567,22 +574,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:8968a890a5fb9e6dc2fe74a3b3df246004081d03a554b4f1a004072470ca4daf",
+      "hash": "sha256:eff082cf7091e8a8a3c7444d84df0c16f1830c18cd77ea26602400308de227d6",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-        "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-        "lodHash": "sha256:12e9a49d0534b701f88ce4ba85e2566f7ca836a3cb7897ca9984aaae115e0d2a",
+        "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+        "lodHash": "sha256:28de73015fc061ed04388e53f6f6176065b48b27db42f8a02772fb6fa05694b4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39944,
+        "triangles": 40010,
         "groundY": -43,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/terrain-review.terrain.json",
@@ -619,22 +626,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:301830b91138366272c25dcea77877792e196b653c4af8e5f917e4d3cd1ad507",
+      "hash": "sha256:7541e014c66a2a9d715ed0002740adcb5d19cdcb602da2e431ef9f241e09cc47",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-        "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-        "lodHash": "sha256:12e9a49d0534b701f88ce4ba85e2566f7ca836a3cb7897ca9984aaae115e0d2a",
+        "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+        "lodHash": "sha256:28de73015fc061ed04388e53f6f6176065b48b27db42f8a02772fb6fa05694b4",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39944,
+        "triangles": 40010,
         "groundY": -43,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/terrain-review.terrain.json",
@@ -671,22 +678,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:368d0ba26aec8772e0ef37f07c4155ca7305441f96f431298068cb13ba6f9c6c",
+      "hash": "sha256:2d4a70bf9c23d30370cfdc6ee28af547b5650784cbaf42b8c126b152356237f2",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-        "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-        "lodHash": "sha256:12e9a49d0534b701f88ce4ba85e2566f7ca836a3cb7897ca9984aaae115e0d2a",
+        "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+        "lodHash": "sha256:28de73015fc061ed04388e53f6f6176065b48b27db42f8a02772fb6fa05694b4",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39944,
+        "triangles": 40010,
         "groundY": -43,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/terrain-review.terrain.json",
@@ -723,22 +730,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:adcf3d1b3ca5a23a420c16da9ae8123bebfcfd06dd559dbab7188abca4d2a312",
+      "hash": "sha256:8c866a7f79b526ce0eaf300f62c4b898af301975beb0f4449e6bcbe7f45cff99",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-        "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-        "lodHash": "sha256:12e9a49d0534b701f88ce4ba85e2566f7ca836a3cb7897ca9984aaae115e0d2a",
+        "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+        "lodHash": "sha256:28de73015fc061ed04388e53f6f6176065b48b27db42f8a02772fb6fa05694b4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33704,
+        "triangles": 33770,
         "groundY": -43,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/terrain-review.terrain.json",
@@ -775,22 +782,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/church-from-largo-do-coimbra.png",
-      "hash": "sha256:d1de6603260226ecf77d1f6e521b61669fe6505f1065dee34929164dd2f4063c",
+      "hash": "sha256:8f9f63010b5158efc8c90c0df5f9b11637a1d808a268fc2ae4fb4577e358dc78",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-        "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-        "lodHash": "sha256:a968c3172eee29b5ed562c1ce79b3a184804e3cb59ef9028a36a376ada496f9e",
+        "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+        "lodHash": "sha256:096111c1a0903cadb4765461ff4a64973dee3ab654882f6db966a9cd0db16ed0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43730,
+        "triangles": 45830,
         "groundY": -43,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/terrain-review.terrain.json",
@@ -827,22 +834,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rococo-portal-and-belfries.png",
-      "hash": "sha256:adb5e39ff67b96b04ccd9e97a3f037131623c35b6ce46efd225e0bc7462b0b50",
+      "hash": "sha256:bf6392c833530fd5a86ef098fcbe1396d4a107f5ee952850af483b5aac739b07",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-        "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-        "lodHash": "sha256:a968c3172eee29b5ed562c1ce79b3a184804e3cb59ef9028a36a376ada496f9e",
+        "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+        "lodHash": "sha256:096111c1a0903cadb4765461ff4a64973dee3ab654882f6db966a9cd0db16ed0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43730,
+        "triangles": 45830,
         "groundY": -43,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/terrain-review.terrain.json",
@@ -879,22 +886,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/original-slope-and-side-openings.png",
-      "hash": "sha256:9e5d8180baa5c5b4d886ce7be9b28cd2a9a71b9038e7421b409206c9ccb03d65",
+      "hash": "sha256:7155e65a6e6e75b85353bb37520d9f8dd4ed734d6c25d2c96deed8e987c0cff0",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-        "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-        "lodHash": "sha256:a968c3172eee29b5ed562c1ce79b3a184804e3cb59ef9028a36a376ada496f9e",
+        "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+        "lodHash": "sha256:096111c1a0903cadb4765461ff4a64973dee3ab654882f6db966a9cd0db16ed0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43730,
+        "triangles": 45830,
         "groundY": -43,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/terrain-review.terrain.json",
@@ -931,22 +938,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/twin-towers-and-tiled-hip-roofs.png",
-      "hash": "sha256:fe1598cf7ba22439e6f8e9e087511b04b0e08f53d70655f2a31a96b78148beb7",
+      "hash": "sha256:eb333edfff1bdfeefbf9190a336a3b7450cb0be7c0f95408ebf6b79518c3898d",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-        "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-        "lodHash": "sha256:a968c3172eee29b5ed562c1ce79b3a184804e3cb59ef9028a36a376ada496f9e",
+        "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+        "lodHash": "sha256:096111c1a0903cadb4765461ff4a64973dee3ab654882f6db966a9cd0db16ed0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43730,
+        "triangles": 45830,
         "groundY": -43,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/terrain-review.terrain.json",
@@ -983,22 +990,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/ouro-preto-skyline.png",
-      "hash": "sha256:4b9ec57b74e32c96081cc1525ecabb6330202e977762da52224ffbf984e22be1",
+      "hash": "sha256:6b4c074053de3e81037ea4689c7628526e6f2c400d718d39d77192deb2abc6e9",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-        "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-        "lodHash": "sha256:12e9a49d0534b701f88ce4ba85e2566f7ca836a3cb7897ca9984aaae115e0d2a",
+        "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+        "lodHash": "sha256:28de73015fc061ed04388e53f6f6176065b48b27db42f8a02772fb6fa05694b4",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39944,
+        "triangles": 40010,
         "groundY": -43,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/terrain-review.terrain.json",
@@ -1035,22 +1042,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/ouro-preto-district.png",
-      "hash": "sha256:9759b98de18fda42689562e91d323ad23d16317e48cbe46fc0eae5c346d9e88e",
+      "hash": "sha256:f675eb453923e5bfb16cf4148778243bff95bc3c2ce1e8ef16f946b04bf5a82a",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-        "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-        "lodHash": "sha256:ae27f5c88931a5396f5edcd5069963388d67cd1e728eb4bb25e97456bc8d8147",
+        "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+        "lodHash": "sha256:895f5c88d1c7e334bbd0dcabb33fdb77da8a2ed4bb3a03dd8d7afc85a4c87f27",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41314,
+        "triangles": 42355,
         "groundY": -43,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/terrain-review.terrain.json",
@@ -1087,22 +1094,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/ouro-preto-street.png",
-      "hash": "sha256:41bd7a73927843e8c7aeda2772c50af11ed18ab4fbacfcc32dd07004e56a9a09",
+      "hash": "sha256:5cee1c98ec3354c0fff19f02969f7e839e9230c8383cb782d453811d4e36f2c8",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-        "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-        "lodHash": "sha256:bbee3bfe3913eca0f74b861b8ce7fffe966ca8cdf03d9980ec057dfb52cc631b",
+        "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+        "lodHash": "sha256:410fce20f9e6c1c250cd46567ea2d6c56c1c9267694954a79745c24bcf7c7e22",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42738,
+        "triangles": 44289,
         "groundY": -43,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/terrain-review.terrain.json",
@@ -1139,22 +1146,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/ouro-preto-closeup.png",
-      "hash": "sha256:d1de6603260226ecf77d1f6e521b61669fe6505f1065dee34929164dd2f4063c",
+      "hash": "sha256:8f9f63010b5158efc8c90c0df5f9b11637a1d808a268fc2ae4fb4577e358dc78",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-        "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-        "lodHash": "sha256:a968c3172eee29b5ed562c1ce79b3a184804e3cb59ef9028a36a376ada496f9e",
+        "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+        "lodHash": "sha256:096111c1a0903cadb4765461ff4a64973dee3ab654882f6db966a9cd0db16ed0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43730,
+        "triangles": 45830,
         "groundY": -43,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/terrain-review.terrain.json",
@@ -1191,22 +1198,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:ed5e86db4715db7ec7837cf15633b7a5e9e89a1fcbc894defdb84983c4a320c3",
+      "hash": "sha256:05479db93c76f614b2f43d48b2a8b9488309d1b4d6476b4538ff27e8686e3fb6",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-        "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-        "lodHash": "sha256:12e9a49d0534b701f88ce4ba85e2566f7ca836a3cb7897ca9984aaae115e0d2a",
+        "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+        "lodHash": "sha256:28de73015fc061ed04388e53f6f6176065b48b27db42f8a02772fb6fa05694b4",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39944,
+        "triangles": 40010,
         "groundY": -43,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/terrain-review.terrain.json",
@@ -1243,22 +1250,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:7491f5e45786475abacec54297949461b1b42eac8e77381acbe6f922e3f175d8",
+      "hash": "sha256:753a27e0032eac432c1c20dfe5de675a924fa828cfee03df610188cd6b585f32",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-        "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-        "lodHash": "sha256:ae27f5c88931a5396f5edcd5069963388d67cd1e728eb4bb25e97456bc8d8147",
+        "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+        "lodHash": "sha256:895f5c88d1c7e334bbd0dcabb33fdb77da8a2ed4bb3a03dd8d7afc85a4c87f27",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41314,
+        "triangles": 42355,
         "groundY": -43,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/terrain-review.terrain.json",
@@ -1295,22 +1302,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:9769471239ebfb1483d6e2f0e668b3252eb14becd8197621de966571a55d16ee",
+      "hash": "sha256:edf026e583e43554bbc33d8288b772de1c5d760933f8a4a6af57e35e9ad68ceb",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-        "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-        "lodHash": "sha256:bbee3bfe3913eca0f74b861b8ce7fffe966ca8cdf03d9980ec057dfb52cc631b",
+        "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+        "lodHash": "sha256:410fce20f9e6c1c250cd46567ea2d6c56c1c9267694954a79745c24bcf7c7e22",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42738,
+        "triangles": 44289,
         "groundY": -43,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/terrain-review.terrain.json",
@@ -1347,22 +1354,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:77150d2b6e60a8ad28d14ae96f5cce19a068b6c79c4c9e8d9f320b3b5945434a",
+      "hash": "sha256:40d69ab84a050b0cc98b4ce14acad278c8afbe0e4bb63f353cf788c72c6d70bb",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_saint_francis_of_assisi_ouro_preto",
-        "runtimeHash": "sha256:5f8edf9bcc7c6c40d905c24b609d3ab3b4bc25c712c1ec56e401f38175c6983d",
-        "lodHash": "sha256:a968c3172eee29b5ed562c1ce79b3a184804e3cb59ef9028a36a376ada496f9e",
+        "runtimeHash": "sha256:65ab3b23031187cbe674fc226e2ee876b5957f1d0a94f6a2cb7277fec1ef0fce",
+        "lodHash": "sha256:096111c1a0903cadb4765461ff4a64973dee3ab654882f6db966a9cd0db16ed0",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43730,
+        "triangles": 45830,
         "groundY": -43,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_saint_francis_of_assisi_ouro_preto/terrain-review.terrain.json",
@@ -1399,7 +1406,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": -0.45,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

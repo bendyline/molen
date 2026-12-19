@@ -14,7 +14,7 @@ Specific existing Stadion Maksimir with four separate native blue stands: tall t
 
 ## Model and axes
 
-60,728 triangles; 182,184 vertices; 5 material groups; 7,290,788 bytes. Native bounds: -128.523, -3.119, -138.252 to 115.594, 55.013, 123.182. Source hash: `sha256:b06ee9e7c0f23985127789e8089bb14faf648f6a43138c0b6635cbaecd8dfb93`.
+61,016 triangles; 183,048 vertices; 5 material groups; 7,325,348 bytes. Native bounds: -128.523, -3.119, -138.252 to 115.594, 55.013, 123.182. Source hash: `sha256:9eaf672cdb2bc0023184a4bbc6a5c57e7ccbb7191a4253ed9503d1d81ea749d8`.
 
 {"x":"east","y":"up","z":"south"}
 

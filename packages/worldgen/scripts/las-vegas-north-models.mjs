@@ -2,6 +2,7 @@
 import earcut from 'earcut';
 import { beam, beamPath, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
 import { block, color, curvedSlab, pavilion, ringTower } from './las-vegas-geometry.mjs';
+import { outward } from './outward-faces.mjs';
 import { quad } from './structure-mesh.mjs';
 
 const east = Math.PI / 2;
@@ -3641,7 +3642,7 @@ export const northModels = [
     streetCamera: { position: [128, 19, 350], lookAt: [-23, 19, 238], fov: 52 },
     limitations:
       'Representative façade, roof details and column casing. The Cloud uses the inventoried outline and published slopes. Public footways and bridges remain native.',
-    build: fashionShow,
+    build: outward(fashionShow),
   },
   {
     id: 'resorts_world_las_vegas',

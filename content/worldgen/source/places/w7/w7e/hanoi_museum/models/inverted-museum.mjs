@@ -9,6 +9,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: { graph: 'concrete_plain', slot: 'wall', roughness: 0.85, metallic: 0 },
@@ -319,6 +320,6 @@ function museum(out, tier) {
   upperRoof(out, tier);
   site(out, tier);
 }
-export const buildMaster = (out) => museum(out, 'master');
-export const buildDistrict = (out) => museum(out, 'district');
-export const buildSkyline = (out) => museum(out, 'skyline');
+export const buildMaster = outward((out) => museum(out, 'master'), { grade: -3 });
+export const buildDistrict = outward((out) => museum(out, 'district'), { grade: -3 });
+export const buildSkyline = outward((out) => museum(out, 'skyline'), { grade: -3 });

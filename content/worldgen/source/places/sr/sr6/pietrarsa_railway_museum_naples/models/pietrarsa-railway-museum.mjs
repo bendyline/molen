@@ -4,6 +4,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   ochre: { graph: 'plaster_lime', slot: 'wall', roughness: 0.82, metallic: 0 },
@@ -62,7 +63,8 @@ function retaining(out) {
     [-105, 47],
     [-115, 31],
   ];
-  const ring = (key, offset) => land.map(([x, z]) => [x * offset, key, z * offset]);
+  // The quay's plan runs clockwise seen from above; a loft wants its rings the other way round.
+  const ring = (key, offset) => land.map(([x, z]) => [x * offset, key, z * offset]).reverse();
   loft(out, 'seawall', [ring(0, 1), ring(2.3, 1), ring(grade, 1)], sea, { cap: false });
   loft(out, 'paving', [ring(2.3, 0.992), ring(grade, 0.998)], yard);
   for (let i = 3; i < 8; i++) {
@@ -185,6 +187,6 @@ function build(out, level) {
     boxAt(out, 'stone', x, grade, 38, x + 2.15, grade + 0.75, 40.35, coping);
   }
 }
-export const buildMaster = (out) => build(out, 'master');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildSkyline = (out) => build(out, 'skyline');
+export const buildMaster = outward((out) => build(out, 'master'));
+export const buildDistrict = outward((out) => build(out, 'district'));
+export const buildSkyline = outward((out) => build(out, 'skyline'));

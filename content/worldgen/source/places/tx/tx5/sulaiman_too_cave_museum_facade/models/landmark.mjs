@@ -8,6 +8,7 @@ import {
   panel,
   surface,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   shell: surface('wall', 'concrete_plain', 0.92),
@@ -466,8 +467,8 @@ function build(out, lod) {
   sign(mesh, lod);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -3, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -3 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -3 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -3 });
 export const buildMaster = buildCloseup;

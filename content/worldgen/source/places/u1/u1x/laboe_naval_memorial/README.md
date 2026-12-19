@@ -16,7 +16,7 @@ Source facts and measured references are recorded in spec.json. References: [1](
 
 Geometry is authored in `packages/worldgen/scripts/laboe-memorial-model.mjs`. Shared material graphs with metric repeat UV0 and original vertex tints; GLB PBR fallback remains self-contained. No per-model texture duplication. No third-party mesh or photograph is embedded.
 
-47,862 triangles; 95,722 vertices; 7 material groups; 4,024,500 source bytes. Source hash: `sha256:0c4c7dbf292dc6727cd83a0c10a27bc90223d80b5b5c36f750e4dc59511559ac`. Geometry validation checks finite Float32 coordinates, indices, triangle area and winding before export.
+47,918 triangles; 95,858 vertices; 7 material groups; 4,030,068 source bytes. Source hash: `sha256:c9f4e95eb98c8958115aa39d4a929bf13f54bdca277aa56fb4c0ca1366ef8dca`. Geometry validation checks finite Float32 coordinates, indices, triangle area and winding before export.
 
 Regenerate with `node packages/worldgen/scripts/generate-heritage-towers.mjs laboe_naval_memorial`; add `--check` for reproducibility. The generator refuses to overwrite a master whose hash differs from source.json. Import uses `--no-optimize` to preserve facade recesses.
 

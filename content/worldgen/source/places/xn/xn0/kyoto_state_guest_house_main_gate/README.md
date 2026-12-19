@@ -12,4 +12,4 @@ Represents the formal outer view of the publicly photographed gate and its immed
 
 Rafter profile, rear joinery, wall apron courses and measured heights are representative estimates.
 
-Build: `node content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/models/generate-kyoto-state-guest-house-main-gate.mjs`. Add `--check` to verify exact regeneration. 6182 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/xn/xn0/kyoto_state_guest_house_main_gate/models/generate-kyoto-state-guest-house-main-gate.mjs`. Add `--check` to verify exact regeneration. 6294 triangles; 6 materials; no embedded photographs.

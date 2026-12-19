@@ -16,6 +16,7 @@ import {
   surface,
   trimBlock,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   stone: surface('foundation', 'stone_ashlar'),
@@ -291,7 +292,7 @@ const palace = pavilion(
       { name: 'east-wing-and-flat-roof', position: [130, 61, -44], lookAt: [21, 8, 2] },
     ],
   },
-  draw,
+  outward(draw, { grade: -2, maxTriangles: [1000, 4000, 16000, 64000] }),
 );
 export const { skyline, district, street, closeup } = palace;
 export const model = { ...palace.model, category: 'palace' };

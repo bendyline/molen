@@ -17,7 +17,7 @@ Four existing shared256² ashlar,sandstone,painted-metal and wood graphs;five me
 
 ## Model and axes
 
-10,266 triangles; 30,798 vertices; 5 material groups; 1,235,220 bytes. Native bounds: -29.720, -5.015, -25.951 to 29.470, 29.562, 26.670. Source hash: `sha256:f366b1b2cd5a25d82957760f10e6c34970f1640ac22bc294f7b80843203e4f56`.
+10,797 triangles; 32,391 vertices; 5 material groups; 1,298,940 bytes. Native bounds: -29.720, -5.015, -25.951 to 29.470, 29.562, 26.670. Source hash: `sha256:d33d9b867f8a1e30d860c855f67e1ec7a61b23fae8e27f7f373102da4b2b7de1`.
 
 {"x":"southeast prayer hall,opposite northwest ranges","y":"up","z":"southwest pilastered enclosure/garden approach,opposite northeast Jawliyah annex"}
 

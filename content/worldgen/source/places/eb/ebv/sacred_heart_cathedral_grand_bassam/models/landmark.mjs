@@ -6,6 +6,7 @@ import {
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const require = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -749,8 +750,8 @@ function church(out, stage) {
   tower(out, stage);
 }
 
-export const buildSkyline = (out) => church(out, 0);
-export const buildDistrict = (out) => church(out, 1);
-export const buildStreet = (out) => church(out, 2);
-export const buildCloseup = (out) => church(out, 3);
+export const buildSkyline = outward((out) => church(out, 0));
+export const buildDistrict = outward((out) => church(out, 1));
+export const buildStreet = outward((out) => church(out, 2));
+export const buildCloseup = outward((out) => church(out, 3));
 export const buildMaster = buildCloseup;

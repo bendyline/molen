@@ -16,4 +16,4 @@ The official5m DTM has published±5m accuracy at90% confidence; rear ground and 
 
 Placement preview only; generic-footprint replacement disabled. Photographic pixels are not redistributed and no physical-device performance or survey accuracy is claimed.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=flagstaff_house_hong_kong`. Add `--check` to verify exact regeneration. 22783 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=flagstaff_house_hong_kong`. Add `--check` to verify exact regeneration. 22813 triangles; 5 materials; no embedded photographs.

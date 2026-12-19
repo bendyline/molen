@@ -9,6 +9,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const p = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
 export const surfaces = {
@@ -400,10 +401,10 @@ export function buildRefinery(out, _frame, lod = 3) {
   B(o, 'trim', 1.5, 20.7, 0.8, 0.7, 0.25, 18.3);
   partEvidence.push({ id: 'five-and-eight-bay-firewall', triangles: triangles - firewall });
 }
-export const refinerySkyline = (o) => buildRefinery(o, null, 0),
-  refineryDistrict = (o) => buildRefinery(o, null, 1),
-  refineryStreet = (o) => buildRefinery(o, null, 2),
-  refineryCloseup = (o) => buildRefinery(o, null, 3);
+export const refinerySkyline = outward((o) => buildRefinery(o, null, 0), { grade: -2 }),
+  refineryDistrict = outward((o) => buildRefinery(o, null, 1), { grade: -2 }),
+  refineryStreet = outward((o) => buildRefinery(o, null, 2), { grade: -2 }),
+  refineryCloseup = outward((o) => buildRefinery(o, null, 3), { grade: -2 });
 const outlines = p.parts.filter((a) => !a.metal).map((a) => rect(a.x, a.z, a.w, a.d)),
   look = [-10, 13, 0];
 export const refineryModel = {
@@ -415,7 +416,7 @@ export const refineryModel = {
   recipe: 'refinery-model.mjs',
   progressLedger: 'qualla-002.PROGRESS.md',
   surfaces,
-  build: buildRefinery,
+  build: outward(buildRefinery, { grade: -2 }),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'historical-proposal',

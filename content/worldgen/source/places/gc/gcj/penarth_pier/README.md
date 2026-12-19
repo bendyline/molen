@@ -18,4 +18,4 @@ Independent1m Welsh DTM is unchanged; source interpolation under roof/deck is no
 
 No lost seaward wooden theatre, neighboring apartments/baths/promende buildings, separate K6 kiosk, beach/sea/boats, people/temporary signs/flags/string lights, loose furniture or interiors. Clock marks are original simplified glyphs without copied brand text. No source pixels embedded.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=penarth_pier`. Add `--check` to verify exact regeneration. 63574 triangles; 7 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=penarth_pier`. Add `--check` to verify exact regeneration. 64709 triangles; 7 materials; no embedded photographs.

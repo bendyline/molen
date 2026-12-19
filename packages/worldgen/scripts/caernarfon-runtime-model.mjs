@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { normalFor } from './authored-structure-mesh.mjs';
 import { buildCaernarfonRuntime } from './caernarfon-castle-model.mjs';
+import { outward } from './outward-faces.mjs';
 
 const grade = JSON.parse(
     readFileSync(
@@ -61,8 +62,17 @@ function reviewed(o, level) {
     level,
   );
 }
-export const buildCaernarfonReviewedMaster = (o) => reviewed(o, 'closeup');
-export const buildCaernarfonReviewedSkyline = (o) => reviewed(o, 'skyline');
-export const buildCaernarfonReviewedDistrict = (o) => reviewed(o, 'district');
-export const buildCaernarfonReviewedStreet = (o) => reviewed(o, 'street');
-export const buildCaernarfonReviewedCloseup = (o) => reviewed(o, 'closeup');
+export const buildCaernarfonReviewedMaster = outward((o) => reviewed(o, 'closeup'), { grade: -8 });
+export const buildCaernarfonReviewedSkyline = outward((o) => reviewed(o, 'skyline'), {
+  grade: -8,
+  maxTriangles: 1000,
+});
+export const buildCaernarfonReviewedDistrict = outward((o) => reviewed(o, 'district'), {
+  grade: -8,
+  maxTriangles: 4000,
+});
+export const buildCaernarfonReviewedStreet = outward((o) => reviewed(o, 'street'), {
+  grade: -8,
+  maxTriangles: 16000,
+});
+export const buildCaernarfonReviewedCloseup = outward((o) => reviewed(o, 'closeup'), { grade: -8 });

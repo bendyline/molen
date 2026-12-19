@@ -1,6 +1,7 @@
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   ground: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.9, metallic: 0 },
@@ -214,6 +215,6 @@ function gam(out, tier) {
   solarArrays(out, tier);
 }
 
-export const buildSkyline = (out) => gam(out, 'skyline');
-export const buildDistrict = (out) => gam(out, 'district');
-export const buildMaster = (out) => gam(out, 'master');
+export const buildSkyline = outward((out) => gam(out, 'skyline'));
+export const buildDistrict = outward((out) => gam(out, 'district'));
+export const buildMaster = outward((out) => gam(out, 'master'));

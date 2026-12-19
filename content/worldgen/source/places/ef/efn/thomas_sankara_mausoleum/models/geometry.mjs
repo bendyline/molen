@@ -9,6 +9,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_plain', roughness: 0.88 },
   brick: { slot: 'wall', graph: 'brick', roughness: 0.85 },
@@ -119,6 +120,6 @@ function emit(out, detail) {
     }
   }
 }
-export const buildSkyline = (out) => emit(out, 0);
-export const buildDistrict = (out) => emit(out, 1);
-export const buildMaster = (out) => emit(out, 2);
+export const buildSkyline = outward((out) => emit(out, 0));
+export const buildDistrict = outward((out) => emit(out, 1));
+export const buildMaster = outward((out) => emit(out, 2));

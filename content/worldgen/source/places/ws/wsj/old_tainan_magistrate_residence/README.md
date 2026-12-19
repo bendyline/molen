@@ -14,4 +14,4 @@ Native walls and major projections are fixed within the 27-point outline. Openin
 
 Only the Western residence and its front steps are represented. The vanished Japanese timber counterpart, garden contents, and separately mapped air-raid shelter are excluded.
 
-Build: `node content/worldgen/source/places/ws/wsj/old_tainan_magistrate_residence/models/generate-old-tainan-magistrate-residence.mjs`. Add `--check` to verify exact regeneration. 22398 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ws/wsj/old_tainan_magistrate_residence/models/generate-old-tainan-magistrate-residence.mjs`. Add `--check` to verify exact regeneration. 26228 triangles; 6 materials; no embedded photographs.

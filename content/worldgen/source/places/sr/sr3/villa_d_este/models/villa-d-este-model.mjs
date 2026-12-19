@@ -9,6 +9,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls');
@@ -1071,10 +1072,10 @@ function build(out, lod) {
   lowerGarden(out, lod);
 }
 
-export const villaSkyline = (out) => build(out, 0);
-export const villaDistrict = (out) => build(out, 1);
-export const villaStreet = (out) => build(out, 2);
-export const villaCloseup = (out) => build(out, 3);
+export const villaSkyline = outward((out) => build(out, 0), { grade: -50, maxTriangles: 1000 });
+export const villaDistrict = outward((out) => build(out, 1), { grade: -50, maxTriangles: 4000 });
+export const villaStreet = outward((out) => build(out, 2), { grade: -50 });
+export const villaCloseup = outward((out) => build(out, 3), { grade: -50 });
 
 const recipe = 'villa-d-este-model.mjs';
 const camera = [179, 94, 181],

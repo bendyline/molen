@@ -10,6 +10,7 @@ import {
   arch,
   floorSampler,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 const site = JSON.parse(readFileSync(new URL('../site-controls.json', import.meta.url))),
   ground = floorSampler(site.groundGrid);
 const C = palette({
@@ -415,8 +416,8 @@ function build(o, lod) {
     }
   }
 }
-export const buildSkyline = (o) => build(o, 0),
-  buildDistrict = (o) => build(o, 1),
-  buildStreet = (o) => build(o, 2),
-  buildCloseup = (o) => build(o, 3),
+export const buildSkyline = outward((o) => build(o, 0)),
+  buildDistrict = outward((o) => build(o, 1)),
+  buildStreet = outward((o) => build(o, 2)),
+  buildCloseup = outward((o) => build(o, 3)),
   buildMaster = buildCloseup;

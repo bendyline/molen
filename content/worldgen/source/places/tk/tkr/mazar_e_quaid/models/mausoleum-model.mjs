@@ -8,6 +8,7 @@ import {
   normalFor,
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const earcut = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -761,7 +762,7 @@ export function buildMausoleumLevel(out, level = 'master') {
   roof(out, tier);
   eastAnnex(out, tier);
 }
-export const buildMausoleumSkyline = (out) => buildMausoleumLevel(out, 'skyline');
-export const buildMausoleumDistrict = (out) => buildMausoleumLevel(out, 'district');
-export const buildMausoleumStreet = (out) => buildMausoleumLevel(out, 'street');
-export const buildMausoleumCloseup = (out) => buildMausoleumLevel(out, 'closeup');
+export const buildMausoleumSkyline = outward((out) => buildMausoleumLevel(out, 'skyline'), { grade: -18, maxTriangles: 1000 });
+export const buildMausoleumDistrict = outward((out) => buildMausoleumLevel(out, 'district'), { grade: -18, maxTriangles: 4000 });
+export const buildMausoleumStreet = outward((out) => buildMausoleumLevel(out, 'street'), { grade: -18 });
+export const buildMausoleumCloseup = outward((out) => buildMausoleumLevel(out, 'closeup'), { grade: -18 });

@@ -12,4 +12,4 @@ The southern front is based on the exact published public-domain photo. The nati
 
 Street grade and façade steps are approximate. The original elevation samples include a west-to-east slope across the front. The exterior depicts the basilica, with a simplified choir and attached exterior fabric.
 
-Build: `node content/worldgen/source/places/6e/6e9/salta_cathedral/models/generate-salta-cathedral.mjs`. Add `--check` to verify exact regeneration. 6391 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/6e/6e9/salta_cathedral/models/generate-salta-cathedral.mjs`. Add `--check` to verify exact regeneration. 7707 triangles; 5 materials; no embedded photographs.

@@ -19,6 +19,7 @@ import {
   trimBlock,
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   stone: surface('foundation', 'stone_ashlar'),
@@ -443,7 +444,7 @@ const temple = pavilion(
       { name: 'entrance-tower-relief-and-colors', position: [5, 10, -41], lookAt: [-6, 8, -19] },
     ],
   },
-  draw,
+  outward(draw, { grade: -5, maxTriangles: [1000, 4000, 16000, 64000] }),
 );
 export const { skyline, district, street, closeup } = temple;
 export const model = {

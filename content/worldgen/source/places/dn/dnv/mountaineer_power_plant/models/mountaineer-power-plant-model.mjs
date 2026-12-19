@@ -15,6 +15,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (file) => JSON.parse(fs.readFileSync(new URL(file, import.meta.url)));
 const plan = read('../plan-controls.json');
@@ -296,10 +297,10 @@ function build(out, lod) {
   coolingTower(out, lod);
 }
 
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { grade: -5, maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1), { grade: -5 });
+export const street = outward((out) => build(out, 2), { grade: -5 });
+export const closeup = outward((out) => build(out, 3), { grade: -5 });
 const recipe = 'mountaineer-power-plant-model.mjs';
 const camera = [615, 215, 590];
 const lookAt = [-24, 115, -42];

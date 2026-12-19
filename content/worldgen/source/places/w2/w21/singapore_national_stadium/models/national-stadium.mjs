@@ -7,6 +7,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   roof: { slot: 'roof', graph: 'metal_painted', metallic: 0.28, roughness: 0.62 },
@@ -233,7 +234,7 @@ function build(out, detail) {
   dome(out, detail);
 }
 
-export const buildSkyline = (out) => build(out, { panel: 6, circ: 18, seats: 2 });
-export const buildDistrict = (out) => build(out, { panel: 13, circ: 34, seats: 5 });
-export const buildStreet = (out) => build(out, { panel: 21, circ: 64, seats: 10 });
-export const buildCloseup = (out) => build(out, { panel: 34, circ: 100, seats: 19 });
+export const buildSkyline = outward((out) => build(out, { panel: 6, circ: 18, seats: 2 }), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, { panel: 13, circ: 34, seats: 5 }), { maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, { panel: 21, circ: 64, seats: 10 }));
+export const buildCloseup = outward((out) => build(out, { panel: 34, circ: 100, seats: 19 }));

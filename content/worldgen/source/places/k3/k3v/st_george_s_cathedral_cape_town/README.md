@@ -14,4 +14,4 @@ Roof heights and unphotographed south and chancel details use estimates. The low
 
 Stone courses and leaded tracery are simplified at exterior viewing scale. The crypt and other interior spaces are outside this model.
 
-Build: `node content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/models/generate-st-georges-cathedral-cape-town.mjs`. Add `--check` to verify exact regeneration. 3170 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/k3/k3v/st_george_s_cathedral_cape_town/models/generate-st-georges-cathedral-cape-town.mjs`. Add `--check` to verify exact regeneration. 3662 triangles; 6 materials; no embedded photographs.

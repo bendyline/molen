@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) => {
   if (h.shape === 'pointed') {
@@ -689,10 +690,10 @@ function build(target, d) {
       archBand(face, h, d, 0.13, 'trim', 0.06);
     }
 }
-export const buildIdkahSkyline = (o) => build(o, 0),
-  buildIdkahDistrict = (o) => build(o, 1),
-  buildIdkahStreet = (o) => build(o, 2),
-  buildIdkahCloseup = (o) => build(o, 3);
+export const buildIdkahSkyline = outward((o) => build(o, 0), { grade: -3, maxTriangles: 1000 }),
+  buildIdkahDistrict = outward((o) => build(o, 1), { grade: -3 }),
+  buildIdkahStreet = outward((o) => build(o, 2), { grade: -3 }),
+  buildIdkahCloseup = outward((o) => build(o, 3), { grade: -3 });
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const idkahStudy = {
   id: 'id_kah_mosque',
@@ -703,7 +704,7 @@ export const idkahStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4), { grade: -3 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

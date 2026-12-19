@@ -6,6 +6,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const p = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   F = p.parameters.floorY,
@@ -297,10 +298,10 @@ export function buildCatharineFurnace(o, _frame, lod = 3) {
   cover(o, lod);
   footing(o, lod);
 }
-export const catharineFurnaceSkyline = (o) => buildCatharineFurnace(o, null, 0),
-  catharineFurnaceDistrict = (o) => buildCatharineFurnace(o, null, 1),
-  catharineFurnaceStreet = (o) => buildCatharineFurnace(o, null, 2),
-  catharineFurnaceCloseup = (o) => buildCatharineFurnace(o, null, 3);
+export const catharineFurnaceSkyline = outward((o) => buildCatharineFurnace(o, null, 0)),
+  catharineFurnaceDistrict = outward((o) => buildCatharineFurnace(o, null, 1)),
+  catharineFurnaceStreet = outward((o) => buildCatharineFurnace(o, null, 2)),
+  catharineFurnaceCloseup = outward((o) => buildCatharineFurnace(o, null, 3));
 export const catharineFurnaceModel = {
   id: 'catharine_furnace',
   key: 'catharine_furnace',
@@ -310,7 +311,7 @@ export const catharineFurnaceModel = {
   recipe: 'catharine-furnace-model.mjs',
   progressLedger: 'qualla-002.PROGRESS.md',
   surfaces,
-  build: buildCatharineFurnace,
+  build: outward(buildCatharineFurnace),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',

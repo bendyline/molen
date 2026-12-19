@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { buildGurnessMasonry } from './gurness-masonry-model.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
     '../../../content/worldgen/source/places/gf/gft/broch_of_gurness/',
@@ -82,10 +83,10 @@ function build(out, detail) {
   };
   buildGurnessMasonry(emit, detail, r, sampleGurnessTerrain);
 }
-export const buildGurnessSkyline = (o) => build(o, 0),
-  buildGurnessDistrict = (o) => build(o, 1),
-  buildGurnessStreet = (o) => build(o, 2),
-  buildGurnessCloseup = (o) => build(o, 3);
+export const buildGurnessSkyline = outward((o) => build(o, 0), { grade: -2 }),
+  buildGurnessDistrict = outward((o) => build(o, 1), { grade: -2 }),
+  buildGurnessStreet = outward((o) => build(o, 2), { grade: -2 }),
+  buildGurnessCloseup = outward((o) => build(o, 3), { grade: -2 });
 export const gurnessStudy = {
   id: 'broch_of_gurness',
   key: 'broch_of_gurness',

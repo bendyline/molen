@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file + '.json', import.meta.url)));
 const plan = read('plan-controls');
@@ -720,10 +721,10 @@ function build(out, level) {
   roofedLink(out, level);
   audienceHall(out, level);
 }
-export const bhimarnSkyline = (out) => build(out, 0);
-export const bhimarnDistrict = (out) => build(out, 1);
-export const bhimarnStreet = (out) => build(out, 2);
-export const bhimarnCloseup = (out) => build(out, 3);
+export const bhimarnSkyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const bhimarnDistrict = outward((out) => build(out, 1));
+export const bhimarnStreet = outward((out) => build(out, 2));
+export const bhimarnCloseup = outward((out) => build(out, 3));
 
 const recipe = 'bhimarn-prathom-model.mjs';
 const position = [18, 85, 135],

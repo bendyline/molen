@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) => {
   if (h.shape === 'pointed') {
@@ -1224,10 +1225,10 @@ function build(target, d) {
   barge(face, d);
   footbridge(face, d);
 }
-export const buildOmarSkyline = (o) => build(o, 0),
-  buildOmarDistrict = (o) => build(o, 1),
-  buildOmarStreet = (o) => build(o, 2),
-  buildOmarCloseup = (o) => build(o, 3);
+export const buildOmarSkyline = outward((o) => build(o, 0), { grade: -2, maxTriangles: 1000 }),
+  buildOmarDistrict = outward((o) => build(o, 1), { grade: -2, maxTriangles: 4000 }),
+  buildOmarStreet = outward((o) => build(o, 2), { grade: -2 }),
+  buildOmarCloseup = outward((o) => build(o, 3), { grade: -2 });
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const omarStudy = {
   id: 'omar_ali_saifuddien_mosque',
@@ -1238,7 +1239,7 @@ export const omarStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4), { grade: -2 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

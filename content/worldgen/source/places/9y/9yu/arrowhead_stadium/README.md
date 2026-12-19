@@ -16,7 +16,7 @@ Specific existing Arrowhead Stadium in neutral NFL configuration: own native sad
 
 ## Model and axes
 
-60,678 triangles; 182,034 vertices; 6 material groups; 7,285,252 bytes. Native bounds: -148.534, -0.600, -151.799 to 148.081, 69.500, 150.236. Source hash: `sha256:12f1f988633581f86c4752fed02ea6ba6e4861c854684b84ef2e2b09483df303`.
+61,379 triangles; 184,137 vertices; 6 material groups; 7,369,372 bytes. Native bounds: -148.534, -0.600, -151.799 to 148.081, 69.500, 150.236. Source hash: `sha256:295e6c0e0bee784947fd1203100d033e00925da8de47a1ca4ca94382a8aeba8b`.
 
 {"x":"east","y":"up","z":"south"}
 

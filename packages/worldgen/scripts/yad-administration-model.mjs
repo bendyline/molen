@@ -1,6 +1,7 @@
 /** The Administration and Research Building on the uphill side of the archives lane. */
 import { readFileSync } from 'node:fs';
 import { normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
 const source = new URL(
@@ -287,10 +288,10 @@ function build(out, detail) {
   }
 }
 
-export const buildYadAdministrationSkyline = (out) => build(out, 0);
-export const buildYadAdministrationDistrict = (out) => build(out, 1);
-export const buildYadAdministrationStreet = (out) => build(out, 2);
-export const buildYadAdministrationCloseup = (out) => build(out, 3);
+export const buildYadAdministrationSkyline = outward((out) => build(out, 0));
+export const buildYadAdministrationDistrict = outward((out) => build(out, 1));
+export const buildYadAdministrationStreet = outward((out) => build(out, 2));
+export const buildYadAdministrationCloseup = outward((out) => build(out, 3));
 
 export const yadAdministrationStudy = {
   id: 'northern_detached_study_wing_yad_vashem',
@@ -299,7 +300,7 @@ export const yadAdministrationStudy = {
   wikidataId: 'Q156591',
   mapFrame: 'map-frame.json',
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
-  build: (out) => build(out, 4),
+  build: outward((out) => build(out, 4)),
   scaleBasis:
     'PMTiles footprint measures 55.34 m east-west by 17.01 m. Roof heights and facade proportions are estimated from the two oblique photos.',
   refs: references.pictures.map((p) => p.page),

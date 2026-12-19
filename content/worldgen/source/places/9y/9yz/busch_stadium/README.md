@@ -12,4 +12,4 @@ Deck and roof heights, the Eads Bridge-inspired entrance span, chosen seating su
 
 The stadium sits on an original composite terrain field. The playing surface is below the west entry, and the approximate field plane is based on the interior source heights.
 
-Build: `node content/worldgen/source/places/9y/9yz/busch_stadium/models/generate-busch-stadium.mjs`. Add `--check` to verify exact regeneration. 25763 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/9y/9yz/busch_stadium/models/generate-busch-stadium.mjs`. Add `--check` to verify exact regeneration. 35877 triangles; 6 materials; no embedded photographs.

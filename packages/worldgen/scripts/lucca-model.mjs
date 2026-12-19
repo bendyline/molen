@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) =>
   h.shape === 'circle'
@@ -916,10 +917,10 @@ function build(target, d = 4) {
   }
   details(face, d);
 }
-export const buildLuccaSkyline = (o) => build(o, 0),
-  buildLuccaDistrict = (o) => build(o, 1),
-  buildLuccaStreet = (o) => build(o, 2),
-  buildLuccaCloseup = (o) => build(o, 3);
+export const buildLuccaSkyline = outward((o) => build(o, 0)),
+  buildLuccaDistrict = outward((o) => build(o, 1)),
+  buildLuccaStreet = outward((o) => build(o, 2)),
+  buildLuccaCloseup = outward((o) => build(o, 3));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const luccaStudy = {
   id: 'lucca_cathedral',
@@ -930,7 +931,7 @@ export const luccaStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: {

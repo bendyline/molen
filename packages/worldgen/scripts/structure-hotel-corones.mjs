@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { lettering } from './stadium-lettering.mjs';
 
 const dir = new URL(
@@ -385,7 +386,7 @@ function mainHotel(o, d) {
   facade(o, north(x0, z0), z1 - z0, 8.5, 5, d, true);
   const back = { P: (u, y, dep = 0) => [x1 - u, Y(y), z0 - dep], n: [0, 0, -1] },
     end = { P: (u, y, dep = 0) => [x1 + dep, Y(y), z1 - u], n: [1, 0, 0] };
-  facade(o, back, x1 - x0, 8.5, d === 0 ? 6 : 17, d, true);
+  facade(o, back, x1 - x0, 7.95, d === 0 ? 6 : 17, d, true);
   facade(o, end, z1 - z0, 8.5, 4, d, true);
   // The skillion is geometry behind the parapets, without an invented gabled hotel roof.
   Q(
@@ -607,6 +608,17 @@ function wings(o, d) {
         (x, y, z) => hf.P(x, y, z + 0.1),
       );
   const zc = (H.z0 + H.z1) / 2;
+  // The hall's rear wall rises into the gable of its roof.
+  T(
+    o,
+    'brick',
+    [
+      [H.x1, Y(5.9), H.z1],
+      [H.x1, Y(5.9), H.z0],
+      [H.x1, Y(7.9), zc],
+    ],
+    [1, 0, 0],
+  );
   Q(
     o,
     'roof',
@@ -634,10 +646,10 @@ function build(o, _f, d = 3) {
   mainHotel(o, d);
   wings(o, d);
 }
-export const hotelCoronesSkyline = (o, f) => build(o, f, 0),
-  hotelCoronesDistrict = (o, f) => build(o, f, 1),
-  hotelCoronesStreet = (o, f) => build(o, f, 2),
-  hotelCoronesCloseup = (o, f) => build(o, f, 3);
+export const hotelCoronesSkyline = outward((o, f) => build(o, f, 0), { maxTriangles: 1000 }),
+  hotelCoronesDistrict = outward((o, f) => build(o, f, 1)),
+  hotelCoronesStreet = outward((o, f) => build(o, f, 2)),
+  hotelCoronesCloseup = outward((o, f) => build(o, f, 3));
 export const hotelCoronesModel = {
   id: 'hotel_corones',
   key: 'hotel_corones',
@@ -647,7 +659,7 @@ export const hotelCoronesModel = {
   title: 'Hotel Corones',
   category: 'hotel',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief: p.authoringDirection,
   camera: [-70, 40, 83],

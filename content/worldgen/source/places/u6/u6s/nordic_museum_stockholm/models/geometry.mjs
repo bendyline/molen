@@ -10,6 +10,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import controls from './site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   stone: { slot: 'wall', graph: 'stone_sandstone', roughness: 0.94 },
@@ -544,7 +545,7 @@ function build(out, detail) {
   tower(out, detail);
   entries(out, detail);
 }
-export const buildSkyline = (out) => build(out, 'skyline');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildStreet = (out) => build(out, 'street');
-export const buildCloseup = (out) => build(out, 'closeup');
+export const buildSkyline = outward((out) => build(out, 'skyline'), { grade: -5, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 'district'), { grade: -5 });
+export const buildStreet = outward((out) => build(out, 'street'), { grade: -5, maxTriangles: 16000 });
+export const buildCloseup = outward((out) => build(out, 'closeup'), { grade: -5 });

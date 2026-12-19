@@ -1,6 +1,7 @@
 import plan from './exterior-fit.json' with { type:'json' };
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad, tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const surfaces={
  wall:{graph:'stone_sandstone',slot:'wall',roughness:.92},
  ashlar:{graph:'stone_ashlar',slot:'foundation',roughness:.92},
@@ -349,7 +350,7 @@ function mosque(out,detail){
   steps(out,plan.eastStep,[0,2,5,6][detail]);
  }
 }
-export const buildSkyline=out=>mosque(out,0);
-export const buildDistrict=out=>mosque(out,1);
-export const buildStreet=out=>mosque(out,2);
-export const buildCloseup=out=>mosque(out,3);
+export const buildSkyline=outward(out=>mosque(out,0), { grade: -16, maxTriangles: 1000 });
+export const buildDistrict=outward(out=>mosque(out,1), { grade: -16, maxTriangles: 4000 });
+export const buildStreet=outward(out=>mosque(out,2), { grade: -16 });
+export const buildCloseup=outward(out=>mosque(out,3), { grade: -16 });

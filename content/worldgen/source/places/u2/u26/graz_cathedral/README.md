@@ -15,7 +15,7 @@ Five existing cached256-square lime plaster,continuous limestone,ceramic tile,st
 
 ## Model and axes
 
-9,172 triangles; 27,516 vertices; 7 material groups; 1,104,760 bytes. Native bounds: -31.450, -3.546, -20.620 to 30.280, 42.800, 22.050. Source hash: `sha256:7711825d48b3b7c010735e30892e4e1f9a9614cf09151ac78998ecd83c16dce4`.
+10,648 triangles; 31,944 vertices; 7 material groups; 1,281,880 bytes. Native bounds: -31.450, -3.546, -20.620 to 30.280, 42.800, 22.050. Source hash: `sha256:7c05051a8bbb2c8437a1499bad1a0519a0dbcc6aaf853acd9cc477d027310ae8`.
 
 {"x":"east toward choir","y":"up","z":"south toward projecting chapel"}
 

@@ -8,6 +8,7 @@ import {
   normalFor,
   radialRing,
 } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad, tube } from './structure-mesh.mjs';
 
 const MEANS = {
@@ -319,7 +320,7 @@ function build(out, tier) {
         );
   }
 }
-export const buildYiSunSinSkyline = (o) => build(o, 0),
-  buildYiSunSinDistrict = (o) => build(o, 1),
-  buildYiSunSinStreet = (o) => build(o, 2),
-  buildYiSunSinCloseup = (o) => build(o, 3);
+export const buildYiSunSinSkyline = outward((o) => build(o, 0), { maxTriangles: 1000 }),
+  buildYiSunSinDistrict = outward((o) => build(o, 1), { maxTriangles: 4000 }),
+  buildYiSunSinStreet = outward((o) => build(o, 2)),
+  buildYiSunSinCloseup = outward((o) => build(o, 3));

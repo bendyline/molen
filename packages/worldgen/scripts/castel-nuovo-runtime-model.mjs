@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { normalFor } from './authored-structure-mesh.mjs';
 import { buildCastelNuovoRuntime } from './castel-nuovo-model.mjs';
+import { outward } from './outward-faces.mjs';
 
 const grade = JSON.parse(
     readFileSync(
@@ -63,8 +64,24 @@ function reviewed(o, level) {
     level,
   );
 }
-export const buildCastelNuovoReviewedMaster = (o) => reviewed(o, 'closeup');
-export const buildCastelNuovoReviewedSkyline = (o) => reviewed(o, 'skyline');
-export const buildCastelNuovoReviewedDistrict = (o) => reviewed(o, 'district');
-export const buildCastelNuovoReviewedStreet = (o) => reviewed(o, 'street');
-export const buildCastelNuovoReviewedCloseup = (o) => reviewed(o, 'closeup');
+export const buildCastelNuovoReviewedMaster = outward((o) => reviewed(o, 'closeup'), {
+  ground: ['foliage'],
+  grade: -4,
+});
+export const buildCastelNuovoReviewedSkyline = outward((o) => reviewed(o, 'skyline'), {
+  ground: ['foliage'],
+  grade: -4,
+  maxTriangles: 1000,
+});
+export const buildCastelNuovoReviewedDistrict = outward((o) => reviewed(o, 'district'), {
+  ground: ['foliage'],
+  grade: -4,
+});
+export const buildCastelNuovoReviewedStreet = outward((o) => reviewed(o, 'street'), {
+  ground: ['foliage'],
+  grade: -4,
+});
+export const buildCastelNuovoReviewedCloseup = outward((o) => reviewed(o, 'closeup'), {
+  ground: ['foliage'],
+  grade: -4,
+});

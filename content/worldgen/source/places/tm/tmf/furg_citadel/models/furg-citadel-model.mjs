@@ -13,6 +13,7 @@ import {
   tri,
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const plan = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
 const frame = JSON.parse(fs.readFileSync(new URL('../map-frame.json', import.meta.url)));
@@ -248,10 +249,10 @@ function build(out, lod) {
   curtain(out, lod);
   terraces(out, lod);
 }
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { grade: -5, maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1), { grade: -5, maxTriangles: 4000 });
+export const street = outward((out) => build(out, 2), { grade: -5 });
+export const closeup = outward((out) => build(out, 3), { grade: -5 });
 const recipe = 'furg-citadel-model.mjs';
 const camera = [-132, 64, 178];
 const lookAt = [2, 13, -1];

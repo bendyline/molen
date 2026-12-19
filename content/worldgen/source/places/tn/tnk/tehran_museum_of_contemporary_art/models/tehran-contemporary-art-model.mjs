@@ -12,6 +12,7 @@ import {
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const plan = JSON.parse(readFileSync(new URL('../plan-controls.json', import.meta.url)));
 const frame = JSON.parse(readFileSync(new URL('../map-frame.json', import.meta.url)));
@@ -495,10 +496,10 @@ function build(out, lod) {
     catcher(out, x, z, deckY(x) - 0.04, width, depth, 2.4 + (x + 50) * 0.012, -2.4, lod);
   foyer(out, lod);
 }
-export const tehranSkyline = (out) => build(out, 0);
-export const tehranDistrict = (out) => build(out, 1);
-export const tehranStreet = (out) => build(out, 2);
-export const tehranCloseup = (out) => build(out, 3);
+export const tehranSkyline = outward((out) => build(out, 0), { grade: -8, maxTriangles: 1000 });
+export const tehranDistrict = outward((out) => build(out, 1), { grade: -8 });
+export const tehranStreet = outward((out) => build(out, 2), { grade: -8 });
+export const tehranCloseup = outward((out) => build(out, 3), { grade: -8 });
 
 const recipe = 'tehran-contemporary-art-model.mjs';
 const camera = [67, 33, 116],

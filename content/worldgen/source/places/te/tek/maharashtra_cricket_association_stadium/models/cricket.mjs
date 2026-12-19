@@ -7,6 +7,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'concrete_plain', metallic: 0, roughness: 0.85 },
@@ -186,11 +187,11 @@ function build(out, detail) {
   pylons(out, detail);
 }
 
-export const buildSkyline = (out) =>
-  build(out, { ring: 16, rows: 3, stand: 4, upper: 2, steps: 2 });
-export const buildDistrict = (out) =>
-  build(out, { ring: 26, rows: 6, stand: 8, upper: 3, steps: 5 });
-export const buildStreet = (out) =>
-  build(out, { ring: 44, rows: 10, stand: 12, upper: 5, steps: 8 });
-export const buildCloseup = (out) =>
-  build(out, { ring: 64, rows: 15, stand: 18, upper: 7, steps: 12 });
+export const buildSkyline = outward((out) =>
+  build(out, { ring: 16, rows: 3, stand: 4, upper: 2, steps: 2 }), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) =>
+  build(out, { ring: 26, rows: 6, stand: 8, upper: 3, steps: 5 }));
+export const buildStreet = outward((out) =>
+  build(out, { ring: 44, rows: 10, stand: 12, upper: 5, steps: 8 }));
+export const buildCloseup = outward((out) =>
+  build(out, { ring: 64, rows: 15, stand: 18, upper: 7, steps: 12 }));

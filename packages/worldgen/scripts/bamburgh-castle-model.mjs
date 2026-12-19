@@ -9,6 +9,7 @@ import {
   openingShape,
   prepareOpening,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
   '../../../content/worldgen/source/places/gc/gcy/bamburgh_castle/',
@@ -640,10 +641,16 @@ function build(out, d) {
   keep(out, d);
   windmill(face, d);
 }
-export const buildBamburghSkyline = (out) => build(out, 0);
-export const buildBamburghDistrict = (out) => build(out, 1);
-export const buildBamburghStreet = (out) => build(out, 2);
-export const buildBamburghCloseup = (out) => build(out, 3);
+export const buildBamburghSkyline = outward((out) => build(out, 0), {
+  grade: -17,
+  maxTriangles: 1000,
+});
+export const buildBamburghDistrict = outward((out) => build(out, 1), {
+  grade: -17,
+  maxTriangles: 4000,
+});
+export const buildBamburghStreet = outward((out) => build(out, 2), { grade: -17 });
+export const buildBamburghCloseup = outward((out) => build(out, 3), { grade: -17 });
 export const bamburghStudy = {
   id: 'bamburgh_castle',
   key: 'bamburgh_castle',
@@ -653,7 +660,7 @@ export const bamburghStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (out) => build(out, 4),
+  build: outward((out) => build(out, 4), { grade: -17 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief:
     'Individual elongated coastal castle: freestanding square keep with four corner crowns and paired arched windows; long roofed palace, unequal eastern hall towers and rounded return; separate north curtain and lower west gate, open stepped courts, rocky foundations and a low western windmill.',

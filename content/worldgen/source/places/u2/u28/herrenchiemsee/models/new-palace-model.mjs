@@ -8,6 +8,7 @@ import {
   sphere,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const surfaces = {
@@ -580,7 +581,7 @@ export function buildHerrenchiemseeLevel(out, level) {
   gardenOrder(out, tier);
   courtFront(out, tier);
 }
-export const buildHerrenchiemseeSkyline = (out) => buildHerrenchiemseeLevel(out, 'skyline');
-export const buildHerrenchiemseeDistrict = (out) => buildHerrenchiemseeLevel(out, 'district');
-export const buildHerrenchiemseeStreet = (out) => buildHerrenchiemseeLevel(out, 'street');
-export const buildHerrenchiemseeCloseup = (out) => buildHerrenchiemseeLevel(out, 'closeup');
+export const buildHerrenchiemseeSkyline = outward((out) => buildHerrenchiemseeLevel(out, 'skyline'), { ground: ['gravel'], maxTriangles: 1000 });
+export const buildHerrenchiemseeDistrict = outward((out) => buildHerrenchiemseeLevel(out, 'district'), { ground: ['gravel'], maxTriangles: 4000 });
+export const buildHerrenchiemseeStreet = outward((out) => buildHerrenchiemseeLevel(out, 'street'), { ground: ['gravel'] });
+export const buildHerrenchiemseeCloseup = outward((out) => buildHerrenchiemseeLevel(out, 'closeup'), { ground: ['gravel'] });

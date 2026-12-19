@@ -14,4 +14,4 @@ The main shell is adapted to the mapped perimeter. Arcades, exact dome shoulders
 
 Three mausolea are modeled near the independently indexed Şehzade Mehmed monument. Exact adjacent outlines and footing heights are documented estimates. Remaining tombs, madrasa, hospice and caravanserai stay outside the reconstruction.
 
-Build: `node content/worldgen/source/places/sx/sxk/sehzade_mosque/models/generate-sehzade-mosque.mjs`. Add `--check` to verify exact regeneration. 27121 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sx/sxk/sehzade_mosque/models/generate-sehzade-mosque.mjs`. Add `--check` to verify exact regeneration. 31935 triangles; 6 materials; no embedded photographs.

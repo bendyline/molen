@@ -14,4 +14,4 @@ The named polygon provides the outline and curtain profile. The architect descri
 
 The original Terrarium ground remains intact. Contact uses approximate paving at the Queen Street entrance.
 
-Build: `node content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/models/generate-govett-brewster.mjs`. Add `--check` to verify exact regeneration. 3312 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/rc/rc5/govett_brewster_art_gallery/models/generate-govett-brewster.mjs`. Add `--check` to verify exact regeneration. 3965 triangles; 6 materials; no embedded photographs.

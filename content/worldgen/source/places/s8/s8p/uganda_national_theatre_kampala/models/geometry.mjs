@@ -1,6 +1,7 @@
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   terrazzo: { graph: 'concrete_plain', slot: 'trim', roughness: 0.91, metallic: 0 },
@@ -227,6 +228,6 @@ function build(out, detail) {
   bowedAuditorium(out, detail);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildMaster = (out) => build(out, 2);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -2 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -2 });
+export const buildMaster = outward((out) => build(out, 2), { grade: -2 });

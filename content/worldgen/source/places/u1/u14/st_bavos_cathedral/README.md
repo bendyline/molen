@@ -15,7 +15,7 @@ Four existing shared256-square ashlar/limestone/slate/plain wood graphs, pale st
 
 ## Model and axes
 
-10,793 triangles; 32,379 vertices; 6 material groups; 1,298,772 bytes. Native bounds: -60.946, -1.644, -25.137 to 60.608, 89.400, 24.960. Source hash: `sha256:b800e2fe7ff3fa590938661015315261ff7443b354f317c0fa437080349f9664`.
+14,332 triangles; 42,996 vertices; 6 material groups; 1,723,456 bytes. Native bounds: -60.946, -1.644, -25.137 to 60.608, 89.400, 24.960. Source hash: `sha256:c3677c687429345f3be178d52c1bdf96cb450fa509a0e6567c9652cf8f1433f5`.
 
 {"x":"east-southeast from western tower to round east choir","y":"up","z":"south-southwest toward south transept"}
 

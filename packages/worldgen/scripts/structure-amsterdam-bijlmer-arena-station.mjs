@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 const plan = JSON.parse(
@@ -448,9 +449,9 @@ function build(o, _frame, d = 3) {
   screens(o, d);
   access(o, d);
 }
-export const bijlmerSkyline = (o, f) => build(o, f, 0),
-  bijlmerDistrict = (o, f) => build(o, f, 1),
-  bijlmerStreet = (o, f) => build(o, f, 2);
+export const bijlmerSkyline = outward((o, f) => build(o, f, 0)),
+  bijlmerDistrict = outward((o, f) => build(o, f, 1)),
+  bijlmerStreet = outward((o, f) => build(o, f, 2));
 export const amsterdamBijlmerArenaStationModel = {
   id: 'amsterdam_bijlmer_arena_station',
   key: 'amsterdam_bijlmer_arena_station',
@@ -459,7 +460,7 @@ export const amsterdamBijlmerArenaStationModel = {
   title: 'Amsterdam Bijlmer ArenA station',
   category: 'railway-station',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief:
     'Complete open elevated station with five timber/glass folded canopy ribbons, diagonal roof cleft and concourse, eight rail lanes on four separate pier-supported viaducts, original long platform vertices/short metro island/stair-light openings, inclined steel columns and roof ribs, framed screens and intrinsic stair/escalator access. Ordinary geographic identity; no neighboring arena/concert hall, trains/people/public plaza or natural ground. Native platform plan, photo/text-controlled characteristic forms and explicitly approximate roof sections/support census.',

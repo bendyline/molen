@@ -11,6 +11,7 @@ import {
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name + '.json', import.meta.url)));
 const plan = read('plan-controls');
@@ -381,10 +382,10 @@ function build(out, lod) {
   workPlatforms(out, lod);
   towerCranes(out, lod);
 }
-export const jeddahSkyline = (out) => build(out, 0);
-export const jeddahDistrict = (out) => build(out, 1);
-export const jeddahStreet = (out) => build(out, 2);
-export const jeddahCloseup = (out) => build(out, 3);
+export const jeddahSkyline = outward((out) => build(out, 0), { grade: -3, maxTriangles: 1000 });
+export const jeddahDistrict = outward((out) => build(out, 1), { grade: -3, maxTriangles: 4000 });
+export const jeddahStreet = outward((out) => build(out, 2), { grade: -3, maxTriangles: 16000 });
+export const jeddahCloseup = outward((out) => build(out, 3), { grade: -3 });
 const recipe = 'jeddah-tower-model.mjs';
 const camera = [470, 295, 700],
   lookAt = [0, 274, 0];

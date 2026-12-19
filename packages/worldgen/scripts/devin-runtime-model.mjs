@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { normalFor } from './authored-structure-mesh.mjs';
 import { openingBuilder, openingReveals, prepareOpening } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const dir = new URL(
   '../../../content/worldgen/source/places/u2/u2s/devin_castle/',
@@ -672,8 +673,14 @@ function reviewed(o, level) {
     level,
   );
 }
-export const buildDevinReviewedMaster = (o) => reviewed(o, 'closeup');
-export const buildDevinReviewedSkyline = (o) => reviewed(o, 'skyline');
-export const buildDevinReviewedDistrict = (o) => reviewed(o, 'district');
-export const buildDevinReviewedStreet = (o) => reviewed(o, 'street');
-export const buildDevinReviewedCloseup = (o) => reviewed(o, 'closeup');
+export const buildDevinReviewedMaster = outward((o) => reviewed(o, 'closeup'), { grade: -35 });
+export const buildDevinReviewedSkyline = outward((o) => reviewed(o, 'skyline'), {
+  grade: -35,
+  maxTriangles: 1000,
+});
+export const buildDevinReviewedDistrict = outward((o) => reviewed(o, 'district'), {
+  grade: -35,
+  maxTriangles: 4000,
+});
+export const buildDevinReviewedStreet = outward((o) => reviewed(o, 'street'), { grade: -35 });
+export const buildDevinReviewedCloseup = outward((o) => reviewed(o, 'closeup'), { grade: -35 });

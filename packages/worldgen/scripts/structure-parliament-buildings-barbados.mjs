@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
 const plan = JSON.parse(
@@ -628,9 +629,9 @@ function build(o, _f, d = 3) {
   tower(o, d);
   fence(o, d);
 }
-export const barbadosSkyline = (o, f) => build(o, f, 0);
-export const barbadosDistrict = (o, f) => build(o, f, 1);
-export const barbadosStreet = (o, f) => build(o, f, 2);
+export const barbadosSkyline = outward((o, f) => build(o, f, 0));
+export const barbadosDistrict = outward((o, f) => build(o, f, 1), { maxTriangles: 4000 });
+export const barbadosStreet = outward((o, f) => build(o, f, 2), { maxTriangles: 16000 });
 export const parliamentBarbadosModel = {
   id: 'parliament_buildings_barbados',
   key: 'parliament_buildings_barbados',
@@ -639,7 +640,7 @@ export const parliamentBarbadosModel = {
   title: 'Parliament Buildings, Barbados',
   category: 'civic-institutional',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief:
     'Both native coral-limestone neo-Gothic Parliament wings and open V-shaped courtyard: rounded/faceted ends with projecting green shuttered oriels/sloping red-brown hoods/brackets, genuinely open upper pointed galleries and lower round arcades with green balustrades, corbelled parapets, low hipped roofs/gabled courtyard entrances, stepped buttress feet and surviving west square clocktower with four black/gold Roman dials, pointed louvred lights, battlements, corner pinnacles and flagpole. Intrinsic front green iron railings; no vanished east tower or detached neighbors.',

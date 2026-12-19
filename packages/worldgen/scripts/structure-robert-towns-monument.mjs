@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, beamPath, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const plan = JSON.parse(
     fs.readFileSync(
@@ -425,9 +426,9 @@ function build(o, _f, d = 3) {
   column(o, d);
   capital(o, d);
 }
-export const townsSkyline = (o, f) => build(o, f, 0);
-export const townsDistrict = (o, f) => build(o, f, 1);
-export const townsStreet = (o, f) => build(o, f, 2);
+export const townsSkyline = outward((o, f) => build(o, f, 0));
+export const townsDistrict = outward((o, f) => build(o, f, 1));
+export const townsStreet = outward((o, f) => build(o, f, 2));
 export const townsMonumentModel = {
   id: 'robert_towns_monument',
   key: 'robert_towns_monument',
@@ -436,7 +437,7 @@ export const townsMonumentModel = {
   title: 'Robert Towns Monument, Castle Hill',
   category: 'monument',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief:
     'Complete Castle Hill Robert Towns Monument: two own octagonal stepped plinths, white chamfered Gothic tablet pedestal/four gables/trefoil relief/scroll shoulders, grey tapered octagonal shaft/medallion and toothed bands, and foliate broken capital. Exact named native point and actual southern access retained; all monument dimensions/facing photo-estimated. No natural hill or lookout grounds.',

@@ -9,7 +9,9 @@ import {
   cleanRing,
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls');
@@ -110,6 +112,18 @@ function panel(out, slot, e, a, b, bottom, top, p, tint) {
 function walls(out, ring, bottom, top, slot = 'wall', tint = colors.wall) {
   for (const e of edges(ring)) panel(out, slot, e, 0, e.length, bottom, top, 0, tint);
 }
+/** The top of a storey, seen as a ledge round the foot of the narrower one that stands on it. */
+function ledge(out, ring, y) {
+  const corners = earcut(ring.flat());
+  for (let i = 0; i < corners.length; i += 3)
+    face(
+      out,
+      'wall',
+      corners.slice(i, i + 3).map((k) => [ring[k][0], y, ring[k][1]]),
+      [0, 1, 0],
+      colors.wall,
+    );
+}
 const arch = (center, half, spring, top, count) =>
   Array.from({ length: count + 1 }, (_, i) => {
     const t = (Math.PI * i) / count;
@@ -194,6 +208,9 @@ function lowerChurch(out, lod) {
   walls(out, lower, aisleEaves, towerCornices[0]);
   walls(out, middle, towerCornices[0], towerCornices[1]);
   walls(out, entablature, towerCornices[1], towerCornices[2]);
+  ledge(out, lower, towerCornices[0]);
+  ledge(out, middle, towerCornices[1]);
+  ledge(out, entablature, towerCornices[2]);
   molding(out, lower, 8.27, 0.24, 0.24, lod);
   molding(out, middle, 12.56, 0.28, 0.27, lod);
   molding(out, entablature, 13.23, 0.32, 0.28, lod);
@@ -460,6 +477,7 @@ function towers(out, lod) {
           for (const u of [0.12, e.length - 0.27])
             panel(out, 'wall', e, u, u + 0.15, bottom + 0.06, top - 0.18, 0.043, colors.cornice);
       }
+      ledge(out, ring, top);
       molding(out, ring, top - 0.25, 0.19, 0.27, lod);
     }
     spire(out, x, z, lod);
@@ -636,10 +654,10 @@ function buildLevel(out, lod) {
   centerBay(out, lod);
   entrance(out, lod);
 }
-export const minskSkyline = (out) => buildLevel(out, 0);
-export const minskDistrict = (out) => buildLevel(out, 1);
-export const minskStreet = (out) => buildLevel(out, 2);
-export const minskCloseup = (out) => buildLevel(out, 3);
+export const minskSkyline = outward((out) => buildLevel(out, 0), { maxTriangles: 1000 });
+export const minskDistrict = outward((out) => buildLevel(out, 1), { maxTriangles: 4000 });
+export const minskStreet = outward((out) => buildLevel(out, 2));
+export const minskCloseup = outward((out) => buildLevel(out, 3));
 
 const recipe = 'minsk-cathedral-model.mjs',
   camera = [34, 24, 50],

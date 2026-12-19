@@ -21,7 +21,7 @@ Six existing shared256-square graphs, linear tints and central metric repeats. F
 
 ## Model and axes
 
-17,138 triangles; 51,414 vertices; 7 material groups; 2,060,744 bytes. Native bounds: -85.000, -24.299, -86.000 to 88.000, 35.400, 88.000. Source hash: `sha256:ca6dcc23f4a5d5e80f59de2bb600ef71c45d1996b8494e412a6becacc471b24c`.
+18,217 triangles; 54,651 vertices; 7 material groups; 2,190,228 bytes. Native bounds: -85.000, -24.299, -86.000 to 88.000, 35.400, 88.000. Source hash: `sha256:e9dc563ccb8f92d37f984825bc15ac3786fce4490964ab0e4f125174e724cc27`.
 
 {"up":"+Y","front":"Main entrance faces roughly south-southeast; native +X east and +Z south","longitudinal":"All horizontal map angles baked into East/South geometry; heading0","origin":"Site anchor; Y0 standard PMTiles working datum."}
 

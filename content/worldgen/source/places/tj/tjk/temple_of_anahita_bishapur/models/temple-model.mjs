@@ -8,6 +8,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const plan = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
 const { outer, court, outerTops, opening, courtFloor, foundationBottom } = plan;
@@ -265,10 +266,10 @@ export function buildTemple(out, _frame, lod = 3) {
   courtyard(out, lod);
   ringWalls(out, lod);
 }
-export const templeSkyline = (out, frame) => buildTemple(out, frame, 0);
-export const templeDistrict = (out, frame) => buildTemple(out, frame, 1);
-export const templeStreet = (out, frame) => buildTemple(out, frame, 2);
-export const templeCloseup = (out, frame) => buildTemple(out, frame, 3);
+export const templeSkyline = outward((out, frame) => buildTemple(out, frame, 0));
+export const templeDistrict = outward((out, frame) => buildTemple(out, frame, 1));
+export const templeStreet = outward((out, frame) => buildTemple(out, frame, 2));
+export const templeCloseup = outward((out, frame) => buildTemple(out, frame, 3));
 const camera = [19, 16, 23],
   lookAt = [0, -2.1, 0];
 export const templeModel = {
@@ -279,7 +280,7 @@ export const templeModel = {
   wikidataId: plan.wikidataId,
   recipe: 'temple-model.mjs',
   surfaces,
-  build: buildTemple,
+  build: outward(buildTemple),
   category: 'landmark',
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

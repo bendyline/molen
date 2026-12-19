@@ -1,6 +1,7 @@
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import controls from '../limestone-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const datum = 350;
 export const surfaces = {
@@ -79,8 +80,8 @@ function buildWall(out, tier) {
   }
 }
 
-export const buildSkyline = out => buildWall(out, 0);
-export const buildDistrict = out => buildWall(out, 1);
-export const buildStreet = out => buildWall(out, 2);
-export const buildCloseup = out => buildWall(out, 3);
+export const buildSkyline = outward(out => buildWall(out, 0), { ground: ['weathered'] });
+export const buildDistrict = outward(out => buildWall(out, 1), { ground: ['weathered'] });
+export const buildStreet = outward(out => buildWall(out, 2), { ground: ['weathered'] });
+export const buildCloseup = outward(out => buildWall(out, 3), { ground: ['weathered'] });
 export const buildMaster = buildCloseup;

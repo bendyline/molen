@@ -10,6 +10,7 @@ import {
   tube,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_plain', roughness: 0.85 },
@@ -451,7 +452,7 @@ function model(out, tier) {
   disk(out, tier, true, [-16.9, 33.17], 46.49, 1.65, rgb('658875'));
   outerGround(out, tier);
 }
-export const buildSkyline = (out) => model(out, 'skyline');
-export const buildDistrict = (out) => model(out, 'district');
-export const buildStreet = (out) => model(out, 'street');
-export const buildCloseup = (out) => model(out, 'closeup');
+export const buildSkyline = outward((out) => model(out, 'skyline'), { open: ['foliage'] });
+export const buildDistrict = outward((out) => model(out, 'district'), { open: ['foliage'] });
+export const buildStreet = outward((out) => model(out, 'street'), { open: ['foliage'] });
+export const buildCloseup = outward((out) => model(out, 'closeup'), { open: ['foliage'] });

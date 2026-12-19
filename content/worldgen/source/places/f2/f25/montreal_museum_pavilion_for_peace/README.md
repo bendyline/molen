@@ -14,4 +14,4 @@ Native geometry and documented architectural facts guide the exterior. Secondary
 
 The underlying campus elevation samples and raw source tiles stay unchanged. The individual base is an approximate fit to the local grade.
 
-Build: `node content/worldgen/source/places/f2/f25/montreal_museum_pavilion_for_peace/models/generate-montreal-museum-pavilion-for-peace.mjs`. Add `--check` to verify exact regeneration. 3740 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/f2/f25/montreal_museum_pavilion_for_peace/models/generate-montreal-museum-pavilion-for-peace.mjs`. Add `--check` to verify exact regeneration. 6245 triangles; 5 materials; no embedded photographs.

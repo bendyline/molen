@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { buildMayorExcavation } from './mayor-excavation-model.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
     '../../../content/worldgen/source/places/9g/9g3/templo_mayor/',
@@ -77,10 +78,10 @@ function build(out, detail) {
   };
   buildMayorExcavation(emit, detail, r, sampleMayorTerrain);
 }
-export const buildMayorSkyline = (o) => build(o, 0),
-  buildMayorDistrict = (o) => build(o, 1),
-  buildMayorStreet = (o) => build(o, 2),
-  buildMayorCloseup = (o) => build(o, 3);
+export const buildMayorSkyline = outward((o) => build(o, 0), { grade: -4, maxTriangles: 1000 }),
+  buildMayorDistrict = outward((o) => build(o, 1), { grade: -4 }),
+  buildMayorStreet = outward((o) => build(o, 2), { grade: -4 }),
+  buildMayorCloseup = outward((o) => build(o, 3), { grade: -4 });
 export const mayorStudy = {
   id: 'templo_mayor',
   key: 'templo_mayor',
@@ -90,7 +91,7 @@ export const mayorStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 3),
+  build: outward((o) => build(o, 3), { grade: -4 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

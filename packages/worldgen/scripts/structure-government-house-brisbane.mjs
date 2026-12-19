@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const dir = new URL(
     '../../../content/worldgen/source/places/r7/r7h/government_house_brisbane/',
@@ -642,10 +643,16 @@ export function brisbaneGovernmentHouseCounts(d) {
   }
   return counts;
 }
-export const brisbaneGovernmentHouseSkyline = (o, f) => build(o, f, 0),
-  brisbaneGovernmentHouseDistrict = (o, f) => build(o, f, 1),
-  brisbaneGovernmentHouseStreet = (o, f) => build(o, f, 2),
-  brisbaneGovernmentHouseCloseup = (o, f) => build(o, f, 3);
+export const brisbaneGovernmentHouseSkyline = outward((o, f) => build(o, f, 0), {
+    grade: -3,
+    maxTriangles: 1000,
+  }),
+  brisbaneGovernmentHouseDistrict = outward((o, f) => build(o, f, 1), { grade: -3 }),
+  brisbaneGovernmentHouseStreet = outward((o, f) => build(o, f, 2), {
+    grade: -3,
+    maxTriangles: 16000,
+  }),
+  brisbaneGovernmentHouseCloseup = outward((o, f) => build(o, f, 3), { grade: -3 });
 export const brisbaneGovernmentHouseModel = {
   id: 'government_house_brisbane',
   key: 'government_house_brisbane',
@@ -654,7 +661,7 @@ export const brisbaneGovernmentHouseModel = {
   title: 'Government House, Brisbane',
   category: 'residence',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { grade: -3 }),
   surfaces,
   brief: p.authoringDirection,
   camera: [-44, 27, -43],

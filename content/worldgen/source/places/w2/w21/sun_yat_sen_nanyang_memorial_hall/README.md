@@ -12,4 +12,4 @@ The model shows the conserved exterior familiar from the 2011 reopening through 
 
 The published measured building outline controls the plan. Floor, ridge and window heights, rear extension articulation and iron and plaster ornament are estimates. Interiors, statues and garden structures are outside the scope.
 
-Build: `node content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/models/generate-sun-yat-sen-nanyang-memorial-hall.mjs`. Add `--check` to verify exact regeneration. 19346 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/w2/w21/sun_yat_sen_nanyang_memorial_hall/models/generate-sun-yat-sen-nanyang-memorial-hall.mjs`. Add `--check` to verify exact regeneration. 20610 triangles; 7 materials; no embedded photographs.

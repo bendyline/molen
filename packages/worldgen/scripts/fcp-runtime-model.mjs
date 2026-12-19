@@ -1,6 +1,7 @@
 /** First Canadian Place: independent browser levels; the instanced source recipe is preserved. */
 import { normalFor } from './authored-structure-mesh.mjs';
 import { firstCanadianPlaceStudy } from './first-canadian-place-model.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad, tube } from './structure-mesh.mjs';
 
 const X = 28.956,
@@ -320,27 +321,39 @@ function bake(out) {
       out.addConvexPolygon('wall', 'palette:#ffffff', p, n, u, color(s, c)),
   };
 }
-export function buildFcpSkyline(out) {
-  const o = bake(out);
-  lobby(o, 'skyline');
-  bands(o, 'skyline');
-  roof(o, 'skyline');
-}
-export function buildFcpDistrict(out) {
-  lobby(out, 'district');
-  bands(out, 'district');
-  roof(out, 'district');
-}
-export function buildFcpStreet(out) {
-  firstCanadianPlaceStudy.build(
-    remap(out, (p) => p.every((q) => q[1] >= 7.15 && q[1] <= parapet + 0.0001)),
-  );
-  // The original transitional bands start at 7.2 m; the independent lobby ends there.
-  // Avoid adding the transitional panels a second time.
-  const lower = remap(out, (p) => p.every((q) => q[1] <= 7.2 + 0.0001));
-  lobby(lower, 'street');
-  roof(out, 'street');
-}
-export function buildFcpCloseup(out) {
-  firstCanadianPlaceStudy.build(remap(out));
-}
+export const buildFcpSkyline = outward(
+  function buildFcpSkyline(out) {
+    const o = bake(out);
+    lobby(o, 'skyline');
+    bands(o, 'skyline');
+    roof(o, 'skyline');
+  },
+  { open: ['clear_glass'] },
+);
+export const buildFcpDistrict = outward(
+  function buildFcpDistrict(out) {
+    lobby(out, 'district');
+    bands(out, 'district');
+    roof(out, 'district');
+  },
+  { open: ['clear_glass'], maxTriangles: 4000 },
+);
+export const buildFcpStreet = outward(
+  function buildFcpStreet(out) {
+    firstCanadianPlaceStudy.build(
+      remap(out, (p) => p.every((q) => q[1] >= 7.15 && q[1] <= parapet + 0.0001)),
+    );
+    // The original transitional bands start at 7.2 m; the independent lobby ends there.
+    // Avoid adding the transitional panels a second time.
+    const lower = remap(out, (p) => p.every((q) => q[1] <= 7.2 + 0.0001));
+    lobby(lower, 'street');
+    roof(out, 'street');
+  },
+  { open: ['clear_glass'] },
+);
+export const buildFcpCloseup = outward(
+  function buildFcpCloseup(out) {
+    firstCanadianPlaceStudy.build(remap(out));
+  },
+  { open: ['clear_glass'] },
+);

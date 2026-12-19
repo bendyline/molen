@@ -18,6 +18,7 @@ import {
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { MATERIAL_REPEAT_METERS } from '../../../../../../../../packages/worldgen/scripts/standard-materials.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surface = (slot, graph, roughness, metallic = 0) => ({ slot, graph, roughness, metallic });
 export const surfaces = {
@@ -1244,8 +1245,8 @@ function build(out, lod) {
   rearTerrace(target, lod);
   rooftop(target, lod);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { maxTriangles: 16000 });
+export const buildCloseup = outward((out) => build(out, 3));
 export const buildMaster = buildCloseup;

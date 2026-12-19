@@ -5,6 +5,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import site from './site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const surfaces = {
   wall: { graph: 'concrete_boardformed', slot: 'wall', roughness: 0.88, metallic: 0 },
   ground: { graph: 'stone_granite', slot: 'foundation', roughness: 0.91, metallic: 0 },
@@ -200,6 +201,6 @@ function build(out, tier) {
   gradeSeatedHall(out, tier);
   foyer(out, tier);
 }
-export const buildMaster = (out) => build(out, 'master');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildSkyline = (out) => build(out, 'skyline');
+export const buildMaster = outward((out) => build(out, 'master'), { ground: ['ground'], grade: -3 });
+export const buildDistrict = outward((out) => build(out, 'district'), { ground: ['ground'], grade: -3 });
+export const buildSkyline = outward((out) => build(out, 'skyline'), { ground: ['ground'], grade: -3 });

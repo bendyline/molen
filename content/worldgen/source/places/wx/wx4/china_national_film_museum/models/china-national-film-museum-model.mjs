@@ -16,6 +16,7 @@ import {
   surface,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -429,10 +430,10 @@ function build(out, level) {
   plaza(out, level);
   building(out, level);
 }
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { ground: ['paving'], grade: -4 });
+export const district = outward((out) => build(out, 1), { ground: ['paving'], grade: -4 });
+export const street = outward((out) => build(out, 2), { ground: ['paving'], grade: -4 });
+export const closeup = outward((out) => build(out, 3), { ground: ['paving'], grade: -4 });
 
 const recipe = 'china-national-film-museum-model.mjs';
 const camera = [112, 67, 175],

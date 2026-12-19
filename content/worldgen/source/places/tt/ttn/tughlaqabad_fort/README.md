@@ -14,4 +14,4 @@ Reconstruction focuses on the present above-ground stone fabric. The wider ancie
 
 The in-situ palace and mosque are shown as low ruin fabric, and the known tomb causeway retains the break at the modern road. The fortified tomb enclosure and its main exterior are modeled as the associated southern monument.
 
-Build: `node content/worldgen/source/places/tt/ttn/tughlaqabad_fort/models/generate-tughlaqabad-fort.mjs`. Add `--check` to verify exact regeneration. 16520 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tt/ttn/tughlaqabad_fort/models/generate-tughlaqabad-fort.mjs`. Add `--check` to verify exact regeneration. 21328 triangles; 6 materials; no embedded photographs.

@@ -22,4 +22,4 @@ Rock enclosure has real continuous interior void/rough barrel vault/open portals
 
 Four detail levels retain the same open full passage and both portals. Every detail level retains all72 story-sourced risers. Near levels add fine faceting/worn nosings/tool scars without filling the void. Independent source terrain/PNG/two tiles remain unchanged; its unresolved underground grade is separate evidence, isolated/flat context views do not certify host contact and geographic replacement stays disabled.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=tunnel_beach`. Add `--check` to verify exact regeneration. 13508 triangles; 3 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=tunnel_beach`. Add `--check` to verify exact regeneration. 13705 triangles; 3 materials; no embedded photographs.

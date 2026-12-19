@@ -24,4 +24,4 @@ Independent original terrain must be acquired before authoring. No terrain fitti
 
 The native6m Ambassadors’ Court porch projection is interpreted as an open colonnade, with its solid low wall recessed behind real columns and a pitched temple roof. Original footprints remain preserved. This changes the authored mass partition, not the host terrain or map evidence.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=buckingham_palace`. Add `--check` to verify exact regeneration. 63641 triangles; 7 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=buckingham_palace`. Add `--check` to verify exact regeneration. 63999 triangles; 7 materials; no embedded photographs.

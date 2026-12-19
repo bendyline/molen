@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const plan = JSON.parse(
     fs.readFileSync(
@@ -460,9 +461,9 @@ function build(o, _f, d = 3) {
   observatory(o, d);
   accessRamp(o, d);
 }
-export const brisbanePlanetariumSkyline = (o, f) => build(o, f, 0);
-export const brisbanePlanetariumDistrict = (o, f) => build(o, f, 1);
-export const brisbanePlanetariumStreet = (o, f) => build(o, f, 2);
+export const brisbanePlanetariumSkyline = outward((o, f) => build(o, f, 0), { grade: -3 });
+export const brisbanePlanetariumDistrict = outward((o, f) => build(o, f, 1), { grade: -3 });
+export const brisbanePlanetariumStreet = outward((o, f) => build(o, f, 2), { grade: -3 });
 export const brisbanePlanetariumModel = {
   id: 'sir_thomas_brisbane_planetarium',
   key: 'sir_thomas_brisbane_planetarium',
@@ -471,7 +472,7 @@ export const brisbanePlanetariumModel = {
   title: 'Sir Thomas Brisbane Planetarium',
   category: 'planetarium',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { grade: -3 }),
   surfaces,
   brief:
     'Whole native multilobed planetarium: white main Cosmic Skydome/curved fluted auditorium/cantilevered underside and supports, smaller cylindrical telescope observatory/ribbed dome/raised shutter, eastern low-roof foyer and native service jags, open sweeping access ramp and own stairs, real entry/vents. Native51-vertex boundary and mapped entrance; no site pad or garden/statue/parking/interior.',

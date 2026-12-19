@@ -11,6 +11,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls'),
@@ -381,10 +382,10 @@ function buildLevel(out, lod) {
   envelope(out, lod);
   facades(out, lod);
 }
-export const bialystokSkyline = (out) => buildLevel(out, 0);
-export const bialystokDistrict = (out) => buildLevel(out, 1);
-export const bialystokStreet = (out) => buildLevel(out, 2);
-export const bialystokCloseup = (out) => buildLevel(out, 3);
+export const bialystokSkyline = outward((out) => buildLevel(out, 0));
+export const bialystokDistrict = outward((out) => buildLevel(out, 1));
+export const bialystokStreet = outward((out) => buildLevel(out, 2));
+export const bialystokCloseup = outward((out) => buildLevel(out, 3));
 
 const recipe = 'bialystok-museum-model.mjs',
   camera = [-26, 13, 31],

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { normalFor } from './authored-structure-mesh.mjs';
 import { prism, rect } from './khmer-structure-geometry.mjs';
+import { outward } from './outward-faces.mjs';
 
 export const layout = JSON.parse(
   readFileSync(
@@ -699,7 +700,17 @@ export function buildShirvanshahLevel(out, level) {
   divankhana(f, detail);
   tombsAndMosque(f, detail);
 }
-export const buildShirvanshahSkyline = (out) => buildShirvanshahLevel(out, 'skyline');
-export const buildShirvanshahDistrict = (out) => buildShirvanshahLevel(out, 'district');
-export const buildShirvanshahStreet = (out) => buildShirvanshahLevel(out, 'street');
-export const buildShirvanshahCloseup = (out) => buildShirvanshahLevel(out, 'closeup');
+export const buildShirvanshahSkyline = outward((out) => buildShirvanshahLevel(out, 'skyline'), {
+  grade: -2,
+  maxTriangles: 1000,
+});
+export const buildShirvanshahDistrict = outward((out) => buildShirvanshahLevel(out, 'district'), {
+  grade: -2,
+  maxTriangles: 4000,
+});
+export const buildShirvanshahStreet = outward((out) => buildShirvanshahLevel(out, 'street'), {
+  grade: -2,
+});
+export const buildShirvanshahCloseup = outward((out) => buildShirvanshahLevel(out, 'closeup'), {
+  grade: -2,
+});

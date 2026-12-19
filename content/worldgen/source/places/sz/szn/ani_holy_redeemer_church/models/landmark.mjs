@@ -10,6 +10,7 @@ import {
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward as outwardFaces } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: surface('wall', 'stone_sandstone_raw', 0.93),
@@ -775,8 +776,8 @@ function build(out, lod) {
   interior(out, lod);
   dome(out, lod);
 }
-export const buildMaster = (out) => build(out, 3);
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildMaster = outwardFaces((out) => build(out, 3), { grade: -3 });
+export const buildSkyline = outwardFaces((out) => build(out, 0), { grade: -3, maxTriangles: 1000 });
+export const buildDistrict = outwardFaces((out) => build(out, 1), { grade: -3 });
+export const buildStreet = outwardFaces((out) => build(out, 2), { grade: -3 });
+export const buildCloseup = outwardFaces((out) => build(out, 3), { grade: -3 });

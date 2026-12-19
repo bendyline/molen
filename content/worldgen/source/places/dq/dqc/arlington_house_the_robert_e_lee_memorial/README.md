@@ -18,4 +18,4 @@ Exact already-cleared published NPS2008Qualla1500x1004frontoriginal only; origin
 
 No detached north/south quarters/bookstore/neighbor structures, LEnfantgrave/foregroundmonument/cemetery/tombs/forecourt/paths/lawn/trees/people/signage/interiors. Original160mterrain/rawtile/grid/heightPNG unchanged, fixedfrontapproach before geometry; no flattening/fitting. Exact low stairs/threshold/hostterrain contact unverified; replaceFootprint=false.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=arlington_house_the_robert_e_lee_memorial`. Add `--check` to verify exact regeneration. 19549 triangles; 7 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=arlington_house_the_robert_e_lee_memorial`. Add `--check` to verify exact regeneration. 19804 triangles; 7 materials; no embedded photographs.

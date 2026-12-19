@@ -7,6 +7,7 @@ import {
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import plan from '../shelter-plan.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: surface('wall', 'stone_sandstone_raw', 0.98),
@@ -197,8 +198,8 @@ function build(out, level) {
   }
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -7, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -7, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -7, maxTriangles: 16000 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -7, maxTriangles: 64000, dropUnseen: true });
 export const buildMaster = buildCloseup;

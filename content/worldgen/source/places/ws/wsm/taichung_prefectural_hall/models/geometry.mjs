@@ -4,8 +4,9 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
-import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { box, prism, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { facade } from './plan.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   brick: { slot: 'wall', graph: 'brick_flemish', roughness: 0.89 },
@@ -222,17 +223,21 @@ function roof(out, tier) {
   mansard(out, tower, 10.1, 13.93, 14.97, 0.59);
   if (tier)
     for (const side of [-1, 1])
-      for (const [x, z] of [
-        [19.0, -1.4],
-        [24.0, -6.4],
-        [29.1, -11.5],
-        [34.2, -16.6],
-      ]) {
-        const a = side * x,
-          y = 10.02;
-        box(out, 'trim', [a - 0.68, y, z - 0.34], [a + 0.68, y + 1.15, z + 0.54], white);
-        box(out, 'glazing', [a - 0.4, y + 0.18, z + 0.49], [a + 0.4, y + 0.83, z + 0.58], glass);
-        box(out, 'roof', [a - 0.77, y + 1.11, z - 0.39], [a + 0.77, y + 1.28, z + 0.6], darkRoof);
+      for (const along of [0.2, 0.4, 0.6, 0.8]) {
+        // On the lower slope over the street front, square to the wing's own eave.
+        const eave = south[3].map((v, i) => v + (south[2][i] - v) * along);
+        const run = [0.722, -0.692];
+        const at = (u, d) => [
+          side * (eave[0] + run[0] * u + run[1] * d),
+          eave[1] + run[1] * u - run[0] * d,
+        ];
+        const slab = (slot, half, front, back, low, high, tint) => {
+          const plan = [at(-half, back), at(half, back), at(half, front), at(-half, front)];
+          prism(out, slot, side > 0 ? plan : plan.reverse(), low, high, tint);
+        };
+        slab('trim', 0.68, 0.12, 1.5, 8.95, 10.1, white);
+        slab('glazing', 0.4, 0.07, 0.14, 9.13, 9.78, glass);
+        slab('roof', 0.77, 0.02, 1.6, 10.06, 10.23, darkRoof);
       }
 }
 function column(out, x, bottom, height, r, sides) {
@@ -349,7 +354,7 @@ function build(out, tier) {
   roof(out, tier);
   portico(out, tier);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -3, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -3 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -3 });
 export const buildCloseup = buildStreet;

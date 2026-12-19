@@ -16,6 +16,7 @@ import {
   surface,
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   quartzite: surface('wall', 'stone_drywall'),
@@ -600,7 +601,7 @@ const bundle = pavilion(
       { name: 'mapped-rampart-circuit', position: [0, 850, 605], lookAt: [0, 12, 25] },
     ],
   },
-  build,
+  outward(build, { maxTriangles: [1000, 4000, 16000, 64000] }),
 );
 export const { model, skyline, district, street, closeup } = bundle;
 model.category = 'fortification';

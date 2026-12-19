@@ -10,6 +10,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   lime: { slot: 'wall', graph: 'plaster_lime', roughness: 0.94 },
@@ -590,6 +591,8 @@ function sideWalls(out, tier) {
   const left = n.lo - m.lo,
     right = n.hi - m.lo,
     shoulder = n.base - 1.938;
+  // The body's end wall comes down to the roof of the low range behind it.
+  panel(out, 'lime', rear, 0, rear.length, a.base - 0.12, m.wallTop - 0.1, 0, white);
   panel(out, 'lime', rear, left, right, m.wallTop - 0.1, n.base, 0, white);
   for (const [x0, x1, y0, y1] of [
     [0, left, m.wallTop, shoulder],
@@ -625,6 +628,9 @@ function sideWalls(out, tier) {
       for (let i = 0; i < 3; i++)
         sideFen(out, f, (f.length * (i + 0.52)) / 3, b.base - 1.617, tier, true);
   }
+  // Likewise the upper chancel's end wall, between its gable and the low range's roof.
+  const annexRear = F([b.lo, b.rear], [b.hi, b.rear]);
+  panel(out, 'lime', annexRear, 0, annexRear.length, a.base - 0.12, b.base, 0, white);
   gable(out, n, tier);
   gable(out, a, tier);
   gable(out, b, tier);
@@ -635,8 +641,8 @@ function build(sink, tier) {
   standingFront(out, tier);
   towers(out, tier);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -3, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -3, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -3 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -3 });
 export const buildMaster = buildCloseup;

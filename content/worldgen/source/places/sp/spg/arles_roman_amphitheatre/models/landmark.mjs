@@ -10,6 +10,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import plan from '../arles-plan.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   limestone: { slot: 'wall', graph: 'stone_limestone_weathered', roughness: 0.96 },
@@ -457,8 +458,8 @@ function build(out, stage) {
   towers(out, stage);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { ground: ['gravel'], grade: -2, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { ground: ['gravel'], grade: -2, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { ground: ['gravel'], grade: -2, maxTriangles: 16000 });
+export const buildCloseup = outward((out) => build(out, 3), { ground: ['gravel'], grade: -2, maxTriangles: 64000 });
 export const buildMaster = buildCloseup;

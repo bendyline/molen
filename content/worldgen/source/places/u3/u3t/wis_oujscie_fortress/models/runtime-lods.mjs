@@ -13,6 +13,7 @@ import {
   buildWisloujscie,
   wisloujscieSections,
 } from '../../../../../../../../packages/worldgen/scripts/wisloujscie-model.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const { arch, cleanLoop, flatPolygon, profileArc, terrainRing, tower } = wisloujscieSections;
 const { features } = plan;
@@ -423,10 +424,10 @@ function runtimeSurfaces(out) {
   };
 }
 
-export const buildSkyline = (out) => build(out, { segments: 12, posts: 0, rails: 0 });
-export const buildDistrict = (out) => build(out, { segments: 24, posts: 16, rails: 2 });
-export const buildStreet = (out) =>
-  build(out, { segments: 48, posts: 32, rails: 4, detailedTower: true });
-export function buildCloseup(out) {
+export const buildSkyline = outward((out) => build(out, { segments: 12, posts: 0, rails: 0 }), { ground: ['ground'], grade: -5, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, { segments: 24, posts: 16, rails: 2 }), { ground: ['ground'], grade: -5 });
+export const buildStreet = outward((out) =>
+  build(out, { segments: 48, posts: 32, rails: 4, detailedTower: true }), { ground: ['ground'], grade: -5 });
+export const buildCloseup = outward(function buildCloseup(out) {
   buildWisloujscie(runtimeSurfaces(out), true);
-}
+}, { ground: ['ground'], grade: -5 });

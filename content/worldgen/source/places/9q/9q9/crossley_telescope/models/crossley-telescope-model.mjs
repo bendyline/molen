@@ -11,6 +11,7 @@ import {
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls');
@@ -342,10 +343,10 @@ function build(out, lod) {
   volumes(out, lod);
   sash(out, 1.32, lod);
 }
-export const crossleySkyline = (out) => build(out, 0);
-export const crossleyDistrict = (out) => build(out, 1);
-export const crossleyStreet = (out) => build(out, 2);
-export const crossleyCloseup = (out) => build(out, 3);
+export const crossleySkyline = outward((out) => build(out, 0));
+export const crossleyDistrict = outward((out) => build(out, 1));
+export const crossleyStreet = outward((out) => build(out, 2));
+export const crossleyCloseup = outward((out) => build(out, 3));
 const recipe = 'crossley-telescope-model.mjs';
 const camera = [27, 15, 34],
   lookAt = [-1.0, 4.8, 1.0];

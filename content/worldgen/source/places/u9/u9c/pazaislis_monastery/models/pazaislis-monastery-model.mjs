@@ -16,6 +16,7 @@ import {
   tri,
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (path) => JSON.parse(readFileSync(new URL('../' + path, import.meta.url)));
 const frame = read('map-frame.json');
@@ -585,10 +586,10 @@ function build(out, lod) {
   cloister(out, wings[0], -1, lod);
   cloister(out, wings[1], 1, lod);
 }
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { grade: -2, maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1), { grade: -2, maxTriangles: 4000 });
+export const street = outward((out) => build(out, 2), { grade: -2, maxTriangles: 16000 });
+export const closeup = outward((out) => build(out, 3), { grade: -2 });
 
 const recipe = 'pazaislis-monastery-model.mjs';
 const camera = [68, 30, 109];

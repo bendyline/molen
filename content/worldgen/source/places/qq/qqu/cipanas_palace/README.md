@@ -12,4 +12,4 @@ Exterior reconstruction. Exact roof angles, exterior window spacing, ridge and p
 
 Covers the main residence only. Gedung Bentol, the pavilions, the baths, landscaped grounds and interiors are outside this model.
 
-Build: `node content/worldgen/source/places/qq/qqu/cipanas_palace/models/generate-cipanas-palace.mjs`. Add `--check` to verify exact regeneration. 4524 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/qq/qqu/cipanas_palace/models/generate-cipanas-palace.mjs`. Add `--check` to verify exact regeneration. 4858 triangles; 6 materials; no embedded photographs.

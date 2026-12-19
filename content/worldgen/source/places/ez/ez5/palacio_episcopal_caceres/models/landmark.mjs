@@ -20,6 +20,7 @@ import {
   tube,
   tubePath,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   ashlar: surface('wall', 'stone_ashlar', 0.89),
@@ -911,7 +912,9 @@ function arcadeCourtyard(out, lod) {
       const f = (x, y, d) => w.p(x, y, d).filter((_, i) => i !== 1);
       const far = edge(f(-deeper, 0, -deeper), f(l + deeper, 0, -deeper), -W);
       const farther = deeper + 0.72;
-      const backing = edge(f(-farther, 0, -farther), f(l + farther, 0, -farther), -W);
+      // Kept short of the notch between the two wings, where its end stood out through the outer wall.
+      const overlap = 0.7;
+      const backing = edge(f(-overlap, 0, -farther), f(l + overlap, 0, -farther), -W);
       if (lod > 1) {
         wall(
           out,
@@ -990,8 +993,8 @@ function build(raw, lod) {
   tileRoof(out, lod);
   arcadeCourtyard(out, lod);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -3, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -3, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -3, maxTriangles: 16000 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -3 });
 export const buildMaster = buildCloseup;

@@ -7,6 +7,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls');
@@ -393,10 +394,10 @@ function build(out, lod) {
   decoratedTower(out, lod);
 }
 
-export const narynSkyline = (out) => build(out, 0);
-export const narynDistrict = (out) => build(out, 1);
-export const narynStreet = (out) => build(out, 2);
-export const narynCloseup = (out) => build(out, 3);
+export const narynSkyline = outward((out) => build(out, 0), { grade: -6 });
+export const narynDistrict = outward((out) => build(out, 1), { grade: -6 });
+export const narynStreet = outward((out) => build(out, 2), { grade: -6 });
+export const narynCloseup = outward((out) => build(out, 3), { grade: -6 });
 const recipe = 'naryn-castle-meybod-model.mjs';
 const camera = [61, 37, 92],
   lookAt = [-2, 8.3, 0];

@@ -16,4 +16,4 @@ Terrain is an unchanged sampled Terrarium field. Architectural plinths and steps
 
 The four main halls and outer precinct are included. Interior rooms, minor shrines, the inner enclosure and newer amenities are outside this model scope.
 
-Build: `node content/worldgen/source/places/tg/tgt/jagannath_temple_puri/models/generate-jagannath-temple-puri.mjs`. Add `--check` to verify exact regeneration. 35248 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tg/tgt/jagannath_temple_puri/models/generate-jagannath-temple-puri.mjs`. Add `--check` to verify exact regeneration. 44869 triangles; 5 materials; no embedded photographs.

@@ -11,6 +11,7 @@ import {
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward as outwardFaces } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -492,10 +493,10 @@ function build(out, level) {
   gateways(out, level);
 }
 
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outwardFaces((out) => build(out, 0), { ground: ['sand'], grade: -3 });
+export const district = outwardFaces((out) => build(out, 1), { ground: ['sand'], grade: -3 });
+export const street = outwardFaces((out) => build(out, 2), { ground: ['sand'], grade: -3 });
+export const closeup = outwardFaces((out) => build(out, 3), { ground: ['sand'], grade: -3 });
 
 const recipe = 'amphitheatre-of-merida-model.mjs';
 const camera = [129, 114, 93],

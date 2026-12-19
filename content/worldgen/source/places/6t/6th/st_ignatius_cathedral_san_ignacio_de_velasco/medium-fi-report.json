@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
-    "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6"
+    "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05"
   },
-  "sourceHash": "sha256:96f83251d88762ad17d552ed93d993c0ac6e4ce0cc083e109aec638514e198df",
-  "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:275928cab8b9ed5a95254d8cea7d89cfff5dfb9f6876b2e6696d04c2b66429b2",
+  "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:4fd6b9f8deeec2a1474b339d347177c4abfa5a69b3474eb487341cbeba0994f6",
-      "bytes": 84264,
-      "gzipBytes": 19258,
-      "triangles": 990,
-      "cpuBytes": 78012,
-      "gpuBytes": 78012,
+      "hash": "sha256:a7072ddffa4b87852b5ad0873cc19c6de5de58b5d879513101a0532cf2ee7330",
+      "bytes": 85200,
+      "gzipBytes": 19588,
+      "triangles": 1000,
+      "cpuBytes": 78940,
+      "gpuBytes": 78940,
       "errorMeters": 0.81,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:9207e98251e8596b81a256647fddf292f88b7bfb15e1e185470616827290cfa4",
-      "bytes": 238620,
-      "gzipBytes": 46149,
-      "triangles": 2962,
-      "cpuBytes": 232332,
-      "gpuBytes": 232332,
+      "hash": "sha256:14497a030256bc96026737a57ba4d64c17b33850cc1f53561c15934db539c297",
+      "bytes": 243076,
+      "gzipBytes": 47307,
+      "triangles": 3025,
+      "cpuBytes": 236780,
+      "gpuBytes": 236780,
       "errorMeters": 0.42,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e65722ee703ee8ce48234ba2f91a9ba99067adf3902b7f9711db71b011b0851d",
-      "bytes": 839496,
-      "gzipBytes": 164425,
-      "triangles": 10976,
-      "cpuBytes": 833160,
-      "gpuBytes": 833160,
+      "hash": "sha256:b109e236fab62ead12c4aa269de64be1410b0d010a6ff2bc6328bced435c33ec",
+      "bytes": 846144,
+      "gzipBytes": 166445,
+      "triangles": 11093,
+      "cpuBytes": 839804,
+      "gpuBytes": 839804,
       "errorMeters": 0.19,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:1400bf65e86864888ab32d49e48dfe99a83fa8dd00e38fce5bfc4b3d3024f587",
-      "bytes": 1055320,
-      "gzipBytes": 210040,
-      "triangles": 13812,
-      "cpuBytes": 1048968,
-      "gpuBytes": 1048968,
+      "hash": "sha256:5d8cf556379b23ce5306dc3fc448ae7fe804bffeaa9d4e817009f5d20159f83f",
+      "bytes": 1062124,
+      "gzipBytes": 212055,
+      "triangles": 13931,
+      "cpuBytes": 1055768,
+      "gpuBytes": 1055768,
       "errorMeters": 0.065,
       "drawCalls": 5
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:356497e0dfdb65942dfbe6f3c8f1c17be4b236b6d1f3f6e84228e5325cba365b",
+      "hash": "sha256:6cf33b67cc9c42436cbec1fc823437016ec97be4f9a2f82099e85057892cb2d9",
       "state": {
         "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
-        "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6",
-        "lodHash": "sha256:1400bf65e86864888ab32d49e48dfe99a83fa8dd00e38fce5bfc4b3d3024f587",
+        "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05",
+        "lodHash": "sha256:5d8cf556379b23ce5306dc3fc448ae7fe804bffeaa9d4e817009f5d20159f83f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 52822,
+        "triangles": 52941,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/terrain-review.terrain.json",
@@ -135,23 +142,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.88,
+        "reviewCenter": [
+          4.8685,
+          11.5685,
+          -1.0664
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:fd21433ee79ebb01032e3f7004df4b17b9a8f90a556a4378f67512336e4c7656",
+      "hash": "sha256:e3298f6385cda4eeda72fe3a92b37a3d590cb57fc60eb94c4a7b5f08500e4886",
       "state": {
         "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
-        "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6",
-        "lodHash": "sha256:1400bf65e86864888ab32d49e48dfe99a83fa8dd00e38fce5bfc4b3d3024f587",
+        "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05",
+        "lodHash": "sha256:5d8cf556379b23ce5306dc3fc448ae7fe804bffeaa9d4e817009f5d20159f83f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 52822,
+        "triangles": 52941,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/terrain-review.terrain.json",
@@ -179,23 +194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.88,
+        "reviewCenter": [
+          4.8685,
+          11.5685,
+          -1.0664
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:be34ada76668dbb4d21015e4a728620f457544e2988d60d0e1b10ea9944bf0a0",
+      "hash": "sha256:4bffd5362a8d6f349d7a8edccf3e0e9adba9a2affadb534180ff147488ef3c22",
       "state": {
         "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
-        "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6",
-        "lodHash": "sha256:1400bf65e86864888ab32d49e48dfe99a83fa8dd00e38fce5bfc4b3d3024f587",
+        "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05",
+        "lodHash": "sha256:5d8cf556379b23ce5306dc3fc448ae7fe804bffeaa9d4e817009f5d20159f83f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 52822,
+        "triangles": 52941,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/terrain-review.terrain.json",
@@ -223,23 +246,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.88,
+        "reviewCenter": [
+          4.8685,
+          11.5685,
+          -1.0664
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:c3b4c59e7d19241c1e44269ff9dd2800e8ff622d21d50b3404515b7b29d30a3d",
+      "hash": "sha256:d317a040631712e90fef9473937bcc42bf60572e06d835b466b8c348e32cd87a",
       "state": {
         "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
-        "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6",
-        "lodHash": "sha256:1400bf65e86864888ab32d49e48dfe99a83fa8dd00e38fce5bfc4b3d3024f587",
+        "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05",
+        "lodHash": "sha256:5d8cf556379b23ce5306dc3fc448ae7fe804bffeaa9d4e817009f5d20159f83f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 52822,
+        "triangles": 52941,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/terrain-review.terrain.json",
@@ -267,23 +298,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.88,
+        "reviewCenter": [
+          4.8685,
+          11.5685,
+          -1.0664
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:a4c7fe0f3df5ed0e19878c6ac7d05928136245b90a7140761889ed205941846e",
+      "hash": "sha256:59bce7433858c0a038c766d786bc7f187d86d28d74e4c8c33f811faf828a8752",
       "state": {
         "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
-        "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6",
-        "lodHash": "sha256:9207e98251e8596b81a256647fddf292f88b7bfb15e1e185470616827290cfa4",
+        "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05",
+        "lodHash": "sha256:14497a030256bc96026737a57ba4d64c17b33850cc1f53561c15934db539c297",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41972,
+        "triangles": 42035,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/terrain-review.terrain.json",
@@ -311,23 +350,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.88,
+        "reviewCenter": [
+          4.8685,
+          11.5685,
+          -1.0664
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:a060cc338d22ad77425ca0f40bb1c16a111dcb9ed1bb0d1aa07570c03b85f449",
+      "hash": "sha256:7b3e0034a041ab10be6cb3e686769dfbe1a5617d8671accc6ba9a4dff41ef7c0",
       "state": {
         "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
-        "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6",
-        "lodHash": "sha256:9207e98251e8596b81a256647fddf292f88b7bfb15e1e185470616827290cfa4",
+        "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05",
+        "lodHash": "sha256:14497a030256bc96026737a57ba4d64c17b33850cc1f53561c15934db539c297",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41972,
+        "triangles": 42035,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/terrain-review.terrain.json",
@@ -355,23 +402,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.88,
+        "reviewCenter": [
+          4.8685,
+          11.5685,
+          -1.0664
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:e8daf397137e8bb3b0cbbbd08c4f4e8ee37cacaf525932e3eaa44122c54c0438",
+      "hash": "sha256:3b1880c84542104f0d204dc6b05b583640005f25ce5487741325f6671f3d189a",
       "state": {
         "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
-        "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6",
-        "lodHash": "sha256:9207e98251e8596b81a256647fddf292f88b7bfb15e1e185470616827290cfa4",
+        "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05",
+        "lodHash": "sha256:14497a030256bc96026737a57ba4d64c17b33850cc1f53561c15934db539c297",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41972,
+        "triangles": 42035,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/terrain-review.terrain.json",
@@ -399,23 +454,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.88,
+        "reviewCenter": [
+          4.8685,
+          11.5685,
+          -1.0664
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:a9b55a39e16540d22fbff934b7c132aa6a49ede0f56d26f1562b9e95386d3f85",
+      "hash": "sha256:1dde646b2966993a866d2d33c4c9f149a77d40b87142474acc4823e6d78bad05",
       "state": {
         "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
-        "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6",
-        "lodHash": "sha256:9207e98251e8596b81a256647fddf292f88b7bfb15e1e185470616827290cfa4",
+        "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05",
+        "lodHash": "sha256:14497a030256bc96026737a57ba4d64c17b33850cc1f53561c15934db539c297",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41972,
+        "triangles": 42035,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/terrain-review.terrain.json",
@@ -443,23 +506,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.88,
+        "reviewCenter": [
+          4.8685,
+          11.5685,
+          -1.0664
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:4e2075a53c4f5645a31321ac5cc632b38c6bcb4471df2f9aa66fae51a9af5cb5",
+      "hash": "sha256:60528960e697d3e56a4eff9a1611c2861f9a53179fa469975442bb10cfe61e1c",
       "state": {
         "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
-        "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6",
-        "lodHash": "sha256:4fd6b9f8deeec2a1474b339d347177c4abfa5a69b3474eb487341cbeba0994f6",
+        "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05",
+        "lodHash": "sha256:a7072ddffa4b87852b5ad0873cc19c6de5de58b5d879513101a0532cf2ee7330",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40000,
+        "triangles": 40010,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/terrain-review.terrain.json",
@@ -487,23 +558,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.88,
+        "reviewCenter": [
+          4.8685,
+          11.5685,
+          -1.0664
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:a5134b0f7620de1e28eb3a6df04d4c1b5c4c2ec2d665bd5f01d72a9725a97a9c",
+      "hash": "sha256:898395611591c396077aeb33c827be1b657cd64319ae8fb929c6c570f746e042",
       "state": {
         "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
-        "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6",
-        "lodHash": "sha256:4fd6b9f8deeec2a1474b339d347177c4abfa5a69b3474eb487341cbeba0994f6",
+        "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05",
+        "lodHash": "sha256:a7072ddffa4b87852b5ad0873cc19c6de5de58b5d879513101a0532cf2ee7330",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40000,
+        "triangles": 40010,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/terrain-review.terrain.json",
@@ -531,23 +610,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.88,
+        "reviewCenter": [
+          4.8685,
+          11.5685,
+          -1.0664
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:47101af2e9c0fb378596d294882d5bb5ffe7df3fde8c2575156057d3ca31c1cf",
+      "hash": "sha256:71fd2f8c1caccfaedaa161054cd624b4edd06edb83e90e1949ad5c86fa46f4ad",
       "state": {
         "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
-        "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6",
-        "lodHash": "sha256:4fd6b9f8deeec2a1474b339d347177c4abfa5a69b3474eb487341cbeba0994f6",
+        "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05",
+        "lodHash": "sha256:a7072ddffa4b87852b5ad0873cc19c6de5de58b5d879513101a0532cf2ee7330",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 40000,
+        "triangles": 40010,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/terrain-review.terrain.json",
@@ -575,23 +662,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.88,
+        "reviewCenter": [
+          4.8685,
+          11.5685,
+          -1.0664
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:dde83d31882639fadba90d8690b0bd405c92c983c21ae2698fd456cc79cd95fc",
+      "hash": "sha256:5f74c19509dfb26f17c9ee07ac0feafa049d22f05be745f196d31057b10539e3",
       "state": {
         "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
-        "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6",
-        "lodHash": "sha256:4fd6b9f8deeec2a1474b339d347177c4abfa5a69b3474eb487341cbeba0994f6",
+        "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05",
+        "lodHash": "sha256:a7072ddffa4b87852b5ad0873cc19c6de5de58b5d879513101a0532cf2ee7330",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40000,
+        "triangles": 40010,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/terrain-review.terrain.json",
@@ -619,23 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.88,
+        "reviewCenter": [
+          4.8685,
+          11.5685,
+          -1.0664
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:7e75139109fcb7e9fed3318e6d7f22fcc4d687f8867237072fa6481230b7b451",
+      "hash": "sha256:a8fd5c385c1bc39a92eaf0e6ce469da4338d4de64aa4e9898097e6e732d50f6f",
       "state": {
         "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
-        "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6",
-        "lodHash": "sha256:4fd6b9f8deeec2a1474b339d347177c4abfa5a69b3474eb487341cbeba0994f6",
+        "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05",
+        "lodHash": "sha256:a7072ddffa4b87852b5ad0873cc19c6de5de58b5d879513101a0532cf2ee7330",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33760,
+        "triangles": 33770,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/terrain-review.terrain.json",
@@ -663,23 +766,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.88,
+        "reviewCenter": [
+          4.8685,
+          11.5685,
+          -1.0664
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/plaza-gable-painted-front-and-belfry.png",
-      "hash": "sha256:d3bf4d5f0485f6cc330996af1ea94a0ad547d1aa7b3f2041d949ee49a535bf91",
+      "hash": "sha256:9a8cac9da48818a5930c010cbe9c6a5dcca5d186efdce8195e87ab7664b50eaf",
       "state": {
         "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
-        "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6",
-        "lodHash": "sha256:1400bf65e86864888ab32d49e48dfe99a83fa8dd00e38fce5bfc4b3d3024f587",
+        "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05",
+        "lodHash": "sha256:5d8cf556379b23ce5306dc3fc448ae7fe804bffeaa9d4e817009f5d20159f83f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 52822,
+        "triangles": 52941,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/terrain-review.terrain.json",
@@ -707,23 +818,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.88,
+        "reviewCenter": [
+          4.8685,
+          11.5685,
+          -1.0664
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/front-choir-stairs-and-gallery.png",
-      "hash": "sha256:31076d7cc1870e2d8cbbd595def0127b0af2228d34b08494f84272c2add8030b",
+      "hash": "sha256:b5c7d3d1d3f78541d9907022a6547aea58b23e1b64690d08f880e1ae44b86096",
       "state": {
         "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
-        "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6",
-        "lodHash": "sha256:1400bf65e86864888ab32d49e48dfe99a83fa8dd00e38fce5bfc4b3d3024f587",
+        "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05",
+        "lodHash": "sha256:5d8cf556379b23ce5306dc3fc448ae7fe804bffeaa9d4e817009f5d20159f83f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 52822,
+        "triangles": 52941,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/terrain-review.terrain.json",
@@ -751,23 +870,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.88,
+        "reviewCenter": [
+          4.8685,
+          11.5685,
+          -1.0664
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/side-veranda-and-attached-rear-range.png",
-      "hash": "sha256:73758346f33045de57e24a1b4be4d01f8d1a63bb20ff83f1cfe4f97520c47acb",
+      "hash": "sha256:34be440bde8638c8935358e901d4051da5e4024ae95d115f7f22b824e1cc48d1",
       "state": {
         "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
-        "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6",
-        "lodHash": "sha256:1400bf65e86864888ab32d49e48dfe99a83fa8dd00e38fce5bfc4b3d3024f587",
+        "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05",
+        "lodHash": "sha256:5d8cf556379b23ce5306dc3fc448ae7fe804bffeaa9d4e817009f5d20159f83f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 52822,
+        "triangles": 52941,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/terrain-review.terrain.json",
@@ -795,23 +922,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.88,
+        "reviewCenter": [
+          4.8685,
+          11.5685,
+          -1.0664
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-san-ignacio-cathedral-skyline.png",
-      "hash": "sha256:f7112960b0145b7cb7d772cad8d6c132eb97ecf87af79d03ab96d3d9f770494a",
+      "hash": "sha256:7e2f50e8b9a17ea97a15a310a6355ec6f038fa7e5a6a8c0f9ec1a2ef090ce244",
       "state": {
         "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
-        "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6",
-        "lodHash": "sha256:4fd6b9f8deeec2a1474b339d347177c4abfa5a69b3474eb487341cbeba0994f6",
+        "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05",
+        "lodHash": "sha256:a7072ddffa4b87852b5ad0873cc19c6de5de58b5d879513101a0532cf2ee7330",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40000,
+        "triangles": 40010,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/terrain-review.terrain.json",
@@ -839,23 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.88,
+        "reviewCenter": [
+          4.8685,
+          11.5685,
+          -1.0664
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-san-ignacio-cathedral-district.png",
-      "hash": "sha256:6a52da2aa5f7f38cb90fe4b1e5f1c557deaeff52b74fbab262c4ecede20d0526",
+      "hash": "sha256:ac0d022c562f8cc6752ff0ddbb58628150d9a6feffd2969c92c1e14d5519d580",
       "state": {
         "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
-        "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6",
-        "lodHash": "sha256:9207e98251e8596b81a256647fddf292f88b7bfb15e1e185470616827290cfa4",
+        "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05",
+        "lodHash": "sha256:14497a030256bc96026737a57ba4d64c17b33850cc1f53561c15934db539c297",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41972,
+        "triangles": 42035,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/terrain-review.terrain.json",
@@ -883,23 +1026,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.88,
+        "reviewCenter": [
+          4.8685,
+          11.5685,
+          -1.0664
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-san-ignacio-cathedral-street.png",
-      "hash": "sha256:c1f9ce7a4a30475eedc36ead7ab7e9c0a066e29b725f02789d621e9be110ec51",
+      "hash": "sha256:77273c5770adf210d9fe4dbd8321d52a3f9be06bd98df2659e4a5af39b16a2cd",
       "state": {
         "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
-        "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6",
-        "lodHash": "sha256:e65722ee703ee8ce48234ba2f91a9ba99067adf3902b7f9711db71b011b0851d",
+        "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05",
+        "lodHash": "sha256:b109e236fab62ead12c4aa269de64be1410b0d010a6ff2bc6328bced435c33ec",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 49986,
+        "triangles": 50103,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/terrain-review.terrain.json",
@@ -927,23 +1078,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.88,
+        "reviewCenter": [
+          4.8685,
+          11.5685,
+          -1.0664
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-san-ignacio-cathedral-closeup.png",
-      "hash": "sha256:d5cb3d72eff6519c921487936105c54e5c6c11c15bb52cd328105df707e01e5a",
+      "hash": "sha256:572a0874e58f00201104b6e4335c223252c7cec8444583cb8105e1780142646a",
       "state": {
         "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
-        "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6",
-        "lodHash": "sha256:1400bf65e86864888ab32d49e48dfe99a83fa8dd00e38fce5bfc4b3d3024f587",
+        "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05",
+        "lodHash": "sha256:5d8cf556379b23ce5306dc3fc448ae7fe804bffeaa9d4e817009f5d20159f83f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 52822,
+        "triangles": 52941,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/terrain-review.terrain.json",
@@ -971,23 +1130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.88,
+        "reviewCenter": [
+          4.8685,
+          11.5685,
+          -1.0664
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:4b64ca3fe1e9e3225af96b61087363d2aed9bd09d576d16e82193fabcd9a0be1",
+      "hash": "sha256:3fb4f0c0bdcdc95a2932f024855b150fdafef272fdde7a5eb985d65ecfc9cf3b",
       "state": {
         "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
-        "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6",
-        "lodHash": "sha256:4fd6b9f8deeec2a1474b339d347177c4abfa5a69b3474eb487341cbeba0994f6",
+        "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05",
+        "lodHash": "sha256:a7072ddffa4b87852b5ad0873cc19c6de5de58b5d879513101a0532cf2ee7330",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 40000,
+        "triangles": 40010,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/terrain-review.terrain.json",
@@ -1015,23 +1182,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.88,
+        "reviewCenter": [
+          4.8685,
+          11.5685,
+          -1.0664
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:a060cc338d22ad77425ca0f40bb1c16a111dcb9ed1bb0d1aa07570c03b85f449",
+      "hash": "sha256:7b3e0034a041ab10be6cb3e686769dfbe1a5617d8671accc6ba9a4dff41ef7c0",
       "state": {
         "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
-        "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6",
-        "lodHash": "sha256:9207e98251e8596b81a256647fddf292f88b7bfb15e1e185470616827290cfa4",
+        "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05",
+        "lodHash": "sha256:14497a030256bc96026737a57ba4d64c17b33850cc1f53561c15934db539c297",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41972,
+        "triangles": 42035,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/terrain-review.terrain.json",
@@ -1059,23 +1234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.88,
+        "reviewCenter": [
+          4.8685,
+          11.5685,
+          -1.0664
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:b6e1de4ee9de7a4f4e3cc88f3753777ddadeb31f7c8ff1a509d03c454e75929f",
+      "hash": "sha256:61e3a157bace6cb96e8557398b1fb66b4df079742c85c562630b08c86530bd13",
       "state": {
         "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
-        "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6",
-        "lodHash": "sha256:e65722ee703ee8ce48234ba2f91a9ba99067adf3902b7f9711db71b011b0851d",
+        "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05",
+        "lodHash": "sha256:b109e236fab62ead12c4aa269de64be1410b0d010a6ff2bc6328bced435c33ec",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 49986,
+        "triangles": 50103,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/terrain-review.terrain.json",
@@ -1103,23 +1286,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.88,
+        "reviewCenter": [
+          4.8685,
+          11.5685,
+          -1.0664
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:729cf23cac905ccb56b96d579aff72b9a9d66da6226dd277a32eff6fc420e8f8",
+      "hash": "sha256:7fe5f500e0642d37554080c79b70f966d781513dbabcd33c30b99b85790fb661",
       "state": {
         "assetId": "molen.worldgen.structure.st_ignatius_cathedral_san_ignacio_de_velasco",
-        "runtimeHash": "sha256:60e3bf464d20799bb7543f3ad8242707c00cc7c90e793b9d8914900aaf7be3e6",
-        "lodHash": "sha256:1400bf65e86864888ab32d49e48dfe99a83fa8dd00e38fce5bfc4b3d3024f587",
+        "runtimeHash": "sha256:51464d8070a52aee7e1145f9dcf43b4bd4c2bd084078223f71e3825521db2c05",
+        "lodHash": "sha256:5d8cf556379b23ce5306dc3fc448ae7fe804bffeaa9d4e817009f5d20159f83f",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 52822,
+        "triangles": 52941,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/6t/6th/st_ignatius_cathedral_san_ignacio_de_velasco/terrain-review.terrain.json",
@@ -1147,8 +1338,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.88,
+        "reviewCenter": [
+          4.8685,
+          11.5685,
+          -1.0664
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

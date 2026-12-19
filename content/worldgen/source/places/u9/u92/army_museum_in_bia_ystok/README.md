@@ -12,4 +12,4 @@ The native outline and two exact 2020 views establish the street building and ma
 
 The original elevation field is unchanged. The model represents the Kilińskiego premises while used as the museum in August 2020. The adjacent address, interiors and later site are outside scope.
 
-Build: `node content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/models/generate-bialystok-museum.mjs`. Add `--check` to verify exact regeneration. 4452 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u9/u92/army_museum_in_bia_ystok/models/generate-bialystok-museum.mjs`. Add `--check` to verify exact regeneration. 4508 triangles; 4 materials; no embedded photographs.

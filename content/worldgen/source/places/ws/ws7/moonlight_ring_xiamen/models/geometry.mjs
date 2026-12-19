@@ -5,6 +5,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   glass: {
@@ -121,7 +122,7 @@ function ring(out, detail) {
   annulus(out, detail);
   foot(out, detail);
 }
-export const buildSkyline = (out) => ring(out, 0);
-export const buildDistrict = (out) => ring(out, 1);
-export const buildStreet = (out) => ring(out, 2);
-export const buildCloseup = (out) => ring(out, 3);
+export const buildSkyline = outward((out) => ring(out, 0), { grade: -4 });
+export const buildDistrict = outward((out) => ring(out, 1), { grade: -4 });
+export const buildStreet = outward((out) => ring(out, 2), { grade: -4 });
+export const buildCloseup = outward((out) => ring(out, 3), { grade: -4 });

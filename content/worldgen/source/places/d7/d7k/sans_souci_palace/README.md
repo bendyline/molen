@@ -12,4 +12,4 @@ Circa 1819 exterior is reconstructed from prints and surviving walls. Individual
 
 The original ground samples are preserved. Historic landscaping, annexes, the chapel, interiors and furnishings are outside the main residence model. The stair and footing grade are approximate.
 
-Build: `node content/worldgen/source/places/d7/d7k/sans_souci_palace/models/generate-sans-souci-palace-milot.mjs`. Add `--check` to verify exact regeneration. 26203 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/d7/d7k/sans_souci_palace/models/generate-sans-souci-palace-milot.mjs`. Add `--check` to verify exact regeneration. 27724 triangles; 6 materials; no embedded photographs.

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const plan = JSON.parse(
     fs.readFileSync(
@@ -599,9 +600,9 @@ function build(o, _f, d = 3) {
   frontWall(o, d);
   towers(o, d);
 }
-export const brisbaneSynagogueSkyline = (o, f) => build(o, f, 0);
-export const brisbaneSynagogueDistrict = (o, f) => build(o, f, 1);
-export const brisbaneSynagogueStreet = (o, f) => build(o, f, 2);
+export const brisbaneSynagogueSkyline = outward((o, f) => build(o, f, 0), { maxTriangles: 1000 });
+export const brisbaneSynagogueDistrict = outward((o, f) => build(o, f, 1));
+export const brisbaneSynagogueStreet = outward((o, f) => build(o, f, 2));
 export const brisbaneSynagogueModel = {
   id: 'brisbane_synagogue',
   key: 'brisbane_synagogue',
@@ -610,7 +611,7 @@ export const brisbaneSynagogueModel = {
   title: 'Brisbane Synagogue',
   category: 'religious',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief:
     'Complete surviving1886synagogue on its original six-vertex whole outline/rear jog. High nave/gabled roof and lower side aisles, pale rendered street facade, deep round rose/portal arches and original circular/flower tracery, twin octagonal towers with open upper arcades/pointed faceted spires, geometric friezes/gable vent and intrinsic threshold steps. Exact published1949public-domain facade and current native plan; hidden height/roof/side/color estimates. No neighboring buildings, grounds, signs or interior.',

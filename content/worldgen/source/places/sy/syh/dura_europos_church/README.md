@@ -12,4 +12,4 @@ The model reconstructs the worship phase around 250 CE on the modern surveyed co
 
 The basin and canopy follow Pearson’s recorded section. The painted plaster is represented by muted tonal modeling without reproducing the complete mural cycle. Nearby buildings, city walls and the later embankment are outside the selected footprint.
 
-Build: `node content/worldgen/source/places/sy/syh/dura_europos_church/models/generate-dura-europos-church.mjs`. Add `--check` to verify exact regeneration. 1752 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sy/syh/dura_europos_church/models/generate-dura-europos-church.mjs`. Add `--check` to verify exact regeneration. 1843 triangles; 5 materials; no embedded photographs.

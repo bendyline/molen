@@ -14,7 +14,7 @@ Two common256² volcanic masonry/grain graphs with metric UVs and linear tints. 
 
 ## Model and axes
 
-2,216 triangles; 6,648 vertices; 3 material groups; 268,388 bytes. Native bounds: -118.100, -10.000, -111.040 to 118.060, 65.700, 111.071. Source hash: `sha256:19167bdf373b316068d7513ca32c11f063107de9b1e051aa24e8126e758ad001`.
+2,240 triangles; 6,720 vertices; 3 material groups; 271,268 bytes. Native bounds: -118.100, -10.000, -111.040 to 118.060, 65.700, 111.071. Source hash: `sha256:372d58b5533738201af674d6ce1a3d8c1aa83a6cccd71b64bf4e495ff3a9a910`.
 
 {"x":"east-southeast across pyramid","y":"up","z":"south-southwest"}
 

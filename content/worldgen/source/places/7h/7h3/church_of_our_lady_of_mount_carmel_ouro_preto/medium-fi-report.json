@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-    "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5"
+    "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944"
   },
-  "sourceHash": "sha256:280bc5071840e60c86887484cf382adfd754c670112e596c21522d181b6418af",
-  "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:db775cf72de171a0635fd8725ac7abe66e0c57474a146d7627bd47dc44541042",
+  "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.5
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:3825549d8decaa5e8d1e366483acb3f8173a23e6ec103b2fd68b34de24b585c6",
-      "bytes": 74440,
-      "gzipBytes": 20585,
-      "triangles": 920,
-      "cpuBytes": 65928,
-      "gpuBytes": 65928,
+      "hash": "sha256:86e619c689828af8c3dbb155a478b1b7437bdb52fcc373121c84c5eea3a78d0f",
+      "bytes": 80756,
+      "gzipBytes": 22039,
+      "triangles": 1000,
+      "cpuBytes": 72240,
+      "gpuBytes": 72240,
       "errorMeters": 1.27,
       "drawCalls": 7
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:0d6016ee57d5f25d9aa9d28b65954819fab815f787275b44f6c9411cd979de9a",
-      "bytes": 201320,
-      "gzipBytes": 54035,
-      "triangles": 2606,
-      "cpuBytes": 192760,
-      "gpuBytes": 192760,
+      "hash": "sha256:96558ce6eb515aa4dd3e7093bf5e01aa6de61c9b56ce2aef078c896f93126fa8",
+      "bytes": 300048,
+      "gzipBytes": 78554,
+      "triangles": 3922,
+      "cpuBytes": 291484,
+      "gpuBytes": 291484,
       "errorMeters": 0.5,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:252955afb2e8950f0634c42249f8b325619bbc64e4739abd242e4b3d537ab4d6",
-      "bytes": 314744,
-      "gzipBytes": 85781,
-      "triangles": 4288,
-      "cpuBytes": 306168,
-      "gpuBytes": 306168,
+      "hash": "sha256:38ea33a2b76401b02e69cdfe081e3148c47f90d2113ba54e74c4a976fe030b30",
+      "bytes": 462812,
+      "gzipBytes": 125173,
+      "triangles": 6272,
+      "cpuBytes": 454224,
+      "gpuBytes": 454224,
       "errorMeters": 0.16,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:228305bce8e6cad14a009d654951c37b4cda8cab52a6f5dcff46f67b4e85297d",
-      "bytes": 428240,
-      "gzipBytes": 121574,
-      "triangles": 5850,
-      "cpuBytes": 419652,
-      "gpuBytes": 419652,
+      "hash": "sha256:685983ba1891cd4f898c81d35b4aba20dfcfc2061f464c7a54a2be25530481dc",
+      "bytes": 618284,
+      "gzipBytes": 177701,
+      "triangles": 8389,
+      "cpuBytes": 609668,
+      "gpuBytes": 609668,
       "errorMeters": 0.05,
       "drawCalls": 7
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:5df7112322aeb26fdca9392c4576888f9fecb9b88a73ecb51f39cbd0fe205271",
+      "hash": "sha256:2216217d131914305f8c70a31158126507f726e5f8785103b362a38876a474f4",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-        "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-        "lodHash": "sha256:228305bce8e6cad14a009d654951c37b4cda8cab52a6f5dcff46f67b4e85297d",
+        "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+        "lodHash": "sha256:685983ba1891cd4f898c81d35b4aba20dfcfc2061f464c7a54a2be25530481dc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 44860,
+        "triangles": 47399,
         "groundY": -53,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/terrain-review.terrain.json",
@@ -152,22 +159,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.18,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:b359c5f55bbf0e960b64336b21f6c783ca5e94288a8a9ea12ca8e13fabbf9e1a",
+      "hash": "sha256:12083e384efe4da0620d241380c86b266bb986cb6c4ecab708ac95969b6b1500",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-        "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-        "lodHash": "sha256:228305bce8e6cad14a009d654951c37b4cda8cab52a6f5dcff46f67b4e85297d",
+        "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+        "lodHash": "sha256:685983ba1891cd4f898c81d35b4aba20dfcfc2061f464c7a54a2be25530481dc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44860,
+        "triangles": 47399,
         "groundY": -53,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/terrain-review.terrain.json",
@@ -205,22 +212,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.18,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:578ecad80e649e0ebe4a1c0ec576c5d314b5c3e6de86ac124f0b83460288f43b",
+      "hash": "sha256:05baa7b146b0259a483943731c9cb3787478e78d02e59bd6230e5b930682e39b",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-        "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-        "lodHash": "sha256:228305bce8e6cad14a009d654951c37b4cda8cab52a6f5dcff46f67b4e85297d",
+        "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+        "lodHash": "sha256:685983ba1891cd4f898c81d35b4aba20dfcfc2061f464c7a54a2be25530481dc",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 44860,
+        "triangles": 47399,
         "groundY": -53,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/terrain-review.terrain.json",
@@ -258,22 +265,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.18,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:c03f4a0ef5340d11d703d3a545c7b50c1f6793b02e63a4240b5040f5c9bd197e",
+      "hash": "sha256:6afc0a1ecac81d27cdff888fcc5ff50e15995fde19839b2af05d41c6327b9362",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-        "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-        "lodHash": "sha256:228305bce8e6cad14a009d654951c37b4cda8cab52a6f5dcff46f67b4e85297d",
+        "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+        "lodHash": "sha256:685983ba1891cd4f898c81d35b4aba20dfcfc2061f464c7a54a2be25530481dc",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44860,
+        "triangles": 47399,
         "groundY": -53,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/terrain-review.terrain.json",
@@ -311,22 +318,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.18,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:05db4bce1f888ecb71223a14d8eae0dbe2d24b7e268f006e9814c26cfd849438",
+      "hash": "sha256:e5197e4b655c82883b38636f28a5683ee42de6a7dc590f108801e2021baff8d5",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-        "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-        "lodHash": "sha256:0d6016ee57d5f25d9aa9d28b65954819fab815f787275b44f6c9411cd979de9a",
+        "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+        "lodHash": "sha256:96558ce6eb515aa4dd3e7093bf5e01aa6de61c9b56ce2aef078c896f93126fa8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 41616,
+        "triangles": 42932,
         "groundY": -53,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/terrain-review.terrain.json",
@@ -364,22 +371,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.18,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:0e4a144c8bcb74fc17ad2091bb29d5b09b3caedc326f877d2709b79fcb7c45ea",
+      "hash": "sha256:46338504d7e3608d8c9fe55ce13a77716b673c753ae0863953cd7d01baadd995",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-        "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-        "lodHash": "sha256:0d6016ee57d5f25d9aa9d28b65954819fab815f787275b44f6c9411cd979de9a",
+        "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+        "lodHash": "sha256:96558ce6eb515aa4dd3e7093bf5e01aa6de61c9b56ce2aef078c896f93126fa8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41616,
+        "triangles": 42932,
         "groundY": -53,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/terrain-review.terrain.json",
@@ -417,22 +424,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.18,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:a521ba367dfe37db1cf6f5a2f7104507e08bf9edda0c3e8bbc881154d9302d72",
+      "hash": "sha256:8e7f51be3b4447be926b937f740f507d4190bf7311daa0313c90083aa60f9f65",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-        "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-        "lodHash": "sha256:0d6016ee57d5f25d9aa9d28b65954819fab815f787275b44f6c9411cd979de9a",
+        "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+        "lodHash": "sha256:96558ce6eb515aa4dd3e7093bf5e01aa6de61c9b56ce2aef078c896f93126fa8",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 41616,
+        "triangles": 42932,
         "groundY": -53,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/terrain-review.terrain.json",
@@ -470,22 +477,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.18,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:b92218ebf86be20684a888b3d9fe99154bd6bbda9bf0fd10712534c131dfe5c2",
+      "hash": "sha256:a22b8e974a5a0278084ef908e5b417c9cf4e62f668fc44aab9cade0a0297844e",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-        "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-        "lodHash": "sha256:0d6016ee57d5f25d9aa9d28b65954819fab815f787275b44f6c9411cd979de9a",
+        "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+        "lodHash": "sha256:96558ce6eb515aa4dd3e7093bf5e01aa6de61c9b56ce2aef078c896f93126fa8",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41616,
+        "triangles": 42932,
         "groundY": -53,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/terrain-review.terrain.json",
@@ -523,22 +530,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.18,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:2d6de00d7b97945e72a860cbac36f78d516491ba89d53c16a304cefb5560b7a4",
+      "hash": "sha256:a7ae1184389d315f83b3279f124c6b4c1c65081e61387495fefb3b71d0330364",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-        "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-        "lodHash": "sha256:3825549d8decaa5e8d1e366483acb3f8173a23e6ec103b2fd68b34de24b585c6",
+        "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+        "lodHash": "sha256:86e619c689828af8c3dbb155a478b1b7437bdb52fcc373121c84c5eea3a78d0f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 39930,
+        "triangles": 40010,
         "groundY": -53,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/terrain-review.terrain.json",
@@ -576,22 +583,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.18,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:7f2221217710ef5d045c9a579b4a145ba52741fd5443527d22f8037e6620a91e",
+      "hash": "sha256:3b028325cb7369e98af0ec7b5abbdacc2cc7ae0fc97f8a1204a3c0c2af26dcc9",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-        "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-        "lodHash": "sha256:3825549d8decaa5e8d1e366483acb3f8173a23e6ec103b2fd68b34de24b585c6",
+        "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+        "lodHash": "sha256:86e619c689828af8c3dbb155a478b1b7437bdb52fcc373121c84c5eea3a78d0f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39930,
+        "triangles": 40010,
         "groundY": -53,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/terrain-review.terrain.json",
@@ -629,22 +636,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.18,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:9365e4b36a5f9e7f8dbb031461061a1f680feb8551120572fbb6a680916cc835",
+      "hash": "sha256:9f5bfd1b8826c372b1660dc4833357a033cdb278664ce0cba886601f8328c0e2",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-        "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-        "lodHash": "sha256:3825549d8decaa5e8d1e366483acb3f8173a23e6ec103b2fd68b34de24b585c6",
+        "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+        "lodHash": "sha256:86e619c689828af8c3dbb155a478b1b7437bdb52fcc373121c84c5eea3a78d0f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 39930,
+        "triangles": 40010,
         "groundY": -53,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/terrain-review.terrain.json",
@@ -682,22 +689,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.18,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:ae300d725cceb6f05a54f426af3a129335c6f03fffc66ec9e0f4b10cf7a6273c",
+      "hash": "sha256:647ef07efd57daa1f797a913e9b99522bebd15f7d1a6f3f29b3ca40a6053fd80",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-        "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-        "lodHash": "sha256:3825549d8decaa5e8d1e366483acb3f8173a23e6ec103b2fd68b34de24b585c6",
+        "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+        "lodHash": "sha256:86e619c689828af8c3dbb155a478b1b7437bdb52fcc373121c84c5eea3a78d0f",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39930,
+        "triangles": 40010,
         "groundY": -53,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/terrain-review.terrain.json",
@@ -735,22 +742,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.18,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:4c7e333503b46e259d1e70918703f0d3d23b5ff578b159ab591209bc7973eb7b",
+      "hash": "sha256:3d00d652d4df0caea5bbb5f240780b1686a31da02d8201eb9bc1677e083648e4",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-        "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-        "lodHash": "sha256:3825549d8decaa5e8d1e366483acb3f8173a23e6ec103b2fd68b34de24b585c6",
+        "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+        "lodHash": "sha256:86e619c689828af8c3dbb155a478b1b7437bdb52fcc373121c84c5eea3a78d0f",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 33690,
+        "triangles": 33770,
         "groundY": -53,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/terrain-review.terrain.json",
@@ -788,22 +795,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.18,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/principal-stair-and-rococo-front.png",
-      "hash": "sha256:413d303472094c473b5ce8aeefaf1dd417d07f89536732e844627bc2d5509ad8",
+      "hash": "sha256:a516d4cc40056e3f9e58a7e4d1a7246d1290d3f37bce5ff3cb1f6f3d7aabf74f",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-        "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-        "lodHash": "sha256:228305bce8e6cad14a009d654951c37b4cda8cab52a6f5dcff46f67b4e85297d",
+        "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+        "lodHash": "sha256:685983ba1891cd4f898c81d35b4aba20dfcfc2061f464c7a54a2be25530481dc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44860,
+        "triangles": 47399,
         "groundY": -53,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/terrain-review.terrain.json",
@@ -841,22 +848,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.18,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/carved-portal-and-twin-bells.png",
-      "hash": "sha256:2de6c5b28b1a71d470bf878492981043725ecf28d05eb665576d32dd91b96fe6",
+      "hash": "sha256:8aaf5b1682a5da55a723b789c53459040ba41e4e4432d8e8acc99b32a4d2453f",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-        "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-        "lodHash": "sha256:228305bce8e6cad14a009d654951c37b4cda8cab52a6f5dcff46f67b4e85297d",
+        "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+        "lodHash": "sha256:685983ba1891cd4f898c81d35b4aba20dfcfc2061f464c7a54a2be25530481dc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44860,
+        "triangles": 47399,
         "groundY": -53,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/terrain-review.terrain.json",
@@ -894,22 +901,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.18,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/side-ridge-and-original-hillside.png",
-      "hash": "sha256:a88ac7a51824ed221a6fa934955213a964c5821f8cc9b0c707adc750f16b26a5",
+      "hash": "sha256:ce2aff3e5b7ef3cf3dee2bd35413c278771b162291a3d1c459a9a009c3052248",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-        "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-        "lodHash": "sha256:228305bce8e6cad14a009d654951c37b4cda8cab52a6f5dcff46f67b4e85297d",
+        "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+        "lodHash": "sha256:685983ba1891cd4f898c81d35b4aba20dfcfc2061f464c7a54a2be25530481dc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44860,
+        "triangles": 47399,
         "groundY": -53,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/terrain-review.terrain.json",
@@ -947,22 +954,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.18,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rear-and-tiled-roof.png",
-      "hash": "sha256:2745cefced3d9e5e445625ffc39819b03fd9ab0af8405dc3a733a9d4701e6060",
+      "hash": "sha256:6af6d70f8b155ecccba9cf09b058513d584a57bd2eac39914340ff9435674da5",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-        "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-        "lodHash": "sha256:228305bce8e6cad14a009d654951c37b4cda8cab52a6f5dcff46f67b4e85297d",
+        "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+        "lodHash": "sha256:685983ba1891cd4f898c81d35b4aba20dfcfc2061f464c7a54a2be25530481dc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44860,
+        "triangles": 47399,
         "groundY": -53,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/terrain-review.terrain.json",
@@ -1000,22 +1007,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.18,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/carmo-skyline.png",
-      "hash": "sha256:22aff5337d0313e61bb836e0ee07ab454277e4846e7b99e07222190f3141e27c",
+      "hash": "sha256:e0b01517f3f7371639c4711da88e0fa6c668a5adff129330ece9a8a5d01a312b",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-        "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-        "lodHash": "sha256:3825549d8decaa5e8d1e366483acb3f8173a23e6ec103b2fd68b34de24b585c6",
+        "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+        "lodHash": "sha256:86e619c689828af8c3dbb155a478b1b7437bdb52fcc373121c84c5eea3a78d0f",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39930,
+        "triangles": 40010,
         "groundY": -53,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/terrain-review.terrain.json",
@@ -1053,22 +1060,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.18,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/carmo-district.png",
-      "hash": "sha256:3a57b1c60e8620105c31023cd12e2a51155e2e00b5d071d9d076dbe7b249c6a8",
+      "hash": "sha256:65091e48a6ea35d4dbb34e2e7abe3bad9f15183bf3a2f5c5aa4beadf3b767bb0",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-        "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-        "lodHash": "sha256:0d6016ee57d5f25d9aa9d28b65954819fab815f787275b44f6c9411cd979de9a",
+        "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+        "lodHash": "sha256:96558ce6eb515aa4dd3e7093bf5e01aa6de61c9b56ce2aef078c896f93126fa8",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41616,
+        "triangles": 42932,
         "groundY": -53,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/terrain-review.terrain.json",
@@ -1106,22 +1113,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.18,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/carmo-street.png",
-      "hash": "sha256:556f98dc7ffd0961e7f4c3c42ed8672ea1cfe62ee6d8f6222ab96cba83f4345d",
+      "hash": "sha256:364c9b2009d3a4c27b76e9ec38af8c058259d61917fea869c6418a5d0462d804",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-        "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-        "lodHash": "sha256:252955afb2e8950f0634c42249f8b325619bbc64e4739abd242e4b3d537ab4d6",
+        "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+        "lodHash": "sha256:38ea33a2b76401b02e69cdfe081e3148c47f90d2113ba54e74c4a976fe030b30",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 43298,
+        "triangles": 45282,
         "groundY": -53,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/terrain-review.terrain.json",
@@ -1159,22 +1166,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.18,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/carmo-closeup.png",
-      "hash": "sha256:5c72024071eb8e8ad3b8bff79ef9c5b4d7d127f973b7d6e2c9da6dfdbbbf7309",
+      "hash": "sha256:40b2a3dea4c8ca8650fdc3974007c801816260dd2e4a01a0c6f1b1f274d853b9",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-        "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-        "lodHash": "sha256:228305bce8e6cad14a009d654951c37b4cda8cab52a6f5dcff46f67b4e85297d",
+        "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+        "lodHash": "sha256:685983ba1891cd4f898c81d35b4aba20dfcfc2061f464c7a54a2be25530481dc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44860,
+        "triangles": 47399,
         "groundY": -53,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/terrain-review.terrain.json",
@@ -1212,22 +1219,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.18,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:eff3655724db51d18bf13e5abc430a78effaf320c85b902ee8ac29423e176537",
+      "hash": "sha256:3ea9408b6a8af7f2bda6e1a57111c616b91526dd678bb41c55b55e5e59e09efa",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-        "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-        "lodHash": "sha256:3825549d8decaa5e8d1e366483acb3f8173a23e6ec103b2fd68b34de24b585c6",
+        "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+        "lodHash": "sha256:86e619c689828af8c3dbb155a478b1b7437bdb52fcc373121c84c5eea3a78d0f",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 39930,
+        "triangles": 40010,
         "groundY": -53,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/terrain-review.terrain.json",
@@ -1265,22 +1272,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.18,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:0e4a144c8bcb74fc17ad2091bb29d5b09b3caedc326f877d2709b79fcb7c45ea",
+      "hash": "sha256:46338504d7e3608d8c9fe55ce13a77716b673c753ae0863953cd7d01baadd995",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-        "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-        "lodHash": "sha256:0d6016ee57d5f25d9aa9d28b65954819fab815f787275b44f6c9411cd979de9a",
+        "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+        "lodHash": "sha256:96558ce6eb515aa4dd3e7093bf5e01aa6de61c9b56ce2aef078c896f93126fa8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 41616,
+        "triangles": 42932,
         "groundY": -53,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/terrain-review.terrain.json",
@@ -1318,22 +1325,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.18,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:a59bff398abebfd087651dac425736740e05b2eecacf08e5b3a70acf1e8f889c",
+      "hash": "sha256:15cce1f92d2d4e964a1b73f80bfabc772f16b29654698d82f3fc8a27a80ebb6d",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-        "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-        "lodHash": "sha256:252955afb2e8950f0634c42249f8b325619bbc64e4739abd242e4b3d537ab4d6",
+        "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+        "lodHash": "sha256:38ea33a2b76401b02e69cdfe081e3148c47f90d2113ba54e74c4a976fe030b30",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 43298,
+        "triangles": 45282,
         "groundY": -53,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/terrain-review.terrain.json",
@@ -1371,22 +1378,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.18,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f8eb92af0ba23cc72277f221abf3f6d21688a23f0fca38e908adcfd07798c115",
+      "hash": "sha256:57754b6924c3514b618764d043d1f6bdbf703c4dba48cd641a5c4730e71ecb32",
       "state": {
         "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_ouro_preto",
-        "runtimeHash": "sha256:a80205fdea71d6cf0e187c876de6dbb5f3fb6d0df0a012e935aa4747d9b24ab5",
-        "lodHash": "sha256:228305bce8e6cad14a009d654951c37b4cda8cab52a6f5dcff46f67b4e85297d",
+        "runtimeHash": "sha256:36f17c7e5b08494ecc19f237e9590b36fd910554b1914e1b60d4422671ed3944",
+        "lodHash": "sha256:685983ba1891cd4f898c81d35b4aba20dfcfc2061f464c7a54a2be25530481dc",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 44860,
+        "triangles": 47399,
         "groundY": -53,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/7h/7h3/church_of_our_lady_of_mount_carmel_ouro_preto/terrain-review.terrain.json",
@@ -1424,7 +1431,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.18,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

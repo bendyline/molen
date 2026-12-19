@@ -14,4 +14,4 @@ The underlying public composite terrain is preserved, including its coarse coast
 
 The represented exterior covers the fort and its lower stair tower. The Al Alam Palace and surrounding harbor structures are separate sites.
 
-Build: `node content/worldgen/source/places/tk/tk1/al_jalali_fort/models/generate-al-jalali-fort.mjs`. Add `--check` to verify exact regeneration. 4387 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tk/tk1/al_jalali_fort/models/generate-al-jalali-fort.mjs`. Add `--check` to verify exact regeneration. 5965 triangles; 6 materials; no embedded photographs.

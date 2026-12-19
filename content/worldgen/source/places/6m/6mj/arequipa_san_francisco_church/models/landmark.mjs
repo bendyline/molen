@@ -11,6 +11,7 @@ import { lathe } from '../../../../../../../../packages/worldgen/scripts/place-r
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import plan from '../shelter-plan.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: surface('wall', 'stone_limestone_raw', 0.95),
@@ -519,8 +520,8 @@ function build(d, level) {
   bellTower(o, level);
   paving(o, level);
 }
-export const buildSkyline = (o) => build(o, 0);
-export const buildDistrict = (o) => build(o, 1);
-export const buildStreet = (o) => build(o, 2);
-export const buildCloseup = (o) => build(o, 3);
+export const buildSkyline = outward((o) => build(o, 0));
+export const buildDistrict = outward((o) => build(o, 1));
+export const buildStreet = outward((o) => build(o, 2));
+export const buildCloseup = outward((o) => build(o, 3));
 export const buildMaster = buildCloseup;

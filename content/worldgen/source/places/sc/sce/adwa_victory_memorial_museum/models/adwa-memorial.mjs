@@ -1,6 +1,7 @@
 /** Piassa civic memorial with the red portico and the patterned curved assembly wing. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const surfaces = {
   grade: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.91, metallic: 0 },
   wall: { graph: 'stone_ashlar', slot: 'wall', roughness: 0.87, metallic: 0 },
@@ -236,6 +237,6 @@ function memorial(out, tier) {
   const [cx, cz] = mainCentroid;
   box(out, 'wall', [cx - 5, 20.3, cz - 6.2], [cx + 5, 21.28, cz + 5.1], gray);
 }
-export const buildMaster = (out) => memorial(out, 'master');
-export const buildDistrict = (out) => memorial(out, 'district');
-export const buildSkyline = (out) => memorial(out, 'skyline');
+export const buildMaster = outward((out) => memorial(out, 'master'));
+export const buildDistrict = outward((out) => memorial(out, 'district'));
+export const buildSkyline = outward((out) => memorial(out, 'skyline'));

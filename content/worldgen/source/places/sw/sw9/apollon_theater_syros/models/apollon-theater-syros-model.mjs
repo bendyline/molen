@@ -6,6 +6,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const p = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   f = JSON.parse(fs.readFileSync(new URL('../map-frame.json', import.meta.url))),
@@ -827,10 +828,10 @@ export function buildApollonTheater(o, _frame, lod = 3) {
     );
   }
 }
-export const apollonTheaterSkyline = (o) => buildApollonTheater(o, null, 0),
-  apollonTheaterDistrict = (o) => buildApollonTheater(o, null, 1),
-  apollonTheaterStreet = (o) => buildApollonTheater(o, null, 2),
-  apollonTheaterCloseup = (o) => buildApollonTheater(o, null, 3);
+export const apollonTheaterSkyline = outward((o) => buildApollonTheater(o, null, 0)),
+  apollonTheaterDistrict = outward((o) => buildApollonTheater(o, null, 1), { maxTriangles: 4000 }),
+  apollonTheaterStreet = outward((o) => buildApollonTheater(o, null, 2)),
+  apollonTheaterCloseup = outward((o) => buildApollonTheater(o, null, 3));
 export const apollonTheaterModel = {
   id: 'apollon_theater_syros',
   key: 'apollon_theater_syros',
@@ -841,7 +842,7 @@ export const apollonTheaterModel = {
   recipe: 'apollon-theater-syros-model.mjs',
   progressLedger: 'qualla-002.PROGRESS.md',
   surfaces,
-  build: buildApollonTheater,
+  build: outward(buildApollonTheater),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',

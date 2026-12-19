@@ -3,6 +3,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: { graph: 'plaster_lime', slot: 'wall', roughness: 0.87, metallic: 0 },
@@ -195,12 +196,12 @@ function junction(out, detail) {
       }
   }
 }
-export function buildMaster(out) {
+export const buildMaster = outward(function buildMaster(out) {
   junction(out, 2);
-}
-export function buildDistrict(out) {
+});
+export const buildDistrict = outward(function buildDistrict(out) {
   junction(out, 1);
-}
-export function buildSkyline(out) {
+});
+export const buildSkyline = outward(function buildSkyline(out) {
   junction(out, 0);
-}
+});

@@ -9,6 +9,7 @@ import {
   openingShape,
   prepareOpening,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
   '../../../content/worldgen/source/places/u1/u14/st_bavos_cathedral/',
@@ -315,6 +316,13 @@ const coarse = (r) => {
   }
   return r;
 };
+/** Drop corners where an outline runs out and straight back: a seam of the map cut, not a chapel. */
+const withoutSpikes = (r) =>
+  r.filter((p, i) => {
+    const a = unit(r[(i + r.length - 1) % r.length].map((v, k) => v - p[k])),
+      b = unit(r[(i + 1) % r.length].map((v, k) => v - p[k]));
+    return a[0] * b[0] + a[1] * b[1] < 0 || Math.abs(a[0] * b[1] - a[1] * b[0]) > 0.01;
+  });
 function gable(face, r, eave, top, slot = 'roof', axis = 0) {
   const rr = coarse(r);
   if (rr.length === 4) {
@@ -702,6 +710,17 @@ function leanRoof(face, p, role) {
     inner = north ? b[3] : b[1],
     y = (q) => floor + 18 + 8 * Math.max(0, Math.min(1, (q[1] - outer) / (inner - outer)));
   cap(face, p.outline, y, 'roof', p.holes ?? []);
+  // Its ends, between the top of the aisle wall and the slope.
+  const s = sign(p.outline);
+  for (const [i, a] of p.outline.entries()) {
+    const b = p.outline[(i + 1) % p.outline.length];
+    if (Math.abs(y(a) - y(b)) < 1) continue;
+    face(
+      'wall',
+      [at(a, 18), at(b, 18), at(b, y), at(a, y)],
+      [(b[1] - a[1]) * s, 0, (a[0] - b[0]) * s],
+    );
+  }
 }
 function build(target, d) {
   const limit = d === 0 ? 36 : d === 1 ? 24 : 16,
@@ -758,7 +777,7 @@ function build(target, d) {
   else sides(face, coarse(transept), 18, 34, 'wall');
   hip(face, coarse(rec.highPlans[0].outline), 34, 43);
   gable(face, transept, 34, 43, 'roof', 1);
-  for (const p of rec.lowRoofPlans) hip(face, coarse(p.outline), 10, 14);
+  for (const p of rec.lowRoofPlans) hip(face, withoutSpikes(coarse(p.outline)), 10, 14);
   for (const [role, ps] of Object.entries(rec.aisleRoofs))
     for (const p of ps) {
       if (role === 'westChapels') hip(face, coarse(p.outline), 18, 26, 'roof', 1);
@@ -790,10 +809,10 @@ function build(target, d) {
     supports(face, d);
   }
 }
-export const buildStBavoSkyline = (o) => build(o, 0),
-  buildStBavoDistrict = (o) => build(o, 1),
-  buildStBavoStreet = (o) => build(o, 2),
-  buildStBavoCloseup = (o) => build(o, 3);
+export const buildStBavoSkyline = outward((o) => build(o, 0), { grade: -2, maxTriangles: 1000 }),
+  buildStBavoDistrict = outward((o) => build(o, 1), { grade: -2 }),
+  buildStBavoStreet = outward((o) => build(o, 2), { grade: -2 }),
+  buildStBavoCloseup = outward((o) => build(o, 3), { grade: -2 });
 const cam = (name, p, look) => ({
   name,
   position: [p[0], floor + p[1], p[2]],
@@ -809,7 +828,7 @@ export const stBavoStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4), { grade: -2 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: {

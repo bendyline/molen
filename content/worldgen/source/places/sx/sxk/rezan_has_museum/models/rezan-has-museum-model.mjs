@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../${name}`, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -515,10 +516,10 @@ function build(out, lod) {
   roofs(out, lod);
 }
 
-export const rezanSkyline = (out) => build(out, 0);
-export const rezanDistrict = (out) => build(out, 1);
-export const rezanStreet = (out) => build(out, 2);
-export const rezanCloseup = (out) => build(out, 3);
+export const rezanSkyline = outward((out) => build(out, 0));
+export const rezanDistrict = outward((out) => build(out, 1));
+export const rezanStreet = outward((out) => build(out, 2));
+export const rezanCloseup = outward((out) => build(out, 3));
 
 const recipe = 'rezan-has-museum-model.mjs';
 const camera = [47, 29, 63];

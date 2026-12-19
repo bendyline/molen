@@ -17,6 +17,7 @@ import {
   shell,
   surface,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const color = palette({
   cream: 'c6bca6',
@@ -503,7 +504,7 @@ const tower = pavilion(
       },
     ],
   },
-  draw,
+  outward(draw, { grade: -4 }),
 );
 export const { skyline, district, street, closeup } = tower;
 const plan = JSON.parse(readFileSync(new URL('../plan-controls.json', import.meta.url)));

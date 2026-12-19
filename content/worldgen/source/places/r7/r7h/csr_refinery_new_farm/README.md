@@ -20,4 +20,4 @@ The1931 flood photo is low-resolution silhouette context, not independent detail
 
 Original current coarse elevation may contain structures/canopy and cannot establish historical contact/ground classification/river level. Fixed frame/field/floors/main sections will not be fitted after modeling.
 
-Build: `node content/worldgen/source/places/r7/r7h/csr_refinery_new_farm/models/generate-refinery.mjs`. Add `--check` to verify exact regeneration. 12608 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/r7/r7h/csr_refinery_new_farm/models/generate-refinery.mjs`. Add `--check` to verify exact regeneration. 12640 triangles; 4 materials; no embedded photographs.

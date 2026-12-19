@@ -16,7 +16,7 @@ Five existing cached256-square ashlar, limestone, tile, brick and plain wood gra
 
 ## Model and axes
 
-25,603 triangles; 76,809 vertices; 7 material groups; 3,076,412 bytes. Native bounds: -50.565, -0.295, -24.010 to 50.316, 71.500, 24.000. Source hash: `sha256:3f40beaf937d4b7caa162339f437af4dfec541f56d8c01cf2f9cea726cdf19a4`.
+27,282 triangles; 81,846 vertices; 7 material groups; 3,277,892 bytes. Native bounds: -50.565, -0.295, -24.010 to 50.316, 71.500, 24.000. Source hash: `sha256:bcbabcdc275cab835a2407b8131c16213b9c4fe3c31cb6110fd18c37eb276fe7`.
 
 {"x":"east from west portico toward transept and rounded apse","y":"up","z":"south toward southwest campanile and south aisle"}
 

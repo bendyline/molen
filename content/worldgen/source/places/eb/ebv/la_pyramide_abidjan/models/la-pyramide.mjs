@@ -7,6 +7,7 @@ import {
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import site from './site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   concrete: { graph: 'concrete_plain', slot: 'wall', roughness: 0.9, metallic: 0 },
@@ -241,6 +242,6 @@ function pyramide(out, tier) {
   body(out, tier);
   service(out, tier);
 }
-export const buildMaster = (out) => pyramide(out, 'master');
-export const buildDistrict = (out) => pyramide(out, 'district');
-export const buildSkyline = (out) => pyramide(out, 'skyline');
+export const buildMaster = outward((out) => pyramide(out, 'master'), { grade: -5 });
+export const buildDistrict = outward((out) => pyramide(out, 'district'), { grade: -5, maxTriangles: 4000 });
+export const buildSkyline = outward((out) => pyramide(out, 'skyline'), { grade: -5 });

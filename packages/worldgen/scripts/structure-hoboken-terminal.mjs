@@ -14,6 +14,7 @@ const towerControls = JSON.parse(
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing, sphere } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { quad } from './structure-mesh.mjs';
 
 const ref = 'palette:#ffffff',
@@ -1636,14 +1637,17 @@ export function hobokenTerminal(o, frame, d = 3) {
   ferry(o, d, frame);
   tower(o, d);
 }
-export function hobokenTerminalDistrict(o) {
+export const hobokenTerminalDistrict = outward(function hobokenTerminalDistrict(o) {
   rail(o, 1);
   coarseFerry(o, 1);
   tower(o, 1);
-}
-export function hobokenTerminalStreet(o) {
-  hobokenTerminal(o, modelFrame, 2);
-}
+});
+export const hobokenTerminalStreet = outward(
+  function hobokenTerminalStreet(o) {
+    hobokenTerminal(o, modelFrame, 2);
+  },
+  { maxTriangles: 16000 },
+);
 // Stable original local controls; build does not read articles/images or live maps.
 const modelFrame = {
   authoredComponents: {
@@ -1773,7 +1777,7 @@ function coarseFerry(o, d) {
   }
   B(facing(q, 0, -87, -17), 'copper', 0, -0.8, 0, 28, 16.5, 18, copper);
 }
-export function hobokenTerminalSkyline(o) {
+export const hobokenTerminalSkyline = outward(function hobokenTerminalSkyline(o) {
   coarseFerry(o, 0);
   const front = facing(o, 0, 0, 28.7);
   wall(front, 0, 29.4, -0.8, 18.4, [
@@ -1806,7 +1810,7 @@ export function hobokenTerminalSkyline(o) {
   for (const x of [-2.6, 2.6])
     for (const z of [-2.6, 2.6]) B(o, 'brown', x, 56.5, z, 0.62, 5.2, 0.62, brown);
   round(o, 'metal', 0, 0, 67.2, 1.38, 0.06, brown, 4);
-}
+});
 const surfaces = {
   towerClockCase: { slot: 'trim', graph: 'metal_painted', roughness: 0.81, metallic: 0.22 },
   towerClockInk: { slot: 'trim', graph: 'metal_painted', roughness: 0.73, metallic: 0.25 },
@@ -1850,7 +1854,7 @@ export const hobokenTerminalModel = {
     { name: 'roof-detail', position: [-95, 220, 90], lookAt: [-55, 20, 28] },
   ],
   mediumFiContext: { scale: 1.6, cameraYaw: -2.512 },
-  build: hobokenTerminal,
+  build: outward(hobokenTerminal, { maxTriangles: 64000, dropUnseen: true }),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { beam, cross, normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import {
   face,
   guardrail,
@@ -191,7 +192,7 @@ function build(target, tier) {
   for (let x = -5; x <= 7; x += [12, 4, 2.4, 1.2][tier])
     box(out, 'metal', [x, 164.2, -3.5], [x + 0.12, 165, 3.5], [0.44, 0.47, 0.45]);
 }
-export const buildItaliaSkyline = (o) => build(o, 0),
-  buildItaliaDistrict = (o) => build(o, 1),
-  buildItaliaStreet = (o) => build(o, 2),
-  buildItaliaCloseup = (o) => build(o, 3);
+export const buildItaliaSkyline = outward((o) => build(o, 0)),
+  buildItaliaDistrict = outward((o) => build(o, 1)),
+  buildItaliaStreet = outward((o) => build(o, 2)),
+  buildItaliaCloseup = outward((o) => build(o, 3));

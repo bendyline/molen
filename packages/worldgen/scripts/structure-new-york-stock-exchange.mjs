@@ -15,6 +15,7 @@ import { quatFromEuler, quatRotateVec3 } from '../../kernel/dist/determinism.mjs
 import { simplifyStaticSculpture } from '../../tooling/scripts/static-sculpture-lod.mjs';
 import { beam, loft, normalFor, radialRing, sphere } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { quad } from './structure-mesh.mjs';
 
 const ref = 'palette:#ffffff',
@@ -996,9 +997,14 @@ export function newYorkStockExchange(out, frame = nativeFrame, d = 3) {
   B(out, 'roof', 2, 45.1, -2, 10, 2.4488, 8, roof);
   if (d >= 2) for (let i = 0; i < 9; i++) face(out, 'iron', -2 + i, 45.5, 2.015, 0.2, 1.4, iron);
 }
-export const newYorkStockExchangeSkyline = (o) => newYorkStockExchange(o, nativeFrame, 0);
-export const newYorkStockExchangeDistrict = (o) => newYorkStockExchange(o, nativeFrame, 1);
-export const newYorkStockExchangeStreet = (o) => newYorkStockExchange(o, nativeFrame, 2);
+export const newYorkStockExchangeSkyline = outward((o) => newYorkStockExchange(o, nativeFrame, 0));
+export const newYorkStockExchangeDistrict = outward(
+  (o) => newYorkStockExchange(o, nativeFrame, 1),
+  { maxTriangles: 4000 },
+);
+export const newYorkStockExchangeStreet = outward((o) => newYorkStockExchange(o, nativeFrame, 2), {
+  maxTriangles: 16000,
+});
 const surfaces = {
   marble: { slot: 'wall', graph: 'stone_marble', roughness: 0.86, metallic: 0 },
   granite: { slot: 'wall', graph: 'stone_granite', roughness: 0.95, metallic: 0 },
@@ -1013,7 +1019,7 @@ export const newYorkStockExchangeModel = {
   recipe: 'structure-new-york-stock-exchange.mjs',
   cell: 'dr/dr5',
   title: 'New York Stock Exchange',
-  build: newYorkStockExchange,
+  build: outward(newYorkStockExchange),
   surfaces,
   brief:
     '1903Broad Street block only: native exterior edges with explicit inferred north interface, six tall fluted Corinthian front columns and six smooth rear columns, bronze-grid recessed glass, seven podium arches/balconies, asymmetric south entrance, triangular pediment with11posed figures and permanent inscription, parapets and conservative upper office/plant roof envelope. Neighboring Wall Street office tower,20Broad,temporary flags/banners,street scenery and trading-floor interiors excluded.',

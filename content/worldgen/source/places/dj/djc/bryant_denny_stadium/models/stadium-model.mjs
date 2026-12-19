@@ -9,6 +9,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const load = (name) =>
   JSON.parse(fs.readFileSync(new URL('../' + name + '.json', import.meta.url)));
@@ -507,10 +508,10 @@ function build(out, _frame, lod = 3) {
   northStand(out, lod);
   scoreboards(out, lod);
 }
-export const stadiumSkyline = (out) => build(out, undefined, 0);
-export const stadiumDistrict = (out) => build(out, undefined, 1);
-export const stadiumStreet = (out) => build(out, undefined, 2);
-export const stadiumCloseup = (out) => build(out, undefined, 3);
+export const stadiumSkyline = outward((out) => build(out, undefined, 0), { maxTriangles: 1000 });
+export const stadiumDistrict = outward((out) => build(out, undefined, 1), { maxTriangles: 4000 });
+export const stadiumStreet = outward((out) => build(out, undefined, 2));
+export const stadiumCloseup = outward((out) => build(out, undefined, 3));
 
 const recipe = 'stadium-model.mjs';
 const camera = [207, 119, 208],
@@ -523,7 +524,7 @@ export const stadiumModel = {
   wikidataId: plan.wikidataId,
   recipe,
   surfaces,
-  build,
+  build: outward(build),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'active-geographic-preview',

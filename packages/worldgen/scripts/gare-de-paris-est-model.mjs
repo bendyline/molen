@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor, sphere } from './authored-structure-mesh.mjs';
 import { prism, rect } from './khmer-structure-geometry.mjs';
+import { outward } from './outward-faces.mjs';
 
 export const layout = JSON.parse(
   readFileSync(
@@ -1014,7 +1015,24 @@ export function buildParisEstLevel(out, level) {
   concourse(f, out, layout.concourse.extension, tier, true);
   for (const P of layout.islands) shelters(f, out, P, tier);
 }
-export const buildParisEstSkyline = (out) => buildParisEstLevel(out, 'skyline');
-export const buildParisEstDistrict = (out) => buildParisEstLevel(out, 'district');
-export const buildParisEstStreet = (out) => buildParisEstLevel(out, 'street');
-export const buildParisEstCloseup = (out) => buildParisEstLevel(out, 'closeup');
+export const buildParisEstSkyline = outward((out) => buildParisEstLevel(out, 'skyline'), {
+  grade: -6,
+  open: ['clear'],
+  maxTriangles: 1000,
+});
+export const buildParisEstDistrict = outward((out) => buildParisEstLevel(out, 'district'), {
+  grade: -6,
+  open: ['clear'],
+  maxTriangles: 4000,
+});
+export const buildParisEstStreet = outward((out) => buildParisEstLevel(out, 'street'), {
+  grade: -6,
+  open: ['clear'],
+  maxTriangles: 16000,
+});
+export const buildParisEstCloseup = outward((out) => buildParisEstLevel(out, 'closeup'), {
+  grade: -6,
+  open: ['clear'],
+  maxTriangles: 64000,
+  dropUnseen: true,
+});

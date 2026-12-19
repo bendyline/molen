@@ -12,4 +12,4 @@ Tower and shrine heights, vivid paint tones and simplified sculptural groups are
 
 The main hall, street wall and mapped secondary structures are represented as exterior volumes. Some roof edges and courtyard arrangements are inferred from the available survey.
 
-Build: `node content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/models/generate-sri-mariamman-temple.mjs`. Add `--check` to verify exact regeneration. 45576 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/w2/w21/sri_mariamman_temple_singapore/models/generate-sri-mariamman-temple.mjs`. Add `--check` to verify exact regeneration. 49662 triangles; 5 materials; no embedded photographs.

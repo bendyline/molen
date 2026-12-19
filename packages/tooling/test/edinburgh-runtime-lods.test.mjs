@@ -97,7 +97,7 @@ it('reproduces the original Edinburgh master and verifies its signed116-part fra
     a = createArchitecturalSurfaceAuthoring(originals, { legacyAlphaFields: true });
   edinburghStudy.build(a.wrap(b));
   const m = b.finalize();
-  expect(m.triangleCount).toBe(259930);
+  expect(m.triangleCount).toBe(261532);
   const spec = await read(`${source}/spec.json`),
     frame = await read(`${source}/map-frame.json`),
     grade = await read(`${source}/site-grade.json`);

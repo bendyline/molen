@@ -10,6 +10,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const plan = JSON.parse(readFileSync(new URL('../plan-controls.json', import.meta.url)));
 const { halfWidth, halfDepth, frontCanopyHeight, principalCorniceProjection } = plan.dimensions;
@@ -930,10 +931,10 @@ function build(out, lod) {
   roofGarden(out, lod);
 }
 
-export const tivoliSkyline = (out) => build(out, 0);
-export const tivoliDistrict = (out) => build(out, 1);
-export const tivoliStreet = (out) => build(out, 2);
-export const tivoliCloseup = (out) => build(out, 3);
+export const tivoliSkyline = outward((out) => build(out, 0), { grade: -3 });
+export const tivoliDistrict = outward((out) => build(out, 1), { grade: -3 });
+export const tivoliStreet = outward((out) => build(out, 2), { grade: -3 });
+export const tivoliCloseup = outward((out) => build(out, 3), { grade: -3 });
 
 const recipe = 'tivoli-theatre-brisbane-model.mjs';
 const camera = [46, 22, 94];

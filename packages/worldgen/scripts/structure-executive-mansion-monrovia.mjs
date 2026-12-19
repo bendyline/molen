@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const p = JSON.parse(
     fs.readFileSync(
@@ -317,10 +318,10 @@ function build(o, _f, d = 3) {
   canopy(o, d);
   penthouse(o, d);
 }
-export const mansionSkyline = (o, f) => build(o, f, 0);
-export const mansionDistrict = (o, f) => build(o, f, 1);
-export const mansionStreet = (o, f) => build(o, f, 2);
-export const mansionCloseup = (o, f) => build(o, f, 3);
+export const mansionSkyline = outward((o, f) => build(o, f, 0));
+export const mansionDistrict = outward((o, f) => build(o, f, 1));
+export const mansionStreet = outward((o, f) => build(o, f, 2));
+export const mansionCloseup = outward((o, f) => build(o, f, 3));
 export const mansionModel = {
   id: 'executive_mansion_monrovia',
   key: 'executive_mansion_monrovia',
@@ -329,7 +330,7 @@ export const mansionModel = {
   title: 'Executive Mansion, Monrovia',
   category: 'residence',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief: p.authoringDirection,
   camera: [165, 82, 180],

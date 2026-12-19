@@ -9,6 +9,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward as outwardFaces } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls'),
@@ -372,10 +373,10 @@ function build(out, lod) {
   masonry(out, lod);
   observatory(out, lod);
 }
-export const skytsborgSkyline = (out) => build(out, 0);
-export const skytsborgDistrict = (out) => build(out, 1);
-export const skytsborgStreet = (out) => build(out, 2);
-export const skytsborgCloseup = (out) => build(out, 3);
+export const skytsborgSkyline = outwardFaces((out) => build(out, 0));
+export const skytsborgDistrict = outwardFaces((out) => build(out, 1));
+export const skytsborgStreet = outwardFaces((out) => build(out, 2));
+export const skytsborgCloseup = outwardFaces((out) => build(out, 3));
 const recipe = 'skytsborg-model.mjs',
   camera = [-14.5, 12.5, -20],
   lookAt = [0, 5.8, 0];

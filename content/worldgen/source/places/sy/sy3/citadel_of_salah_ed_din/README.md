@@ -17,7 +17,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-16,933 triangles; 36,535 vertices; 7 material groups; 1,522,732 bytes. Native bounds: -354.769, -76.667, -78.309 to 394.196, 40.169, 104.233. Source hash: `sha256:75ce0d2438124fc14db9ebbabbd8b2ffe968260fc8d1d912570686c6cceaf43b`.
+19,921 triangles; 42,921 vertices; 7 material groups; 1,788,484 bytes. Native bounds: -354.769, -76.667, -78.309 to 394.196, 40.169, 104.233. Source hash: `sha256:58c3dc60b3f1447a93fd3f322dcf09ec4c4750d062f7ec7ac6f27957c0bcbded`.
 
 {"up":"+Y","longitudinal":"+X toward the eastern moat, 24.466 degrees north of east","front":"Master tower and rock-cut ditch toward +X; lower western ward toward -X","origin":"Signed ridge anchor; Y0 decoded405.8169 m working datum, with independently fitted floors."}
 

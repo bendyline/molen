@@ -6,6 +6,7 @@ import nativeFrame from '../../../content/worldgen/source/places/9q/9q5/bradbury
 };
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { quad } from './structure-mesh.mjs';
 
 const ref = 'palette:#ffffff',
@@ -130,8 +131,8 @@ function window(o, x, y, w, h, d, arched = false) {
       'terra',
       [
         [x + xx, y, 0.02],
-        [x + xx, y, 0.22],
-        [x + xx, arched ? spring : y + h, 0.22],
+        [x + xx, y, 0.11],
+        [x + xx, arched ? spring : y + h, 0.11],
         [x + xx, arched ? spring : y + h, 0.02],
       ],
       [xx < 0 ? 1 : -1, 0, 0],
@@ -147,7 +148,7 @@ function window(o, x, y, w, h, d, arched = false) {
         const a = (i * Math.PI) / n,
           b = ((i + 1) * Math.PI) / n,
           pt = (t, z) => [x + r * Math.cos(t), spring + r * Math.sin(t), z],
-          q = [pt(a, 0.03), pt(a, 0.2), pt(b, 0.2), pt(b, 0.03)];
+          q = [pt(a, 0.03), pt(a, 0.12), pt(b, 0.12), pt(b, 0.03)];
         quad(o, 'terra', q, normalFor(...q.slice(0, 3)), light);
       }
     }
@@ -464,9 +465,13 @@ export function bradburyBuilding(out, frame = nativeFrame, d = 3) {
   B(out, 'brick', -13.8, 25.25, -22, 1.6, 2.55, 1.5, brick);
   if (d) B(out, 'terra', -13.8, 27.8, -22, 1.86, 0.18, 1.76, light);
 }
-export const bradburyBuildingSkyline = (o) => bradburyBuilding(o, nativeFrame, 0);
-export const bradburyBuildingDistrict = (o) => bradburyBuilding(o, nativeFrame, 1);
-export const bradburyBuildingStreet = (o) => bradburyBuilding(o, nativeFrame, 2);
+export const bradburyBuildingSkyline = outward((o) => bradburyBuilding(o, nativeFrame, 0), {
+  maxTriangles: 1000,
+});
+export const bradburyBuildingDistrict = outward((o) => bradburyBuilding(o, nativeFrame, 1), {
+  maxTriangles: 4000,
+});
+export const bradburyBuildingStreet = outward((o) => bradburyBuilding(o, nativeFrame, 2));
 const surfaces = {
   brick: { slot: 'wall', graph: 'brick_longformat', roughness: 0.94, metallic: 0 },
   terra: { slot: 'trim', graph: 'concrete_plain', roughness: 0.9, metallic: 0 },
@@ -482,7 +487,7 @@ export const bradburyBuildingModel = {
   recipe: 'structure-bradbury-building.mjs',
   cell: '9q/9q5',
   title: 'Bradbury Building',
-  build: bradburyBuilding,
+  build: outward(bradburyBuilding),
   surfaces,
   brief:
     'Five-storey brick and terracotta exterior on native concave Broadway/Third Street plan, chamfered corner, paired rectangular middle windows and round upper windows, broad retail ground floor with arched Broadway portal, bracketed cornice, metal fire escapes, flat roof with opaque glazed ridge skylight and chimney. Exclude neighboring buildings, temporary retail signs, street scenery and navigable atrium.',

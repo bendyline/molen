@@ -8,6 +8,7 @@ import {
   surface,
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   faceStone: surface('wall', 'stone_ashlar', 0.95),
@@ -261,7 +262,7 @@ const dam = pavilion(
       { name: 'spillway-abutments-in-terrain', position: [25, 52, 37], lookAt: [0, 4, -8] },
     ],
   },
-  draw,
+  outward(draw, { grade: -3 }),
 );
 export const { model, skyline, district, street, closeup } = dam;
 model.category = 'industrial';

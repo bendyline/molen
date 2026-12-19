@@ -20,4 +20,4 @@ Native auditorium18.1m and nominal27.432mpagoda top; roof curvature/court wall11
 
 Court paving follows broad independent urban elevation; actual handprint panels and door threshold/interior floor relationships omitted or estimated. Guardian/mask/dragon/niche relief is original simplified geometric interpretation, not a replica of every sculptural detail. Opaque glazing and neutral display panels; no temporary ad content.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=graumans_chinese_theatre`. Add `--check` to verify exact regeneration. 35614 triangles; 7 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=graumans_chinese_theatre`. Add `--check` to verify exact regeneration. 35735 triangles; 7 materials; no embedded photographs.

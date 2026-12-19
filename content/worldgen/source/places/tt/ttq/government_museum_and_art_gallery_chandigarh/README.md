@@ -14,4 +14,4 @@ The eight roof lanterns, terracotta-facing surfaces, recessed undulatory windows
 
 The preserved open terrain grid establishes the plaza-side approach. Raised ground floor, ramps, changes in grade and lower rear masses are approximate.
 
-Build: `node content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/models/generate-chandigarh-art-museum.mjs`. Add `--check` to verify exact regeneration. 3831 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tt/ttq/government_museum_and_art_gallery_chandigarh/models/generate-chandigarh-art-museum.mjs`. Add `--check` to verify exact regeneration. 5456 triangles; 6 materials; no embedded photographs.

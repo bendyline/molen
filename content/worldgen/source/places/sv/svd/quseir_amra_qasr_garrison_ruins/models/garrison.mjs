@@ -5,6 +5,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const { runs, grid } = JSON.parse(readFileSync(new URL('../garrison-plan.json', import.meta.url)));
 const dust = ['b09b78', 'baa482', 'c1ab85', 'b39c78', 'b8a384', 'ae9979'].map(rgb);
@@ -113,8 +114,8 @@ function build(out, tier) {
   }
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -3 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -3, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -3 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -3 });
 export const buildMaster = buildCloseup;

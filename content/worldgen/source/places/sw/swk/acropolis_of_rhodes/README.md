@@ -22,4 +22,4 @@ Qualla-first52families/zero conflicts; one exact publishedJebulonCC0original the
 
 Independent512m129²16641samples/four originalTerrariumtiles frozen before geometry unchanged.74.5335mprovider-relative north-approach datum; original source DEM about3.84moutput pixel spacing may oversample much coarser data. Approximate temple/odeon/stadium horizontal levels from frozen provider field, not surveyed2011grade. Coarse composite rises across stadium rather than a surveyed level running floor, so native host contact remains unverified; no field fitting/flattening/reacquisition. Portable/shared/context flat fixtures separate and cannot prove geographic ground contact.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=acropolis_of_rhodes`. Add `--check` to verify exact regeneration. 48980 triangles; 4 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=acropolis_of_rhodes`. Add `--check` to verify exact regeneration. 64650 triangles; 4 materials; no embedded photographs.

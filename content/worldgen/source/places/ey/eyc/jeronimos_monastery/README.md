@@ -20,4 +20,4 @@ Principal cloister galleries have real openings; interior monastic rooms and exh
 
 Two source terrain PNGs/263169derived heights remain unchanged. Composite urban DEM may include roofs or vegetation;1m sample spacing is not survey accuracy and default coarse terrain is not automatically certified.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=jeronimos_monastery`. Add `--check` to verify exact regeneration. 62711 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=jeronimos_monastery`. Add `--check` to verify exact regeneration. 63213 triangles; 6 materials; no embedded photographs.

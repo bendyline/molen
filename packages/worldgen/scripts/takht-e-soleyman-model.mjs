@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad } from './structure-mesh.mjs';
 
 const map = JSON.parse(
@@ -915,7 +916,7 @@ export const takhtStudy = {
   category: 'castle',
   wikidataId: 'Q115253',
   mapFrame: 'map-frame.json',
-  build: (out) => buildTakhtRuntime(out),
+  build: outward((out) => buildTakhtRuntime(out), { ground: ['glass'], grade: -5 }),
   brief:
     'Oval stone enclosure with 38 bastions, mapped spring lake, roofless fire sanctuaries, columned western halls, tall broken west-iwan spine, octagonal foundations and the oblique four-column red-stone hall.',
   sourceFacts: {

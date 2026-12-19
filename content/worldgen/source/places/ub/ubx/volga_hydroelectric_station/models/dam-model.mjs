@@ -1,4 +1,5 @@
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const controls = {
   anchor: [44.671849458, 48.825970788],
   heading: -0.419222746019,
@@ -473,7 +474,7 @@ export function buildDamLevel(o, level = 'master') {
   gatedSpillway(o, c);
   for (const lock of locks) navigation(o, c, lock);
 }
-export const buildDamSkyline = (o) => buildDamLevel(o, 'skyline');
-export const buildDamDistrict = (o) => buildDamLevel(o, 'district');
-export const buildDamStreet = (o) => buildDamLevel(o, 'street');
-export const buildDamCloseup = (o) => buildDamLevel(o, 'closeup');
+export const buildDamSkyline = outward((o) => buildDamLevel(o, 'skyline'), { ground: ['earth'], grade: -16, maxTriangles: 1000 });
+export const buildDamDistrict = outward((o) => buildDamLevel(o, 'district'), { ground: ['earth'], grade: -16, maxTriangles: 4000 });
+export const buildDamStreet = outward((o) => buildDamLevel(o, 'street'), { ground: ['earth'], grade: -16 });
+export const buildDamCloseup = outward((o) => buildDamLevel(o, 'closeup'), { ground: ['earth'], grade: -16 });

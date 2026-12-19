@@ -9,6 +9,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const linderhofControls = JSON.parse(
   readFileSync(new URL('../layout.json', import.meta.url)),
 );
@@ -898,7 +899,7 @@ export function buildLinderhofLevel(o, level = 'master') {
   facades(o, c);
   entry(o, c);
 }
-export const buildLinderhofSkyline = (o) => buildLinderhofLevel(o, 'skyline');
-export const buildLinderhofDistrict = (o) => buildLinderhofLevel(o, 'district');
-export const buildLinderhofStreet = (o) => buildLinderhofLevel(o, 'street');
-export const buildLinderhofCloseup = (o) => buildLinderhofLevel(o, 'closeup');
+export const buildLinderhofSkyline = outward((o) => buildLinderhofLevel(o, 'skyline'), { grade: -4, maxTriangles: 1000 });
+export const buildLinderhofDistrict = outward((o) => buildLinderhofLevel(o, 'district'), { grade: -4, maxTriangles: 4000 });
+export const buildLinderhofStreet = outward((o) => buildLinderhofLevel(o, 'street'), { grade: -4 });
+export const buildLinderhofCloseup = outward((o) => buildLinderhofLevel(o, 'closeup'), { grade: -4 });

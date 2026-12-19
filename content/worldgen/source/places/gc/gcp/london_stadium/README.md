@@ -14,4 +14,4 @@ The outer and inner roof outlines are mapped. Vertical roof section, cable posit
 
 The panel artwork, stadium signage, crowd, temporary concert fixtures, and separate nearby buildings and bridges are outside the modeled scope.
 
-Build: `node content/worldgen/source/places/gc/gcp/london_stadium/models/generate-london-stadium.mjs`. Add `--check` to verify exact regeneration. 53733 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/gc/gcp/london_stadium/models/generate-london-stadium.mjs`. Add `--check` to verify exact regeneration. 64000 triangles; 8 materials; no embedded photographs.

@@ -6,6 +6,7 @@ import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-tr
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 import site from './site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   body: { graph: 'concrete_boardformed', slot: 'wall', roughness: 0.88, metallic: 0 },
@@ -229,6 +230,6 @@ function residence(out, detail) {
   }
 }
 
-export const buildSkyline = (out) => residence(out, 0);
-export const buildDistrict = (out) => residence(out, 1);
-export const buildMaster = (out) => residence(out, 2);
+export const buildSkyline = outward((out) => residence(out, 0));
+export const buildDistrict = outward((out) => residence(out, 1), { maxTriangles: 4000 });
+export const buildMaster = outward((out) => residence(out, 2));

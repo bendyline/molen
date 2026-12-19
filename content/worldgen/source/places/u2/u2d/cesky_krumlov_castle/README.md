@@ -15,7 +15,7 @@ Five existing256-square shared graphs provide lime plaster, weathered limestone,
 
 ## Model and axes
 
-13,792 triangles; 41,376 vertices; 6 material groups; 1,658,816 bytes. Native bounds: -247.347, -12.837, -83.952 to 205.913, 54.500, 84.065. Source hash: `sha256:56a682e0532d3609db53b4c88cc63e5444d16d1cffdf094232913c0eb6f90f0e`.
+18,376 triangles; 55,128 vertices; 6 material groups; 2,208,896 bytes. Native bounds: -247.347, -12.837, -83.952 to 205.913, 54.500, 84.065. Source hash: `sha256:f92ec9d545d4d1573b612254164dc608b860f082d01ed008a497bef7273af8e7`.
 
 {"x":"east-northeast toward lower castle","y":"up","z":"south-southeast toward river"}
 

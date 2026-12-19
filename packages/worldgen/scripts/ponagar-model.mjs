@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { buildPoNagarTemples } from './ponagar-temples-model.mjs';
 
 const source = new URL('../../../content/worldgen/source/places/w6/w6j/po_nagar/', import.meta.url),
@@ -74,10 +75,10 @@ function build(out, detail) {
   };
   buildPoNagarTemples(emit, detail, r, samplePoNagarTerrain);
 }
-export const buildPoNagarSkyline = (o) => build(o, 0),
-  buildPoNagarDistrict = (o) => build(o, 1),
-  buildPoNagarStreet = (o) => build(o, 2),
-  buildPoNagarCloseup = (o) => build(o, 3);
+export const buildPoNagarSkyline = outward((o) => build(o, 0), { grade: -4, maxTriangles: 1000 }),
+  buildPoNagarDistrict = outward((o) => build(o, 1), { grade: -4 }),
+  buildPoNagarStreet = outward((o) => build(o, 2), { grade: -4 }),
+  buildPoNagarCloseup = outward((o) => build(o, 3), { grade: -4 });
 export const ponagarStudy = {
   id: 'po_nagar',
   key: 'po_nagar',
@@ -87,7 +88,7 @@ export const ponagarStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 3),
+  build: outward((o) => build(o, 3), { grade: -4 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

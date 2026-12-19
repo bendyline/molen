@@ -20,4 +20,4 @@ Qualla first4families/1conflict, every image unused. Primary operator and origin
 
 Approximate2013-12-31 datedproposal/currentWorldEligible false. Same complete equipment atall128 operatorpoints; no compositeGLB/centroidplacement, inventednodeIDs or exactsurveyclaim. Cardinalheading0within2degreewritten tolerance; exacttileorientation estimated.
 
-Build: `node content/worldgen/source/places/qe/qe6/murchison_widefield_array_tile/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 4208 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/qe/qe6/murchison_widefield_array_tile/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 4400 triangles; 6 materials; no embedded photographs.

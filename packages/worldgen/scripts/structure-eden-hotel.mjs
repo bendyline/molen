@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const dir = new URL('../../../content/worldgen/source/places/6d/6d6/eden_hotel/', import.meta.url),
   p = JSON.parse(fs.readFileSync(new URL('plan-controls.json', dir))),
@@ -727,10 +728,10 @@ function build(o, _f, d = 3) {
   towers(o, d);
   galleryAndStage(o, d);
 }
-export const edenSkyline = (o, f) => build(o, f, 0),
-  edenDistrict = (o, f) => build(o, f, 1),
-  edenStreet = (o, f) => build(o, f, 2),
-  edenCloseup = (o, f) => build(o, f, 3);
+export const edenSkyline = outward((o, f) => build(o, f, 0), { maxTriangles: 1000 }),
+  edenDistrict = outward((o, f) => build(o, f, 1), { maxTriangles: 4000 }),
+  edenStreet = outward((o, f) => build(o, f, 2)),
+  edenCloseup = outward((o, f) => build(o, f, 3));
 export const edenHotelModel = {
   id: 'eden_hotel',
   key: 'eden_hotel',
@@ -739,7 +740,7 @@ export const edenHotelModel = {
   title: 'Eden Hotel',
   category: 'building',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief: p.authoringDirection,
   camera: [-63, 31, -76],

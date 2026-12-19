@@ -6,6 +6,7 @@ import {
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   roof: { slot: 'roof', graph: 'metal_painted', roughness: 0.76, metallic: 0.19 },
@@ -147,7 +148,7 @@ function build(out, options) {
   roof(out, options);
 }
 
-export const buildSkyline = (out) => build(out, levels.skyline);
-export const buildDistrict = (out) => build(out, levels.district);
-export const buildStreet = (out) => build(out, levels.street);
-export const buildCloseup = (out) => build(out, levels.closeup);
+export const buildSkyline = outward((out) => build(out, levels.skyline));
+export const buildDistrict = outward((out) => build(out, levels.district), { maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, levels.street));
+export const buildCloseup = outward((out) => build(out, levels.closeup));

@@ -14,4 +14,4 @@ Facade and roof profiles draw from the named current buildings, historic records
 
 The discrete building datums follow the national elevation survey. Retaining walls, courtyard steps and interpolated ground beneath the buildings are approximations.
 
-Build: `node content/worldgen/source/places/xn/xn6/fujiya_hotel/models/generate-fujiya-hotel.mjs`. Add `--check` to verify exact regeneration. 16348 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/xn/xn6/fujiya_hotel/models/generate-fujiya-hotel.mjs`. Add `--check` to verify exact regeneration. 17598 triangles; 7 materials; no embedded photographs.

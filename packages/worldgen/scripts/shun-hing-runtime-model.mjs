@@ -1,6 +1,7 @@
 /** Shun Hing Square: preserved twin-cylinder identity with complete apartment/shopping complex. */
 import { readFileSync } from 'node:fs';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import {
   face,
   lerp,
@@ -495,34 +496,45 @@ function build(out, level) {
       beam(out, 'metal', [-8.5, y, z], [8.5, y, z], 0.13, 0.16, [0.34, 0.42, 0.38]);
   annex(out, c);
 }
-export function buildShunHingReviewedMaster(out) {
+export const buildShunHingReviewedMaster = outward(function buildShunHingReviewedMaster(out) {
   build(out, 'source');
-}
-export function buildShunHingCloseup(out) {
+});
+export const buildShunHingCloseup = outward(function buildShunHingCloseup(out) {
   build(out, 'closeup');
-}
-export function buildShunHingStreet(out) {
-  build(out, 'street');
-}
-export function buildShunHingDistrict(out) {
-  build(out, 'district');
-}
-export function buildShunHingSkyline(out) {
-  const wrapped = {};
-  for (const method of ['addTriangle', 'addQuad', 'addConvexPolygon'])
-    wrapped[method] = (component, _ref, p, n, uv, color) => {
-      const graph = { stone: 'stone_granite', cladding: 'concrete_plain', metal: 'metal_painted' }[
-          component
-        ],
-        mean = scope.sourceFacts.surfaceMeans[graph];
-      out[method](
-        'glass',
-        'palette:#ffffff',
-        p,
-        n,
-        uv,
-        mean ? color.map((v, i) => v * mean[i]) : color,
-      );
-    };
-  build(wrapped, 'skyline');
-}
+});
+export const buildShunHingStreet = outward(
+  function buildShunHingStreet(out) {
+    build(out, 'street');
+  },
+  { maxTriangles: 16000 },
+);
+export const buildShunHingDistrict = outward(
+  function buildShunHingDistrict(out) {
+    build(out, 'district');
+  },
+  { maxTriangles: 4000 },
+);
+export const buildShunHingSkyline = outward(
+  function buildShunHingSkyline(out) {
+    const wrapped = {};
+    for (const method of ['addTriangle', 'addQuad', 'addConvexPolygon'])
+      wrapped[method] = (component, _ref, p, n, uv, color) => {
+        const graph = {
+            stone: 'stone_granite',
+            cladding: 'concrete_plain',
+            metal: 'metal_painted',
+          }[component],
+          mean = scope.sourceFacts.surfaceMeans[graph];
+        out[method](
+          'glass',
+          'palette:#ffffff',
+          p,
+          n,
+          uv,
+          mean ? color.map((v, i) => v * mean[i]) : color,
+        );
+      };
+    build(wrapped, 'skyline');
+  },
+  { maxTriangles: 1000 },
+);

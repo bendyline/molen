@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { buildGilletteStadium } from './gillette-stadium-model.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
     '../../../content/worldgen/source/places/dr/drm/gillette_stadium/',
@@ -68,10 +69,10 @@ function build(out, detail) {
   };
   buildGilletteStadium(emit, detail, r);
 }
-export const buildGilletteSkyline = (o) => build(o, 0),
-  buildGilletteDistrict = (o) => build(o, 1),
-  buildGilletteStreet = (o) => build(o, 2),
-  buildGilletteCloseup = (o) => build(o, 3);
+export const buildGilletteSkyline = outward((o) => build(o, 0), { grade: -4, maxTriangles: 1000 }),
+  buildGilletteDistrict = outward((o) => build(o, 1), { grade: -4, maxTriangles: 4000 }),
+  buildGilletteStreet = outward((o) => build(o, 2), { grade: -4 }),
+  buildGilletteCloseup = outward((o) => build(o, 3), { grade: -4 });
 export const gilletteStudy = {
   id: 'gillette_stadium',
   key: 'gillette_stadium',

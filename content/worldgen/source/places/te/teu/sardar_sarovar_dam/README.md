@@ -20,4 +20,4 @@ Only exact published AceFighter19 PD-self2006original used: concreteprofile evid
 
 Original independentfield contains severe negative reservoir artifacts, retainedunchanged; source has no surveyedprovider-to-localRL tie. Contactunverified/previewonly/replacementfalse. Flatground and syntheticneighbors in captures are reviewfixtures.
 
-Build: `node content/worldgen/source/places/te/teu/sardar_sarovar_dam/models/generate-sardar-sarovar-dam.mjs`. Add `--check` to verify exact regeneration. 40678 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/te/teu/sardar_sarovar_dam/models/generate-sardar-sarovar-dam.mjs`. Add `--check` to verify exact regeneration. 40791 triangles; 5 materials; no embedded photographs.

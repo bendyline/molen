@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { prism, rect } from './khmer-structure-geometry.mjs';
+import { outward } from './outward-faces.mjs';
 
 export const layout = JSON.parse(
   readFileSync(
@@ -942,7 +943,23 @@ export function buildLiverpoolLevel(out, level) {
   platforms(f, bar, d);
 }
 
-export const buildLiverpoolSkyline = (out) => buildLiverpoolLevel(out, 'skyline');
-export const buildLiverpoolDistrict = (out) => buildLiverpoolLevel(out, 'district');
-export const buildLiverpoolStreet = (out) => buildLiverpoolLevel(out, 'street');
-export const buildLiverpoolCloseup = (out) => buildLiverpoolLevel(out, 'closeup');
+export const buildLiverpoolSkyline = outward((out) => buildLiverpoolLevel(out, 'skyline'), {
+  ground: ['paving'],
+  open: ['clear'],
+  maxTriangles: 1000,
+});
+export const buildLiverpoolDistrict = outward((out) => buildLiverpoolLevel(out, 'district'), {
+  ground: ['paving'],
+  open: ['clear'],
+  maxTriangles: 4000,
+});
+export const buildLiverpoolStreet = outward((out) => buildLiverpoolLevel(out, 'street'), {
+  ground: ['paving'],
+  open: ['clear'],
+  maxTriangles: 16000,
+});
+export const buildLiverpoolCloseup = outward((out) => buildLiverpoolLevel(out, 'closeup'), {
+  ground: ['paving'],
+  open: ['clear'],
+  maxTriangles: 64000,
+});

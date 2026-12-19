@@ -5,6 +5,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'concrete_plain', roughness: 0.78 },
@@ -444,7 +445,7 @@ function hall(out, detail) {
   arrival(out, detail);
 }
 
-export const buildSkyline = (out) => hall(out, 0);
-export const buildDistrict = (out) => hall(out, 1);
-export const buildStreet = (out) => hall(out, 2);
-export const buildCloseup = (out) => hall(out, 3);
+export const buildSkyline = outward((out) => hall(out, 0));
+export const buildDistrict = outward((out) => hall(out, 1));
+export const buildStreet = outward((out) => hall(out, 2));
+export const buildCloseup = outward((out) => hall(out, 3));

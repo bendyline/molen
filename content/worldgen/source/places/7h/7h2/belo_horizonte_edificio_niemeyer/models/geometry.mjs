@@ -7,6 +7,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   white: { slot: 'wall', graph: 'concrete_plain', roughness: 0.83 },
@@ -115,7 +116,7 @@ function core(out, detail) {
   }
   if (detail > 0) box(out, 'glass', [-1.58, 0.24, 2.65], [2.1, 3.08, 2.77], dark);
 }
-export const buildSkyline = (out) => core(out, 0);
-export const buildDistrict = (out) => core(out, 1);
-export const buildStreet = (out) => core(out, 2);
-export const buildCloseup = (out) => core(out, 3);
+export const buildSkyline = outward((out) => core(out, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => core(out, 1), { maxTriangles: 4000 });
+export const buildStreet = outward((out) => core(out, 2));
+export const buildCloseup = outward((out) => core(out, 3));

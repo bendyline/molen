@@ -1,6 +1,7 @@
 /** Torre Moeve: independent end cores, three suspended office blocks and a curved crown. */
 import { ShapeUtils, Vector2 } from 'three';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import {
   clockwise,
   commonLimit,
@@ -531,7 +532,7 @@ export const moeveStudy = {
   title: 'Torre Moeve',
   wikidataId: 'Q519568',
   height: top,
-  build: buildMoeve,
+  build: outward(buildMoeve),
   brief:
     'Foster twin stainless-clad cores bracket three suspended black-framed glass office blocks, with recessed louver belts, panoramic end lifts, a13.85m glazed lobby and an open20m crown below a curved metal bridge bearing current blue Moeve lettering.',
   sourceFacts: {

@@ -12,6 +12,7 @@ import {
   tri,
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const site = JSON.parse(readFileSync(new URL('../site-controls.json', import.meta.url), 'utf8'));
 export const surfaces = {
@@ -129,13 +130,8 @@ function tower(out, t, detail) {
 }
 function naveRoof(out) {
   const { origin, cross, mid, half } = site.naveFrame;
-  const h = ([x, z]) =>
-    13.75 +
-    7 *
-      Math.max(
-        0,
-        1 - Math.abs((x - origin[0]) * cross[0] + (z - origin[1]) * cross[1] - mid) / half,
-      );
+  const side = ([x, z]) => (x - origin[0]) * cross[0] + (z - origin[1]) * cross[1] - mid;
+  const h = (p) => 13.75 + 7 * Math.max(0, 1 - Math.abs(side(p)) / half);
   for (const [r, ...holes] of site.cells)
     if (
       !out.addCap(
@@ -150,9 +146,15 @@ function naveRoof(out) {
       )
     )
       throw new Error('Cathedral nave roof did not triangulate');
-  for (const [i, p] of outwardRing(site.nave).entries()) {
-    const r = outwardRing(site.nave),
-      q = r[(i + 1) % r.length];
+  // An end wall that crosses the ridge rises to it, so the gable is closed.
+  const walls = outwardRing(site.nave).flatMap((p, i, r) => {
+    const q = r[(i + 1) % r.length],
+      [a, b] = [side(p), side(q)];
+    const t = a / (a - b);
+    return a * b < 0 ? [p, p.map((v, k) => v + (q[k] - v) * t)] : [p];
+  });
+  for (const [i, p] of walls.entries()) {
+    const q = walls[(i + 1) % walls.length];
     tri(out, 'stone', xyz(p, 13.73), xyz(q, 13.73), xyz(q, h(q)), C.stone);
     tri(out, 'stone', xyz(p, 13.73), xyz(q, h(q)), xyz(p, h(p)), C.stone);
   }
@@ -270,8 +272,8 @@ function build(output, detail) {
       }
     }
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -2, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -2 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -2 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -2 });
 export const buildMaster = buildCloseup;

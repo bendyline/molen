@@ -4,6 +4,7 @@ import {
   face,
   palette,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const surfaces = {
   stone: { slot: 'wall', graph: 'stone_limestone_raw', roughness: 0.96 },
   trim: { slot: 'foundation', graph: 'stone_limestone_raw', roughness: 0.97 },
@@ -190,8 +191,8 @@ function build(o, tier) {
     }
   }
 }
-export const buildSkyline = (o) => build(o, 0);
-export const buildDistrict = (o) => build(o, 1);
-export const buildStreet = (o) => build(o, 2);
-export const buildCloseup = (o) => build(o, 3);
+export const buildSkyline = outward((o) => build(o, 0));
+export const buildDistrict = outward((o) => build(o, 1));
+export const buildStreet = outward((o) => build(o, 2));
+export const buildCloseup = outward((o) => build(o, 3));
 export const buildMaster = buildCloseup;

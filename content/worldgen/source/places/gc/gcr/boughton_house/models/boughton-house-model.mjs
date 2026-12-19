@@ -8,6 +8,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const p = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   f = JSON.parse(fs.readFileSync(new URL('../map-frame.json', import.meta.url))),
@@ -376,6 +377,21 @@ function splitEdge(a, b) {
     .slice(1)
     .map((t, i) => [a.map((v, k) => v + d[k] * ts[i]), a.map((v, k) => v + d[k] * t)]);
 }
+/** Where the roof over a wall of length L changes slope: distances along the wall, ends included. */
+function roofTicks(f, s) {
+  const lines = planes(s).map(([a, b, c]) => [
+      a * f.u[0] + b * f.u[1],
+      a * f.a[0] + b * f.a[1] + c,
+    ]),
+    ticks = [0, f.L];
+  for (const [i, [m, c]] of lines.entries())
+    for (const [M, K] of [[0, 0], ...lines.slice(i + 1)]) {
+      const t = (K - c) / (m - M);
+      if (Math.abs(m - M) > 1e-10 && t > 0 && t < f.L) ticks.push(t);
+    }
+  ticks.sort((a, b) => a - b);
+  return ticks.filter((t, i) => !i || t - ticks[i - 1] > 1e-7);
+}
 function body(o, lod) {
   for (const [ring, hole] of [
     [native, false],
@@ -478,14 +494,19 @@ function body(o, lod) {
             );
         }
         if (f.L > 0.05) {
-          const H0 = roofHeight(a, s),
-            H1 = roofHeight(b, s);
-          Q(
-            o,
-            s.flat ? 'stone' : 'roof',
-            [f.P(0, s.eave), f.P(f.L, s.eave), f.P(f.L, H1), f.P(0, H0)],
-            [f.n[0], 0, f.n[1]],
-          );
+          // The skyline roof is straight between the plan's corners; the others rise along the wall.
+          const ticks = lod === 0 ? [0, f.L] : roofTicks(f, s),
+            height = (t) => roofHeight([f.a[0] + f.u[0] * t, f.a[1] + f.u[1] * t], s);
+          for (let j = 1; j < ticks.length; j++) {
+            const t = ticks[j - 1],
+              T1 = ticks[j];
+            Q(
+              o,
+              s.flat ? 'stone' : 'roof',
+              [f.P(t, s.eave), f.P(T1, s.eave), f.P(T1, height(T1)), f.P(t, height(t))],
+              [f.n[0], 0, f.n[1]],
+            );
+          }
           for (const y of lod === 0 ? [s.eave] : [s.eave - 0.28, s.eave]) {
             plane(o, 'stone', f, 0, f.L, y, y + 0.13, 0.16);
             if (lod >= 1)
@@ -775,10 +796,10 @@ export function buildBoughtonHouse(target, _frame, lod = 3) {
   });
   part('mansard-dormers-stacks-west-balustrade-and-four-entry-treads', () => details(out, lod));
 }
-export const boughtonHouseSkyline = (o) => buildBoughtonHouse(o, null, 0),
-  boughtonHouseDistrict = (o) => buildBoughtonHouse(o, null, 1),
-  boughtonHouseStreet = (o) => buildBoughtonHouse(o, null, 2),
-  boughtonHouseCloseup = (o) => buildBoughtonHouse(o, null, 3);
+export const boughtonHouseSkyline = outward((o) => buildBoughtonHouse(o, null, 0), { maxTriangles: 1000 }),
+  boughtonHouseDistrict = outward((o) => buildBoughtonHouse(o, null, 1), { maxTriangles: 4000 }),
+  boughtonHouseStreet = outward((o) => buildBoughtonHouse(o, null, 2)),
+  boughtonHouseCloseup = outward((o) => buildBoughtonHouse(o, null, 3));
 const cam = (q) => toWorld(q);
 export const boughtonHouseModel = {
   id: 'boughton_house',
@@ -790,7 +811,7 @@ export const boughtonHouseModel = {
   recipe: 'boughton-house-model.mjs',
   progressLedger: 'qualla-002.PROGRESS.md',
   surfaces,
-  build: buildBoughtonHouse,
+  build: outward(buildBoughtonHouse),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',

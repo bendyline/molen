@@ -9,6 +9,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls');
@@ -889,10 +890,10 @@ function build(out, lod) {
   springFountain(out, lod);
 }
 
-export const piratiniSkyline = (out) => distant(out, false);
-export const piratiniDistrict = (out) => distant(out, true);
-export const piratiniStreet = (out) => build(out, 2);
-export const piratiniCloseup = (out) => build(out, 3);
+export const piratiniSkyline = outward((out) => distant(out, false), { grade: -7 });
+export const piratiniDistrict = outward((out) => distant(out, true), { grade: -7, maxTriangles: 4000 });
+export const piratiniStreet = outward((out) => build(out, 2), { grade: -7, maxTriangles: 16000 });
+export const piratiniCloseup = outward((out) => build(out, 3), { grade: -7 });
 
 const recipe = 'piratini-palace-model.mjs';
 const camera = [64, 34, 91],

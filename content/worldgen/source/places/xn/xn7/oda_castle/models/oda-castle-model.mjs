@@ -11,6 +11,7 @@ import {
   fbox,
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name + '.json', import.meta.url)));
 const plan = read('plan-controls');
@@ -364,10 +365,10 @@ function build(out, lod) {
   }
 }
 
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { ground: ['gravel'] });
+export const district = outward((out) => build(out, 1), { ground: ['gravel'] });
+export const street = outward((out) => build(out, 2), { ground: ['gravel'] });
+export const closeup = outward((out) => build(out, 3), { ground: ['gravel'] });
 const recipe = 'oda-castle-model.mjs';
 const camera = [129, 108, 150],
   lookAt = [-15, 0, -29];

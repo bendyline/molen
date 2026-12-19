@@ -12,4 +12,4 @@ The tower and immediately adjoining curtain are modeled. The northern and wester
 
 The standing profile follows the surviving photograph and mapped footprint. Precise stonework, door and stair details, wall top grades and close cliff footing are approximations.
 
-Build: `node content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/models/generate-baldwins-tower-tsarevets.mjs`. Add `--check` to verify exact regeneration. 2892 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sx/sxd/baldwins_tower_tsarevets/models/generate-baldwins-tower-tsarevets.mjs`. Add `--check` to verify exact regeneration. 3586 triangles; 4 materials; no embedded photographs.

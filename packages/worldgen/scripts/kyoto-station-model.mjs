@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { prism, rect } from './khmer-structure-geometry.mjs';
+import { outward } from './outward-faces.mjs';
 import { lettering } from './stadium-lettering.mjs';
 
 export const layout = JSON.parse(
@@ -958,7 +959,26 @@ export function buildKyotoLevel(out, level) {
   tracksAndSheds(f, tier);
   southTerminal(f, out, tier);
 }
-export const buildKyotoSkyline = (out) => buildKyotoLevel(out, 'skyline');
-export const buildKyotoDistrict = (out) => buildKyotoLevel(out, 'district');
-export const buildKyotoStreet = (out) => buildKyotoLevel(out, 'street');
-export const buildKyotoCloseup = (out) => buildKyotoLevel(out, 'closeup');
+export const buildKyotoSkyline = outward((out) => buildKyotoLevel(out, 'skyline'), {
+  ground: ['ballast'],
+  grade: -8,
+  open: ['clear'],
+  maxTriangles: 1000,
+});
+export const buildKyotoDistrict = outward((out) => buildKyotoLevel(out, 'district'), {
+  ground: ['ballast'],
+  grade: -8,
+  open: ['clear'],
+  maxTriangles: 4000,
+});
+export const buildKyotoStreet = outward((out) => buildKyotoLevel(out, 'street'), {
+  ground: ['ballast'],
+  grade: -8,
+  open: ['clear'],
+  maxTriangles: 16000,
+});
+export const buildKyotoCloseup = outward((out) => buildKyotoLevel(out, 'closeup'), {
+  ground: ['ballast'],
+  grade: -8,
+  open: ['clear'],
+});

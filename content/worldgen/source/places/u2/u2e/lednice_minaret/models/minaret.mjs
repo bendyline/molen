@@ -2,6 +2,7 @@ import '../../../../../../../../packages/worldgen/scripts/install-deterministic-
 import {box} from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import {beam} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {face,palette,surface,edge,panel,arch,cap} from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const surfaces={stone:surface('wall','stone_limestone_raw'),trim:surface('trim','stone_limestone_raw'),roof:surface('roof','metal_painted',.65,.25),glass:surface('trim','metal_painted',.35,.2),metal:surface('trim','metal_painted',.55,.35),wood:surface('door','wood_plain')};
 const c=palette({wall:'f2e6cb',trim:'f3eddd',foot:'b7afa0',roof:'8eaaa1',rib:'647c73',glass:'586366',metal:'6e6752',door:'54483a',joints:'c3b79b'});
 const W=8.58386,D=8.58386,step=5.3,G=[-7.95,-2.65,2.65,7.95];
@@ -115,10 +116,10 @@ function build(o,tier){
  finial(o,0,0,57.2,2.2,tier);
  if(tier>=1)for(const side of[-1,1])for(const rotate of[false,true]){const w=rotate?edge([side*2.65,side*2.65],[side*2.65,-side*2.65],-1):edge([-side*2.65,side*2.65],[side*2.65,side*2.65],-1);arch(o,w,2.65,.18,3.6,1.15,1.0,.03,tier,{inner:c.trim,trim:c.trim,width:.16},{inner:'stone',trim:'trim'});panel(o,'wood',w,2.05,3.25,.19,2.65,.09,c.door);}
 }
-export const buildSkyline=o=>build(o,0);
-export const buildDistrict=o=>build(o,1);
-export const buildStreet=o=>build(o,2);
-export const buildCloseup=o=>build(o,3);
+export const buildSkyline=outward(o=>build(o,0), { maxTriangles: 1000 });
+export const buildDistrict=outward(o=>build(o,1), { maxTriangles: 4000 });
+export const buildStreet=outward(o=>build(o,2), { maxTriangles: 16000 });
+export const buildCloseup=outward(o=>build(o,3));
 export const buildMaster=buildCloseup;
 export const reconstruction={height:59.4,baseWidth:17.16772,arcadeSpring:3.62,arcadeCrown:5.78,firstFloor:6.8,pavilionCornice:11.35,balconies:[22.6,35.3,47.65],lanternTop:51.9,crownTop:57.2,method:'Exact mapped square pavilion footprint; tier ratios, domes, balconies and exterior palette reconstructed from ordinary NPÚ daylight photos604–606. Working59.4m reflects official almost60m, not a surveyed height. Tower traced part is retained as separate map identity, not used to offset the photo-centered shaft.'};
 

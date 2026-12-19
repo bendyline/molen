@@ -11,6 +11,7 @@ import {
   tri,
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const control = (file) => JSON.parse(readFileSync(new URL(`../${file}.json`, import.meta.url)));
 const plan = control('plan-controls');
@@ -542,10 +543,10 @@ function build(out, level) {
   ])
     sentry(out, x, z, level);
 }
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { ground: ['grass', 'paving'], grade: -7, maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1), { ground: ['grass', 'paving'], grade: -7 });
+export const street = outward((out) => build(out, 2), { ground: ['grass', 'paving'], grade: -7 });
+export const closeup = outward((out) => build(out, 3), { ground: ['grass', 'paving'], grade: -7 });
 
 const recipe = 'fort-of-san-diego-model.mjs';
 const camera = [93, 98, 134];

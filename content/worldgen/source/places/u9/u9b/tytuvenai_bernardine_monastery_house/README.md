@@ -14,4 +14,4 @@ The current mortar color, levels and exact fenestration are estimated. The west 
 
 The preserved terrain shows local grades at regional source resolution. Small threshold elevations are estimated.
 
-Build: `node content/worldgen/source/places/u9/u9b/tytuvenai_bernardine_monastery_house/models/generate-tytuvenai-bernardine-monastery-house.mjs`. Add `--check` to verify exact regeneration. 6591 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u9/u9b/tytuvenai_bernardine_monastery_house/models/generate-tytuvenai-bernardine-monastery-house.mjs`. Add `--check` to verify exact regeneration. 8982 triangles; 6 materials; no embedded photographs.

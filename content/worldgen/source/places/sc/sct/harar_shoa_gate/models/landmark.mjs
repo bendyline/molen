@@ -6,6 +6,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../gate-plan.json' with { type: 'json' };
 import inscription from '../painted-inscriptions.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wash: { slot: 'wall', graph: 'plaster_lime', roughness: 0.95 },
@@ -429,8 +430,8 @@ function build(out, stage) {
   furnishings(out, stage);
   for (const section of site.sections) coursedWall(out, section, stage);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -3 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -3 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -3 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -3 });
 export const buildMaster = buildCloseup;

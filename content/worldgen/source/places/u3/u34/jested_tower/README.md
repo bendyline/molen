@@ -12,4 +12,4 @@ The cadastral geometry includes the wider access deck. Intermediate levels, ante
 
 The antenna and reinforcement hardware are simplified. The rock, retaining steps and walkway details use the measured slope with estimated architectural profiles.
 
-Build: `node content/worldgen/source/places/u3/u34/jested_tower/models/generate-jested-tower.mjs`. Add `--check` to verify exact regeneration. 7068 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u3/u34/jested_tower/models/generate-jested-tower.mjs`. Add `--check` to verify exact regeneration. 9793 triangles; 6 materials; no embedded photographs.

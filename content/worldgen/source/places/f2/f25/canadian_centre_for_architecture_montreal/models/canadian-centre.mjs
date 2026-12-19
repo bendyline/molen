@@ -4,6 +4,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   limestone: { graph: 'stone_limestone', slot: 'wall', roughness: 0.84, metallic: 0 },
@@ -137,10 +138,11 @@ function house(out, level) {
     sash(out, x, 37.81, 1.4, 1.8, 3.2, arches);
     block(out, 'trim', x - 2, 0.25, 36.2, x + 2, 0.63, 40, pale);
     block(out, 'trim', x - 1.7, 0.63, 36.3, x + 1.7, 0.85, 39.3, stone);
+    // Dormers stand out of the lower roof slope, which is at z 37.77 at their foot and 37.41 at their top.
     if (level !== 'skyline')
       for (const u of [-2.2, 2.2]) {
-        block(out, 'historic', x + u - 0.46, 12.16, 36.45, x + u + 0.46, 13.31, 37.12, old);
-        sash(out, x + u, 37.16, 12.29, 0.52, 0.77, 4);
+        block(out, 'historic', x + u - 0.46, 12.16, 37.2, x + u + 0.46, 13.31, 37.87, old);
+        sash(out, x + u, 37.91, 12.29, 0.52, 0.77, 4);
       }
   }
   sash(out, 0, 35.056, 3.08, 1.67, 4.64, arches);
@@ -163,6 +165,6 @@ function build(out, level) {
   block(out, 'metal', -11.5, 12, -8.8, 11.5, 12.85, -1.3, metal);
   house(out, level);
 }
-export const buildMaster = (out) => build(out, 'master');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildSkyline = (out) => build(out, 'skyline');
+export const buildMaster = outward((out) => build(out, 'master'));
+export const buildDistrict = outward((out) => build(out, 'district'));
+export const buildSkyline = outward((out) => build(out, 'skyline'));

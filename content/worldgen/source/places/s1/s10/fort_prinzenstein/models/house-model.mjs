@@ -7,6 +7,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward as outwardFaces } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   H = P.building;
 export const surfaces = {
@@ -542,10 +543,10 @@ export function buildHouse(o, _f, lod = 3) {
   stairs(o, lod);
   componentEvidence.push('intrinsic-courtyard-stairs-and-three-open-arched-gunposts-all-levels');
 }
-export const houseSkyline = (o, f) => buildHouse(o, f, 0),
-  houseDistrict = (o, f) => buildHouse(o, f, 1),
-  houseStreet = (o, f) => buildHouse(o, f, 2),
-  houseCloseup = (o, f) => buildHouse(o, f, 3);
+export const houseSkyline = outwardFaces((o, f) => buildHouse(o, f, 0), { grade: -2, maxTriangles: 1000 }),
+  houseDistrict = outwardFaces((o, f) => buildHouse(o, f, 1), { grade: -2 }),
+  houseStreet = outwardFaces((o, f) => buildHouse(o, f, 2), { grade: -2 }),
+  houseCloseup = outwardFaces((o, f) => buildHouse(o, f, 3), { grade: -2 });
 const root = 'content/worldgen/source/places/s1/s10/fort_prinzenstein',
   camera = [140, 112, 178],
   look = [0, 5, 4],
@@ -559,7 +560,7 @@ export const houseModel = {
   category: 'fort',
   recipe: 'house-model.mjs',
   surfaces,
-  build: buildHouse,
+  build: outwardFaces(buildHouse, { grade: -2 }),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   progressLedger: 'qualla-002.PROGRESS.md',

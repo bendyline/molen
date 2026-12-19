@@ -20,6 +20,7 @@ import {
   shell,
   surface,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -327,10 +328,10 @@ function build(out, level) {
   entrance(out, level);
 }
 
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1), { maxTriangles: 4000 });
+export const street = outward((out) => build(out, 2));
+export const closeup = outward((out) => build(out, 3));
 const recipe = 'old-tainan-magistrate-residence-model.mjs';
 const camera = [37, 20, 48];
 const lookAt = [0, 4.25, 0];

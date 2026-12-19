@@ -14,6 +14,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { cap } from '../../../../r1/r1f/adelaide_railway_station/models/classical.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   brick: { slot: 'wall', graph: 'brick', roughness: 0.95 },
@@ -346,8 +347,8 @@ function build(out, detail) {
   chapel(local, detail);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { ground: ['timber'], grade: -3, open: ['chapelGlass'] });
+export const buildDistrict = outward((out) => build(out, 1), { ground: ['timber'], grade: -3, open: ['chapelGlass'] });
+export const buildStreet = outward((out) => build(out, 2), { ground: ['timber'], grade: -3, open: ['chapelGlass'] });
+export const buildCloseup = outward((out) => build(out, 3), { ground: ['timber'], grade: -3, open: ['chapelGlass'] });
 export const buildMaster = buildCloseup;

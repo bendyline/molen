@@ -12,6 +12,7 @@ import {
   tri,
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const site = JSON.parse(readFileSync(new URL('../site-controls.json', import.meta.url)));
 export const surfaces = {
@@ -117,6 +118,7 @@ function historic(out, detail) {
   }
   fbox(out, 'trim', f, -10.45, 10.45, shaft + 0.11, cap, -1.1, 4.71, marble);
   tri(out, 'trim', f.P(-11.11, cap, 4.66), f.P(11.11, cap, 4.66), f.P(0, cap + 3.15, 4.66), marble);
+  tri(out, 'trim', f.P(11.11, cap, -1.1), f.P(-11.11, cap, -1.1), f.P(0, cap + 3.15, -1.1), marble);
   quad4(
     out,
     'roof',
@@ -158,7 +160,20 @@ function atrium(out, detail) {
       (p) => p,
       i % 3 === 0 ? blue : dark,
     );
-  const ring = outwardRing(site.atrium);
+  // The walls turn where the vault does, so the two ends are closed up to its curve.
+  const joints = r.cells.flat(2);
+  const ring = outwardRing(site.atrium).flatMap((p, i, all) => {
+    const q = all[(i + 1) % all.length],
+      length = Math.hypot(q[0] - p[0], q[1] - p[1]),
+      along = q.map((v, k) => (v - p[k]) / length);
+    const cuts = joints
+      .filter((j) => Math.abs(dot(j, p, [-along[1], along[0]])) < 0.01)
+      .map((j) => dot(j, p, along))
+      .filter((t) => t > 0.05 && t < length - 0.05)
+      .sort((c, d) => c - d)
+      .filter((t, k, sorted) => k === 0 || t - sorted[k - 1] > 0.05);
+    return [p, ...cuts.map((t) => add(p, along, t))];
+  });
   for (const [i, p] of ring.entries()) {
     const q = ring[(i + 1) % ring.length];
     quad4(
@@ -250,8 +265,8 @@ function build(mesh, detail) {
   modern(out, detail);
   atrium(out, detail);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -7, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -7, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -7 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -7 });
 export const buildMaster = buildCloseup;

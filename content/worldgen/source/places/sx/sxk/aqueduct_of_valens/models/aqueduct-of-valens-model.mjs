@@ -6,6 +6,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const p = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   frame = JSON.parse(fs.readFileSync(new URL('../map-frame.json', import.meta.url))),
@@ -350,10 +351,10 @@ export function buildValensAqueduct(o, _frame, lod = 3) {
     }
   }
 }
-export const valensSkyline = (o) => buildValensAqueduct(o, null, 0),
-  valensDistrict = (o) => buildValensAqueduct(o, null, 1),
-  valensStreet = (o) => buildValensAqueduct(o, null, 2),
-  valensCloseup = (o) => buildValensAqueduct(o, null, 3);
+export const valensSkyline = outward((o) => buildValensAqueduct(o, null, 0)),
+  valensDistrict = outward((o) => buildValensAqueduct(o, null, 1)),
+  valensStreet = outward((o) => buildValensAqueduct(o, null, 2)),
+  valensCloseup = outward((o) => buildValensAqueduct(o, null, 3));
 export const valensAqueductModel = {
   id: 'aqueduct_of_valens',
   key: 'aqueduct_of_valens',
@@ -364,7 +365,7 @@ export const valensAqueductModel = {
   recipe: 'aqueduct-of-valens-model.mjs',
   progressLedger: 'qualla-002.PROGRESS.md',
   surfaces,
-  build: buildValensAqueduct,
+  build: outward(buildValensAqueduct),
   brief:
     'Both surviving Valens Aqueduct masonry components in Istanbul: actual deep open arches and thick piers, central two-tier arcade with semicircular/occasional pointed arch profiles, single-tier end remains, continuous high channel and low parapets, thin tier ledge, pale stone and occasional brick voussoir repairs. Exact native outlines/all61XZcontrols and missing gap retained. No reconstructed lost connecting section, road/property slab, whole water network, traffic/mosque/neighbors/vegetation/signs or interiors.',
   quality: 'medium-fi-exterior',

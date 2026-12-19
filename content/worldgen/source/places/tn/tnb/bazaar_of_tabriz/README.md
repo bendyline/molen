@@ -16,4 +16,4 @@ Exterior roof blocks and the covered circulation are represented. Interior fabri
 
 Additional shop wings around the surveyed open courtyards use inferred outlines. Their roof heights follow the nomination’s descriptions of the standing ensembles.
 
-Build: `node content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/models/generate-bazaar-of-tabriz.mjs`. Add `--check` to verify exact regeneration. 49667 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tn/tnb/bazaar_of_tabriz/models/generate-bazaar-of-tabriz.mjs`. Add `--check` to verify exact regeneration. 59055 triangles; 6 materials; no embedded photographs.

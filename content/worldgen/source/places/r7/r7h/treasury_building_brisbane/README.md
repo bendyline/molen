@@ -12,4 +12,4 @@ The model represents the completed former Treasury Building in 2005. Original ea
 
 The original terrain remains unchanged. The four street grades are sampled from a composite model, which can include modern surface features. The entry stairs and vertical registration are approximate.
 
-Build: `node content/worldgen/source/places/r7/r7h/treasury_building_brisbane/models/generate-brisbane-treasury.mjs`. Add `--check` to verify exact regeneration. 12004 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/r7/r7h/treasury_building_brisbane/models/generate-brisbane-treasury.mjs`. Add `--check` to verify exact regeneration. 12986 triangles; 4 materials; no embedded photographs.

@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { loft, normalFor } from './authored-structure-mesh.mjs';
 import { transform, triangle } from './heritage-tower-detail-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, quad, tube } from './structure-mesh.mjs';
 import { structureSourcePath } from './structure-source-paths.mjs';
 
@@ -537,7 +538,17 @@ const bake = (out) => {
       out.addConvexPolygon('wall', 'palette:#ffffff', p, n, u, color(s, c)),
   };
 };
-export const buildCopanSkyline = (out) => build(bake(out), 'skyline');
-export const buildCopanDistrict = (out) => build(out, 'district');
-export const buildCopanStreet = (out) => build(out, 'street');
-export const buildCopanCloseup = (out) => build(out, 'closeup');
+export const buildCopanSkyline = outward((out) => build(bake(out), 'skyline'), {
+  open: ['concrete', 'metal', 'mosaic'],
+  maxTriangles: 1000,
+});
+export const buildCopanDistrict = outward((out) => build(out, 'district'), {
+  open: ['concrete', 'metal', 'mosaic'],
+});
+export const buildCopanStreet = outward((out) => build(out, 'street'), {
+  open: ['concrete', 'metal', 'mosaic'],
+});
+export const buildCopanCloseup = outward((out) => build(out, 'closeup'), {
+  open: ['concrete', 'metal', 'mosaic'],
+  maxTriangles: 64000,
+});

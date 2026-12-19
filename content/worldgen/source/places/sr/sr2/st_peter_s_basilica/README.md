@@ -12,4 +12,4 @@ The facade rhythm, two clocks, thirteen roof statues, dome ribs and lantern are 
 
 Local rooftop fittings, stair risers, subsidiary dome profiles and some outer window details are approximate. St Peter’s Square, the separate colonnades, the Apostolic Palace and basilica interiors are outside the selected extent.
 
-Build: `node content/worldgen/source/places/sr/sr2/st_peter_s_basilica/models/generate-st-peter-s-basilica.mjs`. Add `--check` to verify exact regeneration. 28838 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sr/sr2/st_peter_s_basilica/models/generate-st-peter-s-basilica.mjs`. Add `--check` to verify exact regeneration. 29908 triangles; 8 materials; no embedded photographs.

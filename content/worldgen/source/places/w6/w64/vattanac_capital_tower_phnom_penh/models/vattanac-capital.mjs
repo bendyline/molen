@@ -7,6 +7,7 @@ import {
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { core, doorTreads, entry, entryBase, piers, podium, rim } from './site-outline.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   glass: { slot: 'window', localRef: 'palette:#ffffff', metallic: 0.16, roughness: 0.38 },
@@ -257,7 +258,7 @@ function build(out,tier){
   westTerrace(out,tier);
 }
 
-export function buildSkyline(out){build(out,0);}
-export function buildDistrict(out){build(out,1);}
-export function buildStreet(out){build(out,2);}
-export function buildMaster(out){build(out,3);}
+export const buildSkyline = outward(function buildSkyline(out){build(out,0);}, { grade: -2, maxTriangles: 1000 });
+export const buildDistrict = outward(function buildDistrict(out){build(out,1);}, { grade: -2, maxTriangles: 4000 });
+export const buildStreet = outward(function buildStreet(out){build(out,2);}, { grade: -2 });
+export const buildMaster = outward(function buildMaster(out){build(out,3);}, { grade: -2 });

@@ -8,6 +8,7 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const controlsBytes = readFileSync(new URL('../layout.json', import.meta.url));
 if (
@@ -699,7 +700,7 @@ export function buildUffiziLevel(o, level = 'master') {
   skylights(o, c);
   for (const rs of a.court) cap(o, c, rs, a.floorY, 'base', C.paving);
 }
-export const buildUffiziSkyline = (o) => buildUffiziLevel(o, 'skyline'),
-  buildUffiziDistrict = (o) => buildUffiziLevel(o, 'district'),
-  buildUffiziStreet = (o) => buildUffiziLevel(o, 'street'),
-  buildUffiziCloseup = (o) => buildUffiziLevel(o, 'closeup');
+export const buildUffiziSkyline = outward((o) => buildUffiziLevel(o, 'skyline'), { grade: -13, maxTriangles: 1000 }),
+  buildUffiziDistrict = outward((o) => buildUffiziLevel(o, 'district'), { grade: -13 }),
+  buildUffiziStreet = outward((o) => buildUffiziLevel(o, 'street'), { grade: -13 }),
+  buildUffiziCloseup = outward((o) => buildUffiziLevel(o, 'closeup'), { grade: -13 });

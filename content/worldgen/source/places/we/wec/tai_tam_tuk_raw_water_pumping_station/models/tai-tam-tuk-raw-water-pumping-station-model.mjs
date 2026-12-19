@@ -17,6 +17,7 @@ import {
   sash,
   sideWall,
 } from '../../../../../../../../packages/worldgen/scripts/tai-tam-pumping-compound-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const colors = palette({
   brick: 'a37060',
@@ -165,6 +166,6 @@ const asset = compoundModel(
       { name: 'tiled-roofs-and-service-wings', position: [27, 36, 36], lookAt: [0, 0, -3] },
     ],
   },
-  draw,
+  outward(draw, { grade: -5 }),
 );
 export const { model, skyline, district, street, closeup } = asset;

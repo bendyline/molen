@@ -17,6 +17,7 @@ import {
   trimBlock,
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -507,10 +508,10 @@ function build(out, lod) {
   pointedFronts(out, lod);
   for (const [i, c] of d.towerCenters.entries()) spire(out, c, i, lod);
 }
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { grade: -2, maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1), { grade: -2 });
+export const street = outward((out) => build(out, 2), { grade: -2 });
+export const closeup = outward((out) => build(out, 3), { grade: -2 });
 
 const recipe = 'solomon-s-temple-aizawl-model.mjs';
 const camera = [67, 39, 99],

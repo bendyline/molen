@@ -9,6 +9,7 @@ import {
   openingShape,
   prepareOpening,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
   '../../../content/worldgen/source/places/u2/u2d/cesky_krumlov_castle/',
@@ -793,10 +794,19 @@ function build(out, d) {
   tower(out, d);
   bridge(out, d);
 }
-export const buildKrumlovSkyline = (out) => build(out, 0);
-export const buildKrumlovDistrict = (out) => build(out, 1);
-export const buildKrumlovStreet = (out) => build(out, 2);
-export const buildKrumlovCloseup = (out) => build(out, 3);
+export const buildKrumlovSkyline = outward((out) => build(out, 0), {
+  grade: -12,
+  maxTriangles: 1000,
+});
+export const buildKrumlovDistrict = outward((out) => build(out, 1), {
+  grade: -12,
+  maxTriangles: 4000,
+});
+export const buildKrumlovStreet = outward((out) => build(out, 2), {
+  grade: -12,
+  maxTriangles: 16000,
+});
+export const buildKrumlovCloseup = outward((out) => build(out, 3), { grade: -12 });
 export const krumlovStudy = {
   id: 'cesky_krumlov_castle',
   key: 'cesky_krumlov_castle',
@@ -806,7 +816,7 @@ export const krumlovStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (out) => build(out, 4),
+  build: outward((out) => build(out, 4), { grade: -12 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief:
     'Individual ridge castle: open double-courtyard upper palace, lower Hradek and54.5m decorated round tower with a real open arcade, flared copper roofs/lantern, mapped service ranges, western theater/elevated gallery and stacked arched Cloak Bridge. Shared pale plaster, salmon accents and red ceramic roofs.',

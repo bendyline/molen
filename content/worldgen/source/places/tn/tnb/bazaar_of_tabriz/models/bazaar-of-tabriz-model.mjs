@@ -9,6 +9,7 @@ import {
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name, import.meta.url)));
 const terrain = read('terrain-grid.json'),
@@ -442,10 +443,10 @@ function build(out, lod) {
   if (lod > 1) for (const court of controls.courts) courtEdges(out, court, lod);
 }
 
-export const bazaarOfTabrizSkyline = (out) => build(out, 0);
-export const bazaarOfTabrizDistrict = (out) => build(out, 1);
-export const bazaarOfTabrizStreet = (out) => build(out, 2);
-export const bazaarOfTabrizCloseup = (out) => build(out, 3);
+export const bazaarOfTabrizSkyline = outward((out) => build(out, 0), { grade: -10, open: ['vault'], maxTriangles: 1000 });
+export const bazaarOfTabrizDistrict = outward((out) => build(out, 1), { grade: -10, open: ['vault'], maxTriangles: 4000 });
+export const bazaarOfTabrizStreet = outward((out) => build(out, 2), { grade: -10, open: ['vault'], maxTriangles: 16000 });
+export const bazaarOfTabrizCloseup = outward((out) => build(out, 3), { grade: -10, open: ['vault'] });
 const recipe = 'bazaar-of-tabriz-model.mjs';
 const camera = [-395, 415, 592],
   lookAt = [59, 0, -25];

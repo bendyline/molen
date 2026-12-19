@@ -18,4 +18,4 @@ The north upper-floor bridge and curved exterior stair are distinct from the fir
 
 No interior furnishings, sculpture replica, surrounding forest or external image textures are included. Local reference photography remains outside runtime packs.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=fallingwater`. Add `--check` to verify exact regeneration. 43142 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=fallingwater`. Add `--check` to verify exact regeneration. 43424 triangles; 5 materials; no embedded photographs.

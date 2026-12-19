@@ -7,6 +7,7 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const surfaces = {
@@ -927,7 +928,7 @@ export function buildStPancrasLevel(out, level) {
   for (const roof of layout.hotelRoofs) hotelRoof(out, roof, tier);
   for (const t of layout.towers) tower(out, t, tier);
 }
-export const buildStPancrasSkyline = (out) => buildStPancrasLevel(out, 'skyline');
-export const buildStPancrasDistrict = (out) => buildStPancrasLevel(out, 'district');
-export const buildStPancrasStreet = (out) => buildStPancrasLevel(out, 'street');
-export const buildStPancrasCloseup = (out) => buildStPancrasLevel(out, 'closeup');
+export const buildStPancrasSkyline = outward((out) => buildStPancrasLevel(out, 'skyline'), { open: ['glass', 'roofLight'], maxTriangles: 1000 });
+export const buildStPancrasDistrict = outward((out) => buildStPancrasLevel(out, 'district'), { open: ['glass', 'roofLight'], maxTriangles: 4000 });
+export const buildStPancrasStreet = outward((out) => buildStPancrasLevel(out, 'street'), { open: ['glass', 'roofLight'] });
+export const buildStPancrasCloseup = outward((out) => buildStPancrasLevel(out, 'closeup'), { open: ['glass', 'roofLight'] });

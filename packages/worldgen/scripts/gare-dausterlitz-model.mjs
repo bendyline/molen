@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { prism, rect } from './khmer-structure-geometry.mjs';
+import { outward } from './outward-faces.mjs';
 
 export const layout = JSON.parse(
   readFileSync(
@@ -863,7 +864,26 @@ export function buildAusterlitzLevel(out, level) {
   platforms(f, bar, d);
 }
 
-export const buildAusterlitzSkyline = (out) => buildAusterlitzLevel(out, 'skyline');
-export const buildAusterlitzDistrict = (out) => buildAusterlitzLevel(out, 'district');
-export const buildAusterlitzStreet = (out) => buildAusterlitzLevel(out, 'street');
-export const buildAusterlitzCloseup = (out) => buildAusterlitzLevel(out, 'closeup');
+export const buildAusterlitzSkyline = outward((out) => buildAusterlitzLevel(out, 'skyline'), {
+  ground: ['floor', 'paving'],
+  grade: -8,
+  open: ['clear'],
+  maxTriangles: 1000,
+});
+export const buildAusterlitzDistrict = outward((out) => buildAusterlitzLevel(out, 'district'), {
+  ground: ['floor', 'paving'],
+  grade: -8,
+  open: ['clear'],
+  maxTriangles: 4000,
+});
+export const buildAusterlitzStreet = outward((out) => buildAusterlitzLevel(out, 'street'), {
+  ground: ['floor', 'paving'],
+  grade: -8,
+  open: ['clear'],
+  maxTriangles: 16000,
+});
+export const buildAusterlitzCloseup = outward((out) => buildAusterlitzLevel(out, 'closeup'), {
+  ground: ['floor', 'paving'],
+  grade: -8,
+  open: ['clear'],
+});

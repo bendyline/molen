@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) => {
   if (h.shape === 'pointed') {
@@ -976,10 +977,10 @@ function build(target, d) {
   towers(face, d);
   court(out, face, d);
 }
-export const buildKadyrovSkyline = (o) => build(o, 0),
-  buildKadyrovDistrict = (o) => build(o, 1),
-  buildKadyrovStreet = (o) => build(o, 2),
-  buildKadyrovCloseup = (o) => build(o, 3);
+export const buildKadyrovSkyline = outward((o) => build(o, 0), { grade: -2, maxTriangles: 1000 }),
+  buildKadyrovDistrict = outward((o) => build(o, 1), { grade: -2, maxTriangles: 4000 }),
+  buildKadyrovStreet = outward((o) => build(o, 2), { grade: -2, maxTriangles: 16000 }),
+  buildKadyrovCloseup = outward((o) => build(o, 3), { grade: -2 });
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const kadyrovStudy = {
   id: 'akhmad_kadyrov_mosque',
@@ -990,7 +991,7 @@ export const kadyrovStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4), { grade: -2 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

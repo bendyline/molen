@@ -1,6 +1,7 @@
 /** Whole-complex browser recipes and reviewed portals; original detailed recipe remains intact. */
 import { readFileSync } from 'node:fs';
 import { loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import {
   clockwise,
   face,
@@ -560,7 +561,15 @@ function build(out, level) {
     if (level === 'street') westPortal(out, level);
   }
 }
-export const buildRockefellerSkyline = (out) => build(out, 'skyline');
-export const buildRockefellerDistrict = (out) => build(out, 'district');
-export const buildRockefellerStreet = (out) => build(out, 'street');
-export const buildRockefellerCloseup = (out) => build(out, 'closeup');
+export const buildRockefellerSkyline = outward((out) => build(out, 'skyline'), {
+  open: ['clear_glass'],
+});
+export const buildRockefellerDistrict = outward((out) => build(out, 'district'), {
+  open: ['clear_glass'],
+});
+export const buildRockefellerStreet = outward((out) => build(out, 'street'), {
+  open: ['clear_glass'],
+});
+export const buildRockefellerCloseup = outward((out) => build(out, 'closeup'), {
+  open: ['clear_glass'],
+});

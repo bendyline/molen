@@ -11,6 +11,7 @@ import {
   sphere,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const earcut = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -1466,8 +1467,8 @@ export function buildMuseumLevel(out, level) {
   for (const t of layout.towers) roofPavilion(out, t, d);
   innerRoofs(out, d);
 }
-export const buildSkyline = (out) => buildMuseumLevel(out, 'skyline');
-export const buildDistrict = (out) => buildMuseumLevel(out, 'district');
-export const buildStreet = (out) => buildMuseumLevel(out, 'street');
-export const buildCloseup = (out) => buildMuseumLevel(out, 'closeup');
-export const buildMaster = (out) => buildMuseumLevel(out, 'master');
+export const buildSkyline = outward((out) => buildMuseumLevel(out, 'skyline'), { grade: -8 });
+export const buildDistrict = outward((out) => buildMuseumLevel(out, 'district'), { grade: -8, maxTriangles: 4000 });
+export const buildStreet = outward((out) => buildMuseumLevel(out, 'street'), { grade: -8, maxTriangles: 16000 });
+export const buildCloseup = outward((out) => buildMuseumLevel(out, 'closeup'), { grade: -8 });
+export const buildMaster = outward((out) => buildMuseumLevel(out, 'master'), { grade: -8 });

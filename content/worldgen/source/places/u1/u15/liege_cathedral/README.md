@@ -16,7 +16,7 @@ Four existing cached256-square ashlar,continuous limestone,slate and plain wood 
 
 ## Model and axes
 
-20,815 triangles; 62,445 vertices; 6 material groups; 2,501,432 bytes. Native bounds: -44.232, -0.837, -39.980 to 43.266, 62.650, 37.937. Source hash: `sha256:76f97a1f409608c7bd245c087efdf87c3e3316fb515798bc0e1febb623861545`.
+21,655 triangles; 64,965 vertices; 6 material groups; 2,602,232 bytes. Native bounds: -44.232, -0.837, -39.980 to 43.266, 62.650, 37.937. Source hash: `sha256:00a797cf7749361b749f07000ab3fcb0b18bee93de5a0944ce5fa51b21592f56`.
 
 {"x":"east-northeast toward polygonal choir","y":"up","z":"south-southeast toward cloister court"}
 

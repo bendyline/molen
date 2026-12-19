@@ -14,4 +14,4 @@ Ten separate elements follow their mapped outlines in the forecourt. Their cap p
 
 The public entry, screen and apron are exterior features. Internal museum displays and cinema fit-outs are outside scope.
 
-Build: `node content/worldgen/source/places/wx/wx4/china_national_film_museum/models/generate-china-national-film-museum.mjs`. Add `--check` to verify exact regeneration. 3310 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/wx/wx4/china_national_film_museum/models/generate-china-national-film-museum.mjs`. Add `--check` to verify exact regeneration. 3473 triangles; 8 materials; no embedded photographs.

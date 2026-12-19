@@ -7,6 +7,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 import site from './site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   plinth: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.9, metallic: 0 },
@@ -285,6 +286,6 @@ function futurium(out, level) {
   box(out, 'flashing', [-11.4, site.foot, -4.0], [2.9, 4.0, 5.5], dark);
 }
 
-export const buildMaster = (out) => futurium(out, 'master');
-export const buildDistrict = (out) => futurium(out, 'district');
-export const buildSkyline = (out) => futurium(out, 'skyline');
+export const buildMaster = outward((out) => futurium(out, 'master'), { open: ['glazing'] });
+export const buildDistrict = outward((out) => futurium(out, 'district'), { open: ['glazing'] });
+export const buildSkyline = outward((out) => futurium(out, 'skyline'), { open: ['glazing'] });

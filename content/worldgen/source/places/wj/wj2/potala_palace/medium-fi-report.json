@@ -1,904 +1,1518 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.potala_palace",
-  "inputHash": "sha256:28b93ce8a854a03abbf80b8e9abb96bfce0e8a61ee9511f057630b92797909d7",
-  "sourceHash": "sha256:459ba2ba6e0c0b5d5a16ff522e616460ae680ff82fea5e9c368a4de12b9e9e5b",
-  "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.potala_palace",
     "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168"
   },
+  "sourceHash": "sha256:459ba2ba6e0c0b5d5a16ff522e616460ae680ff82fea5e9c368a4de12b9e9e5b",
+  "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.9,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.4,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.5
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:b63538f788fbf00c074ef579cdf82c0fa58274ab4540a0eeb0ac0830156108db",
-      "bytes": 91332,
-      "gzipBytes": 34097,
-      "triangles": 977,
-      "cpuBytes": 85100,
-      "gpuBytes": 85100,
+      "hash": "sha256:5d2805e79533c1be99844707fc607da5225ee9b59c887ed1c562f307ad12fcda",
+      "bytes": 95180,
+      "gzipBytes": 35733,
+      "triangles": 1000,
+      "cpuBytes": 88948,
+      "gpuBytes": 88948,
       "errorMeters": 1.5,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:3ade8323b5b4341c97bf3be76b892652f10867a81918c57092d9672dcfe0fe13",
-      "bytes": 353700,
-      "gzipBytes": 126568,
-      "triangles": 3945,
-      "cpuBytes": 347420,
-      "gpuBytes": 347420,
+      "hash": "sha256:b2a778db94aa89c23bf70bee121d7eee612376257572b07fe45c889ed9ae1dfc",
+      "bytes": 369016,
+      "gzipBytes": 133240,
+      "triangles": 4000,
+      "cpuBytes": 362732,
+      "gpuBytes": 362732,
       "errorMeters": 0.68,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e7e22aeae353114b623c3e33e1095885ad781486a59eac19113b2075e8cec198",
-      "bytes": 1352328,
-      "gzipBytes": 441078,
-      "triangles": 15333,
-      "cpuBytes": 1345988,
-      "gpuBytes": 1345988,
+      "hash": "sha256:dbb73722cc13f7a727482eb13c79e8e2c37dbc2c4eb9927e32d03d15e2780a5f",
+      "bytes": 1417356,
+      "gzipBytes": 463671,
+      "triangles": 16000,
+      "cpuBytes": 1411016,
+      "gpuBytes": 1411016,
       "errorMeters": 0.3,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:cd81310601c0a5e2e3c6326f2bf063d1950ef23632eaefbc211c80616c6c7448",
-      "bytes": 5012032,
-      "gzipBytes": 1620934,
-      "triangles": 52297,
-      "cpuBytes": 5005664,
-      "gpuBytes": 5005664,
+      "hash": "sha256:7aeb4dfad0abe7030f8a84e919caffe61c9e824dc3af86df63927f4c61104842",
+      "bytes": 5830600,
+      "gzipBytes": 1855223,
+      "triangles": 61605,
+      "cpuBytes": 5824224,
+      "gpuBytes": 5824224,
       "errorMeters": 0.12,
       "drawCalls": 5
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:7b5d37ca8390e3f1ef180c9081d31268fcca412198c7c584cad69ebf3f43d9f6"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:1a6191cbd41ca35eda0e8c663911feeacce5c7f7697a50a9324f845af7a7b6d0"
+    }
   },
-  "fixtureHash": "sha256:de94f6c9039172bcc5e6a1309eefdddd26b078db357806c24e063891f2a1bf6a",
+  "focus": {
+    "center": [
+      -12,
+      17,
+      20
+    ]
+  },
+  "fixtureEntities": [],
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:15d0aa139546b67381a5c517f86d03e56225e99f209d317ff452513ec817520f",
-      "camera": {
-        "name": "main-transition-skyline",
-        "position": [
-          -26,
-          44,
-          300
-        ],
-        "lookAt": [
-          -8,
-          22,
-          7
-        ],
-        "fov": 55,
-        "group": "main",
-        "mediumName": "transition-skyline",
-        "shadows": true,
-        "lightDirection": [
-          -0.49,
-          1,
-          0.72
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.potala_palace",
-        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
-        "lodHash": "sha256:b63538f788fbf00c074ef579cdf82c0fa58274ab4540a0eeb0ac0830156108db",
-        "level": "skyline",
-        "placementId": "potala.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 416146,
-        "visibleMemberDraws": {
-          "potala.palace": 5
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:03c48e20eaff5e917ebb8806cf6ea0335c9ab03ca11289e228a58ccefb769102",
-      "camera": {
-        "name": "main-skyline-noon-economy",
-        "position": [
-          64,
-          115,
-          357
-        ],
-        "lookAt": [
-          -18,
-          24,
-          13
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "skyline-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.49,
-          1,
-          0.72
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.potala_palace",
-        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
-        "lodHash": "sha256:b63538f788fbf00c074ef579cdf82c0fa58274ab4540a0eeb0ac0830156108db",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "potala.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 416146,
-        "visibleMemberDraws": {
-          "potala.palace": 5
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:21b9fe2a36bed1c1dbc787bd459e05702ec5b57eb5c4375c85c0db508f53efb8",
-      "camera": {
-        "name": "main-skyline-noon-high",
-        "position": [
-          64,
-          115,
-          357
-        ],
-        "lookAt": [
-          -18,
-          24,
-          13
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "skyline-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.49,
-          1,
-          0.72
-        ],
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.potala_palace",
-        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
-        "lodHash": "sha256:b63538f788fbf00c074ef579cdf82c0fa58274ab4540a0eeb0ac0830156108db",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "potala.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 416146,
-        "visibleMemberDraws": {
-          "potala.palace": 5
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:049761ecc31d9d4841123f3b0f6280919946db2b3088108bf2c5520d3f55063d",
-      "camera": {
-        "name": "main-skyline-late-economy",
-        "position": [
-          64,
-          115,
-          357
-        ],
-        "lookAt": [
-          -18,
-          24,
-          13
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "skyline-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.65,
-          0.51,
-          0.52
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.potala_palace",
-        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
-        "lodHash": "sha256:b63538f788fbf00c074ef579cdf82c0fa58274ab4540a0eeb0ac0830156108db",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "potala.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 416146,
-        "visibleMemberDraws": {
-          "potala.palace": 5
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:0ec5e7456045663e2a33f291ea986d9260e4c1d6ca72c20c90bf700a1e75b580",
-      "camera": {
-        "name": "main-skyline-late-high",
-        "position": [
-          64,
-          115,
-          357
-        ],
-        "lookAt": [
-          -18,
-          24,
-          13
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "skyline-late-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.65,
-          0.51,
-          0.52
-        ],
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.potala_palace",
-        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
-        "lodHash": "sha256:b63538f788fbf00c074ef579cdf82c0fa58274ab4540a0eeb0ac0830156108db",
-        "level": "skyline",
-        "distance": "skyline",
-        "time": "late",
-        "mode": "high",
-        "placementId": "potala.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 416146,
-        "visibleMemberDraws": {
-          "potala.palace": 5
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:40622d82b3b1b8cafa6c9b68466824d73fde38435b51495b0a99d520c8724855",
-      "camera": {
-        "name": "main-transition-district",
-        "position": [
-          -26,
-          44,
-          300
-        ],
-        "lookAt": [
-          -8,
-          22,
-          7
-        ],
-        "fov": 55,
-        "group": "main",
-        "mediumName": "transition-district",
-        "shadows": true,
-        "lightDirection": [
-          -0.49,
-          1,
-          0.72
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.potala_palace",
-        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
-        "lodHash": "sha256:3ade8323b5b4341c97bf3be76b892652f10867a81918c57092d9672dcfe0fe13",
-        "level": "district",
-        "placementId": "potala.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 419114,
-        "visibleMemberDraws": {
-          "potala.palace": 5
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:8a357eabef6a89dab1198ce194a392203f99ef7d8ece8a46a8ea92f47982c7e9",
-      "camera": {
-        "name": "main-block-noon-economy",
-        "position": [
-          54,
-          81,
-          269
-        ],
-        "lookAt": [
-          -18,
-          24,
-          13
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "block-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.49,
-          1,
-          0.72
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.potala_palace",
-        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
-        "lodHash": "sha256:3ade8323b5b4341c97bf3be76b892652f10867a81918c57092d9672dcfe0fe13",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "economy",
-        "placementId": "potala.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 419000,
-        "visibleMemberDraws": {
-          "potala.palace": 5
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:7e1f1be79be6528645d23e667568c36a294210cd179686bc961129bd53fabc6a",
-      "camera": {
-        "name": "main-block-noon-high",
-        "position": [
-          54,
-          81,
-          269
-        ],
-        "lookAt": [
-          -18,
-          24,
-          13
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "block-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.49,
-          1,
-          0.72
-        ],
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.potala_palace",
-        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
-        "lodHash": "sha256:3ade8323b5b4341c97bf3be76b892652f10867a81918c57092d9672dcfe0fe13",
-        "level": "district",
-        "distance": "block",
-        "time": "noon",
-        "mode": "high",
-        "placementId": "potala.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 419000,
-        "visibleMemberDraws": {
-          "potala.palace": 5
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:777bda309191a4763fbd8a2639e3c4c371851f91d019dcbfcbbfb54f93866e66",
-      "camera": {
-        "name": "main-block-late-economy",
-        "position": [
-          54,
-          81,
-          269
-        ],
-        "lookAt": [
-          -18,
-          24,
-          13
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "block-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.65,
-          0.51,
-          0.52
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.potala_palace",
-        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
-        "lodHash": "sha256:3ade8323b5b4341c97bf3be76b892652f10867a81918c57092d9672dcfe0fe13",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "economy",
-        "placementId": "potala.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 419000,
-        "visibleMemberDraws": {
-          "potala.palace": 5
-        },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:3fe7ae3cd2e3413ba38cb3f9e5af1cde2a1622cd1793ebf7ed5b08132c29938d",
-      "camera": {
-        "name": "main-block-late-high",
-        "position": [
-          54,
-          81,
-          269
-        ],
-        "lookAt": [
-          -18,
-          24,
-          13
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "block-late-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.65,
-          0.51,
-          0.52
-        ],
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.potala_palace",
-        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
-        "lodHash": "sha256:3ade8323b5b4341c97bf3be76b892652f10867a81918c57092d9672dcfe0fe13",
-        "level": "district",
-        "distance": "block",
-        "time": "late",
-        "mode": "high",
-        "placementId": "potala.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 419000,
-        "visibleMemberDraws": {
-          "potala.palace": 5
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:aff83d6dc4f400d66128415756d6830846797b688f82d0fb6f2abe1f26966327",
-      "camera": {
-        "name": "main-transition-street",
-        "position": [
-          -26,
-          44,
-          300
-        ],
-        "lookAt": [
-          -8,
-          22,
-          7
-        ],
-        "fov": 55,
-        "group": "main",
-        "mediumName": "transition-street",
-        "shadows": true,
-        "lightDirection": [
-          -0.49,
-          1,
-          0.72
-        ]
-      },
-      "state": {
-        "assetId": "molen.worldgen.structure.potala_palace",
-        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
-        "lodHash": "sha256:e7e22aeae353114b623c3e33e1095885ad781486a59eac19113b2075e8cec198",
-        "level": "street",
-        "placementId": "potala.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 430502,
-        "visibleMemberDraws": {
-          "potala.palace": 5
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:e54a95ec7299f6a940ecb34df5cb46c3524956677e4a5ef469582eb1ee755454",
-      "camera": {
-        "name": "main-street-noon-economy",
-        "position": [
-          9,
-          -9,
-          122
-        ],
-        "lookAt": [
-          8,
-          26,
-          23
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "street-noon-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.49,
-          1,
-          0.72
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:1f788a2180c16cf7d106c33c6bc6bbd90aec2a950c6e563354a243d8fe971a8b",
       "state": {
         "assetId": "molen.worldgen.structure.potala_palace",
         "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
-        "lodHash": "sha256:e7e22aeae353114b623c3e33e1095885ad781486a59eac19113b2075e8cec198",
-        "level": "street",
+        "lodHash": "sha256:7aeb4dfad0abe7030f8a84e919caffe61c9e824dc3af86df63927f4c61104842",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "placementId": "potala.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 17,
-        "triangles": 429036,
-        "visibleMemberDraws": {
-          "potala.palace": 5
+        "drawCalls": 11,
+        "triangles": 147847,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          36,
+          43,
+          103
+        ],
+        "lookAt": [
+          -12,
+          28,
+          20
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:dee157bb8048bde7e7fe4c6edab43ef73dafa380cc189a60e227d82849e811c5",
-      "camera": {
-        "name": "main-street-noon-high",
-        "position": [
-          9,
-          -9,
-          122
-        ],
-        "lookAt": [
-          8,
-          26,
-          23
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "street-noon-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.49,
-          1,
-          0.72
-        ],
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:a24f7f88218c44c9493af4df9499864febac6b66f4d96f769f83e8425bad1a3f",
       "state": {
         "assetId": "molen.worldgen.structure.potala_palace",
         "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
-        "lodHash": "sha256:e7e22aeae353114b623c3e33e1095885ad781486a59eac19113b2075e8cec198",
-        "level": "street",
+        "lodHash": "sha256:7aeb4dfad0abe7030f8a84e919caffe61c9e824dc3af86df63927f4c61104842",
+        "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "placementId": "potala.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 17,
-        "triangles": 429036,
-        "visibleMemberDraws": {
-          "potala.palace": 5
+        "drawCalls": 11,
+        "triangles": 147847,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          36,
+          43,
+          103
+        ],
+        "lookAt": [
+          -12,
+          28,
+          20
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:2f17e39beda37b9f8a11468ce6f68871422ee2a83ceb7185b0958d4777cc3fbe",
-      "camera": {
-        "name": "main-street-late-economy",
-        "position": [
-          9,
-          -9,
-          122
-        ],
-        "lookAt": [
-          8,
-          26,
-          23
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "street-late-economy",
-        "shadows": false,
-        "lightDirection": [
-          -0.65,
-          0.51,
-          0.52
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "economy",
-        "resolutionScale": 0.65
-      },
+      "hash": "sha256:109568ee811ddc742520811f7425eabecb5b950447ef7bc758583b75e0069b2a",
       "state": {
         "assetId": "molen.worldgen.structure.potala_palace",
         "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
-        "lodHash": "sha256:e7e22aeae353114b623c3e33e1095885ad781486a59eac19113b2075e8cec198",
-        "level": "street",
+        "lodHash": "sha256:7aeb4dfad0abe7030f8a84e919caffe61c9e824dc3af86df63927f4c61104842",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "placementId": "potala.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 17,
-        "triangles": 429036,
-        "visibleMemberDraws": {
-          "potala.palace": 5
+        "drawCalls": 11,
+        "triangles": 147847,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 0.65,
-        "silhouette": false
+        "position": [
+          36,
+          43,
+          103
+        ],
+        "lookAt": [
+          -12,
+          28,
+          20
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:f9479db50b5f2d8160715396428941944afa598365a68559f5a17fc5a1a5135b",
-      "camera": {
-        "name": "main-street-late-high",
-        "position": [
-          9,
-          -9,
-          122
-        ],
-        "lookAt": [
-          8,
-          26,
-          23
-        ],
-        "fov": 50,
-        "group": "main",
-        "mediumName": "street-late-high",
-        "shadows": true,
-        "lightDirection": [
-          -0.65,
-          0.51,
-          0.52
-        ],
-        "distance": "street",
-        "time": "late",
-        "mode": "high",
-        "resolutionScale": 1
-      },
+      "hash": "sha256:66e8a3c0fbbbd58972eaeec4b9946c9119631d46db1263759220d1ebbac512bc",
       "state": {
         "assetId": "molen.worldgen.structure.potala_palace",
         "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
-        "lodHash": "sha256:e7e22aeae353114b623c3e33e1095885ad781486a59eac19113b2075e8cec198",
-        "level": "street",
+        "lodHash": "sha256:7aeb4dfad0abe7030f8a84e919caffe61c9e824dc3af86df63927f4c61104842",
+        "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "placementId": "potala.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 17,
-        "triangles": 429036,
-        "visibleMemberDraws": {
-          "potala.palace": 5
+        "drawCalls": 11,
+        "triangles": 147847,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          36,
+          43,
+          103
+        ],
+        "lookAt": [
+          -12,
+          28,
+          20
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f3b8a45540b67ee301d15afb2f8edd33e13b9cf44492cb8fd7dfb342d21cea80",
-      "camera": {
-        "name": "main-transition-closeup",
-        "position": [
-          -26,
-          44,
-          300
-        ],
-        "lookAt": [
-          -8,
-          22,
-          7
-        ],
-        "fov": 55,
-        "group": "main",
-        "mediumName": "transition-closeup",
-        "shadows": true,
-        "lightDirection": [
-          -0.49,
-          1,
-          0.72
-        ]
-      },
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:ec60beaee5c55e56cd57dfd04c050ab66c7c94e08d5cf2f938335d56c7b5d5a0",
       "state": {
         "assetId": "molen.worldgen.structure.potala_palace",
         "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
-        "lodHash": "sha256:cd81310601c0a5e2e3c6326f2bf063d1950ef23632eaefbc211c80616c6c7448",
-        "level": "closeup",
-        "placementId": "potala.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 467466,
-        "visibleMemberDraws": {
-          "potala.palace": 5
+        "lodHash": "sha256:b2a778db94aa89c23bf70bee121d7eee612376257572b07fe45c889ed9ae1dfc",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 90242,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
+        "position": [
+          85,
+          79,
+          188
+        ],
+        "lookAt": [
+          -12,
+          28,
+          20
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:e0083d4ed90461cc19075f4da0a9f110b457baceaba57444160bc056051c882f",
+      "state": {
+        "assetId": "molen.worldgen.structure.potala_palace",
+        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
+        "lodHash": "sha256:b2a778db94aa89c23bf70bee121d7eee612376257572b07fe45c889ed9ae1dfc",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 90242,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
+        },
+        "position": [
+          85,
+          79,
+          188
+        ],
+        "lookAt": [
+          -12,
+          28,
+          20
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:58b4cf2d934c0a555bc7f714ec450f64af8b3c583c182bec8048b1ff49e7b0c2",
+      "state": {
+        "assetId": "molen.worldgen.structure.potala_palace",
+        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
+        "lodHash": "sha256:b2a778db94aa89c23bf70bee121d7eee612376257572b07fe45c889ed9ae1dfc",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 90242,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
+        },
+        "position": [
+          85,
+          79,
+          188
+        ],
+        "lookAt": [
+          -12,
+          28,
+          20
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:15d7631d9acfe068a8d4b5807572a18f25a8bed7f324294f9aa6413a1e83a406",
+      "state": {
+        "assetId": "molen.worldgen.structure.potala_palace",
+        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
+        "lodHash": "sha256:b2a778db94aa89c23bf70bee121d7eee612376257572b07fe45c889ed9ae1dfc",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 90242,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
+        },
+        "position": [
+          85,
+          79,
+          188
+        ],
+        "lookAt": [
+          -12,
+          28,
+          20
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:d9eb0b0f078d1d4f0ce57708d9b5979290ab42d39db1503fc0f89dc84ce66ec0",
+      "state": {
+        "assetId": "molen.worldgen.structure.potala_palace",
+        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
+        "lodHash": "sha256:5d2805e79533c1be99844707fc607da5225ee9b59c887ed1c562f307ad12fcda",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 87242,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
+        },
+        "position": [
+          182,
+          117,
+          356
+        ],
+        "lookAt": [
+          -12,
+          28,
+          20
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:07e639430cab6c3734bf1655546035153c52e0e0e9a51fb4cc88fc9bce1d2407",
+      "state": {
+        "assetId": "molen.worldgen.structure.potala_palace",
+        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
+        "lodHash": "sha256:5d2805e79533c1be99844707fc607da5225ee9b59c887ed1c562f307ad12fcda",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 87242,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
+        },
+        "position": [
+          182,
+          117,
+          356
+        ],
+        "lookAt": [
+          -12,
+          28,
+          20
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:feba9a97e798c905200b09cc7ca339ad0667284081e72da9237bedeb3775bbaf",
+      "state": {
+        "assetId": "molen.worldgen.structure.potala_palace",
+        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
+        "lodHash": "sha256:5d2805e79533c1be99844707fc607da5225ee9b59c887ed1c562f307ad12fcda",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 11,
+        "triangles": 87242,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
+        },
+        "position": [
+          182,
+          117,
+          356
+        ],
+        "lookAt": [
+          -12,
+          28,
+          20
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:e9a60d3d1eb693c8d1eb570b8f390649b3c16347983c7452f16cf7dc7a2cee81",
+      "state": {
+        "assetId": "molen.worldgen.structure.potala_palace",
+        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
+        "lodHash": "sha256:5d2805e79533c1be99844707fc607da5225ee9b59c887ed1c562f307ad12fcda",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 87242,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
+        },
+        "position": [
+          182,
+          117,
+          356
+        ],
+        "lookAt": [
+          -12,
+          28,
+          20
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:535a5363ab5147bdc26ec9a8a1208fda0352346d1b7985ca1a333e7d92701637",
-      "camera": {
-        "name": "main-silhouette",
-        "position": [
-          -26,
-          44,
-          300
-        ],
-        "lookAt": [
-          -8,
-          22,
-          7
-        ],
-        "fov": 55,
-        "group": "main",
-        "mediumName": "silhouette",
-        "shadows": false,
-        "lightDirection": [
-          -0.49,
-          1,
-          0.72
-        ],
-        "silhouette": true
-      },
+      "hash": "sha256:8c8cfdbbf5521dc55d56036154f548207dfd621667d6ad41babe19ccdb1c8f89",
       "state": {
         "assetId": "molen.worldgen.structure.potala_palace",
         "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
-        "lodHash": "sha256:cd81310601c0a5e2e3c6326f2bf063d1950ef23632eaefbc211c80616c6c7448",
-        "level": "closeup",
-        "placementId": "potala.palace",
-        "visibleDraws": 5
-      },
-      "view": {
-        "draws": 20,
-        "triangles": 467466,
-        "visibleMemberDraws": {
-          "potala.palace": 5
+        "lodHash": "sha256:5d2805e79533c1be99844707fc607da5225ee9b59c887ed1c562f307ad12fcda",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 7,
+        "triangles": 81002,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
         },
-        "quality": "economy",
-        "resolutionScale": 1,
-        "silhouette": true
+        "position": [
+          182,
+          117,
+          356
+        ],
+        "lookAt": [
+          -12,
+          28,
+          20
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/crimson-palace-and-gold-roofs.png",
+      "hash": "sha256:e6653f6bd050cf970a1feacf876a593ed36e7fe2013ab97230c40c2482e6c55d",
+      "state": {
+        "assetId": "molen.worldgen.structure.potala_palace",
+        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
+        "lodHash": "sha256:7aeb4dfad0abe7030f8a84e919caffe61c9e824dc3af86df63927f4c61104842",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 147847,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
+        },
+        "position": [
+          -66,
+          76,
+          148
+        ],
+        "lookAt": [
+          -41,
+          50,
+          -5
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/white-palace-court.png",
+      "hash": "sha256:1e46bdc9150408ad771768598f84439609643ffb047825cfdbc51345a4878abd",
+      "state": {
+        "assetId": "molen.worldgen.structure.potala_palace",
+        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
+        "lodHash": "sha256:7aeb4dfad0abe7030f8a84e919caffe61c9e824dc3af86df63927f4c61104842",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 147847,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
+        },
+        "position": [
+          101,
+          16,
+          17
+        ],
+        "lookAt": [
+          63,
+          26,
+          12
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/west-retaining-terraces.png",
+      "hash": "sha256:fd262c507dc802747b6312db952dc38d177c7f39fdb83f6f2e6703d40ad62698",
+      "state": {
+        "assetId": "molen.worldgen.structure.potala_palace",
+        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
+        "lodHash": "sha256:7aeb4dfad0abe7030f8a84e919caffe61c9e824dc3af86df63927f4c61104842",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 147847,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
+        },
+        "position": [
+          -202,
+          42,
+          111
+        ],
+        "lookAt": [
+          -119,
+          34,
+          19
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/east-approach-and-hill.png",
+      "hash": "sha256:394a3f7f23dba89d1dc9c22e4f33c8b5b442e67cb910258ae0969c4c50791ec7",
+      "state": {
+        "assetId": "molen.worldgen.structure.potala_palace",
+        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
+        "lodHash": "sha256:7aeb4dfad0abe7030f8a84e919caffe61c9e824dc3af86df63927f4c61104842",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 147847,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
+        },
+        "position": [
+          168,
+          15,
+          148
+        ],
+        "lookAt": [
+          109,
+          4,
+          47
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/north-roofline.png",
+      "hash": "sha256:6ee327b10198a58fcd7637ac1ab5baf4c313bed95d627e1461a2b7db4a2cc386",
+      "state": {
+        "assetId": "molen.worldgen.structure.potala_palace",
+        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
+        "lodHash": "sha256:7aeb4dfad0abe7030f8a84e919caffe61c9e824dc3af86df63927f4c61104842",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 147847,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
+        },
+        "position": [
+          -68,
+          112,
+          -153
+        ],
+        "lookAt": [
+          -42,
+          45,
+          -12
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/upper-plan-and-court.png",
+      "hash": "sha256:a7a78e69ce58a2c3a1e6b3d31bd86b525879790d02bce651492252c37f543ab7",
+      "state": {
+        "assetId": "molen.worldgen.structure.potala_palace",
+        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
+        "lodHash": "sha256:7aeb4dfad0abe7030f8a84e919caffe61c9e824dc3af86df63927f4c61104842",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 147847,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
+        },
+        "position": [
+          66,
+          154,
+          56
+        ],
+        "lookAt": [
+          -38,
+          41,
+          8
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/potala_palace-skyline.png",
+      "hash": "sha256:dd00ffdc1fadf2d913a399972adbdbd719f0d1af27e678e16f995d56578ed2e7",
+      "state": {
+        "assetId": "molen.worldgen.structure.potala_palace",
+        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
+        "lodHash": "sha256:5d2805e79533c1be99844707fc607da5225ee9b59c887ed1c562f307ad12fcda",
+        "level": "skyline",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 87242,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
+        },
+        "position": [
+          3,
+          37,
+          370
+        ],
+        "lookAt": [
+          -7,
+          28,
+          19
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/potala_palace-district.png",
+      "hash": "sha256:5e71dbfbb09a6dc4677afe90292ac346c4e3be7814827797a864e6b211daf384",
+      "state": {
+        "assetId": "molen.worldgen.structure.potala_palace",
+        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
+        "lodHash": "sha256:b2a778db94aa89c23bf70bee121d7eee612376257572b07fe45c889ed9ae1dfc",
+        "level": "district",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 90242,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
+        },
+        "position": [
+          3,
+          37,
+          370
+        ],
+        "lookAt": [
+          -7,
+          28,
+          19
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/potala_palace-street.png",
+      "hash": "sha256:d29edd8cfb19416355b0186e7a144c53ba7276bde65c02a253d67e294268a8a7",
+      "state": {
+        "assetId": "molen.worldgen.structure.potala_palace",
+        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
+        "lodHash": "sha256:dbb73722cc13f7a727482eb13c79e8e2c37dbc2c4eb9927e32d03d15e2780a5f",
+        "level": "street",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 102242,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
+        },
+        "position": [
+          3,
+          37,
+          370
+        ],
+        "lookAt": [
+          -7,
+          28,
+          19
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/potala_palace-closeup.png",
+      "hash": "sha256:a48cc38b051e3cd518b82607f09d9022afa32672564f0798a2e421b06da018a8",
+      "state": {
+        "assetId": "molen.worldgen.structure.potala_palace",
+        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
+        "lodHash": "sha256:7aeb4dfad0abe7030f8a84e919caffe61c9e824dc3af86df63927f4c61104842",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 147847,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
+        },
+        "position": [
+          3,
+          37,
+          370
+        ],
+        "lookAt": [
+          -7,
+          28,
+          19
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:14ee8feb864c1dbe04a5d3c0a6379fb94f6cb1a4a019662ac035b7140638bf7f",
+      "state": {
+        "assetId": "molen.worldgen.structure.potala_palace",
+        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
+        "lodHash": "sha256:5d2805e79533c1be99844707fc607da5225ee9b59c887ed1c562f307ad12fcda",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 87242,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
+        },
+        "position": [
+          85,
+          79,
+          188
+        ],
+        "lookAt": [
+          -12,
+          28,
+          20
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:e0083d4ed90461cc19075f4da0a9f110b457baceaba57444160bc056051c882f",
+      "state": {
+        "assetId": "molen.worldgen.structure.potala_palace",
+        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
+        "lodHash": "sha256:b2a778db94aa89c23bf70bee121d7eee612376257572b07fe45c889ed9ae1dfc",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 90242,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
+        },
+        "position": [
+          85,
+          79,
+          188
+        ],
+        "lookAt": [
+          -12,
+          28,
+          20
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:8d56fc1254c0441432482e89a6145f82ecb6c08462b6c7793fc5dcbaf5618863",
+      "state": {
+        "assetId": "molen.worldgen.structure.potala_palace",
+        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
+        "lodHash": "sha256:dbb73722cc13f7a727482eb13c79e8e2c37dbc2c4eb9927e32d03d15e2780a5f",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 102242,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
+        },
+        "position": [
+          85,
+          79,
+          188
+        ],
+        "lookAt": [
+          -12,
+          28,
+          20
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:bc826330e1e26dcfa521efac34d631f7a087c2ef734e7bd35d45610f8db85e2d",
+      "state": {
+        "assetId": "molen.worldgen.structure.potala_palace",
+        "runtimeHash": "sha256:8940b67ab76b47017bbb3851f84f3feb152c2a1f698056d423b708a59b626168",
+        "lodHash": "sha256:7aeb4dfad0abe7030f8a84e919caffe61c9e824dc3af86df63927f4c61104842",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 147847,
+        "groundY": -54,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/wj/wj2/potala_palace/terrain-review.height.png"
+        },
+        "position": [
+          85,
+          79,
+          188
+        ],
+        "lookAt": [
+          -12,
+          28,
+          20
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.tile_flat": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -12,
+          17,
+          20
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],
-  "errors": [],
-  "notes": "The red and white hilltop volumes, five gilt roof pavilions and three exterior stair routes are preserved across all four detail levels. The nearer tiers add window frames, panel decoration, roof ribs and stepped treads."
+  "errors": []
 }

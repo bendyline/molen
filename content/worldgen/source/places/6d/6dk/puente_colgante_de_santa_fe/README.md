@@ -22,4 +22,4 @@ Five actual canonical slots/three shared graphs plus one local pale accent for l
 
 Independent16641value512m source field/raw tile/PNG frozen before geometry and unchanged. Approximate shared water/deck/pier/shore datum chosen beforehand; provider field not bathymetry or surveyed water stage. Foundations partly embedded and abutment contact approximate; geographic preview/replacementfalse, no flattening/fitting/source-field alteration.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=puente_colgante_de_santa_fe`. Add `--check` to verify exact regeneration. 47584 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=puente_colgante_de_santa_fe`. Add `--check` to verify exact regeneration. 47670 triangles; 5 materials; no embedded photographs.

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 const p = JSON.parse(
@@ -394,10 +395,10 @@ function build(o, _f, d = 3) {
   body(o, d);
   crown(o, d);
 }
-export const nutibaraSkyline = (o, f) => build(o, f, 0),
-  nutibaraDistrict = (o, f) => build(o, f, 1),
-  nutibaraStreet = (o, f) => build(o, f, 2),
-  nutibaraCloseup = (o, f) => build(o, f, 3);
+export const nutibaraSkyline = outward((o, f) => build(o, f, 0)),
+  nutibaraDistrict = outward((o, f) => build(o, f, 1)),
+  nutibaraStreet = outward((o, f) => build(o, f, 2)),
+  nutibaraCloseup = outward((o, f) => build(o, f, 3));
 export const nutibaraModel = {
   id: 'hotel_nutibara',
   key: 'hotel_nutibara',
@@ -406,7 +407,7 @@ export const nutibaraModel = {
   title: 'Hotel Nutibara, Medellín',
   category: 'civic',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build),
   surfaces,
   brief: p.authoringDirection,
   camera: [-70, 44, 95],

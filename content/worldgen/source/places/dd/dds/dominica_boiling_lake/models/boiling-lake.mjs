@@ -1,6 +1,7 @@
 import { createRequire } from 'node:module';
 import { rgb, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const req = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -358,8 +359,8 @@ function build(out, stage) {
   steam(out, stage);
   rimPlants(out, stage, skin);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { ground: ['damp', 'leaf', 'soil', 'water', 'weathered'], grade: -2, open: ['steam'] });
+export const buildDistrict = outward((out) => build(out, 1), { ground: ['damp', 'leaf', 'soil', 'water', 'weathered'], grade: -2, open: ['steam'] });
+export const buildStreet = outward((out) => build(out, 2), { ground: ['damp', 'leaf', 'soil', 'water', 'weathered'], grade: -2, open: ['steam'] });
+export const buildCloseup = outward((out) => build(out, 3), { ground: ['damp', 'leaf', 'soil', 'water', 'weathered'], grade: -2, open: ['steam'] });
 export const buildMaster = buildCloseup;

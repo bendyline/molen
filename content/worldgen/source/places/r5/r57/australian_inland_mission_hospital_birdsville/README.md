@@ -14,4 +14,4 @@ The former ward is the southeastern mapped outbuilding. The register distinguish
 
 The unchanged Terrarium field preserves the terrain context. Absolute heights and contact registration are approximate. No imagery was used for the reconstruction.
 
-Build: `node content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/models/generate-australian-inland-mission-hospital-birdsville.mjs`. Add `--check` to verify exact regeneration. 1370 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/r5/r57/australian_inland_mission_hospital_birdsville/models/generate-australian-inland-mission-hospital-birdsville.mjs`. Add `--check` to verify exact regeneration. 1532 triangles; 6 materials; no embedded photographs.

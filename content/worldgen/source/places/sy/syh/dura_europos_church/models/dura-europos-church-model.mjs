@@ -19,6 +19,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import controls from '../plan-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   adobe: surface('wall', 'earth_adobe', 0.96),
@@ -565,7 +566,7 @@ const place = pavilion(
       },
     ],
   },
-  build,
+  outward(build),
 );
 export const { model, skyline, district, street, closeup } = place;
 model.category = 'church';

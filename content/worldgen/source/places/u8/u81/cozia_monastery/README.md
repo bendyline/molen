@@ -14,4 +14,4 @@ Native church, range and round tower map outlines fix the plan. The church bookl
 
 The unmodified public terrain shows a submerged or generalized riverbank surface below the visible monastery court. Model retaining walls support the occupied level above that surface. Foundation toe and absolute grade are approximate.
 
-Build: `node content/worldgen/source/places/u8/u81/cozia_monastery/models/generate-cozia-monastery.mjs`. Add `--check` to verify exact regeneration. 17844 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u8/u81/cozia_monastery/models/generate-cozia-monastery.mjs`. Add `--check` to verify exact regeneration. 18398 triangles; 6 materials; no embedded photographs.

@@ -28,7 +28,7 @@ No downloaded meshes or photo textures. Own attributed map traces are interprete
 
 ## Model and axes
 
-6,460 triangles; 19,380 vertices; 4 material groups; 778,148 bytes. Native bounds: -249.176, -35.037, -189.998 to 176.211, 44.763, 186.841. Source hash: `sha256:cc07b36ef68818e1c8ee943ffc2672d9ad6c2a6a5733d0fefa95f799b4eaa055`.
+9,849 triangles; 29,547 vertices; 4 material groups; 1,184,832 bytes. Native bounds: -249.176, -35.037, -189.998 to 176.211, 44.763, 186.841. Source hash: `sha256:36e8ee15b9da7409dd62a8562719aef51d7823f37a6e61b0eafa59093f283704`.
 
 {"up":"+Y","longitudinal":"+X east","lateral":"+Z south","origin":"Site anchor; Y0 standard PMTiles working datum."}
 

@@ -12,6 +12,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   rubble: { slot: 'wall', graph: 'stone_drywall', roughness: 0.99 },
@@ -411,8 +412,8 @@ function build(out, level) {
   for (const [i, p] of site.walls.entries())
     if (level >= 2 || (level === 1 && i % 2 === 0)) dryWall(out, p, level);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { grade: -13, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -13, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -13, maxTriangles: 16000 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -13 });
 export const buildMaster = buildCloseup;

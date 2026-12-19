@@ -4,6 +4,7 @@ import {
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { box, profile } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_plain', roughness: 0.96 },
@@ -151,6 +152,6 @@ function build(out, tier) {
   ])
     light(out, x, z, tier);
 }
-export const buildMaster = (out) => build(out, 2);
-export const buildDistrict = (out) => build(out, 1);
-export const buildSkyline = (out) => build(out, 0);
+export const buildMaster = outward((out) => build(out, 2));
+export const buildDistrict = outward((out) => build(out, 1));
+export const buildSkyline = outward((out) => build(out, 0));

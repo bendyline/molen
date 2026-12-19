@@ -21,6 +21,7 @@ import {
   trimBlock,
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const surfaces = {
   marble: surface('wall', 'stone_marble', 0.88),
@@ -304,5 +305,5 @@ export const { model, skyline, district, street, closeup } = pavilion(
     brief:
       'The 1912 white Vermont marble Hornstein Pavilion with a four-column Ionic portico, oak arches and the monumental Sherbrooke Street stair.',
   },
-  draw,
+  outward(draw, { grade: -2 }),
 );

@@ -11,6 +11,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) =>
   JSON.parse(fs.readFileSync(new URL('../' + name + '.json', import.meta.url)));
@@ -592,10 +593,10 @@ function build(out, _frame, lod = 3) {
   cupola(out, lod);
   pinnacles(out, lod);
 }
-export const palaceSkyline = (out) => build(out, undefined, 0);
-export const palaceDistrict = (out) => build(out, undefined, 1);
-export const palaceStreet = (out) => build(out, undefined, 2);
-export const palaceCloseup = (out) => build(out, undefined, 3);
+export const palaceSkyline = outward((out) => build(out, undefined, 0), { grade: -2, maxTriangles: 1000 });
+export const palaceDistrict = outward((out) => build(out, undefined, 1), { grade: -2 });
+export const palaceStreet = outward((out) => build(out, undefined, 2), { grade: -2 });
+export const palaceCloseup = outward((out) => build(out, undefined, 3), { grade: -2 });
 
 const recipe = 'palace-model.mjs',
   camera = [89, 48, -105],
@@ -607,7 +608,7 @@ export const palaceModel = {
   title: plan.title,
   recipe,
   surfaces,
-  build,
+  build: outward(build, { grade: -2 }),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'active-geographic-preview',

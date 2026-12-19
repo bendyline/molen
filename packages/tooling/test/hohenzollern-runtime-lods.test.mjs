@@ -102,7 +102,7 @@ it('preserves the original detailed source and registers fresh signed evidence',
     a = createArchitecturalSurfaceAuthoring(originals, { legacyAlphaFields: true });
   hohenzollernStudy.build(a.wrap(b));
   const m = b.finalize();
-  expect(m.triangleCount).toBe(349299);
+  expect(m.triangleCount).toBe(361629);
   const spec = await read(`${source}/spec.json`),
     frame = await read(`${source}/map-frame.json`),
     grade = await read(`${source}/site-grade.json`),

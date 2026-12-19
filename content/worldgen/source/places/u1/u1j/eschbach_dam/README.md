@@ -28,4 +28,4 @@ Original20mweir retained with estimated5.6mwide32stepchannel along actualoverflo
 
 FourLODs retain full wall/crest/pavilion/endturrets/overflow/outlet. True masonrybody sections, closed roof undersides and pavilionrecesses are geometry; no phototexture/people/trees/art/waterplane or remotebuilding proxy.
 
-Build: `node content/worldgen/source/places/u1/u1j/eschbach_dam/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 16906 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u1/u1j/eschbach_dam/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 17960 triangles; 6 materials; no embedded photographs.

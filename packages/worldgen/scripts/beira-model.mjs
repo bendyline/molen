@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { buildBeiraStadium } from './beira-petal-model.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
     '../../../content/worldgen/source/places/6f/6fe/estadio_beira_rio/',
@@ -67,10 +68,10 @@ function build(out, detail) {
   };
   buildBeiraStadium(emit, detail, r);
 }
-export const buildBeiraSkyline = (o) => build(o, 0),
-  buildBeiraDistrict = (o) => build(o, 1),
-  buildBeiraStreet = (o) => build(o, 2),
-  buildBeiraCloseup = (o) => build(o, 3);
+export const buildBeiraSkyline = outward((o) => build(o, 0)),
+  buildBeiraDistrict = outward((o) => build(o, 1)),
+  buildBeiraStreet = outward((o) => build(o, 2)),
+  buildBeiraCloseup = outward((o) => build(o, 3));
 export const beiraStudy = {
   id: 'estadio_beira_rio',
   key: 'estadio_beira_rio',

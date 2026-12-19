@@ -6,6 +6,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'plaster_lime', roughness: 0.97, metallic: 0 },
@@ -1092,7 +1093,7 @@ export function buildGateway(out, name) {
   if (name !== 'skyline') portalBaseFigures(portal, detail);
 }
 
-export const buildSkyline = (out) => buildGateway(out, 'skyline');
-export const buildDistrict = (out) => buildGateway(out, 'district');
-export const buildStreet = (out) => buildGateway(out, 'street');
-export const buildCloseup = (out) => buildGateway(out, 'closeup');
+export const buildSkyline = outward((out) => buildGateway(out, 'skyline'));
+export const buildDistrict = outward((out) => buildGateway(out, 'district'));
+export const buildStreet = outward((out) => buildGateway(out, 'street'));
+export const buildCloseup = outward((out) => buildGateway(out, 'closeup'));

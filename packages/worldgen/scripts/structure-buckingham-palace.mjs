@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, loft, normalFor, radialRing, sphere } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { quad as rawQuad } from './structure-mesh.mjs';
 
 const root = new URL(
@@ -1237,9 +1238,9 @@ function build(o, d) {
   paving(o, d);
 }
 export const buckinghamPalace = (o) => build(o, 3),
-  buckinghamPalaceStreet = (o) => build(o, 2),
-  buckinghamPalaceDistrict = (o) => build(o, 1),
-  buckinghamPalaceSkyline = (o) => build(o, 0);
+  buckinghamPalaceStreet = outward((o) => build(o, 2), { open: ['metal'], maxTriangles: 16000 }),
+  buckinghamPalaceDistrict = outward((o) => build(o, 1), { open: ['metal'], maxTriangles: 4000 }),
+  buckinghamPalaceSkyline = outward((o) => build(o, 0), { open: ['metal'], maxTriangles: 1000 });
 const surfaces = {
   stone: { slot: 'wall', graph: 'stone_limestone', roughness: 0.96, metallic: 0 },
   trim: { slot: 'trim', graph: 'concrete_plain', roughness: 0.94, metallic: 0 },
@@ -1276,7 +1277,7 @@ export const buckinghamPalaceModel = {
     { name: 'ambassadors-court', position: [-93, 14, 15], lookAt: [-65, 5, 7] },
   ],
   mediumFiContext: { scale: 1.3, cameraYaw: 0, groundY: -4 },
-  build: buckinghamPalace,
+  build: outward(buckinghamPalace, { open: ['metal'], maxTriangles: 64000, dropUnseen: true }),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

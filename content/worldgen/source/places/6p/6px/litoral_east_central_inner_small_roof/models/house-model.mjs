@@ -7,6 +7,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
 export const surfaces = {
   wall: { slot: 'wall', graph: 'stucco', roughness: 0.95, metallic: 0 },
@@ -265,10 +266,10 @@ export function buildHouse(o, f, lod = 3) {
     } else buildPart(o, f, lod, { ...P, ...p, nativeRing: p.ring });
   }
 }
-export const houseSkyline = (o, f) => buildHouse(o, f, 0),
-  houseDistrict = (o, f) => buildHouse(o, f, 1),
-  houseStreet = (o, f) => buildHouse(o, f, 2),
-  houseCloseup = (o, f) => buildHouse(o, f, 3);
+export const houseSkyline = outward((o, f) => buildHouse(o, f, 0)),
+  houseDistrict = outward((o, f) => buildHouse(o, f, 1)),
+  houseStreet = outward((o, f) => buildHouse(o, f, 2)),
+  houseCloseup = outward((o, f) => buildHouse(o, f, 3));
 const span = Math.max(
   ...[0, 1].map(
     (k) =>
@@ -286,7 +287,7 @@ export const houseModel = {
   title: P.title,
   recipe: 'house-model.mjs',
   surfaces,
-  build: buildHouse,
+  build: outward(buildHouse),
   category: 'landmark',
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

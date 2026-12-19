@@ -17,6 +17,7 @@ import {
   halfway,
   plinth,
 } from '../../../../../../../../packages/worldgen/scripts/tytuvenai-ensemble-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const c = palette({
   plaster: 'e5ddca',
@@ -234,6 +235,6 @@ const asset = churchModel(
       { name: 'west-portal-and-corner-chapel', position: [-55, 8, 32], lookAt: [-27, 2.8, 11] },
     ],
   },
-  draw,
+  outward(draw, { maxTriangles: [1000, 4000, 16000, 64000] }),
 );
 export const { model, skyline, district, street, closeup } = asset;

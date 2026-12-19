@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) =>
   h.shape === 'circle'
@@ -961,10 +962,10 @@ function build(target, d) {
   gates(out, face, d);
   apron(face, d);
 }
-export const buildTampereCathedralSkyline = (o) => build(o, 0),
-  buildTampereCathedralDistrict = (o) => build(o, 1),
-  buildTampereCathedralStreet = (o) => build(o, 2),
-  buildTampereCathedralCloseup = (o) => build(o, 3);
+export const buildTampereCathedralSkyline = outward((o) => build(o, 0), { grade: -3 }),
+  buildTampereCathedralDistrict = outward((o) => build(o, 1), { grade: -3 }),
+  buildTampereCathedralStreet = outward((o) => build(o, 2), { grade: -3 }),
+  buildTampereCathedralCloseup = outward((o) => build(o, 3), { grade: -3 });
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const tampereCathedralStudy = {
   id: 'tampere_cathedral',
@@ -975,7 +976,7 @@ export const tampereCathedralStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4), { grade: -3 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: { horizontalBasis: rec.identityBasis, architecturalHeights: rec.heightBasis },

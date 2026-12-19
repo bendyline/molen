@@ -22,4 +22,4 @@ Independent source terrain must be preserved and verified before model geometry.
 
 Roof ridges, dome rise, bay/window counts, intermediate heights, precise geometric ornament and thresholds are photo/map interpretations, not surveyed construction drawings. Original abstract decoration replaces literal paintings, procession figures and inscriptions. Lower service-court roof form is uncertain. Translucent ETFE is a simplified material proxy; interior engineering is not reconstructed. Native Langer Gang polygon is independently retained/checked but outside the single primary magenta placement overlay.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=dresden_castle`. Add `--check` to verify exact regeneration. 61144 triangles; 8 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=dresden_castle`. Add `--check` to verify exact regeneration. 63992 triangles; 8 materials; no embedded photographs.

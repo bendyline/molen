@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const dir = new URL('../../../content/worldgen/source/places/r7/r7h/fort_lytton/', import.meta.url),
   p = JSON.parse(fs.readFileSync(new URL('plan-controls.json', dir))),
@@ -1075,10 +1076,13 @@ export function fortLyttonTriangleStats(d) {
     }),
   );
 }
-export const fortLyttonSkyline = (o, f) => build(o, f, 0),
-  fortLyttonDistrict = (o, f) => build(o, f, 1),
-  fortLyttonStreet = (o, f) => build(o, f, 2),
-  fortLyttonCloseup = (o, f) => build(o, f, 3);
+export const fortLyttonSkyline = outward((o, f) => build(o, f, 0), {
+    grade: -2,
+    maxTriangles: 1000,
+  }),
+  fortLyttonDistrict = outward((o, f) => build(o, f, 1), { grade: -2, maxTriangles: 4000 }),
+  fortLyttonStreet = outward((o, f) => build(o, f, 2), { grade: -2 }),
+  fortLyttonCloseup = outward((o, f) => build(o, f, 3), { grade: -2 });
 export const fortLyttonModel = {
   id: 'fort_lytton',
   key: 'fort_lytton',
@@ -1087,7 +1091,7 @@ export const fortLyttonModel = {
   title: 'Fort Lytton',
   category: 'palace-castle-fort',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { grade: -2 }),
   surfaces,
   brief: p.authoringDirection,
   camera: [-170, 150, 220],

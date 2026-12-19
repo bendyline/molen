@@ -14,4 +14,4 @@ The engineering report gives a 30 m tower including the cross. Lower roof and fa
 
 The B&W periodical depicts the iron shell before shipment. Modern landscaping, yard buildings and furnishings are outside model scope. The restored paint and metal roof use approximate neutral colours identified by conservation research.
 
-Build: `node content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/models/generate-bulgarian-st-stephen-church.mjs`. Add `--check` to verify exact regeneration. 16379 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sx/sxk/bulgarian_st_stephen_church/models/generate-bulgarian-st-stephen-church.mjs`. Add `--check` to verify exact regeneration. 21157 triangles; 6 materials; no embedded photographs.

@@ -10,4 +10,4 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 The 2007 cleared photograph controls the original entry and roof proportions. The restoration facts and official terrain and height measurements set the standing model. The precise ridge relief and rear ornament use simplified geometry.
 
-Build: `node content/worldgen/source/places/we/wec/tang_ancestral_hall_ha_tsuen/models/generate-tang-ancestral-hall-ha-tsuen.mjs`. Add `--check` to verify exact regeneration. 13234 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/we/wec/tang_ancestral_hall_ha_tsuen/models/generate-tang-ancestral-hall-ha-tsuen.mjs`. Add `--check` to verify exact regeneration. 13480 triangles; 6 materials; no embedded photographs.

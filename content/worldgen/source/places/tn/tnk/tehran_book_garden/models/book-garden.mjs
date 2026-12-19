@@ -5,6 +5,7 @@ import {
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { profiles, footing, stairPaths } from './footprint-controls.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   stone: { slot: 'wall', graph: 'stone_limestone', roughness: 0.85, metallic: 0 },
@@ -456,7 +457,7 @@ function build(out, detail) {
   theatre(out, detail);
 }
 
-export const buildSkyline = (out) =>
+export const buildSkyline = outward((out) =>
   build(
     {
       addTriangle: (_slot, ...args) => out.addTriangle('skyline', ...args),
@@ -464,8 +465,8 @@ export const buildSkyline = (out) =>
       addConvexPolygon: (_slot, ...args) => out.addConvexPolygon('skyline', ...args),
     },
     0,
-  );
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+  ), { ground: ['grass'], grade: -9, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { ground: ['grass'], grade: -9, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { ground: ['grass'], grade: -9 });
+export const buildCloseup = outward((out) => build(out, 3), { ground: ['grass'], grade: -9 });
 export const buildMaster = buildCloseup;

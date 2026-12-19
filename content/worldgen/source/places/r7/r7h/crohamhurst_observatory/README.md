@@ -20,4 +20,4 @@ Actual QRA public333.265m² front roof rectangle fixes21.235m by15.757m metric e
 
 Four LODs retain complete roof/three vent gablets/entry/current enclosures/open supports/attached shed and instruments. Near details restore recessed divided casements/weatherboard edges, attic and Stevenson slats, corrugation geometry, joists and entry rails. Six actual canonical surface slots, five shared graphs and local glazing. Fibre-cement roof uses rough concrete-panel binding with original corrugated geometry; small painted instrument supports use neutral trim approximation.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=crohamhurst_observatory`. Add `--check` to verify exact regeneration. 4288 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=crohamhurst_observatory`. Add `--check` to verify exact regeneration. 4871 triangles; 6 materials; no embedded photographs.

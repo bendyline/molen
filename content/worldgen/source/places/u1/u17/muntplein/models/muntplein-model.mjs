@@ -7,6 +7,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const muntpleinControls = JSON.parse(
   readFileSync(new URL('../geometry-controls.json', import.meta.url), 'utf8'),
@@ -369,7 +370,7 @@ export function buildMuntpleinLevel(target, level = 'master') {
         }
   }
 }
-export const buildMuntpleinSkyline = (o) => buildMuntpleinLevel(o, 'skyline');
-export const buildMuntpleinDistrict = (o) => buildMuntpleinLevel(o, 'district');
-export const buildMuntpleinStreet = (o) => buildMuntpleinLevel(o, 'street');
-export const buildMuntpleinCloseup = (o) => buildMuntpleinLevel(o, 'closeup');
+export const buildMuntpleinSkyline = outward((o) => buildMuntpleinLevel(o, 'skyline'), { ground: ['water'] });
+export const buildMuntpleinDistrict = outward((o) => buildMuntpleinLevel(o, 'district'), { ground: ['water'] });
+export const buildMuntpleinStreet = outward((o) => buildMuntpleinLevel(o, 'street'), { ground: ['water'] });
+export const buildMuntpleinCloseup = outward((o) => buildMuntpleinLevel(o, 'closeup'), { ground: ['water'] });

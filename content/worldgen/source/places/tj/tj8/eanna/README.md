@@ -15,7 +15,7 @@ Two registered recipes build the mapped irregular lower perimeter and exposed Ea
 
 ## Model and axes
 
-5,472 triangles; 16,416 vertices; 2 material groups; 658,632 bytes. Native bounds: -35.708, -1.878, -49.482 to 38.004, 11.266, 20.660. Source hash: `sha256:289b714ba0f09df1f0cdd1253a4074f808ba823e139576a1912c39bf0c8c6975`.
+5,526 triangles; 16,578 vertices; 2 material groups; 665,112 bytes. Native bounds: -35.708, -1.878, -49.482 to 38.004, 11.266, 20.660. Source hash: `sha256:fc4565d72b53d4659970b7b206b79c1a26827308a44a2181c86b51eea9a43c37`.
 
 {"x":"east","y":"up","z":"south"}
 

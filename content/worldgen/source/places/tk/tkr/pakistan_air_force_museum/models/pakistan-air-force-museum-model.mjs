@@ -10,6 +10,7 @@ import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { buildArchiveFront, shallowGalleryRoof } from './archives-gallery.mjs';
 import { buildMartyrsMonument, buildPublicEntrance } from './park-entrance-and-monument.mjs';
+import { outward as outwardFaces } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name, import.meta.url)));
 const plan = read('plan-controls.json'),
@@ -262,10 +263,10 @@ function build(out, lod) {
   }
 }
 
-export const museumSkyline = (out) => build(out, 0);
-export const museumDistrict = (out) => build(out, 1);
-export const museumStreet = (out) => build(out, 2);
-export const museumCloseup = (out) => build(out, 3);
+export const museumSkyline = outwardFaces((out) => build(out, 0), { grade: -4, open: ['glazing'], maxTriangles: 1000 });
+export const museumDistrict = outwardFaces((out) => build(out, 1), { grade: -4, open: ['glazing'] });
+export const museumStreet = outwardFaces((out) => build(out, 2), { grade: -4, open: ['glazing'] });
+export const museumCloseup = outwardFaces((out) => build(out, 3), { grade: -4, open: ['glazing'] });
 const camera = [315, 211, 396],
   lookAt = [-32, 4, 61];
 const recipe = 'pakistan-air-force-museum-model.mjs';

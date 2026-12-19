@@ -1,6 +1,7 @@
 /** Original exterior reconstruction from Toruń's 2019 measured restoration record. */
 import { beam, beamPath, loft } from './authored-structure-mesh.mjs';
 import { deform, facade, face, frame, transform, triangle } from './heritage-tower-detail-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 const brick = [0.56, 0.29, 0.19],
@@ -425,7 +426,7 @@ export const torunLeaningTower = {
   title: 'Leaning Tower of Toruń',
   wikidata: 'Q2234463',
   authoringFile: 'torun-leaning-tower-model.mjs',
-  build: buildTorun,
+  build: outward(buildTorun),
   brief:
     'Leaning medieval brick tower with the asymmetric jettied timber north wall, measured floor tiers, slit windows and Gothic friezes, zinc shed roof, south buttresses, west garderobe and gallery, and the roofed east timber stair.',
   size: [29, 19.6, 19],

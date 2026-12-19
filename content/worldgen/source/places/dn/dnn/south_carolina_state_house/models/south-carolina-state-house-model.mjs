@@ -5,6 +5,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL('../' + name, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -542,10 +543,10 @@ function build(out, level) {
   dome(out, lod);
 }
 
-export const stateHouseSkyline = (out) => build(out, 0);
-export const stateHouseDistrict = (out) => build(out, 1);
-export const stateHouseStreet = (out) => build(out, 2);
-export const stateHouseCloseup = (out) => build(out, 3);
+export const stateHouseSkyline = outward((out) => build(out, 0), { grade: -2, maxTriangles: 1000 });
+export const stateHouseDistrict = outward((out) => build(out, 1), { grade: -2 });
+export const stateHouseStreet = outward((out) => build(out, 2), { grade: -2 });
+export const stateHouseCloseup = outward((out) => build(out, 3), { grade: -2 });
 const camera = [95, 60, -125],
   lookAt = [0, 20, 0];
 const terrain = {

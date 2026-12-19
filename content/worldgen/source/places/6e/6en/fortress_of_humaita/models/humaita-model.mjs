@@ -3,6 +3,7 @@ import '../../../../../../../../packages/worldgen/scripts/install-deterministic-
 import fs from 'node:fs';
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   D = P.dimensions;
@@ -825,10 +826,10 @@ export function buildHumaita(o, _frame, lod = 3) {
   part('PasoPucu-headquarters-earthworks-and-watchtower', () => headquarters(o, lod));
   part('intrinsic-three-strand-river-chain-boom', () => boom(o, lod));
 }
-export const humaitaSkyline = (o) => buildHumaita(o, null, 0),
-  humaitaDistrict = (o) => buildHumaita(o, null, 1),
-  humaitaStreet = (o) => buildHumaita(o, null, 2),
-  humaitaCloseup = (o) => buildHumaita(o, null, 3);
+export const humaitaSkyline = outward((o) => buildHumaita(o, null, 0), { ground: ['earth'], grade: -7, maxTriangles: 1000 }),
+  humaitaDistrict = outward((o) => buildHumaita(o, null, 1), { ground: ['earth'], grade: -7, maxTriangles: 4000 }),
+  humaitaStreet = outward((o) => buildHumaita(o, null, 2), { ground: ['earth'], grade: -7 }),
+  humaitaCloseup = outward((o) => buildHumaita(o, null, 3), { ground: ['earth'], grade: -7 });
 const root = 'content/worldgen/source/places/6e/6en/fortress_of_humaita',
   l = P.london.center,
   whole = [-3300, 0, 2500],
@@ -848,7 +849,7 @@ export const humaitaModel = {
   recipe: 'humaita-model.mjs',
   progressLedger: 'qualla-002.PROGRESS.md',
   surfaces,
-  build: buildHumaita,
+  build: outward(buildHumaita, { ground: ['earth'], grade: -7 }),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'historical-proposal',

@@ -6,6 +6,7 @@ import {
   normalFor,
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const surfaces = {
@@ -456,7 +457,7 @@ export function buildBogibeelLevel(out, level) {
   piers(out, tier);
   bankApproaches(out, tier);
 }
-export const buildBogibeelSkyline = (out) => buildBogibeelLevel(out, 'skyline');
-export const buildBogibeelDistrict = (out) => buildBogibeelLevel(out, 'district');
-export const buildBogibeelStreet = (out) => buildBogibeelLevel(out, 'street');
-export const buildBogibeelCloseup = (out) => buildBogibeelLevel(out, 'closeup');
+export const buildBogibeelSkyline = outward((out) => buildBogibeelLevel(out, 'skyline'), { ground: ['road'], grade: -2, maxTriangles: 1000 });
+export const buildBogibeelDistrict = outward((out) => buildBogibeelLevel(out, 'district'), { ground: ['road'], grade: -2, maxTriangles: 4000 });
+export const buildBogibeelStreet = outward((out) => buildBogibeelLevel(out, 'street'), { ground: ['road'], grade: -2, maxTriangles: 16000 });
+export const buildBogibeelCloseup = outward((out) => buildBogibeelLevel(out, 'closeup'), { ground: ['road'], grade: -2 });

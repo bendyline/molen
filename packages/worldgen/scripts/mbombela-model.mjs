@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { buildMbombelaStadium } from './mbombela-roof-model.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
     '../../../content/worldgen/source/places/ke/kem/mbombela_stadium/',
@@ -69,10 +70,10 @@ function build(out, detail) {
   };
   buildMbombelaStadium(emit, detail, r);
 }
-export const buildMbombelaSkyline = (o) => build(o, 0),
-  buildMbombelaDistrict = (o) => build(o, 1),
-  buildMbombelaStreet = (o) => build(o, 2),
-  buildMbombelaCloseup = (o) => build(o, 3);
+export const buildMbombelaSkyline = outward((o) => build(o, 0), { maxTriangles: 1000 }),
+  buildMbombelaDistrict = outward((o) => build(o, 1), { maxTriangles: 4000 }),
+  buildMbombelaStreet = outward((o) => build(o, 2), { maxTriangles: 16000 }),
+  buildMbombelaCloseup = outward((o) => build(o, 3));
 export const mbombelaStudy = {
   id: 'mbombela_stadium',
   key: 'mbombela_stadium',

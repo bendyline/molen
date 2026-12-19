@@ -14,4 +14,4 @@ The archive photograph depicts the building during construction. It informs surv
 
 The winter hall is represented by its exterior mass. Individual winter-hall vaults, adjacent Parliament buildings, interior rooms and later secondary precinct buildings are outside the scope.
 
-Build: `node content/worldgen/source/places/tn/tnk/sepahsalar_mosque/models/generate-sepahsalar-mosque.mjs`. Add `--check` to verify exact regeneration. 36929 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tn/tnk/sepahsalar_mosque/models/generate-sepahsalar-mosque.mjs`. Add `--check` to verify exact regeneration. 40564 triangles; 6 materials; no embedded photographs.

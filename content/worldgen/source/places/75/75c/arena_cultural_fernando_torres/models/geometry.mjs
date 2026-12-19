@@ -1,6 +1,7 @@
 /** The renewed faceted Madureira hall, exposed blue egress and detached entrance portal. */
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { abox, extrude, fbox, outwardRing, quad4, rgb, tri, wallFace } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   base: { slot: 'foundation', graph: 'concrete_plain', roughness: .93 },
@@ -183,6 +184,6 @@ function arena(out,detail) {
   entrancePortal(out,detail);
 }
 
-export const buildModel = out => arena(out,2);
-export const buildDistrict = out => arena(out,1);
-export const buildSkyline = out => arena(out,0);
+export const buildModel = outward(out => arena(out,2));
+export const buildDistrict = outward(out => arena(out,1));
+export const buildSkyline = outward(out => arena(out,0));

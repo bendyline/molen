@@ -7,6 +7,7 @@ import {
   sphere,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const surfaces = {
   panel: { slot: 'wall', graph: 'concrete_panel', roughness: 0.87 },
@@ -543,8 +544,8 @@ export function buildMuseumLevel(out, level) {
   entrance(out, d);
   if (d >= 2) retailSigns(out);
 }
-export const buildSkyline = (out) => buildMuseumLevel(out, 'skyline');
-export const buildDistrict = (out) => buildMuseumLevel(out, 'district');
-export const buildStreet = (out) => buildMuseumLevel(out, 'street');
-export const buildCloseup = (out) => buildMuseumLevel(out, 'closeup');
-export const buildMaster = (out) => buildMuseumLevel(out, 'master');
+export const buildSkyline = outward((out) => buildMuseumLevel(out, 'skyline'));
+export const buildDistrict = outward((out) => buildMuseumLevel(out, 'district'));
+export const buildStreet = outward((out) => buildMuseumLevel(out, 'street'));
+export const buildCloseup = outward((out) => buildMuseumLevel(out, 'closeup'));
+export const buildMaster = outward((out) => buildMuseumLevel(out, 'master'));

@@ -3,6 +3,7 @@ import '../../../../../../../../packages/worldgen/scripts/install-deterministic-
 import fs from 'node:fs';
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   D = P.dimensions,
@@ -543,10 +544,10 @@ export function buildCanyon(o, _frame, lod = 3) {
   part('north-dining-bow-kitchen-and-further-laundry', () => service(o, lod));
   part('sloping-covered-arcade-and-open-porte-cochere', () => entry(o, lod));
 }
-export const canyonSkyline = (o) => buildCanyon(o, null, 0),
-  canyonDistrict = (o) => buildCanyon(o, null, 1),
-  canyonStreet = (o) => buildCanyon(o, null, 2),
-  canyonCloseup = (o) => buildCanyon(o, null, 3);
+export const canyonSkyline = outward((o) => buildCanyon(o, null, 0), { grade: -2, maxTriangles: 1000 }),
+  canyonDistrict = outward((o) => buildCanyon(o, null, 1), { grade: -2 }),
+  canyonStreet = outward((o) => buildCanyon(o, null, 2), { grade: -2 }),
+  canyonCloseup = outward((o) => buildCanyon(o, null, 3), { grade: -2 });
 const root = 'content/worldgen/source/places/9x/9xc/canyon_hotel',
   look = [0, Y + 8, -20];
 export const canyonModel = {
@@ -559,7 +560,7 @@ export const canyonModel = {
   recipe: 'canyon-hotel-model.mjs',
   progressLedger: 'qualla-002.PROGRESS.md',
   surfaces,
-  build: buildCanyon,
+  build: outward(buildCanyon, { grade: -2 }),
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'historical-proposal',

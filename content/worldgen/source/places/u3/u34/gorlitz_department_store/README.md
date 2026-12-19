@@ -16,4 +16,4 @@ The original composite terrain was preserved. Foundations and arcade paving foll
 
 The three exact Qualla photos are retained in the local Qualla corpus and recorded here with their hashes.
 
-Build: `node content/worldgen/source/places/u3/u34/gorlitz_department_store/models/generate-gorlitz-store.mjs`. Add `--check` to verify exact regeneration. 13290 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u3/u34/gorlitz_department_store/models/generate-gorlitz-store.mjs`. Add `--check` to verify exact regeneration. 13907 triangles; 6 materials; no embedded photographs.

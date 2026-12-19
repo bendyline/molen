@@ -13,6 +13,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const plan = JSON.parse(readFileSync(new URL('../plan-controls.json', import.meta.url)));
 const frame = JSON.parse(readFileSync(new URL('../map-frame.json', import.meta.url)));
@@ -763,10 +764,10 @@ function build(out, lod) {
   approaches(out, lod);
 }
 
-export const sansSouciSkyline = (out) => build(out, 0);
-export const sansSouciDistrict = (out) => build(out, 1);
-export const sansSouciStreet = (out) => build(out, 2);
-export const sansSouciCloseup = (out) => build(out, 3);
+export const sansSouciSkyline = outward((out) => build(out, 0), { grade: -8, maxTriangles: 1000 });
+export const sansSouciDistrict = outward((out) => build(out, 1), { grade: -8, maxTriangles: 4000 });
+export const sansSouciStreet = outward((out) => build(out, 2), { grade: -8 });
+export const sansSouciCloseup = outward((out) => build(out, 3), { grade: -8 });
 const recipe = 'sans-souci-palace-milot-model.mjs';
 const camera = [49, 30, 102],
   lookAt = [0, 11, 7];

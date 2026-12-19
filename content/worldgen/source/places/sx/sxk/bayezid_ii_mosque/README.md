@@ -15,7 +15,7 @@ Six existing shared256² raw/coursed/weathered limestone,brick,standing-seam met
 
 ## Model and axes
 
-21,031 triangles; 63,093 vertices; 7 material groups; 2,528,024 bytes. Native bounds: -47.331, -1.129, -42.362 to 47.329, 54.016, 42.362. Source hash: `sha256:14797f099adb17fc895f5c4539b45b69ad316b6737ab0ef1da50ff3f23c1d9f0`.
+22,496 triangles; 67,488 vertices; 7 material groups; 2,703,824 bytes. Native bounds: -47.331, -1.129, -42.362 to 47.329, 54.016, 42.362. Source hash: `sha256:eeb1ec8a4c9e86a07fe52fa2621c6220393dd33cce9a5e13e5bf68cface0aa1f`.
 
 {"x":"northeastern minaret","y":"up","z":"southeastern prayer hall"}
 

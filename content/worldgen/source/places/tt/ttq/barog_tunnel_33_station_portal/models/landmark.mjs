@@ -7,6 +7,7 @@ import {
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import plan from '../barog-plan.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'stone_drywall', roughness: 0.95 },
@@ -550,18 +551,18 @@ function build(out, detail) {
   masonry(out, detail);
   signs(out, detail);
 }
-export function buildSkyline(out) {
+export const buildSkyline = outward(function buildSkyline(out) {
   build(out, 0);
-}
-export function buildDistrict(out) {
+}, { ground: ['rock', 'soil'], grade: -6 });
+export const buildDistrict = outward(function buildDistrict(out) {
   build(out, 1);
-}
-export function buildStreet(out) {
+}, { ground: ['rock', 'soil'], grade: -6 });
+export const buildStreet = outward(function buildStreet(out) {
   build(out, 2);
-}
-export function buildCloseup(out) {
+}, { ground: ['rock', 'soil'], grade: -6 });
+export const buildCloseup = outward(function buildCloseup(out) {
   build(out, 3);
-}
-export function buildMaster(out) {
+}, { ground: ['rock', 'soil'], grade: -6 });
+export const buildMaster = outward(function buildMaster(out) {
   buildCloseup(out);
-}
+}, { ground: ['rock', 'soil'], grade: -6 });

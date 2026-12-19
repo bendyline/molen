@@ -14,4 +14,4 @@ Aerial images constrain roof colors, relative heights and forecourt arrangement.
 
 The native Copernicus DSM gives the original island relief at approximately 28 by 31 metre sample spacing. It does not resolve the smaller courtyards and steps.
 
-Build: `node content/worldgen/source/places/wh/wh9/umananda_temple/models/generate-umananda-temple.mjs`. Add `--check` to verify exact regeneration. 2505 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/wh/wh9/umananda_temple/models/generate-umananda-temple.mjs`. Add `--check` to verify exact regeneration. 2568 triangles; 5 materials; no embedded photographs.

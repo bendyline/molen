@@ -12,4 +12,4 @@ Extent covers the named merchant house and its attached exterior bay. Neighborin
 
 The relief carvings, rear openings and roof dimensions are visually estimated.
 
-Build: `node content/worldgen/source/places/u4/u4p/jens_bang_s_house/models/generate-jens-bang-s-house.mjs`. Add `--check` to verify exact regeneration. 10761 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u4/u4p/jens_bang_s_house/models/generate-jens-bang-s-house.mjs`. Add `--check` to verify exact regeneration. 13837 triangles; 7 materials; no embedded photographs.

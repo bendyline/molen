@@ -12,4 +12,4 @@ Wall crests, details of damaged western outworks, dome heights and material hues
 
 The model depicts the surviving exterior and the roofed mosque arcades. It omits later uses of the precinct, the unverified western outwork, and interiors beyond the arcades.
 
-Build: `node content/worldgen/source/places/te/ten/gulbarga_fort/models/generate-gulbarga-fort.mjs`. Add `--check` to verify exact regeneration. 30150 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/te/ten/gulbarga_fort/models/generate-gulbarga-fort.mjs`. Add `--check` to verify exact regeneration. 34948 triangles; 4 materials; no embedded photographs.

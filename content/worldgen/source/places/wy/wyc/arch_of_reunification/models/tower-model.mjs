@@ -8,6 +8,7 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const surfaces = {
   granite: { slot: 'wall', graph: 'stone_granite', roughness: 0.87 },
@@ -609,11 +610,11 @@ function build(out, d) {
   }
   emblem(out, d);
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
-export const buildMaster = (out) => build(out, 4);
+export const buildSkyline = outward((out) => build(out, 0));
+export const buildDistrict = outward((out) => build(out, 1), { maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2));
+export const buildCloseup = outward((out) => build(out, 3));
+export const buildMaster = outward((out) => build(out, 4));
 export function buildTowerLevel(out, level) {
   const levels = { skyline: 0, district: 1, street: 2, closeup: 3, master: 4 };
   build(out, levels[level]);

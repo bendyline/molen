@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import fs from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const dir = new URL(
     '../../../content/worldgen/source/places/pz/pzc/tunnel_beach/',
@@ -265,10 +266,10 @@ function build(o, _frame, d = 3) {
   stairs(o, d);
   toolScars(o, d);
 }
-export const tunnelBeachSkyline = (o, f) => build(o, f, 0),
-  tunnelBeachDistrict = (o, f) => build(o, f, 1),
-  tunnelBeachStreet = (o, f) => build(o, f, 2),
-  tunnelBeachCloseup = (o, f) => build(o, f, 3);
+export const tunnelBeachSkyline = outward((o, f) => build(o, f, 0), { grade: -3 }),
+  tunnelBeachDistrict = outward((o, f) => build(o, f, 1), { grade: -3 }),
+  tunnelBeachStreet = outward((o, f) => build(o, f, 2), { grade: -3 }),
+  tunnelBeachCloseup = outward((o, f) => build(o, f, 3), { grade: -3 });
 export const tunnelBeachModel = {
   id: 'tunnel_beach',
   key: 'tunnel_beach',
@@ -277,7 +278,7 @@ export const tunnelBeachModel = {
   title: 'Tunnel Beach stair tunnel',
   category: 'transport',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { grade: -3 }),
   surfaces,
   brief: p.authoringDirection,
   camera: [14, 6, 26],

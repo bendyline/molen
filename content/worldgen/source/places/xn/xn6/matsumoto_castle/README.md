@@ -24,4 +24,4 @@ Six individually inspected local2013–2019 originals and30 contact thumbnails p
 
 Independent original GSI tiles and derived field held unchanged. Roughly half the review grid needs coarser fallback, frequently in/near moat. It is not a surveyed water surface or moat bed; encoding and output spacing are not survey accuracy. Compatible host field required; default coarse Earth terrain and precise ground classification are not certified. Footprint replacement disabled.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=matsumoto_castle`. Add `--check` to verify exact regeneration. 54286 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=matsumoto_castle`. Add `--check` to verify exact regeneration. 60274 triangles; 6 materials; no embedded photographs.

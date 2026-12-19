@@ -6,6 +6,7 @@ import {
   box as meshBox,
   quad,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls');
@@ -441,10 +442,10 @@ function draw(out, level) {
     courtyard(out, ring, index, level);
   });
 }
-export const skyline = (out) => draw(out, 0);
-export const district = (out) => draw(out, 1);
-export const street = (out) => draw(out, 2);
-export const closeup = (out) => draw(out, 3);
+export const skyline = outward((out) => draw(out, 0), { grade: -6 });
+export const district = outward((out) => draw(out, 1), { grade: -6, maxTriangles: 4000 });
+export const street = outward((out) => draw(out, 2), { grade: -6 });
+export const closeup = outward((out) => draw(out, 3), { grade: -6 });
 
 const id = plan.model;
 const slug = id.replaceAll('_', '-');

@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) =>
   h.shape === 'circle'
@@ -850,10 +851,10 @@ function build(target, d = 4) {
       }
   }
 }
-export const buildSamtavisiSkyline = (o) => build(o, 0),
-  buildSamtavisiDistrict = (o) => build(o, 1),
-  buildSamtavisiStreet = (o) => build(o, 2),
-  buildSamtavisiCloseup = (o) => build(o, 3);
+export const buildSamtavisiSkyline = outward((o) => build(o, 0)),
+  buildSamtavisiDistrict = outward((o) => build(o, 1)),
+  buildSamtavisiStreet = outward((o) => build(o, 2)),
+  buildSamtavisiCloseup = outward((o) => build(o, 3));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const samtavisiStudy = {
   id: 'samtavisi_cathedral',
@@ -864,7 +865,7 @@ export const samtavisiStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: {

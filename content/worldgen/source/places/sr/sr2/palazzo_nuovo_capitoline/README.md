@@ -15,7 +15,7 @@ Complete connected Palazzo Nuovo exterior on its actual L-shaped mapped main foo
 
 ## Model and axes
 
-3,920 triangles; 11,412 vertices; 5 material groups; 461,268 bytes. Native bounds: -25.102, -0.964, -33.561 to 35.117, 21.380, 12.622. Source hash: `sha256:10bef5b7d590a136df839799bbb50d824ec0bee59a560bdcce3f0e4b2b14eecf`.
+3,988 triangles; 11,556 vertices; 5 material groups; 467,268 bytes. Native bounds: -25.102, -0.964, -33.561 to 35.117, 21.380, 12.622. Source hash: `sha256:666931a89b137f7ebae2c3755ecda1827ff2a9e844ae79ed25bebdccfc83c0a6`.
 
 {"x":"east","y":"up","z":"south"}
 

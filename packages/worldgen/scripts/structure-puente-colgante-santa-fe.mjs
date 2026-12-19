@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 
 const dir = new URL(
     '../../../content/worldgen/source/places/6d/6dk/puente_colgante_de_santa_fe/',
@@ -503,10 +504,13 @@ export function santaFeSuspensionCounts(d) {
   }
   return c;
 }
-export const santaFeSuspensionSkyline = (o, f) => build(o, f, 0),
-  santaFeSuspensionDistrict = (o, f) => build(o, f, 1),
-  santaFeSuspensionStreet = (o, f) => build(o, f, 2),
-  santaFeSuspensionCloseup = (o, f) => build(o, f, 3);
+export const santaFeSuspensionSkyline = outward((o, f) => build(o, f, 0), {
+    grade: -6,
+    maxTriangles: 1000,
+  }),
+  santaFeSuspensionDistrict = outward((o, f) => build(o, f, 1), { grade: -6, maxTriangles: 4000 }),
+  santaFeSuspensionStreet = outward((o, f) => build(o, f, 2), { grade: -6, maxTriangles: 16000 }),
+  santaFeSuspensionCloseup = outward((o, f) => build(o, f, 3), { grade: -6 });
 export const santaFeSuspensionModel = {
   id: 'puente_colgante_de_santa_fe',
   key: 'puente_colgante_de_santa_fe',
@@ -515,7 +519,7 @@ export const santaFeSuspensionModel = {
   title: 'Puente Colgante de Santa Fe',
   category: 'bridge',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { grade: -6 }),
   surfaces,
   brief: p.authoringDirection,
   camera: [225, 100, 230],

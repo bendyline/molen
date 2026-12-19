@@ -8,6 +8,7 @@ import {
   normalFor,
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const lagunaSurfaces = {
@@ -1254,7 +1255,7 @@ export function buildLagunaLevel(out, level) {
   rail(out, tier);
   crossing(out, tier);
 }
-export const buildLagunaSkyline = (out) => buildLagunaLevel(out, 'skyline');
-export const buildLagunaDistrict = (out) => buildLagunaLevel(out, 'district');
-export const buildLagunaStreet = (out) => buildLagunaLevel(out, 'street');
-export const buildLagunaCloseup = (out) => buildLagunaLevel(out, 'closeup');
+export const buildLagunaSkyline = outward((out) => buildLagunaLevel(out, 'skyline'), { maxTriangles: 1000 });
+export const buildLagunaDistrict = outward((out) => buildLagunaLevel(out, 'district'), { maxTriangles: 4000 });
+export const buildLagunaStreet = outward((out) => buildLagunaLevel(out, 'street'), { maxTriangles: 16000 });
+export const buildLagunaCloseup = outward((out) => buildLagunaLevel(out, 'closeup'));

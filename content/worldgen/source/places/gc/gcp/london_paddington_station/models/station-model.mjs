@@ -5,6 +5,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const surfaces = {
@@ -584,7 +585,7 @@ export function buildPaddingtonLevel(out, level) {
   for (const kind of ['services', 'annex', 'concourse'])
     for (const h of layout[kind]) hall(out, h, tier, kind);
 }
-export const buildPaddingtonSkyline = (out) => buildPaddingtonLevel(out, 'skyline');
-export const buildPaddingtonDistrict = (out) => buildPaddingtonLevel(out, 'district');
-export const buildPaddingtonStreet = (out) => buildPaddingtonLevel(out, 'street');
-export const buildPaddingtonCloseup = (out) => buildPaddingtonLevel(out, 'closeup');
+export const buildPaddingtonSkyline = outward((out) => buildPaddingtonLevel(out, 'skyline'), { open: ['glass', 'slate'] });
+export const buildPaddingtonDistrict = outward((out) => buildPaddingtonLevel(out, 'district'), { open: ['glass', 'slate'] });
+export const buildPaddingtonStreet = outward((out) => buildPaddingtonLevel(out, 'street'), { open: ['glass', 'slate'] });
+export const buildPaddingtonCloseup = outward((out) => buildPaddingtonLevel(out, 'closeup'), { open: ['glass', 'slate'] });

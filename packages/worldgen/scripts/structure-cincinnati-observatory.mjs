@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import earcut from 'earcut';
 import { beam, normalFor } from './authored-structure-mesh.mjs';
 import { rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { box, profile as radialProfile } from './structure-mesh.mjs';
 
 const plan = JSON.parse(
@@ -683,9 +684,15 @@ function build(o, _f, d = 3) {
   herget(o, d);
   mitchel(o, d);
 }
-export const cincinnatiSkyline = (o, f) => build(o, f, 0);
-export const cincinnatiDistrict = (o, f) => build(o, f, 1);
-export const cincinnatiStreet = (o, f) => build(o, f, 2);
+export const cincinnatiSkyline = outward((o, f) => build(o, f, 0), { grade: -3 });
+export const cincinnatiDistrict = outward((o, f) => build(o, f, 1), {
+  grade: -3,
+  maxTriangles: 4000,
+});
+export const cincinnatiStreet = outward((o, f) => build(o, f, 2), {
+  grade: -3,
+  maxTriangles: 16000,
+});
 export const cincinnatiModel = {
   id: 'cincinnati_observatory',
   key: 'cincinnati_observatory',
@@ -694,7 +701,7 @@ export const cincinnatiModel = {
   title: 'Cincinnati Observatory',
   category: 'civic-cultural',
   progressLedger: 'qualla-002.PROGRESS.md',
-  build,
+  build: outward(build, { grade: -3 }),
   surfaces,
   brief:
     'Complete separated Herget and Mitchel observatory buildings at original native positions: redbrick/raised stonebases/pale dressed sash, open south Herget Doric portico/pediment/oculus/steps/balustrades, flat roof balustrade/paired chimneys and ribbed silver dome on square support; west Mitchel two-column entry/lowpediment, central rear domed turret and smaller northeast conical turret. No campus slab/driveways/interiors/telescopes/temporaryworks.',

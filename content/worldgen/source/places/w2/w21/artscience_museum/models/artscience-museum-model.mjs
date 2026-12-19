@@ -12,6 +12,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls');
@@ -299,10 +300,10 @@ function build(out, lod) {
   support(out, lod);
   lobby(out, lod);
 }
-export const museumSkyline = (out) => build(out, 0);
-export const museumDistrict = (out) => build(out, 1);
-export const museumStreet = (out) => build(out, 2);
-export const museumCloseup = (out) => build(out, 3);
+export const museumSkyline = outward((out) => build(out, 0), { grade: -6, maxTriangles: 1000 });
+export const museumDistrict = outward((out) => build(out, 1), { grade: -6 });
+export const museumStreet = outward((out) => build(out, 2), { grade: -6 });
+export const museumCloseup = outward((out) => build(out, 3), { grade: -6 });
 const camera = [-128, 62, 87],
   lookAt = [0, 24, 0],
   recipe = 'artscience-museum-model.mjs';

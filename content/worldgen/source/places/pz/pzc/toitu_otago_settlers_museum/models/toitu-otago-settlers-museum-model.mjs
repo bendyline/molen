@@ -8,6 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const requireGeometry = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -465,10 +466,10 @@ function build(out, lod) {
   burnside(out, lod);
   modernFoyer(out, lod);
 }
-export const toituMuseumSkyline = (out) => build(out, 0);
-export const toituMuseumDistrict = (out) => build(out, 1);
-export const toituMuseumStreet = (out) => build(out, 2);
-export const toituMuseumCloseup = (out) => build(out, 3);
+export const toituMuseumSkyline = outward((out) => build(out, 0), { grade: -7, maxTriangles: 1000 });
+export const toituMuseumDistrict = outward((out) => build(out, 1), { grade: -7 });
+export const toituMuseumStreet = outward((out) => build(out, 2), { grade: -7 });
+export const toituMuseumCloseup = outward((out) => build(out, 3), { grade: -7 });
 
 const recipe = 'toitu-otago-settlers-museum-model.mjs';
 const camera = [170, 85, -195],

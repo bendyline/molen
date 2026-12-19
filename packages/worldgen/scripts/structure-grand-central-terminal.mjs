@@ -19,6 +19,7 @@ import {
   radialRing,
 } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
+import { outward } from './outward-faces.mjs';
 import { quad as rawQuad } from './structure-mesh.mjs';
 
 function quad(o, s, p, n, c) {
@@ -1051,6 +1052,19 @@ function ownStatue(o, d) {
     limb(o, d, [sign * 0.32, 10.9, 45], [sign * 0.6, 10.2, 45.05], 0.18, bronze);
   }
 }
+/** Walls between the roofs and what stands below them, so no slot looks down into the building. */
+function enclosures(o) {
+  // The front block's attic, from its cornice up to the copper hip.
+  B(o, 'stone', 0.12, 31.1, 33.4, 85.8, 3.1, 19.8, stone);
+  for (const sign of [-1, 1]) {
+    // Under each side hip, and the side wing's short return beside the front block.
+    B(o, 'stone', sign * 40.25, 30.0, -10.0, 10.7, 1.2, 66.9, stone);
+    B(o, 'stone', sign * 44.33, -1.3, 23.2, 2.65, 32.3, 0.5, stone);
+  }
+  // The area-way's long walls: the concourse's below its attic, and the back of the front block.
+  B(o, 'stone', 0, 15.6, 13.6, 69.5, 14.9, 0.65, shade);
+  B(o, 'stone', 0, 15.6, 24.2, 68, 15.5, 0.6, shade);
+}
 export function grandCentralTerminal(o, _frame, d = 3) {
   detailLevel = d;
   const front = facing(o, 0, 0.12, 43.5),
@@ -1127,7 +1141,7 @@ export function grandCentralTerminal(o, _frame, d = 3) {
       q,
       d,
       20.6,
-      30.0,
+      30.4,
       0,
       [-5.7, 5.7].map((x) => ({ x, y: 9, w: 3.7, h: 15, depth: 0.5 })),
     );
@@ -1146,18 +1160,30 @@ export function grandCentralTerminal(o, _frame, d = 3) {
     ]),
   );
   cornice(o, 0, -39.1, 91.5, 8.8, 29.5, d);
-  B(o, 'flat', 0, 29.8, -39.1, 90.5, 0.25, 8.6, flat);
+  // The rear flat roof runs on to the concourse wall.
+  B(o, 'flat', 0, 29.8, -37.6, 90.5, 0.25, 11.6, flat);
   // Main-concourse roof is a raised shallow pitched/hipped enclosure above the internal vault.
   for (const sign of [-1, 1]) {
     B(o, 'stone', sign * 34.45, 30.5, -9.0, 0.7, 4.8, 45.7, stone);
-    B(o, 'stone', 0, 30.5, -9 + sign * 22.6, 69.5, 4.8, 0.65, stone);
+    B(
+      o,
+      'stone',
+      0,
+      sign < 0 ? 29.8 : 30.5,
+      -9 + sign * 22.6,
+      69.5,
+      sign < 0 ? 5.5 : 4.8,
+      0.65,
+      stone,
+    );
   }
   // One copper hip over the concourse attic (operator section; restoration architect's
   // "copper and flat roofs"); no separate roof panels or roof equipment are modelled.
   hip(o, 'copper', 0, -9, 70, 46, 35.1, 41.5, 55.5, copper, d);
   // Own inner area-way stays open above its lower roof.
-  B(o, 'flat', 0, 15.6, 20.2, 68, 0.25, 10.6, flat);
-  for (const sign of [-1, 1]) B(o, 'stone', sign * 34.1, 15.6, 20.2, 0.6, 15.6, 10.6, shade);
+  B(o, 'flat', 0, 15.6, 19.55, 68, 0.25, 11.9, flat);
+  for (const sign of [-1, 1]) B(o, 'stone', sign * 34.1, 15.6, 19.55, 0.6, 15.6, 11.9, shade);
+  enclosures(o);
   sculpture(o, d);
   ownStatue(o, d);
   if (d > 1) {
@@ -1209,60 +1235,82 @@ function coarseSculpture(o, _d) {
   }
   clock(o, 0);
 }
-export function grandCentralTerminalSkyline(o) {
-  detailLevel = 0;
-  const w = facing(o, 0, 0.12, 43.5);
-  wall(
-    w,
-    -1,
-    85.8,
-    35,
-    0,
-    [-29.5, 0, 29.5].map((x) => ({ x, y: 7.8, w: 13.4, h: 21, r: 6.7, depth: 0.85 })),
-  );
-  for (const x of [-38, -22, -18, -10, -7.8, 7.8, 10, 18, 22, 38])
-    B(o, 'trim', x, 7.5, 44.1, 1.9, 22.6, 1.7, trim);
-  for (const sign of [-1, 1]) {
-    const q = facing(o, (sign * Math.PI) / 2, sign * 45.65, -10.1);
+export const grandCentralTerminalSkyline = outward(
+  function grandCentralTerminalSkyline(o) {
+    detailLevel = 0;
+    const w = facing(o, 0, 0.12, 43.5);
     wall(
-      q,
+      w,
       -1,
-      67.1,
-      31,
+      85.8,
+      35,
       0,
-      [-15, 0, 15].map((x) => ({ x, y: 6, w: 10.5, h: 22.6, r: 5.25, depth: 0.72 })),
+      [-29.5, 0, 29.5].map((x) => ({ x, y: 7.8, w: 13.4, h: 21, r: 6.7, depth: 0.85 })),
     );
-    hip(
-      facing(o, Math.PI / 2, sign * 40.35, -10.1),
-      'copper',
-      0,
-      0,
-      68.2,
-      11.3,
-      31.2,
-      34.8,
-      56,
-      copper,
-      0,
-    );
-    B(o, 'stone', sign * 43, 0, 33.6, 0.6, 31, 20.2, stone);
-  }
-  B(o, 'stone', 0, -1.3, -43.5, 91.5, 31.3, 0.6, stone);
-  B(o, 'trim', 0.12, 30.2, 43.7, 87.1, 1.1, 1.5, trim);
-  hip(o, 'copper', 0.12, 33.4, 86.5, 20.6, 34.2, 37.25, 70, copper, 0);
-  hip(o, 'copper', 0, -9, 70, 46, 35.1, 41.5, 55.5, copper, 0);
-  B(o, 'stone', -34.45, 29, -9, 0.6, 6.2, 46, stone);
-  B(o, 'stone', 34.45, 29, -9, 0.6, 6.2, 46, stone);
-  B(o, 'flat', 0, 29.8, -39.1, 90.5, 0.3, 8.6, flat);
-  B(o, 'flat', 0, 15.6, 20.2, 68, 0.3, 10.6, flat);
-  coarseSculpture(o, 0);
-}
-export function grandCentralTerminalDistrict(o, f) {
-  grandCentralTerminal(o, f, 1);
-}
-export function grandCentralTerminalStreet(o, f) {
-  grandCentralTerminal(o, f, 2);
-}
+    for (const x of [-38, -22, -18, -10, -7.8, 7.8, 10, 18, 22, 38])
+      B(o, 'trim', x, 7.5, 44.1, 1.9, 22.6, 1.7, trim);
+    for (const sign of [-1, 1]) {
+      const q = facing(o, (sign * Math.PI) / 2, sign * 45.65, -10.1);
+      wall(
+        q,
+        -1,
+        67.1,
+        31,
+        0,
+        [-15, 0, 15].map((x) => ({ x, y: 6, w: 10.5, h: 22.6, r: 5.25, depth: 0.72 })),
+      );
+      hip(
+        facing(o, Math.PI / 2, sign * 40.35, -10.1),
+        'copper',
+        0,
+        0,
+        68.2,
+        11.3,
+        31.2,
+        34.8,
+        56,
+        copper,
+        0,
+      );
+      B(o, 'stone', sign * 43, 0, 33.6, 0.6, 31, 20.2, stone);
+    }
+    B(o, 'stone', 0, -1.3, -43.5, 91.5, 31.3, 0.6, stone);
+    B(o, 'trim', 0.12, 30.2, 43.7, 87.1, 1.1, 1.5, trim);
+    hip(o, 'copper', 0.12, 33.4, 86.5, 20.6, 34.2, 37.25, 70, copper, 0);
+    hip(o, 'copper', 0, -9, 70, 46, 35.1, 41.5, 55.5, copper, 0);
+    B(o, 'stone', -34.45, 29, -9, 0.6, 6.2, 46, stone);
+    B(o, 'stone', 34.45, 29, -9, 0.6, 6.2, 46, stone);
+    for (const sign of [-1, 1])
+      B(
+        o,
+        'stone',
+        0,
+        sign < 0 ? 29 : 30.5,
+        -9 + sign * 22.6,
+        69.5,
+        sign < 0 ? 6.2 : 4.7,
+        0.6,
+        stone,
+      );
+    B(o, 'flat', 0, 29.8, -37.6, 90.5, 0.3, 11.6, flat);
+    B(o, 'flat', 0, 15.6, 19.55, 68, 0.3, 11.9, flat);
+    enclosures(o);
+    coarseSculpture(o, 0);
+  },
+  { maxTriangles: 1000 },
+);
+export const grandCentralTerminalDistrict = outward(
+  function grandCentralTerminalDistrict(o, f) {
+    grandCentralTerminal(o, f, 1);
+  },
+  { maxTriangles: 4000 },
+);
+export const grandCentralTerminalStreet = outward(
+  function grandCentralTerminalStreet(o, f) {
+    grandCentralTerminal(o, f, 2);
+  },
+  { maxTriangles: 16000 },
+);
 const surfaces = {
   clockContactStone: { slot: 'trim', graph: 'stone_limestone_raw', roughness: 0.94, metallic: 0 },
   clockStone: { slot: 'trim', graph: 'stone_limestone_raw', roughness: 0.89, metallic: 0 },
@@ -1299,7 +1347,7 @@ export const grandCentralTerminalModel = {
     { name: 'roof-detail', position: [-65, 110, 30], lookAt: [0, 27, -1] },
   ],
   mediumFiContext: { scale: 1.1 },
-  build: grandCentralTerminal,
+  build: outward(grandCentralTerminal, { maxTriangles: 64000, dropUnseen: true }),
   surfaces,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',

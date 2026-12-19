@@ -22,6 +22,7 @@ import {
   trimBlock,
   up,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -137,7 +138,7 @@ function mainBuilding(out, lod) {
     -8.41,
     -0.62,
     6.97,
-    -10.99,
+    -8.94,
     15.83,
     eave,
     d.naveRidge,
@@ -149,16 +150,22 @@ function mainBuilding(out, lod) {
     -8.39,
     -0.14,
     8.11,
-    -10.63,
+    -8.43,
     12.06,
     eave - 0.02,
     13.49,
     lod,
   );
+  // The shallow bays behind the nave and beside the transept carry roofs of their own, as wide as their
+  // gables; the two big roofs stop at the walls of the main body, each with its gable.
+  roofPanels(out, (x, y, z) => [x, y, z], -6.04, -0.12, 6.12, -10.99, -8.7, eave, 12.07, lod);
+  roofPanels(out, (z, y, x) => [x, y, z], -9.38, -3.92, -0.63, -10.65, -5.4, eave, 10.75, lod);
+  stoneGable(out, plane(-8.73, -1), -8.2, -0.62, 6.75, eave, d.naveRidge, lod);
+  stoneGable(out, sidePlane(-8.22, -1), -8.2, -0.14, 7.92, eave, 13.49, lod);
   stoneGable(out, front, -8.2, -0.62, 6.75, eave, d.naveRidge, lod);
   stoneGable(out, rear, -5.83, -0.12, 5.91, eave, 12.07, lod);
   stoneGable(out, west, -8.45, -0.14, 8.1, eave, 13.49, lod);
-  stoneGable(out, sidePlane(-10.455, -1), -8.61, -3.92, 0.01, eave, 10.75, lod);
+  stoneGable(out, sidePlane(-10.455, -1), -9.19, -3.92, -0.82, eave, 10.75, lod);
   for (const [a, b] of pairs(closed(outline))) {
     const w = edge(a, b, areaSign(outline));
     panel(out, 'trim', w, 0, w.length, eave - 0.3, eave - 0.06, 0.055, tone.trim);
@@ -408,10 +415,10 @@ function build(out, lod) {
   bellTower(out, lod);
   sideTurret(out, lod);
 }
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { grade: -2 });
+export const district = outward((out) => build(out, 1), { grade: -2 });
+export const street = outward((out) => build(out, 2), { grade: -2 });
+export const closeup = outward((out) => build(out, 3), { grade: -2 });
 
 const recipe = 'dutch-reformed-church-springbok-model.mjs';
 const camera = [32, 17, 39],

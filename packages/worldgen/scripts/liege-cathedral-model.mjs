@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) =>
   h.shape === 'circle'
@@ -1018,10 +1019,10 @@ function build(out, d) {
     }
   }
 }
-export const buildLiegeCathedralSkyline = (o) => build(o, 0),
-  buildLiegeCathedralDistrict = (o) => build(o, 1),
-  buildLiegeCathedralStreet = (o) => build(o, 2),
-  buildLiegeCathedralCloseup = (o) => build(o, 3);
+export const buildLiegeCathedralSkyline = outward((o) => build(o, 0), { maxTriangles: 1000 }),
+  buildLiegeCathedralDistrict = outward((o) => build(o, 1)),
+  buildLiegeCathedralStreet = outward((o) => build(o, 2)),
+  buildLiegeCathedralCloseup = outward((o) => build(o, 3));
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const liegeCathedralStudy = {
   id: 'liege_cathedral',
@@ -1032,7 +1033,7 @@ export const liegeCathedralStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4)),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: {

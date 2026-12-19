@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { buildBanteayTemple } from './banteay-temple-model.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
     '../../../content/worldgen/source/places/w6/w63/banteay_srei/',
@@ -76,10 +77,10 @@ function build(out, detail) {
   };
   buildBanteayTemple(emit, detail, r, sampleBanteayTerrain);
 }
-export const buildBanteaySkyline = (o) => build(o, 0),
-  buildBanteayDistrict = (o) => build(o, 1),
-  buildBanteayStreet = (o) => build(o, 2),
-  buildBanteayCloseup = (o) => build(o, 3);
+export const buildBanteaySkyline = outward((o) => build(o, 0), { grade: -10, maxTriangles: 1000 }),
+  buildBanteayDistrict = outward((o) => build(o, 1), { grade: -10, maxTriangles: 4000 }),
+  buildBanteayStreet = outward((o) => build(o, 2), { grade: -10 }),
+  buildBanteayCloseup = outward((o) => build(o, 3), { grade: -10 });
 export const banteayStudy = {
   id: 'banteay_srei',
   key: 'banteay_srei',
@@ -89,7 +90,7 @@ export const banteayStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 3),
+  build: outward((o) => build(o, 3), { grade: -10 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

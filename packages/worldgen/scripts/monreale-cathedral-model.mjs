@@ -9,6 +9,7 @@ import {
   openingShape,
   prepareOpening,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
   '../../../content/worldgen/source/places/sq/sqc/cattedrale_di_monreale/',
@@ -926,6 +927,37 @@ function cloister(out, face, d) {
   if (d) for (const row of monrealeArcadeRows(d).slice(2)) arcade(face, row, d);
   else for (const p of inner) solid(face, rect(p, 1, 1), 0, 6.2, 'trim');
 }
+/**
+ * One hipped roof per straight range, each run on into the range it meets. The map frame's roof cells
+ * turn corners, and a hip over such a cell hung out past the walls at every notch of the outline.
+ */
+function secondaryHips() {
+  const { outline: w, holes } = rec.secondaryRanges[0],
+    h = holes[0],
+    [north, south] = [w[2][1], w[20][1]];
+  return [
+    [[w[0], w[1], w[2], h[0], h[1], w[20], w[21], w[22]], 1],
+    [
+      [[-77.6, north], w[2], w[3], [-18.4, north], [-18.4, h[3][1]], h[3], h[0], [-77.6, h[0][1]]],
+      0,
+    ],
+    [[[h[3][0], w[3][1]], w[4], w[5], [w[5][0], 46.5], [h[2][0], 46.5], h[2], h[3]], 1],
+    [[[-76.9, h[1][1]], h[1], h[2], w[18], w[19], w[20], [-76.9, south]], 0],
+    [
+      [
+        [h[2][0], w[5][1]],
+        ...w.slice(5, 8),
+        [w[14][0], w[7][1]],
+        ...w.slice(14, 19),
+        [h[2][0], w[18][1]],
+      ],
+      0,
+    ],
+    [[w[8], [w[11][0], w[8][1]], w[11], w[12], [w[12][0], w[16][1]], [w[7][0], w[16][1]], w[7]], 1],
+    [[[41.4, w[8][1]], w[9], w[10], w[11], [41.4, w[11][1]]], 0],
+    [[[43, w[12][1]], w[12], w[13], [w[13][0], 13.7], [43, 13.7]], 0],
+  ];
+}
 function secondary(face, d) {
   for (const court of rawRole('monastery').holes)
     cap(face, court, () => rec.otherCourtFloorY, 'court');
@@ -937,14 +969,7 @@ function secondary(face, d) {
       for (const y of [0.25, 4.0, 9.4]) band(face, p.outline, y, 0.25, 'trim', 1.002);
     }
   }
-  for (const p of rec.secondaryRoofCells) {
-    if (!p.holes.length) {
-      const xs = p.outline.map((p) => p[0]),
-        zs = p.outline.map((p) => p[1]),
-        axis = Math.max(...xs) - Math.min(...xs) >= Math.max(...zs) - Math.min(...zs) ? 0 : 1;
-      hip(face, p.outline, 10, 14, 'tile', axis);
-    }
-  }
+  for (const [outline, axis] of secondaryHips()) hip(face, outline, 10, 14, 'tile', axis);
   if (d)
     for (const p of rec.secondaryRanges)
       for (let i = 0; i < p.outline.length; i++) {
@@ -1016,10 +1041,10 @@ function build(out, d) {
   cloister(stable, face, d);
   secondary(face, d);
 }
-export const buildMonrealeSkyline = (o) => build(o, 0),
-  buildMonrealeDistrict = (o) => build(o, 1),
-  buildMonrealeStreet = (o) => build(o, 2),
-  buildMonrealeCloseup = (o) => build(o, 3);
+export const buildMonrealeSkyline = outward((o) => build(o, 0), { grade: -13, maxTriangles: 1000 }),
+  buildMonrealeDistrict = outward((o) => build(o, 1), { grade: -13, maxTriangles: 4000 }),
+  buildMonrealeStreet = outward((o) => build(o, 2), { grade: -13 }),
+  buildMonrealeCloseup = outward((o) => build(o, 3), { grade: -13 });
 const cam = (name, p, look, fov = 48) => ({
   name,
   position: [p[0] + O[0], p[1], p[2] + O[1]],
@@ -1035,7 +1060,7 @@ export const monrealeStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4), { grade: -13 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: {

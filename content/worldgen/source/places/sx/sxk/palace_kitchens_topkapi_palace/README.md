@@ -16,7 +16,7 @@ Specific Palace Kitchens range on OSM way32396096: long stone kitchen hall, ten 
 
 ## Model and axes
 
-26,176 triangles; 69,792 vertices; 8 material groups; 2,831,484 bytes. Native bounds: -54.185, -10.461, -84.151 to 54.185, 15.438, 84.151. Source hash: `sha256:ad2bc7e06bef640a001ef60d029936252d91f74f94e4032c6dae671aa5bdbd92`.
+27,515 triangles; 73,773 vertices; 8 material groups; 2,990,868 bytes. Native bounds: -54.185, -10.461, -84.151 to 54.185, 15.438, 84.151. Source hash: `sha256:4c582b6c13e804e17510c9ed2cd42441ea2425873fa1a5620240576a73f98e3b`.
 
 {"x":"east","y":"up","z":"south"}
 

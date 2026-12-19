@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const { outline, grid } = JSON.parse(readFileSync(new URL('../booth-site.json', import.meta.url)));
 const indices = earcut(outline.flat());
@@ -68,8 +69,8 @@ function build(out, level) {
   for (const [a, b, c] of rootFaces) add(out, a, b, c, level);
 }
 
-export const buildSkyline = (out) => build(out, 2);
-export const buildDistrict = (out) => build(out, 3);
-export const buildStreet = (out) => build(out, 4);
-export const buildCloseup = (out) => build(out, 5);
+export const buildSkyline = outward((out) => build(out, 2), { ground: ['turf'] });
+export const buildDistrict = outward((out) => build(out, 3), { ground: ['turf'] });
+export const buildStreet = outward((out) => build(out, 4), { ground: ['turf'] });
+export const buildCloseup = outward((out) => build(out, 5), { ground: ['turf'] });
 export const buildMaster = buildCloseup;

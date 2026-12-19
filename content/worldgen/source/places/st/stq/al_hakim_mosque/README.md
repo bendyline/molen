@@ -14,4 +14,4 @@ The mosque originally had three domes. The mapped and surveyed standing exterior
 
 The bordering Fatimid wall and the Bab al-Futuh city gate are separate subjects. The model includes only the mosque and its own structural envelope.
 
-Build: `node content/worldgen/source/places/st/stq/al_hakim_mosque/models/generate-al-hakim-mosque.mjs`. Add `--check` to verify exact regeneration. 15131 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/st/stq/al_hakim_mosque/models/generate-al-hakim-mosque.mjs`. Add `--check` to verify exact regeneration. 16850 triangles; 7 materials; no embedded photographs.

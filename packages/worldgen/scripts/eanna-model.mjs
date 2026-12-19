@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { buildEannaRuins } from './eanna-ruins-model.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL('../../../content/worldgen/source/places/tj/tj8/eanna/', import.meta.url),
   read = (n) => JSON.parse(readFileSync(new URL(n, source))),
@@ -69,10 +70,10 @@ function build(out, detail) {
   };
   buildEannaRuins(emit, detail, r, sampleEannaTerrain);
 }
-export const buildEannaSkyline = (o) => build(o, 0),
-  buildEannaDistrict = (o) => build(o, 1),
-  buildEannaStreet = (o) => build(o, 2),
-  buildEannaCloseup = (o) => build(o, 3);
+export const buildEannaSkyline = outward((o) => build(o, 0), { grade: -2 }),
+  buildEannaDistrict = outward((o) => build(o, 1), { grade: -2 }),
+  buildEannaStreet = outward((o) => build(o, 2), { grade: -2 }),
+  buildEannaCloseup = outward((o) => build(o, 3), { grade: -2 });
 export const eannaStudy = {
   id: 'eanna',
   key: 'eanna',
@@ -82,7 +83,7 @@ export const eannaStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 3),
+  build: outward((o) => build(o, 3), { grade: -2 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: r.scope,
   reconstruction: r,

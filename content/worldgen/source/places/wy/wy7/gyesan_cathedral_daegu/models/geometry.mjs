@@ -2,6 +2,7 @@ import earcut from '../../../../../../../../packages/worldgen/node_modules/earcu
 import { beam, loft, normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces={
  base:{graph:'stone_granite',slot:'foundation',roughness:.92},
@@ -73,6 +74,14 @@ function walls(out,tier){
   band('base',-4.55,.67,base);
   band('brick',.67,7.8,red);
   face(out,'brick',[at(0,7.8),at(1,7.8),at(1,naveHeight(b)),at(0,naveHeight(a))],n,red);
+  // The two end walls cross under the ridge: their gables rise to it.
+  if((a[0]-centre)*(b[0]-centre)<0){
+   const t=(centre-a[0])/v[0];
+   const apex=[centre,naveHeight([centre,a[1]+v[1]*t]),a[1]+v[1]*t];
+   const gable=[at(0,naveHeight(a)),at(1,naveHeight(b)),apex];
+   if(normalFor(...gable).reduce((s,x,k)=>s+x*n[k],0)<0)gable.reverse();
+   out.addTriangle('brick','palette:#ffffff',gable,normalFor(...gable),gable.map(([x,y,z])=>[x+z,y]),red);
+  }
   if(tier>=1){
    const count=Math.floor(l/4.65);
    for(let j=0;j<count;j++){
@@ -180,7 +189,7 @@ function build(out,tier){
  front(out,tier);
  approaches(out,tier);
 }
-export const buildSkyline=out=>build(out,0);
-export const buildDistrict=out=>build(out,1);
-export const buildStreet=out=>build(out,2);
-export const buildCloseup=out=>build(out,3);
+export const buildSkyline=outward(out=>build(out,0));
+export const buildDistrict=outward(out=>build(out,1));
+export const buildStreet=outward(out=>build(out,2));
+export const buildCloseup=outward(out=>build(out,3));

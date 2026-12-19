@@ -9,6 +9,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from './congonhas-fit.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   plaster: { slot: 'wall', graph: 'plaster_lime', roughness: 0.95 },
@@ -586,8 +587,8 @@ function build(out, p) {
   tower(out, 5.57, -19.2, p);
   facadeFront(out, p);
 }
-export const buildSkyline = (out) => build(out, cfg[0]);
-export const buildDistrict = (out) => build(out, cfg[1]);
-export const buildStreet = (out) => build(out, cfg[2]);
-export const buildCloseup = (out) => build(out, cfg[3]);
+export const buildSkyline = outward((out) => build(out, cfg[0]), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, cfg[1]), { maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, cfg[2]));
+export const buildCloseup = outward((out) => build(out, cfg[3]));
 export const buildMaster = buildCloseup;

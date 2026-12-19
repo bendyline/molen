@@ -12,4 +12,4 @@ The existing manor and attached chapel. Surrounding garden walls, gatehouse at t
 
 Current published plans do not give all parapet heights and upper roofs; those are estimated from listing and imagery.
 
-Build: `node content/worldgen/source/places/gc/gcq/haddon_hall/models/generate-haddon-hall.mjs`. Add `--check` to verify exact regeneration. 14056 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/gc/gcq/haddon_hall/models/generate-haddon-hall.mjs`. Add `--check` to verify exact regeneration. 17591 triangles; 5 materials; no embedded photographs.

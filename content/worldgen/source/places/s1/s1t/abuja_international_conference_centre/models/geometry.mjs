@@ -1,6 +1,7 @@
 import approachFit from './approach-fit.json' with { type: 'json' };
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad, tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   wall: { graph: 'concrete_plain', slot: 'wall', roughness: 0.86, metallic: 0 },
@@ -184,7 +185,7 @@ function body(out, detail) {
   elevation(out,false,detail);
   roof(out,detail);
 }
-export function buildSkyline(out){body(out,0);}
-export function buildDistrict(out){body(out,1);}
-export function buildStreet(out){body(out,2);}
-export function buildCloseup(out){body(out,3);}
+export const buildSkyline = outward(function buildSkyline(out){body(out,0);}, { grade: -4 });
+export const buildDistrict = outward(function buildDistrict(out){body(out,1);}, { grade: -4 });
+export const buildStreet = outward(function buildStreet(out){body(out,2);}, { grade: -4 });
+export const buildCloseup = outward(function buildCloseup(out){body(out,3);}, { grade: -4 });

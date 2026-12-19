@@ -2,6 +2,7 @@
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { buildYadVisitors } from './yad-visitors-geometry.mjs';
 
 const source = new URL(
@@ -96,10 +97,10 @@ function build(out, detail) {
   };
   buildYadVisitors(emit, detail, r);
 }
-export const buildYadVisitorsSkyline = (o) => build(o, 0),
-  buildYadVisitorsDistrict = (o) => build(o, 1),
-  buildYadVisitorsStreet = (o) => build(o, 2),
-  buildYadVisitorsCloseup = (o) => build(o, 3);
+export const buildYadVisitorsSkyline = outward((o) => build(o, 0), { grade: -6 }),
+  buildYadVisitorsDistrict = outward((o) => build(o, 1), { grade: -6 }),
+  buildYadVisitorsStreet = outward((o) => build(o, 2), { grade: -6 }),
+  buildYadVisitorsCloseup = outward((o) => build(o, 3), { grade: -6 });
 export const yadVisitorsStudy = {
   id: 'visitors_centre_yad_vashem',
   key: 'visitors',

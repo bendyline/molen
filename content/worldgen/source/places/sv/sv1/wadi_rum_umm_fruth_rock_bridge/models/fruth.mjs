@@ -1,5 +1,6 @@
 import { rgb, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import controls from '../site-controls.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   sandstone: { slot: 'wall', graph: 'stone_sandstone_raw', roughness: 0.98 },
@@ -263,8 +264,8 @@ function build(out, level) {
   bridge(out, level);
   bushes(out, level);
 }
-export const buildSkyline = (o) => build(o, 0);
-export const buildDistrict = (o) => build(o, 1);
-export const buildStreet = (o) => build(o, 2);
-export const buildCloseup = (o) => build(o, 3);
+export const buildSkyline = outward((o) => build(o, 0), { ground: ['rim', 'sand', 'sandstone'], grade: -13 });
+export const buildDistrict = outward((o) => build(o, 1), { ground: ['rim', 'sand', 'sandstone'], grade: -13 });
+export const buildStreet = outward((o) => build(o, 2), { ground: ['rim', 'sand', 'sandstone'], grade: -13 });
+export const buildCloseup = outward((o) => build(o, 3), { ground: ['rim', 'sand', 'sandstone'], grade: -13 });
 export const buildMaster = buildCloseup;

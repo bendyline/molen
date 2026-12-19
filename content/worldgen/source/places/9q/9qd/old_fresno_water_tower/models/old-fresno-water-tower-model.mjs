@@ -12,6 +12,7 @@ import {
   quad4,
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const plan = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
 const frame = JSON.parse(fs.readFileSync(new URL('../map-frame.json', import.meta.url)));
@@ -348,7 +349,7 @@ function build(out, lod) {
   platform(out, sides, lod);
   tankAndRoof(out, sides, lod);
 }
-export function skyline(out) {
+export const skyline = outward(function skyline(out) {
   const sides = 14;
   profile(
     out,
@@ -421,10 +422,10 @@ export function skyline(out) {
     sides,
     clay,
   );
-}
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+});
+export const district = outward((out) => build(out, 1), { maxTriangles: 4000 });
+export const street = outward((out) => build(out, 2));
+export const closeup = outward((out) => build(out, 3));
 
 const recipe = 'old-fresno-water-tower-model.mjs';
 const camera = [-27, 22, 43];

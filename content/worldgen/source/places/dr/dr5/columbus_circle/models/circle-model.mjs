@@ -11,6 +11,7 @@ import {
   radialRing,
   sphere,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const circleSurfaces = {
@@ -1049,7 +1050,7 @@ export function buildCircleLevel(out, level) {
   }
   statue(out, tier);
 }
-export const buildCircleSkyline = (out) => buildCircleLevel(out, 'skyline');
-export const buildCircleDistrict = (out) => buildCircleLevel(out, 'district');
-export const buildCircleStreet = (out) => buildCircleLevel(out, 'street');
-export const buildCircleCloseup = (out) => buildCircleLevel(out, 'closeup');
+export const buildCircleSkyline = outward((out) => buildCircleLevel(out, 'skyline'), { open: ['jet'], maxTriangles: 1000 });
+export const buildCircleDistrict = outward((out) => buildCircleLevel(out, 'district'), { open: ['jet'], maxTriangles: 4000 });
+export const buildCircleStreet = outward((out) => buildCircleLevel(out, 'street'), { open: ['jet'] });
+export const buildCircleCloseup = outward((out) => buildCircleLevel(out, 'closeup'), { open: ['jet'] });

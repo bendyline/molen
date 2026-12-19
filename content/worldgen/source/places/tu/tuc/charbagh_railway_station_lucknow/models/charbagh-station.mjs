@@ -4,6 +4,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { box, profile } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   masonry: { slot: 'wall', graph: 'brick', roughness: 0.92 },
@@ -127,6 +128,6 @@ function build(out, tier) {
   box(out, 'base', [-x - 0.3, 0.16, z], [x + 0.3, 0.55, z + 2.3], foot);
 }
 
-export const buildMaster = (out) => build(out, 2);
-export const buildDistrict = (out) => build(out, 1);
-export const buildSkyline = (out) => build(out, 0);
+export const buildMaster = outward((out) => build(out, 2));
+export const buildDistrict = outward((out) => build(out, 1), { maxTriangles: 4000 });
+export const buildSkyline = outward((out) => build(out, 0));

@@ -13,6 +13,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name + '.json', import.meta.url)));
 const plan = read('plan-controls');
@@ -366,10 +367,10 @@ function arcade(out, lod) {
       out,
       'dress',
       [
-        outside.p(0, 5.98),
-        outside.p(outside.length, 5.98),
-        inner.p(inner.length, 5.98),
-        inner.p(0, 5.98),
+        outside.p(0, s.arcadeCrown),
+        outside.p(outside.length, s.arcadeCrown),
+        inner.p(inner.length, s.arcadeCrown),
+        inner.p(0, s.arcadeCrown),
       ],
       down,
       c.shadow,
@@ -380,7 +381,8 @@ function arcade(out, lod) {
   for (let j = 0; j < segments; j++) {
     const u = j / segments,
       v = (j + 1) / segments;
-    const y = (t) => 5.08 + 1.25 * Math.sin(t * Math.PI);
+    // The vault springs from the arches' crowns, where the inner wall ends too, so they stand open.
+    const y = (t) => s.arcadeCrown + 1.25 * Math.sin(t * Math.PI);
     const p = (at, t) => mix(outside.p(at, y(t)), inner.p(at, y(t)), t);
     directed(
       out,
@@ -552,10 +554,10 @@ function build(out, lod) {
   roof(out, lod);
 }
 
-export const storeSkyline = (out) => build(out, 0);
-export const storeDistrict = (out) => build(out, 1);
-export const storeStreet = (out) => build(out, 2);
-export const storeCloseup = (out) => build(out, 3);
+export const storeSkyline = outward((out) => build(out, 0));
+export const storeDistrict = outward((out) => build(out, 1), { maxTriangles: 4000 });
+export const storeStreet = outward((out) => build(out, 2));
+export const storeCloseup = outward((out) => build(out, 3));
 
 const recipe = 'gorlitz-store-model.mjs',
   camera = [68, 24, -78],

@@ -10,6 +10,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import site from './haczow-fit.json' with { type: 'json' };
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   roof: { slot: 'roof', graph: 'shingle_cedar', roughness: 0.96 },
@@ -516,8 +517,8 @@ function build(out, cfg) {
   westTower(out, cfg);
   ridgeTurret(out, cfg);
 }
-export const buildSkyline = (out) => build(out, tiers[0]);
-export const buildDistrict = (out) => build(out, tiers[1]);
-export const buildStreet = (out) => build(out, tiers[2]);
-export const buildCloseup = (out) => build(out, tiers[3]);
+export const buildSkyline = outward((out) => build(out, tiers[0]), { grade: -3, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, tiers[1]), { grade: -3 });
+export const buildStreet = outward((out) => build(out, tiers[2]), { grade: -3 });
+export const buildCloseup = outward((out) => build(out, tiers[3]), { grade: -3 });
 export const buildMaster = buildCloseup;

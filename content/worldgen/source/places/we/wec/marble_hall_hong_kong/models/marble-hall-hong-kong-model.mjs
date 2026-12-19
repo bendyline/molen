@@ -11,6 +11,7 @@ import {
   rgb,
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name + '.json', import.meta.url)));
 const plan = read('plan-controls');
@@ -662,7 +663,7 @@ function build(out, level) {
       const corner = facade([side * 17.2, 13.04], [1, 0]);
       decorativeCrest(out, corner, 0, entablatureTop, 3.95, 1.68, level);
       const f = facade([side * 19.4, 12.85], [0, -side]);
-      decorativeCrest(out, f, -side * 1.79, entablatureTop, 3.57, 1.6, level);
+      decorativeCrest(out, f, side * 1.79, entablatureTop, 3.57, 1.6, level);
       for (const z of [-8.4, 2.36]) {
         const x = side * 24.9;
         lathe(
@@ -681,10 +682,10 @@ function build(out, level) {
     }
 }
 
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+export const skyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const district = outward((out) => build(out, 1), { maxTriangles: 4000 });
+export const street = outward((out) => build(out, 2), { maxTriangles: 16000 });
+export const closeup = outward((out) => build(out, 3));
 
 const recipe = 'marble-hall-hong-kong-model.mjs';
 const camera = [42, 24, 64],

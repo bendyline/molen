@@ -20,4 +20,4 @@ Main cylindrical and rear T-tower windows have genuine close-detail recesses. Fi
 
 Only intrinsic connected buildings, small entry platform/steps and scalloped canopy are included. No entire resort slab/filled forecourt, roundabout/transit glass pavilion, roads, planting/people/vehicles, separate GrandLisboa/BankofChina/Wynn or surrounding towers. Fixed main-front reference was selected before terrain; source relief is retained and exact thresholds/foundation/host contact remain unverified.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=casino_lisboa_macau`. Add `--check` to verify exact regeneration. 62072 triangles; 8 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=casino_lisboa_macau`. Add `--check` to verify exact regeneration. 63998 triangles; 8 materials; no embedded photographs.

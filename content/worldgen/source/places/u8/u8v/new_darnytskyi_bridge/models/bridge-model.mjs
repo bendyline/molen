@@ -5,6 +5,7 @@ import {
   beamPath,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const surfaces = {
@@ -467,8 +468,8 @@ export function buildDarnytskyiLevel(out, level) {
   supports(out, d);
   for (const span of layout.archSpans) arch(out, span, d);
 }
-export const buildSkyline = (out) => buildDarnytskyiLevel(out, 'skyline');
-export const buildDistrict = (out) => buildDarnytskyiLevel(out, 'district');
-export const buildStreet = (out) => buildDarnytskyiLevel(out, 'street');
-export const buildCloseup = (out) => buildDarnytskyiLevel(out, 'closeup');
-export const buildMaster = (out) => buildDarnytskyiLevel(out, 'master');
+export const buildSkyline = outward((out) => buildDarnytskyiLevel(out, 'skyline'), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => buildDarnytskyiLevel(out, 'district'), { maxTriangles: 4000 });
+export const buildStreet = outward((out) => buildDarnytskyiLevel(out, 'street'), { maxTriangles: 16000 });
+export const buildCloseup = outward((out) => buildDarnytskyiLevel(out, 'closeup'));
+export const buildMaster = outward((out) => buildDarnytskyiLevel(out, 'master'));

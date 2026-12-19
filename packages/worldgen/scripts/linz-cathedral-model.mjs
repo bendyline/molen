@@ -9,6 +9,7 @@ import {
   openingBuilder,
   openingReveals,
 } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const openingShape = (h, d) =>
   h.shape === 'circle'
@@ -964,10 +965,10 @@ function build(out, d) {
     }
   }
 }
-export const buildLinzCathedralSkyline = (o) => build(o, 0),
-  buildLinzCathedralDistrict = (o) => build(o, 1),
-  buildLinzCathedralStreet = (o) => build(o, 2),
-  buildLinzCathedralCloseup = (o) => build(o, 3);
+export const buildLinzCathedralSkyline = outward((o) => build(o, 0), { grade: -2 }),
+  buildLinzCathedralDistrict = outward((o) => build(o, 1), { grade: -2 }),
+  buildLinzCathedralStreet = outward((o) => build(o, 2), { grade: -2 }),
+  buildLinzCathedralCloseup = outward((o) => build(o, 3), { grade: -2 });
 const cam = (name, position, lookAt) => ({ name, position, lookAt, fov: 48 });
 export const linzCathedralStudy = {
   id: 'new_cathedral_linz',
@@ -978,7 +979,7 @@ export const linzCathedralStudy = {
   generationCommand: 'node packages/worldgen/scripts/generate-additional-landmarks.mjs',
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
-  build: (o) => build(o, 4),
+  build: outward((o) => build(o, 4), { grade: -2 }),
   surfaceOverrides: scope.surfaceOverrides,
   brief: rec.scope,
   sourceFacts: {

@@ -9,6 +9,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (file) => JSON.parse(fs.readFileSync(new URL('../' + file, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -620,10 +621,10 @@ function draw(out, level) {
   smallShrines(out, level);
   accessStairs(out, level);
 }
-export const skyline = (out) => draw(out, 0);
-export const district = (out) => draw(out, 1);
-export const street = (out) => draw(out, 2);
-export const closeup = (out) => draw(out, 3);
+export const skyline = outward((out) => draw(out, 0), { ground: ['rock'] });
+export const district = outward((out) => draw(out, 1), { ground: ['rock'] });
+export const street = outward((out) => draw(out, 2), { ground: ['rock'] });
+export const closeup = outward((out) => draw(out, 3), { ground: ['rock'] });
 
 const id = plan.model;
 const slug = id.replaceAll('_', '-');

@@ -16,7 +16,7 @@ Source facts and measured references are recorded in spec.json. References: [1](
 
 Geometry is authored in `packages/worldgen/scripts/next-heritage-tower-more-models.mjs`. Shared material graphs with metric repeat UV0 and original vertex tints; GLB PBR fallback remains self-contained. No per-model texture duplication. No third-party mesh or photograph is embedded.
 
-37,135 triangles; 73,991 vertices; 6 material groups; 3,112,916 source bytes. Source hash: `sha256:195288c410f2a06178a3d524735e231b7d90c4dcc085c406472d06f91ac1a46e`. Geometry validation checks finite Float32 coordinates, indices, triangle area and winding before export.
+39,834 triangles; 80,036 vertices; 6 material groups; 3,362,924 source bytes. Source hash: `sha256:17353a6e0d2b896a0b4d6b86a4f3694d69c7828c51b1912d3b2e7bc282ce23c5`. Geometry validation checks finite Float32 coordinates, indices, triangle area and winding before export.
 
 Regenerate with `node packages/worldgen/scripts/generate-heritage-towers.mjs einstein_tower`; add `--check` for reproducibility. The generator refuses to overwrite a master whose hash differs from source.json. Import uses `--no-optimize` to preserve facade recesses.
 

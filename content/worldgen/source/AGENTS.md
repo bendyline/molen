@@ -83,7 +83,11 @@ batches of about 10–25 from the queue, not the whole list at once.
    `node packages/worldgen/scripts/import-structure-models.mjs --ids=<id>`,
    `node packages/tooling/scripts/generate-landmark-lods.mjs --ids=<id>` and
    `node packages/tooling/scripts/check-medium-fi.mjs --ids=<id> --strict`. Budgets: skyline 1,000
-   triangles, district 4,000, street 16,000, closeup 64,000. When you move a placement, edit its record under
+   triangles, district 4,000, street 16,000, closeup 64,000. Faces are drawn from the front only, so
+   one that looks the wrong way, or a sheet without a back, is a hole:
+   `node packages/worldgen/scripts/check-outward-faces.mjs --ids=<id>` lists them, and wrapping the
+   recipe's builders in `outward()` (`packages/worldgen/scripts/outward-faces.mjs`) mends them.
+   When you move a placement, edit its record under
    `content/earth/source/placements/`. Keep the world-fixed `buildingCutout` over the same
    ground, move `bounds` and `terrainReference` with the model, correct a sea-level elevation by
    the terrain difference, and move the file if its geohash cell changes.

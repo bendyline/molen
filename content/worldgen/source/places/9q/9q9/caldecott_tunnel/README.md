@@ -18,4 +18,4 @@ Actual native plan widths/positions/onekmendpointseparation retained. All height
 
 Independent1400m141x141at10mTerrariumfield/rawtiles/grid/PNG frozen before geometry without flattening/fitting. Fixed west/east originalbore2frontapproaches give westdatum228.4939m/eastrelative46.4725m; commonfloorat eachend is provider-relative approximation, not surveyed roadway/tunnelgrade. Exact thresholds/cuttings/underbridge supports and host tunnelterraincarving/contact unverified; geographicpreview/replaceFootprintfalse. Flat review ground cannot certify east contact. No hillside mesh/trees/ordinaryroads/neighborhoodbuildings/vehicles/people/temporaryconstruction/lettering.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=caldecott_tunnel`. Add `--check` to verify exact regeneration. 13486 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=caldecott_tunnel`. Add `--check` to verify exact regeneration. 13804 triangles; 5 materials; no embedded photographs.

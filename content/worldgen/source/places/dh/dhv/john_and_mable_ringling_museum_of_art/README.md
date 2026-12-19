@@ -16,4 +16,4 @@ Terrain sampling/contact, geographic alignment and site activation remain pendin
 
 Reference photos remain in the local Qualla corpus; only provenance, paths and hashes are retained here.
 
-Build: `node content/worldgen/source/places/dh/dhv/john_and_mable_ringling_museum_of_art/models/generate-john-and-mable-ringling-museum-of-art.mjs`. Add `--check` to verify exact regeneration. 31491 triangles; 8 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/dh/dhv/john_and_mable_ringling_museum_of_art/models/generate-john-and-mable-ringling-museum-of-art.mjs`. Add `--check` to verify exact regeneration. 32457 triangles; 8 materials; no embedded photographs.

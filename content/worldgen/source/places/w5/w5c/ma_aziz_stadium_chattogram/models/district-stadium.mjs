@@ -5,6 +5,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { fieldRing } from './mapped-field-ring.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   stand: { slot: 'wall', graph: 'concrete_plain', roughness: 0.95 },
@@ -177,6 +178,6 @@ function build(out, tier) {
   for (const x of [-83.6, 85.6]) for (const z of [-91, 91]) tower(out, x, z, 34.1, tier);
 }
 
-export const buildMaster = (out) => build(out, 2);
-export const buildDistrict = (out) => build(out, 1);
-export const buildSkyline = (out) => build(out, 0);
+export const buildMaster = outward((out) => build(out, 2));
+export const buildDistrict = outward((out) => build(out, 1));
+export const buildSkyline = outward((out) => build(out, 0));

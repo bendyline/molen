@@ -16,7 +16,7 @@ Five existing cached256-square brick,continuous limestone,standing-seam metal,pl
 
 ## Model and axes
 
-25,233 triangles; 75,699 vertices; 7 material groups; 3,032,140 bytes. Native bounds: -40.000, -2.341, -16.000 to 36.000, 27.950, 16.000. Source hash: `sha256:3e830a7d0d8515a279fffc3fe6596a4f2e470406cd2093b8c4185fb5cf8687b2`.
+26,719 triangles; 80,157 vertices; 7 material groups; 3,210,460 bytes. Native bounds: -40.000, -2.341, -16.000 to 36.000, 27.950, 16.000. Source hash: `sha256:21e253b10a2af811bf7a1661a88b2db541f0eb1d3893bfa9825790ad7b7fa2da`.
 
 {"x":"east toward irregular rear","y":"up","z":"south along the hall"}
 

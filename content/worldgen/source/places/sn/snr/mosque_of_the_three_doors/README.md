@@ -14,4 +14,4 @@ Published wall dimensions and the adjacent mapped street establish an approximat
 
 The exterior should preserve the four frieze registers and their relief without inventing legible inscriptions.
 
-Build: `node content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/models/generate-mosque-of-the-three-doors.mjs`. Add `--check` to verify exact regeneration. 3669 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sn/snr/mosque_of_the_three_doors/models/generate-mosque-of-the-three-doors.mjs`. Add `--check` to verify exact regeneration. 3891 triangles; 6 materials; no embedded photographs.

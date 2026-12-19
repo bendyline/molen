@@ -15,7 +15,7 @@ Connected Palazzo Vecchio exterior: mapped palace ranges and four open courts, r
 
 ## Model and axes
 
-8,110 triangles; 21,084 vertices; 5 material groups; 859,796 bytes. Native bounds: -8.391, -1.837, -29.365 to 118.373, 94.200, 60.966. Source hash: `sha256:1c51423c5b1cf9806ac0dd514a03171c5d1c2eb9f6ef8b24e6762706c4fd70af`.
+8,162 triangles; 21,198 vertices; 5 material groups; 864,524 bytes. Native bounds: -8.391, -1.837, -29.365 to 118.373, 94.200, 60.966. Source hash: `sha256:9fbcd383c5f87d1f49a70e1de1dbb84f50be35a1df72ff67bdb27d90052c4304`.
 
 {"x":"east","y":"up","z":"south"}
 

@@ -1,4 +1,5 @@
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 export const controls = {
   anchor: [15.466341039, -9.795258874],
   heading: -1.118970338564,
@@ -920,7 +921,7 @@ export function buildDamLevel(o, level = 'master') {
   cranes(o, c);
   switchyard(o, c);
 }
-export const buildDamSkyline = (o) => buildDamLevel(o, 'skyline');
-export const buildDamDistrict = (o) => buildDamLevel(o, 'district');
-export const buildDamStreet = (o) => buildDamLevel(o, 'street');
-export const buildDamCloseup = (o) => buildDamLevel(o, 'closeup');
+export const buildDamSkyline = outward((o) => buildDamLevel(o, 'skyline'), { ground: ['road'], grade: -73 });
+export const buildDamDistrict = outward((o) => buildDamLevel(o, 'district'), { ground: ['road'], grade: -73 });
+export const buildDamStreet = outward((o) => buildDamLevel(o, 'street'), { ground: ['road'], grade: -73 });
+export const buildDamCloseup = outward((o) => buildDamLevel(o, 'closeup'), { ground: ['road'], grade: -73 });

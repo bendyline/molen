@@ -10,6 +10,7 @@ import {
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/signature-tower-expansion-models.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const { design } = JSON.parse(readFileSync(new URL('../map-frame.json', import.meta.url)));
 const {
@@ -395,8 +396,8 @@ function build(out, detail) {
   lanterns(out, detail);
 }
 
-export const buildMaster = (out) => build(out, 4);
-export const buildCloseup = (out) => build(out, 3);
-export const buildStreet = (out) => build(out, 2);
-export const buildDistrict = (out) => build(out, 1);
-export const buildSkyline = (out) => build(out, 0);
+export const buildMaster = outward((out) => build(out, 4), { ground: ['roadway'], grade: -2 });
+export const buildCloseup = outward((out) => build(out, 3), { ground: ['roadway'], grade: -2 });
+export const buildStreet = outward((out) => build(out, 2), { ground: ['roadway'], grade: -2 });
+export const buildDistrict = outward((out) => build(out, 1), { ground: ['roadway'], grade: -2 });
+export const buildSkyline = outward((out) => build(out, 0), { ground: ['roadway'], grade: -2, maxTriangles: 1000 });

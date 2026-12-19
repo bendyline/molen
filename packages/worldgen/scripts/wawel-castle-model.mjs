@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { normalFor } from './authored-structure-mesh.mjs';
 import { openingBuilder, openingReveals, prepareOpening } from './authored-wall-openings.mjs';
+import { outward } from './outward-faces.mjs';
 
 const root = new URL(
   '../../../content/worldgen/source/places/u2/u2y/wawel_castle/',
@@ -693,7 +694,7 @@ export const wawelStudy = {
   mapFrame: 'map-frame.json',
   fidelityTarget: 'medium-fi',
   previewImage: 'shots/shared/angle-0.png',
-  build: (o) => buildWawelRuntime(o),
+  build: outward((o) => buildWawelRuntime(o), { grade: -8 }),
   surfaceOverrides: wawelSurfaces,
   brief:
     'Current Wawel royal palace with open irregular Renaissance courtyard, two arcaded gallery tiers and tall upper columns, steep red roofs, two copper Baroque corner helms, eastern Danish/Jordanka projections, adjacent brick Senator tower and physically open Berrecci gate.',

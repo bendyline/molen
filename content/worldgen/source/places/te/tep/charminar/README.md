@@ -17,7 +17,7 @@ Four existing shared256² lime-plaster,limestone,sandstone and cast-bronze graph
 
 ## Model and axes
 
-52,109 triangles; 156,327 vertices; 5 material groups; 6,256,392 bytes. Native bounds: -14.828, -1.011, -15.043 to 15.228, 53.276, 14.665. Source hash: `sha256:6749aadddd555a2fb7e5f8f138ec5deef2a9c47cc49473e4689489d96c08bb26`.
+56,447 triangles; 169,341 vertices; 5 material groups; 6,776,952 bytes. Native bounds: -14.828, -1.011, -15.043 to 15.228, 53.276, 14.665. Source hash: `sha256:13862905d7686920a1406698b3df951df8ba072fe78d6ffc78832af6a996a577`.
 
 {"x":"approximately ESE market facade,opposite WNW mosque/cupola","y":"up","z":"approximately SSW,opposite NNE"}
 

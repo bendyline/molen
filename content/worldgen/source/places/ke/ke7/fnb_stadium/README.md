@@ -20,7 +20,7 @@ Primary references inform original mesh geometry. No photographic pixels, Getty 
 
 ## Authored geometry and materials
 
-271,214 triangles, 551,536 vertices, 7 surface groups; 23,113,764 source bytes. SHA-256: `sha256:dd4978d5ed8b3ac3c98019a6e901c7bacbf94bd3ef07bf6bac02828e5077e4b7`. Actual bounds: -156.126, -0.232, -157.844 to 157.097, 40.000, 155.219 m.
+354,802 triangles, 719,226 vertices, 7 surface groups; 30,153,660 source bytes. SHA-256: `sha256:bf3bcdc9486f3b9fdc7f03db64edee60d4f9cdd0027e8e07395f1ac6c9b87e3b`. Actual bounds: -156.126, -0.232, -157.844 to 157.097, 40.000, 155.219 m.
 
 Shared canonical material graphs with metric UV repeats in extras.molenSurface; portable glTF PBR factors and vertex colors remain. Dark recesses/lantern panels retain local fallback materials. Shared references: `matgraph:molen.worldgen.material.membrane` (4 × 4 m), `matgraph:molen.worldgen.material.metal_painted` (2 × 2 m), `matgraph:molen.worldgen.material.concrete_plain` (2 × 2 m). Model-native axes: {"up":"+Y","front":"+Z","origin":"Mapped pitch center; +Z follows its southward axis. Field and structural foot datum are native Y0; the photographed access podium rises above it."}.
 

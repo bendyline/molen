@@ -5,6 +5,7 @@ import {
   quad,
   tubePath,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   shell: { graph: 'metal_copper', slot: 'roof', roughness: 0.66, metallic: 0.14 },
@@ -137,6 +138,6 @@ function kresge(out, level) {
   perimeter(out, level);
   roof(out, level);
 }
-export const buildMaster = (out) => kresge(out, 'master');
-export const buildDistrict = (out) => kresge(out, 'district');
-export const buildSkyline = (out) => kresge(out, 'skyline');
+export const buildMaster = outward((out) => kresge(out, 'master'), { open: ['glass'] });
+export const buildDistrict = outward((out) => kresge(out, 'district'), { open: ['glass'] });
+export const buildSkyline = outward((out) => kresge(out, 'skyline'), { open: ['glass'] });

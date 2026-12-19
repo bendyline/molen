@@ -13,6 +13,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const requireFromWorldgen = createRequire(
   new URL('../../../../../../../../packages/worldgen/package.json', import.meta.url),
@@ -634,10 +635,10 @@ function build(out, lod) {
   rearRange(out, lod);
 }
 
-export const cathedralSkyline = (out) => build(out, 0);
-export const cathedralDistrict = (out) => build(out, 1);
-export const cathedralStreet = (out) => build(out, 2);
-export const cathedralCloseup = (out) => build(out, 3);
+export const cathedralSkyline = outward((out) => build(out, 0), { grade: -4, maxTriangles: 1000 });
+export const cathedralDistrict = outward((out) => build(out, 1), { grade: -4 });
+export const cathedralStreet = outward((out) => build(out, 2), { grade: -4 });
+export const cathedralCloseup = outward((out) => build(out, 3), { grade: -4 });
 
 const recipe = 'san-ignacio-velasco-model.mjs';
 const camera = [66, 47, 106],

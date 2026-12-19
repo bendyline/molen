@@ -14,4 +14,4 @@ The ongoing copper colour change after the 2024 replacement is represented by a 
 
 Source Queensland Government terrain fixes the site slope. Landing and foundation positions are approximate. The adjoining river wall, precinct buildings and vegetation are outside scope.
 
-Build: `node content/worldgen/source/places/r7/r7h/customs_house_brisbane/models/generate-customs-house-brisbane.mjs`. Add `--check` to verify exact regeneration. 12380 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/r7/r7h/customs_house_brisbane/models/generate-customs-house-brisbane.mjs`. Add `--check` to verify exact regeneration. 13132 triangles; 6 materials; no embedded photographs.

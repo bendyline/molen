@@ -21,6 +21,7 @@ import {
   surface,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const color = palette({
   lime: 'dedbd0',
@@ -455,7 +456,7 @@ const asset = pavilion(
       { name: 'open-court-and-slate-ranges', position: [39, 73, 41], lookAt: [-6, 3, -4] },
     ],
   },
-  build,
+  outward(build),
 );
 export const { skyline, district, street, closeup } = asset;
 const frame = JSON.parse(readFileSync(new URL('../map-frame.json', import.meta.url)));

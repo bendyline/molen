@@ -9,6 +9,7 @@ import {
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls'),
@@ -440,10 +441,10 @@ function build(out, lod) {
   passage(out, lod);
 }
 
-export const amphitheatreSkyline = (out) => build(out, 0);
-export const amphitheatreDistrict = (out) => build(out, 1);
-export const amphitheatreStreet = (out) => build(out, 2);
-export const amphitheatreCloseup = (out) => build(out, 3);
+export const amphitheatreSkyline = outward((out) => build(out, 0), { grade: -2 });
+export const amphitheatreDistrict = outward((out) => build(out, 1), { grade: -2 });
+export const amphitheatreStreet = outward((out) => build(out, 2), { grade: -2 });
+export const amphitheatreCloseup = outward((out) => build(out, 3), { grade: -2 });
 
 const recipe = 'carthage-amphitheatre-model.mjs';
 const camera = [49, 47, 71],

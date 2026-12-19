@@ -14,4 +14,4 @@ The separate madrasa buildings, graveyard, interior and calligraphy are outside 
 
 Original open regional elevation is preserved. Paving and street geometry around the historic exterior are approximate.
 
-Build: `node content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/models/generate-uc-serefeli-mosque.mjs`. Add `--check` to verify exact regeneration. 25746 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sx/sx6/uc_serefeli_mosque/models/generate-uc-serefeli-mosque.mjs`. Add `--check` to verify exact regeneration. 30323 triangles; 5 materials; no embedded photographs.

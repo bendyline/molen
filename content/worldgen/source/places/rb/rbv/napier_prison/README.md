@@ -14,4 +14,4 @@ The main gate follows the public-domain original. The plaque and crossed keys re
 
 The source terrain is preserved. The alignment of the modeled stair threshold and courtyard floors with historic survey levels is approximate.
 
-Build: `node content/worldgen/source/places/rb/rbv/napier_prison/models/generate-napier-prison.mjs`. Add `--check` to verify exact regeneration. 5071 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/rb/rbv/napier_prison/models/generate-napier-prison.mjs`. Add `--check` to verify exact regeneration. 6832 triangles; 6 materials; no embedded photographs.

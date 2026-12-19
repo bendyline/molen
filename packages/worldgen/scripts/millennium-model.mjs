@@ -3,6 +3,7 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { cross, normalFor } from './authored-structure-mesh.mjs';
 import { buildMillenniumStadium } from './millennium-stadium-model.mjs';
+import { outward } from './outward-faces.mjs';
 
 const source = new URL(
     '../../../content/worldgen/source/places/gc/gcj/millennium_stadium/',
@@ -93,10 +94,13 @@ function build(out, detail) {
   };
   buildMillenniumStadium(emit, detail, r, sampleMillenniumTerrain);
 }
-export const buildMillenniumSkyline = (o) => build(o, 0),
-  buildMillenniumDistrict = (o) => build(o, 1),
-  buildMillenniumStreet = (o) => build(o, 2),
-  buildMillenniumCloseup = (o) => build(o, 3);
+export const buildMillenniumSkyline = outward((o) => build(o, 0), {
+    grade: -15,
+    maxTriangles: 1000,
+  }),
+  buildMillenniumDistrict = outward((o) => build(o, 1), { grade: -15, maxTriangles: 4000 }),
+  buildMillenniumStreet = outward((o) => build(o, 2), { grade: -15, maxTriangles: 16000 }),
+  buildMillenniumCloseup = outward((o) => build(o, 3), { grade: -15 });
 export const millenniumStudy = {
   id: 'millennium_stadium',
   key: 'millennium_stadium',

@@ -18,7 +18,7 @@ Specific complete mapped Forbidden City exterior: irregular palace courts and de
 
 ## Model and axes
 
-63,694 triangles; 191,082 vertices; 5 material groups; 7,646,668 bytes. Native bounds: -393.469, -17.828, -539.250 to 391.444, 44.048, 529.085. Source hash: `sha256:aa4a99a8e5e64c6a94c4a6d08ca45b46fe5d3da8da9f6788c526ac8c5790dcf4`.
+64,000 triangles; 192,000 vertices; 5 material groups; 7,683,388 bytes. Native bounds: -393.469, -17.828, -539.250 to 391.444, 44.048, 529.085. Source hash: `sha256:f877337ceb35178270dc14ef54eb6f888e68446358a8fbab9d6fa566a52ef3c7`.
 
 {"x":"east","y":"up","z":"south"}
 

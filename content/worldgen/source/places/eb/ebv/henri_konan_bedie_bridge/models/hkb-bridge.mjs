@@ -6,6 +6,7 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
   concrete: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.86, metallic: 0 },
@@ -220,6 +221,6 @@ function bridge(out, tier) {
   approaches(out, tier);
   barriers(out, tier);
 }
-export const buildMaster = (out) => bridge(out, 'master');
-export const buildDistrict = (out) => bridge(out, 'district');
-export const buildSkyline = (out) => bridge(out, 'skyline');
+export const buildMaster = outward((out) => bridge(out, 'master'), { ground: ['road'] });
+export const buildDistrict = outward((out) => bridge(out, 'district'), { ground: ['road'] });
+export const buildSkyline = outward((out) => bridge(out, 'skyline'), { ground: ['road'], maxTriangles: 1000 });

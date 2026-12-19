@@ -14,4 +14,4 @@ The seven storeys and basement are mapped. Minor walls, materials, window bays, 
 
 The city’s source terrain sets the lower promenade and terrace. The precise slender retaining edge along the façade needs bounded rendering clearance to show the lower entrance.
 
-Build: `node content/worldgen/source/places/u3/u33/ddr_museum/models/generate-ddr-museum.mjs`. Add `--check` to verify exact regeneration. 9919 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u3/u33/ddr_museum/models/generate-ddr-museum.mjs`. Add `--check` to verify exact regeneration. 10278 triangles; 6 materials; no embedded photographs.

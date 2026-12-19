@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { beam, normalFor, sphere } from './authored-structure-mesh.mjs';
 import { prism, rect } from './khmer-structure-geometry.mjs';
+import { outward } from './outward-faces.mjs';
 import earcut from './polygon-triangulation.mjs';
 export const layout = JSON.parse(
   readFileSync(
@@ -1021,7 +1022,16 @@ export function buildOviedoLevel(out, level) {
   tower(f, out, tier);
   cloister(f, out, tier);
 }
-export const buildOviedoSkyline = (out) => buildOviedoLevel(out, 'skyline');
-export const buildOviedoDistrict = (out) => buildOviedoLevel(out, 'district');
-export const buildOviedoStreet = (out) => buildOviedoLevel(out, 'street');
-export const buildOviedoCloseup = (out) => buildOviedoLevel(out, 'closeup');
+export const buildOviedoSkyline = outward((out) => buildOviedoLevel(out, 'skyline'), {
+  grade: -5,
+  maxTriangles: 1000,
+});
+export const buildOviedoDistrict = outward((out) => buildOviedoLevel(out, 'district'), {
+  grade: -5,
+  maxTriangles: 4000,
+});
+export const buildOviedoStreet = outward((out) => buildOviedoLevel(out, 'street'), {
+  grade: -5,
+  maxTriangles: 16000,
+});
+export const buildOviedoCloseup = outward((out) => buildOviedoLevel(out, 'closeup'), { grade: -5 });

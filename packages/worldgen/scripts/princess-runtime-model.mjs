@@ -1,5 +1,6 @@
 /** Reviewed Princess Tower browser derivatives; original recipe is preserved. */
 import { beam, loft, radialRing, sphere } from './authored-structure-mesh.mjs';
+import { outward } from './outward-faces.mjs';
 import { face, mappedCap, mappedSolid, tri } from './signature-tower-expansion-models.mjs';
 import { tube } from './structure-mesh.mjs';
 
@@ -849,8 +850,23 @@ function build(out, name) {
   if (name === 'skyline') buildSkyline(target);
   else buildNative(target);
 }
-export const buildPrincessReviewedMaster = (out) => build(out, 'closeup');
-export const buildPrincessSkyline = (out) => build(out, 'skyline');
-export const buildPrincessDistrict = (out) => build(out, 'district');
-export const buildPrincessStreet = (out) => build(out, 'street');
-export const buildPrincessCloseup = (out) => build(out, 'closeup');
+export const buildPrincessReviewedMaster = outward((out) => build(out, 'closeup'), {
+  open: ['clear_glass'],
+});
+export const buildPrincessSkyline = outward((out) => build(out, 'skyline'), {
+  open: ['clear_glass'],
+  maxTriangles: 1000,
+});
+export const buildPrincessDistrict = outward((out) => build(out, 'district'), {
+  open: ['clear_glass'],
+  maxTriangles: 4000,
+});
+export const buildPrincessStreet = outward((out) => build(out, 'street'), {
+  open: ['clear_glass'],
+  maxTriangles: 16000,
+});
+export const buildPrincessCloseup = outward((out) => build(out, 'closeup'), {
+  open: ['clear_glass'],
+  maxTriangles: 64000,
+  dropUnseen: true,
+});

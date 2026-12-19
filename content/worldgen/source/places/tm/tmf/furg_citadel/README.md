@@ -12,4 +12,4 @@ The model represents the hilltop structure’s present exterior character. Inter
 
 Overall plan and terrain follow the native map and elevation. Tower positions between vertices, wall heights, unseen exterior detail and repair phases use conservative estimates.
 
-Build: `node content/worldgen/source/places/tm/tmf/furg_citadel/models/generate-furg-citadel.mjs`. Add `--check` to verify exact regeneration. 5082 triangles; 4 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tm/tmf/furg_citadel/models/generate-furg-citadel.mjs`. Add `--check` to verify exact regeneration. 7828 triangles; 4 materials; no embedded photographs.

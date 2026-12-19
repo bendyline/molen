@@ -14,7 +14,7 @@ Specific Mbombela Stadium: own mapped clipped rectangular body, larger mapped ro
 
 ## Model and axes
 
-53,342 triangles; 160,026 vertices; 5 material groups; 6,404,472 bytes. Native bounds: -110.965, -0.543, -119.916 to 110.691, 52.771, 118.780. Source hash: `sha256:47d524da091c8ac27107957de5b9b837666575aa53f4f8865812d628fe6219d8`.
+53,737 triangles; 161,211 vertices; 5 material groups; 6,451,872 bytes. Native bounds: -110.965, -0.543, -119.916 to 110.691, 52.771, 118.780. Source hash: `sha256:e4cf50a8f6c83ef4702cbaa4752b0384c44e3eedff7cd45c592a59b983bc032e`.
 
 {"x":"east","y":"up","z":"south"}
 

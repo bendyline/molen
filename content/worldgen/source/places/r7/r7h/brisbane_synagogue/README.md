@@ -18,4 +18,4 @@ Current six-point plan and actual Margaret Street edge retained. Main nave/aisle
 
 Independent96m129x129at0.75m terrain, fixed approach[-1.7453225309977514,17.71767062448226], provider30.7177m/full relative[-13.5052,14.715]. Raw tile/grid/PNG unchanged without clipping/fitting/flattening. Coarse composite urban elevations may include neighboring roofs and vegetation; precise synagogue foot/threshold/steps/host contact unverified. Geographic preview; replaceFootprint=false.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=brisbane_synagogue`. Add `--check` to verify exact regeneration. 12552 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=brisbane_synagogue`. Add `--check` to verify exact regeneration. 12743 triangles; 6 materials; no embedded photographs.
