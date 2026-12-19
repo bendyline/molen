@@ -146,11 +146,24 @@ function earth(o, lod) {
       [down, P.dam.earthBaseY],
       [down, P.floor],
     ],
-    rings = r.map((p, i) => profile.map(([w, y]) => [p[0] + ns[i][0] * w, y, p[1] + ns[i][1] * w]));
+    // The slopes fall square to the crest's chord. Laid along each bend's own normal, 650 m out, they
+    // crossed one another: strips of the downstream face turned inward and the dam showed holes.
+    chord = [r.at(-1)[0] - r[0][0], r.at(-1)[1] - r[0][1]],
+    square = [-chord[1], chord[0]].map((v) => v / Math.hypot(...chord)),
+    rings = r.map((p, i) =>
+      profile.map(([w, y]) => {
+        const crown = Math.max(-half, Math.min(half, w));
+        return [
+          p[0] + ns[i][0] * crown + square[0] * (w - crown),
+          y,
+          p[1] + ns[i][1] * crown + square[1] * (w - crown),
+        ];
+      }),
+    );
   for (let i = 1; i < r.length; i++)
     for (let j = 0; j < 6; j++) {
       const k = (j + 1) % 6,
-        n = ns[i],
+        n = square,
         want =
           j === 0
             ? [-n[0], 0, -n[1]]

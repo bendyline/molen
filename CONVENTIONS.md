@@ -67,6 +67,13 @@ Conventions for working in the Molen monorepo. Start at [AGENTS.md](AGENTS.md).
   model scripts and the generated source galleries (`content/worldgen/source/*/gallery.html`)
   may be up to 16 MiB before Biome skips them. Fix a gallery finding in its generator, then
   regenerate: each generator's `--check` compares the page byte for byte.
+- **Format generated text with `biomeFormat`** (`scripts/biome-format.mjs`), never by piping it to
+  `biome format` with `execFileSync`'s `input`. On macOS that pipe now and then never delivers
+  end-of-input, and the build waits on an idle Biome forever; the helper gives Biome a file, with a
+  timeout and one retry. Three scripts still pipe because editing them is expensive:
+  `packages/worldgen/scripts/format-json.mjs` reruns some 3,300 asset jobs and stales their
+  captures, `scripts/build-assets.mjs` re-imports every model, and `generate-site-structures.mjs`
+  moves the bundle key. Switch each when it next changes for another reason.
 - Place model scripts (`content/worldgen/source/places/**/*.mjs`) and the shared recipes listed in
   `authoring-index.json` feed `modelInputHash`, which capture and placement reports pin. A
   lint-only edit to one of them stales its captures and reviews. Biome therefore does not report

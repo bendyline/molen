@@ -32,6 +32,7 @@ const steps = [
       'scripts/test/release-metadata.test.mjs',
       'scripts/test/release-flow.test.mjs',
       'scripts/test/workspace-run.test.mjs',
+      'scripts/test/biome-format.test.mjs',
     ],
   },
   { name: 'release gate', command: node, args: ['scripts/check-release-gate.mjs'] },

@@ -713,10 +713,11 @@ function front(o, lod) {
   verticalPoly(
     o,
     'trim',
+    // Counterclockwise from the front, so the raking slopes face up and out.
     [
       [middle[0] - 0.65, 12.31],
-      [(middle[0] + middle[1]) / 2, A.pedimentTip],
       [middle[1] + 0.65, 12.31],
+      [(middle[0] + middle[1]) / 2, A.pedimentTip],
     ],
     -0.7,
     0.95,

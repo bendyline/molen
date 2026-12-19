@@ -148,7 +148,11 @@ import {
   structureBuildingCutoutMask,
   withoutBuildingCutouts,
 } from './structure-building-cutout';
-import { resolveStructureElevation, type StructureTerrainSampler } from './structure-elevation';
+import {
+  resolveStructureElevation,
+  type StructureTerrainSampler,
+  structureLevel,
+} from './structure-elevation';
 import {
   clipStructureGroundOutlines,
   clipStructureObject,
@@ -1574,13 +1578,13 @@ export function createWorldgenSemanticRenderers(
           viewingDate,
           proposalId,
           signal: context.signal,
-          level: context.address.level,
+          level: structureLevel(context),
         })
       : options.structures.query(bounds, structureSelection);
     const rules = options.structures.rules;
     const select = (entries: StructurePlacement[]): StructurePlacement[] => {
       const geographic = orientMappedStructures(entries, tile, geometry).filter((entry) => {
-        if (context.address.level < (entry.minLevel ?? 11)) return false;
+        if (structureLevel(context) < (entry.minLevel ?? 11)) return false;
         if (entry.bounds) return true;
         const [x, z] = wgs84ToWorld(metersPerUnit, entry.anchor[0], entry.anchor[1]);
         return (

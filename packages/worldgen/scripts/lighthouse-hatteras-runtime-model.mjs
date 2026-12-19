@@ -50,10 +50,46 @@ const windows = [
 
 /** What each level keeps. */
 export const HATTERAS_LEVELS = {
-  skyline: { cols: 16, rows: 6, windows: 'none', base: 'block', seg: 16, brackets: 'none', railings: false, lantern: 'solid' },
-  district: { cols: 32, rows: 16, windows: 'none', base: 'simple', seg: 24, brackets: 'block', railings: false, lantern: 'solid' },
-  street: { cols: 64, rows: 40, windows: 'panel', base: 'full', seg: 48, brackets: 'plate', railings: 'light', lantern: 'panes' },
-  closeup: { cols: 128, rows: 96, windows: 'framed', base: 'full', seg: 96, brackets: 'pierced', railings: 'full', lantern: 'framed' },
+  skyline: {
+    cols: 16,
+    rows: 6,
+    windows: 'none',
+    base: 'block',
+    seg: 16,
+    brackets: 'none',
+    railings: false,
+    lantern: 'solid',
+  },
+  district: {
+    cols: 32,
+    rows: 16,
+    windows: 'none',
+    base: 'simple',
+    seg: 24,
+    brackets: 'block',
+    railings: false,
+    lantern: 'solid',
+  },
+  street: {
+    cols: 64,
+    rows: 40,
+    windows: 'panel',
+    base: 'full',
+    seg: 48,
+    brackets: 'plate',
+    railings: 'light',
+    lantern: 'panes',
+  },
+  closeup: {
+    cols: 128,
+    rows: 96,
+    windows: 'framed',
+    base: 'full',
+    seg: 96,
+    brackets: 'pierced',
+    railings: 'full',
+    lantern: 'framed',
+  },
 };
 
 function octagon(y, apothem) {
@@ -85,12 +121,42 @@ function base(out, level) {
     [6.6421, 5.34],
   ];
   if (level.base === 'block') {
-    loft(out, 'granite', [[0, 5.7023], [1.83, 5.14]].map(([y, r]) => octagon(y, r)), pale);
-    loft(out, 'brick', [[1.83, 4.953], [5.99, 4.953]].map(([y, r]) => octagon(y, r)), brick, { cap: false });
-    loft(out, 'granite', [[5.99, 5.15], [6.6421, 5.34]].map(([y, r]) => octagon(y, r)), pale);
+    loft(
+      out,
+      'granite',
+      [
+        [0, 5.7023],
+        [1.83, 5.14],
+      ].map(([y, r]) => octagon(y, r)),
+      pale,
+    );
+    loft(
+      out,
+      'brick',
+      [
+        [1.83, 4.953],
+        [5.99, 4.953],
+      ].map(([y, r]) => octagon(y, r)),
+      brick,
+      { cap: false },
+    );
+    loft(
+      out,
+      'granite',
+      [
+        [5.99, 5.15],
+        [6.6421, 5.34],
+      ].map(([y, r]) => octagon(y, r)),
+      pale,
+    );
     return;
   }
-  loft(out, 'granite', lower.map(([y, r]) => octagon(y, r)), pale);
+  loft(
+    out,
+    'granite',
+    lower.map(([y, r]) => octagon(y, r)),
+    pale,
+  );
   const apothem = 4.953,
     half = apothem * Math.tan(Math.PI / 8),
     doorY = 1.8288,
@@ -122,25 +188,55 @@ function base(out, level) {
         }
     if (i === 0) {
       for (const x of [-doorW / 2 - 0.2032, doorW / 2 + 0.2032])
-        box(o, 'granite', [x - 0.2032, doorY, apothem - 0.13], [x + 0.2032, doorY + doorH + 0.36, apothem + 0.2], pale);
-      box(o, 'granite', [-doorW / 2 - 0.4064, doorY + doorH, apothem - 0.15], [doorW / 2 + 0.4064, doorY + doorH + 0.405, apothem + 0.29], pale);
+        box(
+          o,
+          'granite',
+          [x - 0.2032, doorY, apothem - 0.13],
+          [x + 0.2032, doorY + doorH + 0.36, apothem + 0.2],
+          pale,
+        );
+      box(
+        o,
+        'granite',
+        [-doorW / 2 - 0.4064, doorY + doorH, apothem - 0.15],
+        [doorW / 2 + 0.4064, doorY + doorH + 0.405, apothem + 0.29],
+        pale,
+      );
       panel(o, 'metal', -doorW / 2, doorW / 2, doorY, doorY + doorH, apothem - 0.451, bronze);
     }
   }
-  loft(out, 'granite', upper.map(([y, r]) => octagon(y, r)), pale);
+  loft(
+    out,
+    'granite',
+    upper.map(([y, r]) => octagon(y, r)),
+    pale,
+  );
   // The entrance steps: nine at `full`, one flight below it.
   const depths = [...Array(7).fill(0.2794), 0.8382, 0.9144],
     total = depths.reduce((s, v) => s + v, 0);
   if (level.base !== 'full') {
-    box(out, 'granite', [-1.91, 0, 4.968], [1.91, 1.83, 4.968 + total], pale.map((v) => v * 0.87));
+    box(
+      out,
+      'granite',
+      [-1.91, 0, 4.968],
+      [1.91, 1.83, 4.968 + total],
+      pale.map((v) => v * 0.87),
+    );
     return;
   }
   let z = 4.968 + total;
   for (let i = 0; i < depths.length; i++) {
     const d = depths[i],
       y = (i + 1) * 0.2032;
-    box(out, 'granite', [-1.91, 0, z - d], [1.91, y, z], pale.map((v) => v * 0.87));
-    for (const s of [-1, 1]) box(out, 'granite', [s * 2.07 - 0.15, 0, z - d], [s * 2.07 + 0.15, y + 0.19, z], pale);
+    box(
+      out,
+      'granite',
+      [-1.91, 0, z - d],
+      [1.91, y, z],
+      pale.map((v) => v * 0.87),
+    );
+    for (const s of [-1, 1])
+      box(out, 'granite', [s * 2.07 - 0.15, 0, z - d], [s * 2.07 + 0.15, y + 0.19, z], pale);
     z -= d;
   }
 }
@@ -202,9 +298,17 @@ function shaftWindows(out, framed) {
     if (!framed) continue;
     const near = radius(y1) - 0.03,
       far = radius(y0) + 0.07;
-    for (const s of [-1, 1]) box(o, 'plaster', [s * w - 0.055, y0 - 0.07, near], [s * w + 0.055, y1 + 0.07, far], pale);
-    for (const y of [y0, y1]) box(o, 'plaster', [-w - 0.052, y - 0.05, near], [w + 0.052, y + 0.05, far], pale);
-    box(o, 'granite', [-w - 0.07, y0 - 0.105, near], [w + 0.07, y0 - 0.045, far + 0.04], pale.map((v) => v * 0.85));
+    for (const s of [-1, 1])
+      box(o, 'plaster', [s * w - 0.055, y0 - 0.07, near], [s * w + 0.055, y1 + 0.07, far], pale);
+    for (const y of [y0, y1])
+      box(o, 'plaster', [-w - 0.052, y - 0.05, near], [w + 0.052, y + 0.05, far], pale);
+    box(
+      o,
+      'granite',
+      [-w - 0.07, y0 - 0.105, near],
+      [w + 0.07, y0 - 0.045, far + 0.04],
+      pale.map((v) => v * 0.85),
+    );
   }
 }
 
@@ -230,7 +334,10 @@ function bracket(out, angle, level) {
   }
   const pierced = level.brackets === 'pierced';
   const hole = pierced
-    ? Array.from({ length: 20 }, (_, i) => [3.16 + 0.395 * Math.cos((i * TAU) / 20), 49.32 + 0.395 * Math.sin((i * TAU) / 20)])
+    ? Array.from({ length: 20 }, (_, i) => [
+        3.16 + 0.395 * Math.cos((i * TAU) / 20),
+        49.32 + 0.395 * Math.sin((i * TAU) / 20),
+      ])
     : [];
   const points = [...OUTER, ...hole],
     indices = earcut(points.flat(), pierced ? [OUTER.length] : undefined, 2);
@@ -238,7 +345,14 @@ function bracket(out, angle, level) {
     for (let i = 0; i < indices.length; i += 3) {
       const ps = indices.slice(i, i + 3).map((k) => [s * 0.065, points[k][1], points[k][0]]);
       if (normalFor(...ps)[0] * s < 0) ps.reverse();
-      o.addTriangle('metal', 'metric:uv', ps, [s, 0, 0], ps.map((p) => [p[2], p[1]]), black);
+      o.addTriangle(
+        'metal',
+        'metric:uv',
+        ps,
+        [s, 0, 0],
+        ps.map((p) => [p[2], p[1]]),
+        black,
+      );
     }
   for (const [p, inside] of [
     [OUTER, false],
@@ -258,7 +372,17 @@ function bracket(out, angle, level) {
     }
   const pendant = transformed(o, 0, [0, 0, 4.19]);
   if (!pierced) {
-    lathe(pendant, 'metal', [[48.89, 0.06], [49.3, 0.12], [50.27, 0.12]], black, 8);
+    lathe(
+      pendant,
+      'metal',
+      [
+        [48.89, 0.06],
+        [49.3, 0.12],
+        [50.27, 0.12],
+      ],
+      black,
+      8,
+    );
     return;
   }
   lathe(
@@ -279,7 +403,20 @@ function bracket(out, angle, level) {
     14,
   );
   const post = transformed(o, 0, [0, 0, 4.46]);
-  lathe(post, 'metal', [[50.3, 0.06], [50.49, 0.11], [50.65, 0.068], [51.02, 0.047], [51.2, 0.076], [51.47, 0.04]], black, 10);
+  lathe(
+    post,
+    'metal',
+    [
+      [50.3, 0.06],
+      [50.49, 0.11],
+      [50.65, 0.068],
+      [51.02, 0.047],
+      [51.2, 0.076],
+      [51.47, 0.04],
+    ],
+    black,
+    10,
+  );
   sphere(post, 'metal', [0, 51.49, 0], [0.055, 0.065, 0.055], black, 10, 6);
 }
 
@@ -294,7 +431,15 @@ function galleries(out, level) {
     holes:
       level.windows === 'none'
         ? []
-        : [0, -Math.PI / 4, -Math.PI / 2].map((angle) => ({ angle, y: 48.2, w: 0.51, h: 1.08, depth: 0.14, trimSlot: 'metal', trimColor: black })),
+        : [0, -Math.PI / 4, -Math.PI / 2].map((angle) => ({
+            angle,
+            y: 48.2,
+            w: 0.51,
+            h: 1.08,
+            depth: 0.14,
+            trimSlot: 'metal',
+            trimColor: black,
+          })),
     slot: 'metal',
     color: black,
     segments: seg,
@@ -304,8 +449,18 @@ function galleries(out, level) {
   if (level.railings) {
     const posts = level.railings === 'full' ? 96 : 48,
       sides = level.railings === 'full' ? 4 : 3;
-    for (const y of level.railings === 'full' ? [51.17, 51.48] : [51.48]) ring(out, 'metal', y, 4.443, 4.473, 0.032, black, seg);
-    for (let i = 0; i < posts; i++) tube(out, 'metal', P(4.453, 50.3, (i * TAU) / posts), P(4.453, 51.49, (i * TAU) / posts), 0.0125, black, sides);
+    for (const y of level.railings === 'full' ? [51.17, 51.48] : [51.48])
+      ring(out, 'metal', y, 4.443, 4.473, 0.032, black, seg);
+    for (let i = 0; i < posts; i++)
+      tube(
+        out,
+        'metal',
+        P(4.453, 50.3, (i * TAU) / posts),
+        P(4.453, 51.49, (i * TAU) / posts),
+        0.0125,
+        black,
+        sides,
+      );
   }
   // Watch room.
   shell(out, {
@@ -313,27 +468,77 @@ function galleries(out, level) {
       [50.3, 2.69],
       [53.16, 2.69],
     ],
-    holes: level.windows === 'none' ? [] : [{ angle: 0, y: 50.32, w: 0.91, h: 2.1, depth: 0.1, trimSlot: 'metal', trimColor: black }],
+    holes:
+      level.windows === 'none'
+        ? []
+        : [
+            {
+              angle: 0,
+              y: 50.32,
+              w: 0.91,
+              h: 2.1,
+              depth: 0.1,
+              trimSlot: 'metal',
+              trimColor: black,
+            },
+          ],
     slot: 'metal',
     color: black,
     segments: seg,
   });
-  if (level.windows !== 'none') panel(out, 'metal', -0.455, 0.455, 50.32, 52.42, 2.582, black.map((v) => v * 0.7));
+  if (level.windows !== 'none')
+    panel(
+      out,
+      'metal',
+      -0.455,
+      0.455,
+      50.32,
+      52.42,
+      2.582,
+      black.map((v) => v * 0.7),
+    );
   if (level.railings === 'full') {
     for (let i = 0; i < 40; i++) {
       const a = (i * TAU) / 40;
       if (Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < 0.2) continue;
-      tube(out, 'metal', P(2.696, 50.33, a), P(2.696, 53.13, a), 0.013, black.map((v) => v * 1.65), 4);
+      tube(
+        out,
+        'metal',
+        P(2.696, 50.33, a),
+        P(2.696, 53.13, a),
+        0.013,
+        black.map((v) => v * 1.65),
+        4,
+      );
     }
     for (const y of [50.45, 52.96, 53.1]) ring(out, 'metal', y, 2.67, 2.745, 0.055, black, seg);
   }
   ring(out, 'metal', 53.14, 2.35, 3.12, 0.15, black, seg);
   if (level.railings) {
     const posts = level.railings === 'full' ? 32 : 16;
-    for (const y of level.railings === 'full' ? [53.76, 54.34] : [54.34]) ring(out, 'metal', y, 3.039, 3.075, 0.035, black, seg);
-    for (let i = 0; i < posts; i++) tube(out, 'metal', P(3.058, 53.29, (i * TAU) / posts), P(3.058, 54.38, (i * TAU) / posts), 0.02, black, level.railings === 'full' ? 6 : 3);
+    for (const y of level.railings === 'full' ? [53.76, 54.34] : [54.34])
+      ring(out, 'metal', y, 3.039, 3.075, 0.035, black, seg);
+    for (let i = 0; i < posts; i++)
+      tube(
+        out,
+        'metal',
+        P(3.058, 53.29, (i * TAU) / posts),
+        P(3.058, 54.38, (i * TAU) / posts),
+        0.02,
+        black,
+        level.railings === 'full' ? 6 : 3,
+      );
   }
-  lathe(out, 'metal', [[53.29, 2.44], [53.45, 2.44]], black, seg);
+  lathe(
+    out,
+    'metal',
+    [
+      [53.29, 2.44],
+      [53.45, 2.44],
+    ],
+    black,
+    seg,
+  );
   // Lantern: sixteen panes, with their astragals and bars at closeup.
   for (let i = 0; i < 16; i++) {
     const a = (i * TAU) / 16,
@@ -341,12 +546,23 @@ function galleries(out, level) {
     const p = [P(2.43, 53.45, a), P(2.43, 53.45, b), P(2.43, 56.87, b), P(2.43, 56.87, a)];
     quad(out, 'glass', p, normalFor(...p.slice(0, 3)), [0.2, 0.29, 0.3]);
     if (level.lantern === 'solid') continue;
-    tube(out, 'metal', P(2.45, 53.44, a), P(2.45, 56.96, a), 0.032, black, level.lantern === 'framed' ? 6 : 3);
+    tube(
+      out,
+      'metal',
+      P(2.45, 53.44, a),
+      P(2.45, 56.96, a),
+      0.032,
+      black,
+      level.lantern === 'framed' ? 6 : 3,
+    );
     if (level.lantern !== 'framed') continue;
     const o = transformed(out, a);
-    for (const y of [54.16, 55.51, 56.34]) box(o, 'metal', [-0.047, y - 0.055, 2.46], [0.047, y + 0.055, 2.495], black);
+    for (const y of [54.16, 55.51, 56.34])
+      box(o, 'metal', [-0.047, y - 0.055, 2.46], [0.047, y + 0.055, 2.495], black);
   }
-  if (level.lantern !== 'solid') for (const y of [53.44, 54.58, 55.72, 56.87]) ring(out, 'metal', y, 2.39, 2.465, 0.055, black, seg);
+  if (level.lantern !== 'solid')
+    for (const y of [53.44, 54.58, 55.72, 56.87])
+      ring(out, 'metal', y, 2.39, 2.465, 0.055, black, seg);
   lathe(
     out,
     'metal',
@@ -363,9 +579,26 @@ function galleries(out, level) {
     seg,
   );
   if (level.lantern === 'framed')
-    for (let i = 0; i < 16; i++) tube(out, 'metal', P(2.65, 57.12, (i * TAU) / 16), P(0.48, 58.17, (i * TAU) / 16), 0.014, black.map((v) => v * 1.7), 4);
+    for (let i = 0; i < 16; i++)
+      tube(
+        out,
+        'metal',
+        P(2.65, 57.12, (i * TAU) / 16),
+        P(0.48, 58.17, (i * TAU) / 16),
+        0.014,
+        black.map((v) => v * 1.7),
+        4,
+      );
   if (level.lantern !== 'solid') {
-    sphere(out, 'metal', [0, 58.72, 0], [0.14, 0.16736, 0.14], black, level.lantern === 'framed' ? 16 : 8, level.lantern === 'framed' ? 8 : 4);
+    sphere(
+      out,
+      'metal',
+      [0, 58.72, 0],
+      [0.14, 0.16736, 0.14],
+      black,
+      level.lantern === 'framed' ? 16 : 8,
+      level.lantern === 'framed' ? 8 : 4,
+    );
     tube(out, 'metal', [0, 58.72, 0], [0, 60.49975, 0], 0.018, [0.27, 0.24, 0.16], 4);
   }
 }

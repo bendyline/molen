@@ -1727,7 +1727,8 @@ heading, scale, terrain or sea-level datum, and minimum tile level. The Earth vi
 regional directory with the packs, then reads compact `molen/structure-placement-data@1`
 regions as terrain tiles need them. Flat catalogs still load eagerly. Resident placements
 are indexed by three-character geohash, and the viewer draws each `preview` model
-in the terrain tile containing its anchor. `draft` records remain queryable but are not drawn.
+in the terrain tile containing its anchor, from the level its `minLevel` names. The finest tiles
+count as one level deeper, so a model that asks for one level more than the package has is drawn there. `draft` records remain queryable but are not drawn.
 Long structures may supply `bounds: [west, south, east, north]`. Their extent is indexed across
 geohash cells and geometry is clipped to each resident tile, so a bridge end stays visible when
 its center is outside the view. Extended structures use either `datum: 'sea-level'` with an

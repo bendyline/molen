@@ -103,7 +103,10 @@ function apertures(out, wall, slots, bottom, top, fill, lod) {
           color.molding,
         );
     }
-    const side = [wall.normal[2], 0, -wall.normal[0]];
+    // Back along the wall, read from the wall itself: this outline runs the other way round, and a
+    // side taken from its normal turned both jambs into the masonry.
+    const [start, next] = [wall.p(0, 0), wall.p(1, 0)];
+    const side = start.map((v, k) => v - next[k]);
     face(
       out,
       'trim',
@@ -377,9 +380,11 @@ function entranceTower(out, feature, lod, d) {
     right = d.outline[j][0],
     w = right - left;
   const base = d.entranceY + d.estimateVerticalDimensions.roof - 0.16;
-  const rim = rect(left - 0.16, front - 3.06, right + 0.16, front + 0.22);
-  const stage = rect(cx - w * 0.44, front - 2.91, cx + w * 0.44, front + 0.07);
-  const capping = rect(cx - w * 0.475, front - 3.06, cx + w * 0.475, front + 0.22);
+  // A loft's rings run counterclockwise seen from above, and `rect` runs the other way.
+  const ring = (...sides) => rect(...sides).reverse();
+  const rim = ring(left - 0.16, front - 3.06, right + 0.16, front + 0.22);
+  const stage = ring(cx - w * 0.44, front - 2.91, cx + w * 0.44, front + 0.07);
+  const capping = ring(cx - w * 0.475, front - 3.06, cx + w * 0.475, front + 0.22);
   loft(
     out,
     'wall',

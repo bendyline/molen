@@ -144,13 +144,18 @@ function face(o, f, y0, y1, holes = [], slot = 'wall', fill = 'glass', depth = 0
         z === 0 ? f.n : f.n.map((v) => -v),
       );
   for (const h of holes) {
-    for (let j = 0; j < h.length; j++)
-      Q(o, 'trim', [
-        f.P(...h[j]),
-        f.P(...h[(j + 1) % h.length]),
-        f.P(...h[(j + 1) % h.length], -depth),
-        f.P(...h[j], -depth),
-      ]);
+    // Each side of the opening faces its middle, whichever way round the hole was drawn.
+    const middle = f.P(...[0, 1].map((k) => h.reduce((sum, v) => sum + v[k], 0) / h.length));
+    for (let j = 0; j < h.length; j++) {
+      const near = f.P(...h[j]),
+        far = f.P(...h[(j + 1) % h.length]);
+      Q(
+        o,
+        'trim',
+        [near, far, f.P(...h[(j + 1) % h.length], -depth), f.P(...h[j], -depth)],
+        middle.map((v, k) => v - (near[k] + far[k]) / 2),
+      );
+    }
     if (fill) {
       const ids = earcut(h.flat());
       for (let i = 0; i < ids.length; i += 3)
@@ -585,11 +590,12 @@ function entry(o, d) {
     for (let i = 0; i < ring.length; i++) {
       const a = ring[i],
         b = ring[(i + 1) % ring.length];
+      // Risers face out of the stair: the ring runs clockwise seen from above.
       Q(o, 'trim', [
-        [a[0], y - 1.2 / n, a[1]],
         [b[0], y - 1.2 / n, b[1]],
-        [b[0], y, b[1]],
+        [a[0], y - 1.2 / n, a[1]],
         [a[0], y, a[1]],
+        [b[0], y, b[1]],
       ]);
     }
   }
