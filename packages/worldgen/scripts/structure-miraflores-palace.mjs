@@ -1,4 +1,13 @@
-/** Whole principal Miraflores Palace: original native courtyard, arcades and raised tiled pavilions. */
+/**
+ * Whole principal Miraflores Palace: original native courtyard, arcades and raised tiled pavilions.
+ *
+ * The front carries a terrace behind its balustrade with a broad mansard between the two corner
+ * towers, and steep tiled wings run back from them, as the public-domain postcards of about 1907
+ * and 1930 show (Commons "Miraflores, 1907.jpeg", "Miraflores 1930.jpg"). The walls are white, as
+ * in "Entrada Miraflores.JPG" (1998, public domain); the cream of "Fachada Miraflores" is older
+ * paint. Mansard width, setback and heights are proportioned from the postcards against the mapped
+ * front, not measured.
+ */
 import './install-deterministic-math.mjs';
 import fs from 'node:fs';
 import earcut from 'earcut';
@@ -16,10 +25,10 @@ const p = JSON.parse(
   ),
   ref = 'palette:#ffffff',
   C = {
-    wall: rgb('d2cbb1'),
-    trim: rgb('e5e5d9'),
-    roof: rgb('aa6247'),
-    wood: rgb('504537'),
+    wall: rgb('ebe8e1'),
+    trim: rgb('f3f1eb'),
+    roof: rgb('b05a42'),
+    wood: rgb('5b392c'),
     metal: rgb('475f52'),
     glass: rgb('425b56'),
   },
@@ -376,39 +385,143 @@ function court(o, d) {
       }
   }
 }
-function roofs(o) {
+const WING_RIDGE = 10.1,
+  TERRACE = 7.2;
+function roofs(o, d) {
   const panel = (o, s, q, n) => {
     Q(o, s, q, n);
     Q(o, s, [q[0], q[3], q[2], q[1]], [0, -1, 0]);
   };
   const outer = p.outline,
     inner = p.courtyard,
-    mid = outer.map((q, i) => q.map((v, k) => (v + inner[i][k]) / 2));
+    mid = outer.map((q, i) => q.map((v, k) => (v + inner[i][k]) / 2)),
+    at = (q, y) => [q[0], y, q[1]];
   for (let i = 0; i < 4; i++) {
+    if (i === p.frontEdge) continue;
     const j = (i + 1) % 4;
     panel(
       o,
       'roof',
-      [
-        [outer[i][0], 7.2, outer[i][1]],
-        [outer[j][0], 7.2, outer[j][1]],
-        [mid[j][0], 8.8, mid[j][1]],
-        [mid[i][0], 8.8, mid[i][1]],
-      ],
+      [at(outer[i], 7.2), at(outer[j], 7.2), at(mid[j], WING_RIDGE), at(mid[i], WING_RIDGE)],
       [0, 1, 0],
     );
     panel(
       o,
       'roof',
-      [
-        [mid[i][0], 8.8, mid[i][1]],
-        [mid[j][0], 8.8, mid[j][1]],
-        [inner[j][0], 5.8, inner[j][1]],
-        [inner[i][0], 5.8, inner[i][1]],
-      ],
+      [at(mid[i], WING_RIDGE), at(mid[j], WING_RIDGE), at(inner[j], 5.8), at(inner[i], 5.8)],
       [0, 1, 0],
     );
   }
+  // The front wing: a terrace behind the balustrade, closed toward the court, and the gable ends
+  // of the side wings' roofs where they meet it.
+  const i = p.frontEdge,
+    j = (i + 1) % 4;
+  cap(o, 'trim', [[outer[i], outer[j], inner[j], inner[i]]], TERRACE);
+  panel(
+    o,
+    'wall',
+    [at(inner[i], 5.8), at(inner[j], 5.8), at(inner[j], TERRACE), at(inner[i], TERRACE)],
+    [0, 0, -1],
+  );
+  for (const k of [i, j]) {
+    const gable = [at(outer[k], 7.2), at(mid[k], WING_RIDGE), at(inner[k], 5.8)];
+    T(o, 'wall', gable, [0, 0, 1]);
+    T(o, 'wall', [gable[0], gable[2], gable[1]], [0, 0, -1]);
+  }
+  centralMansard(o, d);
+}
+/** The broad mansard between the towers: steep tiled sides, a flat tiled top and one dormer. */
+function centralMansard(o, d) {
+  const x = 10.6,
+    z0 = p.frontZ - 6.9,
+    z1 = p.frontZ - 1.15,
+    top = 10.9,
+    inset = 1.35,
+    r = [
+      [-x, z0],
+      [x, z0],
+      [x, z1],
+      [-x, z1],
+    ],
+    t = [
+      [-x + inset, z0 + inset],
+      [x - inset, z0 + inset],
+      [x - inset, z1 - inset],
+      [-x + inset, z1 - inset],
+    ];
+  for (let i = 0; i < 4; i++) {
+    const k = (i + 1) % 4,
+      n = [0, 1, 0];
+    Q(
+      o,
+      'roof',
+      [
+        [r[i][0], TERRACE + 0.35, r[i][1]],
+        [r[k][0], TERRACE + 0.35, r[k][1]],
+        [t[k][0], top, t[k][1]],
+        [t[i][0], top, t[i][1]],
+      ],
+      n,
+    );
+    const f = F(r[i], r[k], r);
+    strip(o, 'trim', f, f.len / 2, TERRACE, f.len, 0.36, 0);
+    if (d >= 1) {
+      const e = F(t[i], t[k], t);
+      beam(o, 'trim', e.P(0, top, 0.02), e.P(e.len, top, 0.02), 0.2, 0.24, C.trim);
+    }
+  }
+  cap(o, 'roof', [t], top);
+  // The dormer, its face standing plumb at the foot of the front slope.
+  const w = 1.05,
+    front = z1 - 0.12,
+    back = z1 - inset - 0.2,
+    y0 = TERRACE + 0.3,
+    y1 = 9.75;
+  Q(
+    o,
+    'trim',
+    [
+      [-w, y0, front],
+      [w, y0, front],
+      [w, y1, front],
+      [-w, y1, front],
+    ],
+    [0, 0, 1],
+  );
+  Q(
+    o,
+    'glass',
+    [
+      [-w * 0.72, y0 + 0.4, front + 0.03],
+      [w * 0.72, y0 + 0.4, front + 0.03],
+      [w * 0.72, y1 - 0.3, front + 0.03],
+      [-w * 0.72, y1 - 0.3, front + 0.03],
+    ],
+    [0, 0, 1],
+  );
+  for (const side of [-1, 1])
+    Q(
+      o,
+      'wall',
+      [
+        [side * w, y0, front],
+        [side * w, y1, front],
+        [side * w, y1, back],
+        [side * w, y0, back],
+      ],
+      [side, 0, 0],
+    );
+  Q(
+    o,
+    'roof',
+    [
+      [-w - 0.15, y1, front + 0.15],
+      [w + 0.15, y1, front + 0.15],
+      [w + 0.15, y1 + 0.25, back],
+      [-w - 0.15, y1 + 0.25, back],
+    ],
+    [0, 1, 0],
+  );
 }
 function pavilion(o, x, z, d) {
   const r = [
@@ -584,10 +697,25 @@ function fountain(o, d) {
     [4, 6, 12, 20][d],
   );
 }
+/**
+ * Stone footings under the outer walls. The palace stands on a spur: open terrain (Terrarium) falls
+ * 6.1 m below the anchor at the front's south corner and 1-5 m along the south and east walls, so
+ * without them that corner hung in the air. The 1930 postcard shows a retaining wall on that side;
+ * this is a plain one, its depth taken from the terrain.
+ */
+const FOOTING = -7;
+function footings(o) {
+  const stone = rgb('c4bcab');
+  for (let i = 0; i < 4; i++) {
+    const f = F(p.outline[i], p.outline[(i + 1) % 4], p.outline);
+    Q(o, 'trim', [f.P(0, FOOTING), f.P(f.len, FOOTING), f.P(f.len, 0), f.P(0, 0)], f.n, stone);
+  }
+}
 function build(o, _f, d = 3) {
+  footings(o);
   exterior(o, d);
   court(o, d);
-  roofs(o);
+  roofs(o, d);
   for (const x of [-24.0, 24.0]) pavilion(o, x, p.frontZ - 3.75, d);
   entry(o, d);
   fountain(o, d);
@@ -653,9 +781,9 @@ export const mirafloresModel = {
   },
   limitations: [
     p.geometryBasis,
-    'ThreeexactpublishedClementeRJ/RJ1ownPD-self1996/1998Quallaoriginals inspected/nativeSHA1matched/item-specificgrantsbound/existingpolicypasses.34families/0conflicts; politicalhero/uncleararchival/USGovvisit/interiorpainting/historicversions/attribution-onlyimagesunused. No officialsourcephoto/architecturediagram/generatedbitmap/photo texture/downloadedmesh.',
-    'Originalwhole4vertexouterand4vertexopeninnercourtyard retained withfullprincipalwings/back/sides. Nativecomponentheightsabsent: raisedfloor1.2m/mainwall7.2m/outerbalustrade8.3m/courtarcade5.8m/balustrade6.8m/wingridge8.8m/twofrontpavilions11.3m/mansard14.3m areoriginalphotoestimates. Westentryassignment/frontbearing/raisedpavilioncount/hiddenrear/roofprofiles/metricheight/currentcosmeticsbounded, notsurveyedcurrentcondition.',
-    'Recognizablecreamrustication/tallwindowanddoorrecesses/whitearchframes/cornices/floralcartouches/stonebalusters, twofrontredtilemansardpavilions/upperwindows, raisedcurvedentry/wroughtmetalglasscanopy andwholeopenarcadedcourtyard/lowwingroofs/centralfountain. Representativewindow/arch/ornament/balustercounts; finepresidentialinsignia/letters/flags/interiors/plantings/palms/people/roofgearomitted. Intrinsiccourtyardpaving/fountainonly, neverroofedcourtyardorfullcompoundsitefloor.',
-    'Independent400m129x129/16641values/4rawTerrariumtiles frozenbeforegeometryunchanged/no fit/flatten/reacquire. Portable/shared/contextflatstage separate; liveurbanhostterrain/thresholdcontactunverified. Nativepreview/replaceFootprint=false. Named6vertexpresidentialcompoundidentity-only; separateofficeblocks472476108/472476112/helipad1268322522/restofcompoundexcluded.',
+    'Reference photographs: three public-domain originals by ClementeRJ/ClementeRJ1 (1996-1998) for the walls, openings, entry and court. The owner also accepted two public-domain postcards of about 1907 and 1930 for the roofs (reference-rights/postcards-1907-1930.json). Current CC BY-SA views were not used. No photograph, texture or downloaded mesh is embedded.',
+    'The mapped four-vertex outer wall and four-vertex open court are kept, with the principal wings, rear and sides. The map gives no heights. Estimated from photographs: floor 1.2 m, main wall 7.2 m, outer balustrade 8.3 m, court arcade 5.8 m, court balustrade 6.8 m, side and rear wing ridge 10.1 m, front terrace 7.2 m, central mansard 21.2 m wide and 10.9 m high, corner pavilions 11.3 m, their mansards 14.3 m. The west front, the rear and the roof profiles are interpretations, not a survey.',
+    'White walls follow the 1998 photograph "Entrada Miraflores"; the building has also been cream, and pale with red pilasters, and those schemes are not shown. Counts of windows, arches, ornaments and balusters are representative. Insignia, lettering, flags, interiors, planting, people and roof equipment are left out. The court is open, with its own paving and fountain.',
+    'Footings run 7 m below the floor datum because open terrain falls 6.1 m at the front south corner; their face is plain. The terrain sample itself is unchanged. The placement replaces the mapped palace and opens the ground under its court. The named presidential compound, its office blocks and its helipad are not part of the model.',
   ],
 };

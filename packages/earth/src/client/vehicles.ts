@@ -117,7 +117,7 @@ const PARKED_ENTITY_RADIUS = 300;
 const PARKED_ENTITY_HEIGHT = 100;
 /**
  * Match ambient traffic's street-distance detail, with hysteresis to prevent boundary churn: the
- * default, and what `setModelReach` sets (`EarthAmbientBudget.detailedCarReach`), given back past
+ * default, and what `setModelReach` sets (`EarthAmbientBudget.parkedCarReach`), given back past
  * PARKED_MODEL_HOLD times it.
  */
 const PARKED_MODEL_NEAR = 45;

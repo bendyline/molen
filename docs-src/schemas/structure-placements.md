@@ -619,6 +619,56 @@ WGS84 anchors for authored models; draft entries are indexed but not rendered.
             ],
             "additionalProperties": false
           },
+          "neighborBuildings": {
+            "description": "Storeys and use of mapped buildings near the landmark that the map leaves unmeasured, by area in native model X/Z metres.",
+            "minItems": 1,
+            "maxItems": 16,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "outline": {
+                  "minItems": 3,
+                  "maxItems": 512,
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "levels": {
+                  "description": "Storeys of a building the map gives no height or storeys.",
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 200
+                },
+                "use": {
+                  "description": "Its use, in the map's own terms (`house`, `temple`), where the map gives none.",
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                },
+                "basis": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "outline",
+                "basis"
+              ],
+              "additionalProperties": false
+            }
+          },
           "groundCutout": {
             "type": "object",
             "properties": {

@@ -1,16 +1,18 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.arizona_biltmore",
-  "inputHash": "sha256:9ccc91ff967887b7cfe8373b3d4dce5f2af03bd901be764ffbf57d62a9cb2977",
+  "inputHash": "sha256:00950529b2e5fbdac55047693366f26c89243cb4751f46a592f06f0fdc46dbfa",
   "sourceHash": "sha256:bfc4538ee4e32f086f83264498854e0a63fc3ddb285038ea806fb6680ca367ad",
   "runtimeHash": "sha256:3e2909c6ae2308813880ec815af398e368db117f8e3aeb76b58e5951e83fa383",
   "reviewGroundY": null,
-  "fixtureHash": "sha256:3d4e062a0d69434f9993eeb088d730adfac8f59898924a503c68798bd8cf5ea1",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:53419d3da019a7ab4bb86360d55b5e7ec51f5c549fdf50f47c954f772e87d27b",
   "footprintLabel": "Mapped main-hotel perimeter clipped at the west conference-center connection and northeast East Wing connection using the official resort map.",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
-  "placementHash": "sha256:befa295381b88f90dc11973859b9b64d6f6220db39a5db2587f0c0b2e8225ba4",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
+  "placementHash": "sha256:d1ccd4203b540c0bc8909ee2eca34e7697105cca24270ea3be5e62615631cdb5",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.concrete_plain": {
       "path": "materials/concrete_plain.matgraph.json",
@@ -18,7 +20,7 @@
     },
     "matgraph:molen.worldgen.material.membrane": {
       "path": "materials/membrane.matgraph.json",
-      "hash": "sha256:1f5c0060cfb4a9e495e92459d29d48a3952a8555b5ec924a358e33cb25334ac5"
+      "hash": "sha256:e2f0fb4aa24f75d296c063c00cc5e533bc545dae394e630915c2c4092d1cc3e4"
     },
     "matgraph:molen.worldgen.material.metal_copper": {
       "path": "materials/metal_copper.matgraph.json",
@@ -32,7 +34,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:928ccd65a1d53f75aa87a697f74d4f00a7c586b0783ca6eb8eb137dc0b54b610",
+      "hash": "sha256:c1013dcf6cd936e3844e7786c35d3171cd2613787f57b33c0a28770f9205886d",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -42,40 +44,52 @@
         "mode": "geographic-flat-terrain",
         "placementId": "arizona-biltmore",
         "position": [
+          -141.73015121929348,
           0,
-          0,
-          0
+          -134.779672739096
         ],
-        "heading": -0.2984988781512775,
+        "heading": 0,
         "meshes": 5,
         "triangles": 63920,
         "bounds": {
           "min": [
-            -91.72500918813148,
+            -84.62827972881496,
             -1,
-            -91.81039146479054
+            -72.52379429060966
           ],
           "max": [
-            75.00359458298921,
+            56.063061671331525,
             18.649999618530273,
-            72.94344129307227
+            58.1113642482087
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -84.6282782408463,
+            -1,
+            -72.52379472813594
+          ],
+          "max": [
+            56.06305530692109,
+            18.649999618530273,
+            58.11136055085828
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "040fe9d5-5e52-4466-b209-4311b1333362",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "cc6d35e6-e412-4add-893a-6dcc1d03e159",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "420e5fe4-a682-45fc-a6e2-e2f5a08385aa",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8ecf3977-9c83-4d32-b8b9-03d4c1bd6d7b"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8acea10c-970f-4aec-826b-083549f7e18b",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "1f35049b-b5da-4b5c-ad16-8b3139874817",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "390a1b94-b632-4687-a8da-2de6fbeb6813",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "309f529e-a762-40cf-be11-a37765409162"
         },
         "loads": [
           "molen.worldgen.structure.arizona_biltmore"
         ],
         "selectionBounds": [
-          -112.02427927104344,
-          33.52225014879288,
-          -112.02152072895657,
-          33.524549835920126
+          -112.02442722104342,
+          33.52231105241756,
+          -112.02166867895657,
+          33.524610737925414
         ],
         "terrainSamples": [
           {
@@ -105,7 +119,7 @@
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:b6fc86c403c5acdf5432f92f852799be6cb539e9c3b35ee2a225eccc4a50c6ea",
+      "hash": "sha256:747573bf7d8ddef4262b61a11afa8130fc498f10bbd848cdeb43a9e40d966103",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -115,40 +129,52 @@
         "mode": "geographic-flat-terrain",
         "placementId": "arizona-biltmore",
         "position": [
+          -141.73015121929348,
           0,
-          0,
-          0
+          -134.779672739096
         ],
-        "heading": -0.2984988781512775,
+        "heading": 0,
         "meshes": 5,
         "triangles": 63920,
         "bounds": {
           "min": [
-            -91.72500918813148,
+            -84.62827972881496,
             -1,
-            -91.81039146479054
+            -72.52379429060966
           ],
           "max": [
-            75.00359458298921,
+            56.063061671331525,
             18.649999618530273,
-            72.94344129307227
+            58.1113642482087
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -84.6282782408463,
+            -1,
+            -72.52379472813594
+          ],
+          "max": [
+            56.06305530692109,
+            18.649999618530273,
+            58.11136055085828
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "040fe9d5-5e52-4466-b209-4311b1333362",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "cc6d35e6-e412-4add-893a-6dcc1d03e159",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "420e5fe4-a682-45fc-a6e2-e2f5a08385aa",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8ecf3977-9c83-4d32-b8b9-03d4c1bd6d7b"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8acea10c-970f-4aec-826b-083549f7e18b",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "1f35049b-b5da-4b5c-ad16-8b3139874817",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "390a1b94-b632-4687-a8da-2de6fbeb6813",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "309f529e-a762-40cf-be11-a37765409162"
         },
         "loads": [
           "molen.worldgen.structure.arizona_biltmore"
         ],
         "selectionBounds": [
-          -112.02427927104344,
-          33.52225014879288,
-          -112.02152072895657,
-          33.524549835920126
+          -112.02442722104342,
+          33.52231105241756,
+          -112.02166867895657,
+          33.524610737925414
         ],
         "terrainSamples": [
           {
@@ -178,7 +204,7 @@
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:0104ea5f634d17a00263d59b0619997046d0cca619276ffcce7a8eb27445e7a2",
+      "hash": "sha256:6571014ac792662b63caed46b535b6ae58799bb7cc7b44ccef93aa9bf1b9b134",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -188,40 +214,52 @@
         "mode": "geographic-flat-terrain",
         "placementId": "arizona-biltmore",
         "position": [
+          -141.73015121929348,
           0,
-          0,
-          0
+          -134.779672739096
         ],
-        "heading": -0.2984988781512775,
+        "heading": 0,
         "meshes": 5,
         "triangles": 63920,
         "bounds": {
           "min": [
-            -91.72500918813148,
+            -84.62827972881496,
             -1,
-            -91.81039146479054
+            -72.52379429060966
           ],
           "max": [
-            75.00359458298921,
+            56.063061671331525,
             18.649999618530273,
-            72.94344129307227
+            58.1113642482087
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -84.6282782408463,
+            -1,
+            -72.52379472813594
+          ],
+          "max": [
+            56.06305530692109,
+            18.649999618530273,
+            58.11136055085828
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "040fe9d5-5e52-4466-b209-4311b1333362",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "cc6d35e6-e412-4add-893a-6dcc1d03e159",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "420e5fe4-a682-45fc-a6e2-e2f5a08385aa",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8ecf3977-9c83-4d32-b8b9-03d4c1bd6d7b"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8acea10c-970f-4aec-826b-083549f7e18b",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "1f35049b-b5da-4b5c-ad16-8b3139874817",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "390a1b94-b632-4687-a8da-2de6fbeb6813",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "309f529e-a762-40cf-be11-a37765409162"
         },
         "loads": [
           "molen.worldgen.structure.arizona_biltmore"
         ],
         "selectionBounds": [
-          -112.02427927104344,
-          33.52225014879288,
-          -112.02152072895657,
-          33.524549835920126
+          -112.02442722104342,
+          33.52231105241756,
+          -112.02166867895657,
+          33.524610737925414
         ],
         "terrainSamples": [
           {
@@ -251,7 +289,7 @@
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:b419a135dfa6c7744d38ec79297499cc933dbc80948ce38f2cc4d8a46561c0c6",
+      "hash": "sha256:c5993a04be19b8efa94cbe825263b00622af579052493fb374abb085523a5a1b",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -261,40 +299,52 @@
         "mode": "geographic-flat-terrain",
         "placementId": "arizona-biltmore",
         "position": [
+          -141.73015121929348,
           0,
-          0,
-          0
+          -134.779672739096
         ],
-        "heading": -0.2984988781512775,
+        "heading": 0,
         "meshes": 5,
         "triangles": 63920,
         "bounds": {
           "min": [
-            -91.72500918813148,
+            -84.62827972881496,
             -1,
-            -91.81039146479054
+            -72.52379429060966
           ],
           "max": [
-            75.00359458298921,
+            56.063061671331525,
             18.649999618530273,
-            72.94344129307227
+            58.1113642482087
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -84.6282782408463,
+            -1,
+            -72.52379472813594
+          ],
+          "max": [
+            56.06305530692109,
+            18.649999618530273,
+            58.11136055085828
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "040fe9d5-5e52-4466-b209-4311b1333362",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "cc6d35e6-e412-4add-893a-6dcc1d03e159",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "420e5fe4-a682-45fc-a6e2-e2f5a08385aa",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8ecf3977-9c83-4d32-b8b9-03d4c1bd6d7b"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8acea10c-970f-4aec-826b-083549f7e18b",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "1f35049b-b5da-4b5c-ad16-8b3139874817",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "390a1b94-b632-4687-a8da-2de6fbeb6813",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "309f529e-a762-40cf-be11-a37765409162"
         },
         "loads": [
           "molen.worldgen.structure.arizona_biltmore"
         ],
         "selectionBounds": [
-          -112.02427927104344,
-          33.52225014879288,
-          -112.02152072895657,
-          33.524549835920126
+          -112.02442722104342,
+          33.52231105241756,
+          -112.02166867895657,
+          33.524610737925414
         ],
         "terrainSamples": [
           {
@@ -324,7 +374,7 @@
     },
     {
       "path": "shots/shared/front.png",
-      "hash": "sha256:22be137a9207f579fa4103399e028cafbcdc2ef82740882870992861f48e17a1",
+      "hash": "sha256:61aac32541eee0f4c3d6342219315aafee51469a25ee8a73beef76ca30d2e21b",
       "camera": {
         "name": "front",
         "position": [
@@ -343,40 +393,52 @@
         "mode": "geographic-flat-terrain",
         "placementId": "arizona-biltmore",
         "position": [
+          -141.73015121929348,
           0,
-          0,
-          0
+          -134.779672739096
         ],
-        "heading": -0.2984988781512775,
+        "heading": 0,
         "meshes": 5,
         "triangles": 63920,
         "bounds": {
           "min": [
-            -91.72500918813148,
+            -84.62827972881496,
             -1,
-            -91.81039146479054
+            -72.52379429060966
           ],
           "max": [
-            75.00359458298921,
+            56.063061671331525,
             18.649999618530273,
-            72.94344129307227
+            58.1113642482087
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -84.6282782408463,
+            -1,
+            -72.52379472813594
+          ],
+          "max": [
+            56.06305530692109,
+            18.649999618530273,
+            58.11136055085828
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "040fe9d5-5e52-4466-b209-4311b1333362",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "cc6d35e6-e412-4add-893a-6dcc1d03e159",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "420e5fe4-a682-45fc-a6e2-e2f5a08385aa",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8ecf3977-9c83-4d32-b8b9-03d4c1bd6d7b"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8acea10c-970f-4aec-826b-083549f7e18b",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "1f35049b-b5da-4b5c-ad16-8b3139874817",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "390a1b94-b632-4687-a8da-2de6fbeb6813",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "309f529e-a762-40cf-be11-a37765409162"
         },
         "loads": [
           "molen.worldgen.structure.arizona_biltmore"
         ],
         "selectionBounds": [
-          -112.02427927104344,
-          33.52225014879288,
-          -112.02152072895657,
-          33.524549835920126
+          -112.02442722104342,
+          33.52231105241756,
+          -112.02166867895657,
+          33.524610737925414
         ],
         "terrainSamples": [
           {
@@ -406,7 +468,7 @@
     },
     {
       "path": "shots/shared/back.png",
-      "hash": "sha256:3f6f81238c6cd69ab9a62a5cbd9c9f6541d7e9ee8d5cc92abae1700c978ffed0",
+      "hash": "sha256:987206c91e9e0f65176ddcbf485378f138ce7447f7c8c15a5c89ba41e3617966",
       "camera": {
         "name": "back",
         "position": [
@@ -425,40 +487,52 @@
         "mode": "geographic-flat-terrain",
         "placementId": "arizona-biltmore",
         "position": [
+          -141.73015121929348,
           0,
-          0,
-          0
+          -134.779672739096
         ],
-        "heading": -0.2984988781512775,
+        "heading": 0,
         "meshes": 5,
         "triangles": 63920,
         "bounds": {
           "min": [
-            -91.72500918813148,
+            -84.62827972881496,
             -1,
-            -91.81039146479054
+            -72.52379429060966
           ],
           "max": [
-            75.00359458298921,
+            56.063061671331525,
             18.649999618530273,
-            72.94344129307227
+            58.1113642482087
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -84.6282782408463,
+            -1,
+            -72.52379472813594
+          ],
+          "max": [
+            56.06305530692109,
+            18.649999618530273,
+            58.11136055085828
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "040fe9d5-5e52-4466-b209-4311b1333362",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "cc6d35e6-e412-4add-893a-6dcc1d03e159",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "420e5fe4-a682-45fc-a6e2-e2f5a08385aa",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8ecf3977-9c83-4d32-b8b9-03d4c1bd6d7b"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8acea10c-970f-4aec-826b-083549f7e18b",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "1f35049b-b5da-4b5c-ad16-8b3139874817",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "390a1b94-b632-4687-a8da-2de6fbeb6813",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "309f529e-a762-40cf-be11-a37765409162"
         },
         "loads": [
           "molen.worldgen.structure.arizona_biltmore"
         ],
         "selectionBounds": [
-          -112.02427927104344,
-          33.52225014879288,
-          -112.02152072895657,
-          33.524549835920126
+          -112.02442722104342,
+          33.52231105241756,
+          -112.02166867895657,
+          33.524610737925414
         ],
         "terrainSamples": [
           {
@@ -488,7 +562,7 @@
     },
     {
       "path": "shots/shared/textile-relief.png",
-      "hash": "sha256:264964e3d295c5258758869851170ca03a0010f0f9b9d0c0fcaea4d98e1797de",
+      "hash": "sha256:0d0d5396c0b95388ccd05147a7142ad460f540c47b22614566eaa2e128df0469",
       "camera": {
         "name": "textile-relief",
         "position": [
@@ -507,40 +581,52 @@
         "mode": "geographic-flat-terrain",
         "placementId": "arizona-biltmore",
         "position": [
+          -141.73015121929348,
           0,
-          0,
-          0
+          -134.779672739096
         ],
-        "heading": -0.2984988781512775,
+        "heading": 0,
         "meshes": 5,
         "triangles": 63920,
         "bounds": {
           "min": [
-            -91.72500918813148,
+            -84.62827972881496,
             -1,
-            -91.81039146479054
+            -72.52379429060966
           ],
           "max": [
-            75.00359458298921,
+            56.063061671331525,
             18.649999618530273,
-            72.94344129307227
+            58.1113642482087
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -84.6282782408463,
+            -1,
+            -72.52379472813594
+          ],
+          "max": [
+            56.06305530692109,
+            18.649999618530273,
+            58.11136055085828
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "040fe9d5-5e52-4466-b209-4311b1333362",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "cc6d35e6-e412-4add-893a-6dcc1d03e159",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "420e5fe4-a682-45fc-a6e2-e2f5a08385aa",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8ecf3977-9c83-4d32-b8b9-03d4c1bd6d7b"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8acea10c-970f-4aec-826b-083549f7e18b",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "1f35049b-b5da-4b5c-ad16-8b3139874817",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "390a1b94-b632-4687-a8da-2de6fbeb6813",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "309f529e-a762-40cf-be11-a37765409162"
         },
         "loads": [
           "molen.worldgen.structure.arizona_biltmore"
         ],
         "selectionBounds": [
-          -112.02427927104344,
-          33.52225014879288,
-          -112.02152072895657,
-          33.524549835920126
+          -112.02442722104342,
+          33.52231105241756,
+          -112.02166867895657,
+          33.524610737925414
         ],
         "terrainSamples": [
           {
@@ -570,7 +656,7 @@
     },
     {
       "path": "shots/shared/textile-profile.png",
-      "hash": "sha256:77a9b2c3b04f2cebae8ce9d1b32636ada432c51a4e584c36444c56613319e0c6",
+      "hash": "sha256:168a91d0b0aa5dee3ce5868ca58d9df07d6e6b561edc41d850fdec785b871d68",
       "camera": {
         "name": "textile-profile",
         "position": [
@@ -589,40 +675,52 @@
         "mode": "geographic-flat-terrain",
         "placementId": "arizona-biltmore",
         "position": [
+          -141.73015121929348,
           0,
-          0,
-          0
+          -134.779672739096
         ],
-        "heading": -0.2984988781512775,
+        "heading": 0,
         "meshes": 5,
         "triangles": 63920,
         "bounds": {
           "min": [
-            -91.72500918813148,
+            -84.62827972881496,
             -1,
-            -91.81039146479054
+            -72.52379429060966
           ],
           "max": [
-            75.00359458298921,
+            56.063061671331525,
             18.649999618530273,
-            72.94344129307227
+            58.1113642482087
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -84.6282782408463,
+            -1,
+            -72.52379472813594
+          ],
+          "max": [
+            56.06305530692109,
+            18.649999618530273,
+            58.11136055085828
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "040fe9d5-5e52-4466-b209-4311b1333362",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "cc6d35e6-e412-4add-893a-6dcc1d03e159",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "420e5fe4-a682-45fc-a6e2-e2f5a08385aa",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8ecf3977-9c83-4d32-b8b9-03d4c1bd6d7b"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8acea10c-970f-4aec-826b-083549f7e18b",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "1f35049b-b5da-4b5c-ad16-8b3139874817",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "390a1b94-b632-4687-a8da-2de6fbeb6813",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "309f529e-a762-40cf-be11-a37765409162"
         },
         "loads": [
           "molen.worldgen.structure.arizona_biltmore"
         ],
         "selectionBounds": [
-          -112.02427927104344,
-          33.52225014879288,
-          -112.02152072895657,
-          33.524549835920126
+          -112.02442722104342,
+          33.52231105241756,
+          -112.02166867895657,
+          33.524610737925414
         ],
         "terrainSamples": [
           {
@@ -652,7 +750,7 @@
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:1106f4f97a67ab26e3d55d1b99ab92d087c9ed2cb38c427e33e0441844f3e072",
+      "hash": "sha256:68ee68b322531f76d127f758f6d93be3a9b5f2d58524b8ff4d10418de5dd0f10",
       "camera": {
         "name": "placement",
         "placement": true
@@ -662,40 +760,52 @@
         "mode": "geographic-flat-terrain",
         "placementId": "arizona-biltmore",
         "position": [
+          -141.73015121929348,
           0,
-          0,
-          0
+          -134.779672739096
         ],
-        "heading": -0.2984988781512775,
+        "heading": 0,
         "meshes": 5,
         "triangles": 63920,
         "bounds": {
           "min": [
-            -91.72500918813148,
+            -84.62827972881496,
             -1,
-            -91.81039146479054
+            -72.52379429060966
           ],
           "max": [
-            75.00359458298921,
+            56.063061671331525,
             18.649999618530273,
-            72.94344129307227
+            58.1113642482087
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -84.6282782408463,
+            -1,
+            -72.52379472813594
+          ],
+          "max": [
+            56.06305530692109,
+            18.649999618530273,
+            58.11136055085828
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "040fe9d5-5e52-4466-b209-4311b1333362",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "cc6d35e6-e412-4add-893a-6dcc1d03e159",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "420e5fe4-a682-45fc-a6e2-e2f5a08385aa",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8ecf3977-9c83-4d32-b8b9-03d4c1bd6d7b"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "8acea10c-970f-4aec-826b-083549f7e18b",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "1f35049b-b5da-4b5c-ad16-8b3139874817",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "390a1b94-b632-4687-a8da-2de6fbeb6813",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "309f529e-a762-40cf-be11-a37765409162"
         },
         "loads": [
           "molen.worldgen.structure.arizona_biltmore"
         ],
         "selectionBounds": [
-          -112.02427927104344,
-          33.52225014879288,
-          -112.02152072895657,
-          33.524549835920126
+          -112.02442722104342,
+          33.52231105241756,
+          -112.02166867895657,
+          33.524610737925414
         ],
         "terrainSamples": [
           {

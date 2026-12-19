@@ -29,7 +29,7 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:869b823332d1aeefebda1cd71813c966163f3ddaef54e9169c11febf23df0798",
+    "captureReportHash": "sha256:ac26a63e12f970f337e4a279553b5c315334987c81b499834987d7f8e05625e1",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -45,7 +45,7 @@
       "shots/shared/roof-valley.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Actually inspected all 13 final shared-material views, including north-up placement. Seven authored groups resolve to five shared limestone, plain concrete, weathered limestone, slate and painted-metal identities; opaque glazing and oak doors use local palette colors. Pale upper masonry, darker water-contact bases, charcoal slate roofs and original simplified geometric relief. No façade photographs, copied heraldry or generated bitmap textures. Synthetic library ground intentionally exposes/hides some below-datum supports; only the independent terrain preview and numerical controls certify the bounded site contact."
+    "notes": "Actually inspected all 13 final shared-material views, including north-up placement. Seven authored groups resolve to five shared limestone, plain concrete, weathered limestone, slate and painted-metal identities; opaque glazing and oak doors use local palette colors. Pale upper masonry, darker water-contact bases, charcoal slate roofs and original simplified geometric relief. No façade photographs, copied heraldry or generated bitmap textures. Synthetic library ground intentionally exposes/hides some below-datum supports; only the independent terrain preview and numerical controls certify the bounded site contact. Recaptured 2026-12-18 after a placement change; all 13 frames inspected again, no difference in the model."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -81,7 +81,7 @@
   },
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:ea2879e23eb513a1861a1bb271e3ddd30301e41c81ebd445e3ba3d09957a7194",
+    "placementHash": "sha256:13a519721ef5e1210119d0243e3288148d6e7c3769c38bd3f63c3e22be2e06c1",
     "mapGeometryHash": "sha256:f75474b585c8144480e5351a82e36acd210d254326937d17b5b617a45909f422",
     "terrain": {
       "path": "terrain-grid.json",
@@ -110,7 +110,7 @@
         "terrainModified": false
       }
     },
-    "notes": "Signed native own-house/gallery/chapel/tower outlines and immediate terrace island only. Separate gardens, Chancellerie/orangery, south service annex and all neighbors excluded. +X west/south-west across the gallery; +Z north/north-west toward the entrance terrace. 2025 actual local aerial and seven original exterior/approach views corroborate the composition. Owner 60×6m gallery dimensions are internal room controls and did not rescale the approximately 63m exterior gallery. Original Terrarium baseline (two original PNGs and original grid/height field) is preserved but rejected: its near-flat river/terrace values would bury the arches. Before geometry, independently acquired unchanged official IGN response values resolve the river about 6.52m below the dry terrace datum of 60.84m. All 25921 values and six exact requests/responses verify; no effective native resolution or surveyed accuracy is inferred from the 2m review grid. Provider water surface is source-epoch hydrology, not riverbed or live water. Supports extend to −12m. Own native terrace paving at +0.25m clears all 546 in-island original grid nodes by at least 0.03m; original terrain remains unchanged. Actual arch crowns clear provider river surface by over four metres. This is a bounded preview; hosts using the rejected coarse ground need compatible terrain before activation. Footprint replacement disabled."
+    "notes": "Signed native own-house/gallery/chapel/tower outlines and immediate terrace island only. Separate gardens, Chancellerie/orangery, south service annex and all neighbors excluded. +X west/south-west across the gallery; +Z north/north-west toward the entrance terrace. 2025 actual local aerial and seven original exterior/approach views corroborate the composition. Owner 60×6m gallery dimensions are internal room controls and did not rescale the approximately 63m exterior gallery. Original Terrarium baseline (two original PNGs and original grid/height field) is preserved but rejected: its near-flat river/terrace values would bury the arches. Before geometry, independently acquired unchanged official IGN response values resolve the river about 6.52m below the dry terrace datum of 60.84m. All 25921 values and six exact requests/responses verify; no effective native resolution or surveyed accuracy is inferred from the 2m review grid. Provider water surface is source-epoch hydrology, not riverbed or live water. Supports extend to −12m. Own native terrace paving at +0.25m clears all 546 in-island original grid nodes by at least 0.03m; original terrain remains unchanged. Actual arch crowns clear provider river surface by over four metres. This is a bounded preview; hosts using the rejected coarse ground need compatible terrain before activation. Footprint replacement disabled. 2026-12-18 (Claude): placement change only: it now replaces the mapped building under the model. The map's building had been drawn through the model in Qualla's World. Recaptured and inspected all 13 shared frames: the model is unchanged and sits on its mapped outline as before."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -380,5 +380,16 @@
   "validation": {
     "completed": true,
     "storyAnnotation": true
-  }
+  },
+  "identicalModel": [
+    {
+      "acceptedOn": "2026-12-18",
+      "reviewedInputHash": "sha256:7673014691657ea930af772e94bf9afa385d5c876443156314d4577b534ebd65",
+      "inputHash": "sha256:4f31af384c0b41efb8734cfc11491b136703ea946998ce9b405b69731580217e",
+      "sourceHash": "sha256:f8016009915cbd47449ee98799b6f26ff910bb96b6cdafe3040f73084d3f843e",
+      "runtimeHash": "sha256:893ad99e453b40b76098ed8640ac4c8c6268519fff31d6420cc51ab502a3dd59",
+      "assets": "assets-6a7d2e66b77b8fa0",
+      "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
+    }
+  ]
 }

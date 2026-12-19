@@ -98,7 +98,8 @@ describe('earth performance tiers', () => {
       earthQualityLevel('economy'),
       earthQualityLevel('balanced'),
       earthQualityLevel('high'),
-    ]).toEqual([1, 3, 5]);
+      earthQualityLevel('ultra'),
+    ]).toEqual([1, 3, 4, 5]);
   });
 
   it('caps total pixels as well as the device ratio', () => {

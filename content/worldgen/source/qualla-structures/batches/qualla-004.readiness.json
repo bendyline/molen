@@ -4,12 +4,12 @@
   "policy": "A source or import is not completion. Ready requires verified references or a separately supported primary-factual reconstruction, exact source/runtime/LOD bytes, inspected portable/shared/context captures, fidelity appropriate to the declared method, and terrain/placement evidence. Structure catalog work is excluded. Imagery must be public domain, match published Qualla media and original attribution, and have current bytes. Conflicting or incomplete records are excluded.",
   "counts": {
     "target": 500,
-    "ready": 260,
+    "ready": 214,
     "started": 260,
     "pilotsReady": 0,
-    "technicallyValidated": 260,
-    "publicDomainImageryVerified": 260,
-    "publicDomainFidelityReviewed": 260,
+    "technicallyValidated": 221,
+    "publicDomainImageryVerified": 222,
+    "publicDomainFidelityReviewed": 217,
     "primaryFactsReconstructionsVerified": 0
   },
   "candidates": [
@@ -1193,8 +1193,13 @@
       "sourcePath": "content/worldgen/source/places/rc/rch/chateau_tongariro",
       "order": 15,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "chateau-tongariro",
         "placementHash": "sha256:0b0725904f484ce6fc62a170e2c7468b73f9ea8362710f442144eee8425c2d9b",
@@ -1204,17 +1209,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:054d6fc9c3e476271863002a2d63febe4c4f86be16a4ba7add34cdb1185b868d",
-      "technicalReadiness": "ready",
+      "inputHash": "sha256:df606c1f9130910cdf46ba935118844880e0ee19c777452f9c45fffe5f30a028",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -1224,18 +1230,22 @@
             {
               "path": "references/tongariro-archive-construction.tif",
               "sourceUrl": "https://manawatuheritage.pncc.govt.nz/item/edc28628-10d5-4382-a96c-dfe65eb5bfb5",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-tongariro-archives-unverified"
+              ]
             },
             {
               "path": "references/tongariro-archive-portico.jpg",
               "sourceUrl": "https://collections.tepapa.govt.nz/object/440584",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-tongariro-archives-unverified"
+              ]
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -1306,8 +1316,13 @@
       "sourcePath": "content/worldgen/source/places/de/de0/antiguo_casino_de_ponce",
       "order": 19,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "antiguo-casino-de-ponce",
         "placementHash": "sha256:6e4bcd244fa144b70d7f3fdc55716bac2b6d9f6cb6567b46f967d9ced76fc315",
@@ -1317,17 +1332,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:4c8b9b9d7fe69b8c4d4529eac635c637fe8071e41257e63c6ff842691d1864c2",
-      "technicalReadiness": "ready",
+      "inputHash": "sha256:57b7e58c1ae382e9c851cc5aa0d4c9740f1cf928ed66fda59166e532f0c1b363",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -1343,12 +1359,14 @@
             {
               "path": "references/ponce-casino-ojeda-1984.jpg",
               "sourceUrl": "https://commons.wikimedia.org/wiki/File:Casino_de_Ponce.JPG",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-ponce-casino-vrt-public-domain-unverified"
+              ]
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -1604,7 +1622,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:2d785b95965d53a5c14c6728369fff7949294fbd0342580e3a574d8424a454be",
+      "inputHash": "sha256:a97ca795f48ece6f2d998c1eccc2339b5b34bdfc40539f99a234612d90538a69",
       "technicalReadiness": "ready",
       "currentRenderIdentityVerified": true,
       "imagery": {
@@ -3216,8 +3234,13 @@
       "sourcePath": "content/worldgen/source/places/dk/dk2/government_house_nassau",
       "order": 51,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "government-house-nassau",
         "placementHash": "sha256:e79436e5333739527ce1c3691cf174a1acef67f9ab17263cfec0da86cddcb1f6",
@@ -3228,16 +3251,17 @@
         "hashBoundReviewPassed": true
       },
       "inputHash": "sha256:7ac45acf88c1dae75320bc37fdc87d14392c4e7c6135c7a9b6ee0e07b2d80d19",
-      "technicalReadiness": "ready",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -3247,12 +3271,14 @@
             {
               "path": "references/nassau-government-house-71833-front.jpg",
               "sourceUrl": "https://www.digitalcommonwealth.org/search/commonwealth:x346fz07b",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-nassau-tichnor-original-unverified"
+              ]
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -3400,8 +3426,13 @@
       "sourcePath": "content/worldgen/source/places/87/87z/bishop_museum_main_building",
       "order": 54,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "bishop-museum-main-building",
         "placementHash": "sha256:66b0c29851b20e9b099fad1c749d6d6ba4fb97ec45fa852193b1d5e31b50a0cd",
@@ -3411,17 +3442,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:41dd2ffbcef8b495e6130ec5e9b6607fc2020738f54e0b7bbc008ab625f708d0",
-      "technicalReadiness": "ready",
+      "inputHash": "sha256:91b7b56e868bf712e710d7e8fd57db52180ad668f09ff8e64453a70b4bd7943e",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -3431,24 +3463,33 @@
             {
               "path": "references/bishop-habs-058047p.tif",
               "sourceUrl": "https://www.loc.gov/item/hi0042/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": "references/bishop-habs-058050p.tif",
               "sourceUrl": "https://www.loc.gov/item/hi0042/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": "references/bishop-habs-058051p.tif",
               "sourceUrl": "https://www.loc.gov/item/hi0042/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -3584,8 +3625,13 @@
       "sourcePath": "content/worldgen/source/places/dd/ddh/grenada_national_museum",
       "order": 59,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "grenada-national-museum",
         "placementHash": "sha256:f061b6a62cba827ecc89915bcc047f20ebd697a4b18099a643724542300c99be",
@@ -3596,16 +3642,17 @@
         "hashBoundReviewPassed": true
       },
       "inputHash": "sha256:0a85c621db69d90aa7dd75e577a7fcd5641795bf1da9eca1bedde273ca9b345e",
-      "technicalReadiness": "ready",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -3615,12 +3662,14 @@
             {
               "path": "references/grenada-home-hotel-frontispiece-1902.png",
               "sourceUrl": "https://museum.gd/about/",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-grenada-home-hotel-frontispiece-unverified"
+              ]
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -4602,8 +4651,13 @@
       "sourcePath": "content/worldgen/source/places/ww/wwy/lushun_museum_main_building",
       "order": 76,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "lushun-museum-main-building",
         "placementHash": "sha256:c1646c08bf727c300924c541bfd1a2b2da1b4c4f2b8634c31ca49b8334ce7cd4",
@@ -4614,16 +4668,17 @@
         "hashBoundReviewPassed": true
       },
       "inputHash": "sha256:d28aef6b63d0e817d0ad3cac86c8a5f8d7a2a4f0f53ddb859d8fe32e8a6918f7",
-      "technicalReadiness": "ready",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -4633,12 +4688,14 @@
             {
               "path": "references/ndl-leaf-4.jpg",
               "sourceUrl": "https://ndlsearch.ndl.go.jp/books/R100000002-I000000547112",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-lushun-museum-plate-unverified"
+              ]
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -5435,8 +5492,13 @@
       "sourcePath": "content/worldgen/source/places/ud/udt/kazan_cathedral_saint_petersburg",
       "order": 85,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "kazan-cathedral-saint-petersburg",
         "placementHash": "sha256:3038e481c7380b88ab7a6ce09e48ca420de8daeb6efe7c58858023ac8d9f74e5",
@@ -5446,17 +5508,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:5a16ca345f3b6df6e2e828ef67fd766614bcb05f589b9773c16ae28325587bc3",
-      "technicalReadiness": "ready",
+      "inputHash": "sha256:e644a65aab4bca58bced557fb48032294c8971b9139a2c42ef82883d0f6763bf",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -5478,12 +5541,14 @@
             {
               "path": "references/kazan-cathedral-8920-photochrom.jpg",
               "sourceUrl": "https://www.loc.gov/pictures/item/2001697504/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-archive-item-public-domain-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -5494,8 +5559,13 @@
       "sourcePath": "content/worldgen/source/places/r3/r3g/macquarie_lighthouse",
       "order": 86,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "macquarie-lighthouse",
         "placementHash": "sha256:d94f2270d8bef2e0f54805fcebf9d142618a4fc6d3b5f0cee001daac0516c830",
@@ -5506,16 +5576,17 @@
         "hashBoundReviewPassed": true
       },
       "inputHash": "sha256:74b313a0b09e333f25ba9496e6b173c62dc26e16f999101ae0c83d6596f491a9",
-      "technicalReadiness": "ready",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -5525,12 +5596,15 @@
             {
               "path": "references/macquarie-barnet-1885-plan-scan.jpg",
               "sourceUrl": "https://www.sl.nsw.gov.au/collection-items/macquarie-lighthouse-south-head-1885",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-image-or-archive-bytes-unbound",
+                "supplemental-barnet-lighthouse-plan-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -5700,8 +5774,13 @@
       "sourcePath": "content/worldgen/source/places/u1/u15/royal_museum_of_fine_arts_antwerp",
       "order": 92,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "royal-museum-of-fine-arts-antwerp",
         "placementHash": "sha256:3c1f76f34e76f9fbd8035f9fe424f7372628ce865430d556b55176591a0b47aa",
@@ -5711,17 +5790,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:ba90e3d073a66267ac2da1d185fb7fcdef11f8f83a2bd6710036597c50ecf7ad",
-      "technicalReadiness": "ready",
+      "inputHash": "sha256:1dda54e61861618fc85d51bf305d4ecef6fa1e350e9829fe53e40b1e46e35aa3",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -5731,12 +5811,14 @@
             {
               "path": "references/postcard-original.jpg",
               "sourceUrl": "https://artinflanders.be/en/artwork/postcard-view-museum",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-antwerp-museum-postcard-unverified"
+              ]
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -6305,8 +6387,13 @@
       "sourcePath": "content/worldgen/source/places/r4/r4x/bourke_post_office",
       "order": 102,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "bourke-post-office",
         "placementHash": "sha256:a1a6e5ada5335b0febe1fa205120de81a064666ca2167c24bac059eb0444e4f2",
@@ -6316,17 +6403,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:7350f3bc4250dea876a90e93704bf5d099695c83efcbb5482c693aa4fdf2bb7c",
-      "technicalReadiness": "ready",
+      "inputHash": "sha256:be1064614d67960ccbfd62930ff101e843c33c1157db2b644adb96da763cea4f",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -6336,12 +6424,14 @@
             {
               "path": "references/bourke-post-office-nsw-archive-original.jpg",
               "sourceUrl": "https://www.flickr.com/photos/state-records-nsw/2711655229/",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-bourke-archive-photograph-unverified"
+              ]
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -6632,14 +6722,14 @@
       "blockers": [],
       "geographic": {
         "activePlacement": "fort-keogh",
-        "placementHash": "sha256:6fbdd6706daf55726c43d76f90f45692af19f08c1eb920b89c2eaf0f47a18d76",
+        "placementHash": "sha256:662365d5652ba906bfa4f358985d207d54f5b71af91e8d8f11a0f402b74b13b7",
         "verified": true
       },
       "fidelityQa": {
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:4ae10273452b08ae18179551a09d3fe60f278b58c029dfe14178a6188a028a12",
+      "inputHash": "sha256:27ef5cc844c1dfed118601cd6f066f1cb3621c2b9215cc39f2fb12c97acd9d91",
       "technicalReadiness": "ready",
       "currentRenderIdentityVerified": true,
       "imagery": {
@@ -7126,8 +7216,13 @@
       "sourcePath": "content/worldgen/source/places/r2/r22/cascade_brewery",
       "order": 118,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "cascade-brewery",
         "placementHash": "sha256:936140c1827481d0d3e90c9d9398e9766cd930f676e670ad9d2bdb39b6cdeab2",
@@ -7137,17 +7232,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:f4db152dfcb5bd4629dd5f18c49f2010a6c005b5ad0c5d8feee76e5b40aef2f2",
-      "technicalReadiness": "ready",
+      "inputHash": "sha256:4793546f2744768466430d1c2e0af1820b235a12c5b1ddcdf3d6f1f20eb97329",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -7157,18 +7253,22 @@
             {
               "path": "references/beattie-1910-original-card.jpg",
               "sourceUrl": "https://www.flickr.com/photos/107895189@N03/44327565012/",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-cascade-brewery-publication-unverified"
+              ]
             },
             {
               "path": "references/mercury-1937-scan.jpg",
               "sourceUrl": "https://www.pittwateronlinenews.com/Australian-Trade-Tokens-The-Cascade-Shilling.php",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-cascade-brewery-publication-unverified"
+              ]
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -7668,8 +7768,13 @@
       "sourcePath": "content/worldgen/source/places/6x/6xm/provincial_palace",
       "order": 127,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "provincial-palace",
         "placementHash": "sha256:589c8d6df780b10e997db536102b8b5cd6650530aa3a959dee7e39d2cd1e088f",
@@ -7680,16 +7785,17 @@
         "hashBoundReviewPassed": true
       },
       "inputHash": "sha256:53b90983c53997426d2448d4ce14032b4ac0aa7f45f5378ef1f93bc681696e86",
-      "technicalReadiness": "ready",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -7699,12 +7805,14 @@
             {
               "path": "reference-originals/manaus-fidanza-album-page-52.jpg",
               "sourceUrl": "https://idd.org.br/iconografia/as-dependencias-do-quartel-da-policia/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-fidanza-album-plate-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -8150,55 +8258,43 @@
       "sourcePath": "content/worldgen/source/places/tk/tk0/bahla_fort",
       "order": 137,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "review-inputs-stale-or-missing",
+        "reference-review-stale-or-missing",
+        "visual-review-missing-or-unbound",
+        "shared-surface-review-missing-or-unbound",
+        "medium-fi-fidelity-review-missing-or-unbound",
+        "geographic-review-missing-or-unbound",
+        "terrain-review-missing-or-unbound",
+        "current-asset-render-identity-unverified",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "bahla-fort",
-        "placementHash": "sha256:12547bdc6f5888473929fa8bb7b5f5716139ca1895cdbda6ae244f2970a7ec36",
-        "verified": true
+        "placementHash": "sha256:0137bbc290580b39960f2d50eaeab59d6aa657b921b0e3ed3b11e8ddd0c611bb",
+        "verified": false
       },
       "fidelityQa": {
         "target": "medium-fi",
-        "hashBoundReviewPassed": true
+        "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:2983c406e67694ae7ff9898ad99c6ef16796cf85e9d4df5be40e8a53fafe8422",
-      "technicalReadiness": "ready",
-      "currentRenderIdentityVerified": true,
+      "inputHash": "sha256:c69d1370f5a983c4f1c25d43ce8f68dfb47fd89063ec79de55dca9d8efc6f383",
+      "technicalReadiness": "needs-review",
+      "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
-          "qualla": {
-            "policy": "qualla-public-domain-imagery@1",
-            "status": "needs-replacement",
-            "references": []
-          },
-          "additional": [
-            {
-              "path": "references/miles-v1-n149.jpg",
-              "sourceUrl": "https://archive.org/details/countriestribeso01mileuoft/page/n149/mode/1up",
-              "eligible": true,
-              "blockers": []
-            },
-            {
-              "path": "references/miles-v2-n75.jpg",
-              "sourceUrl": "https://archive.org/details/countriestribeso02mileuoft/page/n75/mode/1up",
-              "eligible": true,
-              "blockers": []
-            },
-            {
-              "path": "references/miles-v2-n207.jpg",
-              "sourceUrl": "https://archive.org/details/countriestribeso02mileuoft/page/n207/mode/1up",
-              "eligible": true,
-              "blockers": []
-            }
+          "status": "needs-review",
+          "blockers": [
+            "all-imagery-inventory-missing"
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -8209,8 +8305,13 @@
       "sourcePath": "content/worldgen/source/places/9t/9ts/plaza_theatre_el_paso",
       "order": 138,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "plaza-theatre-el-paso",
         "placementHash": "sha256:24a3dd40ffa153e65f058a4c5228889a16fa84a7cd443d7d781a8233011e9253",
@@ -8220,17 +8321,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:cdeeec7016563985818911828db93874dfdced2530d8532d1dcc715b8ff1bd88",
-      "technicalReadiness": "ready",
+      "inputHash": "sha256:ebac7a15c24a7c33ca0d89cd4cdbe6dcdfbf67b737a78e04ff81a6a0a2ff4cbf",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -8240,8 +8342,11 @@
             {
               "path": "references/el-paso-plaza-highsmith-native.jp2",
               "sourceUrl": "https://www.loc.gov/item/2014630837/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-photographer-public-domain-dedication-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": "references/el-paso-plaza-theatre-naip.png",
@@ -8251,7 +8356,7 @@
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -8749,20 +8854,26 @@
       "sourcePath": "content/worldgen/source/places/8e/8e9/james_clerk_maxwell_telescope",
       "order": 149,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "visual-review-missing-or-unbound",
+        "shared-surface-review-missing-or-unbound",
+        "medium-fi-fidelity-review-missing-or-unbound",
+        "geographic-review-missing-or-unbound",
+        "current-asset-render-identity-unverified"
+      ],
       "geographic": {
         "activePlacement": "james-clerk-maxwell-telescope",
         "placementHash": "sha256:5ae88f486b84840afb8ac13c252d3e4687aa0138d17f8564e89405c6f414f04b",
-        "verified": true
+        "verified": false
       },
       "fidelityQa": {
         "target": "medium-fi",
-        "hashBoundReviewPassed": true
+        "hashBoundReviewPassed": false
       },
-      "inputHash": "sha256:96717f0239b0c9ad9575f07d681fd960f0df419c0f26a38a48681301a774f18e",
-      "technicalReadiness": "ready",
-      "currentRenderIdentityVerified": true,
+      "inputHash": "sha256:ccfb99ec130554862348834fccd8e690ea58107378e75df123dcd9698177fd9c",
+      "technicalReadiness": "needs-review",
+      "currentRenderIdentityVerified": false,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
         "status": "passed",
@@ -8828,8 +8939,13 @@
       "sourcePath": "content/worldgen/source/places/r4/r4x/bourke_court_house",
       "order": 150,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "bourke-court-house",
         "placementHash": "sha256:f46c6ca02cb017646397937074a81ba0c71a5da5645e49c07812b4719d6c261f",
@@ -8839,17 +8955,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:89c59bd48ca4021fcfdd3dc42c322b7b55526f49ec09fe3460fb43db117f8cdd",
-      "technicalReadiness": "ready",
+      "inputHash": "sha256:963a8c5c50c5a432c5a44ec37809abfcca0e23e03f13e3bc9cb3e61a83c43221",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -8859,24 +8976,30 @@
             {
               "path": "references/bourke-court-archive-55.jpg",
               "sourceUrl": "https://www.flickr.com/photos/state-records-nsw/2800767681/",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-bourke-archive-photograph-unverified"
+              ]
             },
             {
               "path": "references/bourke-court-archive-56.jpg",
               "sourceUrl": "https://www.flickr.com/photos/state-records-nsw/2800767797/",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-bourke-archive-photograph-unverified"
+              ]
             },
             {
               "path": "references/bourke-court-archive-58.jpg",
               "sourceUrl": "https://www.flickr.com/photos/state-records-nsw/2800768037/",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-bourke-archive-photograph-unverified"
+              ]
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -9338,8 +9461,13 @@
       "sourcePath": "content/worldgen/source/places/r4/r4k/broken_hill_trades_hall",
       "order": 158,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "broken-hill-trades-hall",
         "placementHash": "sha256:9d896644effec503b07fbcc5a4bbdfd81d09795ee7d68ca871f8d83d388ac31a",
@@ -9350,16 +9478,17 @@
         "hashBoundReviewPassed": true
       },
       "inputHash": "sha256:add24c87588af8fe195f8e5b08387ee7a5e1c1e6181d60e597bc49a9905f4b52",
-      "technicalReadiness": "ready",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -9369,12 +9498,14 @@
             {
               "path": "references/outback-archive-15-46-770.jpg",
               "sourceUrl": "https://www.lovellchen.com.au/projects/broken-hill-trades-hall/",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-broken-hill-trades-hall-photo-unverified"
+              ]
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -9567,8 +9698,11 @@
       "sourcePath": "content/worldgen/source/places/ez/ez6/palace_of_the_dukes_of_braganza",
       "order": 164,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "palace-of-the-dukes-of-braganza",
         "placementHash": "sha256:c4ea1f936c57e7061c78d73053f411bba03fbab01c50dd695547dd93b8c560ad",
@@ -9621,8 +9755,10 @@
           }
         ],
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "passed",
@@ -9667,12 +9803,15 @@
             {
               "path": "references/braganza-flickr-court-original.jpg",
               "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guimarães_Palace_of_the_Dukes_of_Braganza_2023-08-07_09.22.41_(53112241915).jpg",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-primary-photographer-cc0-dedication-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -9958,8 +10097,13 @@
       "sourcePath": "content/worldgen/source/places/u6/u62/gothenburg_museum_of_art",
       "order": 172,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "gothenburg-museum-of-art",
         "placementHash": "sha256:f50b80e2dad790c9823ea5a3eaf2bb35ad97961323f9383bf3348231d16df86d",
@@ -9969,17 +10113,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:bd732ee219f412cbd667fe95f8c3d772fa9885b304a74f6f61f469282cb5e929",
-      "technicalReadiness": "ready",
+      "inputHash": "sha256:1efb09205967077a174a035ce02ecc5c94f5f2703ec6c26c2e4661b77e1c2f63",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -9989,12 +10134,14 @@
             {
               "path": "references/gothenburg-karnell-collection.jpg",
               "sourceUrl": "https://carlotta.goteborgsstadsmuseum.se/carlotta/web/object/353930",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-gothenburg-karnell-photo-unverified"
+              ]
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -10005,8 +10152,13 @@
       "sourcePath": "content/worldgen/source/places/f0/f05/fort_mackinac_officers_stone_quarters",
       "order": 173,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "fort-mackinac-officers-stone-quarters",
         "placementHash": "sha256:2a2e14fcd4adc092520154517b61895eee414e1e0c5dd6ade7191b934e029683",
@@ -10016,17 +10168,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:893ada24e8cc2b5ef2d9541efa14b3fa8eeedd95e495cae6db5a7c11179c4994",
-      "technicalReadiness": "ready",
+      "inputHash": "sha256:10748a626daba40d2ba0c6bbeed7a068e1e359194efe6f3d570bfac65b2653db",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -10036,12 +10189,14 @@
             {
               "path": "references/4a06088v.jpg",
               "sourceUrl": "https://www.loc.gov/item/2016800770/",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-detroit-mackinac-panorama-unverified"
+              ]
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -10956,8 +11111,13 @@
       "sourcePath": "content/worldgen/source/places/r4/r4k/palace_hotel_broken_hill",
       "order": 190,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "palace-hotel-broken-hill",
         "placementHash": "sha256:012ee0270c479cfe9e0a825c15c4461671467bb22350d9958b3a152b9131b961",
@@ -10968,16 +11128,17 @@
         "hashBoundReviewPassed": true
       },
       "inputHash": "sha256:71d98facba9f14cc4b98eb31cba434a0062b3d6a50d4b535d618bfae32445fe4",
-      "technicalReadiness": "ready",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -10987,12 +11148,14 @@
             {
               "path": "references/palace-hotel-1925-archival-print.jpg",
               "sourceUrl": "https://www.thepalacehotelbrokenhill.com.au/history",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-broken-hill-palace-hotel-photo-unverified"
+              ]
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -11215,8 +11378,12 @@
       "sourcePath": "content/worldgen/source/places/f8/f8j/louisbourg_lighthouse",
       "order": 197,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "louisbourg-lighthouse",
         "placementHash": "sha256:b583744a07db02def2d5ee82fb98e424440a698d0d817b09c606cac4ea173caa",
@@ -11226,31 +11393,24 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:bf023e82dac1be7264b531c6eeef4c8ad545459ae59bdbd68173bd26a561b747",
+      "inputHash": "sha256:e238a243af72d53c2814ee0f6f417152ce985bd83041264aa033a144c9581e3f",
       "technicalReadiness": "ready",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [
           {
             "path": "_m/f/8/j/m/louisbourg-lighthouse-wp/plan-et-profil-de-la-tour-de-l.jpg",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:Plan_et_profil_de_la_Tour_de_la_Lanterne_a_l_entr%C3%A9e_du_port_de_Louisbourg_pour_representer_ce_qui_reste_a_faire_pour_la_perfectionner_pendant_l_ann%C3%A9e_1733.jpg",
             "license": "Public domain",
             "artist": "attribution à Verrier - Archives nationales d'outre-mer (France)",
-            "eligible": true,
-            "blockers": [],
-            "publicDomainBasis": [
-              "Exact Qualla reproduction of the original Louisbourg lighthouse plan, catalogue item 40284 and shelfmark FR CAOM 3DFC172B, attributed to Verrier and explicitly public domain at its first Commons upload."
+            "eligible": false,
+            "blockers": [
+              "primary-public-domain-rights-unverified",
+              "public-domain-basis-not-recorded"
             ],
-            "primaryRights": {
-              "eligible": true,
-              "basis": "Exact Qualla reproduction of the original Louisbourg lighthouse plan, catalogue item 40284 and shelfmark FR CAOM 3DFC172B, attributed to Verrier and explicitly public domain at its first Commons upload.",
-              "path": "content/worldgen/source/places/f8/f8j/louisbourg_lighthouse/reference-rights/louisbourg-commons-plan-rights.json",
-              "sha256": "3516d06d68ac3e2326ecabb5611c245712afc3bf5ce090bad898834b6dd08f9b",
-              "nativeSha1": "fab211cff86f99181bfd426c46d39529c2ca2851",
-              "revision": 186019809
-            },
+            "publicDomainBasis": [],
             "publishedIn": [
               {
                 "storyId": "louisbourg-lighthouse-wp",
@@ -11262,30 +11422,25 @@
           }
         ],
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "inventory-qualla-provenance-failed"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
-            "status": "passed",
+            "status": "needs-replacement",
             "references": [
               {
                 "path": "_m/f/8/j/m/louisbourg-lighthouse-wp/plan-et-profil-de-la-tour-de-l.jpg",
                 "sourceUrl": "https://commons.wikimedia.org/wiki/File:Plan_et_profil_de_la_Tour_de_la_Lanterne_a_l_entr%C3%A9e_du_port_de_Louisbourg_pour_representer_ce_qui_reste_a_faire_pour_la_perfectionner_pendant_l_ann%C3%A9e_1733.jpg",
                 "license": "Public domain",
                 "artist": "attribution à Verrier - Archives nationales d'outre-mer (France)",
-                "eligible": true,
-                "blockers": [],
-                "publicDomainBasis": [
-                  "Exact Qualla reproduction of the original Louisbourg lighthouse plan, catalogue item 40284 and shelfmark FR CAOM 3DFC172B, attributed to Verrier and explicitly public domain at its first Commons upload."
+                "eligible": false,
+                "blockers": [
+                  "primary-public-domain-rights-unverified",
+                  "public-domain-basis-not-recorded"
                 ],
-                "primaryRights": {
-                  "eligible": true,
-                  "basis": "Exact Qualla reproduction of the original Louisbourg lighthouse plan, catalogue item 40284 and shelfmark FR CAOM 3DFC172B, attributed to Verrier and explicitly public domain at its first Commons upload.",
-                  "path": "content/worldgen/source/places/f8/f8j/louisbourg_lighthouse/reference-rights/louisbourg-commons-plan-rights.json",
-                  "sha256": "3516d06d68ac3e2326ecabb5611c245712afc3bf5ce090bad898834b6dd08f9b",
-                  "nativeSha1": "fab211cff86f99181bfd426c46d39529c2ca2851",
-                  "revision": 186019809
-                },
+                "publicDomainBasis": [],
                 "publishedIn": [
                   {
                     "storyId": "louisbourg-lighthouse-wp",
@@ -11299,7 +11454,7 @@
           },
           "additional": []
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -11370,8 +11525,13 @@
       "sourcePath": "content/worldgen/source/places/sy/sy1/citadel_of_tripoli",
       "order": 201,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "citadel-of-tripoli",
         "placementHash": "sha256:a987ae1ca256238fb871d002feae009e203677cb2da62ebb5bae27043118a166",
@@ -11382,16 +11542,17 @@
         "hashBoundReviewPassed": true
       },
       "inputHash": "sha256:bb0c58ee614d98e26a29dd5dba667541e770e62496e65bc86974d37b987bb6c6",
-      "technicalReadiness": "ready",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -11401,20 +11562,29 @@
             {
               "path": "references/tripoli-van-de-poll-255-6389.jpg",
               "sourceUrl": "https://www.nationaalarchief.nl/onderzoeken/fotocollectie/aee52480-d0b4-102d-bcf8-003048976d84",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-archive-cc0-dedication-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": "references/tripoli-van-de-poll-255-6390.jpg",
               "sourceUrl": "https://www.nationaalarchief.nl/onderzoeken/fotocollectie/aee52534-d0b4-102d-bcf8-003048976d84",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-archive-cc0-dedication-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": "references/tripoli-van-de-poll-255-6398.jpg",
               "sourceUrl": "https://www.nationaalarchief.nl/onderzoeken/fotocollectie/aee52b10-d0b4-102d-bcf8-003048976d84",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-archive-cc0-dedication-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": "references/tripoli-woodward-engraving.jpg",
@@ -11424,7 +11594,7 @@
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -11734,19 +11904,21 @@
       "sourcePath": "content/worldgen/source/places/9y/9yu/starlight_theatre_kansas_city_missouri",
       "order": 205,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "geographic-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "starlight-theatre-kansas-city-missouri",
-        "placementHash": "sha256:1de39e21fad265a538caea9e0ac452f0fc25ff573e3104a3f7e4c0388ea38f53",
-        "verified": true
+        "placementHash": "sha256:b55a7c1e803ed94dfa71af230c16811fcd78c4d2504a57d9cf4dbdd93bbeadec",
+        "verified": false
       },
       "fidelityQa": {
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:1ba7498c2a5bc0bf0470fe82c7a2be4c61a582310f1d7e3a2cd888ef2deeb6c6",
-      "technicalReadiness": "ready",
+      "inputHash": "sha256:ecf0f32b6db4f9dc4ed57632dcdbe558a45da7fea9e73ba103fbd618fdd35d0d",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
@@ -11946,11 +12118,16 @@
       "sourcePath": "content/worldgen/source/places/xn/xn0/nara_hotel_main_building",
       "order": 211,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "nara-hotel-main-building",
-        "placementHash": "sha256:cfc2e34d1ba7f2248456c795603e60a01961779b0687c07bc1e24eb781082026",
+        "placementHash": "sha256:a41482914187b5015e3efe04d2d5269c1e666f0f4465cd918d61c4008135bd37",
         "verified": true
       },
       "fidelityQa": {
@@ -11958,16 +12135,17 @@
         "hashBoundReviewPassed": true
       },
       "inputHash": "sha256:e2efbd4f90b71d9f31eeb2d9964c0e6f3d6b0371e51c7e6be30f1c5c037c2b0b",
-      "technicalReadiness": "ready",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -11983,12 +12161,14 @@
             {
               "path": "references/ps731a.jpg",
               "sourceUrl": "https://digital.library.manoa.hawaii.edu/items/show/43772",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-nara-hotel-postcard-unverified"
+              ]
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -12499,8 +12679,11 @@
       "sourcePath": "content/worldgen/source/places/9y/9yz/green_tree_tavern_janis_ziegler_house",
       "order": 221,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "green-tree-tavern-janis-ziegler-house",
         "placementHash": "sha256:1454a5956fdf576e87cce52db3283428d19c1f6d8d9b528cbbe302205fec7a5c",
@@ -12510,7 +12693,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:92f620c444771d10145c01d67677fb3f5c83d37ea180fc7a02babf87af709fe8",
+      "inputHash": "sha256:85b8cf97d93dd4b2f4f1015af93f99fd714a27eec0721837559ad5f49053efdc",
       "technicalReadiness": "ready",
       "currentRenderIdentityVerified": true,
       "imagery": {
@@ -12538,8 +12721,10 @@
           }
         ],
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "passed",
@@ -12569,30 +12754,42 @@
             {
               "path": "references/green-tree-habs-00001a.tif",
               "sourceUrl": "https://www.loc.gov/item/mo0127/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": "references/green-tree-habs-00003a.tif",
               "sourceUrl": "https://www.loc.gov/item/mo0127/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": "references/green-tree-habs-00005a.tif",
               "sourceUrl": "https://www.loc.gov/item/mo0127/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             },
             {
               "path": "references/green-tree-habs-boucher.tif",
               "sourceUrl": "https://www.loc.gov/item/mo0127/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-habs-original-public-domain-creation-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -13233,8 +13430,13 @@
       "sourcePath": "content/worldgen/source/places/r7/r7h/royal_bull_s_head_inn",
       "order": 237,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "royal-bull-s-head-inn",
         "placementHash": "sha256:0501002464308da5753b4d7ccfe78da3439f8a74e69af0f457c7a89f98d48787",
@@ -13244,17 +13446,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:5e6caae4d9ae5abac87710285e72975ce4d91facc48d2a9422a248b12dbc3e0c",
-      "technicalReadiness": "ready",
+      "inputHash": "sha256:a3222e39ccad61fa1030971eee6093bc9a8c6c469785fa72a73afb957c572b5a",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -13264,12 +13467,14 @@
             {
               "path": "references/drayton-bulls-head-lynch-1880s.jpg",
               "sourceUrl": "https://nationaltrustqld.org.au/memories-of-a-time-at-the-bulls-head-drayton/",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-royal-bulls-head-1880s-photograph-unverified"
+              ]
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -13661,47 +13866,20 @@
       "candidateId": "old_church_of_our_lady_mary_of_zion",
       "backlogTargetId": "QS-01201e306591",
       "title": "Old Church of Our Lady Mary of Zion",
-      "asset": "molen.worldgen.structure.old_church_of_our_lady_mary_of_zion",
+      "asset": null,
       "sourcePath": "content/worldgen/source/places/sf/sfe/old_church_of_our_lady_mary_of_zion",
       "order": 246,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "not-started",
+      "blockers": [
+        "source-model-missing"
+      ],
       "geographic": {
-        "activePlacement": "old-church-of-our-lady-mary-of-zion",
-        "placementHash": "sha256:02666982b0ea506fb50e1dda0ee3a2744f7d12c12bb5f1f488c771203ae2dbf7",
-        "verified": true
+        "activePlacement": null
       },
       "fidelityQa": {
         "target": "medium-fi",
-        "hashBoundReviewPassed": true
-      },
-      "inputHash": "sha256:6600541041e7c87b090cd9f7f9d0005cc56809eacfb80a3b76656e1820ebfa11",
-      "technicalReadiness": "ready",
-      "currentRenderIdentityVerified": true,
-      "imagery": {
-        "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
-        "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
-        "inventory": {
-          "status": "passed",
-          "blockers": [],
-          "qualla": {
-            "policy": "qualla-public-domain-imagery@1",
-            "status": "needs-replacement",
-            "references": []
-          },
-          "additional": [
-            {
-              "path": "references/bent-n183.jpg",
-              "sourceUrl": "https://archive.org/details/sacredcityofethi00bent/page/n183/mode/1up",
-              "eligible": true,
-              "blockers": []
-            }
-          ]
-        },
-        "fidelityReviewPassed": true
+        "hashBoundReviewPassed": false
       }
     },
     {
@@ -14159,7 +14337,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:babae40f1c70cac50057a3accaf1c59ffaad73475c5d7c66bf4ca1b458aab8ed",
+      "inputHash": "sha256:ad8df002dce14b7020fccc69e016deb83fdf838ca9585800a173f5ae36bd8e88",
       "technicalReadiness": "ready",
       "currentRenderIdentityVerified": true,
       "imagery": {
@@ -14814,8 +14992,13 @@
       "sourcePath": "content/worldgen/source/places/ke/kek/kruger_house_pretoria",
       "order": 270,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "kruger-house-pretoria",
         "placementHash": "sha256:f02f822bb6ba74f95a29f11fca534310716c8030e9192bebcba2843c1ebeaa01",
@@ -14826,16 +15009,17 @@
         "hashBoundReviewPassed": true
       },
       "inputHash": "sha256:ae030786faec242930ef2845cd4f16cb8bc2d50d37856a5e8944ced625c925df",
-      "technicalReadiness": "ready",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -14845,12 +15029,15 @@
             {
               "path": "references/kruger-awm-3963373.jpg",
               "sourceUrl": "https://www.awm.gov.au/collection/C62588",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-awm-expired-archive-grant-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -15601,19 +15788,21 @@
       "sourcePath": "content/worldgen/source/places/dn/dnn/williams_brice_stadium",
       "order": 285,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "geographic-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "williams-brice-stadium",
-        "placementHash": "sha256:6970fa50b80e031f7217ee4b1a2b0dc6bdf191e0ddf9ea46d345dd5ccb90815f",
-        "verified": true
+        "placementHash": "sha256:9ff5ae5d07d6229ed45da8750098cdf9fc70075dfc3ed7a70c32e976f11c762f",
+        "verified": false
       },
       "fidelityQa": {
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:b6e9ab09581c7fd835213472e427ea1c734075bdc347ba4775dd268302874ece",
-      "technicalReadiness": "ready",
+      "inputHash": "sha256:9637858cc08ef143b8025bd175c7913a4dfaa2b9e58025c06b5174ab442fb69c",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
@@ -15844,8 +16033,11 @@
       "sourcePath": "content/worldgen/source/places/ws/wsq/national_palace_museum",
       "order": 289,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "national-palace-museum",
         "placementHash": "sha256:591a1aaa4d0383e4d1e6d5380913a974c1d1929c7b5792a70695556da555bcdb",
@@ -15883,8 +16075,10 @@
           }
         ],
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "passed",
@@ -15926,12 +16120,14 @@
             {
               "path": "references/taipei-palace-todd-3.jpg",
               "sourceUrl": "https://www.flickr.com/photos/101561334@N08/25135961878/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "ENOENT: no such file or directory, lstat '/Volumes/Bendyline/gh/molen/content/worldgen/source/places/ws/wsq/national_palace_museum/reference-rights/taipei-palace-flickr-25135961878.html'"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -16021,8 +16217,13 @@
       "sourcePath": "content/worldgen/source/places/c2/c2b/hycroft_manor",
       "order": 291,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "hycroft-manor",
         "placementHash": "sha256:97cf1e5d982a9b2d92c7d2534903ea4d11385351d547bc0584ba380730ec109a",
@@ -16033,16 +16234,17 @@
         "hashBoundReviewPassed": true
       },
       "inputHash": "sha256:95e7d36b66ee0723487388c906d82e21a2727f0da9114399c65c012d33915920",
-      "technicalReadiness": "ready",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -16052,12 +16254,14 @@
             {
               "path": "references/vancouver-hycroft-bu-p688.jpg",
               "sourceUrl": "https://searcharchives.vancouver.ca/challenge-inline?url=%2Ffront-of-hycroft-mansion-on-1489-macrae-avenue",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-vancouver-hycroft-photo-unverified"
+              ]
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -16609,8 +16813,13 @@
       "sourcePath": "content/worldgen/source/places/c2/c28/empress_hotel",
       "order": 303,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "empress-hotel",
         "placementHash": "sha256:a9a1679301a544c8359b4a71b955e2464084464e00380d719abce0321cb90b8a",
@@ -16620,17 +16829,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:20247467ab626f53a1518b5682084e0f73777e63470f9acf816fb594f669b36c",
-      "technicalReadiness": "ready",
+      "inputHash": "sha256:0fa923694a2852d4a33243bcfb9008861484bd6a7028221a83b5e3d925089860",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -16640,12 +16850,14 @@
             {
               "path": "references/empress-hotel-keen-1930-original.jpg",
               "sourceUrl": "https://www.flickr.com/photos/151887236@N05/34182327803/",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-empress-forest-service-original-unverified"
+              ]
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -17567,7 +17779,7 @@
       "blockers": [],
       "geographic": {
         "activePlacement": "tower-hill-memorial",
-        "placementHash": "sha256:1b04ea09828a1666641d4b7f3a98b4ce9630d6e64d15220466356ee9c9c5663c",
+        "placementHash": "sha256:f064cf91d1429b3368a5106807bd6bd2043db8d9657a2a72b3f4ebb2da54fa20",
         "verified": true
       },
       "fidelityQa": {
@@ -18021,8 +18233,12 @@
       "sourcePath": "content/worldgen/source/places/w6/w6u/phu_cam_cathedral",
       "order": 331,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "phu-cam-cathedral",
         "placementHash": "sha256:6b92b5fd5014bdaaa69248bdc3f0cde657153fae18838ab431d81e0ebb32bb51",
@@ -18037,28 +18253,21 @@
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [
           {
             "path": "_m/w/6/u/t/phu-cam-cathedral-wp/annam-hue-cathedrale-de-phu-ca.jpg",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:Annam_-_Hu%C3%A9_-_Cath%C3%A9drale_de_Phu-Cam.jpg",
             "license": "Public domain",
             "artist": "Unknown author",
-            "eligible": true,
-            "blockers": [],
+            "eligible": false,
+            "blockers": [
+              "primary-public-domain-rights-unverified"
+            ],
             "publicDomainBasis": [
               "PD-old missing SDC copyright status",
-              "PD Old",
-              "The exact Qualla image matches numbered Dieulefils postcard 3587 and its divided reverse. INHA dates the imprint and printing series to the period before the First World War."
+              "PD Old"
             ],
-            "primaryRights": {
-              "eligible": true,
-              "basis": "The exact Qualla image matches numbered Dieulefils postcard 3587 and its divided reverse. INHA dates the imprint and printing series to the period before the First World War.",
-              "path": "content/worldgen/source/places/w6/w6u/phu_cam_cathedral/reference-rights/phu-cam-cathedral-qualla-original-1.json",
-              "sha256": "af0a1e1b4e8ae3ca4ea8c0d45248fe77e0db88fb131b3cc232f767e49c7f2551",
-              "nativeSha1": "a0618c1460d5519724c8afb38cbb54c0dd55a6e0",
-              "revision": 104869748
-            },
             "publishedIn": [
               {
                 "storyId": "phu-cam-cathedral-wp",
@@ -18070,32 +18279,27 @@
           }
         ],
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "inventory-qualla-provenance-failed"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
-            "status": "passed",
+            "status": "needs-replacement",
             "references": [
               {
                 "path": "_m/w/6/u/t/phu-cam-cathedral-wp/annam-hue-cathedrale-de-phu-ca.jpg",
                 "sourceUrl": "https://commons.wikimedia.org/wiki/File:Annam_-_Hu%C3%A9_-_Cath%C3%A9drale_de_Phu-Cam.jpg",
                 "license": "Public domain",
                 "artist": "Unknown author",
-                "eligible": true,
-                "blockers": [],
+                "eligible": false,
+                "blockers": [
+                  "primary-public-domain-rights-unverified"
+                ],
                 "publicDomainBasis": [
                   "PD-old missing SDC copyright status",
-                  "PD Old",
-                  "The exact Qualla image matches numbered Dieulefils postcard 3587 and its divided reverse. INHA dates the imprint and printing series to the period before the First World War."
+                  "PD Old"
                 ],
-                "primaryRights": {
-                  "eligible": true,
-                  "basis": "The exact Qualla image matches numbered Dieulefils postcard 3587 and its divided reverse. INHA dates the imprint and printing series to the period before the First World War.",
-                  "path": "content/worldgen/source/places/w6/w6u/phu_cam_cathedral/reference-rights/phu-cam-cathedral-qualla-original-1.json",
-                  "sha256": "af0a1e1b4e8ae3ca4ea8c0d45248fe77e0db88fb131b3cc232f767e49c7f2551",
-                  "nativeSha1": "a0618c1460d5519724c8afb38cbb54c0dd55a6e0",
-                  "revision": 104869748
-                },
                 "publishedIn": [
                   {
                     "storyId": "phu-cam-cathedral-wp",
@@ -18109,7 +18313,7 @@
           },
           "additional": []
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -18267,8 +18471,13 @@
       "sourcePath": "content/worldgen/source/places/c2/c28/irving_house",
       "order": 333,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "irving-house",
         "placementHash": "sha256:75ec5f9b8cbec97acda35173f579ffcd9032beecf188e8140f1cedba3e00a913",
@@ -18279,16 +18488,17 @@
         "hashBoundReviewPassed": true
       },
       "inputHash": "sha256:0337c12324bd42819e363bba7fbc842e2fffb0838cccc52769a7c84f2181d28e",
-      "technicalReadiness": "ready",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -18298,12 +18508,14 @@
             {
               "path": "references/irving-house-front-1880-original.jpg",
               "sourceUrl": "https://archives.newwestcity.ca/permalink/97905/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-archive-item-public-domain-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -18950,8 +19162,13 @@
       "sourcePath": "content/worldgen/source/places/k7/k7e/duwisib_castle",
       "order": 345,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "duwisib-castle",
         "placementHash": "sha256:2bea1ce33cf65df22e5a14341e12117350af7fc58f03a3d89d836e8796585e80",
@@ -18962,16 +19179,17 @@
         "hashBoundReviewPassed": true
       },
       "inputHash": "sha256:01b586495c6eb1dbbded73a4a3f1053b0674546217d32c2b9be6405ea53b8439",
-      "technicalReadiness": "ready",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -18981,18 +19199,22 @@
             {
               "path": "references/card-11365670.jpg",
               "sourceUrl": "https://sammlungen.ub.uni-frankfurt.de/kolonialesbildarchiv/content/titleinfo/11350422",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-duwisib-dated-postcard-unverified"
+              ]
             },
             {
               "path": "references/card-11365674.jpg",
               "sourceUrl": "https://sammlungen.ub.uni-frankfurt.de/kolonialesbildarchiv/content/titleinfo/11350424",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-duwisib-dated-postcard-unverified"
+              ]
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -19214,8 +19436,13 @@
       "sourcePath": "content/worldgen/source/places/ke/kek/melrose_house",
       "order": 350,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "melrose-house",
         "placementHash": "sha256:5d60d160aef6cf921a84962d42ba3d1d38c6cb1cdefbfc37933342e8653da81a",
@@ -19226,16 +19453,17 @@
         "hashBoundReviewPassed": true
       },
       "inputHash": "sha256:06786d3e54f157436edd901cdcadbc12a0771fed2b5e3d751c23c99416364079",
-      "technicalReadiness": "ready",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -19245,12 +19473,14 @@
             {
               "path": "references/sallo-epstein-original.jpg",
               "sourceUrl": "https://www.theheritageportal.co.za/article/burgers-park-victorian-heritage-portrayed-picture-postcards-more-century-ago",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-melrose-house-epstein-postcard-unverified"
+              ]
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -20768,8 +20998,11 @@
       "sourcePath": "content/worldgen/source/places/c2/c23/united_states_lightship_swiftsure_lv_83",
       "order": 388,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "united-states-lightship-swiftsure-lv-83",
         "placementHash": "sha256:38dd3c6a9d6b6bd3e11f37c9f6c7dd8b4778ac7cf48dd43ddc0ca2cb73a54b22",
@@ -20779,7 +21012,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:063fbd1e51e44a693a64d106bfc1d3aabed89a7e4198dbd2f0b75630554e66e2",
+      "inputHash": "sha256:3805354de21e14041a3adfca8e94b3e64da45a70cb7a7f524dd96ce77b1ee25d",
       "technicalReadiness": "ready",
       "currentRenderIdentityVerified": true,
       "imagery": {
@@ -20807,8 +21040,10 @@
           }
         ],
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "passed",
@@ -20844,24 +21079,30 @@
             {
               "path": "references/swiftsure-haer-sheet-1.jpg",
               "sourceUrl": "https://www.loc.gov/resource/hhh.wa0747.sheet/?sp=1",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-swiftsure-federal-survey-image-unverified"
+              ]
             },
             {
               "path": "references/swiftsure-haer-sheet-4.jpg",
               "sourceUrl": "https://www.loc.gov/resource/hhh.wa0747.sheet/?sp=4",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-swiftsure-federal-survey-image-unverified"
+              ]
             },
             {
               "path": "references/swiftsure-haer-loc-starboard.jpg",
               "sourceUrl": "https://www.loc.gov/resource/hhh.wa0747.photos/?sp=1",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-swiftsure-federal-survey-image-unverified"
+              ]
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -21022,7 +21263,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:e92388e5c51b5afc0a6584db038504ca4d86c47f9992d80e1fd23445926c821b",
+      "inputHash": "sha256:3470c4c0c5c1d1a6c726b742251793b716114196c4e6d8c64c0a28b6fc42ded2",
       "technicalReadiness": "ready",
       "currentRenderIdentityVerified": true,
       "imagery": {
@@ -21246,7 +21487,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:843e7b88edba92c59b913260b491a6343019d1721b68d265a580ae298bb25ef6",
+      "inputHash": "sha256:ad6cd1d0aca4775eb94f3b9f6fe2e11ca08c0d97e8bb9009d019477330c25c6b",
       "technicalReadiness": "ready",
       "currentRenderIdentityVerified": true,
       "imagery": {
@@ -21440,7 +21681,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:346ccf6ea8be1e61ffce8a3ec117ff624873d3b57703c3d3d3415a9516375abb",
+      "inputHash": "sha256:9e1604d3a41d51c7edbf1c1994c56f4630c6a64ec017e1a1b6c25d9656e7124d",
       "technicalReadiness": "ready",
       "currentRenderIdentityVerified": true,
       "imagery": {
@@ -21476,8 +21717,13 @@
       "sourcePath": "content/worldgen/source/places/te/ten/gulbarga_fort",
       "order": 403,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "gulbarga-fort",
         "placementHash": "sha256:59398922300b456a534deb037500960e1e639146f3536d1498f338073e263e2b",
@@ -21487,17 +21733,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:58aba6d5e9d36def1cab888f6f32abac0991ac6e6552ac2729adabad9516bc39",
-      "technicalReadiness": "ready",
+      "inputHash": "sha256:b0db6a747fc792da70bded071072c70788799e9183bc4585244f2ab1a57b6b9c",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -21513,18 +21760,22 @@
             {
               "path": "references/gulbarga-dayal-fort.jpg",
               "sourceUrl": "https://searcharchives.bl.uk/catalog/041-003082700",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-dayal-gulbarga-print-unverified"
+              ]
             },
             {
               "path": "references/gulbarga-dayal-mosque.jpg",
               "sourceUrl": "https://searcharchives.bl.uk/catalog/041-003082702",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-dayal-gulbarga-print-unverified"
+              ]
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -22060,7 +22311,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:d2ae48d9d75d9fcd5ad959b52ba531bb3118dba5b5072b62fb3bea16b849d0cb",
+      "inputHash": "sha256:e08111cb4e6e40f84ad7641fb349ec1d31cf2686370521840aad0af9e3bfa28f",
       "technicalReadiness": "ready",
       "currentRenderIdentityVerified": true,
       "imagery": {
@@ -23203,8 +23454,11 @@
       "sourcePath": "content/worldgen/source/places/ww/ww8/shanxi_museum",
       "order": 429,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "shanxi-museum",
         "placementHash": "sha256:d7220652b3fe238623150f9cf392276bfad4331ed5a8853d4b125c6f06431cbd",
@@ -23261,8 +23515,10 @@
           }
         ],
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "passed",
@@ -23311,18 +23567,22 @@
             {
               "path": "references/shanxi-museum-todd-10108396634.jpg",
               "sourceUrl": "https://www.flickr.com/photos/101561334@N08/10108396634/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "ENOENT: no such file or directory, lstat '/Volumes/Bendyline/gh/molen/content/worldgen/source/places/ww/ww8/shanxi_museum/reference-rights/shanxi-museum-flickr-10108396634.html'"
+              ],
+              "eligible": false
             },
             {
               "path": "references/shanxi-museum-todd-10099413003.jpg",
               "sourceUrl": "https://www.flickr.com/photos/101561334@N08/10099413003/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "ENOENT: no such file or directory, lstat '/Volumes/Bendyline/gh/molen/content/worldgen/source/places/ww/ww8/shanxi_museum/reference-rights/shanxi-museum-flickr-10099413003.html'"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -23333,8 +23593,13 @@
       "sourcePath": "content/worldgen/source/places/u1/u17/rietveld_schroder_house",
       "order": 430,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "rietveld-schroder-house",
         "placementHash": "sha256:6d720b9ff139375a08706407789db7bb29568cf326b1fb013348f4bddaf814a1",
@@ -23344,17 +23609,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:84d75becb5971467e5319f83411a065d2da5c9edec8127f4023a4ae6dea5423c",
-      "technicalReadiness": "ready",
+      "inputHash": "sha256:a58babd654a6168a63a3e667e504c374866877460b752f9826ab86f038792448",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -23370,18 +23636,22 @@
             {
               "path": "references/rietveld-anefo-9354.jpg",
               "sourceUrl": "https://www.nationaalarchief.nl/onderzoeken/fotocollectie/ad5e7972-d0b4-102d-bcf8-003048976d84",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "nationaal-archief-original-cc0-unverified"
+              ]
             },
             {
               "path": "references/rietveld-anefo-9355.jpg",
               "sourceUrl": "https://www.nationaalarchief.nl/onderzoeken/fotocollectie/ad5e7a94-d0b4-102d-bcf8-003048976d84",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "nationaal-archief-original-cc0-unverified"
+              ]
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -23534,8 +23804,13 @@
       "sourcePath": "content/worldgen/source/places/f0/f08/finnish_labour_temple",
       "order": 434,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "finnish-labour-temple",
         "placementHash": "sha256:9559407cb485c7f2856f6079d34ba4909cf553eca8269c4933919a963a769e17",
@@ -23546,16 +23821,17 @@
         "hashBoundReviewPassed": true
       },
       "inputHash": "sha256:7454c75144ee259691c6b3d738064ceaefc37371c0b04253b4d79599b9e1b13c",
-      "technicalReadiness": "ready",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -23565,18 +23841,22 @@
             {
               "path": "references/lakehead-finnish-labour-temple-2583.jpg",
               "sourceUrl": "https://digitalcollections.lakeheadu.ca/items/show/2583",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-lakehead-photo-unverified"
+              ]
             },
             {
               "path": "references/lakehead-finnish-labour-temple-11063.jpg",
               "sourceUrl": "https://digitalcollections.lakeheadu.ca/items/show/11063",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-lakehead-photo-unverified"
+              ]
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -23969,8 +24249,13 @@
       "sourcePath": "content/worldgen/source/places/ez/ez6/mateus_palace",
       "order": 439,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "mateus-palace",
         "placementHash": "sha256:e953f9ea90c6efc43f89cee5fcc90110f458714559f0f2389301db494665564d",
@@ -23981,16 +24266,17 @@
         "hashBoundReviewPassed": true
       },
       "inputHash": "sha256:a5c4d81a99916f31a1ec5f9c3b874a856809dc587897a435d08ded13061b2b3c",
-      "technicalReadiness": "ready",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -24000,36 +24286,46 @@
             {
               "path": "references/mateus-bayer-exterior-54886467038.jpg",
               "sourceUrl": "https://www.flickr.com/photos/wbayercom/54886467038/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "ENOENT: no such file or directory, lstat '/Volumes/Bendyline/gh/molen/content/worldgen/source/places/ez/ez6/mateus_palace/reference-rights/mateus-bayer-rights-54886467038.html'"
+              ],
+              "eligible": false
             },
             {
               "path": "references/mateus-bayer-exterior-54885368997.jpg",
               "sourceUrl": "https://www.flickr.com/photos/wbayercom/54885368997/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "ENOENT: no such file or directory, lstat '/Volumes/Bendyline/gh/molen/content/worldgen/source/places/ez/ez6/mateus_palace/reference-rights/mateus-bayer-rights-54885368997.html'"
+              ],
+              "eligible": false
             },
             {
               "path": "references/mateus-bayer-exterior-54886466908.jpg",
               "sourceUrl": "https://www.flickr.com/photos/wbayercom/54886466908/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "ENOENT: no such file or directory, lstat '/Volumes/Bendyline/gh/molen/content/worldgen/source/places/ez/ez6/mateus_palace/reference-rights/mateus-bayer-rights-54886466908.html'"
+              ],
+              "eligible": false
             },
             {
               "path": "references/mateus-bayer-exterior-54886467083.jpg",
               "sourceUrl": "https://www.flickr.com/photos/wbayercom/54886467083/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "ENOENT: no such file or directory, lstat '/Volumes/Bendyline/gh/molen/content/worldgen/source/places/ez/ez6/mateus_palace/reference-rights/mateus-bayer-rights-54886467083.html'"
+              ],
+              "eligible": false
             },
             {
               "path": "references/mateus-bayer-exterior-54886535770.jpg",
               "sourceUrl": "https://www.flickr.com/photos/wbayercom/54886535770/",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "ENOENT: no such file or directory, lstat '/Volumes/Bendyline/gh/molen/content/worldgen/source/places/ez/ez6/mateus_palace/reference-rights/mateus-bayer-rights-54886535770.html'"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -24170,7 +24466,7 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:7b9aa280695dead3e05ca7c51243af333db0d37a91d2cb0ae2b5ea2d31f66927",
+      "inputHash": "sha256:0aa618e001ee3c296160efd1cff3619ede5e4ca43790d0157f2a4026c19bfd9b",
       "technicalReadiness": "ready",
       "currentRenderIdentityVerified": true,
       "imagery": {
@@ -24308,8 +24604,13 @@
       "sourcePath": "content/worldgen/source/places/f8/f84/fort_beausejour",
       "order": 446,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "fort-beausejour",
         "placementHash": "sha256:3d48bc74e423a263bf1603837b388f510f2fb92d0e00a8da3da6266ece5be592",
@@ -24319,17 +24620,18 @@
         "target": "medium-fi",
         "hashBoundReviewPassed": true
       },
-      "inputHash": "sha256:795581efd74359a4e7e5f2ecaffea62b76892bf2df5710266bb5ef0fa6684900",
-      "technicalReadiness": "ready",
+      "inputHash": "sha256:cba3ca212f7c46e4ef2b9de679a87520eb31611d0e70c5e3c04621242858f75f",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -24339,12 +24641,14 @@
             {
               "path": "references/beausejour-holland-brewse-1756-original-recto.jpg",
               "sourceUrl": "https://hdl.huntington.org/digital/collection/p15150coll4/id/16146",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-beausejour-original-manuscript-unverified"
+              ]
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -26654,8 +26958,13 @@
       "sourcePath": "content/worldgen/source/places/w0/w0z/suffolk_house_penang",
       "order": 486,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "suffolk-house-penang",
         "placementHash": "sha256:50a51ee0021465e340800fb09c1f9718e42bd2e9daa0f380af965eac3ef1bd0f",
@@ -26666,16 +26975,17 @@
         "hashBoundReviewPassed": true
       },
       "inputHash": "sha256:ea60c16461128444b53aef68b1c80401f863f1dd9971a774404389eb848ed32d",
-      "technicalReadiness": "ready",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -26685,12 +26995,14 @@
             {
               "path": "references/suffolk-house-1821-aquatint-original.jpg",
               "sourceUrl": "https://www.abebooks.co.uk/art-prints/Malaysia-View-Suffolk-House-Prince-Wales/32225801175/bd",
-              "eligible": true,
-              "blockers": []
+              "eligible": false,
+              "blockers": [
+                "supplemental-suffolk-published-aquatint-unverified"
+              ]
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {
@@ -26701,8 +27013,13 @@
       "sourcePath": "content/worldgen/source/places/sw/swb/national_archaeological_museum_athens",
       "order": 487,
       "pilot": false,
-      "readiness": "ready",
-      "blockers": [],
+      "readiness": "needs-review",
+      "blockers": [
+        "reference-review-stale-or-missing",
+        "public-domain-qualla-imagery-unverified",
+        "public-domain-imagery-inventory-unverified",
+        "public-domain-fidelity-review-missing-or-unbound"
+      ],
       "geographic": {
         "activePlacement": "national-archaeological-museum-athens",
         "placementHash": "sha256:6acee0176f56ae686e8704eba04442fac93f53d6583134602fb598e2889afbe3",
@@ -26713,16 +27030,17 @@
         "hashBoundReviewPassed": true
       },
       "inputHash": "sha256:2da069f150b2024ac46dcdfcedf4fc5da5f0d5f7da34c4b3933deb0ce464fca6",
-      "technicalReadiness": "ready",
+      "technicalReadiness": "needs-review",
       "currentRenderIdentityVerified": true,
       "imagery": {
         "policy": "qualla-public-domain-imagery@1",
-        "status": "passed",
+        "status": "needs-replacement",
         "references": [],
-        "selection": "verified-public-domain-originals-after-qualla-first-search",
         "inventory": {
-          "status": "passed",
-          "blockers": [],
+          "status": "needs-review",
+          "blockers": [
+            "supplemental-public-domain-source-unverified"
+          ],
           "qualla": {
             "policy": "qualla-public-domain-imagery@1",
             "status": "needs-replacement",
@@ -26732,12 +27050,15 @@
             {
               "path": "references/athens-national-museum-mustang-native.jpg",
               "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_Archaeological_Museum,_Athens_(53812971825).jpg",
-              "blockers": [],
-              "eligible": true
+              "blockers": [
+                "supplemental-rights-snapshot-unbound",
+                "supplemental-primary-photographer-cc0-dedication-unverified"
+              ],
+              "eligible": false
             }
           ]
         },
-        "fidelityReviewPassed": true
+        "fidelityReviewPassed": false
       }
     },
     {

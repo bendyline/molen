@@ -60,6 +60,16 @@ export interface AdaptiveQualitySample {
    * the level causes: a slow network strains every level alike, and stepping down would not help.
    */
   strained?: boolean;
+  /**
+   * What the next level up is expected to cost, as multiples of this level's measured CPU and GPU
+   * frame work. Given, a step up is predicted rather than probed: it needs both measurements
+   * (without GPU timing there is nothing to multiply, and the level holds), and each, multiplied,
+   * must fit the share of the target `upgradeWorkFraction` names. For a level far dearer than the
+   * one below it, where a probe that fails is the whole view built up and taken down again, and
+   * where this level's own work says little: 14 of 16.7 ms counts as headroom for a level that
+   * would take 25.
+   */
+  upgradeCost?: { cpu: number; gpu: number };
 }
 
 export type AdaptiveQualityReason =
@@ -140,6 +150,7 @@ export class AdaptiveQualityController {
   private cpuSamples = 0;
   private gpuTotalMs = 0;
   private gpuSamples = 0;
+  private upgradeCost: { cpu: number; gpu: number } | undefined;
   private memoryTotal = 0;
   private memorySamples = 0;
   private previousPause = false;
@@ -209,6 +220,7 @@ export class AdaptiveQualityController {
     this.loading ||= sample.loading === true;
     this.settling ||= sample.settling === true;
     this.strained ||= sample.strained === true;
+    this.upgradeCost = sample.upgradeCost;
     if (Number.isFinite(sample.cpuFrameMs) && (sample.cpuFrameMs ?? 0) > 0) {
       this.cpuTotalMs += sample.cpuFrameMs ?? 0;
       this.cpuSamples++;
@@ -278,18 +290,26 @@ export class AdaptiveQualityController {
     // GPU results often arrive for only a subset of frames. Averaging with unsampled CPU-only
     // frames would hide GPU saturation and authorize an unsafe detail upgrade.
     const gpuWork = this.gpuSamples > 0 ? this.gpuTotalMs / this.gpuSamples : 0;
-    const work = Math.max(this.cpuSamples > 0 ? this.cpuTotalMs / this.cpuSamples : 0, gpuWork);
+    const cpuWork = this.cpuSamples > 0 ? this.cpuTotalMs / this.cpuSamples : 0;
+    const work = Math.max(cpuWork, gpuWork);
     const measured = this.cpuSamples > 0 || this.gpuSamples > 0;
     const measuredBoth = this.cpuSamples > 0 && this.gpuSamples > 0;
     const loading = this.loading;
     const settling = this.settling;
     const strained = this.strained;
+    const cost = this.upgradeCost;
     this.resetWindow();
     const overloaded =
       mean > this.targetFrameMs * 1.18 ||
       (this.p90FrameMs > this.targetFrameMs * 1.5 && this.slowFrameRatio >= 0.25);
     // RAF cadence is refresh-limited, so sustained on-target frames authorize a cautious probe.
     // Real CPU/GPU work, when supplied, must also have margin; submission time is not GPU time.
+    const upgradeWork =
+      cost === undefined
+        ? work
+        : measuredBoth
+          ? Math.max(cpuWork * cost.cpu, gpuWork * cost.gpu)
+          : Number.POSITIVE_INFINITY;
     const headroom =
       !settling &&
       (!loading || measuredBoth) &&
@@ -297,7 +317,7 @@ export class AdaptiveQualityController {
       memory < 0.85 &&
       mean <= this.targetFrameMs * 1.05 &&
       this.p90FrameMs <= this.targetFrameMs * 1.15 &&
-      work < this.targetFrameMs * this.upgradeWorkFraction;
+      upgradeWork < this.targetFrameMs * this.upgradeWorkFraction;
     // Streaming work (uploads, shader builds, worker results) runs outside the measured frame.
     // When the host measures its frame work and that work fits, slow frames during loading are
     // the loading itself; lower detail would only restart streaming and prolong them.
@@ -365,6 +385,7 @@ export class AdaptiveQualityController {
     this.loading = false;
     this.settling = false;
     this.strained = false;
+    this.upgradeCost = undefined;
     this.cpuTotalMs = 0;
     this.cpuSamples = 0;
     this.gpuTotalMs = 0;

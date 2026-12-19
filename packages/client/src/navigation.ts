@@ -114,5 +114,6 @@ export {
   WALK_WATER_HYSTERESIS,
   WalkController,
   type WalkInput,
+  type WalkPlaceOptions,
   type WalkWater,
 } from './navigation/walk-controller';

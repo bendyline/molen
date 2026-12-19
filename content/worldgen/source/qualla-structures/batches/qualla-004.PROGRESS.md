@@ -1,8 +1,8 @@
 # Qualla compat — local 500 — completion progress
 
-**260 / 500 completed.** 260 models started; 240 not started.
+**214 / 500 completed.** 260 models started; 240 not started.
 
-260 models retain their technical validation; 260 reference sets currently meet the public-domain Qualla imagery policy. Source replacements need renewed visual review before completion.
+221 models retain their technical validation; 222 reference sets currently meet the public-domain Qualla imagery policy. Source replacements need renewed visual review before completion.
 
 Finish each model using Qualla photographs, current renders and story synchronization in the same authoring pass. Every structure catalog candidate and collection member remains assigned to the other device.
 
@@ -24,11 +24,11 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 12 | [Nanyue King Museum](https://qualla.com/nanyue-king-museum/) | Complete | All required evidence current |
 | 13 | [Anholt Castle](https://qualla.com/anholt-castle/) | Complete | All required evidence current |
 | 14 | [Belmont Abbey, North Carolina](https://qualla.com/belmont-abbey-north-carolina/) | Complete | All required evidence current |
-| 15 | [Chateau Tongariro](https://qualla.com/chateau-tongariro/) | Complete | All required evidence current |
+| 15 | [Chateau Tongariro](https://qualla.com/chateau-tongariro/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 16 | [Argentino Hotel](https://qualla.com/argentino-hotel/) | Not started | source-model-missing |
 | 17 | [Rudkhan Castle](https://qualla.com/rudkhan-castle/) | Not started | source-model-missing |
 | 18 | [Armed Forces Museum (Ghana)](https://qualla.com/armed-forces-museum-ghana/) | Not started | source-model-missing |
-| 19 | [Antiguo Casino de Ponce](https://qualla.com/antiguo-casino-de-ponce/) | Complete | All required evidence current |
+| 19 | [Antiguo Casino de Ponce](https://qualla.com/antiguo-casino-de-ponce/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 20 | [St John's Cathedral (Hong Kong)](https://qualla.com/st-john-s-cathedral-hong-kong/) | Complete | All required evidence current |
 | 21 | [Bottle & Glass Inn, Dudley](https://qualla.com/black-country-living-museum/) | Complete | All required evidence current |
 | 22 | [Fort Fisher](https://qualla.com/fort-fisher/) | Complete | All required evidence current |
@@ -60,15 +60,15 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 48 | [Tacumbú prison](https://qualla.com/tacumbu-prison/) | Not started | source-model-missing |
 | 49 | [Turkmenistan Tower](https://qualla.com/turkmenistan-tower/) | Not started | source-model-missing |
 | 50 | [Roman Theatre at Palmyra](https://qualla.com/roman-theatre-at-palmyra/) | Not started | source-model-missing |
-| 51 | [Government House, Nassau](https://qualla.com/government-house-nassau/) | Complete | All required evidence current |
+| 51 | [Government House, Nassau](https://qualla.com/government-house-nassau/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 52 | [Chiune Sugihara Memorial Hall](https://qualla.com/chiune-sugihara-memorial-hall/) | Complete | All required evidence current |
 | 53 | [Heraklion Archaeological Museum](https://qualla.com/heraklion-archaeological-museum/) | Not started | source-model-missing |
-| 54 | [Bishop Museum Main Building](https://qualla.com/bishop-museum/) | Complete | All required evidence current |
+| 54 | [Bishop Museum Main Building](https://qualla.com/bishop-museum/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 55 | [Bedourie Pisé House](https://qualla.com/bedourie-pise-house/) | Not started | source-model-missing |
 | 56 | [New Jerusalem Theater](https://qualla.com/new-jerusalem-theater/) | Not started | source-model-missing |
 | 57 | [Aundha Nagnath Temple](https://qualla.com/aundha-nagnath-temple/) | Complete | All required evidence current |
 | 58 | [State House, Lusaka](https://qualla.com/state-house-lusaka/) | Not started | source-model-missing |
-| 59 | [Grenada National Museum](https://qualla.com/grenada-national-museum/) | Complete | All required evidence current |
+| 59 | [Grenada National Museum](https://qualla.com/grenada-national-museum/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 60 | [Kasugayama Castle](https://qualla.com/kasugayama-castle/) | Complete | All required evidence current |
 | 61 | [Moreton House, Bideford](https://qualla.com/moreton-house-bideford/) | Complete | All required evidence current |
 | 62 | [Fort Hays](https://qualla.com/fort-hays/) | Complete | All required evidence current |
@@ -85,7 +85,7 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 73 | [Karachi Port Trust Building](https://qualla.com/karachi-port-trust-building/) | Not started | source-model-missing |
 | 74 | [Abbey of Our Lady of Atlas](https://qualla.com/abbey-of-our-lady-of-atlas/) | Complete | All required evidence current |
 | 75 | [Alto Vista Chapel](https://qualla.com/alto-vista-chapel/) | Complete | All required evidence current |
-| 76 | [Lüshun Museum Main Building](https://qualla.com/lushun-museum/) | Complete | All required evidence current |
+| 76 | [Lüshun Museum Main Building](https://qualla.com/lushun-museum/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 77 | [Mecklenburg Castle](https://qualla.com/mecklenburg-castle/) | Complete | All required evidence current |
 | 78 | [Memorial Stadium (Clemson)](https://qualla.com/memorial-stadium-clemson/) | Complete | All required evidence current |
 | 79 | [La Boite Theatre Building](https://qualla.com/la-boite-theatre-building/) | Not started | source-model-missing |
@@ -94,14 +94,14 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 82 | [Babylon Fortress](https://qualla.com/babylon-fortress/) | Complete | All required evidence current |
 | 83 | [Fort Frederik](https://qualla.com/fort-frederik/) | Complete | All required evidence current |
 | 84 | [Oda Castle](https://qualla.com/oda-castle/) | Complete | All required evidence current |
-| 85 | [Kazan Cathedral, Saint Petersburg](https://qualla.com/kazan-cathedral-saint-petersburg/) | Complete | All required evidence current |
-| 86 | [Macquarie Lighthouse](https://qualla.com/macquarie-lighthouse/) | Complete | All required evidence current |
+| 85 | [Kazan Cathedral, Saint Petersburg](https://qualla.com/kazan-cathedral-saint-petersburg/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
+| 86 | [Macquarie Lighthouse](https://qualla.com/macquarie-lighthouse/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 87 | [Cagigal Observatory](https://qualla.com/cagigal-observatory/) | Not started | source-model-missing |
 | 88 | [Bazaar of Arak](https://qualla.com/bazaar-of-arak/) | Not started | source-model-missing |
 | 89 | [Basrah Museum](https://qualla.com/basrah-museum/) | Not started | source-model-missing |
 | 90 | [Drax Hall Estate](https://qualla.com/drax-hall-estate/) | Not started | source-model-missing |
 | 91 | [Kaohsiung Mosque](https://qualla.com/kaohsiung-mosque/) | Complete | All required evidence current |
-| 92 | [Royal Museum of Fine Arts Antwerp](https://qualla.com/royal-museum-of-fine-arts-antwerp/) | Complete | All required evidence current |
+| 92 | [Royal Museum of Fine Arts Antwerp](https://qualla.com/royal-museum-of-fine-arts-antwerp/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 93 | [Lapham–Patterson House](https://qualla.com/lapham-patterson-house/) | Complete | All required evidence current |
 | 94 | [Boulia Stone House](https://qualla.com/boulia-stone-house/) | Not started | source-model-missing |
 | 95 | [Extremely Large Telescope](https://qualla.com/extremely-large-telescope/) | Not started | source-model-missing |
@@ -111,7 +111,7 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 99 | [Shenzhen Museum](https://qualla.com/shenzhen-museum/) | Complete | All required evidence current |
 | 100 | [Haddon Hall](https://qualla.com/haddon-hall/) | Complete | All required evidence current |
 | 101 | [Cincinnati Art Museum](https://qualla.com/cincinnati-art-museum/) | Complete | All required evidence current |
-| 102 | [Bourke Post Office](https://qualla.com/bourke-post-office/) | Complete | All required evidence current |
+| 102 | [Bourke Post Office](https://qualla.com/bourke-post-office/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 103 | [Hacienda Nápoles](https://qualla.com/hacienda-napoles/) | Not started | source-model-missing |
 | 104 | [Qirqqiz Fortress](https://qualla.com/qirqqiz-fortress/) | Not started | source-model-missing |
 | 105 | [Soubré Hydroelectric Power Station](https://qualla.com/soubre-hydroelectric-power-station/) | Not started | source-model-missing |
@@ -127,7 +127,7 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 115 | [HSBC Building, Hong Kong](https://qualla.com/hsbc-building-hong-kong/) | Not started | source-model-missing |
 | 116 | [Royal National Theatre](https://qualla.com/royal-national-theatre/) | Complete | All required evidence current |
 | 117 | [Kentucky State Capitol](https://qualla.com/kentucky-state-capitol/) | Complete | All required evidence current |
-| 118 | [Cascade Brewery](https://qualla.com/cascade-brewery/) | Complete | All required evidence current |
+| 118 | [Cascade Brewery](https://qualla.com/cascade-brewery/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 119 | [Casino Central](https://qualla.com/casino-central/) | Not started | source-model-missing |
 | 120 | [Mary Museum](https://qualla.com/mary-museum/) | Not started | source-model-missing |
 | 121 | [Bayrampaşa Prison](https://qualla.com/bayrampasa-prison/) | Not started | source-model-missing |
@@ -136,7 +136,7 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 124 | [Church of the Acheiropoietos](https://qualla.com/church-of-the-acheiropoietos/) | Complete | All required evidence current |
 | 125 | [Plaza Theatre (Palm Springs, California)](https://qualla.com/plaza-theatre-palm-springs-california/) | Complete | All required evidence current |
 | 126 | [Casino Post Office](https://qualla.com/casino-post-office/) | Not started | source-model-missing |
-| 127 | [Provincial Palace](https://qualla.com/provincial-palace/) | Complete | All required evidence current |
+| 127 | [Provincial Palace](https://qualla.com/provincial-palace/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 128 | [Lady Dufferin Hospital](https://qualla.com/lady-dufferin-hospital/) | Not started | source-model-missing |
 | 129 | [Saint Neophytos Enkleistra](https://qualla.com/agios-neophytos-monastery/) | Complete | All required evidence current |
 | 130 | [Morgan Lewis Sugar Mill](https://qualla.com/morgan-lewis-sugar-mill/) | Not started | source-model-missing |
@@ -146,8 +146,8 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 134 | [Fort Dundas](https://qualla.com/fort-dundas/) | Complete | All required evidence current |
 | 135 | [Cerro Tololo Inter-American Observatory](https://qualla.com/cerro-tololo-inter-american-observatory/) | Not started | source-model-missing |
 | 136 | [Barabati fort](https://qualla.com/barabati-fort/) | Not started | source-model-missing |
-| 137 | [Bahla Fort](https://qualla.com/bahla-fort/) | Complete | All required evidence current |
-| 138 | [Plaza Theatre (El Paso)](https://qualla.com/plaza-theatre-el-paso/) | Complete | All required evidence current |
+| 137 | [Bahla Fort](https://qualla.com/bahla-fort/) | In review | review-inputs-stale-or-missing; reference-review-stale-or-missing; visual-review-missing-or-unbound; shared-surface-review-missing-or-unbound; medium-fi-fidelity-review-missing-or-unbound; geographic-review-missing-or-unbound; terrain-review-missing-or-unbound; current-asset-render-identity-unverified; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
+| 138 | [Plaza Theatre (El Paso)](https://qualla.com/plaza-theatre-el-paso/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 139 | [Shiroishi Castle](https://qualla.com/shiroishi-castle/) | Complete | All required evidence current |
 | 140 | [Burns Cottage](https://qualla.com/burns-cottage/) | Complete | All required evidence current |
 | 141 | [Daniel Boone Hotel (Charleston, West Virginia)](https://qualla.com/daniel-boone-hotel-charleston-west-virginia/) | Complete | All required evidence current |
@@ -158,8 +158,8 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 146 | [National Art Gallery of the Bahamas](https://qualla.com/national-art-gallery-of-the-bahamas/) | Not started | source-model-missing |
 | 147 | [Tang Chung Ling Ancestral Hall](https://qualla.com/tang-chung-ling-ancestral-hall/) | Complete | All required evidence current |
 | 148 | [Kilmainham Gaol](https://qualla.com/kilmainham-gaol/) | Complete | All required evidence current |
-| 149 | [James Clerk Maxwell Telescope](https://qualla.com/james-clerk-maxwell-telescope/) | Complete | All required evidence current |
-| 150 | [Bourke Court House](https://qualla.com/bourke-court-house/) | Complete | All required evidence current |
+| 149 | [James Clerk Maxwell Telescope](https://qualla.com/james-clerk-maxwell-telescope/) | In review | visual-review-missing-or-unbound; shared-surface-review-missing-or-unbound; medium-fi-fidelity-review-missing-or-unbound; geographic-review-missing-or-unbound; current-asset-render-identity-unverified |
+| 150 | [Bourke Court House](https://qualla.com/bourke-court-house/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 151 | [São João de Deus Hospital](https://qualla.com/sao-joao-de-deus-hospital/) | Not started | source-model-missing |
 | 152 | [Sa'at Tower](https://qualla.com/sa-at-tower/) | Not started | source-model-missing |
 | 153 | [Dorkay House](https://qualla.com/dorkay-house/) | Not started | source-model-missing |
@@ -167,13 +167,13 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 155 | [Luce Memorial Chapel](https://qualla.com/luce-memorial-chapel/) | Complete | All required evidence current |
 | 156 | [Old Synagogue (Essen)](https://qualla.com/old-synagogue-essen/) | Complete | All required evidence current |
 | 157 | [González–Álvarez House](https://qualla.com/gonz-lez-lvarez-house/) | Complete | All required evidence current |
-| 158 | [Broken Hill Trades Hall](https://qualla.com/broken-hill-trades-hall/) | Complete | All required evidence current |
+| 158 | [Broken Hill Trades Hall](https://qualla.com/broken-hill-trades-hall/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 159 | [Basilica and Convent of San Francisco, Quito](https://qualla.com/basilica-and-convent-of-san-francisco-quito/) | Complete | All required evidence current |
 | 160 | [Partition Museum](https://qualla.com/partition-museum/) | Not started | source-model-missing |
 | 161 | [Piana–Mwanga Hydroelectric Power Station](https://qualla.com/piana-mwanga-hydroelectric-power-station/) | Not started | source-model-missing |
 | 162 | [Church of Our Lady of Guadalupe (Puerto Vallarta)](https://qualla.com/church-of-our-lady-of-guadalupe-puerto-vallarta/) | Not started | source-model-missing |
 | 163 | [Japan National Stadium](https://qualla.com/japan-national-stadium/) | Complete | All required evidence current |
-| 164 | [Palace of the Dukes of Braganza](https://qualla.com/palace-of-the-dukes-of-braganza/) | Complete | All required evidence current |
+| 164 | [Palace of the Dukes of Braganza](https://qualla.com/palace-of-the-dukes-of-braganza/) | In review | public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 165 | [Denver Museum of Nature and Science](https://qualla.com/denver-museum-of-nature-and-science/) | Not started | source-model-missing |
 | 166 | [Chinese Temple and Settlement Site, Croydon](https://qualla.com/chinese-temple-and-settlement-site-croydon/) | Not started | source-model-missing |
 | 167 | [El Castillo Museum](https://qualla.com/el-castillo-museum/) | Not started | source-model-missing |
@@ -181,8 +181,8 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 169 | [Royal Opera House Muscat](https://qualla.com/royal-opera-house-muscat/) | Not started | source-model-missing |
 | 170 | [Oasis of Hope Hospital](https://qualla.com/oasis-of-hope-hospital/) | Not started | source-model-missing |
 | 171 | [He Xiangning Art Museum](https://qualla.com/he-xiangning-art-museum/) | Complete | All required evidence current |
-| 172 | [Gothenburg Museum of Art](https://qualla.com/gothenburg-museum-of-art/) | Complete | All required evidence current |
-| 173 | [Fort Mackinac Officers’ Stone Quarters](https://qualla.com/fort-mackinac/) | Complete | All required evidence current |
+| 172 | [Gothenburg Museum of Art](https://qualla.com/gothenburg-museum-of-art/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
+| 173 | [Fort Mackinac Officers’ Stone Quarters](https://qualla.com/fort-mackinac/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 174 | [Coober Pedy Solar Power Station](https://qualla.com/coober-pedy-solar-power-station/) | Not started | source-model-missing |
 | 175 | [Club Hotel de la Ventana](https://qualla.com/club-hotel-de-la-ventana/) | Not started | source-model-missing |
 | 176 | [Idrakpur Fort](https://qualla.com/idrakpur-fort/) | Not started | source-model-missing |
@@ -199,28 +199,28 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 187 | [Taga Castle](https://qualla.com/taga-castle/) | Complete | All required evidence current |
 | 188 | [Odesa Opera and Ballet Theatre](https://qualla.com/odesa-opera-and-ballet-theatre/) | Complete | All required evidence current |
 | 189 | [Lawrence Hall of Science](https://qualla.com/lawrence-hall-of-science/) | Complete | All required evidence current |
-| 190 | [Palace Hotel, Broken Hill](https://qualla.com/palace-hotel-broken-hill/) | Complete | All required evidence current |
+| 190 | [Palace Hotel, Broken Hill](https://qualla.com/palace-hotel-broken-hill/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 191 | [Count of Pinhal Mansion](https://qualla.com/count-of-pinhal-mansion/) | Not started | source-model-missing |
 | 192 | [Munneswaram temple](https://qualla.com/munneswaram-temple/) | Not started | source-model-missing |
 | 193 | [Brukkaros Solar Observatory](https://qualla.com/brukkaros-solar-observatory/) | Not started | source-model-missing |
 | 194 | [Church of San Francisco Acatepec](https://qualla.com/church-of-san-francisco-acatepec/) | Complete | All required evidence current |
 | 195 | [Neka Art Museum](https://qualla.com/neka-art-museum/) | Not started | source-model-missing |
 | 196 | [Royal Carillon School "Jef Denyn"](https://qualla.com/royal-carillon-school-jef-denyn/) | Complete | All required evidence current |
-| 197 | [Louisbourg Lighthouse](https://qualla.com/louisbourg-lighthouse/) | Complete | All required evidence current |
+| 197 | [Louisbourg Lighthouse](https://qualla.com/louisbourg-lighthouse/) | In review | public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 198 | [Brisbane Tramway Museum](https://qualla.com/brisbane-tramway-museum/) | Not started | source-model-missing |
 | 199 | [Cathedral Basilica of Our Lady of Miracles, Caacupé](https://qualla.com/cathedral-basilica-of-our-lady-of-miracles-caacupe/) | Not started | source-model-missing |
 | 200 | [Embassy of Russia, Tehran](https://qualla.com/embassy-of-russia-tehran/) | Not started | source-model-missing |
-| 201 | [Citadel of Tripoli](https://qualla.com/citadel-of-tripoli/) | Complete | All required evidence current |
+| 201 | [Citadel of Tripoli](https://qualla.com/citadel-of-tripoli/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 202 | [Church of Santa Prisca de Taxco](https://qualla.com/church-of-santa-prisca-de-taxco/) | Complete | All required evidence current |
 | 203 | [Old Wanchai Market Building](https://qualla.com/old-wanchai-market-building/) | Complete | All required evidence current |
 | 204 | [Saint Sophia Cathedral, Vologda](https://qualla.com/saint-sophia-cathedral-vologda/) | Complete | All required evidence current |
-| 205 | [Starlight Theatre (Kansas City, Missouri)](https://qualla.com/starlight-theatre-kansas-city-missouri/) | Complete | All required evidence current |
+| 205 | [Starlight Theatre (Kansas City, Missouri)](https://qualla.com/starlight-theatre-kansas-city-missouri/) | In review | geographic-review-missing-or-unbound |
 | 206 | [Burketown Post Office](https://qualla.com/burketown-post-office/) | Not started | source-model-missing |
 | 207 | [Jesús Soto Museum of Modern Art](https://qualla.com/jesus-soto-museum-of-modern-art/) | Not started | source-model-missing |
 | 208 | [Altit Fort](https://qualla.com/altit-fort/) | Not started | source-model-missing |
 | 209 | [Villa Susini](https://qualla.com/villa-susini/) | Not started | source-model-missing |
 | 210 | [Fort of San Diego](https://qualla.com/fort-of-san-diego/) | Complete | All required evidence current |
-| 211 | [Nara Hotel Main Building](https://qualla.com/nara-hotel/) | Complete | All required evidence current |
+| 211 | [Nara Hotel Main Building](https://qualla.com/nara-hotel/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 212 | [Harewood House](https://qualla.com/harewood-house/) | Complete | All required evidence current |
 | 213 | [Trinity Episcopal Cathedral (San Jose, California)](https://qualla.com/trinity-episcopal-cathedral-san-jose-california/) | Complete | All required evidence current |
 | 214 | [Carcory Homestead Ruin](https://qualla.com/carcory-homestead-ruin/) | Not started | source-model-missing |
@@ -230,7 +230,7 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 218 | [Puebla Cathedral](https://qualla.com/puebla-cathedral/) | Complete | All required evidence current |
 | 219 | [St Michael's Church, Songyae](https://qualla.com/st-michael-s-church-songyae/) | Complete | All required evidence current |
 | 220 | [Château of Blois](https://qualla.com/chateau-of-blois/) | Complete | All required evidence current |
-| 221 | [Green Tree Tavern (Janis-Ziegler House)](https://qualla.com/green-tree-tavern-janis-ziegler-house/) | Complete | All required evidence current |
+| 221 | [Green Tree Tavern (Janis-Ziegler House)](https://qualla.com/green-tree-tavern-janis-ziegler-house/) | In review | public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 222 | [Christ Church Cathedral, Grafton](https://qualla.com/christ-church-cathedral-grafton/) | Complete | All required evidence current |
 | 223 | [Curutchet House](https://qualla.com/curutchet-house/) | Not started | source-model-missing |
 | 224 | [Haji Piyada Mosque](https://qualla.com/haji-piyada-mosque/) | Not started | source-model-missing |
@@ -246,7 +246,7 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 234 | [Kaohsiung Museum of Fine Arts](https://qualla.com/kaohsiung-museum-of-fine-arts/) | Not started | source-model-missing |
 | 235 | [Säynätsalo Town Hall](https://qualla.com/saynatsalo-town-hall/) | Complete | All required evidence current |
 | 236 | [The Olde Pink House](https://qualla.com/the-olde-pink-house/) | Complete | All required evidence current |
-| 237 | [Royal Bull's Head Inn](https://qualla.com/royal-bull-s-head-inn/) | Complete | All required evidence current |
+| 237 | [Royal Bull's Head Inn](https://qualla.com/royal-bull-s-head-inn/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 238 | [Very Large Telescope](https://qualla.com/very-large-telescope/) | Not started | source-model-missing |
 | 239 | [Temple of the Tooth](https://qualla.com/temple-of-the-tooth/) | Complete | All required evidence current |
 | 240 | [Rand Refinery](https://qualla.com/rand-refinery/) | Not started | source-model-missing |
@@ -255,7 +255,7 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 243 | [Powell River Mill](https://qualla.com/powell-river-mill/) | Not started | source-model-missing |
 | 244 | [Hotel Bauen](https://qualla.com/hotel-bauen/) | Not started | source-model-missing |
 | 245 | [Embassy of the United Kingdom, Tehran](https://qualla.com/embassy-of-the-united-kingdom-tehran/) | Not started | source-model-missing |
-| 246 | [Old Church of Our Lady Mary of Zion](https://qualla.com/church-of-our-lady-mary-of-zion/) | Complete | All required evidence current |
+| 246 | [Old Church of Our Lady Mary of Zion](https://qualla.com/church-of-our-lady-mary-of-zion/) | Not started | source-model-missing |
 | 247 | [The Canton Hospital](https://qualla.com/the-canton-hospital/) | Complete | All required evidence current |
 | 248 | [Historic Mill of Sanssouci](https://qualla.com/historic-mill-of-sanssouci/) | Complete | All required evidence current |
 | 249 | [Fort Peck Indian Reservation](https://qualla.com/fort-peck-indian-reservation/) | Not started | source-model-missing |
@@ -279,7 +279,7 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 267 | [Craigflower Manor and Schoolhouse](https://qualla.com/craigflower-manor-and-schoolhouse/) | Not started | source-model-missing |
 | 268 | [Grande Hotel de Goiânia](https://qualla.com/grande-hotel-de-goiania/) | Not started | source-model-missing |
 | 269 | [Shrine of Khwaja Abd Allah](https://qualla.com/shrine-of-khwaja-abd-allah/) | Not started | source-model-missing |
-| 270 | [Kruger House, Pretoria](https://qualla.com/kruger-house-pretoria/) | Complete | All required evidence current |
+| 270 | [Kruger House, Pretoria](https://qualla.com/kruger-house-pretoria/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 271 | [Tang Ancestral Hall (Ha Tsuen)](https://qualla.com/tang-ancestral-hall-ha-tsuen/) | Complete | All required evidence current |
 | 272 | [Northern Transylvania Holocaust Memorial Museum](https://qualla.com/northern-transylvania-holocaust-memorial-museum/) | Complete | All required evidence current |
 | 273 | [Unitarian Church in Charleston](https://qualla.com/unitarian-church-in-charleston/) | Complete | All required evidence current |
@@ -294,13 +294,13 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 282 | [Muso Kunda Museum of Women](https://qualla.com/muso-kunda-museum-of-women/) | Not started | source-model-missing |
 | 283 | [Thiên Trù Pagoda](https://qualla.com/huong-temple/) | Complete | All required evidence current |
 | 284 | [King Chulalongkorn Memorial Building](https://qualla.com/king-chulalongkorn-memorial-building/) | Complete | All required evidence current |
-| 285 | [Williams-Brice Stadium](https://qualla.com/williams-brice-stadium/) | Complete | All required evidence current |
+| 285 | [Williams-Brice Stadium](https://qualla.com/williams-brice-stadium/) | In review | geographic-review-missing-or-unbound |
 | 286 | [Museum of Congress and the Inquisition](https://qualla.com/museum-of-congress-and-the-inquisition/) | Not started | source-model-missing |
 | 287 | [Peshawar Museum](https://qualla.com/peshawar-museum/) | Not started | source-model-missing |
 | 288 | [Palace of the Governors, Togo](https://qualla.com/palace-of-the-governors-togo/) | Complete | All required evidence current |
-| 289 | [National Palace Museum](https://qualla.com/national-palace-museum/) | Complete | All required evidence current |
+| 289 | [National Palace Museum](https://qualla.com/national-palace-museum/) | In review | public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 290 | [An Grianan Theatre](https://qualla.com/an-grianan-theatre/) | Complete | All required evidence current |
-| 291 | [Hycroft Manor](https://qualla.com/hycroft-manor/) | Complete | All required evidence current |
+| 291 | [Hycroft Manor](https://qualla.com/hycroft-manor/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 292 | [Atucha Nuclear Power Plant](https://qualla.com/atucha-nuclear-power-plant/) | Not started | source-model-missing |
 | 293 | [Bibi Maryam Mosque](https://qualla.com/bibi-maryam-mosque/) | Not started | source-model-missing |
 | 294 | [Ziverbey Villa](https://qualla.com/ziverbey-villa/) | Not started | source-model-missing |
@@ -312,7 +312,7 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 300 | [Monastery of Saint George of Choziba](https://qualla.com/monastery-of-saint-george-of-choziba/) | Complete | All required evidence current |
 | 301 | [Hong Kong City Hall](https://qualla.com/hong-kong-city-hall/) | Not started | source-model-missing |
 | 302 | [Keats–Shelley Memorial House](https://qualla.com/keats-shelley-memorial-house/) | Complete | All required evidence current |
-| 303 | [The Empress (hotel)](https://qualla.com/the-empress-hotel/) | Complete | All required evidence current |
+| 303 | [The Empress (hotel)](https://qualla.com/the-empress-hotel/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 304 | [Bhatner fort](https://qualla.com/bhatner-fort/) | Not started | source-model-missing |
 | 305 | [National Museum of Sudan](https://qualla.com/national-museum-of-sudan/) | Not started | source-model-missing |
 | 306 | [Kyaiktiyo Pagoda](https://qualla.com/kyaiktiyo-pagoda/) | Complete | All required evidence current |
@@ -340,9 +340,9 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 328 | [Empire Stadium](https://qualla.com/empire-stadium-vancouver/) | Not started | source-model-missing |
 | 329 | [Dhakeshwari Temple](https://qualla.com/dhakeshwari-temple/) | Not started | source-model-missing |
 | 330 | [Mandela House](https://qualla.com/mandela-house/) | Not started | source-model-missing |
-| 331 | [Phủ Cam Cathedral](https://qualla.com/phu-cam-cathedral/) | Complete | All required evidence current |
+| 331 | [Phủ Cam Cathedral](https://qualla.com/phu-cam-cathedral/) | In review | public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 332 | [Padise Abbey](https://qualla.com/padise-abbey/) | Complete | All required evidence current |
-| 333 | [Irving House](https://qualla.com/irving-house/) | Complete | All required evidence current |
+| 333 | [Irving House](https://qualla.com/irving-house/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 334 | [Saparmyrat Hajji Mosque](https://qualla.com/saparmyrat-hajji-mosque/) | Not started | source-model-missing |
 | 335 | [St Michael and All Angels Church, Blantyre](https://qualla.com/st-michael-and-all-angels-church-blantyre/) | Complete | All required evidence current |
 | 336 | [Marble Hall (Hong Kong)](https://qualla.com/marble-hall-hong-kong/) | Complete | All required evidence current |
@@ -354,12 +354,12 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 342 | [Krasnoye Sormovo Factory No. 112](https://qualla.com/krasnoye-sormovo-factory-no-112/) | Not started | source-model-missing |
 | 343 | [Huntington Museum of Art](https://qualla.com/huntington-museum-of-art/) | Complete | All required evidence current |
 | 344 | [Sassi Punnu Fort](https://qualla.com/sassi-punnu-fort/) | Not started | source-model-missing |
-| 345 | [Duwisib Castle](https://qualla.com/duwisib-castle/) | Complete | All required evidence current |
+| 345 | [Duwisib Castle](https://qualla.com/duwisib-castle/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 346 | [N Seoul Tower](https://qualla.com/n-seoul-tower/) | Complete | All required evidence current |
 | 347 | [KGB Prison, Potsdam](https://qualla.com/kgb-prison-potsdam/) | Complete | All required evidence current |
 | 348 | [Brandon Indian Residential School](https://qualla.com/brandon-indian-residential-school/) | Not started | source-model-missing |
 | 349 | [Jeshoreshwari Kali Temple](https://qualla.com/jeshoreshwari-kali-temple/) | Not started | source-model-missing |
-| 350 | [Melrose House](https://qualla.com/melrose-house/) | Complete | All required evidence current |
+| 350 | [Melrose House](https://qualla.com/melrose-house/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 351 | [Vietnam Military History Museum](https://qualla.com/vietnam-military-history-museum/) | Not started | source-model-missing |
 | 352 | [Sobibór Museum](https://qualla.com/sobibor-museum/) | Not started | source-model-missing |
 | 353 | [Washington D.C. Temple](https://qualla.com/washington-d-c-temple/) | Complete | All required evidence current |
@@ -397,7 +397,7 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 385 | [Rose Cottage Cave](https://qualla.com/rose-cottage-cave/) | Not started | source-model-missing |
 | 386 | [St. Mary's Cathedral, Yangon](https://qualla.com/st-mary-s-cathedral-yangon/) | Not started | source-model-missing |
 | 387 | [Kharkiv State Academic Opera and Ballet Theatre named after Mykola Lysenko](https://qualla.com/kharkiv-state-academic-opera-and-ballet-theatre-named-after-mykola-lysenko/) | Not started | source-model-missing |
-| 388 | [United States lightship Swiftsure (LV-83)](https://qualla.com/united-states-lightship-swiftsure-lv-83/) | Complete | All required evidence current |
+| 388 | [United States lightship Swiftsure (LV-83)](https://qualla.com/united-states-lightship-swiftsure-lv-83/) | In review | public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 389 | [Gobindgarh Fort](https://qualla.com/gobindgarh-fort/) | Not started | source-model-missing |
 | 390 | [Church of St. Nicholas of the Roof](https://qualla.com/church-of-st-nicholas-of-the-roof/) | Not started | source-model-missing |
 | 391 | [Lumpinee Boxing Stadium](https://qualla.com/lumpinee-boxing-stadium/) | Not started | source-model-missing |
@@ -412,7 +412,7 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 400 | [Hacienda Rosalia](https://qualla.com/hacienda-rosalia/) | Not started | source-model-missing |
 | 401 | [Ventspils Castle](https://qualla.com/ventspils-castle/) | Complete | All required evidence current |
 | 402 | [Craigdarroch Castle](https://qualla.com/craigdarroch-castle/) | Complete | All required evidence current |
-| 403 | [Gulbarga Fort](https://qualla.com/gulbarga-fort/) | Complete | All required evidence current |
+| 403 | [Gulbarga Fort](https://qualla.com/gulbarga-fort/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 404 | [Uesugi Shrine](https://qualla.com/yonezawa-castle/) | Complete | All required evidence current |
 | 405 | [Scrovegni Chapel](https://qualla.com/scrovegni-chapel/) | Complete | All required evidence current |
 | 406 | [Ross Bay Villa](https://qualla.com/ross-bay-villa/) | Not started | source-model-missing |
@@ -438,24 +438,24 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 426 | [Kavalan Distillery](https://qualla.com/kavalan-distillery/) | Not started | source-model-missing |
 | 427 | [Kristiansten Fortress](https://qualla.com/kristiansten-fortress/) | Complete | All required evidence current |
 | 428 | [Emergency Government Headquarters](https://qualla.com/emergency-government-headquarters/) | Not started | source-model-missing |
-| 429 | [Shanxi Museum](https://qualla.com/shanxi-museum/) | Complete | All required evidence current |
-| 430 | [Rietveld Schröder House](https://qualla.com/rietveld-schroder-house/) | Complete | All required evidence current |
+| 429 | [Shanxi Museum](https://qualla.com/shanxi-museum/) | In review | public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
+| 430 | [Rietveld Schröder House](https://qualla.com/rietveld-schroder-house/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 431 | [Wardenclyffe Tower](https://qualla.com/wardenclyffe-tower/) | Complete | All required evidence current |
 | 432 | [Indonesia Stock Exchange](https://qualla.com/indonesia-stock-exchange/) | Not started | source-model-missing |
 | 433 | [AEG Turbine Factory](https://qualla.com/aeg-turbine-factory/) | Complete | All required evidence current |
-| 434 | [Finnish Labour Temple](https://qualla.com/finnish-labour-temple/) | Complete | All required evidence current |
+| 434 | [Finnish Labour Temple](https://qualla.com/finnish-labour-temple/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 435 | [National Diet Building](https://qualla.com/national-diet-building/) | Complete | All required evidence current |
 | 436 | [Monastery of Sant Jeroni de Cotalba](https://qualla.com/monastery-of-sant-jeroni-de-cotalba/) | Complete | All required evidence current |
 | 437 | [The Elephant House](https://qualla.com/the-elephant-house/) | Not started | source-model-missing |
 | 438 | [Hofilena Ancestral House](https://qualla.com/hofilena-ancestral-house/) | Complete | All required evidence current |
-| 439 | [Mateus Palace](https://qualla.com/mateus-palace/) | Complete | All required evidence current |
+| 439 | [Mateus Palace](https://qualla.com/mateus-palace/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 440 | [Gavin Power Plant](https://qualla.com/gavin-power-plant/) | Complete | All required evidence current |
 | 441 | [Mahamuni Buddha Temple](https://qualla.com/mahamuni-buddha-temple/) | Not started | source-model-missing |
 | 442 | [Pallot Steam, Motor & General Museum](https://qualla.com/pallot-steam-motor-general-museum/) | Not started | source-model-missing |
 | 443 | [John and Mable Ringling Museum of Art](https://qualla.com/john-and-mable-ringling-museum-of-art/) | Complete | All required evidence current |
 | 444 | [Jakarta Tower](https://qualla.com/jakarta-tower/) | Not started | source-model-missing |
 | 445 | [Dnipro Opera and Ballet Theatre](https://qualla.com/dnipro-opera-and-ballet-theatre/) | Complete | All required evidence current |
-| 446 | [Fort Beauséjour](https://qualla.com/fort-beausejour/) | Complete | All required evidence current |
+| 446 | [Fort Beauséjour](https://qualla.com/fort-beausejour/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 447 | [Iga Ueno Castle](https://qualla.com/iga-ueno-castle/) | Complete | All required evidence current |
 | 448 | [Korydallos Prison](https://qualla.com/korydallos-prison/) | Not started | source-model-missing |
 | 449 | [Ben Hill Griffin Stadium](https://qualla.com/ben-hill-griffin-stadium/) | Complete | All required evidence current |
@@ -495,8 +495,8 @@ Completion is recomputed from current evidence; editing geometry, source referen
 | 483 | [Ananda Temple](https://qualla.com/ananda-temple/) | Complete | All required evidence current |
 | 484 | [Château d'Amboise](https://qualla.com/chateau-d-amboise/) | Complete | All required evidence current |
 | 485 | [Old Fresno Water Tower](https://qualla.com/old-fresno-water-tower/) | Complete | All required evidence current |
-| 486 | [Suffolk House, Penang](https://qualla.com/suffolk-house-penang/) | Complete | All required evidence current |
-| 487 | [National Archaeological Museum, Athens](https://qualla.com/national-archaeological-museum-athens/) | Complete | All required evidence current |
+| 486 | [Suffolk House, Penang](https://qualla.com/suffolk-house-penang/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
+| 487 | [National Archaeological Museum, Athens](https://qualla.com/national-archaeological-museum-athens/) | In review | reference-review-stale-or-missing; public-domain-qualla-imagery-unverified; public-domain-imagery-inventory-unverified; public-domain-fidelity-review-missing-or-unbound |
 | 488 | [British Columbia Aviation Museum](https://qualla.com/british-columbia-aviation-museum/) | Not started | source-model-missing |
 | 489 | [Maanshan Nuclear Power Plant](https://qualla.com/maanshan-nuclear-power-plant/) | Not started | source-model-missing |
 | 490 | [Chesterton Windmill](https://qualla.com/chesterton-windmill/) | Complete | All required evidence current |

@@ -160,6 +160,7 @@ import {
   withoutLandmarkFootbridges,
   withoutStructureRoads,
 } from './structure-geometry';
+import { structureNeighborBuildings, withNeighborBuildings } from './structure-neighbor-buildings';
 import type { WorldgenGenerateRequest, WorldgenGenerator } from './worker-bridge';
 
 /**
@@ -1709,11 +1710,15 @@ export function createWorldgenSemanticRenderers(
         ? [{ ...item.cutoutMask, minimumCoverage }]
         : [];
     });
+    const neighbors = placed.flatMap((item) =>
+      structureNeighborBuildings(item.entry, metersPerUnit),
+    );
     if (
       anchors.length === 0 &&
       remote.length === 0 &&
       cutouts.length === 0 &&
-      !wholeBuildings.length
+      !wholeBuildings.length &&
+      neighbors.length === 0
     )
       return tile;
     const replaces = (polygon: TerrainSemanticPolygon): boolean =>
@@ -1771,7 +1776,11 @@ export function createWorldgenSemanticRenderers(
       ? tile.buildings.filter((_, i) => !replaced.has(i))
       : tile.buildings;
     const filtered = buildings.length === tile.buildings.length ? tile : { ...tile, buildings };
-    const mapped = withoutBuildingCutouts(filtered, context, cutouts, wholeBuildings);
+    const mapped = withNeighborBuildings(
+      withoutBuildingCutouts(filtered, context, cutouts, wholeBuildings),
+      context,
+      neighbors,
+    );
     // Kept footprints stay the tile's own: the worldgen worker gets its packet and this edit.
     deriveTerrainSemanticTilePacket(tile, mapped);
     // Hashed from what made it, for the tile cache's key: the derived tile's whole content took
@@ -1784,6 +1793,7 @@ export function createWorldgenSemanticRenderers(
           removed,
           cutouts,
           wholeBuildings,
+          ...(neighbors.length > 0 ? { neighbors } : {}),
           origin: context.origin,
           tileSize: context.tileSize,
         }),
@@ -2596,7 +2606,11 @@ export function createWorldgenSemanticRenderers(
         const buildingsTask = (async () => {
           // A failed or cancelled asset keeps its procedural fallback. Only confirmed, loaded
           // structures can remove a footprint; unrelated buildings still start immediately.
-          if (structures.some((entry) => entry.replaceFootprint || entry.buildingCutout))
+          if (
+            structures.some(
+              (entry) => entry.replaceFootprint || entry.buildingCutout || entry.neighborBuildings,
+            )
+          )
             placed = await loadedPlacements();
           nearby = nearbyFootprints(group, context);
           const mappedTile = withoutReplacedFootprints(tile, context, placed, nearby);

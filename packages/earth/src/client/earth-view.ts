@@ -313,11 +313,14 @@ import {
   createEarthAdmissionGovernor,
   createEarthMemoryGuard,
   EARTH_CALIBRATION_QUALITY,
+  EARTH_COVERED_FRAME_MS,
   EARTH_INDEPENDENT_LAYERS,
   EARTH_QUALITY_CALIBRATION_MS,
+  EARTH_UPGRADE_DELAY_MS,
   type EarthFixedQuality,
   earthAdmission,
   earthArrivalAdmission,
+  earthCoveredAdmission,
   earthFixedFarShadow,
   earthFixedObjectPixelError,
   earthFixedPixelRatio,
@@ -334,6 +337,7 @@ import {
   earthTerrainBudget,
   earthTerrainCacheBudget,
   earthTerrainFades,
+  earthUpgradeCost,
   earthWorldgenCacheBytes,
 } from './performance';
 import { createEarthPlates } from './plates';
@@ -366,6 +370,7 @@ import {
   earthResourceReport,
   updateEarthDetail,
 } from './resource-report';
+import { createEarthRestDetail, earthRestBudget } from './rest-detail';
 import {
   type EarthRideEnd,
   type EarthRideFrame,
@@ -416,6 +421,7 @@ import {
   ViewInsetsTransition,
   viewInsetShift,
 } from './view-insets';
+import { createWalkLanding } from './walk-landing';
 import {
   earthWaterMeshOptions,
   selectEarthWaterFeatures,
@@ -741,7 +747,19 @@ export interface EarthInteractionSettings {
   offer?: { id: string; title: string } | null;
 }
 
+/** A host's cover over the view while a place loads; see {@link EarthView.setCovered}. */
+export interface EarthViewCover {
+  /** The ground to finish first: this far around the camera, in meters (default 400). */
+  radius?: number;
+}
+
 export interface EarthViewOptions {
+  /**
+   * The host covers the view while it loads (a loading screen over the canvas): finish what stands
+   * around the viewer first, and draw only now and then, until `setCovered(undefined)`. See
+   * {@link EarthView.setCovered}.
+   */
+  covered?: EarthViewCover;
   /** Pause simulation, rendering, audio and prefetch on blur/hidden (default true). */
   pauseWhenInactive?: boolean;
   /** Start with 4× travel speed for people and vehicles (default false). T toggles it. */
@@ -900,11 +918,13 @@ export interface EarthViewOptions {
    * from what the device reports, measures frame times for the first seconds after the view has
    * settled, and from then on does not change (`stats().qualityCalibrating`). Those measurements
    * move what the view is drawn at; the world is never built below the level the device started
-   * at because frames were slow. Only the memory budget lowers the world later, for good. A
-   * preset (`'economy'`, `'balanced'`,
-   * `'high'`) holds that detail. `'ultra'` is the high preset drawn sharper: models at a finer
-   * level of detail, and supersampled up to 1.25× where the pixel budget allows, never below the
-   * device's ratio (`earthFixedPixelRatio`).
+   * at because frames were slow. Only the memory budget lowers the world later, for good. A desktop
+   * starts at Balanced and earns High from its measured frame work (`earthUpgradeCost`,
+   * `maxQualityLevel`); Ultra is only ever chosen by hand. A preset (`'economy'`, `'balanced'`,
+   * `'high'`) holds that detail, at the device's pixel ratio up to 2560 x 1440 pixels in all.
+   * `'ultra'` goes past High for the fastest graphics cards: the top tier's ground, clouds and
+   * traffic, models at a finer level of detail, and every pixel of the device, supersampled up to
+   * 1.25× where the pixel budget allows (`earthFixedPixelRatio`).
    */
   quality?: 'auto' | EarthFixedQuality;
   /**
@@ -1592,7 +1612,7 @@ export interface EarthViewReadiness {
   tiles: number;
   /** Those drawn at their selected detail with every layer: roads, buildings, land cover, water. */
   complete: number;
-  /** Landmark models loading or waiting to load. */
+  /** Landmark models loading or waiting to load within the radius. */
   structures: number;
   /** Vehicle and aircraft models loading. */
   models: number;
@@ -1918,6 +1938,16 @@ export interface EarthView {
    * times a second, not every frame.
    */
   readiness(options?: { radius?: number }): EarthViewReadiness;
+  /**
+   * Say that the host covers the view (a loading screen, a map over the canvas), or with
+   * `undefined` that the scene is on show again. Covered, the view finishes the ground within
+   * `radius` meters of the camera (default 400), with its roads and buildings, before it starts
+   * those of the rest of the view; the distance gets its land cover and water meanwhile, so it is
+   * not bare when the cover lifts. It also draws only a few frames a second and gives streaming
+   * most of the page's thread, since nobody sees the frame rate. Use the radius `readiness` is
+   * asked for, and uncover as the cover starts to lift. Call it again when the radius changes.
+   */
+  setCovered(cover: EarthViewCover | undefined): void;
   stats(query?: { resources?: boolean }): EarthViewStats;
   /** Trim optional warm terrain for an upcoming allocation. Release in a finally block. */
   reserveMemory(bytes: number): () => void;
@@ -2117,6 +2147,10 @@ function withGroundColors(
 const QUALITY_SETTLE_MS = 600;
 /** ...or has waited this long, ms. */
 const QUALITY_HOLD_MAX_MS = 4_000;
+/** How long a frame may look for open ground for a walker with no room where they were asked, ms. */
+const LANDING_FRAME_MS = 10;
+/** How often a view short of memory asks whether it has room for more detail, ms. */
+const REST_SAMPLE_MS = 250;
 /**
  * The camera lens (`cameraLens`): how long the Orbit camera must rest before depth of field
  * comes in, how long it takes to come in, and to leave once the camera moves, ms. Coming in
@@ -2142,6 +2176,15 @@ const LENS_RANGE_FULL = 700;
  * the level at any time, and a device that cannot afford it still steps down after this.
  */
 const SETTLE_MAX_MS = 120_000;
+/**
+ * The same for a step up while calibrating, ms: every town tile is built again at the new level, and
+ * the frames that takes are not what the level costs. Judged by them, a fast graphics card went up
+ * to High, back down six seconds later and up again eleven after that, three rebuilds for one.
+ * Shorter than an arrival, since the view is already in use: in flight the stream is never idle.
+ */
+const REBUILD_MAX_MS = 30_000;
+/** ...or over once this has passed with nothing to load (the new level asked for no new ground), ms. */
+const REBUILD_START_MS = 3_000;
 /**
  * How often the soundscape is resolved while nothing can be heard (muted, or before a gesture
  * unlocks sound), ms. Every frame it cost about 5% of the main thread while a view loaded (bird
@@ -2286,6 +2329,15 @@ function surfaceBudgets(quality: TerrainQualityPreset, scale: number) {
   };
 }
 
+/** A cover's radius checked, as the terrain stream's focus; undefined when the view is on show. */
+function coverFocus(cover: EarthViewCover | undefined): { radius: number } | undefined {
+  if (cover === undefined) return undefined;
+  const radius = cover.radius ?? 400;
+  if (!(Number.isFinite(radius) && radius > 0))
+    throw new RangeError('covered radius must be finite and positive');
+  return { radius };
+}
+
 /** Mount an Earth view into a canvas. Dispose it (or abort `signal`) to release everything. */
 export async function mountEarthView(options: EarthViewOptions): Promise<EarthView> {
   let boostMode = options.boostMode ?? false;
@@ -2384,8 +2436,10 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
   // Manual quality keeps automatic quality's preparation capacity (earthTerrainCacheBudget), and
   // ground just left stays warm up to the device budget with ground a little past the view
   // loaded as bare terrain (earthTerrainBudget), so a pan or turn reveals ground already there.
-  const terrainBudget = (): TerrainPyramidBudget =>
-    earthTerrainBudget(
+  // A page short of memory gives an orbiting view at rest what is left of it (rest-detail.ts).
+  const restDetail = lowMemory ? createEarthRestDetail() : undefined;
+  const terrainBudget = (): TerrainPyramidBudget => {
+    const budget = earthTerrainBudget(
       earthTerrainCacheBudget(
         automatic
           ? worldTier.terrain
@@ -2396,6 +2450,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       memoryBudget,
       lowMemory,
     );
+    return restDetail === undefined ? budget : earthRestBudget(budget, restDetail.step);
+  };
   // Sun shadows follow the performance tier (see EarthPerformanceTier.shadows).
   const shadowsOn = options.shadows ?? true;
   // So do the surroundings the vehicle in hand reflects (EarthPerformanceTier.reflections).
@@ -2848,6 +2904,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     const overrideSet = createMapOverrideSet<EarthOverride>(initialOverrides);
 
     let stack: EarthStack | undefined;
+    /** The host's cover over the view (`setCovered`), as the stream's focus. */
+    let covered = coverFocus(options.covered);
     // Where every stack's moving maps point (setMapDestination).
     let mapDestination: EarthMapDestination | undefined;
     const cockpitPointer = bindAircraftCockpitPointer({
@@ -2883,7 +2941,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     const parkedModelReach = (): { parked?: number; crowd?: number } => {
       const budget = ambientBudget();
       return {
-        ...(budget.detailedCarReach !== undefined ? { parked: budget.detailedCarReach } : {}),
+        ...(budget.parkedCarReach !== undefined ? { parked: budget.parkedCarReach } : {}),
         ...(budget.curbCarReach !== undefined ? { crowd: budget.curbCarReach } : {}),
       };
     };
@@ -3395,6 +3453,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             shadows: shadowsOn,
             shadowCasterHeight: EARTH_SHADOW_CASTER_HEIGHT,
             layers,
+            ...(covered !== undefined ? { focus: covered } : {}),
             initialView: {
               position: view.position,
               verticalFov: VERTICAL_FOV,
@@ -4330,8 +4389,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       renderer.setCameraClip(mode === 'orbit' ? 1 : mode === 'observe' ? 0.5 : 0.05, 500_000);
     };
     let suggestedYaw: number | undefined;
+    /** The way the walker was last asked to face. */
+    let askedYaw = 0;
     const enterWalk = (x: number, z: number, yaw: number, suggest = false): void => {
       suggestedYaw = suggest ? yaw : undefined;
+      askedYaw = yaw;
+      walkLanding.landed();
       // Placed on foot somewhere: whoever was under the canopy is not any more.
       if (chute?.parachute.active === true) dropParachute();
       leavePortals();
@@ -4341,6 +4404,54 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       follow.reset();
       look.yaw = yaw;
       look.pitch = 0;
+    };
+    const walkLanding = createWalkLanding();
+    /**
+     * Stand a walker who waits for ground, once ground-level detail around the spot is on screen,
+     * not the whole view: where they were asked to stand or, where nothing there is open, on the
+     * nearest open ground, facing the spot (walk-landing.ts). The feet, which the camera follows,
+     * stay at the spot until then.
+     */
+    const landWalker = (current: EarthStack): void => {
+      const { stream } = current;
+      const { x, z } = walker.feet;
+      if (!stream.isAreaReady(x, z, WALK_PLACEMENT_RADIUS)) return;
+      const spacing = stream.surfaceSpacingAt(x, z) ?? Number.POSITIVE_INFINITY;
+      const until = performance.now() + LANDING_FRAME_MS;
+      do {
+        const search = walkLanding.next(x, z, askedYaw, last);
+        if (search === undefined) return;
+        // Farther out, only ground drawn as finely as at the spot: on coarser ground the buildings
+        // are still to come, and one could arrive around the walker.
+        if (
+          !search.asked &&
+          (!stream.isAreaReady(search.x, search.z, WALK_PLACEMENT_RADIUS) ||
+            (stream.surfaceSpacingAt(search.x, search.z) ?? Number.POSITIVE_INFINITY) >
+              spacing * 1.5)
+        ) {
+          walkLanding.unseen();
+          continue;
+        }
+        // Placement must see everything that has streamed in there, not a tree up to 200 ms old.
+        collision.invalidate();
+        collision.update(stream.object, search.x, search.z);
+        const groundCollision = new WalkCollision({ ignoreVehicles: true });
+        groundCollision.update(stream.object, search.x, search.z);
+        walker.feet.x = search.x;
+        walker.feet.z = search.z;
+        if (walker.place(collision, groundHeight, groundCollision, search.options)) {
+          walkLanding.landed();
+          // A turn made by the player while waiting for ground takes priority.
+          if (!search.asked && askedYaw === look.yaw)
+            look.yaw = Math.atan2(z - walker.feet.z, x - walker.feet.x);
+          else if (suggestedYaw === look.yaw) look.yaw = walker.openHeading(collision, look.yaw);
+          suggestedYaw = undefined;
+          return;
+        }
+        walkLanding.failed();
+        walker.feet.x = x;
+        walker.feet.z = z;
+      } while (performance.now() < until);
     };
     const aircraftTypes = content?.types !== undefined ? EarthAircraft.typeIds(content.types) : [];
     /**
@@ -6432,11 +6543,15 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       level = Math.min(level, maxQualityLevel);
       worldLevel = level;
     }
-    let controller = new AdaptiveQualityController({
-      initialLevel: level,
-      maxLevel: maxQualityLevel,
-      ...EARTH_CALIBRATION_QUALITY,
-    });
+    const calibrationController = (): AdaptiveQualityController =>
+      new AdaptiveQualityController({
+        initialLevel: level,
+        maxLevel: maxQualityLevel,
+        ...EARTH_CALIBRATION_QUALITY,
+        // From the level a desktop starts at, the one step up is predicted (earthUpgradeCost).
+        ...(level >= 3 ? { increaseDelayMs: EARTH_UPGRADE_DELAY_MS } : {}),
+      });
+    let controller = calibrationController();
     let calibrated = false;
     /** The level Auto started at: slow frames do not take the world below it. */
     let firstLevel = level;
@@ -6700,8 +6815,10 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     disposers.push(() => gpuTimer?.dispose());
     let workMs = 0;
     const admissionGovernor = createEarthAdmissionGovernor(renderer.backend, lowMemory);
-    /** The admission limits are the arrival budget (see `earthArrivalAdmission`). */
-    let admissionArriving = false;
+    /** Whose admission limits are in force: a covered view's, an arrival's, or the governor's. */
+    let admissionPace: 'covered' | 'arriving' | 'live' = 'live';
+    let coveredDrawAt = Number.NEGATIVE_INFINITY;
+    let restAt = Number.NEGATIVE_INFINITY;
     let heldLevel: number | undefined;
     let heldReason: AdaptiveQualityReason | undefined;
     // The view's arrival (SETTLE_MAX_MS): which stack is settling, since when, and whether its
@@ -6710,6 +6827,10 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     let settleSince: number | undefined;
     let settleStarted = false;
     let settledAt = Number.NEGATIVE_INFINITY;
+    // The world built again a level up (REBUILD_MAX_MS): settling as far as the level goes, but no
+    // arrival, whose larger admission budget would slow a view in use.
+    let rebuildSince: number | undefined;
+    let rebuildStarted = false;
     let heldSince = 0;
     let movedAt = Number.NEGATIVE_INFINITY;
     let lastPose = pose;
@@ -6733,12 +6854,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             : profile.initialLevel,
           maxQualityLevel,
         );
-        controller = new AdaptiveQualityController({
-          initialLevel: level,
-          maxLevel: maxQualityLevel,
-          ...EARTH_CALIBRATION_QUALITY,
-        });
+        controller = calibrationController();
         calibrated = false;
+        rebuildSince = undefined;
         firstLevel = level;
         worldCeiling = maxQualityLevel;
         worldLevel = level;
@@ -6885,23 +7003,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         swimFigure = figure;
         walker.swimDepth = figureSwimDepth(figure, SWIM_DEPTH);
       }
-      collision.update(current.stream.object, walker.feet.x, walker.feet.z);
-      // Land once ground-level detail around the landing spot is on screen, not the whole view.
-      // Placement must see everything that has streamed in there, not a tree up to 200 ms old.
-      if (
-        !walker.ready &&
-        current.stream.isAreaReady(walker.feet.x, walker.feet.z, WALK_PLACEMENT_RADIUS)
-      ) {
-        collision.invalidate();
-        collision.update(current.stream.object, walker.feet.x, walker.feet.z);
-        const groundCollision = new WalkCollision({ ignoreVehicles: true });
-        groundCollision.update(current.stream.object, walker.feet.x, walker.feet.z);
-        if (walker.place(collision, groundHeight, groundCollision)) {
-          // A turn made by the player while waiting for ground takes priority.
-          if (suggestedYaw === look.yaw) look.yaw = walker.openHeading(collision, look.yaw);
-          suggestedYaw = undefined;
-        }
-      }
+      if (walker.ready) collision.update(current.stream.object, walker.feet.x, walker.feet.z);
+      else landWalker(current);
       if (ride && current.worldgen?.requestStorey(ride.identity, ride.level)) {
         walker.feet.y = (ride.floors[ride.level] as number) + 0.02;
         walker.velocity.set(0, 0, 0);
@@ -7947,7 +8050,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             while (tierSteps.length > 0) tierSteps.shift()?.();
           }
           if (!lowMemory) {
-            admissionArriving = false;
+            admissionPace = 'live';
             renderer.admission.setLimits(earthAdmission(renderer.backend, admissionGovernor.spare));
           }
           resize();
@@ -8099,8 +8202,20 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       if (current !== undefined) {
         if (settleStack !== current) {
           settleStack = current;
+          restDetail?.reset();
           settleSince = now;
           settleStarted = false;
+          rebuildSince = undefined;
+        }
+        if (rebuildSince !== undefined) {
+          if (streaming) rebuildStarted = true;
+          const waited = now - rebuildSince;
+          if (
+            rebuildStarted ? !streaming || waited >= REBUILD_MAX_MS : waited >= REBUILD_START_MS
+          ) {
+            rebuildSince = undefined;
+            settledAt = now;
+          }
         }
         if (settleSince !== undefined) {
           if (streaming) settleStarted = true;
@@ -8126,10 +8241,18 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         }
         // What a frame costs moves the level only at the beginning (see the controller above).
         if (!calibrated) {
+          const [width, height] = viewport();
+          const upgradeCost = earthUpgradeCost(
+            level,
+            { width, height, deviceRatio: window.devicePixelRatio || 1, maxPixelRatio },
+            memoryPressure,
+          );
           const change = controller.sample(frameMs, {
             active: !document.hidden,
             loading: streaming,
-            settling: settleSince !== undefined,
+            settling:
+              settleSince !== undefined || rebuildSince !== undefined || covered !== undefined,
+            ...(upgradeCost !== undefined ? { upgradeCost } : {}),
             ...(gpuTimer !== undefined && workMs > 0 ? { cpuFrameMs: workMs } : {}),
             ...(gpuMs !== undefined ? { gpuFrameMs: gpuMs } : {}),
           });
@@ -8143,7 +8266,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             (now - movedAt >= QUALITY_SETTLE_MS || now - heldSince >= QUALITY_HOLD_MAX_MS)
           ) {
             level = heldLevel;
+            const built = worldLevel;
             worldLevel = worldFor(level);
+            if (worldLevel > built) {
+              rebuildSince = now;
+              rebuildStarted = false;
+            } else rebuildSince = undefined;
             qualityReason = heldReason;
             heldLevel = undefined;
             levelSince = now;
@@ -8151,6 +8279,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           } else if (
             heldLevel === undefined &&
             settleSince === undefined &&
+            rebuildSince === undefined &&
+            covered === undefined &&
             now - Math.max(levelSince, settledAt) >= EARTH_QUALITY_CALIBRATION_MS
           ) {
             calibrated = true;
@@ -8563,7 +8693,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         });
         audioFall = walker.water === 'dry' ? Math.max(0, -walker.velocity.y) : 0;
       }
-      sceneryDraw(current);
+      // Under a host's cover nobody sees the frames: a few a second keep the sky, the markers and
+      // what prepares in the first draws going, and the time goes to what the cover waits for.
+      if (covered === undefined || frames === 0 || now - coveredDrawAt >= EARTH_COVERED_FRAME_MS) {
+        coveredDrawAt = now;
+        sceneryDraw(current);
+      }
       instrumentDisplay?.update(
         mode === 'fly'
           ? current?.aircraft?.mountedInstruments()
@@ -8584,17 +8719,21 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       const admission = admissionGovernor.sample(workMs, frameMs);
       // While a view arrives the scene is mostly waiting on admitted work, so the arrival budget
       // holds until it settles; the governor's measured choice applies again from then.
-      const arriving = settleSince !== undefined;
+      const pace =
+        covered !== undefined ? 'covered' : settleSince !== undefined ? 'arriving' : 'live';
       if (lowMemory) {
         if (admission !== undefined) renderer.admission.setLimits(admission);
-      } else if (arriving !== admissionArriving) {
-        admissionArriving = arriving;
+      } else if (pace !== admissionPace) {
+        admissionPace = pace;
         renderer.admission.setLimits(
-          arriving
-            ? earthArrivalAdmission(renderer.backend)
-            : earthAdmission(renderer.backend, admissionGovernor.spare),
+          pace === 'covered'
+            ? earthCoveredAdmission(renderer.backend)
+            : pace === 'arriving'
+              ? earthArrivalAdmission(renderer.backend)
+              : earthAdmission(renderer.backend, admissionGovernor.spare),
         );
-      } else if (admission !== undefined && !arriving) renderer.admission.setLimits(admission);
+      } else if (admission !== undefined && pace === 'live')
+        renderer.admission.setLimits(admission);
       if (
         Math.hypot(
           pose.position[0] - lastPose.position[0],
@@ -8608,6 +8747,29 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       )
         movedAt = now;
       lastPose = pose;
+      if (restDetail !== undefined && current !== undefined && now - restAt >= REST_SAMPLE_MS) {
+        restAt = now;
+        const { target, range } = orbit.state;
+        if (
+          restDetail.sample({
+            nowMs: now,
+            orbiting:
+              automatic &&
+              worldLevel === 0 &&
+              mode === 'orbit' &&
+              pending === undefined &&
+              covered === undefined &&
+              staged === undefined,
+            movedAtMs: movedAt,
+            loading: streaming,
+            displayedBytes: current.stream.pressure().displayedBytes,
+            budgetBytes: memoryBudget,
+            target: [target[0], target[2]],
+            range,
+          })
+        )
+          current.stream.setBudget(terrainBudget());
+      }
       bakeMaterials(current);
       if (now - lastEmit > 100 && listeners.camerachange.size > 0) {
         const state = camera();
@@ -9197,8 +9359,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         const near = current.stream.viewCoverage([radius])[0];
         const tiles = near?.tiles ?? 0;
         const complete = near?.complete ?? 0;
-        const structureStats = current.worldgen?.structureStats();
-        const structures = (structureStats?.loading ?? 0) + (structureStats?.queued ?? 0);
+        const structures = current.worldgen?.structuresPending(radius) ?? 0;
         const models =
           (current.vehicles?.presentPending ?? 0) + (current.aircraft?.presentPending ?? 0);
         // A mode asked for and not yet entered waits in orbit (`pending`) for its ground; an
@@ -9357,6 +9518,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           if (world.exists(WEATHER_ENTITY)) world.destroy(WEATHER_ENTITY);
         } else if (world.exists(WEATHER_ENTITY)) world.set(WEATHER_ENTITY, Weather, next);
         else world.spawnRaw({ weather: next }, WEATHER_ENTITY);
+      },
+      setCovered(cover) {
+        const next = coverFocus(cover);
+        if (next?.radius === covered?.radius) return;
+        covered = next;
+        // The frame it uncovers is drawn at once.
+        coveredDrawAt = Number.NEGATIVE_INFINITY;
+        stack?.stream.setFocus(covered);
       },
       setPaused(next) {
         manuallyPaused = next;

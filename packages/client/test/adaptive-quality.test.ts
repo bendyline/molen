@@ -264,4 +264,21 @@ describe('AdaptiveQualityController', () => {
       run(lenient, 11000, 1000 / 60, { cpuFrameMs: 12 }).map((change) => change.level),
     ).toEqual([3]);
   });
+
+  it('predicts a dearer level from measured work instead of probing it', () => {
+    const upgradeCost = { cpu: 1.5, gpu: 2 };
+    const predicting = () => new AdaptiveQualityController({ initialLevel: 3, maxLevel: 4 });
+    const levels = (sample: AdaptiveQualitySample) =>
+      run(predicting(), 14000, 1000 / 60, { upgradeCost, ...sample }).map((change) => change.level);
+    // Each kind of work is held to its own multiple: 15 ms of a 16.7 ms frame at most.
+    expect(levels({ cpuFrameMs: 8, gpuFrameMs: 6 })).toEqual([4]);
+    expect(levels({ cpuFrameMs: 8, gpuFrameMs: 9 })).toEqual([]);
+    expect(levels({ cpuFrameMs: 12, gpuFrameMs: 3 })).toEqual([]);
+    // Without both measurements there is nothing to predict from, however steady the frames are.
+    expect(levels({})).toEqual([]);
+    expect(levels({ cpuFrameMs: 2 })).toEqual([]);
+    expect(levels({ gpuFrameMs: 2 })).toEqual([]);
+    // A level whose cost is not predicted is still probed.
+    expect(run(predicting(), 14000).map((change) => change.level)).toEqual([4]);
+  });
 });

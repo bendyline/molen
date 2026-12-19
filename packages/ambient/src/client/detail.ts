@@ -1,7 +1,8 @@
 /**
  * Full models for the nearest ambient cars. A few cars near the camera swap their proxy for the
  * content model (wheels turning and steering), from a pool per type so a spawn never builds new
- * GPU objects once the pool is warm. Farther cars stay instanced proxies.
+ * GPU objects once the pool is warm. Each model's still parts are merged as it loads
+ * (car-merge.ts). Farther cars stay instanced proxies.
  */
 
 import {
@@ -11,6 +12,8 @@ import {
 } from '@bendyline/molen-client/vehicles';
 import type { VehicleData } from '@bendyline/molen-schema';
 import * as THREE from 'three';
+import { castAsOne, mergeCarSteps } from './car-merge';
+import { inSlices } from './merge';
 
 /** Where full vehicle models come from (absent: every car stays a proxy). */
 export interface AmbientVehicleModels {
@@ -428,6 +431,13 @@ export class VehicleDetail {
         disposeUnbound(model);
         return;
       }
+      // Its hundred and more still meshes become one per material, and one for its shadow.
+      const merging = inSlices(mergeCarSteps(model, data.visual));
+      if (merging !== undefined) await merging;
+      if (this.disposed || controller.signal.aborted || !this.wanted.has(type)) {
+        disposeUnbound(model);
+        return;
+      }
       const bytes = modelBytes(model);
       this.prune(bytes);
       if (this.cacheStats().bytes + bytes > this.byteLimit) {
@@ -444,6 +454,7 @@ export class VehicleDetail {
       });
       const visual = createVehicleVisual(model, data);
       bound = visual;
+      castAsOne(model);
       if (visual.lamps !== undefined && !this.lamps.has(type)) this.lamps.set(type, visual.lamps);
       for (const material of originalMaterials) material.dispose();
       this.resident.set(visual, { bytes, used: ++this.clock });

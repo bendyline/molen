@@ -99,6 +99,16 @@ function sideCentres(
     .map((sum) => [sum[0] / sum[3], sum[1] / sum[3], sum[2] / sum[3]] as [number, number, number]);
 }
 
+/**
+ * Whether `createVehicleLampVisual` lights this mesh of a model, or reads where it stands: a lens
+ * that has to keep its own mesh when a host merges a model's still parts.
+ */
+export function isVehicleLampMesh(mesh: THREE.Mesh): boolean {
+  for (let parent = mesh.parent; parent !== null; parent = parent.parent)
+    if (parent.name === HEADLIGHTS_LIT) return true;
+  return drawnWith(mesh, REAR_OPTICS) || drawnWith(mesh, REVERSE_OPTICS);
+}
+
 /** Whether a mesh draws only with materials `names` matches. */
 function drawnWith(mesh: THREE.Mesh, names: RegExp): boolean {
   const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];

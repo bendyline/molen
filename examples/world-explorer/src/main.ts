@@ -71,6 +71,7 @@ import {
   type EarthWorldgen,
   earthClipStart,
   earthDetailPackage,
+  earthFixedTerrainBudget,
   earthNightBudget,
   earthNightFactor,
   earthPerformanceTier,
@@ -1009,7 +1010,7 @@ async function main(): Promise<void> {
     earthTerrainCacheBudget(
       automaticQuality
         ? earthPerformanceTier(performanceLevel).terrain
-        : terrainPyramidBudgetForQuality(quality),
+        : earthFixedTerrainBudget(quality, terrainPyramidBudgetForQuality),
       memoryBudget,
       lowMemory,
     ),
@@ -1847,7 +1848,9 @@ async function main(): Promise<void> {
     if (automaticQuality) quality = tier.quality;
     const stepQuality = quality;
     const level = automaticQuality ? performanceLevel : earthQualityLevel(stepQuality);
-    const budget = automaticQuality ? tier.terrain : terrainPyramidBudgetForQuality(stepQuality);
+    const budget = automaticQuality
+      ? tier.terrain
+      : earthFixedTerrainBudget(stepQuality, terrainPyramidBudgetForQuality);
     const steps: Array<() => void> = [
       () => {
         objectPixelError = automaticQuality ? tier.objectPixelError : 2;

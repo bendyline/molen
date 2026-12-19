@@ -24,7 +24,7 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:37cddee7e195f26b88ad7a017421646e5fc972f4c72d2f480b6d9a78d2a15822",
+    "captureReportHash": "sha256:d4e09615853258bcb45d038a3d801a88f30a144bb3cb059e8e922350b324d132",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +35,7 @@
       "shots/shared/boai-sign-and-setback-rooftop.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Inspected eight dated viewer frames. Granite and metal borders, glazing, roof surfaces and signage render in place. The top-down frame confirms the mapped connected footprint. Placement and unloading passed."
+    "notes": "Inspected eight dated viewer frames. Granite and metal borders, glazing, roof surfaces and signage render in place. The top-down frame confirms the mapped connected footprint. Placement and unloading passed. Recaptured 2026-12-18 after a placement change; all 8 frames inspected again, no difference in the model."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -71,7 +71,7 @@
   "captureReportHash": "sha256:050ff56516d2dcfbe65a864b2954d40b4409569e996416e363090401b69bd4f6",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:22fa73d117dd9c8e937d118927afa6788eee1e32b4652cce98c798d05db38143",
+    "placementHash": "sha256:649223817f4911a230a2ce701d004d1d3c008e35cf42d5fde86a07756572e6c4",
     "mapGeometryHash": "sha256:e42ddaa850501d2fbc109e6eee641d7058b52af1db0914ab6e5dc798aa89f76f",
     "terrain": {
       "path": "terrain-grid.json",
@@ -94,7 +94,7 @@
     },
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "The addressed 148–150 Bo’ai Road map envelope establishes the Hengyang Road corner. The original unmasked elevation preview shows the wall base meeting the sampled urban grade. The reconstructed thresholds and west grade are approximate."
+    "notes": "The addressed 148–150 Bo’ai Road map envelope establishes the Hengyang Road corner. The original unmasked elevation preview shows the wall base meeting the sampled urban grade. The reconstructed thresholds and west grade are approximate. 2026-12-18 (Claude): placement change only: its buildingCutout threshold is now 0.6, so the landmark's own mapped building goes. The map's building had been drawn through the model in Qualla's World. Recaptured and inspected all 8 shared frames: the model is unchanged and sits on its mapped outline as before."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -190,5 +190,16 @@
     "The exterior represents the former department store with its glass-clad Cathay United Bank frontage as photographed in 2003. The pre-renovation street façade is outside this reconstruction.",
     "Rear cladding, seventh-floor rooftop enclosure, curtain-wall heights and secondary signage are estimated. Current mapped parts establish the geographic envelope. Lettering is simplified original geometry.",
     "The original elevation field is preserved. The urban source heights are approximate and include several metres of relief across the footprint. Street-level glazing and wall contact follow the sampled field."
+  ],
+  "identicalModel": [
+    {
+      "acceptedOn": "2026-12-18",
+      "reviewedInputHash": "sha256:1cb1045ba2d8d733b8f5c84cb2714c5cfafb86c745c3257b04e5b970625dfa8a",
+      "inputHash": "sha256:9ce14853e916242adfdb44c913f470fed98c99674737971197b7926cae017f06",
+      "sourceHash": "sha256:d353d7330b63ee25b0caff3e4eb092062ed5ebae988a73f6d8a5a326e9028155",
+      "runtimeHash": "sha256:4ca83dc1e50923a8d182fae9030c6557241b1be1c466a79310781006521918e5",
+      "assets": "assets-6a7d2e66b77b8fa0",
+      "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
+    }
   ]
 }
